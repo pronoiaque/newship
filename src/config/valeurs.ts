@@ -1,6 +1,6 @@
 /**
  * VALEURS — miroir exécutable de `docs/VALEURS.md` (source de vérité des constantes).
- * Toute modification ici se reporte dans VALEURS.md, et inversement.
+ * Toute modification ici se reporte dans VALEURS.md (un test vérifie la synchronisation).
  * Unités : mètres, secondes (temps de jeu), m/s².
  */
 
@@ -12,19 +12,17 @@ export const PHYSIQUE = {
   pasMaxParFrame: 12,
 } as const;
 
-// [loop] — la durée vient de content/universe.json (boucle.duree_s = 1320 s).
-
-// [game_speed]
+// [game_speed] — EVO-04 Q-MOT-03 : ×1 par défaut, les autres sont des options d'accessibilité.
 export const GAME_SPEED_PRESETS = [
   { nom: 'Contemplatif', valeur: 0.25 },
   { nom: 'Exploration', valeur: 0.5 },
   { nom: 'Normal', valeur: 1 },
   { nom: 'Rapide', valeur: 2 },
 ] as const;
-export const GAME_SPEED_DEFAUT = 1; // index : « Exploration »
+export const GAME_SPEED_DEFAUT = 2; // index : « Normal » ×1
 
 // [bodies]
-/** Paramètre gravitationnel de la Veilleuse (loi 1/r²). Osier boucle son orbite en ≈ 26 min. */
+/** Paramètre gravitationnel de la Veilleuse (loi 1/r²). */
 export const MU_ETOILE = 2.1e7;
 
 /** Rayon (m) par catégorie de taille de universe.json. */
@@ -47,7 +45,7 @@ export const G_SURFACE_PAR_TAILLE = {
 
 /** Rayons particuliers (prioritaires sur la taille). */
 export const RAYON_SPECIFIQUE: Record<string, number> = {
-  cendre: 180, // planète naine : plus grosse qu'une lune
+  cendre: 180,
   graine: 60,
 };
 
@@ -56,130 +54,229 @@ export const G_SPECIFIQUE: Record<string, number> = {
   graine: 6,
 };
 
-export type Orbite =
-  /** Intégrée par Verlet autour du parent. `nu` = anomalie vraie de départ. */
-  | { type: 'kepler'; a: number; e?: number; nu_deg: number; omega_deg?: number; incl_deg?: number }
-  /** Graine : demi-grand axe calculé pour atteindre le périastre à `periastre_s`, départ à l'aphélie. */
-  | {
-      type: 'kepler_periastre';
-      e: number;
-      periastre_s: number;
-      omega_deg?: number;
-      incl_deg?: number;
-    }
-  /** Position fixe par rapport au parent (stations, épaves). */
+// [rails] — EVO-04 §3.4 et §5 : corps sur rails analytiques, réglés sur les rendez-vous du lore.
+export type Rail =
+  | { type: 'centre' }
+  /** Orbite circulaire autour du parent (période déduite de la loi du parent). */
+  | { type: 'cercle'; a: number; phase_deg: number; incl_deg?: number }
+  /** Lune : rayon en multiples du rayon du parent (6 à 9 R, période 4 à 7 min). */
+  | { type: 'lune'; aR: number; phase_deg: number; incl_deg?: number }
+  /** Ellipse képlérienne autour de l'étoile, périastre daté par le lore. */
+  | { type: 'kepler'; e: number; omega_deg: number; incl_deg: number; altitudePeriastre?: number }
   | { type: 'fixe'; r: number; angle_deg: number; y?: number }
-  /** Cinématique : cercle imposé (pas de gravité), avec un éventuel balancement vertical. */
-  | {
-      type: 'cercle';
-      r: number;
-      periode_s: number;
-      phase_deg: number;
-      incl_deg?: number;
-      balancement?: { amplitude: number; periode_s: number };
-    }
-  /** Cinématique : orbite en huit guidée autour de deux corps (la Navette). */
-  | {
-      type: 'huit';
-      autour: readonly [string, string];
-      periode_s: number;
-      marge: number;
-      largeur: number;
-    };
+  | { type: 'cercle_cine'; r: number; periode_s: number; phase_deg: number; incl_deg?: number }
+  /** Corps scénarisés (Navette, Maille, Grésil, Cendre, Bulle, Balise, Rouet). */
+  | { type: 'navette'; marge: number }
+  | { type: 'maille'; aR: number; demiAngle_deg: number }
+  | { type: 'gresil'; aR: number; ecart_deg: number; rampe_s: number }
+  | { type: 'cendre'; a0: number; phase_deg: number }
+  | { type: 'bulle'; altitudeR: number; amplitudeR: number; periode_s: number }
+  | { type: 'balise'; r: number; y: number }
+  | { type: 'coorbital'; de: string; ecart: number };
 
-/**
- * Disposition du système (calibrage M1, révisable en M2 avec le banc de calibration).
- * Planètes et ceinture : orbites quasi circulaires dans le plan XZ, phases réparties.
- */
-export const ORBITES: Record<string, Orbite | null> = {
-  veilleuse: null,
-  cendre: { type: 'kepler', a: 4000, nu_deg: 20 },
-  lisiere: { type: 'kepler', a: 7000, nu_deg: 140 },
-  escarbille: { type: 'kepler', a: 1100, nu_deg: 0, incl_deg: 8 },
-  osier: { type: 'kepler', a: 11000, nu_deg: 250 },
-  bobine: { type: 'kepler', a: 1200, nu_deg: 30 },
-  pelote: { type: 'kepler', a: 1800, nu_deg: 200, incl_deg: -6 },
-  fanal: { type: 'cercle', r: 700, periode_s: 90, phase_deg: 90, incl_deg: 20 },
-  diapason: { type: 'kepler', a: 14500, nu_deg: 10 },
-  harmonique: { type: 'kepler', a: 1000, nu_deg: 120 },
-  navette: {
-    type: 'huit',
-    autour: ['diapason', 'soufflet'],
-    periode_s: 600,
-    marge: 1500,
-    largeur: 1200,
-  },
-  soufflet: { type: 'kepler', a: 18500, nu_deg: 75 },
-  bulle: {
-    type: 'cercle',
-    r: 760,
-    periode_s: 400,
-    phase_deg: 0,
-    balancement: { amplitude: 40, periode_s: 120 },
-  },
-  fuseau: { type: 'kepler', a: 22000, nu_deg: 300 },
-  devidoir: { type: 'kepler', a: 22800, nu_deg: 160, incl_deg: 2 },
-  quenouille: { type: 'kepler', a: 23600, nu_deg: 50, incl_deg: -2 },
-  rouet: { type: 'kepler', a: 24500, nu_deg: 220 },
-  reflux: { type: 'kepler', a: 28000, nu_deg: 120 },
-  remous: { type: 'kepler', a: 900, nu_deg: 0 },
-  ourlet: { type: 'kepler', a: 32500, nu_deg: 330 },
-  maille: { type: 'kepler', a: 1300, nu_deg: 45, incl_deg: 4 },
-  ganse: { type: 'kepler', a: 1800, nu_deg: 225 },
-  frimas: { type: 'kepler', a: 38000, nu_deg: 190 },
-  gresil: { type: 'kepler', a: 1600, nu_deg: 60, incl_deg: 12 },
-  balise: { type: 'fixe', r: 42000, angle_deg: 200, y: 1500 },
-  errante: { type: 'kepler', a: 21500, e: 0.86, nu_deg: 160, omega_deg: 40, incl_deg: 10 },
+export const RAILS: Record<string, Rail> = {
+  veilleuse: { type: 'centre' },
+  cendre: { type: 'cendre', a0: 4000, phase_deg: 20 },
+  lisiere: { type: 'cercle', a: 7000, phase_deg: 140 },
+  escarbille: { type: 'lune', aR: 7, phase_deg: 0, incl_deg: 8 },
+  osier: { type: 'cercle', a: 11000, phase_deg: 250 },
+  bobine: { type: 'lune', aR: 6.5, phase_deg: 30 },
+  pelote: { type: 'lune', aR: 8.5, phase_deg: 200, incl_deg: -6 },
+  fanal: { type: 'cercle_cine', r: 900, periode_s: 120, phase_deg: 90, incl_deg: 20 },
+  diapason: { type: 'cercle', a: 14500, phase_deg: 10 },
+  harmonique: { type: 'lune', aR: 7, phase_deg: 120 },
+  navette: { type: 'navette', marge: 1500 },
+  soufflet: { type: 'cercle', a: 18500, phase_deg: 75 },
+  bulle: { type: 'bulle', altitudeR: 1.3, amplitudeR: 0.12, periode_s: 400 },
+  fuseau: { type: 'cercle', a: 22000, phase_deg: 300 },
+  devidoir: { type: 'cercle', a: 23300, phase_deg: 160, incl_deg: 2 },
+  quenouille: { type: 'cercle', a: 23600, phase_deg: 50, incl_deg: -2 },
+  rouet: { type: 'coorbital', de: 'devidoir', ecart: 1500 },
+  reflux: { type: 'cercle', a: 28000, phase_deg: 120 },
+  remous: { type: 'lune', aR: 6, phase_deg: 0 },
+  ourlet: { type: 'cercle', a: 32500, phase_deg: 330 },
+  maille: { type: 'maille', aR: 7.2, demiAngle_deg: 24 },
+  ganse: { type: 'lune', aR: 9, phase_deg: 225 },
+  frimas: { type: 'cercle', a: 38000, phase_deg: 190 },
+  gresil: { type: 'gresil', aR: 8, ecart_deg: 60, rampe_s: 25 },
+  balise: { type: 'balise', r: 42000, y: 1500 },
+  errante: { type: 'kepler', e: 0.86, omega_deg: 40, incl_deg: 10, altitudePeriastre: 1000 },
   ombrelle: { type: 'fixe', r: 9000, angle_deg: 120 },
   carene: { type: 'fixe', r: 45000, angle_deg: 300, y: -2000 },
   derive: { type: 'fixe', r: 1500, angle_deg: 0, y: 200 },
-  // Le cocon s'ouvre au périastre, entre 19:00 et 21:30 (LORE) : périastre visé à 20:15.
-  graine: { type: 'kepler_periastre', e: 0.6, periastre_s: 1215, omega_deg: 250, incl_deg: 6 },
+  graine: { type: 'kepler', e: 0.6, omega_deg: 250, incl_deg: 6 },
 };
 
-/** Rotation propre visuelle (s par tour) ; absent = pas de rotation en M1. */
-export const ROTATION_PROPRE_S: Record<string, number> = {
-  carene: 240, // le roulis
-  fuseau: 60, // pesanteur centrifuge
-  rouet: 90,
-  pelote: 45, // jour éclair
+/**
+ * Orientation fixe (° autour de +Y) des corps sans rotation propre : Osier est tourné pour que
+ * le réveil au Hamac (lon −98,1°) se fasse au matin, l'étoile à ~35° au-dessus de l'horizon.
+ */
+export const ORIENTATION_DEG: Record<string, number> = {
+  osier: -133,
 };
+
+/** Rotation propre (s par tour, autour de l'axe +Y local). Lisière est réglée sur l'étoile. */
+export const ROTATION_PROPRE_S: Record<string, number> = {
+  pelote: 120,
+  fuseau: 20,
+  rouet: 60,
+};
+
+// [etoile] — R★(t) : gonfle lentement, +8 % à 17:00, +40 % à 20:00, flash à 22:00.
+export const ETOILE = {
+  gonflement17h: 0.08,
+  gonflement20h: 0.4,
+  gonflementFinal: 0.6,
+  t17h: 1020,
+  t20h: 1200,
+} as const;
+
+// [soi] — EVO-04 §3.2 : gravité 1/r limitée à une zone d'influence.
+export const SOI = {
+  pleinR: 10,
+  finR: 15,
+  /** Zone d'influence des structures sans gravité (stations, épaves), en rayons. */
+  structuresR: 8,
+} as const;
+
+// [champs] — champs locaux datés par l'horloge.
+export const CHAMPS = {
+  harmoniqueChant: 2,
+  harmoniqueRepos: 0.5,
+  fanalRayonApesanteur: 120,
+  bobineRayonFil: 6,
+  osierBrise: 2.5,
+} as const;
+
+// [vaisseau]
+export const VAISSEAU = {
+  pousseePrincipale: 14,
+  pousseeLaterale: 7,
+  pousseeBoost: 2,
+  vitesseRotation: 1.4,
+  amortissementRotation: 3,
+  carburant_s: 600,
+  rayonCoque: 3,
+  hauteurPatins: 2.2,
+  vitessePoseMax: 3.5,
+  penteMax_deg: 20,
+  vitesseImpactDegats: 12,
+  vitesseImpactMort: 35,
+  altitudeRecapture: 6,
+  vitesseMaxAssistance: 18,
+  vitesseMinAssistance: 2,
+  rayonEmbarquement: 6,
+} as const;
+
+// [joueur] — EVO-05 §6.3, valeurs de départ du banc.
+export const JOUEUR = {
+  rayonCapsule: 0.35,
+  hauteur: 1.8,
+  marche: 6,
+  course: 10,
+  froude: 0.7,
+  saut: 6,
+  controleAir: 0.2,
+  penteMarche_deg: 35,
+  penteGlisse_deg: 50,
+  marcheAuto: 0.35,
+  collage: 0.3,
+  jetpack: 7,
+  jetpack_s: 12,
+  o2_s: 360,
+  atterrissageDegats: 12,
+  atterrissageMort: 20,
+  rotationVerticale_degs: 90,
+} as const;
+
+// [atmospheres] — hauteur d'échelle (m), épaisseur (R), traînée au sol (1/s), respirable.
+export interface Atmosphere {
+  epaisseurR: number;
+  echelle: number;
+  trainee: number;
+  respirable: boolean;
+  couleur: string;
+  givrante?: boolean;
+}
+export const ATMOSPHERES: Record<string, Atmosphere> = {
+  osier: { epaisseurR: 0.35, echelle: 50, trainee: 0.35, respirable: true, couleur: '#9fc7e8' },
+  lisiere: { epaisseurR: 0.25, echelle: 40, trainee: 0.25, respirable: false, couleur: '#e8a27a' },
+  diapason: { epaisseurR: 0.3, echelle: 45, trainee: 0.3, respirable: false, couleur: '#cdeefa' },
+  soufflet: { epaisseurR: 0.5, echelle: 90, trainee: 0.4, respirable: false, couleur: '#e7b57a' },
+  reflux: { epaisseurR: 0.25, echelle: 40, trainee: 0.25, respirable: false, couleur: '#b8bcc8' },
+  ourlet: { epaisseurR: 0.2, echelle: 35, trainee: 0.2, respirable: false, couleur: '#f2ead8' },
+  frimas: {
+    epaisseurR: 0.45,
+    echelle: 80,
+    trainee: 0.5,
+    respirable: false,
+    couleur: '#bfe0f5',
+    givrante: true,
+  },
+};
+
+// [relief] — EVO-05 : formes procédurales.
+export const RELIEF = {
+  /** Segments par côté de tuile (sommets = segments + 1). */
+  segmentsTuile: 24,
+  /** Erreur géométrique projetée tolérée (px) avant de subdiviser. */
+  tolerancePxPC: 2,
+  tolerancePxMobile: 4,
+  /** Espacement minimal entre sommets au sol (m). */
+  resolutionPC: 0.5,
+  resolutionMobile: 1,
+  /** Budget de génération de tuiles par frame (ms). */
+  budgetMs: 5,
+  /** Plafond de tuiles visibles. */
+  tuilesMaxPC: 400,
+  tuilesMaxMobile: 200,
+  /** Cellules par côté du maillage volumique (surface nets). */
+  cellulesVolume: 56,
+} as const;
+
+// [lieux]
+export const LIEUX = {
+  rayonDecouverte: 14,
+  /** Lieux de la Veilleuse : observés en vol (EVO-05 Q-REL-12). */
+  altitudeObservationEtoile: 1500,
+  angleObservationEtoile_deg: 18,
+} as const;
 
 // [perf]
 export const PERF = {
-  /** Scaling par défaut : 1,5 sur PC, 2 sur mobile et écrans HiDPI. */
   scalingPC: 1.5,
   scalingMobile: 2,
   scalingMax: 2,
-  /** Budget de frame visé (ms) : 60 i/s sur PC, 30 i/s sur mobile. */
   budgetPCms: 1000 / 60,
   budgetMobileMs: 1000 / 30,
-  /** Descente au scaling max si la moyenne dépasse le budget pendant ce temps. */
   degradationApres_s: 3,
-  /** Remontée prudente : moyenne sous ratio·budget pendant ce temps, par pas de `pasRemontee`. */
   remonteeApres_s: 10,
   remonteeRatio: 0.75,
   pasRemontee: 0.25,
-  /** Lissage exponentiel de la durée de frame. */
   lissage: 0.1,
-  /** Frames plus longues ignorées (onglet en arrière-plan, pause du débogueur). */
   frameIgnoreeMs: 250,
 } as const;
 
 // [origin]
 export const ORIGINE_FLOTTANTE = {
-  /** Recentrage quand la cible s'éloigne de l'origine de plus de cette distance (m). */
   seuil: 1000,
 } as const;
 
 // [camera]
 export const CAMERA = {
-  minZ: 0.5,
+  minZ: 0.1,
   maxZ: 400000,
-  distanceInitialeRayons: 6,
-  distanceMinRayons: 1.3,
-  distanceMax: 150000,
-  champ_deg: 60,
-  /** Décalage (rad) de la caméra par rapport à la direction de l’étoile en visant un corps. */
-  decalageJour_rad: 0.6,
+  champ_deg: 70,
+  sensibiliteSouris: 0.0022,
+} as const;
+
+// [input-joystick] — prompt §10.1.
+export const ENTREES = {
+  zoneMorte: 0.08,
+  zoneMorteTorsion: 0.15,
+  zoneMorteExtremite: 0.02,
+  expo: 0.35,
+  cranSlider: 0.05,
+  appuiLong_ms: 400,
+  doubleAppui_ms: 300,
 } as const;

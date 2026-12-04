@@ -1,0 +1,13 @@
+{
+  "name": "NewShip",
+  "short_name": "NewShip",
+  "description": "Exploration spatiale en boucle de 22 minutes, dans le navigateur, hors ligne.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#020306",
+  "theme_color": "#020306",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

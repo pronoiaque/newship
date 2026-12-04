@@ -1,0 +1,652 @@
+import { ATMOSPHERES, CHAMPS, type Atmosphere } from '../../config/valeurs';
+import type { BodyDef } from '../../world/systemDef';
+import { type Vec3, dot, length, normalize, scale, v3 } from '../../physics/vec3';
+import type { Rails } from '../rails';
+import type { Evenements } from '../evenements';
+import { Bruit, hachage } from './bruit';
+import {
+  coque,
+  sdBoite,
+  sdCapsule,
+  sdCylindre,
+  sdEllipsoide,
+  sdSphere,
+  sdTore,
+  smin,
+  soustraction,
+  union,
+  rotX,
+  rotY,
+  gradient,
+} from './sdf';
+
+export type RGB = [number, number, number];
+
+/**
+ * Forme d'un corps (EVO-05) : **source unique** du rendu, des collisions, de la pose des lieux
+ * et des instruments. Coordonnées : repère de surface du corps (tournant), en mètres.
+ */
+export interface Forme {
+  id: string;
+  /** « ecorce » : surface radiale (tuiles) ; « volume » : maillage local (surface nets). */
+  type: 'ecorce' | 'volume' | 'etoile';
+  rayon: number;
+  rayonEnglobant: number;
+  /** Hauteur du sol au-dessus du rayon nominal dans la direction `dir` (écorces). */
+  hauteur?(dir: Vec3, t: number): number;
+  /** Distance signée (m) : < 0 dans la matière. */
+  sdf(p: Vec3, t: number): number;
+  couleur(p: Vec3, n: Vec3, t: number): RGB;
+  /** Champ local (repère du corps) quand il diffère du 1/r radial. */
+  graviteLocale?(p: Vec3, t: number, mu: number): Vec3;
+  /** Océan non portant (Frimas). */
+  fluide?: { rayon: number; viscosite: number; givrant: boolean };
+  /** Clé d'état pour les formes datées (le maillage est refait quand elle change). */
+  version?(t: number): string;
+  /** Cellules par côté pour le maillage volumique. */
+  cellules?: number;
+  atmosphere?: Atmosphere;
+  /** Structures tisserandes : légère émission géométrique. */
+  emission?: RGB;
+}
+
+const hex = (h: string): RGB => [
+  parseInt(h.slice(1, 3), 16) / 255,
+  parseInt(h.slice(3, 5), 16) / 255,
+  parseInt(h.slice(5, 7), 16) / 255,
+];
+const mix = (a: RGB, b: RGB, t: number): RGB => [
+  a[0] + (b[0] - a[0]) * t,
+  a[1] + (b[1] - a[1]) * t,
+  a[2] + (b[2] - a[2]) * t,
+];
+const sat = (x: number): number => Math.min(1, Math.max(0, x));
+const lisse = (x: number): number => {
+  const c = sat(x);
+  return c * c * (3 - 2 * c);
+};
+
+export const dirLatLon = (lat: number, lon: number): Vec3 => {
+  const a = (lat * Math.PI) / 180;
+  const b = (lon * Math.PI) / 180;
+  return { x: Math.cos(a) * Math.cos(b), y: Math.sin(a), z: Math.cos(a) * Math.sin(b) };
+};
+
+type Style =
+  | 'collines'
+  | 'crateres'
+  | 'cristaux'
+  | 'canyons'
+  | 'dunes'
+  | 'plateaux'
+  | 'lisiere'
+  | 'glace'
+  | 'roche'
+  | 'braise'
+  | 'poussiere';
+
+interface ParamsEcorce {
+  amp: number;
+  freq: number;
+  octaves: number;
+  style: Style;
+}
+
+const STYLES: Record<string, ParamsEcorce> = {
+  osier: { amp: 0.07, freq: 2.2, octaves: 7, style: 'collines' },
+  lisiere: { amp: 0.06, freq: 2.5, octaves: 6, style: 'lisiere' },
+  diapason: { amp: 0.06, freq: 3, octaves: 6, style: 'cristaux' },
+  soufflet: { amp: 0.07, freq: 2.4, octaves: 6, style: 'canyons' },
+  reflux: { amp: 0.06, freq: 2.2, octaves: 6, style: 'plateaux' },
+  ourlet: { amp: 0.05, freq: 3, octaves: 6, style: 'dunes' },
+  frimas: { amp: 0.1, freq: 2.5, octaves: 6, style: 'glace' },
+  cendre: { amp: 0.08, freq: 3, octaves: 6, style: 'braise' },
+  escarbille: { amp: 0.1, freq: 3, octaves: 6, style: 'braise' },
+  bobine: { amp: 0.06, freq: 3, octaves: 5, style: 'crateres' },
+  pelote: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
+  harmonique: { amp: 0.06, freq: 3.5, octaves: 6, style: 'cristaux' },
+  remous: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
+  ganse: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
+  gresil: { amp: 0.06, freq: 3, octaves: 6, style: 'glace' },
+  errante: { amp: 0.15, freq: 2.5, octaves: 5, style: 'roche' },
+  devidoir: { amp: 0.2, freq: 2, octaves: 5, style: 'roche' },
+  quenouille: { amp: 0.2, freq: 2, octaves: 5, style: 'poussiere' },
+  derive: { amp: 0.18, freq: 2.2, octaves: 5, style: 'roche' },
+};
+
+interface Spot {
+  dir: Vec3;
+  h: number;
+  ang: number;
+}
+
+/** Écorce : sphère + relief h(dir) ; terrasses aplanies sous les lieux et la rampe d'envol. */
+export class Ecorce implements Forme {
+  readonly type = 'ecorce' as const;
+  readonly rayonEnglobant: number;
+  private readonly bruit: Bruit;
+  private readonly amp: number;
+  private readonly spots: Spot[] = [];
+  private readonly pal: RGB[];
+  fluide?: Forme['fluide'];
+  atmosphere?: Atmosphere;
+  graviteLocale?: Forme['graviteLocale'];
+  private extraSdf?: (p: Vec3, t: number) => number;
+
+  constructor(
+    readonly id: string,
+    readonly rayon: number,
+    private readonly p: ParamsEcorce,
+    palette: string[],
+    spots: Vec3[],
+    private readonly ev?: Evenements,
+  ) {
+    this.bruit = new Bruit(hachage(id));
+    this.amp = p.amp * rayon;
+    this.rayonEnglobant = rayon + this.amp * 1.6 + 2;
+    this.pal = palette.map(hex);
+    while (this.pal.length < 3) this.pal.push(mix(this.pal[this.pal.length - 1]!, [1, 1, 1], 0.35));
+    const ang = Math.min(0.5, 28 / rayon);
+    for (const d of spots)
+      this.spots.push({ dir: normalize(d), h: this.brute(normalize(d), 0), ang });
+    this.atmosphere = ATMOSPHERES[id];
+    if (p.style === 'glace' && id === 'frimas')
+      this.fluide = { rayon, viscosite: 1.4, givrant: true };
+  }
+
+  /** Ajoute de la matière au champ (fils de Bobine…), présente à la fois au rendu et au contact. */
+  ajouter(sdf: (p: Vec3, t: number) => number, englobant: number): void {
+    this.extraSdf = sdf;
+    (this as { rayonEnglobant: number }).rayonEnglobant = Math.max(this.rayonEnglobant, englobant);
+  }
+
+  /** Relief brut, sans les terrasses. */
+  brute(d: Vec3, t: number): number {
+    const B = this.bruit;
+    const f = this.p.freq;
+    const A = this.amp;
+    const wx = B.n3(d.x * f + 11.3, d.y * f, d.z * f) * 0.35;
+    const wy = B.n3(d.x * f, d.y * f + 7.1, d.z * f) * 0.35;
+    const x = d.x * f + wx;
+    const y = d.y * f + wy;
+    const z = d.z * f;
+    const base = B.fbm(x, y, z, this.p.octaves);
+    switch (this.p.style) {
+      case 'collines': {
+        // Collines d'argile en terrasses + vallées.
+        const h = base * A;
+        const palier = A * 0.18;
+        const ter =
+          Math.floor(h / palier) * palier +
+          lisse((((h % palier) + palier) % palier) / palier) * palier;
+        return h * 0.4 + ter * 0.6;
+      }
+      case 'crateres':
+      case 'braise': {
+        let h = base * A * 0.7;
+        const w = B.worley(d.x * 4, d.y * 4, d.z * 4);
+        const rc = 0.32 + 0.12 * w.id;
+        if (w.d < rc) h -= A * 0.9 * (1 - (w.d / rc) ** 2);
+        else if (w.d < rc * 1.35) h += A * 0.25 * Math.sin(((w.d - rc) / (rc * 0.35)) * Math.PI);
+        if (this.p.style === 'braise') h += B.cretes(x * 2, y * 2, z * 2, 4) * A * 0.4;
+        return h;
+      }
+      case 'cristaux':
+        return (base * 0.4 + B.cretes(x, y, z, 5) * 1.1 - 0.3) * A;
+      case 'canyons': {
+        const c = B.cretes(x * 0.8, y * 0.8, z * 0.8, 5);
+        return (base * 0.6 - c * c * 1.2 + 0.3) * A;
+      }
+      case 'dunes':
+        return (base * 0.4 + 0.3 * Math.sin((d.x * 9 + base * 3) * 3)) * A;
+      case 'plateaux': {
+        const h = base * A;
+        return Math.max(Math.min(h, A * 0.25), -A * 0.3) + h * 0.15;
+      }
+      case 'lisiere': {
+        // Face vitrifiée lisse (+X, vers l'étoile) ; face gelée accidentée.
+        const face = lisse((d.x + 0.2) / 0.4);
+        return (
+          (base * (0.35 * face + 1 * (1 - face)) + B.cretes(x, y, z, 4) * 0.5 * (1 - face)) * A
+        );
+      }
+      case 'glace': {
+        if (this.id !== 'frimas') return (base * 0.8 + B.cretes(x, y, z, 4) * 0.3) * A;
+        // Fond marin + îles flottantes (qui coulent) + banquise polaire solide.
+        let h = (base * 0.9 - 0.35) * A;
+        if (h > 0) h *= this.ev ? 0.15 + 0.85 * this.ev.ilesFrimas(t) : 1;
+        const pole = lisse((Math.abs(d.y) - 0.86) / 0.06);
+        return Math.max(h, pole * A * 0.08 + (1 - pole) * h);
+      }
+      case 'poussiere':
+        return (base * 0.8 + B.n3(x * 4, y * 4, z * 4) * 0.2) * A;
+      case 'roche':
+      default:
+        return (base + B.cretes(x * 1.5, y * 1.5, z * 1.5, 3) * 0.3) * A;
+    }
+  }
+
+  hauteur(d: Vec3, t: number): number {
+    let h = this.brute(d, t);
+    for (const s of this.spots) {
+      const c = dot(d, s.dir);
+      if (c < 0.8) continue;
+      const ang = Math.acos(Math.min(1, c));
+      if (ang >= s.ang) continue;
+      const w = lisse((1 - ang / s.ang) * 1.6);
+      h = h + (s.h - h) * w;
+    }
+    return h;
+  }
+
+  sdf(p: Vec3, t: number): number {
+    const r = length(p);
+    const d = r > 1e-6 ? scale(p, 1 / r) : v3(0, 1, 0);
+    const s = (r - (this.rayon + this.hauteur(d, t))) * 0.85;
+    return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
+  }
+
+  couleur(p: Vec3, n: Vec3, t: number): RGB {
+    const r = length(p);
+    const d = scale(p, 1 / Math.max(r, 1e-6));
+    const h = (r - this.rayon) / Math.max(this.amp, 1);
+    const pente = 1 - sat(dot(n, d));
+    const [c0, c1, c2] = this.pal as [RGB, RGB, RGB];
+    let c = h < 0 ? mix(c0, c1, sat(h + 1) * 0.5) : mix(mix(c0, c1, 0.5), c2, sat(h));
+    if (this.p.style === 'glace' && this.id === 'frimas' && Math.abs(d.y) > 0.86)
+      c = mix(c, [0.93, 0.97, 1], 0.7);
+    if (this.p.style === 'lisiere') c = mix(c, c2, lisse((d.x + 0.2) / 0.4) * 0.5);
+    const grain = this.bruit.n3(p.x * 0.08, p.y * 0.08, p.z * 0.08) * 0.08;
+    c = mix(c, [c[0] * 0.55, c[1] * 0.5, c[2] * 0.5], sat(pente * 2.2));
+    void t;
+    return [sat(c[0] + grain), sat(c[1] + grain), sat(c[2] + grain)];
+  }
+}
+
+/** Volume : forme quelconque (structures, corps non sphériques), maillée par surface nets. */
+export class Volume implements Forme {
+  readonly type = 'volume' as const;
+  private readonly pal: RGB[];
+  graviteLocale?: Forme['graviteLocale'];
+  version?: Forme['version'];
+  emission?: RGB;
+
+  constructor(
+    readonly id: string,
+    readonly rayon: number,
+    readonly rayonEnglobant: number,
+    private readonly champ: (p: Vec3, t: number) => number,
+    palette: string[],
+    readonly cellules?: number,
+  ) {
+    this.pal = palette.map(hex);
+    while (this.pal.length < 2) this.pal.push(mix(this.pal[0]!, [1, 1, 1], 0.4));
+  }
+
+  sdf(p: Vec3, t: number): number {
+    return this.champ(p, t);
+  }
+
+  couleur(p: Vec3, n: Vec3): RGB {
+    const k = sat(0.5 + 0.5 * n.y);
+    const [a, b] = this.pal as [RGB, RGB];
+    const bande = Math.sin(p.y * 0.4) * 0.5 + 0.5;
+    return mix(mix(a, b, k * 0.6), b, bande * 0.15);
+  }
+}
+
+/** L'étoile : une sphère dont le rayon suit R★(t). On ne s'y pose pas. */
+export class FormeEtoile implements Forme {
+  readonly type = 'etoile' as const;
+  constructor(
+    readonly id: string,
+    readonly rayon: number,
+    private readonly rails: Rails,
+  ) {}
+  get rayonEnglobant(): number {
+    return this.rayon * 1.7;
+  }
+  sdf(p: Vec3, t: number): number {
+    return sdSphere(p, this.rails.rayon(this.id, t));
+  }
+  couleur(): RGB {
+    return [1, 0.7, 0.45];
+  }
+}
+
+/** Fabrique et met en cache les formes des 30 corps. */
+export class Formes {
+  private readonly m = new Map<string, Forme>();
+
+  constructor(
+    defs: readonly BodyDef[],
+    private readonly rails: Rails,
+    private readonly ev: Evenements,
+    lieuxParCorps: ReadonlyMap<string, Vec3[]>,
+  ) {
+    for (const d of defs) this.m.set(d.id, this.fabriquer(d, lieuxParCorps.get(d.id) ?? []));
+  }
+
+  get(id: string): Forme | undefined {
+    return this.m.get(id);
+  }
+
+  tous(): Forme[] {
+    return [...this.m.values()];
+  }
+
+  /** Normale de la surface en un point (gradient de la forme). */
+  normale(id: string, p: Vec3, t: number): Vec3 {
+    const f = this.m.get(id)!;
+    return gradient((q) => f.sdf(q, t), p, 0.1);
+  }
+
+  /** Projette une direction sur la surface (point de pose d'un lieu, d'un décor). */
+  poser(id: string, dir: Vec3, t: number): Vec3 {
+    const f = this.m.get(id)!;
+    const d = normalize(dir);
+    if (f.hauteur) return scale(d, f.rayon + f.hauteur(d, t));
+    // Lancer de rayon depuis l'extérieur (sphere tracing) ; si la direction passe par un trou
+    // ou un axe vide, on essaie des directions voisines (déterministes).
+    const essais = [
+      d,
+      normalize({ x: d.x + 0.2, y: d.y, z: d.z }),
+      normalize({ x: d.x, y: d.y + 0.2, z: d.z }),
+      normalize({ x: d.x, y: d.y, z: d.z + 0.2 }),
+      normalize({ x: d.x - 0.3, y: d.y - 0.3, z: d.z }),
+    ];
+    // À défaut de toucher, on garde le point le plus proche de la matière (bord d'un trou : une entrée).
+    let meilleur = { s: Infinity, p: scale(d, f.rayon) };
+    for (const dd of essais) {
+      let r = f.rayonEnglobant * 1.05;
+      for (let i = 0; i < 1500 && r > 0; i++) {
+        const p = scale(dd, r);
+        const s = f.sdf(p, t);
+        if (s < 0.05) return p;
+        if (s < meilleur.s) meilleur = { s, p };
+        r -= Math.max(s * 0.6, 0.05);
+      }
+    }
+    return meilleur.p;
+  }
+
+  private fabriquer(d: BodyDef, spots: Vec3[]): Forme {
+    const R = d.rayon;
+    const ev = this.ev;
+    switch (d.id) {
+      case 'veilleuse':
+        return new FormeEtoile(d.id, R, this.rails);
+      case 'fuseau': {
+        // Fuseau creux, ouvert aux pôles ; on marche dedans (pesanteur centrifuge).
+        const L = R * 2.6;
+        const e = 6;
+        const v = new Volume(
+          d.id,
+          R,
+          L * 1.05,
+          (p) => {
+            const ext = sdEllipsoide(p, { x: R, y: L, z: R });
+            const sh = coque(ext + e / 2, e);
+            const trous = sdCylindre(p, R * 0.22, L * 1.2);
+            return soustraction(sh, trous);
+          },
+          d.palette,
+          64,
+        );
+        const w = (2 * Math.PI) / (d.rotation_s ?? 20);
+        v.graviteLocale = (p, _t, mu) => {
+          const rax = Math.hypot(p.x, p.z);
+          const dedans = rax < R - e && Math.abs(p.y) < L * 0.9;
+          if (dedans) return { x: p.x * w * w, y: 0, z: p.z * w * w };
+          const r = Math.max(length(p), 1);
+          return scale(p, -mu / (r * r));
+        };
+        return v;
+      }
+      case 'rouet':
+        return new Volume(
+          d.id,
+          R,
+          R * 1.05,
+          (p) => {
+            let s = sdTore(p, R * 0.82, R * 0.12);
+            s = union(s, sdSphere(p, R * 0.18));
+            for (let i = 0; i < 6; i++) {
+              const a = (i / 6) * Math.PI * 2;
+              s = smin(
+                s,
+                sdCapsule(
+                  p,
+                  v3(),
+                  { x: Math.cos(a) * R * 0.82, y: 0, z: Math.sin(a) * R * 0.82 },
+                  R * 0.045,
+                ),
+                4,
+              );
+            }
+            return s;
+          },
+          d.palette,
+          64,
+        );
+      case 'maille': {
+        const B = new Bruit(hachage('maille'));
+        const v = new Volume(
+          d.id,
+          R,
+          R * 1.05,
+          (p, t) => {
+            const r = length(p);
+            const dir = scale(p, 1 / Math.max(r, 1e-6));
+            let s = coque(r - R * 0.9, 7);
+            const w = B.worley(dir.x * 4.5, dir.y * 4.5, dir.z * 4.5);
+            s = soustraction(s, (0.28 - w.d) * R * 0.15);
+            // Le sas (grande porte) ne s'ouvre que dans l'ombre de l'anneau.
+            if (ev.mailleEclipsee(t))
+              s = soustraction(s, sdCylindre(rotX(p, Math.PI / 2), R * 0.2, R * 1.2));
+            return s;
+          },
+          d.palette,
+          60,
+        );
+        v.version = (t) => (ev.mailleEclipsee(t) ? 'ouvert' : 'ferme');
+        v.emission = [0.05, 0.07, 0.09];
+        return v;
+      }
+      case 'navette': {
+        const v = new Volume(
+          d.id,
+          R,
+          R * 1.05,
+          (p) => {
+            const ext = sdEllipsoide(p, { x: R * 0.35, y: R * 0.28, z: R });
+            const interieur = sdEllipsoide(p, { x: R * 0.35 - 7, y: R * 0.28 - 7, z: R - 7 });
+            const porte = sdBoite({ x: p.x, y: p.y + R * 0.2, z: p.z }, { x: 6, y: 8, z: 10 });
+            return soustraction(soustraction(ext, interieur), porte);
+          },
+          d.palette,
+          60,
+        );
+        v.emission = [0.06, 0.06, 0.05];
+        return v;
+      }
+      case 'bulle':
+        return new Volume(
+          d.id,
+          R,
+          R * 1.1,
+          (p) => {
+            const ballon = coque(sdSphere({ x: p.x, y: p.y - R * 0.15, z: p.z }, R * 0.8), 4);
+            const nacelle = sdBoite(
+              { x: p.x, y: p.y + R * 0.85, z: p.z },
+              { x: 14, y: 6, z: 10 },
+              1.5,
+            );
+            const cordes = Math.min(
+              sdCapsule(p, { x: 10, y: -R * 0.8, z: 0 }, { x: R * 0.4, y: -R * 0.3, z: 0 }, 1.2),
+              sdCapsule(p, { x: -10, y: -R * 0.8, z: 0 }, { x: -R * 0.4, y: -R * 0.3, z: 0 }, 1.2),
+            );
+            return union(union(ballon, nacelle), cordes);
+          },
+          d.palette,
+          60,
+        );
+      case 'fanal':
+        return new Volume(
+          d.id,
+          R,
+          R * 1.2,
+          (p) => {
+            const cage = coque(sdCylindre(p, R * 0.8, R * 0.9), 3);
+            const anneaux = Math.min(
+              sdTore({ x: p.x, y: p.y - R * 0.5, z: p.z }, R * 0.85, 2),
+              sdTore({ x: p.x, y: p.y + R * 0.5, z: p.z }, R * 0.85, 2),
+            );
+            const ouverture = sdBoite(p, { x: R * 2, y: R * 0.35, z: R * 0.3 });
+            return union(soustraction(cage, ouverture), anneaux);
+          },
+          d.palette,
+          56,
+        );
+      case 'balise': {
+        const v = new Volume(
+          d.id,
+          R,
+          R * 1.05,
+          (p) => {
+            let s = sdTore(p, R * 0.8, R * 0.09);
+            s = union(s, sdSphere(p, R * 0.22));
+            for (let i = 0; i < 3; i++) {
+              const a = (i / 3) * Math.PI * 2;
+              s = union(
+                s,
+                sdCapsule(
+                  p,
+                  v3(),
+                  { x: Math.cos(a) * R * 0.8, y: 0, z: Math.sin(a) * R * 0.8 },
+                  R * 0.05,
+                ),
+              );
+            }
+            return s;
+          },
+          d.palette,
+          60,
+        );
+        v.emission = [0.05, 0.06, 0.08];
+        return v;
+      }
+      case 'ombrelle': {
+        const v = new Volume(
+          d.id,
+          R,
+          R * 1.35,
+          (p) => {
+            const toile = coque(sdSphere({ x: p.x, y: p.y + R * 1.2, z: p.z }, R * 1.6), 4);
+            const coupe = sdBoite(
+              { x: p.x, y: p.y + R * 1.2, z: p.z },
+              { x: R * 2, y: R * 1.25, z: R * 2 },
+            );
+            const mat = sdCapsule(p, { x: 0, y: -R * 0.9, z: 0 }, { x: 0, y: R * 0.35, z: 0 }, 5);
+            const nacelle = sdBoite(
+              { x: p.x, y: p.y + R * 0.9, z: p.z },
+              { x: 18, y: 8, z: 18 },
+              2,
+            );
+            return union(union(soustraction(toile, coupe), mat), nacelle);
+          },
+          d.palette,
+          60,
+        );
+        v.emission = [0.03, 0.03, 0.05];
+        return v;
+      }
+      case 'carene': {
+        // Épave : coque creuse percée, côtes ; pesanteur artificielle vers −Y local (elle bascule).
+        const v = new Volume(
+          d.id,
+          R,
+          R * 0.75,
+          (p) => {
+            const ext = sdEllipsoide(p, { x: R * 0.28, y: R * 0.16, z: R * 0.7 });
+            const int = sdEllipsoide(p, { x: R * 0.28 - 16, y: R * 0.16 - 16, z: R * 0.7 - 16 });
+            let s = soustraction(ext, int);
+            s = soustraction(
+              s,
+              sdBoite({ x: p.x, y: p.y, z: p.z - R * 0.5 }, { x: R, y: R * 0.08, z: R * 0.12 }),
+            );
+            s = soustraction(
+              s,
+              sdBoite(
+                { x: p.x - R * 0.25, y: p.y, z: p.z + R * 0.1 },
+                { x: R * 0.1, y: R * 0.07, z: R * 0.12 },
+              ),
+            );
+            const plancher = sdBoite(
+              { x: p.x, y: p.y + R * 0.05, z: p.z },
+              { x: R * 0.24, y: 4, z: R * 0.62 },
+            );
+            return union(s, plancher);
+          },
+          d.palette,
+          96,
+        );
+        v.graviteLocale = (p) => {
+          const dedans = sdEllipsoide(p, { x: R * 0.3, y: R * 0.18, z: R * 0.72 }) < 0;
+          return dedans ? { x: 0, y: -4, z: 0 } : v3();
+        };
+        return v;
+      }
+      case 'graine': {
+        const v = new Volume(
+          d.id,
+          R,
+          R * 1.1,
+          (p, t) => {
+            let s = coque(sdSphere(p, R * 0.92), 7);
+            if (ev.coconOuvert(t))
+              s = soustraction(s, sdCylindre(rotX(p, Math.PI / 2), R * 0.3, R * 1.2));
+            const B = Math.sin(p.x * 0.3) * Math.sin(p.y * 0.3) * Math.sin(p.z * 0.3) * 2;
+            const coeur = sdSphere(p, 7);
+            const sol = sdBoite(
+              { x: p.x, y: p.y + R * 0.55, z: p.z },
+              { x: R * 0.5, y: 3, z: R * 0.5 },
+              1,
+            );
+            return union(union(s + B, coeur), sol);
+          },
+          ['#140c24', '#5b3c9a'],
+          64,
+        );
+        v.version = (t) => (ev.coconOuvert(t) ? 'ouvert' : 'ferme');
+        v.emission = [0.12, 0.06, 0.22];
+        return v;
+      }
+      default: {
+        const st = STYLES[d.id] ?? { amp: 0.08, freq: 2.5, octaves: 6, style: 'roche' as Style };
+        const e = new Ecorce(d.id, R, st, d.palette, spots, ev);
+        if (d.id === 'bobine') {
+          // Fils enroulés autour du noyau : matière (rendu + contact) et gravité filaire.
+          const fils = [0, 1, 2, 3, 4].map((i) => ({ incl: 0.35 + i * 0.55, rot: i * 1.2 }));
+          const rf = R * 1.45;
+          const sdFils = (p: Vec3): number => {
+            let s = Infinity;
+            for (const f of fils) s = Math.min(s, sdTore(rotX(rotY(p, f.rot), f.incl), rf, 2.5));
+            return s;
+          };
+          e.ajouter((p) => sdFils(p), rf + 4);
+          e.graviteLocale = (p, _t, mu) => {
+            const df = sdFils(p);
+            const r = Math.max(length(p), 1);
+            if (df < CHAMPS.bobineRayonFil) {
+              const n = gradient(sdFils, p, 0.1);
+              return scale(n, -mu / R);
+            }
+            return scale(p, -mu / (r * r));
+          };
+        }
+        return e;
+      }
+    }
+  }
+}

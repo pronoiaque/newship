@@ -1,0 +1,277 @@
+import { ATMOSPHERES, JOUEUR } from '../config/valeurs';
+import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
+import type { Monde } from '../monde/monde';
+import { gradient } from '../monde/forme/sdf';
+import { type EtatMobile, changerDominant, graviteLocale } from './repere';
+import { qIdentite } from '../physics/quat';
+
+export interface CommandesJoueur {
+  /** Déplacement voulu : x droite, y avant, dans [-1, 1]. */
+  deplacement: { x: number; y: number };
+  courir: boolean;
+  sauter: boolean;
+  /** Jetpack : x droite, y haut, z avant. */
+  jetpack: Vec3;
+  /** Variation de cap (rad) et de site (rad) ce pas-ci. */
+  lacet: number;
+  site: number;
+}
+
+export const commandesJoueurNeutres = (): CommandesJoueur => ({
+  deplacement: { x: 0, y: 0 },
+  courir: false,
+  sauter: false,
+  jetpack: v3(),
+  lacet: 0,
+  site: 0,
+});
+
+const DEG = Math.PI / 180;
+
+/** Fait tourner v autour de l'axe unitaire `axe` (Rodrigues). */
+function tourner(v: Vec3, axe: Vec3, a: number): Vec3 {
+  const c = Math.cos(a);
+  const s = Math.sin(a);
+  return add(add(scale(v, c), scale(cross(axe, v), s)), scale(axe, dot(axe, v) * (1 - c)));
+}
+
+/** Projette v sur le plan de normale n. */
+const plan = (v: Vec3, n: Vec3): Vec3 => sub(v, scale(n, dot(v, n)));
+
+/**
+ * Le joueur en scaphandre (EVO-05 §6) : capsule (r 0,35 m, h 1,8 m), collide-and-slide contre la
+ * forme SDF du corps (la même que celle du rendu), verticale = −gravité ramenée par slerp, pentes
+ * marchables / glissantes / trop raides, vitesse plafonnée par le nombre de Froude.
+ */
+export class Joueur {
+  etat: EtatMobile;
+  /** Verticale du corps du joueur (repère local du corps). */
+  haut: Vec3;
+  /** Direction du regard horizontal (perpendiculaire à `haut`). */
+  cap: Vec3;
+  /** Site du regard (rad, + vers le haut). */
+  site = 0;
+  auSol = false;
+  glisse = false;
+  normaleSol: Vec3 = v3(0, 1, 0);
+  o2: number = JOUEUR.o2_s;
+  jetpack: number = JOUEUR.jetpack_s;
+  /** 0 = indemne, 1 = mort. */
+  blessure = 0;
+  mort: string | null = null;
+  dansFluide = false;
+  givre = 0;
+  gravite: Vec3 = v3();
+  /** Dernière vitesse d'atterrissage (pour l'interface). */
+  dernierAtterrissage = 0;
+
+  constructor(
+    private readonly monde: Monde,
+    corps: string,
+    p: Vec3,
+  ) {
+    this.etat = { corps, p, v: v3(), q: qIdentite() };
+    this.haut = normalize(p);
+    this.cap = normalize(plan({ x: 0, y: 0, z: 1 }, this.haut));
+    if (length(this.cap) < 0.5 || Number.isNaN(this.cap.x))
+      this.cap = normalize(plan({ x: 1, y: 0, z: 0 }, this.haut));
+  }
+
+  droite(): Vec3 {
+    return normalize(cross(this.haut, this.cap));
+  }
+
+  /** Direction du regard (cap incliné du site). */
+  regard(): Vec3 {
+    return normalize(
+      add(scale(this.cap, Math.cos(this.site)), scale(this.haut, Math.sin(this.site))),
+    );
+  }
+
+  /** Œil : 1,65 m au-dessus des pieds. */
+  oeil(): Vec3 {
+    return add(this.etat.p, scale(this.haut, JOUEUR.hauteur - 0.15));
+  }
+
+  pas(dt: number, t: number, c: CommandesJoueur): void {
+    if (this.mort) return;
+    const m = this.monde;
+    const e = this.etat;
+    if (changerDominant(m, e, t)) {
+      // La verticale est réexprimée dans le nouveau repère : on repart de la radiale.
+      this.haut = normalize(e.p);
+      this.cap = normalize(plan(this.cap, this.haut));
+    }
+    const forme = m.formes.get(e.corps);
+    const g = graviteLocale(m, e, t);
+    this.gravite = g;
+    const lg = length(g);
+
+    // --- Verticale : slerp vers −g (en apesanteur, elle reste où elle est) ---
+    if (lg > 0.05) {
+      const cible = scale(g, -1 / lg);
+      const ang = Math.acos(Math.min(1, Math.max(-1, dot(this.haut, cible))));
+      if (ang > 1e-4) {
+        const axe = cross(this.haut, cible);
+        const la = length(axe);
+        const pasMax = JOUEUR.rotationVerticale_degs * DEG * dt * (this.auSol ? 4 : 1);
+        if (la > 1e-6) {
+          const a = Math.min(ang, pasMax);
+          this.haut = normalize(tourner(this.haut, scale(axe, 1 / la), a));
+          this.cap = tourner(this.cap, scale(axe, 1 / la), a);
+        }
+      }
+    }
+    // Regard (lacet autour de la verticale, site borné).
+    this.cap = normalize(plan(tourner(this.cap, this.haut, -c.lacet), this.haut));
+    this.site = Math.max(-1.5, Math.min(1.5, this.site + c.site));
+
+    // --- Vitesse voulue ---
+    const R = forme?.rayon ?? 100;
+    const froude = JOUEUR.froude * Math.sqrt(Math.max(lg, 0.1) * R);
+    const vMax = Math.min(c.courir ? JOUEUR.course : JOUEUR.marche, froude);
+    const dirVoulue = add(scale(this.cap, c.deplacement.y), scale(this.droite(), c.deplacement.x));
+    const nv = Math.min(1, length(dirVoulue));
+    const voulue = nv > 0 ? scale(normalize(dirVoulue), nv * vMax) : v3();
+
+    // --- Jetpack ---
+    const jp = add(
+      add(scale(this.droite(), c.jetpack.x), scale(this.haut, c.jetpack.y)),
+      scale(this.cap, c.jetpack.z),
+    );
+    const jpOn = length(jp) > 0.05 && this.jetpack > 0;
+    if (jpOn) this.jetpack = Math.max(0, this.jetpack - dt * Math.min(1, length(jp)));
+    else if (this.auSol) this.jetpack = Math.min(JOUEUR.jetpack_s, this.jetpack + dt * 2);
+
+    let v = e.v;
+    if (this.auSol && !this.glisse) {
+      // Au sol : la vitesse tangente tend vers la vitesse voulue (dans le plan du sol).
+      const n = this.normaleSol;
+      const vt = plan(v, n);
+      const cibleSol = plan(voulue, n);
+      const k = Math.min(1, 12 * dt);
+      v = add(vt, scale(sub(cibleSol, vt), k));
+      if (c.sauter) {
+        v = add(v, scale(this.haut, JOUEUR.saut));
+        this.auSol = false;
+      }
+    } else {
+      v = add(v, scale(g, dt));
+      // Contrôle en l'air réduit (20 %).
+      const vt = plan(v, this.haut);
+      const k = Math.min(1, 12 * dt * JOUEUR.controleAir);
+      if (nv > 0) v = add(v, scale(sub(plan(voulue, this.haut), vt), k));
+      if (this.glisse) v = add(v, scale(plan(g, this.normaleSol), dt * 0.5));
+    }
+    if (jpOn) v = add(v, scale(normalize(jp), JOUEUR.jetpack * dt * Math.min(1, length(jp))));
+
+    // --- Atmosphère et fluide (océan de Frimas : non portant, freine et givre) ---
+    const atm = ATMOSPHERES[e.corps];
+    const rp = length(e.p);
+    this.dansFluide = !!forme?.fluide && rp < forme.fluide.rayon && forme.sdf(e.p, t) > 0;
+    if (this.dansFluide && forme?.fluide) {
+      v = scale(v, Math.exp(-forme.fluide.viscosite * dt));
+      v = add(v, scale(g, -0.85 * dt));
+      if (forme.fluide.givrant) this.givre = Math.min(1, this.givre + dt / 60);
+    } else this.givre = Math.max(0, this.givre - dt / 30);
+    const respirable =
+      !!atm?.respirable && forme !== undefined && forme.sdf(e.p, t) < atm.epaisseurR * forme.rayon;
+    this.o2 = respirable ? Math.min(JOUEUR.o2_s, this.o2 + dt * 30) : Math.max(0, this.o2 - dt);
+    if (this.o2 <= 0) this.mort = 'asphyxie';
+    if (this.givre >= 1) this.mort = 'givre';
+
+    // --- Collide-and-slide (sous-pas : jamais plus d'un demi-rayon par itération) ---
+    const avantSol = this.auSol;
+    const vAvant = v;
+    const n = Math.max(1, Math.min(24, Math.ceil((length(v) * dt) / (JOUEUR.rayonCapsule * 0.5))));
+    const h = dt / n;
+    let p = e.p;
+    let contactSol: Vec3 | null = null;
+    let impact = 0;
+    for (let i = 0; i < n && forme; i++) {
+      p = add(p, scale(v, h));
+      for (let it = 0; it < 4; it++) {
+        let pousse = false;
+        // Deux sphères : pieds et tête de la capsule.
+        for (const hauteur of [JOUEUR.rayonCapsule, JOUEUR.hauteur - JOUEUR.rayonCapsule]) {
+          const centre = add(p, scale(this.haut, hauteur));
+          const d = forme.sdf(centre, t) - JOUEUR.rayonCapsule;
+          if (d >= 0) continue;
+          const nn = gradient((q) => forme.sdf(q, t), centre, 0.05);
+          p = add(p, scale(nn, -d + 1e-4));
+          const vn = dot(v, nn);
+          if (vn < 0) {
+            impact = Math.max(impact, -vn);
+            v = sub(v, scale(nn, vn));
+          }
+          if (
+            hauteur === JOUEUR.rayonCapsule &&
+            dot(nn, this.haut) > Math.cos(JOUEUR.penteGlisse_deg * DEG)
+          )
+            contactSol = nn;
+          pousse = true;
+        }
+        if (!pousse) break;
+      }
+    }
+
+    // --- Sol : détection, collage, pentes ---
+    if (forme) {
+      const pieds = add(p, scale(this.haut, JOUEUR.rayonCapsule));
+      const d = forme.sdf(pieds, t) - JOUEUR.rayonCapsule;
+      const montee = dot(v, this.haut);
+      if (!contactSol && d < JOUEUR.collage && avantSol && montee < 1) {
+        const nn = gradient((q) => forme.sdf(q, t), pieds, 0.05);
+        if (dot(nn, this.haut) > Math.cos(JOUEUR.penteGlisse_deg * DEG)) {
+          p = sub(p, scale(nn, Math.max(0, d)));
+          contactSol = nn;
+        }
+      }
+    }
+    if (contactSol) {
+      const pente = Math.acos(Math.min(1, dot(contactSol, this.haut))) / DEG;
+      this.normaleSol = contactSol;
+      this.glisse = pente > JOUEUR.penteMarche_deg;
+      if (!avantSol) {
+        // Atterrissage : dégâts au-delà de 12 m/s, mort au-delà de 20 m/s.
+        const vImpact = Math.max(impact, -dot(vAvant, contactSol));
+        this.dernierAtterrissage = vImpact;
+        if (vImpact > JOUEUR.atterrissageMort) this.mort = 'chute';
+        else if (vImpact > JOUEUR.atterrissageDegats)
+          this.blessure = Math.min(
+            1,
+            this.blessure +
+              (vImpact - JOUEUR.atterrissageDegats) /
+                (JOUEUR.atterrissageMort - JOUEUR.atterrissageDegats),
+          );
+        if (this.blessure >= 1) this.mort = 'chute';
+      }
+      this.auSol = true;
+    } else {
+      this.auSol = false;
+      this.glisse = false;
+    }
+    e.p = p;
+    e.v = v;
+  }
+
+  /** Téléporte le joueur sur la surface du corps, dans la direction `dir` (local). */
+  poserSur(corps: string, point: Vec3): void {
+    this.etat.corps = corps;
+    this.etat.p = point;
+    this.etat.v = v3();
+    this.haut = normalize(point);
+    const c = plan({ x: 0, y: 1, z: 0 }, this.haut);
+    this.cap = length(c) > 0.1 ? normalize(c) : normalize(plan({ x: 1, y: 0, z: 0 }, this.haut));
+    this.auSol = true;
+    this.site = 0;
+  }
+
+  reinitialiser(): void {
+    this.o2 = JOUEUR.o2_s;
+    this.jetpack = JOUEUR.jetpack_s;
+    this.blessure = 0;
+    this.mort = null;
+    this.givre = 0;
+  }
+}

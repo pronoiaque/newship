@@ -32,7 +32,17 @@ de compétences : **seulement du savoir**.
 
 ## 🎮 À quoi ça ressemble
 
-> 📸 *Captures réelles du jalon M1 : le système orbital en mouvement, rendu par Babylon.js.*
+> 📸 *Captures réelles du jeu (M2–M6), en Chrome sans GPU : le panneau de debug est visible en haut à gauche.*
+
+| 🛸 Le cockpit de la Nasse, posée près du Hamac | 🧶 Le tore de Rouet, dans la ceinture |
+|---|---|
+| ![Cockpit](docs/img/m2_cockpit.png) | ![Rouet](docs/img/m2_rouet.png) |
+
+| 🗺️ La carte et les rendez-vous de la boucle | 📖 Le journal, après la visite de La Hune |
+|---|---|
+| ![Carte](docs/img/m2_carte.png) | ![Journal](docs/img/m2_journal.png) |
+
+> 📸 *Captures du jalon M1 : le système orbital en mouvement, rendu par Babylon.js.*
 
 | 🪐 Osier, côté jour, avec ses lunes et le satellite Fanal | 🌑 Bobine en orbite autour d'Osier |
 |---|---|
@@ -110,12 +120,18 @@ Le journal se lit comme un graphe : chaque rumeur mène à des faits, et les fai
 
 ```bash
 npm install
-npm run dev     # 🌌 le système de la Veilleuse, en mouvement
-npm run ci      # ✅ types, lint, univers, 65 tests, build
+npm run dev     # 🌌 réveil au Hamac, sur Osier
+npm run ci      # ✅ types, lint, univers, 178 tests, build
 ```
 
-⌨️ **Tab** ou **clic** : viser un corps · **molette** : distance · **1 à 4** : vitesse ·
-**Espace** : pause · **F3** : debug · **L** : noms · **O** : orbites
+| 🎮 | Commande |
+|---|---|
+| 🖱️ | **clic** : capturer la souris et viser |
+| ⌨️ | **ZQSD** (ou WASD selon le clavier) : marcher / poussée · **Espace / Ctrl** : monter / descendre · **A / E** : roulis · **Maj** : courir / boost |
+| ✋ | **F** : interagir (s'asseoir aux commandes, lire, écouter, tisser) · **T** : lampe · **V** : assistance à l'atterrissage |
+| 🗺️ | **M** : carte et rendez-vous · **J** : journal · **G** : signalscope · **L** : enregistreur · **R** : Peigne |
+| ⚙️ | **Échap** : menu (vitesse, accessibilité, remappage, joystick) · **F3** ou `?debug` : debug |
+| 🕹️ | Thrustmaster **T.16000M** reconnu tout seul ; manette standard et écran tactile aussi |
 
 ## 🗺️ Feuille de route
 
@@ -123,11 +139,11 @@ npm run ci      # ✅ types, lint, univers, 65 tests, build
 |---|---|---|
 | 🧵 | **M0** Univers à l'échelle ×10 | ✅ validé |
 | 🪐 | **M1** Socle et système orbital | ✅ livré |
-| 🛸 | **M2** Rails orbitaux, vaisseau, cockpit, relief SDF, T.16000M | 🔜 |
-| 👨‍🚀 | **M3** Scaphandre, marche sur relief, grottes | ⏳ |
-| ⏳ | **M4** Boucle, supernova, journal | ⏳ |
-| 📜 | **M5** Contenu narratif et voix | ⏳ |
-| 📱 | **M6** Mobile, audio adaptatif, PWA | ⏳ |
+| 🛸 | **M2** Rails orbitaux, vaisseau, cockpit, relief SDF, T.16000M | ✅ livré |
+| 👨‍🚀 | **M3** Scaphandre, marche sur relief, grottes | ✅ livré |
+| ⏳ | **M4** Boucle, supernova, journal | ✅ livré |
+| 📜 | **M5** Contenu narratif et voix | ✅ livré (voix Piper : outil en squelette) |
+| 📱 | **M6** Mobile, audio adaptatif, PWA | ✅ livré |
 
 ## 📚 Documentation
 

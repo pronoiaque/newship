@@ -1,0 +1,306 @@
+import { CAMERA, ENTREES } from '../config/valeurs';
+import { type Chapeau, decoderChapeau, estT16000M, filtrerAxe, slider } from './filtres';
+
+/** Actions du jeu, indépendantes du périphérique (prompt §10.1). */
+export type Action =
+  | 'avant'
+  | 'arriere'
+  | 'gauche'
+  | 'droite'
+  | 'monter'
+  | 'descendre'
+  | 'roulisG'
+  | 'roulisD'
+  | 'boost'
+  | 'frein'
+  | 'sauter'
+  | 'courir'
+  | 'interagir'
+  | 'carte'
+  | 'journal'
+  | 'signalscope'
+  | 'enregistreur'
+  | 'peigne'
+  | 'assistance'
+  | 'menu'
+  | 'debug'
+  | 'lampe';
+
+export type Contexte = 'vaisseau' | 'combinaison' | 'menu';
+
+/** Liaisons clavier par `KeyboardEvent.code` : position physique (ZQSD sur AZERTY = WASD). */
+export const LIAISONS_DEFAUT: Record<Action, string[]> = {
+  avant: ['KeyW', 'ArrowUp'],
+  arriere: ['KeyS', 'ArrowDown'],
+  gauche: ['KeyA', 'ArrowLeft'],
+  droite: ['KeyD', 'ArrowRight'],
+  monter: ['Space'],
+  descendre: ['ControlLeft', 'KeyC'],
+  roulisG: ['KeyQ'],
+  roulisD: ['KeyE'],
+  boost: ['ShiftLeft'],
+  frein: ['KeyX'],
+  sauter: ['Space'],
+  courir: ['ShiftLeft'],
+  interagir: ['KeyF'],
+  carte: ['KeyM'],
+  journal: ['KeyJ', 'Tab'],
+  signalscope: ['KeyG'],
+  enregistreur: ['KeyL'],
+  peigne: ['KeyR'],
+  assistance: ['KeyV'],
+  menu: ['Escape'],
+  debug: ['F3'],
+  lampe: ['KeyT'],
+};
+
+const CLE_STOCKAGE = 'newship.entrees.v1';
+
+export interface Reglages {
+  liaisons: Record<Action, string[]>;
+  inverserY: boolean;
+  sensibilite: number;
+  sliderMode: 'absolu' | 'centre';
+  chapeauFormat: 'auto' | 'axe' | 'boutons' | 'deux-axes';
+}
+
+export function reglagesDefaut(): Reglages {
+  return {
+    liaisons: structuredClone(LIAISONS_DEFAUT),
+    inverserY: false,
+    sensibilite: 1,
+    sliderMode: 'centre',
+    chapeauFormat: 'auto',
+  };
+}
+
+/** Axes continus d'une frame, déjà filtrés, dans [-1, 1]. */
+export interface Axes {
+  tangage: number;
+  lacet: number;
+  roulis: number;
+  avant: number;
+  lateral: number;
+  vertical: number;
+  /** Variation du regard (rad) accumulée depuis la frame précédente (souris, stick droit). */
+  regardX: number;
+  regardY: number;
+  gaz: number;
+}
+
+/** Minimum d'une manette lue par le jeu (permet les tests avec une fausse manette). */
+export interface ManetteLue {
+  id: string;
+  mapping: string;
+  axes: readonly number[];
+  buttons: readonly { pressed: boolean; value: number }[];
+}
+
+/**
+ * Couche d'entrées : agrège clavier, souris (pointer lock), manette standard, T.16000M et
+ * tactile ; expose des actions (appuyées / tout juste appuyées) et des axes, par contexte.
+ */
+export class Entrees {
+  reglages: Reglages;
+  contexte: Contexte = 'combinaison';
+  readonly axes: Axes = {
+    tangage: 0,
+    lacet: 0,
+    roulis: 0,
+    avant: 0,
+    lateral: 0,
+    vertical: 0,
+    regardX: 0,
+    regardY: 0,
+    gaz: 0,
+  };
+  private readonly touches = new Set<string>();
+  private readonly appuisFrame = new Set<Action>();
+  private readonly actionsManette = new Set<Action>();
+  private sourisX = 0;
+  private sourisY = 0;
+  /** Axes injectés par le tactile. */
+  readonly tactile = { x: 0, y: 0, rx: 0, ry: 0, monter: false };
+  chapeau: Chapeau = { x: 0, y: 0 };
+  manetteActive: string | null = null;
+  /** Dernière manette brute (pour la page de calibration). */
+  derniereManette: ManetteLue | null = null;
+  /** Action en attente de remappage : la prochaine touche lui est liée. */
+  enRemappage: Action | null = null;
+  private lireManettes: () => readonly (ManetteLue | null)[];
+  private boutonsPrec: boolean[] = [];
+
+  constructor(
+    private readonly cible: HTMLElement | null,
+    lireManettes?: () => readonly (ManetteLue | null)[],
+  ) {
+    this.reglages = this.charger();
+    this.lireManettes =
+      lireManettes ??
+      (() =>
+        typeof navigator !== 'undefined' && navigator.getGamepads
+          ? (navigator.getGamepads() as unknown as (ManetteLue | null)[])
+          : []);
+    if (typeof window === 'undefined') return;
+    window.addEventListener('keydown', (e) => this.toucheBas(e));
+    window.addEventListener('keyup', (e) => this.touches.delete(e.code));
+    window.addEventListener('blur', () => this.touches.clear());
+    window.addEventListener('mousemove', (e) => {
+      if (document.pointerLockElement !== this.cible) return;
+      this.sourisX += e.movementX;
+      this.sourisY += e.movementY;
+    });
+    this.cible?.addEventListener('click', () => {
+      if (this.contexte !== 'menu' && document.pointerLockElement !== this.cible) {
+        void this.cible?.requestPointerLock?.()?.catch?.(() => undefined);
+      }
+    });
+  }
+
+  private charger(): Reglages {
+    try {
+      const brut = typeof localStorage !== 'undefined' ? localStorage.getItem(CLE_STOCKAGE) : null;
+      if (brut) return { ...reglagesDefaut(), ...(JSON.parse(brut) as Partial<Reglages>) };
+    } catch {
+      /* réglages corrompus : on repart des défauts */
+    }
+    return reglagesDefaut();
+  }
+
+  sauver(): void {
+    try {
+      localStorage.setItem(CLE_STOCKAGE, JSON.stringify(this.reglages));
+    } catch {
+      /* stockage indisponible */
+    }
+  }
+
+  private toucheBas(e: KeyboardEvent): void {
+    if (this.enRemappage) {
+      e.preventDefault();
+      if (e.code !== 'Escape') this.reglages.liaisons[this.enRemappage] = [e.code];
+      this.enRemappage = null;
+      this.sauver();
+      return;
+    }
+    if (['Tab', 'F3', 'Space'].includes(e.code)) e.preventDefault();
+    if (e.repeat) return;
+    this.touches.add(e.code);
+    for (const [a, codes] of Object.entries(this.reglages.liaisons) as [Action, string[]][])
+      if (codes.includes(e.code)) this.appuisFrame.add(a);
+  }
+
+  /** Simule une touche (tactile, tests). */
+  appuyer(a: Action): void {
+    this.appuisFrame.add(a);
+  }
+
+  enfoncee(a: Action): boolean {
+    if (this.actionsManette.has(a)) return true;
+    return this.reglages.liaisons[a].some((c) => this.touches.has(c));
+  }
+
+  /** Vrai une seule fois par appui (à lire une fois par frame, puis `finFrame`). */
+  vient(a: Action): boolean {
+    return this.appuisFrame.has(a);
+  }
+
+  finFrame(): void {
+    this.appuisFrame.clear();
+    this.axes.regardX = 0;
+    this.axes.regardY = 0;
+  }
+
+  /** Met à jour les axes à partir de toutes les sources (appelé au début de chaque frame). */
+  lire(): void {
+    const k = (a: Action, b: Action) => (this.enfoncee(a) ? 1 : 0) - (this.enfoncee(b) ? 1 : 0);
+    const ax = this.axes;
+    const sens = CAMERA.sensibiliteSouris * this.reglages.sensibilite;
+    const inv = this.reglages.inverserY ? -1 : 1;
+    ax.regardX = this.sourisX * sens + this.tactile.rx;
+    ax.regardY = this.sourisY * sens * inv + this.tactile.ry;
+    this.sourisX = 0;
+    this.sourisY = 0;
+    this.tactile.rx = 0;
+    this.tactile.ry = 0;
+    ax.avant = k('avant', 'arriere') + this.tactile.y;
+    ax.lateral = k('droite', 'gauche') + this.tactile.x;
+    ax.vertical = k('monter', 'descendre') + (this.tactile.monter ? 1 : 0);
+    ax.roulis = k('roulisD', 'roulisG');
+    ax.tangage = 0;
+    ax.lacet = 0;
+    ax.gaz = 0;
+    this.actionsManette.clear();
+    this.lireManette();
+    for (const c of ['avant', 'lateral', 'vertical', 'roulis', 'tangage', 'lacet'] as const)
+      ax[c] = Math.max(-1, Math.min(1, ax[c]));
+  }
+
+  private lireManette(): void {
+    const pads = this.lireManettes();
+    const pad = pads.find((p): p is ManetteLue => !!p && p.axes.length > 0);
+    this.derniereManette = pad ?? null;
+    this.manetteActive = pad?.id ?? null;
+    if (!pad) return;
+    const ax = this.axes;
+    const appui = (i: number) => !!pad.buttons[i]?.pressed;
+    const vient = (i: number) => appui(i) && !this.boutonsPrec[i];
+    if (estT16000M(pad.id)) {
+      // T.16000M : X = roulis, Y = tangage, torsion = lacet, slider = gaz ; B4 = couche Maj.
+      const maj = appui(3);
+      ax.roulis += filtrerAxe(pad.axes[0] ?? 0);
+      ax.tangage += filtrerAxe(pad.axes[1] ?? 0) * (this.reglages.inverserY ? -1 : 1);
+      ax.lacet += filtrerAxe(pad.axes[2] ?? 0, ENTREES.zoneMorteTorsion);
+      const g = slider(pad.axes[3] ?? 0, this.reglages.sliderMode);
+      ax.gaz = g;
+      ax.avant += g;
+      const fmt =
+        this.reglages.chapeauFormat === 'auto'
+          ? pad.axes.length > 9
+            ? 'axe'
+            : pad.mapping === 'standard'
+              ? 'boutons'
+              : 'deux-axes'
+          : this.reglages.chapeauFormat;
+      this.chapeau = decoderChapeau(fmt, {
+        axe: pad.axes[9],
+        boutons: [appui(12), appui(13), appui(14), appui(15)],
+        x: pad.axes[4],
+        y: pad.axes[5],
+      });
+      ax.lateral += this.chapeau.x;
+      ax.vertical += this.chapeau.y;
+      if (appui(0)) this.actionsManette.add('boost');
+      if (appui(1)) this.actionsManette.add(maj ? 'frein' : 'interagir');
+      if (vient(1)) this.appuisFrame.add(maj ? 'frein' : 'interagir');
+      if (vient(2)) this.appuisFrame.add(maj ? 'journal' : 'carte');
+      if (vient(4)) this.appuisFrame.add('signalscope');
+      if (vient(5)) this.appuisFrame.add('assistance');
+      if (vient(6)) this.appuisFrame.add('enregistreur');
+      if (vient(7)) this.appuisFrame.add('peigne');
+      if (vient(8)) this.appuisFrame.add('menu');
+    } else {
+      // Manette standard (Xbox / DualSense).
+      ax.lateral += filtrerAxe(pad.axes[0] ?? 0);
+      ax.avant += -filtrerAxe(pad.axes[1] ?? 0);
+      ax.regardX += filtrerAxe(pad.axes[2] ?? 0) * 0.05;
+      ax.regardY += filtrerAxe(pad.axes[3] ?? 0) * 0.05 * (this.reglages.inverserY ? -1 : 1);
+      ax.lacet += filtrerAxe(pad.axes[2] ?? 0);
+      ax.tangage += filtrerAxe(pad.axes[3] ?? 0);
+      ax.vertical += (pad.buttons[7]?.value ?? 0) - (pad.buttons[6]?.value ?? 0);
+      ax.roulis += (appui(5) ? 1 : 0) - (appui(4) ? 1 : 0);
+      if (appui(0)) this.actionsManette.add('sauter');
+      if (appui(10)) this.actionsManette.add('boost').add('courir');
+      if (appui(2)) this.actionsManette.add('interagir');
+      if (vient(0)) this.appuisFrame.add('sauter');
+      if (vient(2)) this.appuisFrame.add('interagir');
+      if (vient(3)) this.appuisFrame.add('carte');
+      if (vient(8)) this.appuisFrame.add('journal');
+      if (vient(9)) this.appuisFrame.add('menu');
+      if (vient(1)) this.appuisFrame.add('signalscope');
+      if (vient(12)) this.appuisFrame.add('enregistreur');
+      if (vient(13)) this.appuisFrame.add('peigne');
+    }
+    this.boutonsPrec = pad.buttons.map((b) => b.pressed);
+  }
+}

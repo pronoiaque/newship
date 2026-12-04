@@ -1,0 +1,131 @@
+import { describe, expect, it } from 'vitest';
+import universe from '../../content/universe.json';
+import type { Universe } from '../../src/content/schema';
+import { Monde } from '../../src/monde/monde';
+import { dirLatLon } from '../../src/monde/forme/formes';
+import { construireTuile, surfaceNets, directionCube } from '../../src/monde/forme/maillage';
+import { length, normalize, scale } from '../../src/physics/vec3';
+import { Bruit } from '../../src/monde/forme/bruit';
+import { fonduSoi } from '../../src/monde/champ';
+
+const u = universe as unknown as Universe;
+const monde = new Monde(u);
+
+describe('formes procédurales (EVO-05)', () => {
+  it('chaque corps a une forme ; l’intérieur est négatif, l’extérieur positif', () => {
+    for (const d of monde.defs) {
+      const f = monde.formes.get(d.id)!;
+      expect(f, d.id).toBeDefined();
+      expect(f.sdf({ x: f.rayonEnglobant * 2, y: 0, z: 0 }, 0), d.id).toBeGreaterThan(0);
+    }
+    const osier = monde.formes.get('osier')!;
+    expect(osier.sdf({ x: 0, y: 0, z: 0 }, 0)).toBeLessThan(0);
+  });
+
+  it('le bruit est déterministe par graine', () => {
+    const a = new Bruit(42).fbm(0.3, 1.7, -2.2, 5);
+    const b = new Bruit(42).fbm(0.3, 1.7, -2.2, 5);
+    expect(a).toBe(b);
+    expect(new Bruit(43).fbm(0.3, 1.7, -2.2, 5)).not.toBe(a);
+  });
+
+  it('les lieux sont posés sur la surface (terrasse aplanie)', () => {
+    const os12 = u.lieux.find((l) => l.id === 'os12')!;
+    const d = dirLatLon(os12.position!.lat, os12.position!.lon);
+    const p = monde.formes.poser('osier', d, 0);
+    expect(Math.abs(monde.formes.get('osier')!.sdf(p, 0))).toBeLessThan(1);
+    // La normale sous le Hamac est presque verticale (terrasse).
+    const n = monde.formes.normale('osier', p, 0);
+    expect(n.x * d.x + n.y * d.y + n.z * d.z).toBeGreaterThan(0.95);
+  });
+
+  it('les tuiles sphère-cube collent à la forme (même fonction h)', () => {
+    const f = monde.formes.get('osier')!;
+    const m = construireTuile(f, { face: 0, niveau: 3, ix: 2, iy: 5 }, 8, 0);
+    expect(m.indices.length % 3).toBe(0);
+    for (let i = 0; i < 81; i++) {
+      const p = {
+        x: m.positions[i * 3]! + m.centre.x,
+        y: m.positions[i * 3 + 1]! + m.centre.y,
+        z: m.positions[i * 3 + 2]! + m.centre.z,
+      };
+      expect(Math.abs(f.sdf(p, 0))).toBeLessThan(0.05);
+    }
+  });
+
+  it('la projection cube→sphère est continue entre faces', () => {
+    const a = directionCube(0, 1, 0.3);
+    const b = directionCube(4, 1, 0.3);
+    expect(length(a)).toBeCloseTo(1, 9);
+    expect(length(b)).toBeCloseTo(1, 9);
+  });
+
+  it('surface nets maille un volume (Rouet) en triangles valides', () => {
+    const f = monde.formes.get('rouet')!;
+    const m = surfaceNets(f, 32, 0);
+    expect(m.positions.length).toBeGreaterThan(300);
+    expect(m.indices.length).toBeGreaterThan(300);
+    const nv = m.positions.length / 3;
+    for (const i of m.indices) expect(i).toBeLessThan(nv);
+  });
+
+  it('le sas de Maille ne s’ouvre que pendant l’éclipse', () => {
+    const f = monde.formes.get('maille')!;
+    let ouvert = -1;
+    let ferme = -1;
+    for (let t = 0; t < 1320 && (ouvert < 0 || ferme < 0); t += 1) {
+      if (monde.ev.mailleEclipsee(t)) ouvert = t;
+      else ferme = t;
+    }
+    expect(f.version!(ouvert)).toBe('ouvert');
+    expect(f.version!(ferme)).toBe('ferme');
+  });
+
+  it('les îles de Frimas coulent à 1080 s', () => {
+    const f = monde.formes.get('frimas')!;
+    let max0 = -Infinity;
+    let max1 = -Infinity;
+    for (let i = 0; i < 400; i++) {
+      // Hors banquise polaire : seules les îles comptent.
+      const d = normalize({
+        x: Math.sin(i * 1.3),
+        y: Math.cos(i * 0.7) * 0.4,
+        z: Math.cos(i * 2.1),
+      });
+      if (Math.abs(d.y) > 0.7) continue;
+      max0 = Math.max(max0, f.hauteur!(d, 0));
+      max1 = Math.max(max1, f.hauteur!(d, 1200));
+    }
+    expect(max1).toBeLessThan(max0);
+    expect(f.fluide).toBeDefined();
+  });
+
+  it('gravité 1/r dans la zone d’influence, fondue entre 10 R et 15 R', () => {
+    expect(fonduSoi(5, 1)).toBe(1);
+    expect(fonduSoi(16, 1)).toBe(0);
+    expect(fonduSoi(12.5, 1)).toBeCloseTo(0.5, 6);
+    const pO = monde.rails.position('osier', 0);
+    const R = monde.rails.def('osier').rayon;
+    const g = monde.champ.en({ x: pO.x, y: pO.y + R + 10, z: pO.z }, 0);
+    expect(length(g)).toBeGreaterThan(8);
+    expect(length(g)).toBeLessThan(10);
+  });
+
+  it('Harmonique : gravité doublée pendant le Chant', () => {
+    const t1 = 5;
+    const t2 = 50;
+    const p1 = monde.rails.position('harmonique', t1);
+    const p2 = monde.rails.position('harmonique', t2);
+    const R = monde.rails.def('harmonique').rayon;
+    const off = scale({ x: 0, y: 1, z: 0 }, R + 5);
+    const g1 = length(monde.champ.en({ x: p1.x + off.x, y: p1.y + off.y, z: p1.z + off.z }, t1));
+    const g2 = length(monde.champ.en({ x: p2.x + off.x, y: p2.y + off.y, z: p2.z + off.z }, t2));
+    expect(g1 / g2).toBeGreaterThan(3);
+  });
+
+  it('le corps dominant près d’Osier est Osier, loin de tout c’est la Veilleuse', () => {
+    const pO = monde.rails.position('osier', 0);
+    expect(monde.champ.dominant({ x: pO.x + 500, y: pO.y, z: pO.z }, 0)).toBe('osier');
+    expect(monde.champ.dominant({ x: 0, y: 30000, z: 0 }, 0)).toBe('veilleuse');
+  });
+});

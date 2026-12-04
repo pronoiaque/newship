@@ -4,20 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#020306" />
+    <meta
+      name="description"
+      content="NewShip — exploration spatiale en boucle de 22 minutes, dans le navigateur."
+    />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <title>NewShip</title>
   </head>
   <body>
     <canvas id="scene" tabindex="0"></canvas>
     <div id="ui">
       <div id="aide">
-        Tab / Maj+Tab ou clic : viser un corps · molette : distance · 1-4 : vitesse · Espace : pause
-        · F3 : debug · L : noms · O : orbites
-      </div>
-      <div id="boutons">
-        <button id="btn-prec" aria-label="Corps précédent">◀</button>
-        <button id="btn-vitesse" aria-label="Vitesse du jeu">×0.5</button>
-        <button id="btn-suiv" aria-label="Corps suivant">▶</button>
+        Clic : viser à la souris · ZQSD : se déplacer / poussée · Espace / Ctrl : monter / descendre
+        · A / E : roulis · F : interagir · M : carte · J : journal · G : signalscope · L :
+        enregistreur · R : Peigne · T : lampe · V : assistance · Échap : menu · F3 : debug
       </div>
       <div id="erreur" hidden></div>
     </div>

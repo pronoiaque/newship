@@ -1,0 +1,238 @@
+import { ATMOSPHERES, SOI, VAISSEAU } from '../config/valeurs';
+import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
+import { type Quat, qAxeAngle, qAxes, qEntreLimite, qMul, qNorm, qRot } from '../physics/quat';
+import type { Monde } from '../monde/monde';
+import { type EtatMobile, altitude, changerDominant, graviteLocale, hautLocal } from './repere';
+import { lancerSphere } from './contact';
+
+export type EtatVol = 'ESPACE' | 'ATMOSPHERE' | 'APPROCHE' | 'POSE' | 'IMPACT';
+
+export interface CommandesVaisseau {
+  /** Poussée dans les axes du vaisseau (droite, haut, avant), chacune dans [-1, 1]. */
+  poussee: Vec3;
+  /** Rotation demandée (tangage, lacet, roulis) dans [-1, 1]. */
+  rotation: Vec3;
+  boost: boolean;
+  /** Stabilisation : annule la vitesse relative au corps dominant. */
+  freinMatch: boolean;
+}
+
+export const commandesNeutres = (): CommandesVaisseau => ({
+  poussee: v3(),
+  rotation: v3(),
+  boost: false,
+  freinMatch: false,
+});
+
+/**
+ * Le vaisseau (EVO-04 §4) : intégré dans le repère du corps dominant, CCD par lancer de sphère
+ * contre la forme, machine d'états du contact, atterrissage assisté désactivable.
+ */
+export class Vaisseau {
+  etat: EtatMobile;
+  vol: EtatVol = 'POSE';
+  /** Vitesse angulaire (axes du vaisseau). */
+  w: Vec3 = v3();
+  carburant: number = VAISSEAU.carburant_s;
+  /** 0 = intact, 1 = détruit. */
+  degats = 0;
+  assistance = true;
+  /** Accélération ressentie (pour les instruments et l'audio). */
+  derniereAcc: Vec3 = v3();
+  derniereGravite: Vec3 = v3();
+  intensitePoussee = 0;
+  /** Vitesse au dernier contact (m/s) et son verdict, pour l'interface. */
+  dernierImpact: { vitesse: number; t: number } | null = null;
+  private recapture = false;
+
+  constructor(
+    private readonly monde: Monde,
+    etat: EtatMobile,
+  ) {
+    this.etat = etat;
+  }
+
+  /** Vitesse relative au corps dominant. */
+  vitesse(): number {
+    return length(this.etat.v);
+  }
+
+  altitude(t: number): number {
+    return altitude(this.monde, this.etat, t) - VAISSEAU.rayonCoque;
+  }
+
+  pas(dt: number, t: number, c: CommandesVaisseau): void {
+    const m = this.monde;
+    const e = this.etat;
+    if (this.vol === 'IMPACT') return;
+    if (this.vol !== 'POSE') changerDominant(m, e, t);
+    const forme = m.formes.get(e.corps);
+    const g = graviteLocale(m, e, t);
+    this.derniereGravite = g;
+    const haut = hautLocal(g, e.p);
+
+    // --- Rotation (amortie, axes du vaisseau) ---
+    const cible = scale(c.rotation, VAISSEAU.vitesseRotation);
+    const k = Math.min(1, VAISSEAU.amortissementRotation * dt);
+    this.w = add(this.w, scale(sub(cible, this.w), k));
+    if (this.vol !== 'POSE' && length(this.w) > 1e-5) {
+      const ax = qAxes(e.q);
+      const wl = add(
+        add(scale(ax.droite, this.w.x), scale(ax.haut, this.w.y)),
+        scale(ax.avant, this.w.z),
+      );
+      e.q = qNorm(qMul(qAxeAngle(normalize(wl), length(wl) * dt), e.q));
+    }
+
+    // --- Poussée ---
+    const boost = c.boost ? VAISSEAU.pousseeBoost : 1;
+    const ax = qAxes(e.q);
+    let pLoc = add(
+      add(
+        scale(ax.droite, c.poussee.x * VAISSEAU.pousseeLaterale),
+        scale(ax.haut, c.poussee.y * VAISSEAU.pousseePrincipale),
+      ),
+      scale(ax.avant, c.poussee.z * VAISSEAU.pousseePrincipale * boost),
+    );
+    if (c.freinMatch) {
+      const v = e.v;
+      const lv = length(v);
+      if (lv > 0.05)
+        pLoc = add(
+          pLoc,
+          scale(normalize(v), -Math.min(VAISSEAU.pousseePrincipale, lv / Math.max(dt, 1e-3))),
+        );
+    }
+    if (this.carburant <= 0) pLoc = v3();
+    const alt = forme ? altitude(m, e, t) - VAISSEAU.rayonCoque : Infinity;
+
+    // Atterrissage assisté : sans commande verticale, la descente est limitée selon l'altitude.
+    if (
+      this.assistance &&
+      this.vol === 'APPROCHE' &&
+      Math.abs(c.poussee.y) < 0.05 &&
+      !c.freinMatch
+    ) {
+      const vVert = dot(e.v, haut);
+      const vMax = Math.min(
+        VAISSEAU.vitesseMaxAssistance,
+        Math.max(VAISSEAU.vitesseMinAssistance, alt * 0.15),
+      );
+      if (vVert < -vMax)
+        pLoc = add(
+          pLoc,
+          scale(haut, Math.min(VAISSEAU.pousseePrincipale, (-vMax - vVert) * 4 + length(g))),
+        );
+    }
+    this.intensitePoussee = Math.min(1, length(pLoc) / VAISSEAU.pousseePrincipale);
+    this.carburant = Math.max(0, this.carburant - this.intensitePoussee * dt * (c.boost ? 2 : 1));
+
+    // --- Posé : immobile dans le repère local jusqu'à une poussée qui l'emporte sur la gravité ---
+    if (this.vol === 'POSE') {
+      this.carburant = Math.min(VAISSEAU.carburant_s, this.carburant + dt * 20);
+      if (dot(pLoc, haut) > length(g) * 1.02 + 0.05) {
+        this.vol = 'APPROCHE';
+        this.recapture = true;
+        e.v = scale(haut, 0.5);
+      } else {
+        this.derniereAcc = v3();
+        return;
+      }
+    }
+
+    // --- Atmosphère : traînée exponentielle ---
+    let a = add(g, pLoc);
+    const atm = ATMOSPHERES[e.corps];
+    if (atm && forme) {
+      const dens = Math.exp(-Math.max(0, alt) / atm.echelle);
+      if (alt < atm.epaisseurR * forme.rayon) a = sub(a, scale(e.v, atm.trainee * dens));
+    }
+    this.derniereAcc = pLoc;
+
+    // --- Intégration + CCD ---
+    const v1 = add(e.v, scale(a, dt));
+    const p1 = add(e.p, scale(v1, dt));
+    if (forme && forme.type !== 'etoile') {
+      const hit = lancerSphere(forme, e.p, p1, VAISSEAU.rayonCoque, t);
+      if (hit) {
+        this.contact(hit.point, hit.normale, v1, haut, t);
+        return;
+      }
+    } else if (forme && forme.type === 'etoile' && forme.sdf(p1, t) < 0) {
+      this.detruire(t, length(v1));
+      return;
+    }
+    e.v = v1;
+    e.p = p1;
+
+    // --- États ---
+    if (this.recapture && alt > VAISSEAU.altitudeRecapture) this.recapture = false;
+    const R = forme?.rayon ?? 1;
+    if (e.corps === 'veilleuse' || alt > SOI.pleinR * R) this.vol = 'ESPACE';
+    else if (atm && alt < atm.epaisseurR * R && alt > 200) this.vol = 'ATMOSPHERE';
+    else if (alt <= 200 || alt < 2 * R) this.vol = 'APPROCHE';
+    else this.vol = 'ESPACE';
+  }
+
+  private contact(point: Vec3, n: Vec3, v: Vec3, haut: Vec3, t: number): void {
+    const e = this.etat;
+    const vit = length(v);
+    const vn = dot(v, n);
+    const pente = (Math.acos(Math.min(1, Math.max(-1, dot(n, haut)))) * 180) / Math.PI;
+    this.dernierImpact = { vitesse: vit, t };
+    if (vit > VAISSEAU.vitesseImpactMort) {
+      this.detruire(t, vit);
+      return;
+    }
+    if (vit > VAISSEAU.vitesseImpactDegats) {
+      this.degats = Math.min(
+        1,
+        this.degats +
+          (vit - VAISSEAU.vitesseImpactDegats) /
+            (VAISSEAU.vitesseImpactMort - VAISSEAU.vitesseImpactDegats),
+      );
+      if (this.degats >= 1) {
+        this.detruire(t, vit);
+        return;
+      }
+    }
+    e.p = point;
+    if (vit < VAISSEAU.vitessePoseMax && pente < VAISSEAU.penteMax_deg && !this.recapture) {
+      // Pose : on aligne le vaisseau sur la normale (patins au sol).
+      this.vol = 'POSE';
+      e.v = v3();
+      this.w = v3();
+      e.q = qNorm(qMul(qEntreLimite(qAxes(e.q).haut, n, Math.PI), e.q));
+      return;
+    }
+    // Glissade / rebond amorti.
+    const vt = sub(v, scale(n, vn));
+    e.v = add(scale(vt, 0.85), scale(n, Math.max(0, -vn) * 0.25));
+    this.vol = 'APPROCHE';
+  }
+
+  private detruire(t: number, vit: number): void {
+    this.vol = 'IMPACT';
+    this.degats = 1;
+    this.dernierImpact = { vitesse: vit, t };
+  }
+
+  /** Point de sortie du pilote (à côté du sas, sur le sol). */
+  sas(): Vec3 {
+    const ax = qAxes(this.etat.q);
+    return add(
+      add(this.etat.p, scale(ax.droite, VAISSEAU.rayonCoque + 1.2)),
+      scale(ax.haut, -VAISSEAU.hauteurPatins + 0.9),
+    );
+  }
+
+  /** Ré-oriente le vaisseau posé (utile au réveil). */
+  orienter(q: Quat): void {
+    this.etat.q = q;
+  }
+
+  /** Point du vaisseau dans le repère local du corps. */
+  pointLocal(p: Vec3): Vec3 {
+    return add(this.etat.p, qRot(this.etat.q, p));
+  }
+}

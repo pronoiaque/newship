@@ -1,0 +1,180 @@
+/**
+ * Audio procédural (Web Audio, aucun fichier) : drone d'ambiance qui s'assombrit avec la boucle,
+ * souffle des réacteurs, Chant de Diapason, babil des personnages (formants aléatoires mais
+ * déterministes par personnage), repli Web Speech pour les textes, grondement de supernova.
+ * Le contexte ne démarre qu'au premier geste du joueur (règle des navigateurs).
+ */
+export class Audio {
+  private ctx: AudioContext | null = null;
+  private maitre: GainNode | null = null;
+  private drone: { osc: OscillatorNode[]; gain: GainNode; filtre: BiquadFilterNode } | null = null;
+  private souffle: { gain: GainNode; filtre: BiquadFilterNode } | null = null;
+  private chant: { gain: GainNode } | null = null;
+  volume = 0.7;
+  voix = false;
+
+  /** À appeler sur un geste utilisateur. */
+  demarrer(): void {
+    if (this.ctx || typeof AudioContext === 'undefined') return;
+    try {
+      const ctx = new AudioContext();
+      this.ctx = ctx;
+      const maitre = ctx.createGain();
+      maitre.gain.value = this.volume;
+      maitre.connect(ctx.destination);
+      this.maitre = maitre;
+      // Drone : trois sinus désaccordés, filtrés.
+      const filtre = ctx.createBiquadFilter();
+      filtre.type = 'lowpass';
+      filtre.frequency.value = 600;
+      const gd = ctx.createGain();
+      gd.gain.value = 0.05;
+      filtre.connect(gd).connect(maitre);
+      const osc = [55, 82.4, 110.3].map((f) => {
+        const o = ctx.createOscillator();
+        o.type = 'sine';
+        o.frequency.value = f;
+        o.connect(filtre);
+        o.start();
+        return o;
+      });
+      this.drone = { osc, gain: gd, filtre };
+      // Souffle : bruit blanc filtré.
+      const buf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+      const bruit = ctx.createBufferSource();
+      bruit.buffer = buf;
+      bruit.loop = true;
+      const fs = ctx.createBiquadFilter();
+      fs.type = 'bandpass';
+      fs.frequency.value = 300;
+      fs.Q.value = 0.7;
+      const gs = ctx.createGain();
+      gs.gain.value = 0;
+      bruit.connect(fs).connect(gs).connect(maitre);
+      bruit.start();
+      this.souffle = { gain: gs, filtre: fs };
+      // Chant de Diapason : accord de cloches.
+      const gc = ctx.createGain();
+      gc.gain.value = 0;
+      gc.connect(maitre);
+      for (const f of [392, 587.3, 784, 987.8]) {
+        const o = ctx.createOscillator();
+        o.type = 'triangle';
+        o.frequency.value = f;
+        const g = ctx.createGain();
+        g.gain.value = 0.25;
+        o.connect(g).connect(gc);
+        o.start();
+      }
+      this.chant = { gain: gc };
+    } catch (e) {
+      console.warn('[audio] indisponible :', e);
+      this.ctx = null;
+    }
+  }
+
+  regler(volume: number, voix: boolean): void {
+    this.volume = volume;
+    this.voix = voix;
+    if (this.maitre && this.ctx)
+      this.maitre.gain.setTargetAtTime(volume, this.ctx.currentTime, 0.1);
+  }
+
+  /**
+   * Frame : `fin` ∈ [0, 1] (avancée de la boucle), `poussee` ∈ [0, 1], `chant` ∈ [0, 1]
+   * (proximité de Diapason pendant le Chant), `vent` ∈ [0, 1] (atmosphère).
+   */
+  mettreAJour(fin: number, poussee: number, chant: number, vent: number): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    if (this.drone) {
+      this.drone.filtre.frequency.setTargetAtTime(600 - fin * 380, t, 0.5);
+      this.drone.gain.gain.setTargetAtTime(0.04 + fin * fin * 0.08, t, 0.5);
+      this.drone.osc[2]!.detune.setTargetAtTime(fin * -60, t, 1);
+    }
+    if (this.souffle) {
+      this.souffle.gain.gain.setTargetAtTime(poussee * 0.25 + vent * 0.08, t, 0.08);
+      this.souffle.filtre.frequency.setTargetAtTime(200 + poussee * 500, t, 0.1);
+    }
+    if (this.chant) this.chant.gain.gain.setTargetAtTime(chant * 0.06, t, 0.3);
+  }
+
+  /** Babil procédural d'un personnage (syllabes formantées, hauteur propre à la graine). */
+  babil(graine: string, texte: string): void {
+    const ctx = this.ctx;
+    if (ctx && this.maitre) {
+      let h = 0;
+      for (const c of graine) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      const base = 140 + (h % 140);
+      const syll = Math.min(28, Math.ceil(texte.length / 6));
+      let t = ctx.currentTime + 0.05;
+      for (let i = 0; i < syll; i++) {
+        const o = ctx.createOscillator();
+        o.type = 'sawtooth';
+        const f = base * (1 + (((h >> (i % 16)) & 7) - 3) * 0.06);
+        o.frequency.setValueAtTime(f, t);
+        o.frequency.linearRampToValueAtTime(f * 0.93, t + 0.11);
+        const formant = ctx.createBiquadFilter();
+        formant.type = 'bandpass';
+        formant.frequency.value = [700, 1100, 1700, 2400][(h + i) % 4]!;
+        formant.Q.value = 6;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0, t);
+        g.gain.linearRampToValueAtTime(0.18, t + 0.02);
+        g.gain.linearRampToValueAtTime(0, t + 0.12);
+        o.connect(formant).connect(g).connect(this.maitre);
+        o.start(t);
+        o.stop(t + 0.14);
+        t += 0.13 + ((h >> i) & 3) * 0.015;
+      }
+    }
+    this.dire(texte);
+  }
+
+  /** Repli Web Speech (option « voix synthétique »). */
+  dire(texte: string): void {
+    if (!this.voix || typeof speechSynthesis === 'undefined') return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texte);
+    u.lang = 'fr-FR';
+    u.rate = 1;
+    u.volume = this.volume;
+    speechSynthesis.speak(u);
+  }
+
+  /** Grondement de la supernova. */
+  supernova(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.maitre) return;
+    const o = ctx.createOscillator();
+    o.type = 'sawtooth';
+    o.frequency.setValueAtTime(70, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(18, ctx.currentTime + 4);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.5, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 4.5);
+    o.connect(g).connect(this.maitre);
+    o.start();
+    o.stop(ctx.currentTime + 4.6);
+  }
+
+  /** Petit carillon (connaissance apprise). */
+  carillon(): void {
+    const ctx = this.ctx;
+    if (!ctx || !this.maitre) return;
+    [880, 1318.5].forEach((f, i) => {
+      const o = ctx.createOscillator();
+      o.frequency.value = f;
+      const g = ctx.createGain();
+      const t = ctx.currentTime + i * 0.12;
+      g.gain.setValueAtTime(0.12, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 1.2);
+      o.connect(g).connect(this.maitre!);
+      o.start(t);
+      o.stop(t + 1.3);
+    });
+  }
+}
