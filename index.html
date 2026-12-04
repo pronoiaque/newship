@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#020306" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <title>NewShip</title>
+  </head>
+  <body>
+    <canvas id="scene" tabindex="0"></canvas>
+    <div id="ui">
+      <div id="aide">
+        Tab / Maj+Tab ou clic : viser un corps · molette : distance · 1-4 : vitesse · Espace : pause
+        · F3 : debug · L : noms · O : orbites
+      </div>
+      <div id="boutons">
+        <button id="btn-prec" aria-label="Corps précédent">◀</button>
+        <button id="btn-vitesse" aria-label="Vitesse du jeu">×0.5</button>
+        <button id="btn-suiv" aria-label="Corps suivant">▶</button>
+      </div>
+      <div id="erreur" hidden></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
