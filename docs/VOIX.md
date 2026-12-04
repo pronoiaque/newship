@@ -1,0 +1,73 @@
+# VOIX — synthèse vocale de NewShip
+
+> Décidé en Q&R avec l'auteur le 2026-12-04. Mise en œuvre : **M5** (génération des voix
+> et babil) et **M6** (mixage, réglages, chargement par arc). Spec technique dans
+> `docs/PROMPT_NEWSHIP_v1.md` §3.1 et §9.1.
+
+## Décisions (Q → R)
+
+| Q | R |
+|---|---|
+| Qu'est-ce qui est lu à voix haute ? | **Tout le texte** : lieux et variantes, dialogues et variantes de journal, Vime, journal, connaissances, système. Sous-titres toujours affichés. |
+| Comment parlent les Tisserands ? | **Babil procédural** (Web Audio), avec la traduction du Peigne en sous-titre. Aucun fichier. |
+| Quel moteur pour les voix françaises ? | **Piper en local**, au build uniquement. Le script vérifie et consigne la licence de chaque voix. |
+| Quel budget ? | **Modéré, chargé par arc** : plafond de **60 Mo**, mis en cache par arc, disponible hors ligne une fois chargé. |
+| Comment tenir le budget en lisant tout ? | **Opus mono à 16 kbit/s** (parole claire), variantes comprises : **≈ 58 Mo**. |
+| Qui lit ce qui n'est ni un personnage ni un Tisserand ? | **La voix du journal** : douce, neutre, non genrée. |
+
+## Estimation du volume (à recalculer en M5 sur les vrais textes)
+
+| Contenu | Estimation |
+|---|---|
+| Lieux : 262 × (description + fragment) × 3 variantes | ≈ 78 000 mots |
+| Dialogues : 10 personnages × environ 50 répliques × 3 variantes de journal | ≈ 22 000 mots |
+| Connaissances, journal, système | ≈ 5 000 mots |
+| **Total texte** | **≈ 105 000 mots, soit ≈ 11 h 40 à 150 mots/min** |
+| Retrait des fragments tisserands (babil, sans fichier) | ≈ −30 % |
+| **Voix française à générer** | **≈ 8 h, soit ≈ 58 Mo en Opus 16 kbit/s** (2 Ko/s) |
+
+Si le total réel dépasse 60 Mo, les leviers dans l'ordre sont : (1) 14 kbit/s pour la voix
+du journal, (2) variantes de description lues seulement à partir de la 2e visite (générées
+quand même), (3) relever le plafond (décision de l'auteur).
+
+## Distribution des voix (proposition, choisie à l'écoute en M5)
+
+| Voix | Caractère recherché | Traitement |
+|---|---|---|
+| **Voix du journal** | douce, posée, timbre médian, non genrée | aucun, non spatialisée |
+| Doyenne Clisse | âgée, lente, chaleureuse | — |
+| Jonc | bourrue, rapide, tendre au fond | — |
+| Liane | enfant, chantante | hauteur légèrement relevée |
+| Rotin | vieux pilote, rocailleux | — |
+| Sisal | solitaire, chuchotée | réverbération de cabane |
+| Raphia | conteuse, rythmée | — |
+| Chanvre | précise, savante | — |
+| Jute | jeune, vive, moqueuse | — |
+| Alfa | calme, botanique | — |
+| **Vime** (notes, carnet) | déterminée, fatiguée | filtre « carnet » (bande étroite, souffle de papier) |
+| Ourdisse (babil) | grave, chaud | procédural |
+| Trame (babil) | aiguë, tremblée | procédural |
+| Lisse (babil) | médiane, régulière | procédural |
+| Fils anonymes (babil) | chœur doux | procédural ; inversé sur Reflux, harmonisé sur Diapason, figé sur la Dérive |
+
+**Piper** propose plusieurs voix françaises, dont au moins un modèle multi-locuteurs qui
+donnerait de la variété. Les modèles exacts, leur qualité et surtout **leur licence** sont
+**à vérifier au moment de M5** : je ne les ai pas contrôlés en ligne. Une voix dont la
+licence n'est pas compatible est écartée par le script.
+
+## Fichiers (à créer en M5)
+
+- `content/voices/casting.json` : personnage → modèle Piper, locuteur, débit, hauteur, traitement.
+- `content/voices/lexique.json` : prononciation des noms propres.
+- `content/voices/manifest.json` : généré (id, empreinte, voix, durée, fichier, arc).
+- `assets/voices/<arc>/*.opus` : généré, sous Git LFS.
+- `tools/generate-voices.ts` : génération incrémentale, contrôle du budget, contrôle des licences.
+- `VALEURS.md §[voix]` : débit Opus, plafond, ducking, débit de lecture par défaut, seuils de préchargement.
+
+## Points à vérifier
+
+- Les licences des voix Piper retenues (usage dans un jeu, crédits exigés).
+- La qualité de la prononciation des noms inventés : le lexique peut ne pas suffire pour certaines voix.
+- La durée totale réelle une fois les textes générés en M5 (l'estimation ci-dessus est grossière).
+- Le stockage hors ligne : la limite de cache des navigateurs mobiles devrait laisser passer
+  60 Mo plus les assets, mais c'est à tester sur la tablette cible.

@@ -19,6 +19,7 @@ est **ce que l'on comprend**.
 | [`docs/LIEUX.md`](docs/LIEUX.md) | Les 262 lieux et 301 connaissances, par arc |
 | [`docs/GRAPHE.md`](docs/GRAPHE.md) | Graphes des dépendances de savoir, par arc |
 | [`docs/QUESTIONS-M0.md`](docs/QUESTIONS-M0.md) | Questions ouvertes de M0 |
+| [`docs/VOIX.md`](docs/VOIX.md) | Synthèse vocale : tout est lu (Piper, Opus 16 kbit/s), babil des Tisserands |
 | [`docs/ETAT-DU-PROJET.md`](docs/ETAT-DU-PROJET.md) | Passation, état des jalons |
 | [`content/universe.json`](content/universe.json) | Données de l'univers |
 
