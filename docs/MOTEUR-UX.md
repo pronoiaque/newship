@@ -285,9 +285,9 @@ outillage) ; seule sa partie « orbites » est refondue (rails).
 | Q-MOT-06 | Grésil : lune **captive de l'ombre** de Frimas, qui n'en sort que de 10:00 à 12:00 ? | **R : oui** (alternative : axe incliné, plus difficile à lire pour le joueur). |
 | Q-MOT-07 | Cendre avalée par **spirale** (son orbite décroît) et la Veilleuse qui gonfle surtout après 17:00 ? | **R : oui.** |
 | Q-MOT-08 | Lunes plus lentes (périodes de 4 à 7 min, orbites à 6–9 R) ? | **R : oui.** |
-| Q-MOT-09 | Contacts : Havok **dans le repère de surface** du corps dominant, et balayage continu pour le vaisseau rapide ? | **R : oui.** |
+| Q-MOT-09 *(précisée par EVO-05, `docs/RELIEF.md` Q-REL-03)* | Contacts : Havok **dans le repère de surface** du corps dominant, et balayage continu pour le vaisseau rapide ? | **R : oui.** |
 | Q-MOT-10 | Atterrissage **assisté** disponible (touche maintenue), désactivable ? | **R : oui.** |
-| Q-MOT-11 | Marche : 6 m/s, course 10 m/s, saut ≈ 2 m de haut sous 9 m/s², jetpack calé au banc ? | **R : oui, comme cibles de départ du banc.** |
+| Q-MOT-11 *(précisée par EVO-05, Q-REL-05 : plafond 0,7·√(gR) sur petits corps)* | Marche : 6 m/s, course 10 m/s, saut ≈ 2 m de haut sous 9 m/s², jetpack calé au banc ? | **R : oui, comme cibles de départ du banc.** |
 | Q-UX-01 | Instruments du cockpit **dans la cabine (3D)**, surimpression réduite au strict nécessaire ? | **R : oui.** |
 | Q-UX-02 | Vitesses toujours affichées **relatives** au corps dominant ou à la cible ? | **R : oui.** |
 | Q-UX-03 | Carte de bord avec **trajectoire prédite** et chronologie des rendez-vous découverts ? | **R : oui.** |
