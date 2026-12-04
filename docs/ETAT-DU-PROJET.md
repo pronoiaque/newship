@@ -2,11 +2,11 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : M0 — Univers (proposé, **en attente de validation**)
+## Jalon courant : M0 — Univers (**validé par l'auteur le 2026-12-04**)
 
 | Jalon | Statut |
 |---|---|
-| M0 Univers | proposé (2026-12-04) |
+| M0 Univers | **validé** (2026-12-04) : choix C-1 à C-4 confirmés, réponses recommandées Q-M0-01 à 10 adoptées |
 | M1 Squelette + système orbital | à faire |
 | M2 Vaisseau + vue continue + joystick T.16000M | à faire |
 | M3 Combinaison + collisions | à faire |
@@ -49,4 +49,8 @@
 
 ## Prochaine action
 
-L'auteur valide M0 (ou répond aux questions Q-M0-xx), puis M1 démarre.
+1. L'auteur fusionne la PR #1 (M0) dans `main`.
+2. Lancer `gh auth refresh -s workflow` (droit nécessaire pour pousser la CI).
+3. Démarrer **M1** : squelette du dépôt, CI, Babylon.js (WebGPU avec repli WebGL2),
+   scaling adaptatif, origine flottante, système orbital de Verlet visible, portage du
+   générateur `tools/m0` en TypeScript.

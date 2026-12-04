@@ -111,7 +111,7 @@ for cid, nom, typ, parent, grav, taille, arc, meca, pal in d.CORPS:
                       nb_lieux=sum(1 for l in lieux if l["corps"] == cid)))
 
 U = OrderedDict(
-    meta=dict(projet="NewShip", jalon="M0", statut="propose", version="0.1.0", langue="fr", echelle="x10",
+    meta=dict(projet="NewShip", jalon="M0", statut="valide", version="0.1.0", langue="fr", echelle="x10",
               note="Squelette ×10 : textes longs générés hors ligne en M5 ; nombres provisoires (calibrage M1/M2 puis VALEURS.md)."),
     boucle=dict(duree_s=1320, avertissement_s=1200, reveil=dict(corps="osier", lieu="os12")),
     peuples=dict(joueur=dict(id="vanniers", nom="Les Vanniers", monde="osier", vaisseau="La Nasse"),

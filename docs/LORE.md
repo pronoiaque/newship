@@ -1,6 +1,6 @@
-# LORE — NewShip · Jalon M0 (proposition à valider)
+# LORE — NewShip · Jalon M0 (validé)
 
-> **Statut : proposé, à l'échelle ×10** (corps, arcs, voyage par fil et 3e fin validés en Q&R le 2026-12-04).
+> **Statut : validé par l'auteur le 2026-12-04, à l'échelle ×10** (corps, arcs, voyage par fil et 3e fin validés en Q&R le 2026-12-04).
 > **30 corps · 262 lieux · 301 connaissances · 10 arcs + la finale · chemin critique de 43 lieux.**
 > Données : `content/universe.json`. Liste complète des lieux : `docs/LIEUX.md`.
 > Graphes par arc : `docs/GRAPHE.md`. Décisions et questions : `docs/QUESTIONS-M0.md`.

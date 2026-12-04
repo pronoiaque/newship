@@ -14,7 +14,10 @@
 | Voyage par fil ? | **Oui.** On l'apprend sur la Bourre, et il est sur le chemin critique. |
 | 3e fin ? | **Oui** : **Transmettre**, fin secrète par l'arc des Confins. |
 
-## Choix faits pendant la génération (à confirmer)
+> **M0 validé par l'auteur le 2026-12-04** (« M0 ok ») : les choix C-1 à C-4 sont confirmés
+> et les réponses recommandées aux Q-M0-01 à 10 sont adoptées.
+
+## Choix faits pendant la génération (confirmés)
 
 | # | Choix | Raison |
 |---|---|---|
@@ -23,9 +26,7 @@
 | **C-3** | L'Archive inversée demande **l'Horloge à rebours** (re6). | Elle force à comprendre Reflux avant d'y lire l'accord. |
 | **C-4** | Environ **120 lieux « d'ambiance »** : leur savoir n'est requis nulle part (récit, personnages, raccourcis). | Ce sont la profondeur et la récompense de l'exploration, sans allonger la partie obligatoire. |
 
-## Questions encore ouvertes
-
-> Chaque question a une **réponse recommandée (R)**. Sans retour, c'est elle qui s'appliquera.
+## Questions (réponses recommandées adoptées)
 
 | # | Question | Réponse recommandée |
 |---|---|---|
