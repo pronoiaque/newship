@@ -1,4 +1,4 @@
-# MOTEUR & UX — vue d'ensemble avant M2 (EVO-04, **conçue**)
+# MOTEUR & UX — vue d'ensemble avant M2 (EVO-04, **feu vert le 2026-12-04**)
 
 > But : capitaliser **avant** de coder M2 tout ce qu'Echo Solaris (v2.2 → v2.3, PATCH-001 à
 > 029, EVO-A à H) et Âtrebois/Timber Hearth (r178) ont coûté en tâtonnements : physique,
@@ -272,7 +272,8 @@ outillage) ; seule sa partie « orbites » est refondue (rails).
 
 ## 8. Q&R à valider avec l'auteur
 
-> Chaque question a une **réponse recommandée (R)**.
+> **Décision de l'auteur (2026-12-04)** : les 17 réponses recommandées sont **adoptées**.
+> Réponses explicites : rails analytiques, zone d'influence, GAME_SPEED ×1 par défaut, journal en pause selon la situation ; les 13 autres acceptées en bloc.
 
 | # | Question | Réponse recommandée |
 |---|---|---|
