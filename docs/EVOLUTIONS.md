@@ -10,6 +10,7 @@
 | EVO-02 | Synthèse vocale (Piper au build, babil tisserand) | conçue (spec validée : `docs/VOIX.md`) | M5–M6 |
 | EVO-03 | Portage complet du générateur d'univers en TypeScript (données + rendu de LIEUX.md et GRAPHE.md) | conçue | à décider |
 | EVO-04 | Moteur et UX d'ensemble : rails analytiques, horloge et rendez-vous du lore, repères, sphères d'influence, machine d'états du contact, cockpit et casque diégétiques | conçue, **feu vert le 2026-12-04** (Q&R : 17 R adoptées, `docs/MOTEUR-UX.md`) | M2–M5 |
+| EVO-05 | Relief modelé : forme SDF unique par corps (rendu, collision, pose, instruments), sphère-cube en quadtree + volumes, transitions point → imposteur → globe → sol, contrôleur de personnage sur relief, relief daté | conçue, **feu vert le 2026-12-04** (Q&R : 13 R adoptées, `docs/RELIEF.md`) | M2–M5 |
 
 ## EVO-01 — Socle M1
 

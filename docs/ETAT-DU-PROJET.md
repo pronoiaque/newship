@@ -85,6 +85,15 @@ d'influence, repères explicites, machine d'états du contact, cockpit et casque
 partie orbitale de M1 (Verlet pour les corps célestes) sera remplacée par des rails analytiques
 à l'étape 1 de M2 ; le reste du socle M1 (moteur, scaling, origine flottante, outillage) reste.
 
+## EVO-05 (relief modelé) : **feu vert le 2026-12-04**
+
+`docs/RELIEF.md` relit le relief, le LOD et la marche d'Echo Solaris et de Timber Hearth (10 constats),
+mesure ce que le lore exige (81 lieux intérieurs sur 262, formes non sphériques, relief daté, petits
+mondes où courir à 10 m/s satellise le joueur) et propose une **forme SDF unique par corps**, des
+transitions point → imposteur → globe → sol par erreur en pixels, et un contrôleur de personnage sur
+relief. **Validé** : les 13 réponses recommandées sont adoptées (forme SDF hybride, Veilleuse observée en vol,
+Frimas océan + îles + banquise). L'étape A entre dans M2.
+
 ## Prochaine action
 
 1. L'auteur fusionne les PR dans l'ordre : #1 (M0), #2 (voix), puis la PR M1.
