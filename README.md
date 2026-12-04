@@ -1,40 +1,151 @@
-# NewShip
+<div align="center">
 
-Jeu d'exploration spatiale 3D dans le navigateur. Le système de la **Veilleuse** revit
-sans fin ses **22 dernières minutes**. À bord de **la Nasse**, un vaisseau d'osier et de
-toile, on explore trente corps célestes, 262 lieux et une Graine. La seule progression
-est **ce que l'on comprend**.
+# 🧺🚀 NewShip
 
-- **Statut :** M0 (univers) validé ; **M1** (socle et système orbital) livré, en validation.
-- **Technologie :** Babylon.js (WebGPU, repli WebGL2), TypeScript, Vite ; Havok à venir ;
-  PC, tablette et mobile ; joystick Thrustmaster T.16000M (M2).
-- **Narration :** pré-générée hors ligne ; aucun appel réseau en jeu.
+### *Le système de la Veilleuse revit sans fin ses 22 dernières minutes.*
+### *D'une boucle à l'autre, tu ne gardes qu'une chose : ce que tu as compris.*
 
-## Lancer
+[![CI](https://github.com/pronoiaque/newship/actions/workflows/ci.yml/badge.svg)](https://github.com/pronoiaque/newship/actions/workflows/ci.yml)
+![Babylon.js](https://img.shields.io/badge/Babylon.js-9-bb464b?logo=babylondotjs&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
+![WebGPU](https://img.shields.io/badge/WebGPU-repli%20WebGL2-005a9c)
+![Hors ligne](https://img.shields.io/badge/narration-100%25%20hors%20ligne-6b8e23)
+![Jalon](https://img.shields.io/badge/jalon-M1%20livr%C3%A9-ff9a5a)
 
-```bash
-npm install
-npm run dev        # ouvre le système de la Veilleuse (F3 : debug)
-npm run ci         # types, lint, format, univers, tests, build
-```
+🌌 **30 corps célestes** · 📍 **262 lieux** · 🧠 **301 connaissances** · 🧵 **10 arcs** · ⏳ **boucle de 22 min** · 🎬 **3 fins** (dont une secrète)
 
-## Où lire
-
-| Fichier | Contenu |
-|---|---|
-| [`docs/PROMPT_NEWSHIP_v1.md`](docs/PROMPT_NEWSHIP_v1.md) | Spec maître : vision, stack, méthode, jalons |
-| [`docs/LORE.md`](docs/LORE.md) | Univers : peuples, mondes, mystère, lieux, palette |
-| [`docs/LIEUX.md`](docs/LIEUX.md) | Les 262 lieux et 301 connaissances, par arc |
-| [`docs/GRAPHE.md`](docs/GRAPHE.md) | Graphes des dépendances de savoir, par arc |
-| [`docs/QUESTIONS-M0.md`](docs/QUESTIONS-M0.md) | Décisions de M0 |
-| [`docs/VOIX.md`](docs/VOIX.md) | Synthèse vocale : tout est lu (Piper, Opus 16 kbit/s), babil des Tisserands |
-| [`docs/VALEURS.md`](docs/VALEURS.md) | Constantes (source de vérité) et registre des patchs |
-| [`docs/EVOLUTIONS.md`](docs/EVOLUTIONS.md) | Refontes |
-| [`docs/GUIDE-PATCHS.md`](docs/GUIDE-PATCHS.md) | Patcher sans réécrire, commandes utiles |
-| [`docs/ETAT-DU-PROJET.md`](docs/ETAT-DU-PROJET.md) | Passation, état des jalons |
-| [`content/universe.json`](content/universe.json) | Données de l'univers |
+</div>
 
 ---
 
-Inspiré d'Outer Wilds (Mobius Digital / Annapurna Interactive). Aucun contenu d'Outer
-Wilds n'est utilisé. Tous droits réservés.
+## ✨ Le pitch
+
+Tu te réveilles sur **Osier**, chez les **Vanniers**. Ton vaisseau, **la Nasse**, est fait
+d'osier et de toile. Au-dessus de toi, **la Veilleuse**, ton étoile, s'éteindra dans 22 minutes.
+
+Puis tu te réveilles. Encore. Au même endroit.
+
+Entre les mondes, les **Tisserands**, un peuple disparu, ont laissé des fils, des
+glyphes-nœuds et une **Graine**. Le **Peigne** te permet de lire leurs écrits, et ton
+**journal** relie les rumeurs entre elles. Il n'y a ni niveau, ni objet à ramasser, ni arbre
+de compétences : **seulement du savoir**.
+
+## 🎮 À quoi ça ressemble
+
+> 📸 *Captures réelles du jalon M1 : le système orbital en mouvement, rendu par Babylon.js.*
+
+| 🪐 Osier, côté jour, avec ses lunes et le satellite Fanal | 🌑 Bobine en orbite autour d'Osier |
+|---|---|
+| ![Osier côté jour](docs/img/m1_osier_cote-jour.png) | ![Bobine](docs/img/m1_bobine.png) |
+
+### 🛸 Le cockpit de la Nasse *(maquette, M2)*
+
+Les instruments sont **dans la cabine, en 3D**. La surimpression se limite au strict nécessaire.
+
+```
+╔══════════════════════════════════════════════════════════════╗
+║   ·        ✦            HUBLOT D'OSIER           ·      ✧    ║
+║        ·        ◯ Osier          ·                           ║
+║   ✧          ↗ vecteur vitesse         ◇ cible : Bobine      ║
+║                    ·        ✦                    ·           ║
+╠════════════╦══════════════════════════════╦══════════════════╣
+║ ⛽ ▰▰▰▰▱▱  ║  🧭 ALT  1 240 m   ⬇ -12 m/s ║  🕯️ lanterne     ║
+║ 🛡️ coque ok ║  ⟳ V rel. Osier   86 m/s     ║  🗺️ carte prédite ║
+║ 📻 radio ✓  ║  ⚠️ approche : 18 s           ║  📖 journal       ║
+╚════════════╩══════════════════════════════╩══════════════════╝
+```
+
+### 👨‍🚀 Le casque du scaphandre *(maquette, M3)*
+
+```
+   N ─────── NE ─────── E ──▲ Nasse 320 m ─── SE ─────── S
+                                                    ◐ mini-globe
+   O₂ ▰▰▰▰▰▰▰▱▱     jetpack ▰▰▰▱▱▱▱
+                           ✛
+                 « Fil tisserand détecté »
+```
+
+### 📖 Le journal de bord *(maquette, M4)*
+
+Le journal se lit comme un graphe : chaque rumeur mène à des faits, et les faits à une révélation.
+
+```
+  ❓ « Trois chants ouvrent la porte du ciel »            (rumeur, Doyenne Clisse)
+     ├──► ✅ Diapason : la croûte s'ouvre 12 s toutes les 90 s   (fait)
+     ├──► ✅ Reflux : le Pont n'est entier que de 15:00 à 19:00  (fait)
+     └──► ❔ ……………………………………                                (à découvrir)
+                         ▼
+                 🌱 LA GRAINE : cocon ouvert de 19:00 à 21:30
+```
+
+## 🌌 L'univers en chiffres
+
+| | |
+|---|---|
+| ☀️ Étoile | **la Veilleuse**, géante en fin de vie |
+| 🪐 Corps | **30** : planètes, lunes, une ceinture, une comète, des stations, une épave et **la Graine** |
+| 📍 Lieux | **262**, dont **43** sur le chemin critique et environ **120** d'ambiance |
+| 🧠 Connaissances | **301** : 260 faits, 27 rumeurs, 11 révélations, 3 accords |
+| 🧵 Arcs | **10**, plus la finale |
+| 🎬 Fins | **Semer** · **Dénouer** · *Transmettre* 🤫 |
+
+> 🧪 **L'univers est vérifié par un programme** : en partant du premier réveil, tous les
+> lieux et toutes les fins sont atteignables par propagation du savoir
+> (`npm run check:universe`, lancé en CI).
+
+## 🛠️ Sous le capot
+
+| | |
+|---|---|
+| 🎨 Rendu | Babylon.js · **WebGPU**, avec repli automatique sur **WebGL2** (au démarrage et en cours de partie) |
+| 🌍 Échelle | **origine flottante** : physique en double précision, aucune gigue à 45 km du soleil |
+| 🪐 Orbites | Verlet à 60 Hz, gravités mixtes 1/r et 1/r² · ensuite, **rails calés sur le lore** (EVO-04) |
+| ⛰️ Relief | **une forme procédurale (SDF) par corps** : rendu, collisions et marche à partir de la même source (EVO-05) |
+| 📱 Performance | scaling adaptatif de 1,5 à 2 · PC modeste **60 i/s**, tablette **30 i/s** |
+| 🕹️ Entrées | clavier, souris, tactile, et **joystick Thrustmaster T.16000M** complet |
+| 🗣️ Voix | **tout le texte est lu** (Piper en local), **babil procédural** pour les Tisserands |
+| 📴 Hors ligne | narration pré-générée, PWA : **aucun appel réseau en jeu** |
+
+## 🚀 Lancer
+
+```bash
+npm install
+npm run dev     # 🌌 le système de la Veilleuse, en mouvement
+npm run ci      # ✅ types, lint, univers, 65 tests, build
+```
+
+⌨️ **Tab** ou **clic** : viser un corps · **molette** : distance · **1 à 4** : vitesse ·
+**Espace** : pause · **F3** : debug · **L** : noms · **O** : orbites
+
+## 🗺️ Feuille de route
+
+| | Jalon | Statut |
+|---|---|---|
+| 🧵 | **M0** Univers à l'échelle ×10 | ✅ validé |
+| 🪐 | **M1** Socle et système orbital | ✅ livré |
+| 🛸 | **M2** Rails orbitaux, vaisseau, cockpit, relief SDF, T.16000M | 🔜 |
+| 👨‍🚀 | **M3** Scaphandre, marche sur relief, grottes | ⏳ |
+| ⏳ | **M4** Boucle, supernova, journal | ⏳ |
+| 📜 | **M5** Contenu narratif et voix | ⏳ |
+| 📱 | **M6** Mobile, audio adaptatif, PWA | ⏳ |
+
+## 📚 Documentation
+
+| 📄 | Contenu |
+|---|---|
+| [`PROMPT_NEWSHIP_v1.md`](docs/PROMPT_NEWSHIP_v1.md) | 🎯 spec maître : vision, stack, méthode, jalons |
+| [`LORE.md`](docs/LORE.md) | 🧺 peuples, mondes, mystère, palette, chronologie |
+| [`LIEUX.md`](docs/LIEUX.md) · [`GRAPHE.md`](docs/GRAPHE.md) | 📍 les 262 lieux et les graphes de savoir |
+| [`MOTEUR-UX.md`](docs/MOTEUR-UX.md) | ⚙️ moteur et UX : leçons d'Echo Solaris, audit du lore |
+| [`RELIEF.md`](docs/RELIEF.md) | ⛰️ corps modelés, transitions de l'espace au sol, marche |
+| [`VOIX.md`](docs/VOIX.md) | 🗣️ synthèse vocale |
+| [`VALEURS.md`](docs/VALEURS.md) | 🔢 toutes les constantes, synchronisées au code par un test |
+| [`EVOLUTIONS.md`](docs/EVOLUTIONS.md) · [`GUIDE-PATCHS.md`](docs/GUIDE-PATCHS.md) | 🔧 refontes et méthode de patch |
+| [`ETAT-DU-PROJET.md`](docs/ETAT-DU-PROJET.md) | 🧭 où en est le projet |
+
+---
+
+<div align="center">
+<sub>🌱 Successeur d'<i>Echo Solaris</i>. Inspiré d'Outer Wilds (Mobius Digital / Annapurna Interactive) ;
+aucun contenu d'Outer Wilds n'est utilisé. Tous droits réservés.</sub>
+</div>
