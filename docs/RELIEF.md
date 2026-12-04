@@ -1,4 +1,4 @@
-# RELIEF — corps modelés, transitions et déplacement au sol (EVO-05, **conçue**)
+# RELIEF — corps modelés, transitions et déplacement au sol (EVO-05, **feu vert le 2026-12-04**)
 
 > Demande de l'auteur : reprendre et améliorer nettement le relief et la physique du déplacement
 > sur le relief, surtout à pied ou en scaphandre. Éviter « une sphère avec des polygones posés
@@ -297,7 +297,9 @@ rayon nominal). Le radar, le mini-globe et l'altimètre lisent tous cette même 
 
 ## 9. Q&R à valider avec l'auteur
 
-> Chaque question a une **réponse recommandée (R)**. Aucune n'est encore validée.
+> **Décision de l'auteur (2026-12-04)** : les 13 réponses recommandées sont **adoptées**.
+> Réponses explicites : forme SDF hybride (Q-REL-01/02), Veilleuse en lieux observés en vol
+> (Q-REL-12), Frimas océan + îles + banquise (Q-REL-13) ; les 9 autres acceptées en bloc.
 
 | # | Question | Réponse recommandée |
 |---|---|---|
@@ -313,7 +315,7 @@ rayon nominal). Le radar, le mini-globe et l'altimètre lisent tous cette même 
 | Q-REL-10 | Génération **au chargement** (workers, cache IndexedDB) plutôt que des maillages cuits au build ? | **R : oui** : déterministe, léger, hors ligne après la première visite ; seules les textures CC0 sont des fichiers. |
 | Q-REL-11 | Résolution au sol de 0,5 m (PC) et 1 m (mobile), détail plus fin en normal maps ? | **R : oui.** |
 | Q-REL-12 | La Veilleuse a 8 lieux **avec** une position de surface (Couronne, Protubérances, Tache sombre, Orbite rasante, Vent stellaire…), alors qu'on ne marche pas sur une étoile. Est-ce que ce sont des **lieux d'observation en vol**, déclenchés à une altitude donnée au-dessus de la direction lat/lon ? | **R : oui.** Ils n'ont aucun relief foulable ; l'altitude de déclenchement va dans VALEURS. |
-| Q-REL-13 | Frimas (géante de glace) : un **océan de neige fondue non portant** (on s'y enfonce, givrage), des **îles flottantes** (Île de cristal, qui coule à 18:00), une **banquise polaire solide** (Pôle chantant), une haute atmosphère et un vortex en volumes de nuages ? | **R : oui.** *À vérifier contre l'intention de l'auteur.* |
+| Q-REL-13 | Frimas (géante de glace) : un **océan de neige fondue non portant** (on s'y enfonce, givrage), des **îles flottantes** (Île de cristal, qui coule à 18:00), une **banquise polaire solide** (Pôle chantant), une haute atmosphère et un vortex en volumes de nuages ? | **R : oui.** *Confirmé par l'auteur le 2026-12-04.* |
 
 ## 10. Phasage (s'insère dans celui d'EVO-04)
 
