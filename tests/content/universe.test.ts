@@ -34,7 +34,7 @@ describe('définitions physiques des corps', () => {
 
   it('chacun des 30 corps a une disposition dans VALEURS', () => {
     expect(defs).toHaveLength(30);
-    for (const d of defs) expect(d.orbite !== null || d.type === 'etoile', d.id).toBe(true);
+    for (const d of defs) expect(d.rail.type !== 'centre' || d.type === 'etoile', d.id).toBe(true);
   });
 
   it('les corps gravitants ont un mu positif, les autres aucun', () => {
@@ -44,13 +44,11 @@ describe('définitions physiques des corps', () => {
     }
   });
 
-  it('les orbites képlériennes autour d’un corps en 1/r sont circulaires', () => {
+  it('seules les orbites autour de l’étoile (1/r²) sont des ellipses képlériennes', () => {
     const parId = new Map(defs.map((d) => [d.id, d]));
     for (const d of defs) {
-      const o = d.orbite;
-      if (o?.type !== 'kepler') continue;
-      const parent = parId.get(d.parents[0]!)!;
-      if (parent.loi === '1/r') expect(o.e ?? 0, d.id).toBe(0);
+      if (d.rail.type !== 'kepler') continue;
+      expect(parId.get(d.parents[0]!)!.loi, d.id).toBe('1/r2');
     }
   });
 });

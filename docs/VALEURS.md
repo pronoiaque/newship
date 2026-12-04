@@ -10,7 +10,7 @@
 
 | Clé | Valeur |
 |---|---|
-| Version | 0.1.0 (jalon M1) |
+| Version | 0.2.0 (jalons M2 à M6 : jeu complet) |
 | Univers | `content/universe.json` 0.1.0, échelle ×10, validé le 2026-12-04 |
 
 ## [deps]
@@ -31,118 +31,340 @@ Versions figées exactement (sans `^`), relevées sur npm le 2026-12-04.
 | tsx | 4.23.15 | |
 | @types/node / globals | 26.6.11 / 17.15.0 | |
 
-Havok (`@babylonjs/havok`) et `@babylonjs/gui` seront ajoutés quand ils serviront (M3, M2).
+Aucune dépendance ajoutée en M2–M6 : collisions par formes SDF maison (EVO-05), interface en DOM
+et DynamicTexture, audio en Web Audio. Havok reste réservé aux futurs objets libres (EVO-05 §7).
 
+## Lecture
+
+- **Corps sur rails** (EVO-04 §3.4) : chaque corps suit une trajectoire analytique de t, réglée sur
+  les rendez-vous de `universe.json` (tests « lore » à ±2 s dans `tests/monde/rails.test.ts`).
+  `cercle` : orbite circulaire autour du parent ; `lune` : rayon en multiples du rayon du parent ;
+  `kepler` : ellipse autour de l'étoile, périastre daté par le lore (Errante 600 s, Graine 1215 s) ;
+  `navette`, `maille`, `gresil`, `cendre`, `bulle`, `balise`, `coorbital` : rails scénarisés.
+- **Gravité** : étoile en 1/r² partout ; planètes et lunes en 1/r dans leur zone d'influence,
+  pleine jusqu'à `SOI.pleinR` rayons, fondue jusqu'à `SOI.finR` ; une lune ne déborde jamais au-delà
+  de 45 % de la distance à son parent. Les champs locaux (`CHAMPS`) sont datés par l'horloge.
+- **GAME_SPEED_DEFAUT** est un index dans `GAME_SPEED_PRESETS` : 2 = « Normal » ×1 (EVO-04 Q-MOT-03).
+- **Relief** (EVO-05) : une forme SDF par corps, source unique du rendu et des collisions.
+  Les clés à majuscules internes (`tolerancePxPC`…) sont listées mais non vérifiées par le test.
 ## [physics]
-
-| Clé | Valeur | Rôle |
-|---|---|---|
-| `PHYSIQUE.hz` | 60 | Pas fixe (Hz, temps de jeu), découplé du rendu |
-| `PHYSIQUE.pasMaxParFrame` | 12 | Au-delà, le retard est abandonné (pas de spirale de la mort) |
-
-Lois : 1/r² pour la Veilleuse et la Graine, 1/r pour planètes et lunes, aucune pour stations,
-épaves et satellites artificiels. Attraction restreinte : une planète ne subit que l'étoile,
-une lune que sa planète ; le vaisseau et le joueur (M2) subissent tous les corps.
-
-## [game_speed]
-
-| Preset | Valeur |
-|---|---|
-| Contemplatif | 0,25 |
-| Exploration (défaut) | 0,5 |
-| Normal | 1 |
-| Rapide | 2 |
 
 | Clé | Valeur |
 |---|---|
-| `GAME_SPEED_DEFAUT` | 1 |
+| `PHYSIQUE.hz` | 60 |
+| `PHYSIQUE.pasMaxParFrame` | 12 |
 
-(`GAME_SPEED_DEFAUT` est l'index du preset : 1 = Exploration.)
+## [game_speed]
 
-## [loop]
-
-Durée de la boucle : 1320 s (22 min), avertissement à 1200 s, réveil à Osier (`os12`) —
-valeurs lues dans `content/universe.json`. La boucle elle-même arrive en M4.
+| Clé | Valeur |
+|---|---|
+| `GAME_SPEED_DEFAUT` | 2 |
 
 ## [bodies]
 
-| Clé | Valeur | Rôle |
-|---|---|---|
-| `MU_ETOILE` | 21000000 | mu de la Veilleuse (1/r²) |
-| `RAYON_PAR_TAILLE.geante` | 2000 | rayon (m) |
-| `RAYON_PAR_TAILLE.grande` | 600 | |
-| `RAYON_PAR_TAILLE.moyenne` | 400 | |
-| `RAYON_PAR_TAILLE.petite` | 120 | |
-| `RAYON_PAR_TAILLE.minuscule` | 45 | |
-| `RAYON_SPECIFIQUE.cendre` | 180 | planète naine |
-| `RAYON_SPECIFIQUE.graine` | 60 | |
-| `G_SURFACE_PAR_TAILLE.grande` | 12 | g de surface (m/s²) ; mu = g·R (1/r) |
-| `G_SURFACE_PAR_TAILLE.moyenne` | 9 | |
-| `G_SURFACE_PAR_TAILLE.petite` | 4 | |
-| `G_SURFACE_PAR_TAILLE.minuscule` | 1.5 | |
-| `G_SPECIFIQUE.graine` | 6 | mu = g·R² (1/r²) |
+| Clé | Valeur |
+|---|---|
+| `MU_ETOILE` | 21000000 |
+| `RAYON_PAR_TAILLE.geante` | 2000 |
+| `RAYON_PAR_TAILLE.grande` | 600 |
+| `RAYON_PAR_TAILLE.moyenne` | 400 |
+| `RAYON_PAR_TAILLE.petite` | 120 |
+| `RAYON_PAR_TAILLE.minuscule` | 45 |
+| `G_SURFACE_PAR_TAILLE.geante` | 5.25 |
+| `G_SURFACE_PAR_TAILLE.grande` | 12 |
+| `G_SURFACE_PAR_TAILLE.moyenne` | 9 |
+| `G_SURFACE_PAR_TAILLE.petite` | 4 |
+| `G_SURFACE_PAR_TAILLE.minuscule` | 1.5 |
+| `RAYON_SPECIFIQUE.cendre` | 180 |
+| `RAYON_SPECIFIQUE.graine` | 60 |
+| `G_SPECIFIQUE.graine` | 6 |
 
-### Orbites (calibrage M1, révisable au banc de calibration de M2)
+## [rails]
 
-| Clé | Valeur | Période obtenue |
-|---|---|---|
-| `ORBITES.cendre.a` | 4000 | 5,8 min |
-| `ORBITES.lisiere.a` | 7000 | 13,4 min |
-| `ORBITES.osier.a` | 11000 | 26,4 min |
-| `ORBITES.diapason.a` | 14500 | 39,9 min |
-| `ORBITES.soufflet.a` | 18500 | 57,5 min |
-| `ORBITES.fuseau.a` | 22000 | 74,6 min (ceinture : Fuseau, Dévidoir, Quenouille, Rouet) |
-| `ORBITES.rouet.a` | 24500 | 87,6 min |
-| `ORBITES.reflux.a` | 28000 | 107 min |
-| `ORBITES.ourlet.a` | 32500 | 134 min |
-| `ORBITES.frimas.a` | 38000 | 169 min |
-| `ORBITES.errante.a` | 21500 | comète, e = 0,86, 72 min |
-| `ORBITES.errante.e` | 0.86 | |
-| `ORBITES.graine.e` | 0.6 | |
-| `ORBITES.graine.periastre_s` | 1215 | **Périastre à 20:15** : cocon ouvert 19:00–21:30 (LORE) ; a ≈ 14 645 m, calculé |
-| `ORBITES.navette.periode_s` | 600 | huit guidé Diapason ↔ Soufflet (cinématique) |
-| `ORBITES.bulle.r` | 760 | flotte dans l'atmosphère de Soufflet (cinématique) |
-| `ORBITES.fanal.r` | 700 | satellite artificiel d'Osier (cinématique), 90 s |
+| Clé | Valeur |
+|---|---|
+| `RAILS.veilleuse.type` | centre |
+| `RAILS.cendre.type` | cendre |
+| `RAILS.cendre.a0` | 4000 |
+| `RAILS.cendre.phase_deg` | 20 |
+| `RAILS.lisiere.type` | cercle |
+| `RAILS.lisiere.a` | 7000 |
+| `RAILS.lisiere.phase_deg` | 140 |
+| `RAILS.escarbille.type` | lune |
+| `RAILS.escarbille.aR` | 7 |
+| `RAILS.escarbille.phase_deg` | 0 |
+| `RAILS.escarbille.incl_deg` | 8 |
+| `RAILS.osier.type` | cercle |
+| `RAILS.osier.a` | 11000 |
+| `RAILS.osier.phase_deg` | 250 |
+| `RAILS.bobine.type` | lune |
+| `RAILS.bobine.aR` | 6.5 |
+| `RAILS.bobine.phase_deg` | 30 |
+| `RAILS.pelote.type` | lune |
+| `RAILS.pelote.aR` | 8.5 |
+| `RAILS.pelote.phase_deg` | 200 |
+| `RAILS.pelote.incl_deg` | -6 |
+| `RAILS.fanal.type` | cercle_cine |
+| `RAILS.fanal.r` | 900 |
+| `RAILS.fanal.periode_s` | 120 |
+| `RAILS.fanal.phase_deg` | 90 |
+| `RAILS.fanal.incl_deg` | 20 |
+| `RAILS.diapason.type` | cercle |
+| `RAILS.diapason.a` | 14500 |
+| `RAILS.diapason.phase_deg` | 10 |
+| `RAILS.harmonique.type` | lune |
+| `RAILS.harmonique.aR` | 7 |
+| `RAILS.harmonique.phase_deg` | 120 |
+| `RAILS.navette.type` | navette |
+| `RAILS.navette.marge` | 1500 |
+| `RAILS.soufflet.type` | cercle |
+| `RAILS.soufflet.a` | 18500 |
+| `RAILS.soufflet.phase_deg` | 75 |
+| `RAILS.bulle.type` | bulle |
+| `RAILS.bulle.altitudeR` | 1.3 |
+| `RAILS.bulle.amplitudeR` | 0.12 |
+| `RAILS.bulle.periode_s` | 400 |
+| `RAILS.fuseau.type` | cercle |
+| `RAILS.fuseau.a` | 22000 |
+| `RAILS.fuseau.phase_deg` | 300 |
+| `RAILS.devidoir.type` | cercle |
+| `RAILS.devidoir.a` | 23300 |
+| `RAILS.devidoir.phase_deg` | 160 |
+| `RAILS.devidoir.incl_deg` | 2 |
+| `RAILS.quenouille.type` | cercle |
+| `RAILS.quenouille.a` | 23600 |
+| `RAILS.quenouille.phase_deg` | 50 |
+| `RAILS.quenouille.incl_deg` | -2 |
+| `RAILS.rouet.type` | coorbital |
+| `RAILS.rouet.de` | devidoir |
+| `RAILS.rouet.ecart` | 1500 |
+| `RAILS.reflux.type` | cercle |
+| `RAILS.reflux.a` | 28000 |
+| `RAILS.reflux.phase_deg` | 120 |
+| `RAILS.remous.type` | lune |
+| `RAILS.remous.aR` | 6 |
+| `RAILS.remous.phase_deg` | 0 |
+| `RAILS.ourlet.type` | cercle |
+| `RAILS.ourlet.a` | 32500 |
+| `RAILS.ourlet.phase_deg` | 330 |
+| `RAILS.maille.type` | maille |
+| `RAILS.maille.aR` | 7.2 |
+| `RAILS.maille.demiAngle_deg` | 24 |
+| `RAILS.ganse.type` | lune |
+| `RAILS.ganse.aR` | 9 |
+| `RAILS.ganse.phase_deg` | 225 |
+| `RAILS.frimas.type` | cercle |
+| `RAILS.frimas.a` | 38000 |
+| `RAILS.frimas.phase_deg` | 190 |
+| `RAILS.gresil.type` | gresil |
+| `RAILS.gresil.aR` | 8 |
+| `RAILS.gresil.ecart_deg` | 60 |
+| `RAILS.gresil.rampe_s` | 25 |
+| `RAILS.balise.type` | balise |
+| `RAILS.balise.r` | 42000 |
+| `RAILS.balise.y` | 1500 |
+| `RAILS.errante.type` | kepler |
+| `RAILS.errante.e` | 0.86 |
+| `RAILS.errante.omega_deg` | 40 |
+| `RAILS.errante.incl_deg` | 10 |
+| `RAILS.errante.altitudePeriastre` | 1000 |
+| `RAILS.ombrelle.type` | fixe |
+| `RAILS.ombrelle.r` | 9000 |
+| `RAILS.ombrelle.angle_deg` | 120 |
+| `RAILS.carene.type` | fixe |
+| `RAILS.carene.r` | 45000 |
+| `RAILS.carene.angle_deg` | 300 |
+| `RAILS.carene.y` | -2000 |
+| `RAILS.derive.type` | fixe |
+| `RAILS.derive.r` | 1500 |
+| `RAILS.derive.angle_deg` | 0 |
+| `RAILS.derive.y` | 200 |
+| `RAILS.graine.type` | kepler |
+| `RAILS.graine.e` | 0.6 |
+| `RAILS.graine.omega_deg` | 250 |
+| `RAILS.graine.incl_deg` | 6 |
+| `ORIENTATION_DEG.osier` | -133 |
+| `ROTATION_PROPRE_S.pelote` | 120 |
+| `ROTATION_PROPRE_S.fuseau` | 20 |
+| `ROTATION_PROPRE_S.rouet` | 60 |
 
-Lunes (orbites circulaires en 1/r, période = 2πa/√mu) : 1,6 min (Remous) à 3,1 min
-(Pelote, Ganse). Stations et épaves (Balise, Ombrelle, Carène, Dérive) : positions fixes.
-Le détail complet est dans `src/config/valeurs.ts` (`ORBITES`).
+## [etoile]
+
+| Clé | Valeur |
+|---|---|
+| `ETOILE.gonflement17h` | 0.08 |
+| `ETOILE.gonflement20h` | 0.4 |
+| `ETOILE.gonflementFinal` | 0.6 |
+| `ETOILE.t17h` | 1020 |
+| `ETOILE.t20h` | 1200 |
+
+## [soi]
+
+| Clé | Valeur |
+|---|---|
+| `SOI.pleinR` | 10 |
+| `SOI.finR` | 15 |
+| `SOI.structuresR` | 8 |
+
+## [champs]
+
+| Clé | Valeur |
+|---|---|
+| `CHAMPS.harmoniqueChant` | 2 |
+| `CHAMPS.harmoniqueRepos` | 0.5 |
+| `CHAMPS.fanalRayonApesanteur` | 120 |
+| `CHAMPS.bobineRayonFil` | 6 |
+| `CHAMPS.osierBrise` | 2.5 |
+
+## [vaisseau]
+
+| Clé | Valeur |
+|---|---|
+| `VAISSEAU.pousseePrincipale` | 14 |
+| `VAISSEAU.pousseeLaterale` | 7 |
+| `VAISSEAU.pousseeBoost` | 2 |
+| `VAISSEAU.vitesseRotation` | 1.4 |
+| `VAISSEAU.amortissementRotation` | 3 |
+| `VAISSEAU.carburant_s` | 600 |
+| `VAISSEAU.rayonCoque` | 3 |
+| `VAISSEAU.hauteurPatins` | 2.2 |
+| `VAISSEAU.vitessePoseMax` | 3.5 |
+| `VAISSEAU.penteMax_deg` | 20 |
+| `VAISSEAU.vitesseImpactDegats` | 12 |
+| `VAISSEAU.vitesseImpactMort` | 35 |
+| `VAISSEAU.altitudeRecapture` | 6 |
+| `VAISSEAU.vitesseMaxAssistance` | 18 |
+| `VAISSEAU.vitesseMinAssistance` | 2 |
+| `VAISSEAU.rayonEmbarquement` | 6 |
+
+## [joueur]
+
+| Clé | Valeur |
+|---|---|
+| `JOUEUR.rayonCapsule` | 0.35 |
+| `JOUEUR.hauteur` | 1.8 |
+| `JOUEUR.marche` | 6 |
+| `JOUEUR.course` | 10 |
+| `JOUEUR.froude` | 0.7 |
+| `JOUEUR.saut` | 6 |
+| `JOUEUR.controleAir` | 0.2 |
+| `JOUEUR.penteMarche_deg` | 35 |
+| `JOUEUR.penteGlisse_deg` | 50 |
+| `JOUEUR.marcheAuto` | 0.35 |
+| `JOUEUR.collage` | 0.3 |
+| `JOUEUR.jetpack` | 7 |
+| `JOUEUR.jetpack_s` | 12 |
+| `JOUEUR.o2_s` | 360 |
+| `JOUEUR.atterrissageDegats` | 12 |
+| `JOUEUR.atterrissageMort` | 20 |
+| `JOUEUR.rotationVerticale_degs` | 90 |
+
+## [atmospheres]
+
+| Clé | Valeur |
+|---|---|
+| `ATMOSPHERES.osier.epaisseurR` | 0.35 |
+| `ATMOSPHERES.osier.echelle` | 50 |
+| `ATMOSPHERES.osier.trainee` | 0.35 |
+| `ATMOSPHERES.osier.respirable` | true |
+| `ATMOSPHERES.osier.couleur` | #9fc7e8 |
+| `ATMOSPHERES.lisiere.epaisseurR` | 0.25 |
+| `ATMOSPHERES.lisiere.echelle` | 40 |
+| `ATMOSPHERES.lisiere.trainee` | 0.25 |
+| `ATMOSPHERES.lisiere.respirable` | false |
+| `ATMOSPHERES.lisiere.couleur` | #e8a27a |
+| `ATMOSPHERES.diapason.epaisseurR` | 0.3 |
+| `ATMOSPHERES.diapason.echelle` | 45 |
+| `ATMOSPHERES.diapason.trainee` | 0.3 |
+| `ATMOSPHERES.diapason.respirable` | false |
+| `ATMOSPHERES.diapason.couleur` | #cdeefa |
+| `ATMOSPHERES.soufflet.epaisseurR` | 0.5 |
+| `ATMOSPHERES.soufflet.echelle` | 90 |
+| `ATMOSPHERES.soufflet.trainee` | 0.4 |
+| `ATMOSPHERES.soufflet.respirable` | false |
+| `ATMOSPHERES.soufflet.couleur` | #e7b57a |
+| `ATMOSPHERES.reflux.epaisseurR` | 0.25 |
+| `ATMOSPHERES.reflux.echelle` | 40 |
+| `ATMOSPHERES.reflux.trainee` | 0.25 |
+| `ATMOSPHERES.reflux.respirable` | false |
+| `ATMOSPHERES.reflux.couleur` | #b8bcc8 |
+| `ATMOSPHERES.ourlet.epaisseurR` | 0.2 |
+| `ATMOSPHERES.ourlet.echelle` | 35 |
+| `ATMOSPHERES.ourlet.trainee` | 0.2 |
+| `ATMOSPHERES.ourlet.respirable` | false |
+| `ATMOSPHERES.ourlet.couleur` | #f2ead8 |
+| `ATMOSPHERES.frimas.epaisseurR` | 0.45 |
+| `ATMOSPHERES.frimas.echelle` | 80 |
+| `ATMOSPHERES.frimas.trainee` | 0.5 |
+| `ATMOSPHERES.frimas.respirable` | false |
+| `ATMOSPHERES.frimas.couleur` | #bfe0f5 |
+| `ATMOSPHERES.frimas.givrante` | true |
+
+## [relief]
+
+| Clé | Valeur |
+|---|---|
+| `RELIEF.segmentsTuile` | 24 |
+| `RELIEF.tolerancePxPC` | 2 |
+| `RELIEF.tolerancePxMobile` | 4 |
+| `RELIEF.resolutionPC` | 0.5 |
+| `RELIEF.resolutionMobile` | 1 |
+| `RELIEF.budgetMs` | 5 |
+| `RELIEF.tuilesMaxPC` | 400 |
+| `RELIEF.tuilesMaxMobile` | 200 |
+| `RELIEF.cellulesVolume` | 56 |
+
+## [lieux]
+
+| Clé | Valeur |
+|---|---|
+| `LIEUX.rayonDecouverte` | 14 |
+| `LIEUX.altitudeObservationEtoile` | 1500 |
+| `LIEUX.angleObservationEtoile_deg` | 18 |
 
 ## [perf]
 
-| Clé | Valeur | Rôle |
-|---|---|---|
-| `PERF.scalingPC` | 1.5 | setHardwareScalingLevel par défaut sur PC |
-| `PERF.scalingMobile` | 2 | mobile, tablette, écran HiDPI |
-| `PERF.scalingMax` | 2 | plancher de résolution |
-| `PERF.degradationApres_s` | 3 | descente au max si moyenne > budget pendant 3 s |
-| `PERF.remonteeApres_s` | 10 | remontée d'un pas après 10 s sous 75 % du budget |
-| `PERF.remonteeRatio` | 0.75 | |
-| `PERF.pasRemontee` | 0.25 | |
-| `PERF.lissage` | 0.1 | moyenne exponentielle de la durée de frame |
-| `PERF.frameIgnoreeMs` | 250 | frames plus longues ignorées (onglet en veille) |
-
-Budgets : 16,7 ms (60 i/s) sur PC, 33,3 ms (30 i/s) sur mobile.
-`devicePixelRatio` plafonné à 1 (`adaptToDeviceRatio: false`). `?scale=1.25` force un niveau
-(et coupe l'adaptatif), `?rendu=webgl2` force WebGL2.
+| Clé | Valeur |
+|---|---|
+| `PERF.scalingPC` | 1.5 |
+| `PERF.scalingMobile` | 2 |
+| `PERF.scalingMax` | 2 |
+| `PERF.budgetPCms` | 16.66666667 |
+| `PERF.budgetMobileMs` | 33.33333333 |
+| `PERF.degradationApres_s` | 3 |
+| `PERF.remonteeApres_s` | 10 |
+| `PERF.remonteeRatio` | 0.75 |
+| `PERF.pasRemontee` | 0.25 |
+| `PERF.lissage` | 0.1 |
+| `PERF.frameIgnoreeMs` | 250 |
 
 ## [origin]
 
-| Clé | Valeur | Rôle |
-|---|---|---|
-| `ORIGINE_FLOTTANTE.seuil` | 1000 | recentrage du rendu quand la cible s'éloigne de 1 km |
+| Clé | Valeur |
+|---|---|
+| `ORIGINE_FLOTTANTE.seuil` | 1000 |
 
 ## [camera]
 
 | Clé | Valeur |
 |---|---|
-| `CAMERA.minZ` | 0.5 |
+| `CAMERA.minZ` | 0.1 |
 | `CAMERA.maxZ` | 400000 |
-| `CAMERA.distanceMax` | 150000 |
-| `CAMERA.champ_deg` | 60 |
-| `CAMERA.decalageJour_rad` | 0.6 |
+| `CAMERA.champ_deg` | 70 |
+| `CAMERA.sensibiliteSouris` | 0.0022 |
 
-Profondeur inversée (`useReverseDepthBuffer`) pour garder la précision de 0,5 m à 400 km.
+## [input-joystick]
+
+| Clé | Valeur |
+|---|---|
+| `ENTREES.zoneMorte` | 0.08 |
+| `ENTREES.zoneMorteTorsion` | 0.15 |
+| `ENTREES.zoneMorteExtremite` | 0.02 |
+| `ENTREES.expo` | 0.35 |
+| `ENTREES.cranSlider` | 0.05 |
+| `ENTREES.appuiLong_ms` | 400 |
+| `ENTREES.doubleAppui_ms` | 300 |
+
 
 ## Registre des patchs
 
@@ -151,3 +373,11 @@ Profondeur inversée (`useReverseDepthBuffer`) pour garder la précision de 0,5 
 | PATCH-001 | 2026-12-04 | `doNotSyncBoundingInfo` retiré des corps | Boîtes englobantes figées à la position de départ : le frustum culling cachait les corps qui avaient bougé (Bobine invisible). Vu au test de fumée. |
 | PATCH-002 | 2026-12-04 | Repli WebGL2 **en cours de partie** après 3 pertes du périphérique WebGPU | En Chrome headless (WebGPU logiciel), le périphérique se perdait en boucle et le rendu s'arrêtait. Le repli n'existait qu'au démarrage. |
 | PATCH-003 | 2026-12-04 | La caméra vise le **côté jour** du corps choisi | Les corps apparaissaient presque noirs (côté nuit). |
+| PATCH-004 | 2026-12-04 | Garde-fou de distance sur le huit de la Navette | Diapason et Soufflet se rapprochent en fin de boucle : les lobes frôlaient Soufflet et le passage au plus près tombait à 726 s au lieu de 960 s. |
+| PATCH-005 | 2026-12-04 | Zone d'influence d'une lune plafonnée à 45 % de la distance au(x) parent(s) | Bobine (et la Navette à 300 s) « volait » la surface d'Osier (de Diapason) : le joueur changeait de repère et tombait. |
+| PATCH-006 | 2026-12-04 | Altitude des écorces = hauteur radiale exacte, pas la SDF | La SDF d'écorce est volontairement sous-estimée (×0,85, tracé sûr) : le vaisseau posé se croyait sous le sol et ne décollait pas. |
+| PATCH-007 | 2026-12-04 | Poussée verticale = poussée principale (14 m/s²) | Avec la poussée latérale (7), le vaisseau ne pouvait pas décoller d'un corps à 9 m/s². |
+| PATCH-008 | 2026-12-04 | Balises de lieux en losanges flottants (10–14 m) | Au réveil, l'œil était **dans** le pilier du Hamac : écran uniformément beige. |
+| PATCH-009 | 2026-12-04 | Enroulement des tuiles inversé (main gauche, Babylon) | Le sol proche était éliminé par le culling : on voyait les étoiles sous ses pieds et l'intérieur de l'autre hémisphère. |
+| PATCH-010 | 2026-12-04 | `ORIENTATION_DEG.osier` = −133° | Le réveil au Hamac se faisait en pleine nuit. |
+| PATCH-011 | 2026-12-04 | Pose des lieux intérieurs : pas réduit et repli sur le point le plus proche | Le tracé sautait la coque fine percée de Maille (champ non 1-lipschitzien) ; l'entrée est posée au bord d'une ouverture. |

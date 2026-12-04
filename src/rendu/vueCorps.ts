@@ -1,0 +1,205 @@
+import type { Scene } from '@babylonjs/core/scene';
+import { Color3 } from '@babylonjs/core/Maths/math.color';
+import { Quaternion } from '@babylonjs/core/Maths/math.vector';
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+import type { Mesh } from '@babylonjs/core/Meshes/mesh';
+import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
+import { RELIEF } from '../config/valeurs';
+import type { Forme } from '../monde/forme/formes';
+import {
+  type CleTuile,
+  construireTuile,
+  directionTuile,
+  espacementTuile,
+  surfaceNets,
+} from '../monde/forme/maillage';
+import { type Vec3, dot, length, normalize, scale, sub } from '../physics/vec3';
+import type { Quat } from '../physics/quat';
+import { versMesh } from './maillageBabylon';
+
+const cle = (k: CleTuile): string => `${k.face}/${k.niveau}/${k.ix}/${k.iy}`;
+
+interface Tuile {
+  mesh: Mesh;
+  vu: number;
+}
+
+/** Budget partagé entre tous les corps pour la frame courante. */
+export const budget = { restantMs: RELIEF.budgetMs, tuilesFrame: 0 };
+
+/**
+ * Vue d'un corps : un nœud racine (position relative à la caméra, rotation propre) et
+ * - écorce : tuiles sphère-cube en quadtree, raffinées selon l'erreur projetée en pixels,
+ *   jupes contre les fissures, culling d'horizon ;
+ * - volume : maillage surface nets (régénéré quand la forme change d'état), imposteur au loin.
+ */
+export class VueCorps {
+  readonly racine: TransformNode;
+  readonly materiau: StandardMaterial;
+  private readonly tuiles = new Map<string, Tuile>();
+  private volume: Mesh | null = null;
+  private versionVolume = '';
+  private imposteur: Mesh | null = null;
+  private horloge = 0;
+  /** Nombre de tuiles affichées (debug). */
+  affichees = 0;
+
+  constructor(
+    private readonly scene: Scene,
+    readonly forme: Forme,
+    palette: string[],
+    private readonly mobile: boolean,
+  ) {
+    this.racine = new TransformNode(`corps-${forme.id}`, scene);
+    this.racine.rotationQuaternion = Quaternion.Identity();
+    this.materiau = new StandardMaterial(`mat-${forme.id}`, scene);
+    this.materiau.specularColor = Color3.Black();
+    this.materiau.diffuseColor = Color3.White();
+    if (forme.emission) this.materiau.emissiveColor = new Color3(...forme.emission);
+    if (forme.type === 'volume') {
+      this.imposteur = CreateSphere(
+        `imp-${forme.id}`,
+        { diameter: forme.rayon * 1.6, segments: 12 },
+        scene,
+      );
+      const m = new StandardMaterial(`mimp-${forme.id}`, scene);
+      m.diffuseColor = Color3.FromHexString(palette[0] ?? '#888888');
+      m.specularColor = Color3.Black();
+      if (forme.emission) m.emissiveColor = new Color3(...forme.emission).scale(2);
+      this.imposteur.material = m;
+      this.imposteur.parent = this.racine;
+      this.imposteur.isPickable = false;
+    }
+  }
+
+  /** Place le corps (coordonnées de rendu, relatives à la caméra). */
+  placer(pRendu: Vec3, q: Quat): void {
+    this.racine.position.set(pRendu.x, pRendu.y, pRendu.z);
+    this.racine.rotationQuaternion!.set(q.x, q.y, q.z, q.w);
+  }
+
+  /**
+   * Met à jour le niveau de détail. `camLocal` : caméra dans le repère du corps ;
+   * `pxParRad` : pixels par radian à l'écran.
+   */
+  mettreAJour(camLocal: Vec3, t: number, pxParRad: number): void {
+    this.horloge++;
+    const dist = length(camLocal);
+    const f = this.forme;
+    if (f.type === 'volume') {
+      // Un volume se maille quand il couvre assez de pixels pour en valoir la peine.
+      const px = (f.rayonEnglobant / Math.max(dist, 1)) * pxParRad;
+      const version = f.version?.(t) ?? '';
+      if (px > 40 && (!this.volume || version !== this.versionVolume) && budget.restantMs > 0) {
+        const t0 = performance.now();
+        const m = surfaceNets(f, f.cellules ?? RELIEF.cellulesVolume, t);
+        this.volume?.dispose();
+        this.volume = versMesh(`vol-${f.id}`, m, this.scene);
+        this.volume.material = this.materiau;
+        this.volume.parent = this.racine;
+        this.versionVolume = version;
+        budget.restantMs -= performance.now() - t0;
+      }
+      const proche = !!this.volume && px > 25;
+      this.volume?.setEnabled(proche);
+      this.imposteur?.setEnabled(!proche);
+      return;
+    }
+    if (f.type !== 'ecorce') return;
+    const tol = this.mobile ? RELIEF.tolerancePxMobile : RELIEF.tolerancePxPC;
+    const resol = this.mobile ? RELIEF.resolutionMobile : RELIEF.resolutionPC;
+    const plafond = this.mobile ? RELIEF.tuilesMaxMobile : RELIEF.tuilesMaxPC;
+    const S = RELIEF.segmentsTuile;
+    const camDir = dist > 1e-6 ? scale(camLocal, 1 / dist) : { x: 0, y: 1, z: 0 };
+    // Horizon : au-delà, les tuiles sont cachées par la courbure.
+    const cosHorizon = dist > f.rayon ? f.rayon / dist : -1;
+    const choisies: CleTuile[] = [];
+    const visite = (k: CleTuile): void => {
+      const dirT = directionTuile(k);
+      const demiAngle = (Math.PI / 4) * 2 ** -k.niveau * 1.5;
+      // Culling d'horizon : l'angle entre la tuile et la caméra dépasse l'horizon + la tuile.
+      const c = dot(dirT, camDir);
+      if (
+        k.niveau > 0 &&
+        Math.acos(Math.max(-1, Math.min(1, c))) > Math.acos(cosHorizon) + demiAngle + 0.15
+      )
+        return;
+      const e = espacementTuile(f.rayon, k.niveau, S);
+      const centre = scale(dirT, f.rayon);
+      const dTuile = Math.max(1, length(sub(camLocal, centre)) - f.rayon * demiAngle);
+      const px = (e / dTuile) * pxParRad;
+      if (px > tol && e > resol && k.niveau < 20 && choisies.length < plafond) {
+        const enfants: CleTuile[] = [];
+        for (let j = 0; j < 2; j++)
+          for (let i = 0; i < 2; i++)
+            enfants.push({
+              face: k.face,
+              niveau: k.niveau + 1,
+              ix: k.ix * 2 + i,
+              iy: k.iy * 2 + j,
+            });
+        // On ne descend que si les enfants sont prêts (ou constructibles) : pas de trou.
+        const prets = enfants.every((en) => this.tuiles.has(cle(en)));
+        if (prets || this.construire(enfants, t)) {
+          for (const en of enfants) visite(en);
+          return;
+        }
+      }
+      choisies.push(k);
+    };
+    for (let face = 0; face < 6; face++) {
+      const racine = { face, niveau: 0, ix: 0, iy: 0 };
+      if (!this.tuiles.has(cle(racine))) this.construireUne(racine, t);
+      visite(racine);
+    }
+    const actives = new Set(choisies.map(cle));
+    for (const [k, tu] of this.tuiles) {
+      const on = actives.has(k);
+      tu.mesh.setEnabled(on);
+      if (on) tu.vu = this.horloge;
+    }
+    this.affichees = actives.size;
+    // Libération des tuiles inutilisées depuis longtemps (les racines restent).
+    if (this.horloge % 120 === 0) {
+      for (const [k, tu] of this.tuiles) {
+        if (!k.includes('/0/') && this.horloge - tu.vu > 600) {
+          tu.mesh.dispose();
+          this.tuiles.delete(k);
+        }
+      }
+    }
+  }
+
+  private construire(enfants: CleTuile[], t: number): boolean {
+    if (budget.restantMs <= 0) return false;
+    for (const k of enfants) if (!this.tuiles.has(cle(k))) this.construireUne(k, t);
+    return true;
+  }
+
+  private construireUne(k: CleTuile, t: number): void {
+    const t0 = performance.now();
+    const m = construireTuile(this.forme, k, RELIEF.segmentsTuile, t);
+    const mesh = versMesh(`tuile-${this.forme.id}-${cle(k)}`, m, this.scene);
+    mesh.material = this.materiau;
+    mesh.parent = this.racine;
+    this.tuiles.set(cle(k), { mesh, vu: this.horloge });
+    budget.restantMs -= performance.now() - t0;
+    budget.tuilesFrame++;
+  }
+
+  /** Les formes datées d'écorce (îles de Frimas) : on reconstruit les tuiles de temps en temps. */
+  invalider(): void {
+    for (const tu of this.tuiles.values()) tu.mesh.dispose();
+    this.tuiles.clear();
+  }
+
+  setEnabled(on: boolean): void {
+    this.racine.setEnabled(on);
+  }
+
+  /** Direction de la caméra dans le repère local (utile au mini-globe). */
+  static directionLocale(camLocal: Vec3): Vec3 {
+    return normalize(camLocal);
+  }
+}

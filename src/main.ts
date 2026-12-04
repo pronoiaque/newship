@@ -1,30 +1,14 @@
-import '@babylonjs/core/Culling/ray'; // nécessaire au picking (viser un corps au clic / tap)
 import { Scene } from '@babylonjs/core/scene';
-import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera';
-import { Vector3 } from '@babylonjs/core/Maths/math.vector';
-import { Color4 } from '@babylonjs/core/Maths/math.color';
 import { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation';
-import { PointerEventTypes } from '@babylonjs/core/Events/pointerEvents';
 import universeJson from '../content/universe.json';
 import type { Universe } from './content/schema';
-import {
-  CAMERA,
-  GAME_SPEED_DEFAUT,
-  GAME_SPEED_PRESETS,
-  ORIGINE_FLOTTANTE,
-  PHYSIQUE,
-} from './config/valeurs';
 import { createEngine } from './engine/createEngine';
 import { AdaptiveScaling, scalingConfigPour } from './engine/adaptiveScaling';
-import { FloatingOrigin } from './engine/floatingOrigin';
-import { OrbitalSystem } from './physics/orbitalSystem';
-import { FixedStepper } from './physics/verlet';
-import { distance, sub } from './physics/vec3';
-import { buildBodyDefs } from './world/systemDef';
-import { SystemView } from './world/systemView';
+import { distance } from './physics/vec3';
 import { DebugOverlay } from './ui/debugOverlay';
-import { Labels } from './ui/labels';
+import { Jeu } from './jeu/jeu';
 import './style.css';
+import './ui/interface.css';
 
 const universe = universeJson as unknown as Universe;
 
@@ -55,105 +39,22 @@ async function demarrer(): Promise<void> {
   engine.setHardwareScalingLevel(scaling.level);
 
   const scene = new Scene(engine);
-  scene.clearColor = new Color4(0.008, 0.01, 0.022, 1);
   scene.skipPointerMovePicking = true;
   scene.autoClear = true;
 
-  // --- Physique ---
-  const defs = buildBodyDefs(universe.corps);
-  const system = new OrbitalSystem(defs);
-  const origine = new FloatingOrigin(ORIGINE_FLOTTANTE.seuil);
-  const pas = new FixedStepper(1 / PHYSIQUE.hz, PHYSIQUE.pasMaxParFrame);
-  let vitesseIdx: number = GAME_SPEED_DEFAUT;
-  let enPause = false;
-  let alpha = 0;
+  const jeu = new Jeu(scene, engine, universe, canvas, ui);
+  // ?t=secondes : démarrer plus tard dans la boucle (sondes visuelles, tests).
+  const tDepart = Number(params.get('t'));
+  if (tDepart > 0) jeu.horloge.t = Math.min(tDepart, universe.boucle.duree_s - 1);
+  const aller = params.get('aller');
+  if (aller) {
+    const [corps, lat, lon, alt, aBord] = aller.split(',');
+    jeu.allerA(corps!, Number(lat), Number(lon), Number(alt), aBord !== 'pied');
+  }
 
-  // --- Caméra (orbitale autour de la cible, en attendant le vaisseau en M2) ---
-  const camera = new ArcRotateCamera('camera', -Math.PI / 2, 1.15, 1000, Vector3.Zero(), scene);
-  camera.minZ = CAMERA.minZ;
-  camera.maxZ = CAMERA.maxZ;
-  camera.fov = (CAMERA.champ_deg * Math.PI) / 180;
-  camera.wheelDeltaPercentage = 0.02;
-  camera.pinchDeltaPercentage = 0.004;
-  camera.panningSensibility = 0;
-  camera.upperRadiusLimit = CAMERA.distanceMax;
-  camera.attachControl(true);
-
-  const view = new SystemView(scene, system);
-  const ordre = universe.corps.map((c) => c.id);
-  const defsParId = new Map(defs.map((d) => [d.id, d]));
-  let cible = universe.boucle.reveil.corps;
-  let enfantsCible = new Set<string>();
-
-  const viser = (id: string): void => {
-    const d = defsParId.get(id);
-    if (!d) return;
-    cible = id;
-    enfantsCible = new Set(defs.filter((x) => x.parents[0] === id).map((x) => x.id));
-    camera.lowerRadiusLimit = d.rayon * CAMERA.distanceMinRayons;
-    camera.radius = Math.max(d.rayon * CAMERA.distanceInitialeRayons, 150);
-    // Côté jour : la caméra se place entre le corps et l'étoile, décalée pour voir le terminateur.
-    const vers = sub(system.get('veilleuse').world, system.get(id).world);
-    if (d.type !== 'etoile' && Math.hypot(vers.x, vers.z) > 0) {
-      camera.alpha = Math.atan2(vers.z, vers.x) + CAMERA.decalageJour_rad;
-      camera.beta = 1.15;
-    }
-  };
-  viser(cible);
-
-  // --- Interface ---
   const debug = new DebugOverlay(ui);
-  const principaux = new Set(
-    defs.filter((d) => d.parents.length === 0 || d.parents[0] === 'veilleuse').map((d) => d.id),
-  );
-  const labels = new Labels(ui, new Map(defs.map((d) => [d.id, d.nom])), principaux);
   const instrumentation = new SceneInstrumentation(scene);
-
-  const suivant = (sens: 1 | -1): void => {
-    const i = ordre.indexOf(cible);
-    viser(ordre[(i + sens + ordre.length) % ordre.length]!);
-  };
-  const changerVitesse = (i: number): void => {
-    vitesseIdx = Math.min(Math.max(i, 0), GAME_SPEED_PRESETS.length - 1);
-  };
-
-  window.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab') {
-      e.preventDefault();
-      suivant(e.shiftKey ? -1 : 1);
-    } else if (e.key >= '1' && e.key <= '4') changerVitesse(Number(e.key) - 1);
-    else if (e.key === ' ') enPause = !enPause;
-    else if (e.key === 'F3') {
-      e.preventDefault();
-      debug.basculer();
-    } else if (e.key === 'l' || e.key === 'L') labels.basculer();
-    else if (e.key === 'o' || e.key === 'O') view.basculerOrbites();
-  });
-  document.getElementById('btn-prec')?.addEventListener('click', () => suivant(-1));
-  document.getElementById('btn-suiv')?.addEventListener('click', () => suivant(1));
-  document
-    .getElementById('btn-vitesse')
-    ?.addEventListener('click', () => changerVitesse((vitesseIdx + 1) % GAME_SPEED_PRESETS.length));
-
-  scene.onPointerObservable.add((pi) => {
-    if (pi.type !== PointerEventTypes.POINTERTAP) return;
-    const id = (pi.pickInfo?.pickedMesh?.metadata as { bodyId?: string } | null)?.bodyId;
-    if (id) viser(id);
-  });
-
-  // --- Boucle : physique à pas fixe, puis placement en coordonnées de rendu ---
-  scene.onBeforeRenderObservable.add(() => {
-    if (!enPause) {
-      const r = pas.advance(engine.getDeltaTime() / 1000, GAME_SPEED_PRESETS[vitesseIdx]!.valeur);
-      for (let i = 0; i < r.steps; i++) system.step(pas.h);
-      alpha = r.alpha;
-    }
-    const cibleMonde = system.renderPosition(cible, alpha);
-    origine.update(cibleMonde);
-    const t = origine.toRender(cibleMonde);
-    camera.target.set(t.x, t.y, t.z);
-    view.update(origine, alpha, camera.position);
-  });
+  scene.onBeforeRenderObservable.add(() => jeu.frame());
 
   let dernierOverlay = 0;
   let images = 0;
@@ -162,37 +63,49 @@ async function demarrer(): Promise<void> {
     if (++images === 60) debugExpose.pret = true;
     const niveau = scaling.update(engine.getDeltaTime());
     if (niveau !== engine.getHardwareScalingLevel()) engine.setHardwareScalingLevel(niveau);
-    labels.update(scene, camera, view.meshes, cible, enfantsCible);
     const now = performance.now();
     if (now - dernierOverlay > 250) {
       dernierOverlay = now;
-      const p = GAME_SPEED_PRESETS[vitesseIdx]!;
       debug.update({
         rendu,
         fps: engine.getFps(),
         drawCalls: instrumentation.drawCallsCounter.current,
         scaling: engine.getHardwareScalingLevel(),
         scalingAuto: scaling.actif,
-        vitesse: `${p.nom} ×${p.valeur}`,
-        enPause,
-        temps_s: system.time,
-        cible: defsParId.get(cible)!.nom,
-        distanceCible: Math.max(0, camera.radius - defsParId.get(cible)!.rayon),
-        recentrages: origine.recentrages,
+        lignes: jeu.infosDebug(),
       });
-      const bouton = document.getElementById('btn-vitesse');
-      if (bouton) bouton.textContent = `×${p.valeur}`;
     }
   });
 
   window.addEventListener('resize', () => engine.resize());
   engine.runRenderLoop(() => scene.render());
 
-  // Point d'accès pour le test de fumée (Playwright) et le débogage manuel.
+  // Service worker (PWA, hors ligne) : seulement dans le build de production.
+  if (import.meta.env.PROD && 'serviceWorker' in navigator && !params.has('nosw')) {
+    navigator.serviceWorker
+      .register('./sw.js')
+      .catch((e: unknown) => console.warn('[pwa] service worker refusé :', e));
+  }
+
+  // Point d'accès pour le test de fumée (Playwright), les sondes visuelles et le débogage.
   Object.assign(debugExpose, {
     rendu,
-    temps: () => system.time,
-    distanceAuSoleil: (id: string) => distance(system.get(id).world, system.get('veilleuse').world),
+    jeu,
+    temps: () => jeu.horloge.t,
+    distanceAuSoleil: (id: string) =>
+      distance(
+        jeu.monde.rails.position(id, jeu.horloge.t),
+        jeu.monde.rails.position('veilleuse', jeu.horloge.t),
+      ),
+    etat: () => ({
+      mode: jeu.mode,
+      vol: jeu.vaisseau.vol,
+      corps: jeu.mode === 'vaisseau' ? jeu.vaisseau.etat.corps : jeu.joueur.etat.corps,
+      auSol: jeu.joueur.auSol,
+      savoir: jeu.savoir.connus().length,
+    }),
+    allerA: (c: string, lat: number, lon: number, alt: number, aBord = true) =>
+      jeu.allerA(c, lat, lon, alt, aBord),
   });
   Object.assign(window, { __newship: debugExpose });
 }

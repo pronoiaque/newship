@@ -4,43 +4,26 @@ export interface InfosDebug {
   drawCalls: number;
   scaling: number;
   scalingAuto: boolean;
-  vitesse: string;
-  enPause: boolean;
-  temps_s: number;
-  cible: string;
-  distanceCible: number;
-  recentrages: number;
+  /** Lignes fournies par le jeu (horloge, mode, corps, tuiles…). */
+  lignes: string[];
 }
 
-const mmss = (s: number): string => {
-  const t = Math.max(0, Math.floor(s));
-  return `${String(Math.floor(t / 60)).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`;
-};
-
-const km = (m: number): string => (m >= 1000 ? `${(m / 1000).toFixed(1)} km` : `${m.toFixed(0)} m`);
-
-/** Overlay de debug (§4.1) : fps, draw calls, scaling courant, LOD actif. Basculé par F3. */
+/** Overlay de debug (§4.1) : fps, draw calls, scaling courant, état du jeu. Basculé par F3. */
 export class DebugOverlay {
   private readonly el: HTMLElement;
-  visible = true;
 
   constructor(parent: HTMLElement) {
     this.el = document.createElement('pre');
     this.el.id = 'debug';
+    // Caché par défaut pour le joueur ; visible avec ?debug ou sous automatisation (tests).
+    const voir = new URLSearchParams(location.search).has('debug') || navigator.webdriver;
+    if (!voir) this.el.classList.add('cache');
     parent.appendChild(this.el);
   }
 
-  basculer(): void {
-    this.visible = !this.visible;
-    this.el.style.display = this.visible ? '' : 'none';
-  }
-
   update(i: InfosDebug): void {
-    if (!this.visible) return;
     this.el.textContent =
-      `${i.rendu} · ${i.fps.toFixed(0)} i/s · ${i.drawCalls} draw calls\n` +
-      `scaling ${i.scaling.toFixed(2)}${i.scalingAuto ? ' (auto)' : ''} · LOD — (M1)\n` +
-      `T+ ${mmss(i.temps_s)} · ${i.vitesse}${i.enPause ? ' · PAUSE' : ''}\n` +
-      `cible : ${i.cible} · ${km(i.distanceCible)} · recentrages ${i.recentrages}`;
+      `${i.rendu} · ${i.fps.toFixed(0)} i/s · ${i.drawCalls} draw calls · scaling ${i.scaling.toFixed(2)}${i.scalingAuto ? ' (auto)' : ''}\n` +
+      i.lignes.join('\n');
   }
 }

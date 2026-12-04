@@ -1,0 +1,272 @@
+import type { Vec3 } from '../../physics/vec3';
+import { cross, normalize, scale, sub } from '../../physics/vec3';
+import type { Forme } from './formes';
+import { gradient } from './sdf';
+
+/** Données de maillage indépendantes du moteur (testables sous Node). */
+export interface Maillage {
+  positions: Float32Array;
+  normales: Float32Array;
+  couleurs: Float32Array;
+  indices: Uint32Array;
+  /** Centre (repère du corps) : les positions lui sont relatives (précision float32). */
+  centre: Vec3;
+}
+
+// Faces du cube : normale, axe u, axe v.
+const FACES: [Vec3, Vec3, Vec3][] = [
+  [
+    { x: 1, y: 0, z: 0 },
+    { x: 0, y: 0, z: -1 },
+    { x: 0, y: 1, z: 0 },
+  ],
+  [
+    { x: -1, y: 0, z: 0 },
+    { x: 0, y: 0, z: 1 },
+    { x: 0, y: 1, z: 0 },
+  ],
+  [
+    { x: 0, y: 1, z: 0 },
+    { x: 1, y: 0, z: 0 },
+    { x: 0, y: 0, z: -1 },
+  ],
+  [
+    { x: 0, y: -1, z: 0 },
+    { x: 1, y: 0, z: 0 },
+    { x: 0, y: 0, z: 1 },
+  ],
+  [
+    { x: 0, y: 0, z: 1 },
+    { x: 1, y: 0, z: 0 },
+    { x: 0, y: 1, z: 0 },
+  ],
+  [
+    { x: 0, y: 0, z: -1 },
+    { x: -1, y: 0, z: 0 },
+    { x: 0, y: 1, z: 0 },
+  ],
+];
+
+/** Point du cube (face, u, v ∈ [-1, 1]) -> direction sur la sphère (projection « spherified »). */
+export function directionCube(face: number, u: number, v: number): Vec3 {
+  const [n, a, b] = FACES[face]!;
+  const x = n.x + a.x * u + b.x * v;
+  const y = n.y + a.y * u + b.y * v;
+  const z = n.z + a.z * u + b.z * v;
+  const x2 = x * x;
+  const y2 = y * y;
+  const z2 = z * z;
+  return normalize({
+    x: x * Math.sqrt(Math.max(0, 1 - y2 / 2 - z2 / 2 + (y2 * z2) / 3)),
+    y: y * Math.sqrt(Math.max(0, 1 - x2 / 2 - z2 / 2 + (x2 * z2) / 3)),
+    z: z * Math.sqrt(Math.max(0, 1 - x2 / 2 - y2 / 2 + (x2 * y2) / 3)),
+  });
+}
+
+export interface CleTuile {
+  face: number;
+  niveau: number;
+  ix: number;
+  iy: number;
+}
+
+/** Espacement approximatif entre sommets d'une tuile (m). */
+export function espacementTuile(rayon: number, niveau: number, segments: number): number {
+  return ((Math.PI / 2) * rayon) / (2 ** niveau * segments);
+}
+
+/** Centre (direction) d'une tuile. */
+export function directionTuile(k: CleTuile): Vec3 {
+  const n = 2 ** k.niveau;
+  return directionCube(k.face, -1 + (2 * (k.ix + 0.5)) / n, -1 + (2 * (k.iy + 0.5)) / n);
+}
+
+/**
+ * Tuile d'écorce : (segments+1)² sommets échantillonnés **exactement** sur h(dir) de la forme
+ * (le contact lit la même fonction), plus une jupe le long des bords contre les fissures.
+ */
+export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: number): Maillage {
+  if (!forme.hauteur) throw new Error('construireTuile : écorce attendue');
+  const n = 2 ** k.niveau;
+  const u0 = -1 + (2 * k.ix) / n;
+  const v0 = -1 + (2 * k.iy) / n;
+  const du = 2 / n / segments;
+  const S = segments + 3; // grille avec une marge d'un sommet (normales)
+  const pts: Vec3[] = new Array(S * S);
+  for (let j = 0; j < S; j++)
+    for (let i = 0; i < S; i++) {
+      const d = directionCube(k.face, u0 + (i - 1) * du, v0 + (j - 1) * du);
+      pts[j * S + i] = scale(d, forme.rayon + forme.hauteur(d, t));
+    }
+  const centre = scale(directionTuile(k), forme.rayon + forme.hauteur(directionTuile(k), t));
+  const V = segments + 1;
+  const nb = V * V + 4 * segments;
+  const positions = new Float32Array(nb * 3);
+  const normales = new Float32Array(nb * 3);
+  const couleurs = new Float32Array(nb * 4);
+  const P = (i: number, j: number) => pts[j * S + i]!;
+  let w = 0;
+  const ecrire = (p: Vec3, nn: Vec3) => {
+    const c = forme.couleur(p, nn, t);
+    positions[w * 3] = p.x - centre.x;
+    positions[w * 3 + 1] = p.y - centre.y;
+    positions[w * 3 + 2] = p.z - centre.z;
+    normales[w * 3] = nn.x;
+    normales[w * 3 + 1] = nn.y;
+    normales[w * 3 + 2] = nn.z;
+    couleurs[w * 4] = c[0];
+    couleurs[w * 4 + 1] = c[1];
+    couleurs[w * 4 + 2] = c[2];
+    couleurs[w * 4 + 3] = 1;
+    w++;
+  };
+  const normaleEn = (i: number, j: number): Vec3 => {
+    const dx = sub(P(i + 1, j), P(i - 1, j));
+    const dy = sub(P(i, j + 1), P(i, j - 1));
+    let nn = normalize(cross(dy, dx));
+    // Orientation vers l'extérieur.
+    const p = P(i, j);
+    if (nn.x * p.x + nn.y * p.y + nn.z * p.z < 0) nn = scale(nn, -1);
+    return nn;
+  };
+  for (let j = 0; j < V; j++)
+    for (let i = 0; i < V; i++) ecrire(P(i + 1, j + 1), normaleEn(i + 1, j + 1));
+  // Jupes : sommets de bord abaissés vers le centre.
+  const prof = espacementTuile(forme.rayon, k.niveau, segments) * 2 + 1;
+  const bord: [number, number][] = [];
+  for (let i = 0; i < segments; i++) bord.push([i, 0]);
+  for (let j = 0; j < segments; j++) bord.push([segments, j]);
+  for (let i = segments; i > 0; i--) bord.push([i, segments]);
+  for (let j = segments; j > 0; j--) bord.push([0, j]);
+  for (const [i, j] of bord) {
+    const p = P(i + 1, j + 1);
+    ecrire(scale(normalize(p), Math.hypot(p.x, p.y, p.z) - prof), normaleEn(i + 1, j + 1));
+  }
+  const idx: number[] = [];
+  for (let j = 0; j < segments; j++)
+    for (let i = 0; i < segments; i++) {
+      const a = j * V + i;
+      // Enroulement « main gauche » (Babylon) : face avant vers l'extérieur.
+      idx.push(a, a + V, a + 1, a + 1, a + V, a + V + 1);
+    }
+  const vid = (i: number, j: number) => j * V + i;
+  for (let e = 0; e < bord.length; e++) {
+    const [i, j] = bord[e]!;
+    const [i2, j2] = bord[(e + 1) % bord.length]!;
+    const a = vid(i, j);
+    const b = vid(i2, j2);
+    const sa = V * V + e;
+    const sb = V * V + ((e + 1) % bord.length);
+    idx.push(a, b, sa, b, sb, sa);
+  }
+  return { positions, normales, couleurs, indices: new Uint32Array(idx), centre };
+}
+
+/**
+ * Surface nets : maillage d'une forme quelconque (grottes, structures, corps non sphériques)
+ * dans le cube [-B, B]³ découpé en n³ cellules.
+ */
+export function surfaceNets(forme: Forme, n: number, t: number): Maillage {
+  const B = forme.rayonEnglobant * 1.02;
+  const h = (2 * B) / n;
+  const N1 = n + 1;
+  const champ = new Float32Array(N1 * N1 * N1);
+  for (let k = 0; k <= n; k++)
+    for (let j = 0; j <= n; j++)
+      for (let i = 0; i <= n; i++)
+        champ[(k * N1 + j) * N1 + i] = forme.sdf(
+          { x: -B + i * h, y: -B + j * h, z: -B + k * h },
+          t,
+        );
+  const index = new Int32Array(n * n * n).fill(-1);
+  const pos: number[] = [];
+  const nor: number[] = [];
+  const col: number[] = [];
+  const ARETES: [number, number][] = [
+    [0, 1],
+    [2, 3],
+    [4, 5],
+    [6, 7],
+    [0, 2],
+    [1, 3],
+    [4, 6],
+    [5, 7],
+    [0, 4],
+    [1, 5],
+    [2, 6],
+    [3, 7],
+  ];
+  const coin = (c: number): [number, number, number] => [c & 1, (c >> 1) & 1, (c >> 2) & 1];
+  const f = (p: Vec3) => forme.sdf(p, t);
+  for (let k = 0; k < n; k++)
+    for (let j = 0; j < n; j++)
+      for (let i = 0; i < n; i++) {
+        const vals: number[] = [];
+        let masque = 0;
+        for (let c = 0; c < 8; c++) {
+          const [a, b, cc] = coin(c);
+          const v = champ[((k + cc) * N1 + (j + b)) * N1 + (i + a)]!;
+          vals.push(v);
+          if (v < 0) masque |= 1 << c;
+        }
+        if (masque === 0 || masque === 255) continue;
+        let sx = 0;
+        let sy = 0;
+        let sz = 0;
+        let m = 0;
+        for (const [c0, c1] of ARETES) {
+          const v0 = vals[c0]!;
+          const v1 = vals[c1]!;
+          if (v0 < 0 === v1 < 0) continue;
+          const tt = v0 / (v0 - v1);
+          const [a0, b0, k0] = coin(c0);
+          const [a1, b1, k1] = coin(c1);
+          sx += a0 + (a1 - a0) * tt;
+          sy += b0 + (b1 - b0) * tt;
+          sz += k0 + (k1 - k0) * tt;
+          m++;
+        }
+        const p = { x: -B + (i + sx / m) * h, y: -B + (j + sy / m) * h, z: -B + (k + sz / m) * h };
+        const nn = gradient(f, p, h * 0.3);
+        const c = forme.couleur(p, nn, t);
+        index[(k * n + j) * n + i] = pos.length / 3;
+        pos.push(p.x, p.y, p.z);
+        nor.push(nn.x, nn.y, nn.z);
+        col.push(c[0], c[1], c[2], 1);
+      }
+  const idx: number[] = [];
+  const I = (i: number, j: number, k: number) => index[(k * n + j) * n + i]!;
+  // Une face par arête de la grille qui traverse la surface.
+  for (let k = 1; k < n; k++)
+    for (let j = 1; j < n; j++)
+      for (let i = 1; i < n; i++) {
+        const v0 = champ[(k * N1 + j) * N1 + i]! < 0;
+        // arête +X
+        if (i < n && v0 !== champ[(k * N1 + j) * N1 + i + 1]! < 0) {
+          const q = [I(i, j - 1, k - 1), I(i, j, k - 1), I(i, j, k), I(i, j - 1, k)];
+          quad(idx, q, v0);
+        }
+        if (j < n && v0 !== champ[(k * N1 + j + 1) * N1 + i]! < 0) {
+          const q = [I(i - 1, j, k - 1), I(i - 1, j, k), I(i, j, k), I(i, j, k - 1)];
+          quad(idx, q, v0);
+        }
+        if (k < n && v0 !== champ[((k + 1) * N1 + j) * N1 + i]! < 0) {
+          const q = [I(i - 1, j - 1, k), I(i, j - 1, k), I(i, j, k), I(i - 1, j, k)];
+          quad(idx, q, v0);
+        }
+      }
+  return {
+    positions: new Float32Array(pos),
+    normales: new Float32Array(nor),
+    couleurs: new Float32Array(col),
+    indices: new Uint32Array(idx),
+    centre: { x: 0, y: 0, z: 0 },
+  };
+}
+
+function quad(idx: number[], q: number[], sens: boolean): void {
+  if (q.some((x) => x < 0)) return;
+  const [a, b, c, d] = q as [number, number, number, number];
+  if (sens) idx.push(a, b, c, a, c, d);
+  else idx.push(a, c, b, a, d, c);
+}

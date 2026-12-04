@@ -1,0 +1,182 @@
+import { GAME_SPEED_PRESETS } from '../config/valeurs';
+import { type Action, type Entrees, LIAISONS_DEFAUT } from '../entrees/entrees';
+import type { Interface } from './interface';
+
+export interface OptionsJeu {
+  vitesseIdx: number;
+  assistance: boolean;
+  voix: boolean;
+  volume: number;
+}
+
+const NOMS: Record<Action, string> = {
+  avant: 'Avancer',
+  arriere: 'Reculer',
+  gauche: 'Gauche',
+  droite: 'Droite',
+  monter: 'Monter / sauter',
+  descendre: 'Descendre',
+  roulisG: 'Roulis gauche',
+  roulisD: 'Roulis droit',
+  boost: 'Boost / courir',
+  frein: 'Stabiliser',
+  sauter: 'Sauter',
+  courir: 'Courir',
+  interagir: 'Interagir / embarquer',
+  carte: 'Carte',
+  journal: 'Journal',
+  signalscope: 'Signalscope',
+  enregistreur: 'Enregistreur',
+  peigne: 'Peigne (voyage par fil)',
+  assistance: 'Atterrissage assisté',
+  menu: 'Menu',
+  debug: 'Débogage',
+  lampe: 'Lampe',
+};
+
+/**
+ * Menu Échap : reprise, vitesse du jeu, accessibilité (taille du texte, flashs, compteur de
+ * boucle, voix), remappage des touches, calibration du joystick (axes bruts et filtrés en direct),
+ * nouvelle partie.
+ */
+export class Menu {
+  private readonly el: HTMLElement;
+  visible = false;
+  private calib: HTMLElement | null = null;
+
+  constructor(
+    parent: HTMLElement,
+    private readonly entrees: Entrees,
+    private readonly ui: Interface,
+    private readonly options: OptionsJeu,
+    private readonly actions: { nouvellePartie: () => void; appliquer: () => void },
+  ) {
+    this.el = document.createElement('div');
+    this.el.className = 'ns-menu';
+    this.el.hidden = true;
+    parent.appendChild(this.el);
+  }
+
+  basculer(): boolean {
+    this.visible = !this.visible;
+    this.el.hidden = !this.visible;
+    if (this.visible) {
+      document.exitPointerLock?.();
+      this.rendre();
+    }
+    return this.visible;
+  }
+
+  private rendre(): void {
+    const o = this.options;
+    const r = this.entrees.reglages;
+    const lignesTouches = (Object.keys(NOMS) as Action[])
+      .map(
+        (a) =>
+          `<tr><td>${NOMS[a]}</td><td><button data-remap="${a}">${r.liaisons[a].join(', ') || '—'}</button></td></tr>`,
+      )
+      .join('');
+    this.el.innerHTML = `
+      <h2>NewShip</h2>
+      <div class="ns-colonnes">
+        <section>
+          <h3>Partie</h3>
+          <button data-act="reprendre">Reprendre</button>
+          <label>Vitesse du jeu
+            <select data-opt="vitesse">${GAME_SPEED_PRESETS.map((p, i) => `<option value="${i}" ${i === o.vitesseIdx ? 'selected' : ''}>${p.nom} ×${p.valeur}</option>`).join('')}</select>
+          </label>
+          <label><input type="checkbox" data-opt="assistance" ${o.assistance ? 'checked' : ''}/> Atterrissage assisté</label>
+          <h3>Accessibilité</h3>
+          <label>Taille du texte <input type="range" min="0.8" max="1.6" step="0.1" value="${this.ui.echelleTexte}" data-opt="texte"/></label>
+          <label><input type="checkbox" data-opt="flash" ${this.ui.reduireFlash ? 'checked' : ''}/> Réduire les flashs</label>
+          <label><input type="checkbox" data-opt="compteur" ${this.ui.montrerCompteur ? 'checked' : ''}/> Afficher le compteur de boucle</label>
+          <label><input type="checkbox" data-opt="voix" ${o.voix ? 'checked' : ''}/> Voix synthétique (Web Speech)</label>
+          <label>Volume <input type="range" min="0" max="1" step="0.05" value="${o.volume}" data-opt="volume"/></label>
+          <label><input type="checkbox" data-opt="inverser" ${r.inverserY ? 'checked' : ''}/> Inverser l'axe vertical</label>
+          <label>Sensibilité <input type="range" min="0.3" max="3" step="0.1" value="${r.sensibilite}" data-opt="sensibilite"/></label>
+          <h3>Joystick</h3>
+          <label>Slider des gaz
+            <select data-opt="slider"><option value="centre" ${r.sliderMode === 'centre' ? 'selected' : ''}>centré (cran ±5 %)</option><option value="absolu" ${r.sliderMode === 'absolu' ? 'selected' : ''}>absolu</option></select>
+          </label>
+          <label>Chapeau
+            <select data-opt="chapeau">${(['auto', 'axe', 'boutons', 'deux-axes'] as const).map((f) => `<option ${r.chapeauFormat === f ? 'selected' : ''}>${f}</option>`).join('')}</select>
+          </label>
+          <div class="ns-calib"></div>
+          <button data-act="nouvelle" class="danger">Nouvelle partie (efface le journal)</button>
+        </section>
+        <section>
+          <h3>Touches <small>(cliquer puis appuyer)</small></h3>
+          <table>${lignesTouches}</table>
+          <button data-act="defauts">Touches par défaut</button>
+        </section>
+      </div>`;
+    this.calib = this.el.querySelector('.ns-calib');
+    this.el.querySelectorAll<HTMLButtonElement>('[data-remap]').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.entrees.enRemappage = b.dataset.remap as Action;
+        b.textContent = '…';
+        const attendre = () => {
+          if (this.entrees.enRemappage) requestAnimationFrame(attendre);
+          else this.rendre();
+        };
+        requestAnimationFrame(attendre);
+      }),
+    );
+    const on = (sel: string, f: (e: HTMLInputElement & HTMLSelectElement) => void) =>
+      this.el
+        .querySelector<HTMLInputElement & HTMLSelectElement>(`[data-opt="${sel}"]`)
+        ?.addEventListener('input', (e) => {
+          f(e.target as HTMLInputElement & HTMLSelectElement);
+          this.entrees.sauver();
+          this.actions.appliquer();
+        });
+    on('vitesse', (e) => (o.vitesseIdx = Number(e.value)));
+    on('assistance', (e) => (o.assistance = e.checked));
+    on('texte', (e) => (this.ui.echelleTexte = Number(e.value)));
+    on('flash', (e) => (this.ui.reduireFlash = e.checked));
+    on('compteur', (e) => (this.ui.montrerCompteur = e.checked));
+    on('voix', (e) => (o.voix = e.checked));
+    on('volume', (e) => (o.volume = Number(e.value)));
+    on('inverser', (e) => (r.inverserY = e.checked));
+    on('sensibilite', (e) => (r.sensibilite = Number(e.value)));
+    on('slider', (e) => (r.sliderMode = e.value as 'absolu' | 'centre'));
+    on('chapeau', (e) => (r.chapeauFormat = e.value as typeof r.chapeauFormat));
+    this.el
+      .querySelector('[data-act="reprendre"]')
+      ?.addEventListener('click', () => this.basculer());
+    this.el.querySelector('[data-act="defauts"]')?.addEventListener('click', () => {
+      this.entrees.reglages.liaisons = structuredClone(LIAISONS_DEFAUT);
+      this.entrees.sauver();
+      this.rendre();
+    });
+    this.el.querySelector('[data-act="nouvelle"]')?.addEventListener('click', () => {
+      if (confirm('Effacer tout le journal et recommencer ?')) {
+        this.actions.nouvellePartie();
+        this.basculer();
+      }
+    });
+  }
+
+  /** Page de calibration : axes bruts, filtrés, chapeau (rafraîchie tant que le menu est ouvert). */
+  mettreAJour(): void {
+    if (!this.visible || !this.calib) return;
+    const p = this.entrees.derniereManette;
+    const ax = this.entrees.axes;
+    if (!p) {
+      this.calib.textContent = 'Aucune manette détectée (appuyer sur un bouton).';
+      return;
+    }
+    const barres = p.axes
+      .map(
+        (v, i) =>
+          `<div>axe ${i} <span class="ns-barre centre"><i style="left:${50 + v * 50}%"></i></span> ${v.toFixed(2)}</div>`,
+      )
+      .join('');
+    this.calib.innerHTML = `<div><b>${p.id}</b></div>${barres}
+      <div>roulis ${ax.roulis.toFixed(2)} · tangage ${ax.tangage.toFixed(2)} · lacet ${ax.lacet.toFixed(2)} · gaz ${ax.gaz.toFixed(2)}</div>
+      <div>chapeau ${this.entrees.chapeau.x}, ${this.entrees.chapeau.y} · boutons ${p.buttons
+        .map((b, i) => (b.pressed ? i : ''))
+        .filter(String)
+        .join(' ')}</div>`;
+  }
+}
