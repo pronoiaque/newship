@@ -2,60 +2,82 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : M0 — Univers (**validé par l'auteur le 2026-12-04**)
+## Jalon courant : M1 — Socle et système orbital (**livré, en attente de validation**)
 
 | Jalon | Statut |
 |---|---|
-| M0 Univers | **validé** (2026-12-04) : choix C-1 à C-4 confirmés, réponses recommandées Q-M0-01 à 10 adoptées |
-| M1 Squelette + système orbital | à faire |
+| M0 Univers | **validé** (2026-12-04) : choix C-1 à C-4 confirmés, réponses Q-M0-01 à 10 adoptées |
+| M1 Squelette + système orbital | **livré le 2026-12-04**, à valider par l'auteur (critère 60 i/s à mesurer sur sa machine) |
 | M2 Vaisseau + vue continue + joystick T.16000M | à faire |
 | M3 Combinaison + collisions | à faire |
 | M4 Boucle + journal | à faire |
-| M5 Contenu narratif hors ligne | à faire |
+| M5 Contenu narratif hors ligne (+ voix) | à faire |
 | M6 Mobile, audio, PWA | à faire |
 
-**Échelle ×10** (décidée en Q&R le 2026-12-04) : **30 corps · 262 lieux · 301 connaissances ·
-10 arcs + la finale · chemin critique de 43 lieux · 3 fins** (dont une secrète).
+Univers : **30 corps · 262 lieux · 301 connaissances · 10 arcs + finale · chemin critique de
+43 lieux · 3 fins**. Synthèse vocale spécifiée (`docs/VOIX.md`), mise en œuvre en M5–M6.
 
-**Ajout à la spec (2026-12-04)** : **synthèse vocale**, tout le texte est lu. Piper en local
-au build, Opus mono 16 kbit/s, environ 58 Mo pour un plafond de 60 Mo, chargement par arc ;
-voix du journal pour la narration ; babil procédural pour les Tisserands. Voir
-`docs/VOIX.md`. Mise en œuvre en M5 et M6.
+## Ce que fait M1
+
+- `npm run dev` ouvre le **système de la Veilleuse en mouvement** : les 30 corps, leurs
+  orbites, un fond étoilé, des étiquettes. On vise un corps au clic (ou Tab, ou boutons
+  ◀ ▶ sur tablette), on règle la distance à la molette ou au pincement, la vitesse avec
+  1 à 4, la pause avec Espace. F3 affiche le debug (i/s, draw calls, scaling, temps,
+  recentrages de l'origine), L les noms, O les orbites.
+- **Moteur** : WebGPU, repli WebGL2 au démarrage **et en cours de partie** (PATCH-002).
+- **Scaling** : 1,5 sur PC, 2 sur mobile/HiDPI, adaptatif (descente au bout de 3 s
+  au-dessus du budget, remontée par pas de 0,25).
+- **Origine flottante** : physique en double précision, rendu recentré sur la cible.
+- **Physique** : velocity Verlet à 60 Hz, accumulateur × GAME_SPEED, lois mixtes 1/r et
+  1/r², attraction restreinte, Graine elliptique (e = 0,6) au périastre à 20:15.
+- **Outillage** : TypeScript strict, ESLint, Prettier, Vitest, Playwright, CI GitHub Actions.
+
+## Contrôles faits en M1
+
+| Contrôle | Résultat |
+|---|---|
+| `tsc --noEmit`, ESLint, Prettier | OK |
+| Validateur TS de l'univers (`npm run check:universe`) | OK : mêmes chiffres que le générateur Python |
+| Tests unitaires (Vitest) | 65 / 65 |
+| **30 min simulées à 60 Hz** | rayons < 0,1 %, énergie < 1e-6, lunes liées, Navette jamais sous 438 m d'altitude |
+| Périastre de la Graine | t = 1215,0 s (20:15), r = 5 858 m |
+| VALEURS.md ⇄ valeurs.ts | 36 valeurs synchronisées (test bloquant) |
+| Test de fumée Playwright (60 s, Chrome headless) | OK, aucune erreur console |
+| Build Vite | OK : 1,58 Mo (388 Ko gzip) pour le bundle principal |
+
+**Pas encore mesuré** : les 60 i/s sur un « PC modeste ». En Chrome headless, en rendu
+logiciel (sans GPU), on obtient 10 à 20 i/s au scaling 2 : ce chiffre ne dit rien du GPU réel.
+**À mesurer par l'auteur** (F3) sur sa machine, en WebGPU et en `?rendu=webgl2`.
 
 ## Fichiers de référence
 
-- `docs/PROMPT_NEWSHIP_v1.md` : la spec maître (vision, stack, méthode).
-- `docs/LORE.md` : l'univers (peuples, mystère, 30 corps, arcs, personnages, palette, chronologie).
-- `docs/LIEUX.md` : la liste complète des 262 lieux et 301 connaissances (générée).
-- `docs/GRAPHE.md` : les graphes de dépendances, un par arc, plus une vue d'ensemble (générés).
-- `docs/QUESTIONS-M0.md` : les décisions prises, les choix à confirmer et 10 questions ouvertes.
-- `content/universe.json` : les données (source pour le jeu).
+- `docs/PROMPT_NEWSHIP_v1.md` : la spec maître.
+- `docs/VALEURS.md` : constantes (source de vérité) et registre des patchs.
+- `docs/EVOLUTIONS.md` : refontes (EVO-01 socle M1, EVO-02 voix, EVO-03 portage du générateur).
+- `docs/GUIDE-PATCHS.md` : comment patcher, commandes utiles.
+- `docs/LORE.md`, `docs/LIEUX.md`, `docs/GRAPHE.md`, `docs/QUESTIONS-M0.md`, `docs/VOIX.md`.
+- `content/universe.json` : données (générées par `tools/m0/`, validées par `tools/validate-universe.ts`).
 
-## Contrôles faits en M0
+## Arborescence du code
 
-- Validateur (script de génération) :
-  - le JSON est valide et les identifiants uniques ;
-  - chaque connaissance est révélée exactement une fois ;
-  - chaque prérequis existe ;
-  - par propagation du savoir à partir du réveil, **les 262 lieux et les 3 fins sont
-    atteignables** ;
-  - le chemin critique est calculé par fermeture arrière depuis V-CHOIX.
-- **Source unique** : `tools/m0/univers_data.py` (données). Le générateur
-  `tools/m0/gen_universe10.py` produit `content/universe.json`, `docs/LIEUX.md` et
-  `docs/GRAPHE.md`. Pour régénérer : `python3 -I tools/m0/gen_universe10.py .`
-  depuis la racine. On modifie les données, jamais les fichiers générés. Portage en
-  TypeScript prévu en M1 avec le reste de l'outillage.
+- `src/config/valeurs.ts` : constantes (miroir de VALEURS.md).
+- `src/physics/` : `vec3`, `gravity` (lois mixtes, champ total pour M2), `verlet` (intégrateur,
+  pas fixe), `orbits` (éléments orbitaux), `orbitalSystem` (système hiérarchique).
+- `src/engine/` : `createEngine` (WebGPU/WebGL2), `adaptiveScaling`, `floatingOrigin`.
+- `src/world/` : `systemDef` (corps de universe.json + VALEURS), `systemView` (rendu Babylon).
+- `src/ui/` : overlay de debug, étiquettes.
+- `tests/` : `physics/`, `engine/`, `content/`, `config/`, `smoke/`.
 
-## Pas encore fait
+## Écarts et dettes connus
 
-- Aucun code applicatif (c'est voulu : M0 = conception seulement).
-- `VALEURS.md`, `EVOLUTIONS.md` et `GUIDE-PATCHS.md` seront créés en M1.
-- La CI (`.github/workflows/`) arrive en M1 ; elle demande le droit `workflow` du jeton `gh`.
+- Le **générateur** d'univers reste en Python ; seul le validateur est porté (EVO-03, conçue).
+- Les orbites et gravités sont un **premier calibrage** : le banc de calibration (4 scénarios)
+  arrive en M2 avec le vaisseau.
+- Le bundle importe Babylon par chemins profonds ; une passe d'allègement est prévue en M6.
 
 ## Prochaine action
 
-1. L'auteur fusionne la PR #1 (M0) dans `main`.
-2. Lancer `gh auth refresh -s workflow` (droit nécessaire pour pousser la CI).
-3. Démarrer **M1** : squelette du dépôt, CI, Babylon.js (WebGPU avec repli WebGL2),
-   scaling adaptatif, origine flottante, système orbital de Verlet visible, portage du
-   générateur `tools/m0` en TypeScript.
+1. L'auteur fusionne les PR dans l'ordre : #1 (M0), #2 (voix), puis la PR M1.
+2. L'auteur lance `npm run dev`, regarde le système, mesure les i/s (F3) et valide M1.
+3. **M2** : vaisseau pilotable en cockpit, caméra continue, couche d'entrées et joystick
+   T.16000M complet (§10.1), banc de calibration.

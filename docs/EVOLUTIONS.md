@@ -1,0 +1,31 @@
+# EVOLUTIONS — refontes
+
+> Autorité la plus haute (devant `VALEURS.md`, le prompt et le code).
+> Cycle : `conçue → en cours → intégrée` (ou `abandonnée`).
+> **Une évolution `conçue` ne se code jamais sans le feu vert de l'auteur.**
+
+| EVO | Titre | Statut | Jalon |
+|---|---|---|---|
+| EVO-01 | Socle M1 : moteur WebGPU/WebGL2, scaling adaptatif, origine flottante, système orbital de Verlet | **intégrée** (en revue, PR M1) | M1 |
+| EVO-02 | Synthèse vocale (Piper au build, babil tisserand) | conçue (spec validée : `docs/VOIX.md`) | M5–M6 |
+| EVO-03 | Portage complet du générateur d'univers en TypeScript (données + rendu de LIEUX.md et GRAPHE.md) | conçue | à décider |
+
+## EVO-01 — Socle M1
+
+- **Modèle physique** : système héliocentrique hiérarchique. Chaque corps dynamique est
+  intégré (velocity Verlet, 60 Hz, accumulateur × GAME_SPEED) **relativement à son
+  parent**, qui est la seule gravité qu'il subit. Corps cinématiques (Navette en huit, Bulle,
+  Fanal, stations, épaves) : trajectoires imposées.
+- **Rendu** : coordonnées physiques en double précision, rendu relatif à une origine
+  flottante recentrée sur la cible au-delà de 1 km ; profondeur inversée.
+- **Vérifié** : 30 min simulées sans dérive (rayon < 0,1 %, énergie < 1e-6), périastre de la
+  Graine à 20:15 ± 2 s, test de fumée de 60 s sans erreur console.
+- **Non fait en M1** (prévu) : vaisseau, caméra continue, entrées et joystick (M2) ; Havok
+  et collisions (M3) ; LOD planétaire (M2–M3) ; PWA (M6).
+
+## EVO-03 — Portage du générateur (conçue)
+
+En M1, seul le **validateur** a été porté en TypeScript (`tools/lib/universeCheck.ts`,
+exécuté en CI). Les données source (`tools/m0/univers_data.py`) et le rendu des documents
+restent en Python : les porter n'apporte rien tant que l'univers ne bouge pas. À décider
+le jour où l'on modifie l'univers (M5 au plus tard).
