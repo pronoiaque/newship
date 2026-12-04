@@ -17,6 +17,11 @@
 **Échelle ×10** (décidée en Q&R le 2026-12-04) : **30 corps · 262 lieux · 301 connaissances ·
 10 arcs + la finale · chemin critique de 43 lieux · 3 fins** (dont une secrète).
 
+**Ajout à la spec (2026-12-04)** : **synthèse vocale**, tout le texte est lu. Piper en local
+au build, Opus mono 16 kbit/s, environ 58 Mo pour un plafond de 60 Mo, chargement par arc ;
+voix du journal pour la narration ; babil procédural pour les Tisserands. Voir
+`docs/VOIX.md`. Mise en œuvre en M5 et M6.
+
 ## Fichiers de référence
 
 - `docs/PROMPT_NEWSHIP_v1.md` : la spec maître (vision, stack, méthode).

@@ -100,6 +100,43 @@ Livrable M0 : `docs/LORE.md`, `content/universe.json` (données), `docs/LIEUX.md
     "variants": [{ "description": "string", "fragment": "string" }] }
   ```
 
+### 3.1 Synthèse vocale : tout le texte est lu (décidé en Q&R le 2026-12-04, détail dans `docs/VOIX.md`)
+
+- **Tout texte français est lu à voix haute** : descriptions de lieux et leurs variantes,
+  fragments vanniers, dialogues des personnages (avec leurs variantes selon le journal),
+  notes de Vime, entrées du journal, connaissances, messages système. **Sous-titres
+  toujours affichés** (taille réglable).
+- **Distribution des voix** : une voix distincte pour chacun des 10 personnages, plus la
+  **voix du journal**, une voix vannière douce et neutre (non genrée, cohérente avec le
+  « vous »), qui lit descriptions, journal et système. Les notes de Vime passent par un
+  léger filtre « carnet ».
+- **Tisserands : pas de voix française.** Leur parole est un **babil procédural** (§9.1) ;
+  le sous-titre est la traduction du Peigne. Aucun fichier audio.
+- **Génération au build, jamais en jeu** : `tools/generate-voices.ts` lit `content/**` et
+  `content/voices/casting.json`, puis appelle **Piper en local** (modèles de voix
+  françaises). Ensuite :
+  - normalisation du volume (loudness homogène entre voix) ;
+  - encodage en **Opus mono à 16 kbit/s** ;
+  - fichier nommé par l'empreinte (hash) du texte et de la voix : la régénération est
+    **incrémentale**, seuls les textes modifiés sont refaits ;
+  - manifeste `content/voices/manifest.json` (id, voix, durée, fichier, arc) ;
+  - paquets **par arc** dans `assets/voices/<arc>/`.
+- **Licences** : le script **refuse** un modèle de voix dont la licence n'est pas connue et
+  compatible, et inscrit la licence et l'auteur de chaque voix dans `assets/CREDITS.md`.
+  Les licences des modèles Piper varient d'une voix à l'autre : **à vérifier au moment
+  de la génération**.
+- **Prononciation** : lexique `content/voices/lexique.json` pour les noms propres (la
+  Veilleuse, Ourdisse, Escarbille, glyphes-nœuds…). L'auteur valide un échantillon par voix
+  avant la génération complète.
+- **Budget** : environ 8 h de voix, soit **≈ 58 Mo** ; plafond **60 Mo** dans
+  `VALEURS.md §[voix]`. La CI **échoue** si le total dépasse le plafond.
+- **Chargement par arc** : l'arc de l'Envol et les voix système sont embarqués d'office ;
+  les voix d'un arc sont préchargées à l'approche de ses corps et mises en cache par la
+  PWA ; tout reste disponible hors ligne une fois chargé. Option « tout télécharger ».
+- **Repli** : si un fichier manque (arc pas encore en cache, hors ligne), on utilise la
+  synthèse du navigateur (Web Speech API, voix française du système) si l'option est
+  activée, sinon les sous-titres seuls. Le jeu ne bloque jamais sur une voix.
+
 ---
 
 ## 4. STACK TECHNIQUE
@@ -119,6 +156,7 @@ Livrable M0 : `docs/LORE.md`, `content/universe.json` (données), `docs/LIEUX.md
 | HUD in-world | `@babylonjs/gui` |
 | Menus et journal | DOM + TypeScript vanilla (pas de React : chaque Ko compte sur mobile) |
 | Audio | Web Audio API, synthèse procédurale (§9) |
+| Voix | **Piper** en local, au build uniquement, encodé en Opus mono 16 kbit/s (§3.1) ; babil procédural des Tisserands (§9.1) ; repli Web Speech API |
 | Tests | **Vitest** (logique, physique) + **Playwright** (test de fumée : boot, 60 s de jeu, aucune erreur console) |
 | Qualité | ESLint (flat config) + Prettier + `tsc --noEmit` |
 | Hors ligne | **PWA** (service worker, manifest) : jouable sans réseau après la première visite |
@@ -238,6 +276,24 @@ le vol et le sol.
 - Les assets audio **CC0** sont autorisés en complément (Opus/OGG compressés). Il existe
   **toujours un repli procédural**.
 - Débloquer l'AudioContext au premier geste (contrainte des navigateurs, surtout mobile).
+
+### 9.1 Voix en jeu et babil des Tisserands
+
+- **Mixage** : une seule voix à la fois (file d'attente), interruptible par le joueur ;
+  la musique baisse d'environ 8 dB pendant la parole (ducking) ; les personnages sont
+  légèrement spatialisés, la voix du journal ne l'est pas.
+- **Réglages** : voix activées ou non, volume des voix, débit de 0,8 à 1,25 (sans changer
+  la hauteur), taille des sous-titres, repli sur la voix du système ou non.
+- **Babil des Tisserands** (Web Audio, procédural) : synthèse granulaire et réverbération
+  générée par le jeu. Chaque syllabe française du sous-titre donne un grain-syllabe, si bien
+  que la durée du babil suit le texte. Le tirage est déterministe (graine = id du fil).
+  Timbres :
+  - **Ourdisse** : grave et chaud ;
+  - **Trame** : aiguë et tremblée ;
+  - **Lisse** : médiane et régulière ;
+  - fils anonymes : chœur doux.
+  Variantes : **inversé** sur Reflux, **harmonisé avec le Chant** sur Diapason, **figé**
+  (grains tenus) sur la Dérive.
 
 ---
 
@@ -360,7 +416,7 @@ Mode **gaucher** : une option inverse les grappes gauche et droite de la base.
   Playwright en test de fumée sur `main`. Déploiement **GitHub Pages** optionnel (sur
   un dépôt privé, cela suppose une offre GitHub qui le permet ; sinon artefact de build
   téléchargeable).
-- **Assets lourds** : Git LFS pour `*.ktx2`, `*.glb` et l'audio. Inventaire
+- **Assets lourds** : Git LFS pour `*.ktx2`, `*.glb` et l'audio (dont les voix `*.opus`). Inventaire
   `assets/CREDITS.md` (source, licence CC0, auteur).
 - Licence : à décider par l'auteur ; par défaut, `LICENSE` « tous droits réservés ».
   Mention : *« Inspiré d'Outer Wilds (Mobius Digital / Annapurna). Aucun contenu d'Outer
@@ -377,9 +433,12 @@ newship/
 │   ├── GUIDE-PATCHS.md       — comment patcher sans réécrire
 │   └── ETAT-DU-PROJET.md     — passation à jour à chaque jalon
 ├── content/                  — JSON narratifs générés et relus (§3)
+│   └── voices/               — casting.json, lexique.json, manifest.json (§3.1)
 ├── assets/                   — KTX2, glTF, audio CC0 + CREDITS.md
+│   └── voices/<arc>/         — voix Opus générées, un paquet par arc
 ├── tools/
 │   ├── generate-content.ts   — génération narrative hors ligne
+│   ├── generate-voices.ts    — synthèse vocale Piper → Opus, incrémentale, par arc
 │   └── compress-assets.ts    — pipeline KTX2 / Draco
 ├── src/
 │   ├── main.ts
@@ -408,8 +467,8 @@ newship/
 | **M2** | Vaisseau pilotable en cockpit, caméra continue, atterrissage et décollage sans bascule ; **couche d'entrées + joystick T.16000M complet (§10.1)** | Banc de calibration vert (4 scénarios) ; tests FakeGamepad verts ; vol validé par l'auteur au T.16000M |
 | **M3** | Combinaison, sortie et embarquement continus, Havok sol + relief, O₂ et carburant | Aucun passage à travers le sol sur 10 min de test |
 | **M4** | Boucle 22 min, supernova, réveil, journal persistant | Le journal survit à 3 boucles |
-| **M5** | Contenu narratif généré hors ligne, lieux, signalscope, mécaniques de mondes | La partie complète est faisable de bout en bout |
-| **M6** | Tactile/mobile, audio adaptatif, PWA hors ligne, polish | 30 i/s sur tablette ; jouable en mode avion |
+| **M5** | Contenu narratif généré hors ligne, lieux, signalscope, mécaniques de mondes ; **génération des voix** et babil des Tisserands | La partie complète est faisable de bout en bout ; **toutes les répliques ont leur voix** (Piper + babil), budget ≤ 60 Mo vérifié en CI, échantillons de voix validés par l'auteur |
+| **M6** | Tactile/mobile, audio adaptatif, **mixage et réglages des voix, chargement des voix par arc**, PWA hors ligne, polish | 30 i/s sur tablette ; jouable en mode avion |
 
 Le one-shot (plusieurs étapes d'un jalon sans interaction) n'est permis **que** si la spec
 est gelée et qu'aucune décision de design n'est ouverte.
@@ -421,7 +480,7 @@ est gelée et qu'aucune décision de design n'est ouverte.
 - **Hiérarchie d'autorité** : `EVOLUTIONS.md` > `VALEURS.md` > ce prompt > code.
 - **`VALEURS.md`** : toutes les constantes chiffrées (physique, spawn, corps, couleurs,
   seuils, timings de boucle, versions de dépendances), par sections `[meta]`, `[deps]`,
-  `[physics]`, `[bodies]`, `[loop]`, `[perf]`, `[input]`… Le code les importe d'un module
+  `[physics]`, `[bodies]`, `[loop]`, `[perf]`, `[input]`, `[voix]`… Le code les importe d'un module
   unique `src/config/valeurs.ts`, tenu synchronisé avec `VALEURS.md`.
 - **PATCH-NNN** = changement de valeur ou correctif local ; il est consigné dans le
   registre des patchs de `VALEURS.md` (ancienne valeur → nouvelle valeur, raison, date).
