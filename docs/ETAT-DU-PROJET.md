@@ -75,6 +75,16 @@ logiciel (sans GPU), on obtient 10 à 20 i/s au scaling 2 : ce chiffre ne dit ri
   arrive en M2 avec le vaisseau.
 - Le bundle importe Babylon par chemins profonds ; une passe d'allègement est prévue en M6.
 
+## EVO-04 (moteur et UX d'ensemble) : **feu vert le 2026-12-04**
+
+`docs/MOTEUR-UX.md` tire les leçons d'Echo Solaris et de Timber Hearth (12 leçons), audite M1
+face au lore (10 rendez-vous datés sur 11 non respectés ; champ de gravité du vaisseau dominé par
+les planètes dans l'espace profond) et propose : corps sur rails, horloge unique, sphères
+d'influence, repères explicites, machine d'états du contact, cockpit et casque diégétiques.
+**Validé** : les 17 réponses recommandées du Q&R (§8) sont adoptées. Conséquence : la
+partie orbitale de M1 (Verlet pour les corps célestes) sera remplacée par des rails analytiques
+à l'étape 1 de M2 ; le reste du socle M1 (moteur, scaling, origine flottante, outillage) reste.
+
 ## Prochaine action
 
 1. L'auteur fusionne les PR dans l'ordre : #1 (M0), #2 (voix), puis la PR M1.
