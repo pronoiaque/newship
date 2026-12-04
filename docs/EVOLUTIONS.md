@@ -9,6 +9,7 @@
 | EVO-01 | Socle M1 : moteur WebGPU/WebGL2, scaling adaptatif, origine flottante, système orbital de Verlet | **intégrée** (en revue, PR M1) | M1 |
 | EVO-02 | Synthèse vocale (Piper au build, babil tisserand) | conçue (spec validée : `docs/VOIX.md`) | M5–M6 |
 | EVO-03 | Portage complet du générateur d'univers en TypeScript (données + rendu de LIEUX.md et GRAPHE.md) | conçue | à décider |
+| EVO-04 | Moteur et UX d'ensemble : rails analytiques, horloge et rendez-vous du lore, repères, sphères d'influence, machine d'états du contact, cockpit et casque diégétiques | **conçue** (Q&R à valider : `docs/MOTEUR-UX.md`) | M2–M5 |
 
 ## EVO-01 — Socle M1
 
