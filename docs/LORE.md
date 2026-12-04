@@ -1,16 +1,19 @@
 # LORE — NewShip · Jalon M0 (proposition à valider)
 
-> **Statut : proposé — en attente de validation de l'auteur.**
-> Données machine : `content/universe.json`. Graphe : `docs/GRAPHE.md`.
-> Questions ouvertes : `docs/QUESTIONS-M0.md`.
+> **Statut : proposé, à l'échelle ×10** (corps, arcs, voyage par fil et 3e fin validés en Q&R le 2026-12-04).
+> **30 corps · 262 lieux · 301 connaissances · 10 arcs + la finale · chemin critique de 43 lieux.**
+> Données : `content/universe.json`. Liste complète des lieux : `docs/LIEUX.md`.
+> Graphes par arc : `docs/GRAPHE.md`. Décisions et questions : `docs/QUESTIONS-M0.md`.
 > Tous les nombres sont **provisoires** : ils seront calibrés en M1–M2 puis figés dans `VALEURS.md`.
 
 ---
 
 ## 1. Le système de la Veilleuse, en une page
 
-Une vieille étoile rouge, **la Veilleuse**, s'éteint. Six planètes, quatre lunes et un
-objet impossible tournent autour d'elle. Sur **Osier**, monde de saules et de vent, vit
+Une vieille étoile rouge, **la Veilleuse**, s'éteint. Autour d'elle tournent sept
+planètes et une planète naine, dix lunes (dont une artificielle, une flottante et une
+guidée), un satellite vannier, une ceinture de quatre astéroïdes de fibres, une comète,
+deux stations et deux épaves tisserandes, et un objet impossible : trente corps en tout. Sur **Osier**, monde de saules et de vent, vit
 un peuple jeune et curieux, **les Vanniers**. Ils tressent tout : leurs maisons, leurs
 cordes et leur unique vaisseau spatial, **la Nasse**, une coque d'osier et de toile
 cirée, propulsée par un réacteur qui tousse.
@@ -61,7 +64,18 @@ accords, §6), puis **choisir** :
   journée qui n'est pas une répétition. Épilogue : la Nasse dérive, et on joue jusqu'à la
   dernière minute.
 
-*(Le ton des deux fins : doux-amer, sans « bonne » fin. À valider : voir Q-M0-03.)*
+- **Transmettre** (fin secrète, arc des Confins) : on a découvert qu'**une autre Graine**
+  attend un témoin dans un système voisin, et que Trame avait coupé les fils de cette fin.
+  Au Métier, par le Fil d'au-delà, on **envoie son journal** à cette autre Graine. La
+  Veilleuse meurt, mais un autre peuple, ailleurs, saura. Épilogue : sur un monde
+  inconnu, un enfant d'une autre espèce trouve une navette d'ivoire tiède.
+
+*(Les trois fins sont doux-amères, sans « bonne » fin.)*
+
+**Nuance apportée par l'arc du Cœur :** la Graine **accélère** la mort de la Veilleuse
+pour germer (canal de matière vers l'Ombrelle). Sans elle, l'étoile se serait éteinte
+doucement, des siècles plus tard, et les Vanniers auraient vécu. Le choix final n'en
+devient que plus lourd.
 
 ---
 
@@ -199,60 +213,68 @@ elliptique** (e ≈ 0,6). Gravité **réelle (1/r²)**, intense et de courte por
 partir et d'où), **connaître les trois accords** et les jouer au signalscope à l'entrée.
 Intérieur : le **Seuil** puis le **Métier**, où l'on accorde le Chant et où l'on choisit.
 
+
+### 4.12 Les dix-huit corps ajoutés à l'échelle ×10
+
+| Corps | Type | Parent | Mécanique propre | Arc |
+|---|---|---|---|---|
+| **Cendre** | planète naine | Veilleuse (orbite la plus proche) | **Engloutissement** : avalée par l'étoile qui gonfle, vers 15:00 | Vime |
+| **Pelote** | lune | Osier | **Jour éclair** : elle tourne sur elle-même en 2 min ; avant-poste vannier de Sisal | L'Envol |
+| **Fanal** | satellite vannier | Osier | **École d'apesanteur** : la première lanterne des Vanniers dans le vide | L'Envol |
+| **Harmonique** | lune | Diapason | **Gravité pulsée** : double pendant le Chant, moitié sinon (sauts immenses) | Le Chant |
+| **Bulle** | lune flottante | Soufflet (dans son atmosphère) | **Ballon** : monte à l'expiration, descend à l'inspiration | Le Souffle |
+| **Remous** | lune | Reflux | **Micro-boucles** : des zones rejouent les mêmes 30 s ; ancien laboratoire de la Graine | Le Rebours |
+| **Ganse** | lune | Ourlet | **Treuil** : ses câbles retiennent l'anneau et se rétractent à chaque chute | L'Anneau |
+| **Fuseau** | astéroïde (la Bourre) | Veilleuse | **Pesanteur centrifuge** : on est plaqué vers les pointes | La Bourre |
+| **Dévidoir** | astéroïde (la Bourre) | Veilleuse | **Fil qui s'allonge** : il atteint Rouet vers 14:00 | La Bourre |
+| **Quenouille** | astéroïde (la Bourre) | Veilleuse | **Fibres inflammables** : on s'y pose moteur coupé | La Bourre |
+| **Rouet** | astéroïde (la Bourre) | Veilleuse | **Roue tournante** : l'entrée s'aligne toutes les 60 s ; on y apprend le voyage par fil | La Bourre |
+| **Frimas** | géante de glace (7e planète) | Veilleuse | **Givrage** : la Nasse s'alourdit, 90 s au plus dans l'atmosphère ; îles qui coulent à 18:00 | Les Confins |
+| **Grésil** | lune | Frimas | **Nuit polaire** : éclairée seulement de 10:00 à 12:00 | Les Confins |
+| **L'Errante** | comète | Veilleuse | **Queue-fil** : sa queue est un fil qu'on chevauche ; périhélie vers 10:00 | Les Confins |
+| **La Balise des Confins** | station tisserande | bord du système | **Alignement** : n'émet vers l'autre Graine qu'à 20:30 | Les Confins |
+| **L'Ombrelle** | station tisserande | tout près de la Veilleuse | **Cône d'ombre** : on ne survit qu'à l'ombre de sa voile, qui rétrécit après 17:00 | Le Cœur |
+| **La Carène** | épave (l'arche de l'Exode) | Veilleuse | **Roulis** : la pesanteur intérieure bascule toutes les 3 min | L'Exode |
+| **La Dérive** | fragment du monde natal tisserand | attachée à la Carène | **Lumière fossile** : on marche dans la supernova figée de leur étoile | L'Exode |
+
+### 4.13 Le voyage par fil (mécanique globale, arc de la Bourre)
+
+Les fils tisserands forment un réseau entre les mondes. On apprend sur la Bourre (Fuseau :
+la carte ; Dévidoir : l'accroche au Peigne ; Rouet : les aiguillages) qu'on peut
+**s'accrocher à un fil tendu avec le Peigne** : la tension vous tire jusqu'au monde qu'il
+relie. Chaque fil n'est tendu qu'à **certaines heures** (tableau de l'aiguilleur). C'est
+un **savoir** et non un équipement. À l'échelle de 30 corps et de 22 minutes, il est
+indispensable pour atteindre la Graine à temps : il fait partie du chemin critique.
+
 ---
 
-## 5. Les lieux (26)
+## 5. Les arcs et les lieux (262)
 
-> Format : **id — Nom** (corps) · *indice* · **condition d'accès fondée sur le savoir**.
-> Le détail (position, faits révélés et requis) est dans `content/universe.json`.
+> La liste complète (id, corps, nom, indice, prérequis, révélations) est générée dans
+> **`docs/LIEUX.md`** ; les dépendances, arc par arc, dans **`docs/GRAPHE.md`**.
+> ★ = **chemin critique** : 43 lieux, calculé automatiquement depuis la fin.
 
-**Osier**
-- **os1 — La Hune** · *La Navette d'ivoire dort sous une cloche de verre.* · Libre (départ).
-- **os2 — La Rampe d'envol** · *La Nasse attend, rapiécée, au bout de la rampe.* · Libre.
-- **os3 — Le Puits aux échos** · *Au fond du vieux puits, un fil chante tout bas.* · Savoir que les fils se lisent au Peigne (F-PEIGNE).
+| # | Arc | Corps | Lieux | Ce qu'on y comprend | Sur le chemin critique |
+|---|---|---|---|---|---|
+| 1 | **L'Envol** | Osier, Pelote, Fanal, Bobine | 26 | Le village, la Navette d'ivoire, lire les fils, voler | codes de vol, le Peigne |
+| 2 | **Vime** | Lisière, Escarbille, Cendre | 26 | Ce que Vime avait compris par le calcul ; Cendre avalée à 15:00 | Chambre des plis (lecture à rebours, nature de la Graine), l'Aiguille (règle de Maille) |
+| 3 | **Le Chant** | Diapason, Harmonique, Navette | 26 | Le Chant, l'accordage du signalscope | **accord de cristal** |
+| 4 | **Le Souffle** | Soufflet, Bulle | 26 | La respiration, Lisse et les enfants tisserands | **accord de souffle** |
+| 5 | **Le Rebours** | Reflux, Remous | 26 | Le temps inversé, les essais de la Graine | **accord à rebours**, le témoin |
+| 6 | **L'Anneau** | Ourlet, Maille, Ganse | 26 | Comment la Graine fut tissée ; quand y entrer | le cocon, le créneau du périastre |
+| 7 | **L'Exode** | la Carène, la Dérive | 26 | D'où viennent les Tisserands ; le débat Ourdisse / Trame / Lisse | qui ils sont (nécessaire pour choisir) |
+| 8 | **La Bourre** | Fuseau, Dévidoir, Quenouille, Rouet | 26 | Le voyage par fil | **voyage par fil** |
+| 9 | **Les Confins** | Frimas, Grésil, la Balise, l'Errante | 26 | Une autre Graine attend | — (fin secrète **Transmettre**) |
+| 10 | **Le Cœur** | l'Ombrelle, la Veilleuse | 22 | La Graine boit l'étoile | — (nuance le choix) |
+| — | **La Graine** | la Graine | 6 | Le Seuil, le Métier, le choix | Seuil, Métier |
 
-**Bobine**
-- **bo1 — L'Écheveau** · *Des fils se croisent en tous sens ; le sol change de côté.* · Comprendre la gravité filaire (F-GRAV-FIL) pour atteindre le centre.
-- **bo2 — Le Nœud premier** · *Le plus vieux nœud du système.* · F-GRAV-FIL + suivre le fil depuis bo1.
+**Ce que demande le Seuil de la Graine :** le créneau du périastre, le cocon, la nature de
+la Graine, le voyage par fil et les trois accords. Le Métier demande en plus de savoir qui
+sont les Tisserands. La fin **Transmettre** demande l'arc des Confins.
 
-**Lisière**
-- **li1 — Camp de Vime** · *Le campement de l'exploratrice disparue, figé dans le givre.* · Libre, mais savoir où chercher (R-VIME).
-- **li2 — La Cité givrée** · *Des tours de fil sortent de la glace quand le crépuscule passe.* · Connaître la fenêtre 08:00–13:00 (F-LISIERE-FENETRE).
-- **li3 — La Chambre des plis** · *Une salle où l'ombre arrive avant l'objet.* · F-LISIERE-FENETRE + traverser la Cité avant que le froid revienne.
-
-**Escarbille**
-- **es1 — La Bouche-catapulte** · *La lune tousse ; quelque chose brille très haut au-dessus.* · Libre ; on y observe le rythme des éruptions (F-ESCARBILLE-RYTHME).
-- **es2 — L'Aiguille** · *Une flèche tisserande en orbite basse, hors de portée… sauf d'un bond.* · F-ESCARBILLE-RYTHME : se faire catapulter. On y apprend la règle de l'éclipse de Maille (F-MAILLE-OMBRE).
-
-**Diapason**
-- **di1 — Les Orgues de quartz** · *Le vent fait chanter des colonnes creuses.* · Libre.
-- **di2 — La Faille du Chant** · *Toutes les 90 secondes, la croûte devient eau.* · Connaître la période et la fenêtre du Chant (F-DIAPASON-CHANT).
-- **di3 — Le Cœur résonant** · *Au centre, une note tenue depuis des éons : le premier accord.* · F-DIAPASON-CHANT + tomber par di2.
-
-**Soufflet**
-- **so1 — La Corniche-abri** · *Un surplomb où les Tisserands attendaient la fin de la tempête.* · Libre.
-- **so2 — Les Grands Soufflets** · *Des poumons de fil grands comme des montagnes.* · Connaître le cycle de respiration (F-SOUFFLET-CYCLE).
-- **so3 — Le Canyon des souffles** · *On n'y voit le fond qu'à l'expiration : le deuxième accord.* · F-SOUFFLET-CYCLE + sortir avant l'inspiration.
-
-**Navette**
-- **na1 — L'Atelier de la Navette** · *Un métier à tisser qui relie deux mondes.* · Connaître les heures de passage (F-NAVETTE-HORAIRE).
-
-**Reflux**
-- **re1 — Le Champ de débris montants** · *Les pierres y tombent vers le haut.* · Libre.
-- **re2 — Le Pont à rebours** · *Il se construit tout seul ; il sera entier plus tard.* · Connaître la fenêtre 15:00–19:00 (F-REFLUX-PONT).
-- **re3 — L'Archive inversée** · *Les nœuds y sont noués à l'envers : le troisième accord.* · F-REFLUX-PONT + F-REFLUX-SENS (lecture à rebours).
-
-**Ourlet**
-- **ou1 — Les Dunes d'étoffe** · *Du sable blanc tissé de fibres.* · Libre.
-- **ou2 — Le Puits de 12:00** · *Le ciel s'ouvre à midi.* · Connaître les heures de chute (F-OURLET-CHUTES).
-- **ou3 — La Galerie des métiers** · *Sous les dunes, les métiers où l'anneau fut tissé.* · F-OURLET-CHUTES + descendre par ou2.
-
-**Maille**
-- **ma1 — L'Observatoire de la Graine** · *Ils savaient exactement quand elle passerait.* · Connaître la règle de l'éclipse (F-MAILLE-OMBRE).
-
-**La Graine**
-- **gr1 — Le Seuil** · *Les fils s'écartent… si on sait leur parler.* · Créneau du périastre (F-GRAINE-PERIASTRE) + les trois accords.
-- **gr2 — Le Métier** · *Le cœur du nœud. On y choisit.* · Accorder le Chant (V-CHANT).
+Environ 120 lieux sont des lieux « d'ambiance » : leur savoir n'est requis nulle part.
+Ils donnent la profondeur (journal, personnages, Vanniers, Tisserands) et des raccourcis
+(Brèche du pôle, Crevasse chaude, Puits caché, Saut de la Navette…).
 
 ---
 
@@ -265,7 +287,7 @@ appris sur trois mondes.
 2. **Accord de souffle** (Soufflet, so3) : un **rythme** (la respiration).
 3. **Accord à rebours** (Reflux, re3) : une **mélodie** qu'il faut **inverser**.
 
-L'Observatoire de Maille (ma1) explique **quand** entrer. Le Nœud premier (bo2) et la
+L'Observatoire de Maille (ma1) explique **quand** entrer ; la Bourre (ro3) apprend **comment** y arriver à temps. Le Nœud premier (bo2) et la
 Chambre des plis (li3) expliquent **pourquoi**. On peut tout trouver dans n'importe
 quel ordre : seules les dépendances de savoir comptent.
 
@@ -292,6 +314,21 @@ quel ordre : seules les dépendances de savoir comptent.
 | **Rotin** | Claie | Ancien pilote, cartographe ; il donne la rumeur sur Vime (R-VIME). |
 | **Vime** | (absente) | Exploratrice partie il y a dix ans. Son camp gelé sur Lisière (li1) et ses notes jalonnent la partie. Elle avait compris la boucle, *sans boucle* : par le calcul. |
 | **Les voix tisserandes** | Fils | Trois voix récurrentes dans les nœuds : **Ourdisse** (l'architecte de la Graine), **Trame** (qui doute et craint pour les témoins) et **Lisse** (qui tient le journal de l'exode). |
+
+
+### 8.1 Les villageois (rumeurs de départ)
+
+| Nom | Où | Rumeurs (vers quel arc) |
+|---|---|---|
+| **Doyenne Clisse** | la Hune | les trois chants (Graine), la Navette tiède, les « cordes » du musée |
+| **Jonc** | la Rampe | le réacteur qui grésille près des fils, ne jamais se poser moteur allumé sur des fibres (Bourre) |
+| **Liane** | Claie | le puits qui chante, une berceuse jamais apprise (Souffle) |
+| **Rotin** | sa cabane | Vime (Vime), l'anneau d'Ourlet (Anneau), les cailloux de fibres (Bourre) |
+| **Sisal** | avant-poste de Pelote | la comète qui revient (Confins), Cendre qui fume (Vime) |
+| **Raphia**, la conteuse | Claie | l'épave énorme (Exode), la tour qui clignote (Confins), « les anciens étaient trois » |
+| **Chanvre**, l'astronome | la Hune | la voile près de l'étoile, la tache sombre (Cœur), les aurores-fils (Confins) |
+| **Jute**, pilote rival·e | la Rampe | le rocher qui tombe deux fois (Rebours), les sauts d'Harmonique (Chant) |
+| **Alfa**, l'herboriste | la Combe | les lichens venus du ciel (Souffle), les saules en ligne droite (Envol) |
 
 ---
 
@@ -331,10 +368,16 @@ quel ordre : seules les dépendances de savoir comptent.
 | 05:00 | Navette au plus près de Diapason |
 | 06:30 · 12:00 · 17:30 | Chutes de pans de l'anneau d'Ourlet |
 | 08:00 → 13:00 | Cité givrée découverte sur Lisière |
+| 10:00 | Périhélie de l'Errante ; Grésil éclairée (10:00 → 12:00) |
+| 14:00 | Le fil de Dévidoir atteint Rouet |
+| 15:00 | Cendre est avalée par la Veilleuse |
 | 15:00 → 19:00 | Pont à rebours entier sur Reflux |
 | 16:00 | Navette au plus près de Soufflet |
+| 17:00 | L'ombre de l'Ombrelle commence à rétrécir |
+| 18:00 | Les îles de cristal de Frimas coulent |
 | 19:00 → 21:30 | Cocon de la Graine ouvert (périastre) |
 | 20:00 | Avertissement : la Veilleuse se boursoufle, la musique change |
+| 20:30 | La Balise des Confins s'aligne sur la Graine |
 | 22:00 | Supernova, puis réveil |
 
 ---
@@ -344,6 +387,7 @@ quel ordre : seules les dépendances de savoir comptent.
 - Il n'y a **aucun** nom, lieu, personnage ou objet repris. La boucle a une cause neuve :
   une Graine qui **se nourrit du savoir du témoin**. La mécanique et le mystère ne font qu'un.
 - Les mondes ont des mécaniques **inédites** : gravité filaire, crépuscule mobile, croûte
-  résonante, atmosphère respirante, temps inversé, anneau qui se défait, lune guidée et
-  station à éclipse.
-- La fin repose sur un **choix moral** (Semer ou Dénouer), sans « bonne » réponse.
+  résonante, atmosphère respirante, temps inversé, anneau qui se défait, lune guidée,
+  station à éclipse, micro-boucles, gravité pulsée, planète avalée, supernova figée,
+  voyage par fil.
+- La fin repose sur un **choix moral** (Semer, Dénouer ou, en secret, Transmettre), sans « bonne » réponse.

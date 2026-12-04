@@ -51,21 +51,27 @@ Univers **entièrement original** : aucun nom, personnage, lieu ou asset d'Outer
 d'Echo Solaris (pas d'Echo, Solhar, Anciens, Nomai, Âtrebois…). Tu proposes, l'auteur valide.
 
 Contraintes de conception :
-- **1 étoile** en fin de vie (cause de la boucle), **5 à 6 planètes**, **3 à 4 lunes**, et
-  **1 anomalie** (singularité ou objet impossible) qui recèle la vérité finale.
+- **1 étoile** en fin de vie (cause de la boucle) et **environ 30 corps** : 7 planètes et
+  une planète naine, une dizaine de lunes, une ceinture d'astéroïdes, une comète, des
+  stations et des épaves, plus **1 anomalie** qui recèle la vérité finale.
 - **Une civilisation disparue** + **l'espèce du joueur** (jeune, curieuse, bricoleuse).
   Le joueur est un explorateur novice lors de son premier vol.
 - **Un mystère central** dont la réponse explique *aussi* la boucle temporelle.
-- **Environ 24 lieux** (3 à 4 par planète, 1 à 2 par lune, 2 pour l'anomalie). Chacun a :
-  `id`, `nom`, `indice` (une phrase), le corps qui le porte, une position en surface,
-  et une **condition d'accès** fondée sur la connaissance.
+- **Environ 260 lieux et 300 connaissances** (échelle ×10 décidée le 2026-12-04),
+  répartis en **10 arcs** narratifs (mini-mystères) qui convergent vers l'anomalie, avec
+  un **chemin critique d'environ 40 lieux**. Chaque lieu a : `id`, `nom`, `indice` (une
+  phrase), le corps qui le porte, une position en surface, et une **condition d'accès**
+  fondée sur la connaissance.
+- **Voyage par fil** : déplacement rapide entre les mondes, appris par le savoir.
+- **Trois fins**, dont une secrète.
 - **Un graphe de connaissances** : rumeurs ⟶ faits ⟶ révélations, au format du journal (§8).
 - **La mécanique propre de chaque monde** (§1.6) avec son timing dans la boucle.
 - **Palette et ton visuel** de chaque corps, dans l'esthétique rustique-cosmique : bois,
   toile, cordes et lanternes du côté de l'espèce du joueur ; géométries pures et
   lumineuses du côté de la civilisation disparue.
 
-Livrable M0 : `docs/LORE.md` + `content/universe.json` (données) + un schéma du graphe.
+Livrable M0 : `docs/LORE.md`, `content/universe.json` (données), `docs/LIEUX.md` et
+`docs/GRAPHE.md` (générés et vérifiés par un validateur d'atteignabilité).
 **Attends la validation de l'auteur avant M1.**
 
 ---

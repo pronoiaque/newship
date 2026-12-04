@@ -1,935 +1,7298 @@
 {
-  "meta": {
-    "projet": "NewShip",
-    "jalon": "M0",
-    "statut": "propose",
-    "version": "0.0.1",
-    "langue": "fr",
-    "note": "Valeurs numériques provisoires : calibrage en M1/M2 puis VALEURS.md."
+ "meta": {
+  "projet": "NewShip",
+  "jalon": "M0",
+  "statut": "propose",
+  "version": "0.1.0",
+  "langue": "fr",
+  "echelle": "x10",
+  "note": "Squelette ×10 : textes longs générés hors ligne en M5 ; nombres provisoires (calibrage M1/M2 puis VALEURS.md)."
+ },
+ "boucle": {
+  "duree_s": 1320,
+  "avertissement_s": 1200,
+  "reveil": {
+   "corps": "osier",
+   "lieu": "os12"
+  }
+ },
+ "peuples": {
+  "joueur": {
+   "id": "vanniers",
+   "nom": "Les Vanniers",
+   "monde": "osier",
+   "vaisseau": "La Nasse"
   },
-  "boucle": {
-    "duree_s": 1320,
-    "avertissement_s": 1200,
-    "reveil": {
-      "corps": "osier",
-      "lieu": "os1"
-    }
+  "disparu": {
+   "id": "tisserands",
+   "nom": "Les Tisserands",
+   "ecriture": "glyphes-nœuds",
+   "outil_lecture": "Le Peigne"
+  }
+ },
+ "mecaniques_globales": {
+  "voyage_par_fil": {
+   "appris_par": "V-VOYAGE-FIL",
+   "resume": "Accroché au Peigne au moment où un fil est tendu, on est tiré jusqu'au monde qu'il relie."
+  }
+ },
+ "arcs": [
+  {
+   "id": "envol",
+   "nom": "L'Envol",
+   "resume": "Le village, la Navette d'ivoire, apprendre à voler et à lire les fils."
   },
-  "peuples": {
-    "joueur": {
-      "id": "vanniers",
-      "nom": "Les Vanniers",
-      "monde": "osier",
-      "vaisseau": "La Nasse"
-    },
-    "disparu": {
-      "id": "tisserands",
-      "nom": "Les Tisserands",
-      "ecriture": "glyphes-nœuds",
-      "outil_lecture": "Le Peigne"
-    }
+  {
+   "id": "vime",
+   "nom": "Vime",
+   "resume": "Ce que l'exploratrice disparue avait compris par le calcul, sans boucle."
   },
-  "personnages": [
-    {
-      "id": "clisse",
-      "nom": "Doyenne Clisse",
-      "lieu": "os1",
-      "donne": [
-        "F-PEIGNE",
-        "R-ACCORDS"
-      ]
-    },
-    {
-      "id": "jonc",
-      "nom": "Jonc",
-      "lieu": "os2",
-      "donne": []
-    },
-    {
-      "id": "liane",
-      "nom": "Liane",
-      "lieu": "osier",
-      "donne": [
-        "R-PUITS"
-      ]
-    },
-    {
-      "id": "rotin",
-      "nom": "Rotin",
-      "lieu": "osier",
-      "donne": [
-        "R-VIME",
-        "R-ANNEAU"
-      ]
-    },
-    {
-      "id": "vime",
-      "nom": "Vime",
-      "lieu": "li1",
-      "absente": true,
-      "donne": []
-    }
-  ],
-  "corps": [
-    {
-      "id": "veilleuse",
-      "nom": "La Veilleuse",
-      "type": "etoile",
-      "parent": null,
-      "gravite": "1/r2",
-      "taille": "geante",
-      "palette": [
-        "#ff6a3d",
-        "#ffb07a",
-        "#fff4e0"
-      ],
-      "mecanique": {
-        "nom": "Fin de vie",
-        "supernova_s": 1320,
-        "avertissement_s": 1200
-      }
-    },
-    {
-      "id": "lisiere",
-      "nom": "Lisière",
-      "type": "planete",
-      "parent": "veilleuse",
-      "ordre": 1,
-      "gravite": "1/r",
-      "taille": "moyenne",
-      "palette": [
-        "#7a2f1d",
-        "#cfe3f2",
-        "#c77d8e"
-      ],
-      "mecanique": {
-        "nom": "Crépuscule mobile",
-        "description": "Rotation synchrone ; la bande vivable se déplace",
-        "fenetre_cite_givree_s": [
-          480,
-          780
-        ]
-      }
-    },
-    {
-      "id": "escarbille",
-      "nom": "Escarbille",
-      "type": "lune",
-      "parent": "lisiere",
-      "gravite": "1/r",
-      "taille": "petite",
-      "palette": [
-        "#2b2423",
-        "#ff8a3a"
-      ],
-      "mecanique": {
-        "nom": "Éruptions-catapultes",
-        "periode_s": 180,
-        "duree_s": 8
-      }
-    },
-    {
-      "id": "osier",
-      "nom": "Osier",
-      "type": "planete",
-      "parent": "veilleuse",
-      "ordre": 2,
-      "gravite": "1/r",
-      "taille": "moyenne",
-      "palette": [
-        "#5f7f3a",
-        "#a7b86a",
-        "#d8c27a"
-      ],
-      "mecanique": {
-        "nom": "Brises porteuses",
-        "description": "Courants ascendants visibles au pollen, aide au décollage"
-      }
-    },
-    {
-      "id": "bobine",
-      "nom": "Bobine",
-      "type": "lune",
-      "parent": "osier",
-      "gravite": "1/r",
-      "taille": "petite",
-      "palette": [
-        "#3b3550",
-        "#f1ead8"
-      ],
-      "mecanique": {
-        "nom": "Gravité filaire",
-        "description": "Près d'un fil, la pesanteur pointe vers le fil",
-        "rayon_influence_fil_m": 6
-      }
-    },
-    {
-      "id": "diapason",
-      "nom": "Diapason",
-      "type": "planete",
-      "parent": "veilleuse",
-      "ordre": 3,
-      "gravite": "1/r",
-      "taille": "moyenne",
-      "palette": [
-        "#bfe9f5",
-        "#e8d0ff"
-      ],
-      "mecanique": {
-        "nom": "Le Chant",
-        "periode_s": 90,
-        "fenetre_s": 12,
-        "description": "La croûte devient traversable pendant la fenêtre"
-      }
-    },
-    {
-      "id": "soufflet",
-      "nom": "Soufflet",
-      "type": "planete",
-      "parent": "veilleuse",
-      "ordre": 4,
-      "gravite": "1/r",
-      "taille": "grande",
-      "palette": [
-        "#c48a4a",
-        "#7a5233",
-        "#e8c89a"
-      ],
-      "mecanique": {
-        "nom": "Respiration",
-        "periode_s": 240,
-        "expiration_s": [
-          0,
-          120
-        ],
-        "inspiration_s": [
-          120,
-          240
-        ]
-      }
-    },
-    {
-      "id": "navette",
-      "nom": "Navette",
-      "type": "lune",
-      "parent": [
-        "diapason",
-        "soufflet"
-      ],
-      "gravite": "1/r",
-      "taille": "petite",
-      "cinematique": true,
-      "palette": [
-        "#d9d4c4"
-      ],
-      "mecanique": {
-        "nom": "Orbite en huit guidée",
-        "passage_diapason_s": 300,
-        "passage_soufflet_s": 960
-      }
-    },
-    {
-      "id": "reflux",
-      "nom": "Reflux",
-      "type": "planete",
-      "parent": "veilleuse",
-      "ordre": 5,
-      "gravite": "1/r",
-      "taille": "moyenne",
-      "palette": [
-        "#7d8088",
-        "#a9b3c2",
-        "#7fd1ff"
-      ],
-      "mecanique": {
-        "nom": "Temps à rebours",
-        "pont_entier_s": [
-          900,
-          1140
-        ],
-        "description": "Les structures se reconstruisent au fil de la boucle"
-      }
-    },
-    {
-      "id": "ourlet",
-      "nom": "Ourlet",
-      "type": "planete",
-      "parent": "veilleuse",
-      "ordre": 6,
-      "gravite": "1/r",
-      "taille": "moyenne",
-      "palette": [
-        "#efe9dc",
-        "#d6c7a5"
-      ],
-      "mecanique": {
-        "nom": "Anneau qui se défait",
-        "chutes_s": [
-          390,
-          720,
-          1050
-        ]
-      }
-    },
-    {
-      "id": "maille",
-      "nom": "Maille",
-      "type": "lune",
-      "parent": "ourlet",
-      "gravite": "1/r",
-      "taille": "petite",
-      "artificielle": true,
-      "palette": [
-        "#9aa3ad",
-        "#9fe3e8"
-      ],
-      "mecanique": {
-        "nom": "Sas à éclipse",
-        "periode_eclipse_s": 300,
-        "ouverture_s": 40
-      }
-    },
-    {
-      "id": "graine",
-      "nom": "La Graine",
-      "type": "anomalie",
-      "parent": "veilleuse",
-      "gravite": "1/r2",
-      "taille": "minuscule",
-      "palette": [
-        "#000000",
-        "#f1ead8",
-        "#d8a7ff"
-      ],
-      "mecanique": {
-        "nom": "Cocon au périastre",
-        "excentricite": 0.6,
-        "cocon_ouvert_s": [
-          1140,
-          1290
-        ]
-      }
-    }
-  ],
-  "connaissances": [
-    {
-      "id": "R-PUITS",
-      "type": "rumeur",
-      "texte": "Liane dit que le vieux puits de Claie « chante » la nuit.",
-      "source": "pnj:liane"
-    },
-    {
-      "id": "R-VIME",
-      "type": "rumeur",
-      "texte": "Rotin : Vime est partie vers Lisière il y a dix ans et n'est jamais revenue.",
-      "source": "pnj:rotin"
-    },
-    {
-      "id": "R-ACCORDS",
-      "type": "rumeur",
-      "texte": "Légende vannière : « trois chants ouvrent la porte du ciel ».",
-      "source": "pnj:clisse"
-    },
-    {
-      "id": "R-ANNEAU",
-      "type": "rumeur",
-      "texte": "Rotin a vu l'anneau d'Ourlet perdre des pans.",
-      "source": "pnj:rotin"
-    },
-    {
-      "id": "R-GRAINE",
-      "type": "rumeur",
-      "texte": "Au télescope de la Hune : un point noir frôle parfois la Veilleuse.",
-      "source": "lieu:os1"
-    },
-    {
-      "id": "F-PEIGNE",
-      "type": "fait",
-      "texte": "Le Peigne traduit les glyphes-nœuds en parcourant un fil.",
-      "source": "lieu:os1"
-    },
-    {
-      "id": "F-BOUCLE",
-      "type": "fait",
-      "texte": "La journée recommence après la supernova, et je m'en souviens.",
-      "source": "evenement:premiere_boucle"
-    },
-    {
-      "id": "F-NAVETTE-IVOIRE",
-      "type": "fait",
-      "texte": "Un fil du puits dit : « Qui touchera la navette se souviendra. »",
-      "source": "lieu:os3"
-    },
-    {
-      "id": "F-GRAV-FIL",
-      "type": "fait",
-      "texte": "Sur Bobine, la pesanteur suit les fils.",
-      "source": "lieu:bo1"
-    },
-    {
-      "id": "F-LISIERE-FENETRE",
-      "type": "fait",
-      "texte": "Notes de Vime : la Cité givrée émerge entre 08:00 et 13:00.",
-      "source": "lieu:li1"
-    },
-    {
-      "id": "F-VIME-CALCUL",
-      "type": "fait",
-      "texte": "Vime avait calculé l'heure exacte de la mort de la Veilleuse.",
-      "source": "lieu:li1"
-    },
-    {
-      "id": "F-REFLUX-SENS",
-      "type": "fait",
-      "texte": "Dans les plis du temps, l'effet précède la cause : certains nœuds se lisent à rebours.",
-      "source": "lieu:li3"
-    },
-    {
-      "id": "F-GRAINE-NATURE",
-      "type": "fait",
-      "texte": "Les Tisserands ont noué une Graine qui « rejoue » un système pour l'apprendre.",
-      "source": "lieu:li3"
-    },
-    {
-      "id": "F-ESCARBILLE-RYTHME",
-      "type": "fait",
-      "texte": "Escarbille entre en éruption toutes les 3 minutes.",
-      "source": "lieu:es1"
-    },
-    {
-      "id": "F-MAILLE-OMBRE",
-      "type": "fait",
-      "texte": "Depuis l'Aiguille : le sas de Maille s'ouvre dans l'ombre d'Ourlet.",
-      "source": "lieu:es2"
-    },
-    {
-      "id": "F-DIAPASON-CHANT",
-      "type": "fait",
-      "texte": "Toutes les 90 s, la croûte de Diapason devient traversable 12 s.",
-      "source": "lieu:di1"
-    },
-    {
-      "id": "F-SOUFFLET-CYCLE",
-      "type": "fait",
-      "texte": "Soufflet respire : 2 min d'expiration, 2 min d'inspiration.",
-      "source": "lieu:so1"
-    },
-    {
-      "id": "F-NAVETTE-HORAIRE",
-      "type": "fait",
-      "texte": "La Navette frôle Diapason à 05:00 et Soufflet à 16:00.",
-      "source": "lieu:so2"
-    },
-    {
-      "id": "F-REFLUX-PONT",
-      "type": "fait",
-      "texte": "Le Pont à rebours est entier entre 15:00 et 19:00.",
-      "source": "lieu:re1"
-    },
-    {
-      "id": "F-OURLET-CHUTES",
-      "type": "fait",
-      "texte": "Les pans de l'anneau tombent à 06:30, 12:00 et 17:30.",
-      "source": "lieu:ou1"
-    },
-    {
-      "id": "F-COCON",
-      "type": "fait",
-      "texte": "Le cocon de la Graine se détend à la chaleur de la Veilleuse.",
-      "source": "lieu:ou3"
-    },
-    {
-      "id": "F-LIENS",
-      "type": "fait",
-      "texte": "Les fils relient les mondes ; la Navette en est la navette au sens propre.",
-      "source": "lieu:na1"
-    },
-    {
-      "id": "F-GRAINE-PERIASTRE",
-      "type": "fait",
-      "texte": "Le cocon de la Graine est ouvert entre 19:00 et 21:30.",
-      "source": "lieu:ma1"
-    },
-    {
-      "id": "A-CRISTAL",
-      "type": "accord",
-      "texte": "Premier accord : la note tenue du Cœur résonant.",
-      "source": "lieu:di3"
-    },
-    {
-      "id": "A-SOUFFLE",
-      "type": "accord",
-      "texte": "Deuxième accord : le rythme de la respiration de Soufflet.",
-      "source": "lieu:so3"
-    },
-    {
-      "id": "A-REBOURS",
-      "type": "accord",
-      "texte": "Troisième accord : la mélodie de l'Archive, à jouer inversée.",
-      "source": "lieu:re3"
-    },
-    {
-      "id": "V-EXODE",
-      "type": "revelation",
-      "texte": "Les Tisserands ont fui leur étoile en se tissant dans les fils ; ils y sont encore.",
-      "source": "lieu:bo2"
-    },
-    {
-      "id": "V-TEMOIN",
-      "type": "revelation",
-      "texte": "La Graine a besoin d'un témoin : son journal est sa nourriture.",
-      "source": "lieu:re3"
-    },
-    {
-      "id": "V-CHANT",
-      "type": "revelation",
-      "texte": "Le Chant est accordé : la Graine s'ouvre au témoin.",
-      "source": "lieu:gr1"
-    },
-    {
-      "id": "V-CHOIX",
-      "type": "revelation",
-      "texte": "Semer ou Dénouer.",
-      "source": "lieu:gr2"
-    }
-  ],
-  "lieux": [
-    {
-      "id": "os1",
-      "corps": "osier",
-      "nom": "La Hune",
-      "indice": "La Navette d'ivoire dort sous une cloche de verre.",
-      "position": {
-        "lat": 12,
-        "lon": 40
-      },
-      "interieur": false,
-      "requis": [],
-      "revele": [
-        "F-PEIGNE",
-        "R-GRAINE"
-      ],
-      "acces": "Départ."
-    },
-    {
-      "id": "os2",
-      "corps": "osier",
-      "nom": "La Rampe d'envol",
-      "indice": "La Nasse attend, rapiécée, au bout de la rampe.",
-      "position": {
-        "lat": 15,
-        "lon": 46
-      },
-      "interieur": false,
-      "requis": [],
-      "revele": [],
-      "acces": "Libre."
-    },
-    {
-      "id": "os3",
-      "corps": "osier",
-      "nom": "Le Puits aux échos",
-      "indice": "Au fond du vieux puits, un fil chante tout bas.",
-      "position": {
-        "lat": 10,
-        "lon": 36
-      },
-      "interieur": false,
-      "requis": [
-        "F-PEIGNE"
-      ],
-      "revele": [
-        "F-NAVETTE-IVOIRE"
-      ],
-      "acces": "Lire le fil au Peigne."
-    },
-    {
-      "id": "bo1",
-      "corps": "bobine",
-      "nom": "L'Écheveau",
-      "indice": "Des fils se croisent en tous sens ; le sol change de côté.",
-      "position": {
-        "lat": 0,
-        "lon": 0
-      },
-      "interieur": false,
-      "requis": [],
-      "revele": [
-        "F-GRAV-FIL"
-      ],
-      "acces": "Libre ; comprendre la gravité filaire pour avancer."
-    },
-    {
-      "id": "bo2",
-      "corps": "bobine",
-      "nom": "Le Nœud premier",
-      "indice": "Le plus vieux nœud du système.",
-      "position": {
-        "lat": -70,
-        "lon": 120
-      },
-      "interieur": false,
-      "requis": [
-        "F-GRAV-FIL"
-      ],
-      "revele": [
-        "V-EXODE"
-      ],
-      "acces": "Suivre le fil depuis l'Écheveau."
-    },
-    {
-      "id": "li1",
-      "corps": "lisiere",
-      "nom": "Camp de Vime",
-      "indice": "Le campement de l'exploratrice disparue, figé dans le givre.",
-      "position": {
-        "lat": 5,
-        "lon": 95
-      },
-      "interieur": false,
-      "requis": [],
-      "revele": [
-        "F-LISIERE-FENETRE",
-        "F-VIME-CALCUL"
-      ],
-      "acces": "Libre ; R-VIME indique où chercher."
-    },
-    {
-      "id": "li2",
-      "corps": "lisiere",
-      "nom": "La Cité givrée",
-      "indice": "Des tours de fil sortent de la glace quand le crépuscule passe.",
-      "position": {
-        "lat": 0,
-        "lon": 120
-      },
-      "interieur": false,
-      "requis": [
-        "F-LISIERE-FENETRE"
-      ],
-      "revele": [],
-      "acces": "Entre 08:00 et 13:00."
-    },
-    {
-      "id": "li3",
-      "corps": "lisiere",
-      "nom": "La Chambre des plis",
-      "indice": "Une salle où l'ombre arrive avant l'objet.",
-      "position": {
-        "lat": -8,
-        "lon": 128
-      },
-      "interieur": false,
-      "requis": [
-        "F-LISIERE-FENETRE"
-      ],
-      "revele": [
-        "F-REFLUX-SENS",
-        "F-GRAINE-NATURE"
-      ],
-      "acces": "Traverser la Cité avant le retour du froid."
-    },
-    {
-      "id": "es1",
-      "corps": "escarbille",
-      "nom": "La Bouche-catapulte",
-      "indice": "La lune tousse ; quelque chose brille très haut au-dessus.",
-      "position": {
-        "lat": 30,
-        "lon": -20
-      },
-      "interieur": false,
-      "requis": [],
-      "revele": [
-        "F-ESCARBILLE-RYTHME"
-      ],
-      "acces": "Libre ; observer les éruptions."
-    },
-    {
-      "id": "es2",
-      "corps": "escarbille",
-      "nom": "L'Aiguille",
-      "indice": "Une flèche tisserande en orbite basse, hors de portée… sauf d'un bond.",
-      "position": null,
-      "interieur": true,
-      "requis": [
-        "F-ESCARBILLE-RYTHME"
-      ],
-      "revele": [
-        "F-MAILLE-OMBRE"
-      ],
-      "acces": "Se faire catapulter par une éruption."
-    },
-    {
-      "id": "di1",
-      "corps": "diapason",
-      "nom": "Les Orgues de quartz",
-      "indice": "Le vent fait chanter des colonnes creuses.",
-      "position": {
-        "lat": 20,
-        "lon": 10
-      },
-      "interieur": false,
-      "requis": [],
-      "revele": [
-        "F-DIAPASON-CHANT"
-      ],
-      "acces": "Libre."
-    },
-    {
-      "id": "di2",
-      "corps": "diapason",
-      "nom": "La Faille du Chant",
-      "indice": "Toutes les 90 secondes, la croûte devient eau.",
-      "position": {
-        "lat": 0,
-        "lon": 0
-      },
-      "interieur": false,
-      "requis": [
-        "F-DIAPASON-CHANT"
-      ],
-      "revele": [],
-      "acces": "Fenêtre de 12 s."
-    },
-    {
-      "id": "di3",
-      "corps": "diapason",
-      "nom": "Le Cœur résonant",
-      "indice": "Au centre, une note tenue depuis des éons.",
-      "position": null,
-      "interieur": true,
-      "requis": [
-        "F-DIAPASON-CHANT"
-      ],
-      "revele": [
-        "A-CRISTAL"
-      ],
-      "acces": "Intérieur ; tomber par la Faille."
-    },
-    {
-      "id": "so1",
-      "corps": "soufflet",
-      "nom": "La Corniche-abri",
-      "indice": "Un surplomb où les Tisserands attendaient la fin de la tempête.",
-      "position": {
-        "lat": -15,
-        "lon": 60
-      },
-      "interieur": false,
-      "requis": [],
-      "revele": [
-        "F-SOUFFLET-CYCLE"
-      ],
-      "acces": "Libre."
-    },
-    {
-      "id": "so2",
-      "corps": "soufflet",
-      "nom": "Les Grands Soufflets",
-      "indice": "Des poumons de fil grands comme des montagnes.",
-      "position": {
-        "lat": -25,
-        "lon": 75
-      },
-      "interieur": false,
-      "requis": [
-        "F-SOUFFLET-CYCLE"
-      ],
-      "revele": [
-        "F-NAVETTE-HORAIRE"
-      ],
-      "acces": "À l'expiration."
-    },
-    {
-      "id": "so3",
-      "corps": "soufflet",
-      "nom": "Le Canyon des souffles",
-      "indice": "On n'y voit le fond qu'à l'expiration.",
-      "position": {
-        "lat": -30,
-        "lon": 90
-      },
-      "interieur": false,
-      "requis": [
-        "F-SOUFFLET-CYCLE"
-      ],
-      "revele": [
-        "A-SOUFFLE"
-      ],
-      "acces": "Ressortir avant l'inspiration."
-    },
-    {
-      "id": "na1",
-      "corps": "navette",
-      "nom": "L'Atelier de la Navette",
-      "indice": "Un métier à tisser qui relie deux mondes.",
-      "position": null,
-      "interieur": true,
-      "requis": [
-        "F-NAVETTE-HORAIRE"
-      ],
-      "revele": [
-        "F-LIENS"
-      ],
-      "acces": "Monter à bord lors d'un passage."
-    },
-    {
-      "id": "re1",
-      "corps": "reflux",
-      "nom": "Le Champ de débris montants",
-      "indice": "Les pierres y tombent vers le haut.",
-      "position": {
-        "lat": 40,
-        "lon": -60
-      },
-      "interieur": false,
-      "requis": [],
-      "revele": [
-        "F-REFLUX-PONT"
-      ],
-      "acces": "Libre."
-    },
-    {
-      "id": "re2",
-      "corps": "reflux",
-      "nom": "Le Pont à rebours",
-      "indice": "Il se construit tout seul ; il sera entier plus tard.",
-      "position": {
-        "lat": 35,
-        "lon": -45
-      },
-      "interieur": false,
-      "requis": [
-        "F-REFLUX-PONT"
-      ],
-      "revele": [],
-      "acces": "Entre 15:00 et 19:00."
-    },
-    {
-      "id": "re3",
-      "corps": "reflux",
-      "nom": "L'Archive inversée",
-      "indice": "Les nœuds y sont noués à l'envers.",
-      "position": {
-        "lat": 33,
-        "lon": -30
-      },
-      "interieur": false,
-      "requis": [
-        "F-REFLUX-PONT",
-        "F-REFLUX-SENS"
-      ],
-      "revele": [
-        "A-REBOURS",
-        "V-TEMOIN"
-      ],
-      "acces": "Lire à rebours."
-    },
-    {
-      "id": "ou1",
-      "corps": "ourlet",
-      "nom": "Les Dunes d'étoffe",
-      "indice": "Du sable blanc tissé de fibres.",
-      "position": {
-        "lat": -5,
-        "lon": 170
-      },
-      "interieur": false,
-      "requis": [],
-      "revele": [
-        "F-OURLET-CHUTES"
-      ],
-      "acces": "Libre ; R-ANNEAU aide."
-    },
-    {
-      "id": "ou2",
-      "corps": "ourlet",
-      "nom": "Le Puits de 12:00",
-      "indice": "Le ciel s'ouvre à midi.",
-      "position": {
-        "lat": -10,
-        "lon": 160
-      },
-      "interieur": false,
-      "requis": [
-        "F-OURLET-CHUTES"
-      ],
-      "revele": [],
-      "acces": "Après la chute de 12:00, sans être dessous."
-    },
-    {
-      "id": "ou3",
-      "corps": "ourlet",
-      "nom": "La Galerie des métiers",
-      "indice": "Sous les dunes, les métiers où l'anneau fut tissé.",
-      "position": null,
-      "interieur": true,
-      "requis": [
-        "F-OURLET-CHUTES"
-      ],
-      "revele": [
-        "F-COCON"
-      ],
-      "acces": "Souterrain ; par le puits."
-    },
-    {
-      "id": "ma1",
-      "corps": "maille",
-      "nom": "L'Observatoire de la Graine",
-      "indice": "Ils savaient exactement quand elle passerait.",
-      "position": null,
-      "interieur": true,
-      "requis": [
-        "F-MAILLE-OMBRE"
-      ],
-      "revele": [
-        "F-GRAINE-PERIASTRE"
-      ],
-      "acces": "Pendant l'éclipse."
-    },
-    {
-      "id": "gr1",
-      "corps": "graine",
-      "nom": "Le Seuil",
-      "indice": "Les fils s'écartent… si on sait leur parler.",
-      "position": null,
-      "interieur": true,
-      "requis": [
-        "F-GRAINE-PERIASTRE",
-        "A-CRISTAL",
-        "A-SOUFFLE",
-        "A-REBOURS"
-      ],
-      "revele": [
-        "V-CHANT"
-      ],
-      "acces": "Entre 19:00 et 21:30, jouer les trois accords."
-    },
-    {
-      "id": "gr2",
-      "corps": "graine",
-      "nom": "Le Métier",
-      "indice": "Le cœur du nœud. On y choisit.",
-      "position": null,
-      "interieur": true,
-      "requis": [
-        "V-CHANT"
-      ],
-      "revele": [
-        "V-CHOIX"
-      ],
-      "acces": "Fin du jeu."
-    }
-  ],
-  "fins": [
-    {
-      "id": "semer",
-      "nom": "Semer"
-    },
-    {
-      "id": "denouer",
-      "nom": "Dénouer"
-    }
-  ]
+  {
+   "id": "chant",
+   "nom": "Le Chant",
+   "resume": "Diapason, sa lune et la Navette : le premier accord."
+  },
+  {
+   "id": "souffle",
+   "nom": "Le Souffle",
+   "resume": "Soufflet et sa lune-bulle : le deuxième accord."
+  },
+  {
+   "id": "rebours",
+   "nom": "Le Rebours",
+   "resume": "Reflux et Remous, le temps à l'envers : le troisième accord."
+  },
+  {
+   "id": "anneau",
+   "nom": "L'Anneau",
+   "resume": "Ourlet, Maille et Ganse : comment la Graine fut tissée, et quand y entrer."
+  },
+  {
+   "id": "exode",
+   "nom": "L'Exode",
+   "resume": "La Carène et la Dérive : d'où viennent les Tisserands, et leur débat."
+  },
+  {
+   "id": "bourre",
+   "nom": "La Bourre",
+   "resume": "La ceinture de fibres : apprendre le voyage par fil."
+  },
+  {
+   "id": "confins",
+   "nom": "Les Confins",
+   "resume": "Frimas, Grésil, la Balise et l'Errante : une autre Graine attend."
+  },
+  {
+   "id": "coeur",
+   "nom": "Le Cœur",
+   "resume": "L'Ombrelle et la Veilleuse : la Graine boit-elle l'étoile ?"
+  },
+  {
+   "id": "finale",
+   "nom": "La Graine",
+   "resume": "Le Seuil, le Métier et le choix."
+  }
+ ],
+ "corps": [
+  {
+   "id": "veilleuse",
+   "nom": "La Veilleuse",
+   "type": "etoile",
+   "parent": null,
+   "gravite": "1/r2",
+   "taille": "geante",
+   "arc": "coeur",
+   "mecanique": {
+    "nom": "Fin de vie",
+    "supernova_s": 1320,
+    "avertissement_s": 1200
+   },
+   "palette": [
+    "#ff6a3d",
+    "#ffb07a",
+    "#fff4e0"
+   ],
+   "nb_lieux": 8
+  },
+  {
+   "id": "cendre",
+   "nom": "Cendre",
+   "type": "planete_naine",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "vime",
+   "mecanique": {
+    "nom": "Engloutissement",
+    "avalee_s": 900
+   },
+   "palette": [
+    "#5a524c",
+    "#ff9a5a"
+   ],
+   "nb_lieux": 7
+  },
+  {
+   "id": "lisiere",
+   "nom": "Lisière",
+   "type": "planete",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "moyenne",
+   "arc": "vime",
+   "mecanique": {
+    "nom": "Crépuscule mobile",
+    "fenetre_cite_givree_s": [
+     480,
+     780
+    ],
+    "vitesse_deg_min": 1
+   },
+   "palette": [
+    "#7a2f1d",
+    "#cfe3f2",
+    "#c77d8e"
+   ],
+   "nb_lieux": 13
+  },
+  {
+   "id": "escarbille",
+   "nom": "Escarbille",
+   "type": "lune",
+   "parent": "lisiere",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "vime",
+   "mecanique": {
+    "nom": "Éruptions-catapultes",
+    "periode_s": 180,
+    "duree_s": 8
+   },
+   "palette": [
+    "#2b2423",
+    "#ff8a3a"
+   ],
+   "nb_lieux": 6
+  },
+  {
+   "id": "osier",
+   "nom": "Osier",
+   "type": "planete",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "moyenne",
+   "arc": "envol",
+   "mecanique": {
+    "nom": "Brises porteuses",
+    "periode_s": 40
+   },
+   "palette": [
+    "#5f7f3a",
+    "#a7b86a",
+    "#d8c27a"
+   ],
+   "nb_lieux": 12
+  },
+  {
+   "id": "bobine",
+   "nom": "Bobine",
+   "type": "lune",
+   "parent": "osier",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "envol",
+   "mecanique": {
+    "nom": "Gravité filaire",
+    "rayon_influence_fil_m": 6
+   },
+   "palette": [
+    "#3b3550",
+    "#f1ead8"
+   ],
+   "nb_lieux": 5
+  },
+  {
+   "id": "pelote",
+   "nom": "Pelote",
+   "type": "lune",
+   "parent": "osier",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "envol",
+   "mecanique": {
+    "nom": "Jour éclair",
+    "rotation_s": 120
+   },
+   "palette": [
+    "#6d6a5e",
+    "#c9a66b"
+   ],
+   "nb_lieux": 6
+  },
+  {
+   "id": "fanal",
+   "nom": "Fanal",
+   "type": "satellite_artificiel",
+   "parent": "osier",
+   "gravite": "aucune",
+   "taille": "minuscule",
+   "arc": "envol",
+   "mecanique": {
+    "nom": "École d'apesanteur"
+   },
+   "palette": [
+    "#c9a66b",
+    "#9be37a"
+   ],
+   "nb_lieux": 3
+  },
+  {
+   "id": "diapason",
+   "nom": "Diapason",
+   "type": "planete",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "moyenne",
+   "arc": "chant",
+   "mecanique": {
+    "nom": "Le Chant",
+    "periode_s": 90,
+    "fenetre_s": 12
+   },
+   "palette": [
+    "#bfe9f5",
+    "#e8d0ff"
+   ],
+   "nb_lieux": 14
+  },
+  {
+   "id": "harmonique",
+   "nom": "Harmonique",
+   "type": "lune",
+   "parent": "diapason",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "chant",
+   "mecanique": {
+    "nom": "Gravité pulsée",
+    "periode_s": 90,
+    "facteur_chant": 2.0,
+    "facteur_repos": 0.5
+   },
+   "palette": [
+    "#d7f2fa",
+    "#b9a6e8"
+   ],
+   "nb_lieux": 7
+  },
+  {
+   "id": "navette",
+   "nom": "Navette",
+   "type": "lune_guidee",
+   "parent": [
+    "diapason",
+    "soufflet"
+   ],
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "chant",
+   "mecanique": {
+    "nom": "Orbite en huit guidée",
+    "passage_diapason_s": 300,
+    "passage_soufflet_s": 960,
+    "cinematique": true
+   },
+   "palette": [
+    "#d9d4c4"
+   ],
+   "nb_lieux": 5
+  },
+  {
+   "id": "soufflet",
+   "nom": "Soufflet",
+   "type": "planete",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "grande",
+   "arc": "souffle",
+   "mecanique": {
+    "nom": "Respiration",
+    "periode_s": 240,
+    "expiration_s": [
+     0,
+     120
+    ],
+    "inspiration_s": [
+     120,
+     240
+    ]
+   },
+   "palette": [
+    "#c48a4a",
+    "#7a5233",
+    "#e8c89a"
+   ],
+   "nb_lieux": 17
+  },
+  {
+   "id": "bulle",
+   "nom": "Bulle",
+   "type": "lune_flottante",
+   "parent": "soufflet",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "souffle",
+   "mecanique": {
+    "nom": "Ballon atmosphérique",
+    "suit_respiration": true
+   },
+   "palette": [
+    "#f3e3c8",
+    "#c9e8f0"
+   ],
+   "nb_lieux": 9
+  },
+  {
+   "id": "fuseau",
+   "nom": "Fuseau",
+   "type": "asteroide",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "minuscule",
+   "arc": "bourre",
+   "mecanique": {
+    "nom": "Pesanteur centrifuge",
+    "rotation_s": 20
+   },
+   "palette": [
+    "#8a7f6a",
+    "#d6c7a5"
+   ],
+   "nb_lieux": 7
+  },
+  {
+   "id": "devidoir",
+   "nom": "Dévidoir",
+   "type": "asteroide",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "minuscule",
+   "arc": "bourre",
+   "mecanique": {
+    "nom": "Fil qui s'allonge",
+    "jonction_rouet_s": 840
+   },
+   "palette": [
+    "#7d735f",
+    "#f1ead8"
+   ],
+   "nb_lieux": 6
+  },
+  {
+   "id": "quenouille",
+   "nom": "Quenouille",
+   "type": "asteroide",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "minuscule",
+   "arc": "bourre",
+   "mecanique": {
+    "nom": "Fibres inflammables"
+   },
+   "palette": [
+    "#b39a6b",
+    "#ff8a3a"
+   ],
+   "nb_lieux": 6
+  },
+  {
+   "id": "rouet",
+   "nom": "Rouet",
+   "type": "asteroide",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "bourre",
+   "mecanique": {
+    "nom": "Roue tournante",
+    "alignement_s": 60
+   },
+   "palette": [
+    "#9a8d74",
+    "#9fe3e8"
+   ],
+   "nb_lieux": 7
+  },
+  {
+   "id": "reflux",
+   "nom": "Reflux",
+   "type": "planete",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "moyenne",
+   "arc": "rebours",
+   "mecanique": {
+    "nom": "Temps à rebours",
+    "pont_entier_s": [
+     900,
+     1140
+    ]
+   },
+   "palette": [
+    "#7d8088",
+    "#a9b3c2",
+    "#7fd1ff"
+   ],
+   "nb_lieux": 17
+  },
+  {
+   "id": "remous",
+   "nom": "Remous",
+   "type": "lune",
+   "parent": "reflux",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "rebours",
+   "mecanique": {
+    "nom": "Micro-boucles",
+    "duree_micro_boucle_s": 30
+   },
+   "palette": [
+    "#6f7a8c",
+    "#7fd1ff"
+   ],
+   "nb_lieux": 9
+  },
+  {
+   "id": "ourlet",
+   "nom": "Ourlet",
+   "type": "planete",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "moyenne",
+   "arc": "anneau",
+   "mecanique": {
+    "nom": "Anneau qui se défait",
+    "chutes_s": [
+     390,
+     720,
+     1050
+    ]
+   },
+   "palette": [
+    "#efe9dc",
+    "#d6c7a5"
+   ],
+   "nb_lieux": 13
+  },
+  {
+   "id": "maille",
+   "nom": "Maille",
+   "type": "lune_artificielle",
+   "parent": "ourlet",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "anneau",
+   "mecanique": {
+    "nom": "Sas à éclipse",
+    "periode_eclipse_s": 300,
+    "ouverture_s": 40
+   },
+   "palette": [
+    "#9aa3ad",
+    "#9fe3e8"
+   ],
+   "nb_lieux": 7
+  },
+  {
+   "id": "ganse",
+   "nom": "Ganse",
+   "type": "lune",
+   "parent": "ourlet",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "anneau",
+   "mecanique": {
+    "nom": "Treuil de l'anneau",
+    "suit_les_chutes": true
+   },
+   "palette": [
+    "#a89c84",
+    "#f1ead8"
+   ],
+   "nb_lieux": 6
+  },
+  {
+   "id": "frimas",
+   "nom": "Frimas",
+   "type": "geante_de_glace",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "grande",
+   "arc": "confins",
+   "mecanique": {
+    "nom": "Givrage",
+    "duree_max_atmo_s": 90,
+    "iles_coulent_s": 1080
+   },
+   "palette": [
+    "#9cc7e6",
+    "#e8f4ff",
+    "#6aa0c8"
+   ],
+   "nb_lieux": 10
+  },
+  {
+   "id": "gresil",
+   "nom": "Grésil",
+   "type": "lune",
+   "parent": "frimas",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "confins",
+   "mecanique": {
+    "nom": "Nuit polaire",
+    "jour_s": [
+     600,
+     720
+    ]
+   },
+   "palette": [
+    "#2a3346",
+    "#cfe3f2"
+   ],
+   "nb_lieux": 5
+  },
+  {
+   "id": "balise",
+   "nom": "La Balise des Confins",
+   "type": "station",
+   "parent": "veilleuse",
+   "gravite": "aucune",
+   "taille": "petite",
+   "arc": "confins",
+   "mecanique": {
+    "nom": "Alignement d'émission",
+    "alignement_s": 1230
+   },
+   "palette": [
+    "#9aa3ad",
+    "#f1ead8"
+   ],
+   "nb_lieux": 5
+  },
+  {
+   "id": "errante",
+   "nom": "L'Errante",
+   "type": "comete",
+   "parent": "veilleuse",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "confins",
+   "mecanique": {
+    "nom": "Queue-fil",
+    "perihelie_s": 600
+   },
+   "palette": [
+    "#dfe9f2",
+    "#9fe3e8"
+   ],
+   "nb_lieux": 6
+  },
+  {
+   "id": "ombrelle",
+   "nom": "L'Ombrelle",
+   "type": "station",
+   "parent": "veilleuse",
+   "gravite": "aucune",
+   "taille": "petite",
+   "arc": "coeur",
+   "mecanique": {
+    "nom": "Cône d'ombre",
+    "retrecit_apres_s": 1020
+   },
+   "palette": [
+    "#2b2730",
+    "#f1ead8"
+   ],
+   "nb_lieux": 14
+  },
+  {
+   "id": "carene",
+   "nom": "La Carène",
+   "type": "epave",
+   "parent": "veilleuse",
+   "gravite": "aucune",
+   "taille": "grande",
+   "arc": "exode",
+   "mecanique": {
+    "nom": "Roulis",
+    "periode_bascule_s": 180
+   },
+   "palette": [
+    "#5d5a66",
+    "#f1ead8"
+   ],
+   "nb_lieux": 15
+  },
+  {
+   "id": "derive",
+   "nom": "La Dérive",
+   "type": "fragment",
+   "parent": "carene",
+   "gravite": "1/r",
+   "taille": "petite",
+   "arc": "exode",
+   "mecanique": {
+    "nom": "Lumière fossile",
+    "supernova_figee": true
+   },
+   "palette": [
+    "#3a4a7a",
+    "#fff4e0"
+   ],
+   "nb_lieux": 11
+  },
+  {
+   "id": "graine",
+   "nom": "La Graine",
+   "type": "anomalie",
+   "parent": "veilleuse",
+   "gravite": "1/r2",
+   "taille": "minuscule",
+   "arc": "finale",
+   "mecanique": {
+    "nom": "Cocon au périastre",
+    "excentricite": 0.6,
+    "cocon_ouvert_s": [
+     1140,
+     1290
+    ]
+   },
+   "palette": [
+    "#000000",
+    "#f1ead8",
+    "#d8a7ff"
+   ],
+   "nb_lieux": 6
+  }
+ ],
+ "personnages": [
+  {
+   "id": "clisse",
+   "nom": "Doyenne Clisse",
+   "lieu": "os1",
+   "donne": [
+    "R-ACCORDS",
+    "R-NAVETTE",
+    "R-MUSEE"
+   ]
+  },
+  {
+   "id": "jonc",
+   "nom": "Jonc",
+   "lieu": "os2",
+   "donne": [
+    "R-REACTEUR",
+    "R-QUENOUILLE"
+   ]
+  },
+  {
+   "id": "liane",
+   "nom": "Liane",
+   "lieu": "os4",
+   "donne": [
+    "R-PUITS",
+    "R-BERCEUSE"
+   ]
+  },
+  {
+   "id": "rotin",
+   "nom": "Rotin",
+   "lieu": "os8",
+   "donne": [
+    "R-VIME",
+    "R-ANNEAU",
+    "R-BOURRE"
+   ]
+  },
+  {
+   "id": "sisal",
+   "nom": "Sisal",
+   "lieu": "pe1",
+   "donne": [
+    "R-ERRANTE",
+    "R-CENDRE"
+   ]
+  },
+  {
+   "id": "raphia",
+   "nom": "Raphia",
+   "lieu": "os4",
+   "donne": [
+    "R-CARENE",
+    "R-CONFINS",
+    "R-TROIS"
+   ]
+  },
+  {
+   "id": "chanvre",
+   "nom": "Chanvre",
+   "lieu": "os1",
+   "donne": [
+    "R-OMBRELLE",
+    "R-FRIMAS",
+    "R-TACHE"
+   ]
+  },
+  {
+   "id": "jute",
+   "nom": "Jute",
+   "lieu": "os2",
+   "donne": [
+    "R-REMOUS",
+    "R-HARMONIQUE"
+   ]
+  },
+  {
+   "id": "alfa",
+   "nom": "Alfa",
+   "lieu": "os5",
+   "donne": [
+    "R-LICHENS",
+    "R-SAULES"
+   ]
+  },
+  {
+   "id": "vime",
+   "nom": "Vime",
+   "lieu": "ce2",
+   "absente": true,
+   "donne": []
+  }
+ ],
+ "connaissances": [
+  {
+   "id": "F-BOUCLE",
+   "type": "fait",
+   "texte": "La journée recommence après la supernova, et je m'en souviens.",
+   "source": "evenement:premiere_boucle"
+  },
+  {
+   "id": "R-ACCORDS",
+   "type": "rumeur",
+   "texte": "Légende vannière : « trois chants ouvrent la porte du ciel ».",
+   "source": "pnj:clisse"
+  },
+  {
+   "id": "R-NAVETTE",
+   "type": "rumeur",
+   "texte": "La Navette d'ivoire n'a jamais été froide, dit Clisse.",
+   "source": "pnj:clisse"
+  },
+  {
+   "id": "R-MUSEE",
+   "type": "rumeur",
+   "texte": "Clisse avoue que les « cordes » du musée n'ont jamais été lues.",
+   "source": "pnj:clisse"
+  },
+  {
+   "id": "R-REACTEUR",
+   "type": "rumeur",
+   "texte": "Jonc : le réacteur « grésille » quand on frôle un fil.",
+   "source": "pnj:jonc"
+  },
+  {
+   "id": "R-QUENOUILLE",
+   "type": "rumeur",
+   "texte": "Jonc : « Ne pose jamais la Nasse moteur allumé sur un caillou de fibres. »",
+   "source": "pnj:jonc"
+  },
+  {
+   "id": "R-PUITS",
+   "type": "rumeur",
+   "texte": "Liane dit que le vieux puits de Claie « chante » la nuit.",
+   "source": "pnj:liane"
+  },
+  {
+   "id": "R-BERCEUSE",
+   "type": "rumeur",
+   "texte": "Liane fredonne une berceuse que personne ne lui a apprise.",
+   "source": "pnj:liane"
+  },
+  {
+   "id": "R-VIME",
+   "type": "rumeur",
+   "texte": "Rotin : Vime est partie vers Lisière il y a dix ans et n'est jamais revenue.",
+   "source": "pnj:rotin"
+  },
+  {
+   "id": "R-ANNEAU",
+   "type": "rumeur",
+   "texte": "Rotin a vu l'anneau d'Ourlet perdre des pans.",
+   "source": "pnj:rotin"
+  },
+  {
+   "id": "R-BOURRE",
+   "type": "rumeur",
+   "texte": "Rotin : entre Soufflet et Reflux flottent des cailloux de fibres.",
+   "source": "pnj:rotin"
+  },
+  {
+   "id": "R-ERRANTE",
+   "type": "rumeur",
+   "texte": "Sisal : une comète revient cette année, pour la première fois depuis mille ans.",
+   "source": "pnj:sisal"
+  },
+  {
+   "id": "R-CENDRE",
+   "type": "rumeur",
+   "texte": "Sisal : Cendre fume plus que d'habitude.",
+   "source": "pnj:sisal"
+  },
+  {
+   "id": "R-CARENE",
+   "type": "rumeur",
+   "texte": "Raphia la conteuse : une épave énorme tourne au-delà d'Ourlet.",
+   "source": "pnj:raphia"
+  },
+  {
+   "id": "R-CONFINS",
+   "type": "rumeur",
+   "texte": "Raphia : au bout du système, une tour clignote.",
+   "source": "pnj:raphia"
+  },
+  {
+   "id": "R-TROIS",
+   "type": "rumeur",
+   "texte": "Raphia : « Les anciens étaient trois à décider. »",
+   "source": "pnj:raphia"
+  },
+  {
+   "id": "R-OMBRELLE",
+   "type": "rumeur",
+   "texte": "Chanvre l'astronome : une voile brille tout près de l'étoile.",
+   "source": "pnj:chanvre"
+  },
+  {
+   "id": "R-FRIMAS",
+   "type": "rumeur",
+   "texte": "Chanvre : la géante bleue a des aurores en forme de fils.",
+   "source": "pnj:chanvre"
+  },
+  {
+   "id": "R-TACHE",
+   "type": "rumeur",
+   "texte": "Chanvre : une tache sombre grandit sur la Veilleuse.",
+   "source": "pnj:chanvre"
+  },
+  {
+   "id": "R-REMOUS",
+   "type": "rumeur",
+   "texte": "Jute : sur la lune de Reflux, j'ai vu deux fois le même rocher tomber.",
+   "source": "pnj:jute"
+  },
+  {
+   "id": "R-HARMONIQUE",
+   "type": "rumeur",
+   "texte": "Jute : sur la lune de Diapason, on saute à toucher le ciel.",
+   "source": "pnj:jute"
+  },
+  {
+   "id": "R-LICHENS",
+   "type": "rumeur",
+   "texte": "Alfa l'herboriste : nos lichens viennent du ciel.",
+   "source": "pnj:alfa"
+  },
+  {
+   "id": "R-SAULES",
+   "type": "rumeur",
+   "texte": "Alfa : les saules géants poussent toujours en ligne droite.",
+   "source": "pnj:alfa"
+  },
+  {
+   "id": "F-PEIGNE",
+   "type": "fait",
+   "texte": "Le Peigne traduit les glyphes-nœuds en parcourant un fil.",
+   "source": "lieu:os1"
+  },
+  {
+   "id": "R-GRAINE",
+   "type": "rumeur",
+   "texte": "Au télescope de la Hune : un point noir frôle parfois la Veilleuse.",
+   "source": "lieu:os1"
+  },
+  {
+   "id": "F-CODES",
+   "type": "fait",
+   "texte": "Jonc a confié les codes de vol : la Nasse est à vous.",
+   "source": "lieu:os2"
+  },
+  {
+   "id": "F-NAVETTE-IVOIRE",
+   "type": "fait",
+   "texte": "Un fil du puits dit : « Qui touchera la navette se souviendra. »",
+   "source": "lieu:os3"
+  },
+  {
+   "id": "K-os4",
+   "type": "fait",
+   "texte": "Les Vanniers sont arrivés à Claie il y a trois siècles en suivant une « corde du ciel » tombée.",
+   "source": "lieu:os4"
+  },
+  {
+   "id": "K-os5",
+   "type": "fait",
+   "texte": "Les saules géants poussent le long d'un fil tisserand enfoui qui nourrit la forêt.",
+   "source": "lieu:os5"
+  },
+  {
+   "id": "K-os6",
+   "type": "fait",
+   "texte": "Le réacteur de la Nasse est fait d'une pièce tisserande récupérée sur Pelote.",
+   "source": "lieu:os6"
+  },
+  {
+   "id": "F-BRISES",
+   "type": "fait",
+   "texte": "Les brises porteuses montent toutes les 40 s le long des colonnes de pollen : elles aident à décoller.",
+   "source": "lieu:os7"
+  },
+  {
+   "id": "K-os8",
+   "type": "fait",
+   "texte": "Rotin a cartographié les fils visibles d'Osier : l'un d'eux pointe vers la Bourre.",
+   "source": "lieu:os8"
+  },
+  {
+   "id": "K-os9",
+   "type": "fait",
+   "texte": "Les fragments du musée ne sont pas des cordes : ce sont des textes.",
+   "source": "lieu:os9"
+  },
+  {
+   "id": "R-FRESQUES",
+   "type": "rumeur",
+   "texte": "Une étiquette du musée parle de « fresques qui ne se voient qu'au jour », sur une lune lointaine.",
+   "source": "lieu:os9"
+  },
+  {
+   "id": "K-os10",
+   "type": "fait",
+   "texte": "Des fils fossiles prouvent que les Tisserands sont venus sur Osier bien avant les Vanniers.",
+   "source": "lieu:os10"
+  },
+  {
+   "id": "K-os11",
+   "type": "fait",
+   "texte": "La rivière tourne autour d'un nœud enfoui qui déforme l'espace.",
+   "source": "lieu:os11"
+  },
+  {
+   "id": "K-os12",
+   "type": "fait",
+   "texte": "Au réveil, la Navette d'ivoire est toujours tiède.",
+   "source": "lieu:os12"
+  },
+  {
+   "id": "K-pe1",
+   "type": "fait",
+   "texte": "Sisal, le veilleur de Pelote, note depuis des années des passages qu'il ne comprend pas.",
+   "source": "lieu:pe1"
+  },
+  {
+   "id": "K-pe2",
+   "type": "fait",
+   "texte": "Le « cuivre » de Pelote est un alliage tisserand qui conduit la mémoire des fils.",
+   "source": "lieu:pe2"
+  },
+  {
+   "id": "F-PELOTE-JOUR",
+   "type": "fait",
+   "texte": "Pelote tourne sur elle-même en 120 s : il faut marcher avec la lumière.",
+   "source": "lieu:pe3"
+  },
+  {
+   "id": "K-pe4",
+   "type": "fait",
+   "texte": "Le registre de Sisal montre un objet noir qui revient… toujours à la même heure.",
+   "source": "lieu:pe4"
+  },
+  {
+   "id": "K-pe5",
+   "type": "fait",
+   "texte": "Au fond, un fil relie Pelote à Osier : la lune est cousue à sa planète.",
+   "source": "lieu:pe5"
+  },
+  {
+   "id": "K-pe6",
+   "type": "fait",
+   "texte": "Le réacteur vient d'un moteur de navette tisserande : la Nasse peut « entendre » les fils.",
+   "source": "lieu:pe6"
+  },
+  {
+   "id": "F-EVA",
+   "type": "fait",
+   "texte": "En apesanteur, la combinaison se dirige au jetpack ; le Fanal sert d'école.",
+   "source": "lieu:fa1"
+  },
+  {
+   "id": "K-fa2",
+   "type": "fait",
+   "texte": "Le nom de Vime est gravé avec une date d'il y a dix ans, et une seconde date effacée.",
+   "source": "lieu:fa2"
+  },
+  {
+   "id": "K-fa3",
+   "type": "fait",
+   "texte": "Le Fanal capte un signal des Confins, répété toutes les 22 minutes.",
+   "source": "lieu:fa3"
+  },
+  {
+   "id": "F-GRAV-FIL",
+   "type": "fait",
+   "texte": "Sur Bobine, la pesanteur suit les fils.",
+   "source": "lieu:bo1"
+  },
+  {
+   "id": "K-bo2",
+   "type": "fait",
+   "texte": "Le Nœud premier est plus ancien que la Veilleuse elle-même.",
+   "source": "lieu:bo2"
+  },
+  {
+   "id": "K-bo3",
+   "type": "fait",
+   "texte": "En suivant un fil, la pesanteur vous mène d'un hémisphère à l'autre sans jamais tomber.",
+   "source": "lieu:bo3"
+  },
+  {
+   "id": "F-FIL-NOTE",
+   "type": "fait",
+   "texte": "Les fils vibrent quand on les touche : leur note dit où ils mènent.",
+   "source": "lieu:bo4"
+  },
+  {
+   "id": "K-bo5",
+   "type": "fait",
+   "texte": "Fil d'Ourdisse : « Nous avons cousu chaque monde pour qu'il tienne jusqu'à la fin. »",
+   "source": "lieu:bo5"
+  },
+  {
+   "id": "F-LISIERE-FENETRE",
+   "type": "fait",
+   "texte": "Notes de Vime : la Cité givrée émerge entre 08:00 et 13:00.",
+   "source": "lieu:li1"
+  },
+  {
+   "id": "F-VIME-CALCUL",
+   "type": "fait",
+   "texte": "Vime avait calculé l'heure exacte de la mort de la Veilleuse.",
+   "source": "lieu:li1"
+  },
+  {
+   "id": "K-li2",
+   "type": "fait",
+   "texte": "Les rues de la Cité mènent toutes à une salle où « l'ombre arrive avant l'objet ».",
+   "source": "lieu:li2"
+  },
+  {
+   "id": "F-REFLUX-SENS",
+   "type": "fait",
+   "texte": "Dans les plis du temps, l'effet précède la cause : certains nœuds se lisent à rebours.",
+   "source": "lieu:li3"
+  },
+  {
+   "id": "F-GRAINE-NATURE",
+   "type": "fait",
+   "texte": "Les Tisserands ont noué une Graine qui « rejoue » un système pour l'apprendre.",
+   "source": "lieu:li3"
+  },
+  {
+   "id": "K-li4",
+   "type": "fait",
+   "texte": "Sur la face brûlée, des fils fondus forment un mot : « trop tôt ».",
+   "source": "lieu:li4"
+  },
+  {
+   "id": "F-LISIERE-BANDE",
+   "type": "fait",
+   "texte": "La bande vivable avance d'environ un degré par minute vers la face gelée.",
+   "source": "lieu:li5"
+  },
+  {
+   "id": "K-li6",
+   "type": "fait",
+   "texte": "Vime a compris que Lisière précesse « trop vite pour être naturelle ».",
+   "source": "lieu:li6"
+  },
+  {
+   "id": "K-li7",
+   "type": "fait",
+   "texte": "Les tours mesurent le temps qui reste avant la fin de la Veilleuse.",
+   "source": "lieu:li7"
+  },
+  {
+   "id": "F-VIME-CARNET",
+   "type": "fait",
+   "texte": "Vime avait prédit la supernova à la minute près, sans boucle, par le calcul des tours.",
+   "source": "lieu:li8"
+  },
+  {
+   "id": "K-li9",
+   "type": "fait",
+   "texte": "Les Tisserands lisaient Lisière comme une horloge : son terminateur en est l'aiguille.",
+   "source": "lieu:li9"
+  },
+  {
+   "id": "F-LISIERE-RACCOURCI",
+   "type": "fait",
+   "texte": "Un passage souterrain relie la face brûlée à la Cité, même hors de la fenêtre.",
+   "source": "lieu:li10"
+  },
+  {
+   "id": "K-li11",
+   "type": "fait",
+   "texte": "Fil de Trame : « Et si le témoin ne voulait pas ? »",
+   "source": "lieu:li11"
+  },
+  {
+   "id": "K-li12",
+   "type": "fait",
+   "texte": "Des Tisserands ont choisi de rester sur Lisière plutôt que d'entrer dans la Graine.",
+   "source": "lieu:li12"
+  },
+  {
+   "id": "F-TRAME-REFUS",
+   "type": "fait",
+   "texte": "Au début, Trame a refusé la Graine.",
+   "source": "lieu:li12"
+  },
+  {
+   "id": "F-VIME-DESTIN",
+   "type": "fait",
+   "texte": "Dernier message de Vime : elle partait pour Cendre, « voir l'étoile de près ».",
+   "source": "lieu:li13"
+  },
+  {
+   "id": "F-ESCARBILLE-RYTHME",
+   "type": "fait",
+   "texte": "Escarbille entre en éruption toutes les 3 minutes.",
+   "source": "lieu:es1"
+  },
+  {
+   "id": "F-MAILLE-OMBRE",
+   "type": "fait",
+   "texte": "Depuis l'Aiguille : le sas de Maille ne s'ouvre que dans l'ombre d'Ourlet.",
+   "source": "lieu:es2"
+  },
+  {
+   "id": "K-es3",
+   "type": "fait",
+   "texte": "Les bouches visent Maille : les Tisserands se servaient des éruptions comme d'un canon.",
+   "source": "lieu:es3"
+  },
+  {
+   "id": "K-es4",
+   "type": "fait",
+   "texte": "La lave est figée en plein mouvement : le temps s'y est arrêté le jour où la Graine fut nouée.",
+   "source": "lieu:es4"
+  },
+  {
+   "id": "K-es5",
+   "type": "fait",
+   "texte": "Depuis la pointe, on voit que tous les fils du système convergent vers la Graine.",
+   "source": "lieu:es5"
+  },
+  {
+   "id": "K-es6",
+   "type": "fait",
+   "texte": "Vime s'est abritée ici : ses traces mènent vers l'Aiguille.",
+   "source": "lieu:es6"
+  },
+  {
+   "id": "F-CENDRE-AVALEE",
+   "type": "fait",
+   "texte": "Cendre est engloutie par la Veilleuse vers 15:00 : il faut partir avant.",
+   "source": "lieu:ce1"
+  },
+  {
+   "id": "F-VIME-MESANGE",
+   "type": "fait",
+   "texte": "Vime a atterri sur Cendre et n'en est jamais repartie.",
+   "source": "lieu:ce2"
+  },
+  {
+   "id": "V-VIME",
+   "type": "revelation",
+   "texte": "Vime a compris qu'il existait une boucle et qu'il fallait un témoin ; elle a choisi de ne pas l'être.",
+   "source": "lieu:ce3"
+  },
+  {
+   "id": "K-ce4",
+   "type": "fait",
+   "texte": "Cendre est creuse : les Tisserands y gardaient de quoi mesurer la vie de l'étoile.",
+   "source": "lieu:ce4"
+  },
+  {
+   "id": "F-ETOILE-AGE",
+   "type": "fait",
+   "texte": "Mesure tisserande : la Veilleuse aurait dû vivre encore mille ans.",
+   "source": "lieu:ce5"
+  },
+  {
+   "id": "K-ce6",
+   "type": "fait",
+   "texte": "Dans la tranchée, on tient jusqu'à 15:30 : juste le temps de lire la dernière stèle.",
+   "source": "lieu:ce6"
+  },
+  {
+   "id": "K-ce7",
+   "type": "fait",
+   "texte": "Fil de Lisse : « La Graine boit l'étoile. Nous l'avons voulu. »",
+   "source": "lieu:ce7"
+  },
+  {
+   "id": "F-DIAPASON-CHANT",
+   "type": "fait",
+   "texte": "Toutes les 90 s, la croûte de Diapason devient traversable pendant 12 s.",
+   "source": "lieu:di1"
+  },
+  {
+   "id": "K-di2",
+   "type": "fait",
+   "texte": "Sous la croûte s'ouvre une cavité immense, pleine de lumière.",
+   "source": "lieu:di2"
+  },
+  {
+   "id": "A-CRISTAL",
+   "type": "accord",
+   "texte": "Premier accord : la note tenue du Cœur résonant.",
+   "source": "lieu:di3"
+  },
+  {
+   "id": "K-di4",
+   "type": "fait",
+   "texte": "Chaque couleur correspond à une note : Diapason écrit en lumière.",
+   "source": "lieu:di4"
+  },
+  {
+   "id": "K-di5",
+   "type": "fait",
+   "texte": "Les géodes ont enregistré des Tisserands en train de chanter le Chant.",
+   "source": "lieu:di5"
+  },
+  {
+   "id": "K-di6",
+   "type": "fait",
+   "texte": "Le pont de prismes ne tient que pendant le Chant.",
+   "source": "lieu:di6"
+  },
+  {
+   "id": "F-ACCORDAGE",
+   "type": "fait",
+   "texte": "Le signalscope s'accorde sur une note tenue si l'on règle sa fréquence en suivant l'écho.",
+   "source": "lieu:di7"
+  },
+  {
+   "id": "K-di8",
+   "type": "fait",
+   "texte": "Un Tisserand est piégé dans le cristal depuis qu'il a raté la fenêtre.",
+   "source": "lieu:di8"
+  },
+  {
+   "id": "K-di9",
+   "type": "fait",
+   "texte": "Le soleil de quartz est une copie miniature de la Veilleuse.",
+   "source": "lieu:di9"
+  },
+  {
+   "id": "K-di10",
+   "type": "fait",
+   "texte": "Les filaments portent le Chant jusqu'à la Navette.",
+   "source": "lieu:di10"
+  },
+  {
+   "id": "K-di11",
+   "type": "fait",
+   "texte": "Fil d'Ourdisse : « Le Chant est une clé, pas une arme. »",
+   "source": "lieu:di11"
+  },
+  {
+   "id": "F-DIAPASON-POLE",
+   "type": "fait",
+   "texte": "Au pôle, la croûte est fêlée : on entre sans attendre le Chant.",
+   "source": "lieu:di12"
+  },
+  {
+   "id": "K-di13",
+   "type": "fait",
+   "texte": "Le miroir montre Diapason avant les Tisserands : un monde mort.",
+   "source": "lieu:di13"
+  },
+  {
+   "id": "K-di14",
+   "type": "fait",
+   "texte": "Les compositeurs du Chant sont morts avant l'exode, sans voir la Graine.",
+   "source": "lieu:di14"
+  },
+  {
+   "id": "R-STATION",
+   "type": "rumeur",
+   "texte": "Un nom gravé renvoie à une « station d'écoute » sur la lune de Diapason.",
+   "source": "lieu:di14"
+  },
+  {
+   "id": "F-HARMONIQUE-POULS",
+   "type": "fait",
+   "texte": "La pesanteur d'Harmonique double pendant le Chant et faiblit le reste du temps.",
+   "source": "lieu:ha1"
+  },
+  {
+   "id": "K-ha2",
+   "type": "fait",
+   "texte": "Entre deux Chants, on peut sauter jusqu'à presque quitter la lune.",
+   "source": "lieu:ha2"
+  },
+  {
+   "id": "K-ha3",
+   "type": "fait",
+   "texte": "Harmonique renvoie le Chant avec un décalage : d'où son nom.",
+   "source": "lieu:ha3"
+  },
+  {
+   "id": "K-ha4",
+   "type": "fait",
+   "texte": "La fourche accorde Diapason entier : sans elle, le Chant se désaccorderait.",
+   "source": "lieu:ha4"
+  },
+  {
+   "id": "K-ha5",
+   "type": "fait",
+   "texte": "Les Tisserands y écoutaient tout le système ; les trois accords y sont nommés.",
+   "source": "lieu:ha5"
+  },
+  {
+   "id": "K-ha6",
+   "type": "fait",
+   "texte": "Dans le silence absolu, le Peigne lit un fil caché : la Navette a un pilote.",
+   "source": "lieu:ha6"
+  },
+  {
+   "id": "K-ha7",
+   "type": "fait",
+   "texte": "Le cratère amplifie le Chant : on l'entend jusqu'à Soufflet.",
+   "source": "lieu:ha7"
+  },
+  {
+   "id": "F-LIENS",
+   "type": "fait",
+   "texte": "Les fils relient les mondes ; la Navette les parcourt.",
+   "source": "lieu:na1"
+  },
+  {
+   "id": "K-na2",
+   "type": "fait",
+   "texte": "Le pilote de la Navette est un Tisserand dissous dans son fil de guidage.",
+   "source": "lieu:na2"
+  },
+  {
+   "id": "K-na3",
+   "type": "fait",
+   "texte": "La Navette transportait des fils neufs pour réparer l'anneau d'Ourlet.",
+   "source": "lieu:na3"
+  },
+  {
+   "id": "K-na4",
+   "type": "fait",
+   "texte": "La trajectoire en huit dessine le symbole tisserand du « lien ».",
+   "source": "lieu:na4"
+  },
+  {
+   "id": "F-NAVETTE-SAUT",
+   "type": "fait",
+   "texte": "Au croisement du huit, on peut sauter de la Navette vers la Bourre.",
+   "source": "lieu:na5"
+  },
+  {
+   "id": "F-SOUFFLET-CYCLE",
+   "type": "fait",
+   "texte": "Soufflet respire : 2 min d'expiration, 2 min d'inspiration.",
+   "source": "lieu:so1"
+  },
+  {
+   "id": "F-NAVETTE-HORAIRE",
+   "type": "fait",
+   "texte": "La Navette frôle Diapason à 05:00 et Soufflet à 16:00.",
+   "source": "lieu:so2"
+  },
+  {
+   "id": "A-SOUFFLE",
+   "type": "accord",
+   "texte": "Deuxième accord : le rythme de la respiration de Soufflet.",
+   "source": "lieu:so3"
+  },
+  {
+   "id": "K-so4",
+   "type": "fait",
+   "texte": "La brume monte et descend comme une marée, au rythme des soufflets.",
+   "source": "lieu:so4"
+  },
+  {
+   "id": "K-so5",
+   "type": "fait",
+   "texte": "Les abris tournent le dos au vent d'inspiration : ils en donnent la direction.",
+   "source": "lieu:so5"
+  },
+  {
+   "id": "F-RYTHME",
+   "type": "fait",
+   "texte": "Le rythme du souffle se lit sur la valve : quatre temps, deux longs, deux brefs.",
+   "source": "lieu:so6"
+  },
+  {
+   "id": "K-so7",
+   "type": "fait",
+   "texte": "Au fond du lac vidé, une porte s'ouvre pendant deux minutes.",
+   "source": "lieu:so7"
+  },
+  {
+   "id": "K-so8",
+   "type": "fait",
+   "texte": "Fil de Lisse : « Chaque souffle, une seconde de plus » : les soufflets pompent le temps.",
+   "source": "lieu:so8"
+  },
+  {
+   "id": "K-so9",
+   "type": "fait",
+   "texte": "Les colonnes portent la Nasse jusqu'à la haute atmosphère sans carburant.",
+   "source": "lieu:so9"
+  },
+  {
+   "id": "K-so10",
+   "type": "fait",
+   "texte": "Les Tisserands vivaient au-dessus de la tempête et ne touchaient jamais le sol.",
+   "source": "lieu:so10"
+  },
+  {
+   "id": "K-so11",
+   "type": "fait",
+   "texte": "Ces lichens sont la souche de ceux qui couvrent les Vanniers : nos peuples sont liés.",
+   "source": "lieu:so11"
+  },
+  {
+   "id": "K-so12",
+   "type": "fait",
+   "texte": "Un explorateur tisserand y est mort écrasé : il avait mal compté le souffle.",
+   "source": "lieu:so12"
+  },
+  {
+   "id": "K-so13",
+   "type": "fait",
+   "texte": "Au centre de la tempête, on survit à l'inspiration.",
+   "source": "lieu:so13"
+  },
+  {
+   "id": "K-so14",
+   "type": "fait",
+   "texte": "Fil de Trame : « La Graine ne doit pas choisir le témoin à sa place. »",
+   "source": "lieu:so14"
+  },
+  {
+   "id": "K-so15",
+   "type": "fait",
+   "texte": "La Navette accoste ici à 16:00 : il faut être sur le quai.",
+   "source": "lieu:so15"
+  },
+  {
+   "id": "K-so16",
+   "type": "fait",
+   "texte": "Bloquer la Grande Valve fait cesser la respiration… jusqu'à la boucle suivante.",
+   "source": "lieu:so16"
+  },
+  {
+   "id": "K-so17",
+   "type": "fait",
+   "texte": "Les parois portent des cartes : la Bourre y est dessinée comme une « réserve de fil ».",
+   "source": "lieu:so17"
+  },
+  {
+   "id": "F-BOURRE-CARTE",
+   "type": "fait",
+   "texte": "La Bourre est entre l'orbite de Soufflet et celle de Reflux.",
+   "source": "lieu:so17"
+  },
+  {
+   "id": "F-BULLE-MONTEE",
+   "type": "fait",
+   "texte": "Bulle monte à l'expiration et descend à l'inspiration : on y entre quand elle affleure.",
+   "source": "lieu:bu1"
+  },
+  {
+   "id": "K-bu2",
+   "type": "fait",
+   "texte": "Bulle est un ballon tisserand : une maison volante.",
+   "source": "lieu:bu2"
+  },
+  {
+   "id": "K-bu3",
+   "type": "fait",
+   "texte": "Des enfants tisserands ont grandi ici, à l'abri de la tempête.",
+   "source": "lieu:bu3"
+  },
+  {
+   "id": "K-bu4",
+   "type": "fait",
+   "texte": "Un jeu tisserand apprend aux enfants à compter le souffle.",
+   "source": "lieu:bu4"
+  },
+  {
+   "id": "K-bu5",
+   "type": "fait",
+   "texte": "Les fresques de Bulle montrent une Veilleuse jeune, plus petite.",
+   "source": "lieu:bu5"
+  },
+  {
+   "id": "K-bu6",
+   "type": "fait",
+   "texte": "Couper le lest fait monter Bulle hors de l'atmosphère pendant une minute.",
+   "source": "lieu:bu6"
+  },
+  {
+   "id": "K-bu7",
+   "type": "fait",
+   "texte": "Les saules d'Osier viennent de ces graines : les Tisserands les ont semés.",
+   "source": "lieu:bu7"
+  },
+  {
+   "id": "F-SAULES-TISSES",
+   "type": "fait",
+   "texte": "Les saules sont des plantes tisserandes : leurs fibres font de bons fils.",
+   "source": "lieu:bu7"
+  },
+  {
+   "id": "K-bu8",
+   "type": "fait",
+   "texte": "La berceuse est le deuxième accord, chanté lentement.",
+   "source": "lieu:bu8"
+  },
+  {
+   "id": "K-bu9",
+   "type": "fait",
+   "texte": "Dernier nœud du journal de Lisse : « Le témoin sera un enfant. »",
+   "source": "lieu:bu9"
+  },
+  {
+   "id": "F-REFLUX-PONT",
+   "type": "fait",
+   "texte": "Le Pont à rebours est entier entre 15:00 et 19:00.",
+   "source": "lieu:re1"
+  },
+  {
+   "id": "K-re2",
+   "type": "fait",
+   "texte": "Le pont mène à l'Archive inversée.",
+   "source": "lieu:re2"
+  },
+  {
+   "id": "A-REBOURS",
+   "type": "accord",
+   "texte": "Troisième accord : la mélodie de l'Archive, à jouer inversée.",
+   "source": "lieu:re3"
+  },
+  {
+   "id": "V-TEMOIN",
+   "type": "revelation",
+   "texte": "La Graine a besoin d'un témoin : son journal est sa nourriture.",
+   "source": "lieu:re3"
+  },
+  {
+   "id": "K-re4",
+   "type": "fait",
+   "texte": "La cité n'est entière qu'à 22:00, au moment exact où tout disparaît.",
+   "source": "lieu:re4"
+  },
+  {
+   "id": "K-re5",
+   "type": "fait",
+   "texte": "Sur Reflux, on voit les traces de ce qu'on va faire.",
+   "source": "lieu:re5"
+  },
+  {
+   "id": "F-REFLUX-HORLOGE",
+   "type": "fait",
+   "texte": "L'horloge de Reflux donne à la seconde le temps restant avant la supernova.",
+   "source": "lieu:re6"
+  },
+  {
+   "id": "K-re7",
+   "type": "fait",
+   "texte": "On y entend la supernova, très loin, à l'envers.",
+   "source": "lieu:re7"
+  },
+  {
+   "id": "K-re8",
+   "type": "fait",
+   "texte": "Les fleurs de Reflux fanent vers le bouton : elles reviennent de la mort.",
+   "source": "lieu:re8"
+  },
+  {
+   "id": "K-re9",
+   "type": "fait",
+   "texte": "Les Tisserands y ont écrit toutes les fins : Semer, Dénouer… et une troisième, effacée.",
+   "source": "lieu:re9"
+  },
+  {
+   "id": "K-re10",
+   "type": "fait",
+   "texte": "Le pont est construit par le futur : quelqu'un, plus tard, l'a défait pour qu'il existe maintenant.",
+   "source": "lieu:re10"
+  },
+  {
+   "id": "K-re11",
+   "type": "fait",
+   "texte": "Vus d'ici, le pont et la cité forment une phrase.",
+   "source": "lieu:re11"
+  },
+  {
+   "id": "K-re12",
+   "type": "fait",
+   "texte": "Lu à rebours, un nœud dit l'inverse de ce qu'il dit à l'endroit : la vérité tisserande est double.",
+   "source": "lieu:re12"
+  },
+  {
+   "id": "K-re13",
+   "type": "fait",
+   "texte": "Des fils ont été tranchés exprès : quelqu'un a voulu effacer la troisième fin.",
+   "source": "lieu:re13"
+  },
+  {
+   "id": "R-TROISIEME",
+   "type": "rumeur",
+   "texte": "Un fragment épargné par les ciseaux : « …transmettre… ».",
+   "source": "lieu:re13"
+  },
+  {
+   "id": "K-re14",
+   "type": "fait",
+   "texte": "À 00:00, les ruines portent des brûlures : la supernova, vue à rebours.",
+   "source": "lieu:re14"
+  },
+  {
+   "id": "F-REFLUX-PILIER",
+   "type": "fait",
+   "texte": "Le pilier est le seul objet de Reflux qui suit le temps normal ; il pointe vers Remous.",
+   "source": "lieu:re15"
+  },
+  {
+   "id": "K-re16",
+   "type": "fait",
+   "texte": "L'escalier mène au pied du pilier, où l'on peut attendre le pont sans danger.",
+   "source": "lieu:re16"
+  },
+  {
+   "id": "K-re17",
+   "type": "fait",
+   "texte": "Fil d'Ourdisse : « Pour lire le Chant à rebours, il faut l'avoir entendu à l'endroit. »",
+   "source": "lieu:re17"
+  },
+  {
+   "id": "F-REMOUS-BOUCLE",
+   "type": "fait",
+   "texte": "Sur Remous, des zones rejouent les mêmes 30 secondes : on en sort à reculons.",
+   "source": "lieu:rm1"
+  },
+  {
+   "id": "K-rm2",
+   "type": "fait",
+   "texte": "Une micro-boucle se comprend comme la grande : seul le savoir en sort.",
+   "source": "lieu:rm2"
+  },
+  {
+   "id": "K-rm3",
+   "type": "fait",
+   "texte": "Remous était le laboratoire de la Graine : on y essayait des boucles courtes.",
+   "source": "lieu:rm3"
+  },
+  {
+   "id": "K-rm4",
+   "type": "fait",
+   "texte": "Les premiers essais ont piégé des Tisserands dans des boucles de 30 s, pour toujours.",
+   "source": "lieu:rm4"
+  },
+  {
+   "id": "K-rm5",
+   "type": "fait",
+   "texte": "On peut briser leur micro-boucle… mais ils s'effacent alors.",
+   "source": "lieu:rm5"
+  },
+  {
+   "id": "K-rm6",
+   "type": "fait",
+   "texte": "Entre deux micro-boucles, une faille mène au centre de Remous.",
+   "source": "lieu:rm6"
+  },
+  {
+   "id": "K-rm7",
+   "type": "fait",
+   "texte": "Au centre, le temps est arrêté : c'est un éclat de la Graine.",
+   "source": "lieu:rm7"
+  },
+  {
+   "id": "V-GRAINE-ESSAI",
+   "type": "revelation",
+   "texte": "La Graine a été essayée ici, au prix de vies tisserandes : on connaissait son coût.",
+   "source": "lieu:rm8"
+  },
+  {
+   "id": "K-rm9",
+   "type": "fait",
+   "texte": "Depuis la vigie, le pilier de Reflux pointe vers la Graine.",
+   "source": "lieu:rm9"
+  },
+  {
+   "id": "F-OURLET-CHUTES",
+   "type": "fait",
+   "texte": "Les pans de l'anneau tombent à 06:30, 12:00 et 17:30.",
+   "source": "lieu:ou1"
+  },
+  {
+   "id": "K-ou2",
+   "type": "fait",
+   "texte": "Le puits de 12:00 mène aux galeries des métiers.",
+   "source": "lieu:ou2"
+  },
+  {
+   "id": "F-COCON",
+   "type": "fait",
+   "texte": "Le cocon de la Graine se détend à la chaleur de la Veilleuse.",
+   "source": "lieu:ou3"
+  },
+  {
+   "id": "K-ou4",
+   "type": "fait",
+   "texte": "Le puits de 06:30 mène à une salle de plans.",
+   "source": "lieu:ou4"
+  },
+  {
+   "id": "K-ou5",
+   "type": "fait",
+   "texte": "La Graine est le nœud de toute la matière d'un ancien anneau, compressée.",
+   "source": "lieu:ou5"
+  },
+  {
+   "id": "K-ou6",
+   "type": "fait",
+   "texte": "Le puits de 17:30 ouvre une cité enfouie ; il faut en ressortir avant 19:00.",
+   "source": "lieu:ou6"
+  },
+  {
+   "id": "K-ou7",
+   "type": "fait",
+   "texte": "Fil d'Ourdisse : « Nous avons défait notre plus belle œuvre pour en faire une Graine. »",
+   "source": "lieu:ou7"
+  },
+  {
+   "id": "K-ou8",
+   "type": "fait",
+   "texte": "Les métiers tissent encore : un fil réparé le reste jusqu'à la fin de la boucle.",
+   "source": "lieu:ou8"
+  },
+  {
+   "id": "K-ou9",
+   "type": "fait",
+   "texte": "L'ombre de l'anneau trace au sol la course de Maille.",
+   "source": "lieu:ou9"
+  },
+  {
+   "id": "K-ou10",
+   "type": "fait",
+   "texte": "Les colonnes sont des pans tombés lors de boucles plus anciennes que la vôtre.",
+   "source": "lieu:ou10"
+  },
+  {
+   "id": "F-BOUCLES-ANCIENNES",
+   "type": "fait",
+   "texte": "La Graine a peut-être déjà bouclé avant vous, avec d'autres témoins.",
+   "source": "lieu:ou10"
+  },
+  {
+   "id": "K-ou11",
+   "type": "fait",
+   "texte": "Le lac reflète l'anneau : on y lit les heures des chutes.",
+   "source": "lieu:ou11"
+  },
+  {
+   "id": "F-OURLET-RACCOURCI",
+   "type": "fait",
+   "texte": "Un puits permanent, dans l'ombre de l'anneau, mène aux galeries sans attendre de chute.",
+   "source": "lieu:ou12"
+  },
+  {
+   "id": "K-ou13",
+   "type": "fait",
+   "texte": "La Fileuse répète : « Le cocon se dénoue au chaud, au plus près. »",
+   "source": "lieu:ou13"
+  },
+  {
+   "id": "F-GRAINE-PERIASTRE",
+   "type": "fait",
+   "texte": "Le cocon de la Graine est ouvert entre 19:00 et 21:30.",
+   "source": "lieu:ma1"
+  },
+  {
+   "id": "K-ma2",
+   "type": "fait",
+   "texte": "Le sas se referme 40 s après l'entrée dans l'ombre d'Ourlet.",
+   "source": "lieu:ma2"
+  },
+  {
+   "id": "K-ma3",
+   "type": "fait",
+   "texte": "Chaque cellule abritait un Tisserand endormi avant l'exode.",
+   "source": "lieu:ma3"
+  },
+  {
+   "id": "K-ma4",
+   "type": "fait",
+   "texte": "Les calculs prévoient la supernova… et une date de germination.",
+   "source": "lieu:ma4"
+  },
+  {
+   "id": "K-ma5",
+   "type": "fait",
+   "texte": "La lentille concentre la lumière de l'étoile sur le cocon pour l'aider à s'ouvrir.",
+   "source": "lieu:ma5"
+  },
+  {
+   "id": "K-ma6",
+   "type": "fait",
+   "texte": "Tous les dormeurs sont partis dans la Graine, sauf un.",
+   "source": "lieu:ma6"
+  },
+  {
+   "id": "K-ma7",
+   "type": "fait",
+   "texte": "Le dernier dormeur est Trame : elle a refusé d'entrer dans la Graine.",
+   "source": "lieu:ma7"
+  },
+  {
+   "id": "F-GANSE-TREUIL",
+   "type": "fait",
+   "texte": "Les câbles de Ganse se rétractent à chaque chute : on peut les remonter juste après.",
+   "source": "lieu:ga1"
+  },
+  {
+   "id": "K-ga2",
+   "type": "fait",
+   "texte": "Le treuil retient l'anneau : sans lui, tout tomberait d'un coup.",
+   "source": "lieu:ga2"
+  },
+  {
+   "id": "K-ga3",
+   "type": "fait",
+   "texte": "En remontant le câble maître, on entre dans l'anneau.",
+   "source": "lieu:ga3"
+  },
+  {
+   "id": "K-ga4",
+   "type": "fait",
+   "texte": "L'anneau est la dernière réserve de fil : la Graine en consommera le reste en germant.",
+   "source": "lieu:ga4"
+  },
+  {
+   "id": "K-ga5",
+   "type": "fait",
+   "texte": "Un levier règle la vitesse des chutes : on peut les avancer d'une minute.",
+   "source": "lieu:ga5"
+  },
+  {
+   "id": "K-ga6",
+   "type": "fait",
+   "texte": "Les tisserands de l'anneau se sont dissous dans le câble pour le tenir.",
+   "source": "lieu:ga6"
+  },
+  {
+   "id": "F-CARENE-ROULIS",
+   "type": "fait",
+   "texte": "Dans la Carène, la pesanteur change de direction toutes les 3 minutes.",
+   "source": "lieu:ca1"
+  },
+  {
+   "id": "K-ca2",
+   "type": "fait",
+   "texte": "La Carène est l'arche qui a amené les Tisserands ici.",
+   "source": "lieu:ca2"
+  },
+  {
+   "id": "K-ca3",
+   "type": "fait",
+   "texte": "L'arche fuyait une étoile morte, très loin d'ici.",
+   "source": "lieu:ca3"
+  },
+  {
+   "id": "K-ca4",
+   "type": "fait",
+   "texte": "L'arche transportait des Tisserands endormis, comme ceux de Maille.",
+   "source": "lieu:ca4"
+  },
+  {
+   "id": "V-DEBAT",
+   "type": "revelation",
+   "texte": "Ourdisse voulait la Graine, Trame la refusait, Lisse a tranché : on tisserait, mais le témoin choisirait.",
+   "source": "lieu:ca5"
+  },
+  {
+   "id": "K-ca6",
+   "type": "fait",
+   "texte": "Les saules viennent du monde natal tisserand.",
+   "source": "lieu:ca6"
+  },
+  {
+   "id": "K-ca7",
+   "type": "fait",
+   "texte": "Le réacteur de la Nasse est un modèle réduit de celui de la Carène.",
+   "source": "lieu:ca7"
+  },
+  {
+   "id": "K-ca8",
+   "type": "fait",
+   "texte": "L'arche a été percée par un débris de la Dérive : elles ont voyagé ensemble.",
+   "source": "lieu:ca8"
+  },
+  {
+   "id": "K-ca9",
+   "type": "fait",
+   "texte": "La langue tisserande avait vingt-deux mots pour « fin ».",
+   "source": "lieu:ca9"
+  },
+  {
+   "id": "F-LANGUE",
+   "type": "fait",
+   "texte": "Les nœuds de la bibliothèque complètent le dictionnaire du Peigne.",
+   "source": "lieu:ca9"
+  },
+  {
+   "id": "K-ca10",
+   "type": "fait",
+   "texte": "Ourdisse a voulu qu'aucune Graine ne germe sans témoin : par prudence, pas par cruauté.",
+   "source": "lieu:ca10"
+  },
+  {
+   "id": "K-ca11",
+   "type": "fait",
+   "texte": "Trame a coupé les fils de la troisième fin pour épargner au témoin un choix trop lourd.",
+   "source": "lieu:ca11"
+  },
+  {
+   "id": "K-ca12",
+   "type": "fait",
+   "texte": "Lisse a écrit : « Que le témoin sache tout, puis qu'il choisisse. »",
+   "source": "lieu:ca12"
+  },
+  {
+   "id": "K-ca13",
+   "type": "fait",
+   "texte": "La figure de proue montre un enfant tenant une navette : le témoin était prévu.",
+   "source": "lieu:ca13"
+  },
+  {
+   "id": "F-CARENE-DERIVE",
+   "type": "fait",
+   "texte": "Le puits de gravité mène à la Dérive, attachée à la Carène par un fil.",
+   "source": "lieu:ca14"
+  },
+  {
+   "id": "K-ca15",
+   "type": "fait",
+   "texte": "Des Tisserands sont morts pendant le voyage : la Graine porte aussi leur mémoire.",
+   "source": "lieu:ca15"
+  },
+  {
+   "id": "F-DERIVE-FOSSILE",
+   "type": "fait",
+   "texte": "La Dérive est figée à l'instant de la mort de l'étoile tisserande : on marche dans une supernova arrêtée.",
+   "source": "lieu:de1"
+  },
+  {
+   "id": "K-de2",
+   "type": "fait",
+   "texte": "Les Tisserands vivaient comme les Vanniers : ils tressaient.",
+   "source": "lieu:de2"
+  },
+  {
+   "id": "K-de3",
+   "type": "fait",
+   "texte": "La lumière figée est un bouclier : la première Graine l'a arrêtée pour sauver ce fragment.",
+   "source": "lieu:de3"
+  },
+  {
+   "id": "K-de4",
+   "type": "fait",
+   "texte": "Les enfants tisserands dessinaient leur étoile en bleu : elle était jeune quand elle est morte.",
+   "source": "lieu:de4"
+  },
+  {
+   "id": "K-de5",
+   "type": "fait",
+   "texte": "La première Graine fut tissée ici, en hâte, la nuit de la fin.",
+   "source": "lieu:de5"
+  },
+  {
+   "id": "K-de6",
+   "type": "fait",
+   "texte": "Ceux qui sont restés ont choisi de ne pas devenir fil.",
+   "source": "lieu:de6"
+  },
+  {
+   "id": "V-EXODE",
+   "type": "revelation",
+   "texte": "Les Tisserands ont fui leur étoile en se tissant dans les fils ; ils y sont encore.",
+   "source": "lieu:de7"
+  },
+  {
+   "id": "K-de8",
+   "type": "fait",
+   "texte": "Ourdisse tressait des paniers avant de concevoir la Graine.",
+   "source": "lieu:de8"
+  },
+  {
+   "id": "K-de9",
+   "type": "fait",
+   "texte": "Un fil part de la Dérive hors du système : il mène aux Confins.",
+   "source": "lieu:de9"
+  },
+  {
+   "id": "K-de10",
+   "type": "fait",
+   "texte": "Le bouclier faiblit : la Dérive ne survivra pas à la germination.",
+   "source": "lieu:de10"
+  },
+  {
+   "id": "K-de11",
+   "type": "fait",
+   "texte": "Les Tisserands n'étaient pas les premiers : une autre Graine les avait accueillis jadis.",
+   "source": "lieu:de11"
+  },
+  {
+   "id": "F-FUSEAU-CENTRI",
+   "type": "fait",
+   "texte": "Fuseau tourne si vite que la pesanteur pousse vers ses pointes.",
+   "source": "lieu:fu1"
+  },
+  {
+   "id": "K-fu2",
+   "type": "fait",
+   "texte": "Au milieu de Fuseau, on flotte : c'est là qu'est la porte.",
+   "source": "lieu:fu2"
+  },
+  {
+   "id": "K-fu3",
+   "type": "fait",
+   "texte": "Fuseau filait les fibres de la Bourre en fil tisserand.",
+   "source": "lieu:fu3"
+  },
+  {
+   "id": "K-fu4",
+   "type": "fait",
+   "texte": "La pointe sud porte une carte gravée.",
+   "source": "lieu:fu4"
+  },
+  {
+   "id": "F-CARTE-FILS",
+   "type": "fait",
+   "texte": "Les fils forment un réseau entre les mondes : on peut s'y accrocher.",
+   "source": "lieu:fu5"
+  },
+  {
+   "id": "K-fu6",
+   "type": "fait",
+   "texte": "Un gardien protégeait les fils des débris.",
+   "source": "lieu:fu6"
+  },
+  {
+   "id": "K-fu7",
+   "type": "fait",
+   "texte": "Depuis le moyeu, un fil part vers Dévidoir.",
+   "source": "lieu:fu7"
+  },
+  {
+   "id": "F-DEVIDOIR-FIL",
+   "type": "fait",
+   "texte": "Le fil de Dévidoir s'allonge pendant la boucle et atteint Rouet vers 14:00.",
+   "source": "lieu:dv1"
+  },
+  {
+   "id": "K-dv2",
+   "type": "fait",
+   "texte": "Le mécanisme déroule le fil à vitesse constante.",
+   "source": "lieu:dv2"
+  },
+  {
+   "id": "K-dv3",
+   "type": "fait",
+   "texte": "On peut chevaucher le bout du fil jusqu'à Rouet.",
+   "source": "lieu:dv3"
+  },
+  {
+   "id": "F-ACCROCHE",
+   "type": "fait",
+   "texte": "Le Peigne peut s'accrocher à un fil tendu : la tension tire alors le voyageur.",
+   "source": "lieu:dv4"
+  },
+  {
+   "id": "K-dv5",
+   "type": "fait",
+   "texte": "La Bourre est la réserve de fil du système : tout ce qui fut tissé vient d'ici.",
+   "source": "lieu:dv5"
+  },
+  {
+   "id": "K-dv6",
+   "type": "fait",
+   "texte": "La ceinture sépare le monde du souffle de celui du rebours.",
+   "source": "lieu:dv6"
+  },
+  {
+   "id": "F-QUENOUILLE-FEU",
+   "type": "fait",
+   "texte": "Les fibres de Quenouille s'enflamment au contact du réacteur : on s'y pose moteur coupé.",
+   "source": "lieu:qu1"
+  },
+  {
+   "id": "K-qu2",
+   "type": "fait",
+   "texte": "Quelqu'un s'est posé ici moteur allumé : la Mésange de Vime.",
+   "source": "lieu:qu2"
+  },
+  {
+   "id": "K-qu3",
+   "type": "fait",
+   "texte": "Une graine de saule géante dort au cœur de Quenouille.",
+   "source": "lieu:qu3"
+  },
+  {
+   "id": "F-GRAINE-SAULE",
+   "type": "fait",
+   "texte": "La graine de saule de Quenouille germerait si on la plantait sur Osier.",
+   "source": "lieu:qu3"
+  },
+  {
+   "id": "K-qu4",
+   "type": "fait",
+   "texte": "Les Tisserands séchaient la fibre à la lumière de la Veilleuse.",
+   "source": "lieu:qu4"
+  },
+  {
+   "id": "K-qu5",
+   "type": "fait",
+   "texte": "Le Peigne vannier copie un peigne de cardeur tisserand.",
+   "source": "lieu:qu5"
+  },
+  {
+   "id": "K-qu6",
+   "type": "fait",
+   "texte": "Le fil d'allumage compte les boucles : il a brûlé de presque rien.",
+   "source": "lieu:qu6"
+  },
+  {
+   "id": "F-ROUET-ALIGN",
+   "type": "fait",
+   "texte": "L'entrée du Rouet s'aligne toutes les 60 s.",
+   "source": "lieu:ro1"
+  },
+  {
+   "id": "K-ro2",
+   "type": "fait",
+   "texte": "Le moyeu est un nœud de fils venus de tout le système.",
+   "source": "lieu:ro2"
+  },
+  {
+   "id": "V-VOYAGE-FIL",
+   "type": "revelation",
+   "texte": "Voyage par fil : accroché au Peigne au moment où le fil est tendu, on est tiré jusqu'au monde qu'il relie.",
+   "source": "lieu:ro3"
+  },
+  {
+   "id": "K-ro4",
+   "type": "fait",
+   "texte": "Sur la jante, la pesanteur est celle d'Osier.",
+   "source": "lieu:ro4"
+  },
+  {
+   "id": "K-ro5",
+   "type": "fait",
+   "texte": "Les fils neufs étaient destinés à l'anneau d'Ourlet.",
+   "source": "lieu:ro5"
+  },
+  {
+   "id": "F-HORAIRES-FILS",
+   "type": "fait",
+   "texte": "Tableau de l'aiguilleur : chaque fil n'est tendu qu'à des heures précises.",
+   "source": "lieu:ro6"
+  },
+  {
+   "id": "K-ro7",
+   "type": "fait",
+   "texte": "Un fil du Rouet mène aux Confins.",
+   "source": "lieu:ro7"
+  },
+  {
+   "id": "F-FRIMAS-GIVRE",
+   "type": "fait",
+   "texte": "Dans l'atmosphère de Frimas, la Nasse givre et s'alourdit : 90 s au plus.",
+   "source": "lieu:fr1"
+  },
+  {
+   "id": "K-fr2",
+   "type": "fait",
+   "texte": "Les aurores de Frimas sont des fils qui brillent ; ils montent vers la Balise.",
+   "source": "lieu:fr2"
+  },
+  {
+   "id": "K-fr3",
+   "type": "fait",
+   "texte": "Les îles flottent tant qu'il fait doux : elles coulent à 18:00.",
+   "source": "lieu:fr3"
+  },
+  {
+   "id": "K-fr4",
+   "type": "fait",
+   "texte": "La station écoutait l'espace au-delà du système.",
+   "source": "lieu:fr4"
+  },
+  {
+   "id": "K-fr5",
+   "type": "fait",
+   "texte": "L'antenne a reçu une réponse, il y a longtemps.",
+   "source": "lieu:fr5"
+  },
+  {
+   "id": "F-REPONSE",
+   "type": "fait",
+   "texte": "Un message en nœuds étrangers : un autre peuple, ailleurs, a reçu une Graine.",
+   "source": "lieu:fr6"
+  },
+  {
+   "id": "K-fr7",
+   "type": "fait",
+   "texte": "Sous l'océan dorment des sphères noires.",
+   "source": "lieu:fr7"
+  },
+  {
+   "id": "K-fr8",
+   "type": "fait",
+   "texte": "Toutes les Graines ne germent pas : celles-ci n'ont jamais trouvé de témoin.",
+   "source": "lieu:fr8"
+  },
+  {
+   "id": "K-fr9",
+   "type": "fait",
+   "texte": "Au centre de la tempête, un fil mène à Grésil.",
+   "source": "lieu:fr9"
+  },
+  {
+   "id": "K-fr10",
+   "type": "fait",
+   "texte": "La glace siffle le Chant, une octave plus bas.",
+   "source": "lieu:fr10"
+  },
+  {
+   "id": "F-CHANT-GRAVE",
+   "type": "fait",
+   "texte": "Le Chant joué une octave plus bas ouvre aussi la Balise.",
+   "source": "lieu:fr10"
+  },
+  {
+   "id": "F-GRESIL-JOUR",
+   "type": "fait",
+   "texte": "Grésil n'est éclairée qu'entre 10:00 et 12:00 ; sinon, la lanterne est indispensable.",
+   "source": "lieu:gs1"
+  },
+  {
+   "id": "K-gs2",
+   "type": "fait",
+   "texte": "Les fresques montrent une Graine qui germe en étoile, et un peuple qui s'en va.",
+   "source": "lieu:gs2"
+  },
+  {
+   "id": "K-gs3",
+   "type": "fait",
+   "texte": "Des Vanniers sont venus ici avant Vime : on l'avait oublié.",
+   "source": "lieu:gs3"
+  },
+  {
+   "id": "K-gs4",
+   "type": "fait",
+   "texte": "Le puits mène à une salle d'où l'on voit les Confins.",
+   "source": "lieu:gs4"
+  },
+  {
+   "id": "K-gs5",
+   "type": "fait",
+   "texte": "La carte situe l'autre Graine : un système voisin, sans étoile encore.",
+   "source": "lieu:gs5"
+  },
+  {
+   "id": "F-BALISE-FENETRE",
+   "type": "fait",
+   "texte": "La Balise émet vers l'extérieur ; elle n'est alignée avec la Graine qu'à 20:30.",
+   "source": "lieu:ba1"
+  },
+  {
+   "id": "K-ba2",
+   "type": "fait",
+   "texte": "La Balise peut transmettre un journal entier.",
+   "source": "lieu:ba2"
+  },
+  {
+   "id": "K-ba3",
+   "type": "fait",
+   "texte": "Les Tisserands n'ont jamais rien envoyé : ils attendaient le témoin.",
+   "source": "lieu:ba3"
+  },
+  {
+   "id": "K-ba4",
+   "type": "fait",
+   "texte": "Le fil sortant mène à l'autre Graine : on peut y envoyer un savoir.",
+   "source": "lieu:ba4"
+  },
+  {
+   "id": "V-CONFINS",
+   "type": "revelation",
+   "texte": "Une autre Graine attend un témoin, ailleurs : on peut lui transmettre ce qu'on sait.",
+   "source": "lieu:ba5"
+  },
+  {
+   "id": "F-ERRANTE-PASSAGE",
+   "type": "fait",
+   "texte": "L'Errante passe au plus près de la Veilleuse vers 10:00, puis repart vers les Confins.",
+   "source": "lieu:er1"
+  },
+  {
+   "id": "K-er2",
+   "type": "fait",
+   "texte": "La queue de l'Errante est un fil tisserand : on peut la chevaucher.",
+   "source": "lieu:er2"
+  },
+  {
+   "id": "K-er3",
+   "type": "fait",
+   "texte": "L'Errante est un messager : elle fait l'aller-retour vers les Confins une fois par millénaire.",
+   "source": "lieu:er3"
+  },
+  {
+   "id": "K-er4",
+   "type": "fait",
+   "texte": "L'Errante a rapporté la réponse de l'autre Graine.",
+   "source": "lieu:er4"
+  },
+  {
+   "id": "K-er5",
+   "type": "fait",
+   "texte": "En chevauchant la queue, on rejoint la Balise en deux minutes.",
+   "source": "lieu:er5"
+  },
+  {
+   "id": "K-er6",
+   "type": "fait",
+   "texte": "Le sillage contient des fragments d'une étoile inconnue.",
+   "source": "lieu:er6"
+  },
+  {
+   "id": "F-AUTRE-ETOILE",
+   "type": "fait",
+   "texte": "Les fragments du sillage viennent de l'étoile de l'autre Graine.",
+   "source": "lieu:er6"
+  },
+  {
+   "id": "F-OMBRELLE-OMBRE",
+   "type": "fait",
+   "texte": "Près de l'étoile, on ne survit que dans l'ombre de la voile, qui rétrécit après 17:00.",
+   "source": "lieu:om1"
+  },
+  {
+   "id": "K-om2",
+   "type": "fait",
+   "texte": "Il faut aborder l'Ombrelle par l'arrière, dans l'ombre.",
+   "source": "lieu:om2"
+  },
+  {
+   "id": "K-om3",
+   "type": "fait",
+   "texte": "Les sondes plongeaient dans l'étoile pour mesurer sa vie.",
+   "source": "lieu:om3"
+  },
+  {
+   "id": "F-VEILLEUSE-ACCEL",
+   "type": "fait",
+   "texte": "Les sondes montrent que la Veilleuse meurt trop vite : quelque chose boit sa matière.",
+   "source": "lieu:om4"
+  },
+  {
+   "id": "K-om5",
+   "type": "fait",
+   "texte": "Un fil de matière relie la Veilleuse à la Graine.",
+   "source": "lieu:om5"
+  },
+  {
+   "id": "K-om6",
+   "type": "fait",
+   "texte": "On pouvait fermer le canal : quelqu'un a bloqué les leviers.",
+   "source": "lieu:om6"
+  },
+  {
+   "id": "V-COEUR",
+   "type": "revelation",
+   "texte": "La Graine accélère la mort de la Veilleuse pour germer : sans elle, les Vanniers auraient eu mille ans de plus.",
+   "source": "lieu:om7"
+  },
+  {
+   "id": "K-om8",
+   "type": "fait",
+   "texte": "L'équipe de l'Ombrelle était divisée, comme le conseil de l'arche.",
+   "source": "lieu:om8"
+  },
+  {
+   "id": "K-om9",
+   "type": "fait",
+   "texte": "La voile perd un fil par boucle… et se refait à chaque réveil.",
+   "source": "lieu:om9"
+  },
+  {
+   "id": "K-om10",
+   "type": "fait",
+   "texte": "Les Tisserands vénéraient la lumière, et ont pourtant choisi de la boire.",
+   "source": "lieu:om10"
+  },
+  {
+   "id": "K-om11",
+   "type": "fait",
+   "texte": "On peut réparer la voile pour rester plus longtemps près de l'étoile.",
+   "source": "lieu:om11"
+  },
+  {
+   "id": "K-om12",
+   "type": "fait",
+   "texte": "L'ouvrir, c'est mourir ; mais on voit la surface de la Veilleuse de tout près.",
+   "source": "lieu:om12"
+  },
+  {
+   "id": "K-om13",
+   "type": "fait",
+   "texte": "Trame a bloqué elle-même les leviers : elle avait changé d'avis.",
+   "source": "lieu:om13"
+  },
+  {
+   "id": "K-om14",
+   "type": "fait",
+   "texte": "Sans la Graine, la Veilleuse se serait éteinte doucement, sans supernova.",
+   "source": "lieu:om14"
+  },
+  {
+   "id": "K-ve1",
+   "type": "fait",
+   "texte": "Dans la couronne, les fils de matière se voient à l'œil nu.",
+   "source": "lieu:ve1"
+  },
+  {
+   "id": "K-ve2",
+   "type": "fait",
+   "texte": "Les protubérances suivent les fils : l'étoile aussi est tissée.",
+   "source": "lieu:ve2"
+  },
+  {
+   "id": "K-ve3",
+   "type": "fait",
+   "texte": "La tache est le point où la Graine boit l'étoile.",
+   "source": "lieu:ve3"
+  },
+  {
+   "id": "K-ve4",
+   "type": "fait",
+   "texte": "À l'orbite rasante, le temps ralentit : la boucle y semble plus longue.",
+   "source": "lieu:ve4"
+  },
+  {
+   "id": "K-ve5",
+   "type": "fait",
+   "texte": "Le vent stellaire peut lancer la Nasse vers Ourlet.",
+   "source": "lieu:ve5"
+  },
+  {
+   "id": "K-ve6",
+   "type": "fait",
+   "texte": "Ces débris sont ceux d'une première Ombrelle, détruite.",
+   "source": "lieu:ve6"
+  },
+  {
+   "id": "R-OMBRELLE-1",
+   "type": "rumeur",
+   "texte": "Un débris porte le nom d'une première Ombrelle, brûlée.",
+   "source": "lieu:ve6"
+  },
+  {
+   "id": "K-ve7",
+   "type": "fait",
+   "texte": "Quand Cendre passe devant, le fil de matière apparaît en ombre chinoise.",
+   "source": "lieu:ve7"
+  },
+  {
+   "id": "K-ve8",
+   "type": "fait",
+   "texte": "À 20:00, la Veilleuse gonfle : ce n'est pas sa mort, c'est la Graine qui tire.",
+   "source": "lieu:ve8"
+  },
+  {
+   "id": "V-CHANT",
+   "type": "revelation",
+   "texte": "Le Chant est accordé : la Graine s'ouvre au témoin.",
+   "source": "lieu:gr1"
+  },
+  {
+   "id": "V-CHOIX",
+   "type": "revelation",
+   "texte": "Semer ou Dénouer.",
+   "source": "lieu:gr2"
+  },
+  {
+   "id": "K-gr3",
+   "type": "fait",
+   "texte": "D'autres témoins sont passés ici, dans d'autres Graines : tous ont choisi.",
+   "source": "lieu:gr3"
+  },
+  {
+   "id": "V-TRANSMETTRE",
+   "type": "revelation",
+   "texte": "Troisième fin : transmettre son journal à l'autre Graine.",
+   "source": "lieu:gr4"
+  },
+  {
+   "id": "K-gr5",
+   "type": "fait",
+   "texte": "Les fils du cocon sont les Tisserands eux-mêmes, endormis.",
+   "source": "lieu:gr5"
+  },
+  {
+   "id": "K-gr6",
+   "type": "fait",
+   "texte": "La Graine connaît déjà le nom de chaque Vannier : elle les a appris par vous.",
+   "source": "lieu:gr6"
+  }
+ ],
+ "lieux": [
+  {
+   "id": "os1",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "La Hune",
+   "indice": "La Navette d'ivoire dort sous une cloche de verre.",
+   "position": {
+    "lat": -32.1,
+    "lon": 134.3
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-PEIGNE",
+    "R-GRAINE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "os2",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "La Rampe d'envol",
+   "indice": "La Nasse attend, rapiécée, au bout de la rampe.",
+   "position": {
+    "lat": -75.0,
+    "lon": -6.0
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-CODES"
+   ],
+   "critique": true
+  },
+  {
+   "id": "os3",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "Le Puits aux échos",
+   "indice": "Au fond du vieux puits, un fil chante tout bas.",
+   "position": {
+    "lat": -56.2,
+    "lon": -43.4
+   },
+   "interieur": false,
+   "requis": [
+    "F-PEIGNE"
+   ],
+   "revele": [
+    "F-NAVETTE-IVOIRE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "os4",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "Claie, la place aux lanternes",
+   "indice": "Le cœur du village, où l'on raconte les voyages.",
+   "position": {
+    "lat": -73.8,
+    "lon": 121.6
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-os4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "os5",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "La Combe des saules géants",
+   "indice": "Les plus vieux saules poussent autour d'un fil tombé.",
+   "position": {
+    "lat": 8.5,
+    "lon": 170.3
+   },
+   "interieur": false,
+   "requis": [
+    "K-os4"
+   ],
+   "revele": [
+    "K-os5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "os6",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "L'Atelier de Jonc",
+   "indice": "Établi, cuivre, résine.",
+   "position": {
+    "lat": -43.8,
+    "lon": 101.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-CODES"
+   ],
+   "revele": [
+    "K-os6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "os7",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "La Colline aux brises",
+   "indice": "Le pollen doré monte en colonnes.",
+   "position": {
+    "lat": -69.1,
+    "lon": 2.2
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-BRISES"
+   ],
+   "critique": false
+  },
+  {
+   "id": "os8",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "La Cabane de Rotin",
+   "indice": "Des cartes punaisées, une absente marquée en rouge.",
+   "position": {
+    "lat": 55.6,
+    "lon": 84.7
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-os8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "os9",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "Le Musée bas",
+   "indice": "Des fragments de fil sous verre, mal étiquetés.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-PEIGNE"
+   ],
+   "revele": [
+    "K-os9",
+    "R-FRESQUES"
+   ],
+   "critique": false
+  },
+  {
+   "id": "os10",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "La Falaise d'argile",
+   "indice": "Des nœuds pétrifiés dans l'argile.",
+   "position": {
+    "lat": -46.8,
+    "lon": 139.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-PEIGNE"
+   ],
+   "revele": [
+    "K-os10"
+   ],
+   "critique": false
+  },
+  {
+   "id": "os11",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "Le Gué de la rivière lente",
+   "indice": "On dit que l'eau y coule en rond.",
+   "position": {
+    "lat": -42.1,
+    "lon": 23.0
+   },
+   "interieur": false,
+   "requis": [
+    "K-os10"
+   ],
+   "revele": [
+    "K-os11"
+   ],
+   "critique": false
+  },
+  {
+   "id": "os12",
+   "arc": "envol",
+   "corps": "osier",
+   "nom": "Le Hamac",
+   "indice": "Votre hamac, sous le grand saule. Tout recommence ici.",
+   "position": {
+    "lat": 15.6,
+    "lon": -98.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-BOUCLE"
+   ],
+   "revele": [
+    "K-os12"
+   ],
+   "critique": false
+  },
+  {
+   "id": "pe1",
+   "arc": "envol",
+   "corps": "pelote",
+   "nom": "L'Avant-poste de Pelote",
+   "indice": "Trois cabanes d'osier ancrées au roc.",
+   "position": {
+    "lat": -3.2,
+    "lon": 139.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-CODES"
+   ],
+   "revele": [
+    "K-pe1"
+   ],
+   "critique": false
+  },
+  {
+   "id": "pe2",
+   "arc": "envol",
+   "corps": "pelote",
+   "nom": "La Mine de cuivre",
+   "indice": "Les Vanniers y extraient des débris tisserands.",
+   "position": {
+    "lat": 43.2,
+    "lon": 59.9
+   },
+   "interieur": false,
+   "requis": [
+    "K-pe1"
+   ],
+   "revele": [
+    "K-pe2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "pe3",
+   "arc": "envol",
+   "corps": "pelote",
+   "nom": "Le Cadran solaire",
+   "indice": "Une journée dure deux minutes ici.",
+   "position": {
+    "lat": -56.8,
+    "lon": 146.3
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-PELOTE-JOUR"
+   ],
+   "critique": false
+  },
+  {
+   "id": "pe4",
+   "arc": "envol",
+   "corps": "pelote",
+   "nom": "La Lunette de Sisal",
+   "indice": "Un registre rempli de croix.",
+   "position": {
+    "lat": -15.0,
+    "lon": -103.0
+   },
+   "interieur": false,
+   "requis": [
+    "K-pe1"
+   ],
+   "revele": [
+    "K-pe4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "pe5",
+   "arc": "envol",
+   "corps": "pelote",
+   "nom": "La Crevasse aux lanternes",
+   "indice": "Des lanternes descendent dans le noir.",
+   "position": {
+    "lat": 22.1,
+    "lon": -164.7
+   },
+   "interieur": false,
+   "requis": [
+    "F-PELOTE-JOUR"
+   ],
+   "revele": [
+    "K-pe5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "pe6",
+   "arc": "envol",
+   "corps": "pelote",
+   "nom": "Le Puits de la pièce",
+   "indice": "La cavité d'où vient le réacteur de la Nasse.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-pe2",
+    "K-os6"
+   ],
+   "revele": [
+    "K-pe6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fa1",
+   "arc": "envol",
+   "corps": "fanal",
+   "nom": "Le Fanal",
+   "indice": "La première lanterne des Vanniers dans le vide.",
+   "position": {
+    "lat": 41.5,
+    "lon": -125.9
+   },
+   "interieur": false,
+   "requis": [
+    "F-CODES"
+   ],
+   "revele": [
+    "F-EVA"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fa2",
+   "arc": "envol",
+   "corps": "fanal",
+   "nom": "La Nacelle du Fanal",
+   "indice": "Les noms des premiers pilotes, gravés dans le bois.",
+   "position": {
+    "lat": 50.3,
+    "lon": 66.7
+   },
+   "interieur": false,
+   "requis": [
+    "F-EVA"
+   ],
+   "revele": [
+    "K-fa2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fa3",
+   "arc": "envol",
+   "corps": "fanal",
+   "nom": "L'Antenne du Fanal",
+   "indice": "Elle capte un bruit régulier venu d'au-delà d'Ourlet.",
+   "position": {
+    "lat": 3.8,
+    "lon": -128.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-EVA"
+   ],
+   "revele": [
+    "K-fa3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bo1",
+   "arc": "envol",
+   "corps": "bobine",
+   "nom": "L'Écheveau",
+   "indice": "Des fils se croisent en tous sens ; le sol change de côté.",
+   "position": {
+    "lat": -20.9,
+    "lon": 144.4
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-GRAV-FIL"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bo2",
+   "arc": "envol",
+   "corps": "bobine",
+   "nom": "Le Nœud premier",
+   "indice": "Le plus vieux nœud du système.",
+   "position": {
+    "lat": -51.5,
+    "lon": -109.3
+   },
+   "interieur": false,
+   "requis": [
+    "F-GRAV-FIL"
+   ],
+   "revele": [
+    "K-bo2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bo3",
+   "arc": "envol",
+   "corps": "bobine",
+   "nom": "La Spirale",
+   "indice": "Un fil s'enroule jusqu'au pôle.",
+   "position": {
+    "lat": -57.4,
+    "lon": -26.6
+   },
+   "interieur": false,
+   "requis": [
+    "F-GRAV-FIL"
+   ],
+   "revele": [
+    "K-bo3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bo4",
+   "arc": "envol",
+   "corps": "bobine",
+   "nom": "Le Fil de rappel",
+   "indice": "Un fil tendu vers Osier, qui vibre.",
+   "position": {
+    "lat": 59.1,
+    "lon": -19.7
+   },
+   "interieur": false,
+   "requis": [
+    "K-bo3"
+   ],
+   "revele": [
+    "F-FIL-NOTE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bo5",
+   "arc": "envol",
+   "corps": "bobine",
+   "nom": "La Chambre d'écheveau",
+   "indice": "Une salle au cœur de la lune, sans haut ni bas.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-bo3"
+   ],
+   "revele": [
+    "K-bo5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li1",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "Camp de Vime",
+   "indice": "Le campement de l'exploratrice disparue, figé dans le givre.",
+   "position": {
+    "lat": 30.9,
+    "lon": -64.5
+   },
+   "interieur": false,
+   "requis": [
+    "F-CODES"
+   ],
+   "revele": [
+    "F-LISIERE-FENETRE",
+    "F-VIME-CALCUL"
+   ],
+   "critique": true
+  },
+  {
+   "id": "li2",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "La Cité givrée",
+   "indice": "Des tours de fil sortent de la glace quand le crépuscule passe.",
+   "position": {
+    "lat": 13.8,
+    "lon": -119.5
+   },
+   "interieur": false,
+   "requis": [
+    "F-LISIERE-FENETRE"
+   ],
+   "revele": [
+    "K-li2"
+   ],
+   "critique": true
+  },
+  {
+   "id": "li3",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "La Chambre des plis",
+   "indice": "Une salle où l'ombre arrive avant l'objet.",
+   "position": {
+    "lat": 30.3,
+    "lon": -171.8
+   },
+   "interieur": false,
+   "requis": [
+    "K-li2"
+   ],
+   "revele": [
+    "F-REFLUX-SENS",
+    "F-GRAINE-NATURE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "li4",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "La Face brûlée",
+   "indice": "Du verre noir à perte de vue.",
+   "position": {
+    "lat": 16.2,
+    "lon": 81.6
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-li4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li5",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "La Bande du crépuscule",
+   "indice": "Le seul endroit où l'on respire.",
+   "position": {
+    "lat": 9.1,
+    "lon": -81.5
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-LISIERE-BANDE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li6",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "Le Deuxième camp de Vime",
+   "indice": "Plus loin dans le froid, un abri à moitié enseveli.",
+   "position": {
+    "lat": -24.4,
+    "lon": 154.4
+   },
+   "interieur": false,
+   "requis": [
+    "F-LISIERE-BANDE",
+    "F-VIME-CALCUL"
+   ],
+   "revele": [
+    "K-li6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li7",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "Les Tours de fil",
+   "indice": "Des tours qui chantent quand le crépuscule les touche.",
+   "position": {
+    "lat": -13.2,
+    "lon": -171.6
+   },
+   "interieur": false,
+   "requis": [
+    "F-LISIERE-FENETRE"
+   ],
+   "revele": [
+    "K-li7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li8",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "La Caverne au carnet",
+   "indice": "Un carnet roulé dans de la toile cirée.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-li6",
+    "K-li7"
+   ],
+   "revele": [
+    "F-VIME-CARNET"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li9",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "L'Observatoire du terminateur",
+   "indice": "Une coupole tisserande à cheval sur l'ombre.",
+   "position": {
+    "lat": -40.3,
+    "lon": 81.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-LISIERE-BANDE"
+   ],
+   "revele": [
+    "K-li9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li10",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "La Crevasse chaude",
+   "indice": "Une fissure qui souffle de l'air chaud.",
+   "position": {
+    "lat": -4.4,
+    "lon": 136.4
+   },
+   "interieur": false,
+   "requis": [
+    "K-li4"
+   ],
+   "revele": [
+    "F-LISIERE-RACCOURCI"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li11",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "La Cité basse",
+   "indice": "Les étages enfouis de la Cité givrée.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-LISIERE-RACCOURCI"
+   ],
+   "revele": [
+    "K-li11"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li12",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "Le Mausolée de verre",
+   "indice": "Des silhouettes de fil, debout dans le verre.",
+   "position": {
+    "lat": -49.7,
+    "lon": 141.3
+   },
+   "interieur": false,
+   "requis": [
+    "K-li11"
+   ],
+   "revele": [
+    "K-li12",
+    "F-TRAME-REFUS"
+   ],
+   "critique": false
+  },
+  {
+   "id": "li13",
+   "arc": "vime",
+   "corps": "lisiere",
+   "nom": "La Dernière borne de Vime",
+   "indice": "Une balise vannière, pile vide.",
+   "position": {
+    "lat": -42.6,
+    "lon": -138.6
+   },
+   "interieur": false,
+   "requis": [
+    "F-VIME-CARNET"
+   ],
+   "revele": [
+    "F-VIME-DESTIN"
+   ],
+   "critique": false
+  },
+  {
+   "id": "es1",
+   "arc": "vime",
+   "corps": "escarbille",
+   "nom": "La Bouche-catapulte",
+   "indice": "La lune tousse ; quelque chose brille très haut au-dessus.",
+   "position": {
+    "lat": -27.9,
+    "lon": 162.8
+   },
+   "interieur": false,
+   "requis": [
+    "F-CODES"
+   ],
+   "revele": [
+    "F-ESCARBILLE-RYTHME"
+   ],
+   "critique": true
+  },
+  {
+   "id": "es2",
+   "arc": "vime",
+   "corps": "escarbille",
+   "nom": "L'Aiguille",
+   "indice": "Une flèche tisserande en orbite basse, hors de portée… sauf d'un bond.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-ESCARBILLE-RYTHME"
+   ],
+   "revele": [
+    "F-MAILLE-OMBRE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "es3",
+   "arc": "vime",
+   "corps": "escarbille",
+   "nom": "Les Cheminées alignées",
+   "indice": "Six bouches en ligne droite.",
+   "position": {
+    "lat": 62.6,
+    "lon": -156.3
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-es3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "es4",
+   "arc": "vime",
+   "corps": "escarbille",
+   "nom": "La Coulée froide",
+   "indice": "Une lave noire figée en vagues.",
+   "position": {
+    "lat": 31.5,
+    "lon": 113.1
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-es4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "es5",
+   "arc": "vime",
+   "corps": "escarbille",
+   "nom": "La Pointe de l'Aiguille",
+   "indice": "Le sommet, d'où l'on voit tout le système.",
+   "position": {
+    "lat": -4.4,
+    "lon": -34.8
+   },
+   "interieur": false,
+   "requis": [
+    "F-MAILLE-OMBRE"
+   ],
+   "revele": [
+    "K-es5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "es6",
+   "arc": "vime",
+   "corps": "escarbille",
+   "nom": "La Grotte de basalte",
+   "indice": "Un abri contre les éruptions.",
+   "position": {
+    "lat": -39.1,
+    "lon": 42.6
+   },
+   "interieur": false,
+   "requis": [
+    "F-ESCARBILLE-RYTHME"
+   ],
+   "revele": [
+    "K-es6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ce1",
+   "arc": "vime",
+   "corps": "cendre",
+   "nom": "Le Rivage de cendre",
+   "indice": "Un sol gris qui fume sous la Veilleuse.",
+   "position": {
+    "lat": -11.5,
+    "lon": -16.5
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-CENDRE-AVALEE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ce2",
+   "arc": "vime",
+   "corps": "cendre",
+   "nom": "La Mésange",
+   "indice": "Le vaisseau de Vime, posé de travers.",
+   "position": {
+    "lat": -46.2,
+    "lon": 157.7
+   },
+   "interieur": false,
+   "requis": [
+    "F-VIME-DESTIN"
+   ],
+   "revele": [
+    "F-VIME-MESANGE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ce3",
+   "arc": "vime",
+   "corps": "cendre",
+   "nom": "Le Journal de la Mésange",
+   "indice": "Des pages calcinées sur les bords.",
+   "position": {
+    "lat": -55.0,
+    "lon": -165.7
+   },
+   "interieur": false,
+   "requis": [
+    "F-VIME-MESANGE"
+   ],
+   "revele": [
+    "V-VIME"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ce4",
+   "arc": "vime",
+   "corps": "cendre",
+   "nom": "Le Puits de lumière",
+   "indice": "Un trou droit vers le cœur de la planète naine.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-CENDRE-AVALEE"
+   ],
+   "revele": [
+    "K-ce4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ce5",
+   "arc": "vime",
+   "corps": "cendre",
+   "nom": "Le Thermomètre stellaire",
+   "indice": "Une colonne de fil qui rougit.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ce4"
+   ],
+   "revele": [
+    "F-ETOILE-AGE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ce6",
+   "arc": "vime",
+   "corps": "cendre",
+   "nom": "La Tranchée d'ombre",
+   "indice": "Un sillon où l'on survit quelques minutes de plus.",
+   "position": {
+    "lat": -15.0,
+    "lon": 79.2
+   },
+   "interieur": false,
+   "requis": [
+    "F-CENDRE-AVALEE"
+   ],
+   "revele": [
+    "K-ce6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ce7",
+   "arc": "vime",
+   "corps": "cendre",
+   "nom": "La Dernière stèle",
+   "indice": "Une stèle tournée vers l'étoile.",
+   "position": {
+    "lat": 17.4,
+    "lon": -165.2
+   },
+   "interieur": false,
+   "requis": [
+    "K-ce6"
+   ],
+   "revele": [
+    "K-ce7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "di1",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "Les Orgues de quartz",
+   "indice": "Le vent fait chanter des colonnes creuses.",
+   "position": {
+    "lat": -17.9,
+    "lon": -132.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-CODES"
+   ],
+   "revele": [
+    "F-DIAPASON-CHANT"
+   ],
+   "critique": true
+  },
+  {
+   "id": "di2",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "La Faille du Chant",
+   "indice": "Toutes les 90 secondes, la croûte devient eau.",
+   "position": {
+    "lat": 3.2,
+    "lon": -105.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-DIAPASON-CHANT"
+   ],
+   "revele": [
+    "K-di2"
+   ],
+   "critique": true
+  },
+  {
+   "id": "di3",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "Le Cœur résonant",
+   "indice": "Au centre, une note tenue depuis des éons.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-di2",
+    "F-ACCORDAGE"
+   ],
+   "revele": [
+    "A-CRISTAL"
+   ],
+   "critique": true
+  },
+  {
+   "id": "di4",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "Le Champ d'arcs-en-ciel",
+   "indice": "La lumière se brise en mille couleurs.",
+   "position": {
+    "lat": 11.5,
+    "lon": -160.3
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-di4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "di5",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "Les Géodes chantantes",
+   "indice": "Des bulles de cristal où l'on entend des voix.",
+   "position": {
+    "lat": 35.6,
+    "lon": 73.7
+   },
+   "interieur": false,
+   "requis": [
+    "F-PEIGNE"
+   ],
+   "revele": [
+    "K-di5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "di6",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "Le Pont de prismes",
+   "indice": "Un pont de lumière solide, par moments.",
+   "position": {
+    "lat": -47.4,
+    "lon": -53.8
+   },
+   "interieur": false,
+   "requis": [
+    "F-DIAPASON-CHANT"
+   ],
+   "revele": [
+    "K-di6"
+   ],
+   "critique": true
+  },
+  {
+   "id": "di7",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "La Salle des diapasons",
+   "indice": "Des fourches de cristal hautes comme des tours.",
+   "position": {
+    "lat": 10.3,
+    "lon": -7.3
+   },
+   "interieur": false,
+   "requis": [
+    "K-di6"
+   ],
+   "revele": [
+    "F-ACCORDAGE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "di8",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "Le Prisonnier du cristal",
+   "indice": "Une silhouette figée dans la croûte.",
+   "position": {
+    "lat": 3.8,
+    "lon": 158.2
+   },
+   "interieur": false,
+   "requis": [
+    "F-DIAPASON-CHANT"
+   ],
+   "revele": [
+    "K-di8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "di9",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "La Cavité intérieure",
+   "indice": "Un ciel intérieur, avec son propre soleil de quartz.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-di2"
+   ],
+   "revele": [
+    "K-di9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "di10",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "Les Racines de lumière",
+   "indice": "Des filaments plongent vers le centre.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-di9"
+   ],
+   "revele": [
+    "K-di10"
+   ],
+   "critique": false
+  },
+  {
+   "id": "di11",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "La Chambre d'écoute",
+   "indice": "Un amphithéâtre tourné vers le haut.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-di9"
+   ],
+   "revele": [
+    "K-di11"
+   ],
+   "critique": false
+  },
+  {
+   "id": "di12",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "La Brèche du pôle",
+   "indice": "Une fissure permanente au pôle nord.",
+   "position": {
+    "lat": -72.6,
+    "lon": -51.6
+   },
+   "interieur": false,
+   "requis": [
+    "K-di4"
+   ],
+   "revele": [
+    "F-DIAPASON-POLE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "di13",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "Le Miroir de quartz",
+   "indice": "Une surface parfaitement lisse.",
+   "position": {
+    "lat": -63.8,
+    "lon": -72.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-DIAPASON-POLE"
+   ],
+   "revele": [
+    "K-di13"
+   ],
+   "critique": false
+  },
+  {
+   "id": "di14",
+   "arc": "chant",
+   "corps": "diapason",
+   "nom": "Le Cénotaphe du Chant",
+   "indice": "Des noms gravés en nœuds.",
+   "position": {
+    "lat": 1.5,
+    "lon": -20.6
+   },
+   "interieur": false,
+   "requis": [
+    "K-di11"
+   ],
+   "revele": [
+    "K-di14",
+    "R-STATION"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ha1",
+   "arc": "chant",
+   "corps": "harmonique",
+   "nom": "La Plaine pulsante",
+   "indice": "La pesanteur change toutes les 90 s.",
+   "position": {
+    "lat": 26.2,
+    "lon": 71.4
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-HARMONIQUE-POULS"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ha2",
+   "arc": "chant",
+   "corps": "harmonique",
+   "nom": "Les Sauts longs",
+   "indice": "Des empreintes très espacées.",
+   "position": {
+    "lat": -6.8,
+    "lon": 163.3
+   },
+   "interieur": false,
+   "requis": [
+    "F-HARMONIQUE-POULS"
+   ],
+   "revele": [
+    "K-ha2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ha3",
+   "arc": "chant",
+   "corps": "harmonique",
+   "nom": "L'Écho inversé",
+   "indice": "Ici, le son revient avant d'être émis.",
+   "position": {
+    "lat": -70.9,
+    "lon": -67.2
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-ha3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ha4",
+   "arc": "chant",
+   "corps": "harmonique",
+   "nom": "Le Diapason géant",
+   "indice": "Une fourche de cristal plantée dans la lune.",
+   "position": {
+    "lat": 62.6,
+    "lon": -92.5
+   },
+   "interieur": false,
+   "requis": [
+    "K-ha2"
+   ],
+   "revele": [
+    "K-ha4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ha5",
+   "arc": "chant",
+   "corps": "harmonique",
+   "nom": "La Station d'écoute",
+   "indice": "Une coupole tisserande intacte.",
+   "position": {
+    "lat": 40.3,
+    "lon": 118.0
+   },
+   "interieur": false,
+   "requis": [
+    "K-ha4"
+   ],
+   "revele": [
+    "K-ha5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ha6",
+   "arc": "chant",
+   "corps": "harmonique",
+   "nom": "La Grotte du silence",
+   "indice": "Le seul endroit sans aucun son.",
+   "position": {
+    "lat": -40.9,
+    "lon": -41.6
+   },
+   "interieur": false,
+   "requis": [
+    "F-PEIGNE"
+   ],
+   "revele": [
+    "K-ha6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ha7",
+   "arc": "chant",
+   "corps": "harmonique",
+   "nom": "Le Cratère accordé",
+   "indice": "Un cratère parfaitement circulaire qui résonne.",
+   "position": {
+    "lat": 16.8,
+    "lon": 57.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-HARMONIQUE-POULS"
+   ],
+   "revele": [
+    "K-ha7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "na1",
+   "arc": "chant",
+   "corps": "navette",
+   "nom": "L'Atelier de la Navette",
+   "indice": "Un métier à tisser qui relie deux mondes.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-NAVETTE-HORAIRE"
+   ],
+   "revele": [
+    "F-LIENS"
+   ],
+   "critique": false
+  },
+  {
+   "id": "na2",
+   "arc": "chant",
+   "corps": "navette",
+   "nom": "La Cabine du pilote",
+   "indice": "Un siège vide, un fil pour gouvernail.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-NAVETTE-HORAIRE",
+    "K-ha6"
+   ],
+   "revele": [
+    "K-na2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "na3",
+   "arc": "chant",
+   "corps": "navette",
+   "nom": "La Soute à fils",
+   "indice": "Des bobines prêtes à partir.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-NAVETTE-HORAIRE"
+   ],
+   "revele": [
+    "K-na3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "na4",
+   "arc": "chant",
+   "corps": "navette",
+   "nom": "Le Hublot en huit",
+   "indice": "Une fenêtre d'où l'on voit les deux mondes.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-NAVETTE-HORAIRE"
+   ],
+   "revele": [
+    "K-na4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "na5",
+   "arc": "chant",
+   "corps": "navette",
+   "nom": "Le Carnet de bord tisserand",
+   "indice": "Un fil noué de chiffres.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-na4"
+   ],
+   "revele": [
+    "F-NAVETTE-SAUT"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so1",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "La Corniche-abri",
+   "indice": "Un surplomb où les Tisserands attendaient la fin de la tempête.",
+   "position": {
+    "lat": -18.5,
+    "lon": 130.7
+   },
+   "interieur": false,
+   "requis": [
+    "F-CODES"
+   ],
+   "revele": [
+    "F-SOUFFLET-CYCLE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "so2",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Les Grands Soufflets",
+   "indice": "Des poumons de fil grands comme des montagnes.",
+   "position": {
+    "lat": 17.4,
+    "lon": 5.4
+   },
+   "interieur": false,
+   "requis": [
+    "F-SOUFFLET-CYCLE"
+   ],
+   "revele": [
+    "F-NAVETTE-HORAIRE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so3",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Le Canyon des souffles",
+   "indice": "On n'en voit le fond qu'à l'expiration.",
+   "position": {
+    "lat": -30.9,
+    "lon": 117.3
+   },
+   "interieur": false,
+   "requis": [
+    "F-SOUFFLET-CYCLE",
+    "F-RYTHME"
+   ],
+   "revele": [
+    "A-SOUFFLE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "so4",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "La Mer de brume",
+   "indice": "Un océan de brouillard ocre.",
+   "position": {
+    "lat": 32.1,
+    "lon": -132.0
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-so4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so5",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Les Abris de pierre",
+   "indice": "Des huttes rondes à demi enfouies.",
+   "position": {
+    "lat": -35.6,
+    "lon": -127.9
+   },
+   "interieur": false,
+   "requis": [
+    "F-SOUFFLET-CYCLE"
+   ],
+   "revele": [
+    "K-so5"
+   ],
+   "critique": true
+  },
+  {
+   "id": "so6",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "La Valve du nord",
+   "indice": "Une valve tisserande grande comme une colline.",
+   "position": {
+    "lat": 69.1,
+    "lon": -109.4
+   },
+   "interieur": false,
+   "requis": [
+    "K-so5"
+   ],
+   "revele": [
+    "F-RYTHME"
+   ],
+   "critique": true
+  },
+  {
+   "id": "so7",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Le Lac de pression",
+   "indice": "Un lac qui se vide à l'expiration.",
+   "position": {
+    "lat": -60.9,
+    "lon": 62.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-SOUFFLET-CYCLE"
+   ],
+   "revele": [
+    "K-so7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so8",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "La Salle des poumons",
+   "indice": "Derrière la porte du lac, une chambre qui respire.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-so7"
+   ],
+   "revele": [
+    "K-so8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so9",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Les Colonnes de vent",
+   "indice": "Des tourbillons fixes entre les canyons.",
+   "position": {
+    "lat": 43.2,
+    "lon": -3.7
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-so9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so10",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Le Village perché",
+   "indice": "Des maisons tisserandes sur des pics.",
+   "position": {
+    "lat": 69.7,
+    "lon": 112.9
+   },
+   "interieur": false,
+   "requis": [
+    "K-so9"
+   ],
+   "revele": [
+    "K-so10"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so11",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Le Jardin de lichens",
+   "indice": "Des lichens argentés comme la peau des Vanniers.",
+   "position": {
+    "lat": 46.8,
+    "lon": 49.9
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-so11"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so12",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "La Fosse écrasée",
+   "indice": "Le fond du canyon, là où la pression tue.",
+   "position": {
+    "lat": 38.5,
+    "lon": -80.2
+   },
+   "interieur": false,
+   "requis": [
+    "K-so7"
+   ],
+   "revele": [
+    "K-so12"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so13",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "L'Œil de la tempête",
+   "indice": "Un calme parfait au milieu des vents.",
+   "position": {
+    "lat": 17.9,
+    "lon": -18.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-SOUFFLET-CYCLE"
+   ],
+   "revele": [
+    "K-so13"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so14",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Les Archives du vent",
+   "indice": "Des fils tendus qui sifflent des textes.",
+   "position": {
+    "lat": 5.6,
+    "lon": 24.2
+   },
+   "interieur": false,
+   "requis": [
+    "K-so13"
+   ],
+   "revele": [
+    "K-so14"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so15",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Le Port de la Navette",
+   "indice": "Un quai vide au sommet d'une montagne.",
+   "position": {
+    "lat": -6.2,
+    "lon": 102.8
+   },
+   "interieur": false,
+   "requis": [
+    "F-NAVETTE-HORAIRE"
+   ],
+   "revele": [
+    "K-so15"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so16",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "La Grande Valve",
+   "indice": "La valve maîtresse, à l'arrêt.",
+   "position": {
+    "lat": -11.5,
+    "lon": 77.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-RYTHME"
+   ],
+   "revele": [
+    "K-so16"
+   ],
+   "critique": false
+  },
+  {
+   "id": "so17",
+   "arc": "souffle",
+   "corps": "soufflet",
+   "nom": "Les Canyons rouges",
+   "indice": "Des parois couleur rouille.",
+   "position": {
+    "lat": -11.5,
+    "lon": 109.3
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-so17",
+    "F-BOURRE-CARTE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bu1",
+   "arc": "souffle",
+   "corps": "bulle",
+   "nom": "La Membrane",
+   "indice": "Une paroi souple et irisée.",
+   "position": {
+    "lat": -23.8,
+    "lon": 178.6
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-BULLE-MONTEE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bu2",
+   "arc": "souffle",
+   "corps": "bulle",
+   "nom": "Le Ventre de Bulle",
+   "indice": "Un espace creux et tiède.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-BULLE-MONTEE"
+   ],
+   "revele": [
+    "K-bu2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bu3",
+   "arc": "souffle",
+   "corps": "bulle",
+   "nom": "La Nurserie",
+   "indice": "Des berceaux de fil.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-bu2"
+   ],
+   "revele": [
+    "K-bu3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bu4",
+   "arc": "souffle",
+   "corps": "bulle",
+   "nom": "La Salle des jeux",
+   "indice": "Des jouets de fil encore tendus.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-bu3"
+   ],
+   "revele": [
+    "K-bu4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bu5",
+   "arc": "souffle",
+   "corps": "bulle",
+   "nom": "La Lucarne haute",
+   "indice": "On voit la Veilleuse à travers la membrane.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-BULLE-MONTEE"
+   ],
+   "revele": [
+    "K-bu5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bu6",
+   "arc": "souffle",
+   "corps": "bulle",
+   "nom": "Le Lest",
+   "indice": "Des sacs de pierre suspendus.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-bu2"
+   ],
+   "revele": [
+    "K-bu6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bu7",
+   "arc": "souffle",
+   "corps": "bulle",
+   "nom": "Le Grenier à graines",
+   "indice": "Des réserves de graines de saule.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-bu2"
+   ],
+   "revele": [
+    "K-bu7",
+    "F-SAULES-TISSES"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bu8",
+   "arc": "souffle",
+   "corps": "bulle",
+   "nom": "La Chambre de la berceuse",
+   "indice": "Un fil qui chante une berceuse.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-bu4"
+   ],
+   "revele": [
+    "K-bu8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "bu9",
+   "arc": "souffle",
+   "corps": "bulle",
+   "nom": "Le Nid de Lisse",
+   "indice": "Un bureau rempli de fils noués.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-bu8"
+   ],
+   "revele": [
+    "K-bu9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re1",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "Le Champ de débris montants",
+   "indice": "Les pierres y tombent vers le haut.",
+   "position": {
+    "lat": -38.5,
+    "lon": -39.2
+   },
+   "interieur": false,
+   "requis": [
+    "F-CODES"
+   ],
+   "revele": [
+    "F-REFLUX-PONT"
+   ],
+   "critique": true
+  },
+  {
+   "id": "re2",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "Le Pont à rebours",
+   "indice": "Il se construit tout seul ; il sera entier plus tard.",
+   "position": {
+    "lat": 52.1,
+    "lon": 162.8
+   },
+   "interieur": false,
+   "requis": [
+    "F-REFLUX-PONT"
+   ],
+   "revele": [
+    "K-re2"
+   ],
+   "critique": true
+  },
+  {
+   "id": "re3",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "L'Archive inversée",
+   "indice": "Les nœuds y sont noués à l'envers.",
+   "position": {
+    "lat": 11.5,
+    "lon": 149.7
+   },
+   "interieur": false,
+   "requis": [
+    "K-re2",
+    "F-REFLUX-SENS",
+    "F-REFLUX-HORLOGE"
+   ],
+   "revele": [
+    "A-REBOURS",
+    "V-TEMOIN"
+   ],
+   "critique": true
+  },
+  {
+   "id": "re4",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "La Cité qui se relève",
+   "indice": "Les murs remontent de minute en minute.",
+   "position": {
+    "lat": 31.5,
+    "lon": 148.8
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-re4"
+   ],
+   "critique": true
+  },
+  {
+   "id": "re5",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "Les Pas à rebours",
+   "indice": "Des empreintes apparaissent avant les pas.",
+   "position": {
+    "lat": -11.5,
+    "lon": 71.2
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-re5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re6",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "L'Horloge à rebours",
+   "indice": "Une horloge qui recule.",
+   "position": {
+    "lat": -42.1,
+    "lon": -89.4
+   },
+   "interieur": false,
+   "requis": [
+    "K-re4"
+   ],
+   "revele": [
+    "F-REFLUX-HORLOGE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "re7",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "La Tour d'écoute inverse",
+   "indice": "On y entend des sons qui n'ont pas encore eu lieu.",
+   "position": {
+    "lat": -20.3,
+    "lon": 87.5
+   },
+   "interieur": false,
+   "requis": [
+    "F-REFLUX-HORLOGE"
+   ],
+   "revele": [
+    "K-re7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re8",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "Les Jardins figés",
+   "indice": "Des plantes qui rajeunissent.",
+   "position": {
+    "lat": 12.1,
+    "lon": 170.1
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-re8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re9",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "La Bibliothèque des fins",
+   "indice": "Des textes sur ce qui n'est pas arrivé.",
+   "position": {
+    "lat": 30.9,
+    "lon": 142.4
+   },
+   "interieur": false,
+   "requis": [
+    "A-REBOURS"
+   ],
+   "revele": [
+    "K-re9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re10",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "Le Chantier inversé",
+   "indice": "Des machines qui démontent ce qu'elles construisent.",
+   "position": {
+    "lat": -0.9,
+    "lon": -58.9
+   },
+   "interieur": false,
+   "requis": [
+    "F-REFLUX-PONT"
+   ],
+   "revele": [
+    "K-re10"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re11",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "Le Belvédère",
+   "indice": "Une terrasse au-dessus du champ.",
+   "position": {
+    "lat": -3.2,
+    "lon": 19.7
+   },
+   "interieur": false,
+   "requis": [
+    "K-re4"
+   ],
+   "revele": [
+    "K-re11"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re12",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "La Chambre de lecture",
+   "indice": "Un pupitre où les nœuds se lisent dans les deux sens.",
+   "position": {
+    "lat": -57.9,
+    "lon": -150.2
+   },
+   "interieur": false,
+   "requis": [
+    "F-REFLUX-SENS"
+   ],
+   "revele": [
+    "K-re12"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re13",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "La Crypte silencieuse",
+   "indice": "Sous l'Archive, des fils coupés.",
+   "position": {
+    "lat": -17.9,
+    "lon": -63.5
+   },
+   "interieur": false,
+   "requis": [
+    "K-re9"
+   ],
+   "revele": [
+    "K-re13",
+    "R-TROISIEME"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re14",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "Les Ruines du début",
+   "indice": "Ce qui reste du pont à 00:00.",
+   "position": {
+    "lat": -22.1,
+    "lon": -75.0
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-re14"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re15",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "Le Pilier du temps",
+   "indice": "Un pilier immobile alors que tout bouge.",
+   "position": {
+    "lat": -49.1,
+    "lon": -177.3
+   },
+   "interieur": false,
+   "requis": [
+    "K-re5"
+   ],
+   "revele": [
+    "F-REFLUX-PILIER"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re16",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "L'Escalier sans fin",
+   "indice": "Il descend quand on monte.",
+   "position": {
+    "lat": 67.4,
+    "lon": -15.4
+   },
+   "interieur": false,
+   "requis": [
+    "F-REFLUX-PILIER"
+   ],
+   "revele": [
+    "K-re16"
+   ],
+   "critique": false
+  },
+  {
+   "id": "re17",
+   "arc": "rebours",
+   "corps": "reflux",
+   "nom": "La Porte du rebours",
+   "indice": "Une porte qui s'ouvre de l'autre côté.",
+   "position": {
+    "lat": -52.6,
+    "lon": -160.7
+   },
+   "interieur": false,
+   "requis": [
+    "K-re12"
+   ],
+   "revele": [
+    "K-re17"
+   ],
+   "critique": false
+  },
+  {
+   "id": "rm1",
+   "arc": "rebours",
+   "corps": "remous",
+   "nom": "Le Tourbillon",
+   "indice": "La poussière tourne en rond, toujours la même.",
+   "position": {
+    "lat": -46.8,
+    "lon": 120.7
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-REMOUS-BOUCLE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "rm2",
+   "arc": "rebours",
+   "corps": "remous",
+   "nom": "La Zone qui se répète",
+   "indice": "Vous avez déjà vu ce rocher tomber.",
+   "position": {
+    "lat": -49.1,
+    "lon": -124.2
+   },
+   "interieur": false,
+   "requis": [
+    "F-REMOUS-BOUCLE"
+   ],
+   "revele": [
+    "K-rm2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "rm3",
+   "arc": "rebours",
+   "corps": "remous",
+   "nom": "Le Banc d'essai",
+   "indice": "Des instruments tisserands en cercle.",
+   "position": {
+    "lat": -12.1,
+    "lon": -13.1
+   },
+   "interieur": false,
+   "requis": [
+    "K-rm2"
+   ],
+   "revele": [
+    "K-rm3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "rm4",
+   "arc": "rebours",
+   "corps": "remous",
+   "nom": "Le Journal des essais",
+   "indice": "Un fil noué de dates qui se répètent.",
+   "position": {
+    "lat": -50.9,
+    "lon": -108.3
+   },
+   "interieur": false,
+   "requis": [
+    "K-rm3"
+   ],
+   "revele": [
+    "K-rm4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "rm5",
+   "arc": "rebours",
+   "corps": "remous",
+   "nom": "Les Prisonniers du tourbillon",
+   "indice": "Des silhouettes qui refont sans fin le même geste.",
+   "position": {
+    "lat": -48.5,
+    "lon": -153.1
+   },
+   "interieur": false,
+   "requis": [
+    "K-rm4"
+   ],
+   "revele": [
+    "K-rm5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "rm6",
+   "arc": "rebours",
+   "corps": "remous",
+   "nom": "La Faille d'entrée",
+   "indice": "Un passage entre deux boucles.",
+   "position": {
+    "lat": 70.3,
+    "lon": -177.9
+   },
+   "interieur": false,
+   "requis": [
+    "F-REMOUS-BOUCLE"
+   ],
+   "revele": [
+    "K-rm6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "rm7",
+   "arc": "rebours",
+   "corps": "remous",
+   "nom": "Le Centre immobile",
+   "indice": "Ici, rien ne bouge.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-rm6"
+   ],
+   "revele": [
+    "K-rm7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "rm8",
+   "arc": "rebours",
+   "corps": "remous",
+   "nom": "Le Sceau",
+   "indice": "Une plaque scellée de nœuds.",
+   "position": {
+    "lat": -66.2,
+    "lon": -49.7
+   },
+   "interieur": false,
+   "requis": [
+    "K-rm7",
+    "K-rm5"
+   ],
+   "revele": [
+    "V-GRAINE-ESSAI"
+   ],
+   "critique": false
+  },
+  {
+   "id": "rm9",
+   "arc": "rebours",
+   "corps": "remous",
+   "nom": "La Vigie de Remous",
+   "indice": "On y voit Reflux à l'envers.",
+   "position": {
+    "lat": -26.8,
+    "lon": -151.9
+   },
+   "interieur": false,
+   "requis": [
+    "F-REFLUX-PILIER"
+   ],
+   "revele": [
+    "K-rm9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou1",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "Les Dunes d'étoffe",
+   "indice": "Du sable blanc tissé de fibres.",
+   "position": {
+    "lat": 29.1,
+    "lon": 166.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-CODES"
+   ],
+   "revele": [
+    "F-OURLET-CHUTES"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ou2",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "Le Puits de 12:00",
+   "indice": "Le ciel s'ouvre à midi.",
+   "position": {
+    "lat": -5.0,
+    "lon": 88.2
+   },
+   "interieur": false,
+   "requis": [
+    "F-OURLET-CHUTES"
+   ],
+   "revele": [
+    "K-ou2"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ou3",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "La Galerie des métiers",
+   "indice": "Sous les dunes, les métiers où l'anneau fut tissé.",
+   "position": {
+    "lat": -7.9,
+    "lon": 8.9
+   },
+   "interieur": false,
+   "requis": [
+    "K-ou2"
+   ],
+   "revele": [
+    "F-COCON"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ou4",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "Le Puits de 06:30",
+   "indice": "Le premier pan tombe tôt.",
+   "position": {
+    "lat": 27.9,
+    "lon": -76.6
+   },
+   "interieur": false,
+   "requis": [
+    "F-OURLET-CHUTES"
+   ],
+   "revele": [
+    "K-ou4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou5",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "La Salle des plans",
+   "indice": "Des plans de la Graine, en fil.",
+   "position": {
+    "lat": -53.2,
+    "lon": 92.0
+   },
+   "interieur": false,
+   "requis": [
+    "K-ou4"
+   ],
+   "revele": [
+    "K-ou5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou6",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "Le Puits de 17:30",
+   "indice": "Le dernier pan, le plus grand.",
+   "position": {
+    "lat": -33.2,
+    "lon": 74.7
+   },
+   "interieur": false,
+   "requis": [
+    "F-OURLET-CHUTES"
+   ],
+   "revele": [
+    "K-ou6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou7",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "La Cité enfouie",
+   "indice": "Des rues sous le sable tissé.",
+   "position": {
+    "lat": 18.5,
+    "lon": -39.0
+   },
+   "interieur": false,
+   "requis": [
+    "K-ou6"
+   ],
+   "revele": [
+    "K-ou7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou8",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "Les Métiers géants",
+   "indice": "Des métiers à tisser plus grands que la Nasse.",
+   "position": {
+    "lat": 56.8,
+    "lon": -127.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-COCON"
+   ],
+   "revele": [
+    "K-ou8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou9",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "L'Ombre de l'anneau",
+   "indice": "Une bande sombre sur les dunes.",
+   "position": {
+    "lat": 20.3,
+    "lon": 134.2
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-ou9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou10",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "L'Orée du désert",
+   "indice": "Des colonnes d'étoffe pétrifiée.",
+   "position": {
+    "lat": 45.0,
+    "lon": -34.0
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-ou10",
+    "F-BOUCLES-ANCIENNES"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou11",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "Le Lac de fibres",
+   "indice": "Une étendue de fil fondu.",
+   "position": {
+    "lat": 29.7,
+    "lon": -83.4
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-ou11"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou12",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "Le Puits caché",
+   "indice": "Un puits qu'aucune chute n'a ouvert.",
+   "position": {
+    "lat": -17.4,
+    "lon": -38.5
+   },
+   "interieur": false,
+   "requis": [
+    "K-ou9"
+   ],
+   "revele": [
+    "F-OURLET-RACCOURCI"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ou13",
+   "arc": "anneau",
+   "corps": "ourlet",
+   "nom": "La Fileuse",
+   "indice": "La dernière tisserande d'Ourlet, faite de fil.",
+   "position": {
+    "lat": -70.3,
+    "lon": -158.4
+   },
+   "interieur": false,
+   "requis": [
+    "F-COCON"
+   ],
+   "revele": [
+    "K-ou13"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ma1",
+   "arc": "anneau",
+   "corps": "maille",
+   "nom": "L'Observatoire de la Graine",
+   "indice": "Ils savaient exactement quand elle passerait.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ma2"
+   ],
+   "revele": [
+    "F-GRAINE-PERIASTRE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ma2",
+   "arc": "anneau",
+   "corps": "maille",
+   "nom": "Le Sas hexagonal",
+   "indice": "Il ne s'ouvre que dans l'ombre.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-MAILLE-OMBRE"
+   ],
+   "revele": [
+    "K-ma2"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ma3",
+   "arc": "anneau",
+   "corps": "maille",
+   "nom": "Le Couloir des hexagones",
+   "indice": "Des cellules vides par milliers.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ma2"
+   ],
+   "revele": [
+    "K-ma3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ma4",
+   "arc": "anneau",
+   "corps": "maille",
+   "nom": "La Salle des calculs",
+   "indice": "Des fils tendus en équations.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ma2"
+   ],
+   "revele": [
+    "K-ma4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ma5",
+   "arc": "anneau",
+   "corps": "maille",
+   "nom": "La Lentille",
+   "indice": "Une lentille de fil pointée vers la Veilleuse.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ma4"
+   ],
+   "revele": [
+    "K-ma5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ma6",
+   "arc": "anneau",
+   "corps": "maille",
+   "nom": "Le Dortoir vide",
+   "indice": "Des couches tissées, toutes ouvertes.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ma3"
+   ],
+   "revele": [
+    "K-ma6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ma7",
+   "arc": "anneau",
+   "corps": "maille",
+   "nom": "Le Dernier dormeur",
+   "indice": "Une couche encore fermée.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ma6"
+   ],
+   "revele": [
+    "K-ma7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ga1",
+   "arc": "anneau",
+   "corps": "ganse",
+   "nom": "L'Ancre",
+   "indice": "Des câbles partent de la lune vers l'anneau.",
+   "position": {
+    "lat": 9.7,
+    "lon": 74.6
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-GANSE-TREUIL"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ga2",
+   "arc": "anneau",
+   "corps": "ganse",
+   "nom": "Le Treuil",
+   "indice": "Une machine immense, en marche.",
+   "position": {
+    "lat": 10.3,
+    "lon": 2.4
+   },
+   "interieur": false,
+   "requis": [
+    "F-GANSE-TREUIL"
+   ],
+   "revele": [
+    "K-ga2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ga3",
+   "arc": "anneau",
+   "corps": "ganse",
+   "nom": "Le Câble maître",
+   "indice": "Le plus gros câble, vers le cœur de l'anneau.",
+   "position": {
+    "lat": -40.9,
+    "lon": -54.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-GANSE-TREUIL"
+   ],
+   "revele": [
+    "K-ga3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ga4",
+   "arc": "anneau",
+   "corps": "ganse",
+   "nom": "Le Cœur de l'anneau",
+   "indice": "À l'intérieur de l'étoffe.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ga3"
+   ],
+   "revele": [
+    "K-ga4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ga5",
+   "arc": "anneau",
+   "corps": "ganse",
+   "nom": "La Cabine de contrôle",
+   "indice": "Des leviers de fil.",
+   "position": {
+    "lat": -58.5,
+    "lon": -172.9
+   },
+   "interieur": false,
+   "requis": [
+    "K-ga2"
+   ],
+   "revele": [
+    "K-ga5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ga6",
+   "arc": "anneau",
+   "corps": "ganse",
+   "nom": "Le Mémorial de l'anneau",
+   "indice": "Des noms tissés dans le câble.",
+   "position": {
+    "lat": -13.8,
+    "lon": 27.8
+   },
+   "interieur": false,
+   "requis": [
+    "K-ga3"
+   ],
+   "revele": [
+    "K-ga6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca1",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "La Coque",
+   "indice": "Une épave immense qui tourne lentement.",
+   "position": {
+    "lat": -35.6,
+    "lon": -74.9
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-CARENE-ROULIS"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ca2",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "Le Sas d'arrimage",
+   "indice": "Un sas tordu, entrouvert.",
+   "position": {
+    "lat": -11.5,
+    "lon": -175.5
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-ca2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca3",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "Le Pont principal",
+   "indice": "Des sièges tournés vers une étoile absente.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ca2"
+   ],
+   "revele": [
+    "K-ca3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca4",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "Les Cales",
+   "indice": "Des milliers de berceaux de fil.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-CARENE-ROULIS"
+   ],
+   "revele": [
+    "K-ca4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca5",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "La Salle du conseil",
+   "indice": "Trois sièges face à face.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ca3",
+    "K-ca4"
+   ],
+   "revele": [
+    "V-DEBAT"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca6",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "Le Jardin de bord",
+   "indice": "Des saules morts, en pots.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-CARENE-ROULIS"
+   ],
+   "revele": [
+    "K-ca6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca7",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "Les Machines",
+   "indice": "Un réacteur éteint, semblable à celui de la Nasse.",
+   "position": null,
+   "interieur": true,
+   "requis": [],
+   "revele": [
+    "K-ca7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca8",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "La Brèche",
+   "indice": "Un trou dans la coque, vers l'extérieur.",
+   "position": {
+    "lat": 17.4,
+    "lon": 9.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-CARENE-ROULIS"
+   ],
+   "revele": [
+    "K-ca8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca9",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "La Bibliothèque de l'arche",
+   "indice": "Des fils empilés jusqu'au plafond.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-PEIGNE"
+   ],
+   "revele": [
+    "K-ca9",
+    "F-LANGUE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca10",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "La Chambre d'Ourdisse",
+   "indice": "Des plans partout.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-DEBAT"
+   ],
+   "revele": [
+    "K-ca10"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca11",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "La Chambre de Trame",
+   "indice": "Des fils coupés, partout.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-DEBAT"
+   ],
+   "revele": [
+    "K-ca11"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca12",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "La Chambre de Lisse",
+   "indice": "Un journal sans fin.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-DEBAT"
+   ],
+   "revele": [
+    "K-ca12"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca13",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "La Proue",
+   "indice": "Une figure de proue de fil.",
+   "position": {
+    "lat": -61.5,
+    "lon": -6.3
+   },
+   "interieur": false,
+   "requis": [
+    "K-ca3"
+   ],
+   "revele": [
+    "K-ca13"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ca14",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "Le Puits de gravité",
+   "indice": "Un cylindre où la pesanteur tourne.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-CARENE-ROULIS"
+   ],
+   "revele": [
+    "F-CARENE-DERIVE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ca15",
+   "arc": "exode",
+   "corps": "carene",
+   "nom": "L'Infirmerie",
+   "indice": "Des lits vides.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ca4"
+   ],
+   "revele": [
+    "K-ca15"
+   ],
+   "critique": false
+  },
+  {
+   "id": "de1",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "Le Fragment",
+   "indice": "Un morceau de planète qui dérive.",
+   "position": {
+    "lat": 25.0,
+    "lon": -144.5
+   },
+   "interieur": false,
+   "requis": [
+    "F-CARENE-DERIVE"
+   ],
+   "revele": [
+    "F-DERIVE-FOSSILE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "de2",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "La Ville d'origine",
+   "indice": "Des maisons qui ressemblent à celles des Vanniers.",
+   "position": {
+    "lat": 3.2,
+    "lon": -131.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-DERIVE-FOSSILE"
+   ],
+   "revele": [
+    "K-de2"
+   ],
+   "critique": true
+  },
+  {
+   "id": "de3",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "La Lumière arrêtée",
+   "indice": "Une vague de lumière immobile.",
+   "position": {
+    "lat": 43.2,
+    "lon": 171.5
+   },
+   "interieur": false,
+   "requis": [
+    "F-DERIVE-FOSSILE"
+   ],
+   "revele": [
+    "K-de3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "de4",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "L'École",
+   "indice": "Des dessins d'enfants en fil.",
+   "position": {
+    "lat": -70.9,
+    "lon": 143.0
+   },
+   "interieur": false,
+   "requis": [
+    "K-de2"
+   ],
+   "revele": [
+    "K-de4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "de5",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "Le Premier métier",
+   "indice": "Le premier métier à tisser du monde natal.",
+   "position": {
+    "lat": 25.0,
+    "lon": -82.4
+   },
+   "interieur": false,
+   "requis": [
+    "K-de2"
+   ],
+   "revele": [
+    "K-de5"
+   ],
+   "critique": true
+  },
+  {
+   "id": "de6",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "La Place de l'adieu",
+   "indice": "Des statues tournées vers le ciel.",
+   "position": {
+    "lat": 46.8,
+    "lon": -57.4
+   },
+   "interieur": false,
+   "requis": [
+    "K-de3"
+   ],
+   "revele": [
+    "K-de6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "de7",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "Le Cratère de la Graine",
+   "indice": "Un trou parfait.",
+   "position": {
+    "lat": -53.2,
+    "lon": -23.8
+   },
+   "interieur": false,
+   "requis": [
+    "K-de5"
+   ],
+   "revele": [
+    "V-EXODE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "de8",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "La Maison d'Ourdisse",
+   "indice": "Un atelier modeste.",
+   "position": {
+    "lat": -32.1,
+    "lon": -70.4
+   },
+   "interieur": false,
+   "requis": [
+    "K-de2"
+   ],
+   "revele": [
+    "K-de8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "de9",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "Le Fil d'origine",
+   "indice": "Un fil qui part vers les étoiles.",
+   "position": {
+    "lat": -72.1,
+    "lon": 77.1
+   },
+   "interieur": false,
+   "requis": [
+    "V-EXODE"
+   ],
+   "revele": [
+    "K-de9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "de10",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "La Faille de lumière",
+   "indice": "Une fissure où la lumière se remet à bouger.",
+   "position": {
+    "lat": 65.6,
+    "lon": 1.2
+   },
+   "interieur": false,
+   "requis": [
+    "K-de3"
+   ],
+   "revele": [
+    "K-de10"
+   ],
+   "critique": false
+  },
+  {
+   "id": "de11",
+   "arc": "exode",
+   "corps": "derive",
+   "nom": "Le Musée des peuples",
+   "indice": "Des portraits d'espèces inconnues.",
+   "position": {
+    "lat": -37.9,
+    "lon": 172.2
+   },
+   "interieur": false,
+   "requis": [
+    "K-de9"
+   ],
+   "revele": [
+    "K-de11"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fu1",
+   "arc": "bourre",
+   "corps": "fuseau",
+   "nom": "La Pointe nord",
+   "indice": "La pesanteur tire vers les extrémités.",
+   "position": {
+    "lat": 45.6,
+    "lon": -37.6
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-FUSEAU-CENTRI"
+   ],
+   "critique": true
+  },
+  {
+   "id": "fu2",
+   "arc": "bourre",
+   "corps": "fuseau",
+   "nom": "La Taille",
+   "indice": "Le milieu, où l'on flotte.",
+   "position": {
+    "lat": 16.2,
+    "lon": 110.9
+   },
+   "interieur": false,
+   "requis": [
+    "F-FUSEAU-CENTRI"
+   ],
+   "revele": [
+    "K-fu2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fu3",
+   "arc": "bourre",
+   "corps": "fuseau",
+   "nom": "L'Atelier de filage",
+   "indice": "Des fibres brutes en écheveaux.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-fu2"
+   ],
+   "revele": [
+    "K-fu3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fu4",
+   "arc": "bourre",
+   "corps": "fuseau",
+   "nom": "La Pointe sud",
+   "indice": "Le bout opposé, plus usé.",
+   "position": {
+    "lat": -59.7,
+    "lon": 86.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-FUSEAU-CENTRI"
+   ],
+   "revele": [
+    "K-fu4"
+   ],
+   "critique": true
+  },
+  {
+   "id": "fu5",
+   "arc": "bourre",
+   "corps": "fuseau",
+   "nom": "La Carte des fils",
+   "indice": "Toutes les routes du système.",
+   "position": {
+    "lat": -15.6,
+    "lon": 71.4
+   },
+   "interieur": false,
+   "requis": [
+    "K-fu4"
+   ],
+   "revele": [
+    "F-CARTE-FILS"
+   ],
+   "critique": true
+  },
+  {
+   "id": "fu6",
+   "arc": "bourre",
+   "corps": "fuseau",
+   "nom": "Le Poste de garde",
+   "indice": "Un abri tisserand.",
+   "position": {
+    "lat": 48.5,
+    "lon": 133.5
+   },
+   "interieur": false,
+   "requis": [
+    "K-fu2"
+   ],
+   "revele": [
+    "K-fu6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fu7",
+   "arc": "bourre",
+   "corps": "fuseau",
+   "nom": "Le Moyeu",
+   "indice": "L'axe de rotation.",
+   "position": {
+    "lat": -41.5,
+    "lon": -146.1
+   },
+   "interieur": false,
+   "requis": [
+    "K-fu2"
+   ],
+   "revele": [
+    "K-fu7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "dv1",
+   "arc": "bourre",
+   "corps": "devidoir",
+   "nom": "La Bobine-mère",
+   "indice": "Un fil sort de l'astéroïde.",
+   "position": {
+    "lat": -73.2,
+    "lon": 36.0
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-DEVIDOIR-FIL"
+   ],
+   "critique": true
+  },
+  {
+   "id": "dv2",
+   "arc": "bourre",
+   "corps": "devidoir",
+   "nom": "Le Mécanisme",
+   "indice": "Des engrenages de fil.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-DEVIDOIR-FIL"
+   ],
+   "revele": [
+    "K-dv2"
+   ],
+   "critique": true
+  },
+  {
+   "id": "dv3",
+   "arc": "bourre",
+   "corps": "devidoir",
+   "nom": "Le Bout du fil",
+   "indice": "L'extrémité qui avance.",
+   "position": {
+    "lat": 13.8,
+    "lon": -119.9
+   },
+   "interieur": false,
+   "requis": [
+    "F-DEVIDOIR-FIL"
+   ],
+   "revele": [
+    "K-dv3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "dv4",
+   "arc": "bourre",
+   "corps": "devidoir",
+   "nom": "La Salle des poulies",
+   "indice": "Des poulies immenses.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-dv2",
+    "F-PEIGNE"
+   ],
+   "revele": [
+    "F-ACCROCHE"
+   ],
+   "critique": true
+  },
+  {
+   "id": "dv5",
+   "arc": "bourre",
+   "corps": "devidoir",
+   "nom": "La Réserve",
+   "indice": "Des écheveaux par milliers.",
+   "position": {
+    "lat": 52.6,
+    "lon": 50.0
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-dv5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "dv6",
+   "arc": "bourre",
+   "corps": "devidoir",
+   "nom": "La Fenêtre de Dévidoir",
+   "indice": "On voit Soufflet et Reflux.",
+   "position": {
+    "lat": 22.6,
+    "lon": -8.2
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-dv6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "qu1",
+   "arc": "bourre",
+   "corps": "quenouille",
+   "nom": "Le Manteau de fibres",
+   "indice": "Des fibres brutes partout.",
+   "position": {
+    "lat": -60.3,
+    "lon": 11.4
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-QUENOUILLE-FEU"
+   ],
+   "critique": false
+  },
+  {
+   "id": "qu2",
+   "arc": "bourre",
+   "corps": "quenouille",
+   "nom": "La Clairière brûlée",
+   "indice": "Une zone calcinée.",
+   "position": {
+    "lat": 6.8,
+    "lon": 90.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-QUENOUILLE-FEU"
+   ],
+   "revele": [
+    "K-qu2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "qu3",
+   "arc": "bourre",
+   "corps": "quenouille",
+   "nom": "Le Cœur de fibre",
+   "indice": "Au centre, une graine de saule.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-QUENOUILLE-FEU"
+   ],
+   "revele": [
+    "K-qu3",
+    "F-GRAINE-SAULE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "qu4",
+   "arc": "bourre",
+   "corps": "quenouille",
+   "nom": "Le Séchoir",
+   "indice": "Des fibres tendues vers la lumière.",
+   "position": {
+    "lat": -21.5,
+    "lon": -96.5
+   },
+   "interieur": false,
+   "requis": [
+    "F-QUENOUILLE-FEU"
+   ],
+   "revele": [
+    "K-qu4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "qu5",
+   "arc": "bourre",
+   "corps": "quenouille",
+   "nom": "La Hutte du cardeur",
+   "indice": "Un peigne géant.",
+   "position": {
+    "lat": -37.9,
+    "lon": 40.5
+   },
+   "interieur": false,
+   "requis": [
+    "F-PEIGNE"
+   ],
+   "revele": [
+    "K-qu5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "qu6",
+   "arc": "bourre",
+   "corps": "quenouille",
+   "nom": "Le Fil d'allumage",
+   "indice": "Un fil qui brûle lentement, depuis toujours.",
+   "position": {
+    "lat": -69.7,
+    "lon": 155.4
+   },
+   "interieur": false,
+   "requis": [
+    "K-qu4"
+   ],
+   "revele": [
+    "K-qu6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ro1",
+   "arc": "bourre",
+   "corps": "rouet",
+   "nom": "La Roue",
+   "indice": "Une roue immense qui tourne.",
+   "position": {
+    "lat": 73.8,
+    "lon": -154.0
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-ROUET-ALIGN"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ro2",
+   "arc": "bourre",
+   "corps": "rouet",
+   "nom": "Le Moyeu du Rouet",
+   "indice": "Le centre immobile.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-ROUET-ALIGN"
+   ],
+   "revele": [
+    "K-ro2"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ro3",
+   "arc": "bourre",
+   "corps": "rouet",
+   "nom": "La Salle des aiguillages",
+   "indice": "Des fils partent dans toutes les directions.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ro2",
+    "F-ACCROCHE",
+    "F-CARTE-FILS"
+   ],
+   "revele": [
+    "V-VOYAGE-FIL"
+   ],
+   "critique": true
+  },
+  {
+   "id": "ro4",
+   "arc": "bourre",
+   "corps": "rouet",
+   "nom": "La Jante",
+   "indice": "Le bord de la roue, où l'on court.",
+   "position": {
+    "lat": 8.5,
+    "lon": 93.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-ROUET-ALIGN"
+   ],
+   "revele": [
+    "K-ro4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ro5",
+   "arc": "bourre",
+   "corps": "rouet",
+   "nom": "L'Atelier des fils neufs",
+   "indice": "Des fils prêts à poser.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ro2"
+   ],
+   "revele": [
+    "K-ro5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ro6",
+   "arc": "bourre",
+   "corps": "rouet",
+   "nom": "Le Poste de l'aiguilleur",
+   "indice": "Un siège devant mille fils.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-VOYAGE-FIL"
+   ],
+   "revele": [
+    "F-HORAIRES-FILS"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ro7",
+   "arc": "bourre",
+   "corps": "rouet",
+   "nom": "Le Fil des Confins",
+   "indice": "Un fil qui part très loin.",
+   "position": {
+    "lat": -23.2,
+    "lon": -69.3
+   },
+   "interieur": false,
+   "requis": [
+    "V-VOYAGE-FIL"
+   ],
+   "revele": [
+    "K-ro7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr1",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "La Haute atmosphère",
+   "indice": "Des nuages de glace bleue.",
+   "position": {
+    "lat": 73.2,
+    "lon": 114.9
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-FRIMAS-GIVRE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr2",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "Les Aurores-fils",
+   "indice": "Des aurores en forme de fils.",
+   "position": {
+    "lat": 71.5,
+    "lon": 35.7
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-fr2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr3",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "L'Île de cristal",
+   "indice": "Une île flottante de glace et de fil.",
+   "position": {
+    "lat": 5.0,
+    "lon": 48.7
+   },
+   "interieur": false,
+   "requis": [
+    "F-FRIMAS-GIVRE"
+   ],
+   "revele": [
+    "K-fr3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr4",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "La Station de glace",
+   "indice": "Une station tisserande dans un iceberg.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-fr3"
+   ],
+   "revele": [
+    "K-fr4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr5",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "Le Récepteur",
+   "indice": "Une antenne pointée vers l'extérieur.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-fr4"
+   ],
+   "revele": [
+    "K-fr5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr6",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "La Réponse",
+   "indice": "Un message noué, venu d'ailleurs.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-fr5",
+    "F-PEIGNE"
+   ],
+   "revele": [
+    "F-REPONSE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr7",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "L'Océan de neige fondue",
+   "indice": "Une mer grise sous les nuages.",
+   "position": {
+    "lat": 56.2,
+    "lon": -90.4
+   },
+   "interieur": false,
+   "requis": [
+    "F-FRIMAS-GIVRE"
+   ],
+   "revele": [
+    "K-fr7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr8",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "Le Cimetière de graines",
+   "indice": "Des sphères noires et froides.",
+   "position": {
+    "lat": 61.5,
+    "lon": 102.9
+   },
+   "interieur": false,
+   "requis": [
+    "K-fr7"
+   ],
+   "revele": [
+    "K-fr8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr9",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "La Tempête bleue",
+   "indice": "Un vortex permanent.",
+   "position": {
+    "lat": 17.9,
+    "lon": -13.3
+   },
+   "interieur": false,
+   "requis": [
+    "F-FRIMAS-GIVRE"
+   ],
+   "revele": [
+    "K-fr9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "fr10",
+   "arc": "confins",
+   "corps": "frimas",
+   "nom": "Le Pôle chantant",
+   "indice": "Un pôle où la glace siffle.",
+   "position": {
+    "lat": -72.6,
+    "lon": -77.5
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-fr10",
+    "F-CHANT-GRAVE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "gs1",
+   "arc": "confins",
+   "corps": "gresil",
+   "nom": "La Nuit de Grésil",
+   "indice": "Une lune presque toujours noire.",
+   "position": {
+    "lat": -4.4,
+    "lon": 126.7
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-GRESIL-JOUR"
+   ],
+   "critique": false
+  },
+  {
+   "id": "gs2",
+   "arc": "confins",
+   "corps": "gresil",
+   "nom": "Les Fresques de lumière",
+   "indice": "Des fresques visibles seulement au jour.",
+   "position": {
+    "lat": 30.3,
+    "lon": 170.1
+   },
+   "interieur": false,
+   "requis": [
+    "F-GRESIL-JOUR"
+   ],
+   "revele": [
+    "K-gs2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "gs3",
+   "arc": "confins",
+   "corps": "gresil",
+   "nom": "La Grotte des lanternes",
+   "indice": "Des lanternes vannières très anciennes.",
+   "position": {
+    "lat": -3.8,
+    "lon": 98.3
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-gs3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "gs4",
+   "arc": "confins",
+   "corps": "gresil",
+   "nom": "Le Puits noir",
+   "indice": "Un puits sans fond.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-gs3"
+   ],
+   "revele": [
+    "K-gs4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "gs5",
+   "arc": "confins",
+   "corps": "gresil",
+   "nom": "La Salle des confins",
+   "indice": "Une carte du ciel au-delà.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-gs4",
+    "F-REPONSE"
+   ],
+   "revele": [
+    "K-gs5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ba1",
+   "arc": "confins",
+   "corps": "balise",
+   "nom": "La Balise",
+   "indice": "Une tour au bord du système.",
+   "position": {
+    "lat": -52.6,
+    "lon": 103.2
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-BALISE-FENETRE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ba2",
+   "arc": "confins",
+   "corps": "balise",
+   "nom": "La Salle d'émission",
+   "indice": "Des fils tendus vers le vide.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-BALISE-FENETRE"
+   ],
+   "revele": [
+    "K-ba2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ba3",
+   "arc": "confins",
+   "corps": "balise",
+   "nom": "Le Registre des envois",
+   "indice": "Des nœuds de dates.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ba2"
+   ],
+   "revele": [
+    "K-ba3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ba4",
+   "arc": "confins",
+   "corps": "balise",
+   "nom": "Le Fil sortant",
+   "indice": "Un fil qui part vers les étoiles.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ba3",
+    "F-REPONSE"
+   ],
+   "revele": [
+    "K-ba4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ba5",
+   "arc": "confins",
+   "corps": "balise",
+   "nom": "La Chambre de veille",
+   "indice": "Une couche vide, tournée vers l'extérieur.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-ba4",
+    "K-gs5"
+   ],
+   "revele": [
+    "V-CONFINS"
+   ],
+   "critique": false
+  },
+  {
+   "id": "er1",
+   "arc": "confins",
+   "corps": "errante",
+   "nom": "Le Noyau",
+   "indice": "Un rocher de glace qui fume.",
+   "position": {
+    "lat": -17.4,
+    "lon": -150.3
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-ERRANTE-PASSAGE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "er2",
+   "arc": "confins",
+   "corps": "errante",
+   "nom": "La Queue-fil",
+   "indice": "La queue est un fil lumineux.",
+   "position": {
+    "lat": -46.2,
+    "lon": -122.6
+   },
+   "interieur": false,
+   "requis": [
+    "F-ERRANTE-PASSAGE"
+   ],
+   "revele": [
+    "K-er2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "er3",
+   "arc": "confins",
+   "corps": "errante",
+   "nom": "La Grotte du noyau",
+   "indice": "Une cavité dans la glace.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-er2"
+   ],
+   "revele": [
+    "K-er3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "er4",
+   "arc": "confins",
+   "corps": "errante",
+   "nom": "Les Inscriptions gelées",
+   "indice": "Des nœuds dans la glace.",
+   "position": {
+    "lat": 17.9,
+    "lon": -79.1
+   },
+   "interieur": false,
+   "requis": [
+    "K-er3"
+   ],
+   "revele": [
+    "K-er4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "er5",
+   "arc": "confins",
+   "corps": "errante",
+   "nom": "La Chevauchée",
+   "indice": "Accroché à la queue.",
+   "position": {
+    "lat": 29.7,
+    "lon": 55.6
+   },
+   "interieur": false,
+   "requis": [
+    "K-er2",
+    "V-VOYAGE-FIL"
+   ],
+   "revele": [
+    "K-er5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "er6",
+   "arc": "confins",
+   "corps": "errante",
+   "nom": "Le Sillage",
+   "indice": "Des débris qui suivent la comète.",
+   "position": {
+    "lat": 67.9,
+    "lon": 119.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-ERRANTE-PASSAGE"
+   ],
+   "revele": [
+    "K-er6",
+    "F-AUTRE-ETOILE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om1",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "La Voile",
+   "indice": "Une voile immense entre l'étoile et la station.",
+   "position": {
+    "lat": 69.7,
+    "lon": 75.7
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "F-OMBRELLE-OMBRE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om2",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "Le Quai d'ombre",
+   "indice": "Un quai dans le cône d'ombre.",
+   "position": {
+    "lat": -51.5,
+    "lon": -17.2
+   },
+   "interieur": false,
+   "requis": [
+    "F-OMBRELLE-OMBRE"
+   ],
+   "revele": [
+    "K-om2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om3",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "La Salle des sondes",
+   "indice": "Des sondes de fil prêtes à plonger.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-om2"
+   ],
+   "revele": [
+    "K-om3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om4",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "Le Rapport des sondes",
+   "indice": "Un fil noué de mesures.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-om3",
+    "F-ETOILE-AGE"
+   ],
+   "revele": [
+    "F-VEILLEUSE-ACCEL"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om5",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "Le Canal de matière",
+   "indice": "Un fil épais qui part de l'étoile.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-VEILLEUSE-ACCEL"
+   ],
+   "revele": [
+    "K-om5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om6",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "La Salle de contrôle",
+   "indice": "Des leviers bloqués.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-om5"
+   ],
+   "revele": [
+    "K-om6"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om7",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "Le Journal de l'Ombrelle",
+   "indice": "Un journal d'équipe.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-om6",
+    "F-VEILLEUSE-ACCEL"
+   ],
+   "revele": [
+    "V-COEUR"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om8",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "Le Dortoir de l'équipe",
+   "indice": "Des couches tournées vers l'ombre.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-om2"
+   ],
+   "revele": [
+    "K-om8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om9",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "La Voile déchirée",
+   "indice": "Le bord de la voile, qui s'effiloche.",
+   "position": {
+    "lat": 25.6,
+    "lon": -157.8
+   },
+   "interieur": false,
+   "requis": [
+    "F-OMBRELLE-OMBRE"
+   ],
+   "revele": [
+    "K-om9"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om10",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "La Chapelle de la lumière",
+   "indice": "Un lieu de recueillement tisserand.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-om8"
+   ],
+   "revele": [
+    "K-om10"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om11",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "L'Atelier des voiles",
+   "indice": "Des métiers à voiles.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-om9"
+   ],
+   "revele": [
+    "K-om11"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om12",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "Le Sas solaire",
+   "indice": "Un sas qui s'ouvre vers l'étoile.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-om11"
+   ],
+   "revele": [
+    "K-om12"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om13",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "La Mémoire de Trame",
+   "indice": "Un fil coupé, puis renoué.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "K-om6",
+    "V-DEBAT"
+   ],
+   "revele": [
+    "K-om13"
+   ],
+   "critique": false
+  },
+  {
+   "id": "om14",
+   "arc": "coeur",
+   "corps": "ombrelle",
+   "nom": "La Mesure finale",
+   "indice": "Une colonne de chiffres.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-COEUR"
+   ],
+   "revele": [
+    "K-om14"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ve1",
+   "arc": "coeur",
+   "corps": "veilleuse",
+   "nom": "La Couronne",
+   "indice": "Le bord brûlant de l'étoile.",
+   "position": {
+    "lat": -72.1,
+    "lon": 42.0
+   },
+   "interieur": false,
+   "requis": [
+    "F-OMBRELLE-OMBRE"
+   ],
+   "revele": [
+    "K-ve1"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ve2",
+   "arc": "coeur",
+   "corps": "veilleuse",
+   "nom": "Les Protubérances",
+   "indice": "Des arches de feu.",
+   "position": {
+    "lat": -75.0,
+    "lon": -109.7
+   },
+   "interieur": false,
+   "requis": [
+    "K-ve1"
+   ],
+   "revele": [
+    "K-ve2"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ve3",
+   "arc": "coeur",
+   "corps": "veilleuse",
+   "nom": "La Tache sombre",
+   "indice": "Une tache qui grandit.",
+   "position": {
+    "lat": -14.4,
+    "lon": -81.6
+   },
+   "interieur": false,
+   "requis": [
+    "K-ve1"
+   ],
+   "revele": [
+    "K-ve3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ve4",
+   "arc": "coeur",
+   "corps": "veilleuse",
+   "nom": "L'Orbite rasante",
+   "indice": "Une trajectoire au ras de la surface.",
+   "position": {
+    "lat": -53.2,
+    "lon": 97.0
+   },
+   "interieur": false,
+   "requis": [
+    "K-ve1"
+   ],
+   "revele": [
+    "K-ve4"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ve5",
+   "arc": "coeur",
+   "corps": "veilleuse",
+   "nom": "Le Vent stellaire",
+   "indice": "Un souffle qui pousse la Nasse.",
+   "position": {
+    "lat": 22.1,
+    "lon": 12.6
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-ve5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ve6",
+   "arc": "coeur",
+   "corps": "veilleuse",
+   "nom": "Le Point d'équilibre",
+   "indice": "Des débris flottent, immobiles.",
+   "position": {
+    "lat": -11.5,
+    "lon": -68.6
+   },
+   "interieur": false,
+   "requis": [],
+   "revele": [
+    "K-ve6",
+    "R-OMBRELLE-1"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ve7",
+   "arc": "coeur",
+   "corps": "veilleuse",
+   "nom": "L'Éclipse de Cendre",
+   "indice": "Cendre passe devant l'étoile.",
+   "position": {
+    "lat": -32.6,
+    "lon": 10.9
+   },
+   "interieur": false,
+   "requis": [
+    "F-CENDRE-AVALEE"
+   ],
+   "revele": [
+    "K-ve7"
+   ],
+   "critique": false
+  },
+  {
+   "id": "ve8",
+   "arc": "coeur",
+   "corps": "veilleuse",
+   "nom": "Le Dernier regard",
+   "indice": "L'étoile se boursoufle.",
+   "position": {
+    "lat": 52.1,
+    "lon": 13.4
+   },
+   "interieur": false,
+   "requis": [
+    "V-COEUR"
+   ],
+   "revele": [
+    "K-ve8"
+   ],
+   "critique": false
+  },
+  {
+   "id": "gr1",
+   "arc": "finale",
+   "corps": "graine",
+   "nom": "Le Seuil",
+   "indice": "Les fils s'écartent… si on sait leur parler.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "F-GRAINE-PERIASTRE",
+    "F-COCON",
+    "A-CRISTAL",
+    "A-SOUFFLE",
+    "A-REBOURS",
+    "V-VOYAGE-FIL",
+    "F-GRAINE-NATURE"
+   ],
+   "revele": [
+    "V-CHANT"
+   ],
+   "critique": true
+  },
+  {
+   "id": "gr2",
+   "arc": "finale",
+   "corps": "graine",
+   "nom": "Le Métier",
+   "indice": "Le cœur du nœud. On y choisit.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-CHANT",
+    "V-EXODE"
+   ],
+   "revele": [
+    "V-CHOIX"
+   ],
+   "critique": true
+  },
+  {
+   "id": "gr3",
+   "arc": "finale",
+   "corps": "graine",
+   "nom": "La Chambre des témoins",
+   "indice": "Des silhouettes d'enfants de toutes espèces.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-CHANT",
+    "V-TEMOIN"
+   ],
+   "revele": [
+    "K-gr3"
+   ],
+   "critique": false
+  },
+  {
+   "id": "gr4",
+   "arc": "finale",
+   "corps": "graine",
+   "nom": "Le Fil d'au-delà",
+   "indice": "Un fil sort de la Graine vers les Confins.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-CHANT",
+    "V-CONFINS"
+   ],
+   "revele": [
+    "V-TRANSMETTRE"
+   ],
+   "critique": false
+  },
+  {
+   "id": "gr5",
+   "arc": "finale",
+   "corps": "graine",
+   "nom": "Le Cocon intérieur",
+   "indice": "La face intérieure du cocon.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-CHANT"
+   ],
+   "revele": [
+    "K-gr5"
+   ],
+   "critique": false
+  },
+  {
+   "id": "gr6",
+   "arc": "finale",
+   "corps": "graine",
+   "nom": "Le Nœud des noms",
+   "indice": "Chaque fil porte un nom vannier.",
+   "position": null,
+   "interieur": true,
+   "requis": [
+    "V-CHANT",
+    "V-TEMOIN"
+   ],
+   "revele": [
+    "K-gr6"
+   ],
+   "critique": false
+  }
+ ],
+ "fins": [
+  {
+   "id": "semer",
+   "nom": "Semer",
+   "requis": [
+    "V-CHOIX"
+   ],
+   "resume": "Offrir son journal : la Graine germe, une étoile neuve s'allume ; les Vanniers vivent dans sa mémoire."
+  },
+  {
+   "id": "denouer",
+   "nom": "Dénouer",
+   "requis": [
+    "V-CHOIX"
+   ],
+   "resume": "Trancher le fil : la boucle cesse ; une dernière journée libre, jusqu'à la fin."
+  },
+  {
+   "id": "transmettre",
+   "nom": "Transmettre",
+   "requis": [
+    "V-CHOIX",
+    "V-TRANSMETTRE"
+   ],
+   "secrete": true,
+   "resume": "Envoyer son journal à l'autre Graine : un autre peuple saura, ailleurs."
+  }
+ ]
 }

@@ -14,19 +14,32 @@
 | M5 Contenu narratif hors ligne | à faire |
 | M6 Mobile, audio, PWA | à faire |
 
+**Échelle ×10** (décidée en Q&R le 2026-12-04) : **30 corps · 262 lieux · 301 connaissances ·
+10 arcs + la finale · chemin critique de 43 lieux · 3 fins** (dont une secrète).
+
 ## Fichiers de référence
 
 - `docs/PROMPT_NEWSHIP_v1.md` : la spec maître (vision, stack, méthode).
-- `docs/LORE.md` : l'univers proposé.
-- `content/universe.json` : les données de l'univers (corps, lieux, connaissances, dépendances).
-- `docs/GRAPHE.md` : le graphe de connaissances (Mermaid, généré depuis le JSON).
-- `docs/QUESTIONS-M0.md` : 10 questions ouvertes avec réponses recommandées.
+- `docs/LORE.md` : l'univers (peuples, mystère, 30 corps, arcs, personnages, palette, chronologie).
+- `docs/LIEUX.md` : la liste complète des 262 lieux et 301 connaissances (générée).
+- `docs/GRAPHE.md` : les graphes de dépendances, un par arc, plus une vue d'ensemble (générés).
+- `docs/QUESTIONS-M0.md` : les décisions prises, les choix à confirmer et 10 questions ouvertes.
+- `content/universe.json` : les données (source pour le jeu).
 
 ## Contrôles faits en M0
 
-- `universe.json` : JSON valide ; identifiants uniques ; chaque connaissance requise est
-  révélée quelque part ; tous les lieux sont atteignables et la fin (V-CHOIX) aussi,
-  par propagation du savoir à partir du réveil.
+- Validateur (script de génération) :
+  - le JSON est valide et les identifiants uniques ;
+  - chaque connaissance est révélée exactement une fois ;
+  - chaque prérequis existe ;
+  - par propagation du savoir à partir du réveil, **les 262 lieux et les 3 fins sont
+    atteignables** ;
+  - le chemin critique est calculé par fermeture arrière depuis V-CHOIX.
+- **Source unique** : `tools/m0/univers_data.py` (données). Le générateur
+  `tools/m0/gen_universe10.py` produit `content/universe.json`, `docs/LIEUX.md` et
+  `docs/GRAPHE.md`. Pour régénérer : `python3 -I tools/m0/gen_universe10.py .`
+  depuis la racine. On modifie les données, jamais les fichiers générés. Portage en
+  TypeScript prévu en M1 avec le reste de l'outillage.
 
 ## Pas encore fait
 

@@ -6,5 +6,6 @@ dist/
 .DS_Store
 .claude/
 coverage/
+__pycache__/
 playwright-report/
 test-results/

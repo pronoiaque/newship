@@ -1,24 +1,47 @@
-# Questions ouvertes — Jalon M0
+# Décisions et questions — Jalon M0
 
-> Chaque question a une **réponse recommandée (R)**. Sans retour de l'auteur, c'est elle
-> qui s'appliquera en M1. Pour en changer, il suffit de répondre « Q-M0-xx : autre choix ».
+## Décisions prises avec l'auteur (Q&R du 2026-12-04)
+
+| Q | R |
+|---|---|
+| Échelle de M0 ? | **×10** : environ 260 lieux et 300 connaissances (obtenu : **262 lieux, 301 connaissances**). |
+| Où mettre les lieux ? | **Système élargi** : 30 corps (les 12 premiers et 18 nouveaux), de 4 à 17 lieux par corps. |
+| Part obligatoire ? | **Chemin critique court + 10 arcs** convergeant vers la Graine (obtenu : **43 lieux** critiques). |
+| Niveau de détail de M0 ? | **Squelette complet** (id, nom, indice, corps, position, prérequis, révélations), vérifié par un validateur. Les textes longs viendront en M5. |
+| Durée de la boucle ? | **22 min**, inchangée. |
+| Les 18 nouveaux corps ? | **Validés tels quels.** |
+| Les 10 arcs ? | **Validés tels quels.** |
+| Voyage par fil ? | **Oui.** On l'apprend sur la Bourre, et il est sur le chemin critique. |
+| 3e fin ? | **Oui** : **Transmettre**, fin secrète par l'arc des Confins. |
+
+## Choix faits pendant la génération (à confirmer)
+
+| # | Choix | Raison |
+|---|---|---|
+| **C-1** | Le Seuil de la Graine demande aussi **le voyage par fil** et **la nature de la Graine** ; le Métier demande **qui sont les Tisserands** (arc de l'Exode). | Le chemin critique passe ainsi de 24 à 43 lieux (cible : environ 40). Les arcs Bourre et Exode deviennent nécessaires. |
+| **C-2** | Les premiers lieux de six mondes demandent les **codes de vol** (os2). | Quitter Osier suppose de pouvoir voler. |
+| **C-3** | L'Archive inversée demande **l'Horloge à rebours** (re6). | Elle force à comprendre Reflux avant d'y lire l'accord. |
+| **C-4** | Environ **120 lieux « d'ambiance »** : leur savoir n'est requis nulle part (récit, personnages, raccourcis). | Ce sont la profondeur et la récompense de l'exploration, sans allonger la partie obligatoire. |
+
+## Questions encore ouvertes
+
+> Chaque question a une **réponse recommandée (R)**. Sans retour, c'est elle qui s'appliquera.
 
 | # | Question | Réponse recommandée |
 |---|---|---|
-| **Q-M0-01** | Les noms (Veilleuse, Vanniers, Tisserands, la Nasse, Osier…) conviennent-ils ? | **R :** oui. L'univers est tissé autour de la vannerie et du tissage, et cette cohérence porte le mystère. |
-| **Q-M0-02** | Le joueur est-il genré ? | **R :** non. On écrit « vous » dans les textes, et l'on n'emploie ni pronom ni nom propre. |
-| **Q-M0-03** | Les deux fins (Semer / Dénouer), doux-amères et sans « bonne » fin, conviennent-elles ? | **R :** oui, avec une **3e fin cachée** à décider plus tard (par exemple Semer *après* avoir appris le nom de chaque Vannier, ce qui les fait renaître aussi). À noter seulement. |
-| **Q-M0-04** | Durée de la boucle : 22 min ? | **R :** 22 min, comme le prompt, et réglable dans `VALEURS.md` (le preset `GAME_SPEED` « Contemplatif » l'allonge de fait). |
-| **Q-M0-05** | La lune Navette suit une trajectoire **scriptée** (en huit), hors de la physique de Verlet. Est-ce acceptable ? | **R :** oui. C'est l'unique exception, racontée dans le lore (lune guidée par un fil), et le joueur la ressentira comme un mystère et non comme un bug. |
-| **Q-M0-06** | La mort fait-elle perdre du savoir ? | **R :** non. Toute mort (cristal, inspiration de Soufflet, chute d'anneau, O₂) termine la boucle et l'on se réveille, journal intact. |
-| **Q-M0-07** | Que fait-on des PNJ en vie au village pendant les boucles ? | **R :** ils rejouent la même matinée. Leurs dialogues évoluent **selon le journal du joueur** (texte pré-généré par variante), et non selon le numéro de boucle. |
-| **Q-M0-08** | Échelle du système : temps de trajet visé entre deux planètes voisines ? | **R :** **60 à 120 s** de vol (au preset Exploration). Vingt-deux minutes permettent ainsi deux ou trois destinations par boucle. Calibrage au banc en M2. |
-| **Q-M0-09** | Faut-il un tutoriel explicite ? | **R :** non. Osier (brises porteuses) et Bobine (gravité filaire) **sont** le tutoriel, avec des conseils de Jonc et des indices de Clisse. |
-| **Q-M0-10** | Nombre de lieux : 26, c'est trop ou c'est assez ? | **R :** 26 pour la version complète. **La tranche verticale de M5** (premier contenu jouable) se limite à Osier, Bobine, Diapason et la Graine (8 lieux), ce qui permet de valider la boucle de bout en bout avant d'étendre. |
+| **Q-M0-01** | Les noms (Veilleuse, Vanniers, Tisserands, la Nasse, Osier…) conviennent-ils ? | **R :** oui. L'univers est tissé autour de la vannerie et du tissage. |
+| **Q-M0-02** | Le joueur est-il genré ? | **R :** non. On écrit « vous » dans les textes, sans pronom ni nom propre. |
+| **Q-M0-03** | Les corps **cinématiques** (hors physique de Verlet) : Navette (en huit), Bulle (flotte dans Soufflet), Ombrelle et Balise (stations fixes), Dérive (attachée à la Carène). Est-ce acceptable ? | **R :** oui. Chaque exception est racontée par le lore (fil de guidage, ballon, ancrage tisserand). |
+| **Q-M0-04** | La mort fait-elle perdre du savoir ? | **R :** non. Toute mort termine la boucle et l'on se réveille, journal intact. |
+| **Q-M0-05** | Les PNJ pendant les boucles ? | **R :** ils rejouent la même matinée, mais leurs dialogues évoluent **selon le journal** du joueur (variantes pré-générées). |
+| **Q-M0-06** | Temps de trajet visé ? | **R :** 60 à 120 s en vol libre entre planètes voisines ; **environ 30 s par fil** une fois le voyage par fil appris. Calibrage en M2. |
+| **Q-M0-07** | Tutoriel explicite ? | **R :** non. L'arc de l'Envol (brises porteuses, Fanal, Bobine) **est** le tutoriel. |
+| **Q-M0-08** | Tranche verticale (premier contenu jouable, en M5) ? | **R :** les arcs **Envol + Chant** et une **Graine simplifiée** (un seul accord), soit environ 58 lieux. Elle valide la boucle de bout en bout avant d'étendre. |
+| **Q-M0-09** | Ordre de génération des textes en M5 ? | **R :** d'abord les 43 lieux critiques, puis les lieux qui révèlent un savoir requis, puis l'ambiance. |
+| **Q-M0-10** | Comment apparaît la fin Transmettre ? | **R :** au Métier, une 3e option n'apparaît **que** si l'on connaît V-TRANSMETTRE. Elle n'est jamais annoncée avant. |
 
 ## Après validation
 
-- M0 passe à « validé » dans `ETAT-DU-PROJET.md`.
-- On démarre **M1** (squelette, CI, Babylon.js, système orbital de Verlet). Cela
-  suppose que le jeton `gh` ait le droit `workflow` pour pousser `.github/workflows/`
-  (commande : `gh auth refresh -s workflow`).
+- M0 passe à « validé » dans `ETAT-DU-PROJET.md`, puis on fusionne la PR.
+- On démarre **M1** (squelette, CI, Babylon.js, système orbital de Verlet). Il faut d'abord
+  `gh auth refresh -s workflow` pour pouvoir pousser `.github/workflows/`.
