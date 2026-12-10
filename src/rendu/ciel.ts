@@ -127,7 +127,11 @@ export interface EtatCiel {
 /** Couleur de la Veilleuse selon l'avancement de la boucle (0 → 1) : elle rougit en enflant. */
 export function couleurVeilleuse(avancement: number): Color3 {
   const u = Math.min(1, Math.max(0, avancement)) ** 2;
-  return Color3.Lerp(Color3.FromHexString(CIEL.veilleuseDebut), Color3.FromHexString(CIEL.veilleuseFin), u);
+  return Color3.Lerp(
+    Color3.FromHexString(CIEL.veilleuseDebut),
+    Color3.FromHexString(CIEL.veilleuseFin),
+    u,
+  );
 }
 
 /** Facteur « jour » (0 nuit, 1 plein jour) selon la hauteur du soleil, comme le shader. */

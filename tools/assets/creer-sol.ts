@@ -60,4 +60,6 @@ const ktx = await encodeToKTX2(new Uint8Array(png), {
 const sortie = join(racine, 'public', 'assets', 'sol', 'sol_details.ktx2');
 mkdirSync(dirname(sortie), { recursive: true });
 writeFileSync(sortie, ktx);
-console.log(`${sortie} : ${(ktx.length / 1024).toFixed(0)} Ko (${PX}², 4 couches, UASTC + mipmaps)`);
+console.log(
+  `${sortie} : ${(ktx.length / 1024).toFixed(0)} Ko (${PX}², 4 couches, UASTC + mipmaps)`,
+);

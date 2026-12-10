@@ -14,7 +14,7 @@ import { SOL } from '../../config/valeurs';
  * l'altitude et d'un bruit lent ; deux échelles pour casser la répétition ; fondu avec la distance.
  * Coordonnées dans le **repère du corps** (pas de glissement quand la caméra bouge), fournies par
  * l'attribut de sommet `solLocal` (xyz : position dans le corps, w : altitude), écrit par
- * `attributSol`. Aucun uniforme par maillage : en WebGPU, ils n'atteignent pas ce shader partagé.
+ * `attributSol` (src/monde/forme/tuileAtelier.ts). Aucun uniforme par maillage : en WebGPU, ils n'atteignent pas ce shader partagé.
  */
 
 let detailsPartages: { scene: Scene; tex: Texture } | null = null;
@@ -166,24 +166,4 @@ export class PluginSol extends MaterialPluginBase {
     }
     return null;
   }
-}
-
-/** Attribut `solLocal` d'une tuile : position dans le repère du corps et altitude (m). */
-export function attributSol(
-  positions: Float32Array,
-  centre: { x: number; y: number; z: number },
-  rayon: number,
-): Float32Array {
-  const n = positions.length / 3;
-  const out = new Float32Array(n * 4);
-  for (let i = 0; i < n; i++) {
-    const x = positions[i * 3]! + centre.x;
-    const y = positions[i * 3 + 1]! + centre.y;
-    const z = positions[i * 3 + 2]! + centre.z;
-    out[i * 4] = x;
-    out[i * 4 + 1] = y;
-    out[i * 4 + 2] = z;
-    out[i * 4 + 3] = Math.hypot(x, y, z) - rayon;
-  }
-  return out;
 }

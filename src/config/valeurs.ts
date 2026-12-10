@@ -218,6 +218,8 @@ export const ATMOSPHERES: Record<string, Atmosphere> = {
 
 // [relief] — EVO-05 : formes procédurales.
 export const RELIEF = {
+  /** Tuiles demandées aux Web Workers et pas encore revenues, au plus (EVO-06 S1). */
+  tuilesEnVolMax: 16,
   /** Segments par côté de tuile (sommets = segments + 1). */
   segmentsTuile: 24,
   /** Erreur géométrique projetée tolérée (px) avant de subdiviser. */

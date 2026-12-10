@@ -43,6 +43,8 @@ import { PreReglages } from '../config/preReglages';
 import { LumiereProche } from '../rendu/lumiere';
 import { PostTraitement } from '../rendu/post';
 import { VegetationProche } from '../rendu/vegetation';
+import { AtelierTuiles } from '../rendu/atelierTuiles';
+import { VueCorps } from '../rendu/vueCorps';
 import { Ciel, couleurVeilleuse } from '../rendu/ciel';
 
 type Mode = 'vaisseau' | 'combinaison';
@@ -130,6 +132,7 @@ export class Jeu {
     this.camera.inputs.clear();
     scene.setRenderingAutoClearDepthStencil(1, true, true, false);
 
+    VueCorps.atelier ??= AtelierTuiles.creer(univers);
     this.vue = new VueSysteme(scene, this.monde, this.lieux, mobile);
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
