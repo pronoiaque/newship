@@ -1,0 +1,10 @@
+{
+  "vues": 8,
+  "pas_degres": 45,
+  "atlas": [4, 2],
+  "tuile_px": [512, 1024],
+  "cadre_m": [29.700000000000003, 59.400000000000006],
+  "centre_y_m": 27.5,
+  "ordre": "tuile i (ligne = i//4, colonne = i%4, origine en haut à gauche) : caméra orthographique horizontale placée à i*45° autour de l'axe +Y glTF, i=0 sur l'axe +Z glTF (face de la porte), sens trigonométrique vu de dessus",
+  "fond": "transparent (alpha)"
+}

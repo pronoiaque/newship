@@ -1,0 +1,221 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "vannier_base",
+      "chemin": "public/assets/personnages/vannier/vannier_base.glb",
+      "source": "Quaternius — Universal Base Characters [Standard]",
+      "url": "https://quaternius.itch.io/universal-base-characters",
+      "auteur": "Quaternius",
+      "licence": "CC0-1.0",
+      "autresSources": [
+        {
+          "source": "Poly Haven — bark_willow (1k)",
+          "url": "https://polyhaven.com/a/bark_willow",
+          "auteur": "Dimitrios Savva (photo), Dario Barresi (traitement)",
+          "licence": "CC0-1.0"
+        },
+        {
+          "source": "Création originale (pcob, Blender 4.2 + scripts tools/blender/s0)",
+          "url": "https://github.com/pronoiaque/newship",
+          "auteur": "NewShip (pcob)",
+          "licence": "CC0-1.0"
+        }
+      ],
+      "modifications": "Corps Superhero_Male re-proportionné en Vannier (1,2 m, tête ~1/4, jambes courtes, 3 doigts : annulaire et auriculaire repliés), visage lissé, yeux et paupières recréés (iris ambré à pupille horizontale, texture originale), peau écorce (bark_willow désaturé + normal map, teinte et lichen en COLOR_0), décimation, 8 morph targets. Ossature UAL inchangée (65 os).",
+      "budget": {
+        "categorie": "personnage complet",
+        "triangles": {
+          "LOD0": 9356
+        },
+        "materiaux": 2,
+        "textures": ["vannier_peau_albedo 1024", "vannier_peau_normal 1024", "vannier_oeil 512"]
+      }
+    },
+    {
+      "id": "vannier_coiffe_capuche",
+      "chemin": "public/assets/personnages/vannier/vannier_coiffe_capuche.glb",
+      "source": "Création originale (pcob, Blender 4.2 + scripts tools/blender/s0)",
+      "url": "https://github.com/pronoiaque/newship",
+      "auteur": "NewShip (pcob)",
+      "licence": "CC0-1.0",
+      "autresSources": [],
+      "modifications": "Capuche tressée (Geometry Nodes appliqué), skinnée sur Head, ossature UAL.",
+      "budget": {
+        "categorie": "costume",
+        "triangles": {
+          "LOD0": 1816
+        },
+        "materiaux": 1
+      }
+    },
+    {
+      "id": "vannier_acc_sacoche",
+      "chemin": "public/assets/personnages/vannier/vannier_acc_sacoche.glb",
+      "source": "Création originale (pcob, Blender 4.2 + scripts tools/blender/s0)",
+      "url": "https://github.com/pronoiaque/newship",
+      "auteur": "NewShip (pcob)",
+      "licence": "CC0-1.0",
+      "autresSources": [],
+      "modifications": "Sacoche tressée et ceinture, skinnées sur pelvis, ossature UAL.",
+      "budget": {
+        "categorie": "costume",
+        "triangles": {
+          "LOD0": 432
+        },
+        "materiaux": 1
+      }
+    },
+    {
+      "id": "vannier_anims",
+      "chemin": "public/assets/personnages/vannier/vannier_anims.glb",
+      "source": "Quaternius — Universal Animation Library [Standard] (miroir OpenGameArt)",
+      "url": "https://opengameart.org/content/universal-animation-library",
+      "auteur": "Quaternius",
+      "licence": "CC0-1.0",
+      "autresSources": [
+        {
+          "source": "Quaternius — Universal Animation Library 2 [Standard] (miroir OpenGameArt)",
+          "url": "https://opengameart.org/content/universal-animation-library-2",
+          "auteur": "Quaternius",
+          "licence": "CC0-1.0"
+        },
+        {
+          "source": "Création originale (pcob, Blender 4.2 + scripts tools/blender/s0)",
+          "url": "https://github.com/pronoiaque/newship",
+          "auteur": "NewShip (pcob)",
+          "licence": "CC0-1.0"
+        }
+      ],
+      "modifications": "Clips retargetés sur l'ossature du Vannier (rotations en espace monde, translation du bassin x0,655) : marche (Walk_Loop), course (Jog_Fwd_Loop), attente (Idle_Loop), parole (Idle_Talking_Loop), accroupi (Crouch_Idle_Loop), designer (Interact) de UAL1 ; appeler (Idle_Rail_Call) de UAL2 ; saluer = Idle_Loop + bras droit keyé par pcob (création originale).",
+      "budget": {
+        "categorie": "animations",
+        "clips": 8,
+        "os": 65
+      }
+    },
+    {
+      "id": "claie_maison_panier_a",
+      "chemin": "public/assets/claie/claie_maison_panier_a.glb",
+      "source": "Création originale (pcob, Blender 4.2 + scripts tools/blender/s0)",
+      "url": "https://github.com/pronoiaque/newship",
+      "auteur": "NewShip (pcob)",
+      "licence": "CC0-1.0",
+      "autresSources": [],
+      "modifications": "Maison-panier sur pilotis, modélisée par script ; tressage par Geometry Nodes (appliqué) + texture de vannerie générée.",
+      "budget": {
+        "categorie": "maison",
+        "triangles": {
+          "LOD0": 6426,
+          "LOD1": 2570,
+          "LOD2": 770
+        },
+        "materiaux": 2,
+        "textures": ["claie_osier_tresse 1024", "claie_osier_tresse_normal 1024"]
+      }
+    },
+    {
+      "id": "osier_saule_geant_a",
+      "chemin": "public/assets/osier/osier_saule_geant_a.glb",
+      "source": "ez-tree 1.1.0 (@dgreenheck/ez-tree), géométrie seulement",
+      "url": "https://github.com/dgreenheck/ez-tree",
+      "auteur": "Daniel Greenheck",
+      "licence": "MIT",
+      "autresSources": [
+        {
+          "source": "Poly Haven — bark_willow (1k)",
+          "url": "https://polyhaven.com/a/bark_willow",
+          "auteur": "Dimitrios Savva (photo), Dario Barresi (traitement)",
+          "licence": "CC0-1.0"
+        },
+        {
+          "source": "Création originale (pcob, Blender 4.2 + scripts tools/blender/s0)",
+          "url": "https://github.com/pronoiaque/newship",
+          "auteur": "NewShip (pcob)",
+          "licence": "CC0-1.0"
+        }
+      ],
+      "modifications": "Géométrie des branches générée par ez-tree (paramètres pleureurs dans tools/blender/s0/ez-tree/saule_params.json), mise à 55 m ; feuilles d'ez-tree remplacées par des rideaux de rameaux (texture originale) ; écorce bark_willow ; gaine d'ascenseur, couloir, nacelle tressée ; LOD par décimation.",
+      "budget": {
+        "categorie": "saule géant",
+        "triangles": {
+          "LOD0": 29622,
+          "LOD1": 11848,
+          "LOD2": 3554
+        },
+        "materiaux": 2,
+        "textures": ["saule_ecorce 1024", "saule_ecorce_normal 1024", "saule_rameau 512x1024"]
+      }
+    },
+    {
+      "id": "osier_saule_geant_a_imposteur",
+      "chemin": "public/assets/osier/osier_saule_geant_a_imposteur.png",
+      "source": "Création originale (pcob, Blender 4.2 + scripts tools/blender/s0)",
+      "url": "https://github.com/pronoiaque/newship",
+      "auteur": "NewShip (pcob)",
+      "licence": "CC0-1.0",
+      "autresSources": [
+        {
+          "source": "ez-tree 1.1.0 (@dgreenheck/ez-tree), géométrie seulement",
+          "url": "https://github.com/dgreenheck/ez-tree",
+          "auteur": "Daniel Greenheck",
+          "licence": "MIT"
+        },
+        {
+          "source": "Poly Haven — bark_willow (1k)",
+          "url": "https://polyhaven.com/a/bark_willow",
+          "auteur": "Dimitrios Savva (photo), Dario Barresi (traitement)",
+          "licence": "CC0-1.0"
+        }
+      ],
+      "modifications": "Atlas 4x2 de 8 vues orthographiques (512x1024) du LOD0, fond transparent ; métadonnées dans le .json voisin.",
+      "budget": {
+        "categorie": "imposteur",
+        "textures": ["2048x2048 RGBA"]
+      }
+    },
+    {
+      "id": "osier_saule_geant_a_imposteur_meta",
+      "chemin": "public/assets/osier/osier_saule_geant_a_imposteur.json",
+      "source": "Création originale (pcob, Blender 4.2 + scripts tools/blender/s0)",
+      "url": "https://github.com/pronoiaque/newship",
+      "auteur": "NewShip (pcob)",
+      "licence": "CC0-1.0",
+      "autresSources": [],
+      "modifications": "Métadonnées de l’imposteur.",
+      "budget": {
+        "categorie": "données"
+      }
+    },
+    {
+      "id": "temoin_caisse",
+      "chemin": "public/assets/temoin/temoin_caisse.glb",
+      "source": "Kenney — Survival Kit 2.0, Models/GLB format/box.glb (miroir OpenGameArt)",
+      "url": "https://opengameart.org/content/survival-kit",
+      "auteur": "Kenney (www.kenney.nl)",
+      "licence": "CC0-1.0",
+      "autresSources": [],
+      "modifications": "Aucune (fichier tel quel ; renommé box.glb -> temoin_caisse.glb).",
+      "budget": {
+        "categorie": "prop",
+        "triangles": {
+          "LOD0": 124
+        },
+        "materiaux": 1
+      }
+    },
+    {
+      "id": "temoin_caisse_colormap",
+      "chemin": "public/assets/temoin/Textures/colormap.png",
+      "source": "Kenney — Survival Kit 2.0, Models/GLB format/Textures/colormap.png",
+      "url": "https://opengameart.org/content/survival-kit",
+      "auteur": "Kenney (www.kenney.nl)",
+      "licence": "CC0-1.0",
+      "autresSources": [],
+      "modifications": "Aucune (texture externe référencée par temoin_caisse.glb, même chemin relatif).",
+      "budget": {
+        "categorie": "texture"
+      }
+    }
+  ]
+}
