@@ -336,6 +336,16 @@ export const CIEL = {
   veilleuseFin: '#ff8a50',
 } as const;
 
+/** Sol triplanaire (EVO-06 S1) : détail des quatre matières sur la couleur du monde. */
+export const SOL = {
+  /** Taille d'une répétition de la texture de détail, au plus près (m). */
+  echelle_m: 2.5,
+  /** Au-delà, le détail s'efface (fondu de 60 % à 100 % de cette distance). */
+  distanceFondu_m: 260,
+  /** Force du détail (0 : couleur du monde seule). */
+  intensite: 0.65,
+} as const;
+
 /** Étalonnage par monde (courbes de couleur globales) ; `espace` hors de tout corps. */
 export const ETALONNAGE: Record<
   string,

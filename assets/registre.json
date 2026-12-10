@@ -92,6 +92,18 @@
       "licence": "MIT",
       "modifications": "aucune (rendu) : vues orthographiques tous les 45°, fond transparent",
       "produitPar": "pcob"
+    },
+    {
+      "id": "sol_details",
+      "chemin": "sol/sol_details.ktx2",
+      "categorie": "texture",
+      "titre": "Détail du sol, 4 matières en canaux (herbe, argile, roche, mousse)",
+      "source": "Poly Haven : Sparse Grass (Amal Kumar), Brown Mud Leaves 01 (Rob Tuytel), Rock Face (Greg Zaal, Dario Barresi), Forest Floor (eye-candy.xyz)",
+      "url": "https://polyhaven.com/textures",
+      "auteur": "Amal Kumar ; Rob Tuytel ; Greg Zaal, Dario Barresi ; eye-candy.xyz",
+      "licence": "CC0-1.0",
+      "modifications": "diffuse 1k en niveaux de gris normalisés (moyenne 0,5), une matière par canal RGBA, KTX2 UASTC + mipmaps (tools/assets/creer-sol.ts)",
+      "produitPar": "actob"
     }
   ]
 }

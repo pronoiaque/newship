@@ -6,6 +6,7 @@
 | Asset | Auteur | Source | Licence | Modifications |
 |---|---|---|---|---|
 | Caisse-panier témoin de la chaîne d'assets | NewShip (généré) | NewShip, tools/assets/creer-temoin.ts | CC0-1.0 | aucune (généré : motif d'osier, meshopt, KTX2 ETC1S) |
+| Détail du sol, 4 matières en canaux (herbe, argile, roche, mousse) | Amal Kumar ; Rob Tuytel ; Greg Zaal, Dario Barresi ; eye-candy.xyz | [Poly Haven : Sparse Grass (Amal Kumar), Brown Mud Leaves 01 (Rob Tuytel), Rock Face (Greg Zaal, Dario Barresi), Forest Floor (eye-candy.xyz)](https://polyhaven.com/textures) | CC0-1.0 | diffuse 1k en niveaux de gris normalisés (moyenne 0,5), une matière par canal RGBA, KTX2 UASTC + mipmaps (tools/assets/creer-sol.ts) |
 | Maison-panier sur pilotis, variante a | NewShip (pcob) | création originale pcob (tools/blender/s0/maison_build.py) | CC0-1.0 | aucune (création) : tressage Geometry Nodes appliqué, texture de vannerie générée, LOD0/1/2, COL_*, ANC_* |
 | Vannier, 8 clips (marche, course, attente, parole, accroupi, saluer, appeler, designer) | Quaternius | [Quaternius, Universal Animation Library 1 et 2 [Standard] (miroirs OpenGameArt) ; clip saluer : pcob](https://opengameart.org/content/universal-animation-library) | CC0-1.0 | retargetés sur l'ossature du Vannier (rotations en espace monde, translation du bassin × 0,525) ; saluer = Idle_Loop + bras droit keyé par pcob |
 | Vannier, capuche tressée (skinnée sur Head) | NewShip (pcob) | création originale pcob (tools/blender/s0) | CC0-1.0 | aucune (création) : tressage Geometry Nodes appliqué |

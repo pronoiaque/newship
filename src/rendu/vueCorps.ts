@@ -17,6 +17,7 @@ import {
 import { type Vec3, dot, length, normalize, scale, sub } from '../physics/vec3';
 import type { Quat } from '../physics/quat';
 import { versMesh } from './maillageBabylon';
+import { PluginSol, attributSol } from './materiaux/sol';
 
 const cle = (k: CleTuile): string => `${k.face}/${k.niveau}/${k.ix}/${k.iy}`;
 
@@ -57,6 +58,8 @@ export class VueCorps {
     this.materiau.specularColor = Color3.Black();
     this.materiau.diffuseColor = Color3.White();
     if (forme.emission) this.materiau.emissiveColor = new Color3(...forme.emission);
+    // Écorce : sol triplanaire à quatre matières (EVO-06 S1).
+    if (forme.type === 'ecorce') new PluginSol(this.materiau);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(
         `imp-${forme.id}`,
@@ -181,6 +184,7 @@ export class VueCorps {
     const t0 = performance.now();
     const m = construireTuile(this.forme, k, RELIEF.segmentsTuile, t);
     const mesh = versMesh(`tuile-${this.forme.id}-${cle(k)}`, m, this.scene);
+    mesh.setVerticesData('solLocal', attributSol(m.positions, m.centre, this.forme.rayon), false, 4);
     mesh.material = this.materiau;
     mesh.parent = this.racine;
     this.tuiles.set(cle(k), { mesh, vu: this.horloge });
