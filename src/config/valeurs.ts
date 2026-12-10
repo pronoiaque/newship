@@ -324,6 +324,18 @@ export const RENDU = {
   ssaoDistance: 120,
 } as const;
 
+/** Ciel vu de l'intérieur d'une atmosphère (EVO-06 S1). */
+export const CIEL = {
+  rayonDome: 3000,
+  intensite: 1.4,
+  /** Demi-angle minimal du disque de la Veilleuse (rad), pour qu'il reste visible. */
+  demiAngleMin: 0.012,
+  ambiantNuit: 0.1,
+  ambiantJour: 0.55,
+  veilleuseDebut: '#fff0d8',
+  veilleuseFin: '#ff8a50',
+} as const;
+
 /** Étalonnage par monde (courbes de couleur globales) ; `espace` hors de tout corps. */
 export const ETALONNAGE: Record<
   string,

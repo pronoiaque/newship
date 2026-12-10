@@ -42,6 +42,7 @@ import { ATMOSPHERES } from '../config/valeurs';
 import { PreReglages } from '../config/preReglages';
 import { LumiereProche } from '../rendu/lumiere';
 import { PostTraitement } from '../rendu/post';
+import { Ciel, couleurVeilleuse } from '../rendu/ciel';
 
 type Mode = 'vaisseau' | 'combinaison';
 
@@ -76,6 +77,7 @@ export class Jeu {
   private readonly cockpit: Cockpit;
   private readonly lumiereProche: LumiereProche;
   private readonly post: PostTraitement;
+  private readonly ciel: Ciel;
   readonly ui: Interface;
   private readonly carte: Carte;
   private readonly journal: Journal;
@@ -129,6 +131,7 @@ export class Jeu {
     this.vue = new VueSysteme(scene, this.monde, this.lieux, mobile);
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
+    this.ciel = new Ciel(scene, this.vue.ambiant);
     this.cockpit = new Cockpit(scene, this.camera);
     this.ui = new Interface(uiRacine);
     this.carte = new Carte(uiRacine, this.monde);
@@ -585,6 +588,24 @@ export class Jeu {
       [this.vue.vaisseau],
     );
     this.post.etalonner(proche);
+    // Ciel (EVO-06 S1) : dôme de diffusion dans l'atmosphère, couleur de la Veilleuse qui rougit.
+    const pCorps = m.rails.position(corpsCourant, t);
+    const pEtoile = m.rails.position('veilleuse', t);
+    const versEtoile = sub(pEtoile, oeil);
+    const dEtoile = length(versEtoile);
+    const atm = ATMOSPHERES[corpsCourant];
+    const epaisseur = (atm?.epaisseurR ?? 0) * rayonCourant;
+    const couleur = couleurVeilleuse(t / this.horloge.duree);
+    this.vue.lumiere.diffuse = couleur;
+    this.lumiereProche.soleil.diffuse = couleur;
+    this.ciel.mettreAJour({
+      haut: normalize(sub(oeil, pCorps)),
+      soleil: scale(versEtoile, 1 / dEtoile),
+      demiAngle: Math.atan(m.rails.rayon('veilleuse', t) / dEtoile),
+      couleurAtm: atm?.couleur ?? null,
+      densite: atm ? Math.min(1, Math.max(0, 1 - alt / epaisseur)) : 0,
+      couleurSoleil: couleur,
+    });
     this.interfaceFrame(oeil, q);
   }
 
