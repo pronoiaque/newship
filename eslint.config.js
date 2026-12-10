@@ -8,6 +8,7 @@ export default tseslint.config(
       'dist/',
       'node_modules/',
       'coverage/',
+      'public/decodeurs/',
       'playwright-report/',
       'test-results/',
       'tools/m0/',

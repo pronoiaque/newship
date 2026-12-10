@@ -1,0 +1,240 @@
+import type { Scene } from '@babylonjs/core/scene';
+import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine';
+import type { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation';
+import { Quaternion } from '@babylonjs/core/Maths/math.vector';
+import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+import { BANC } from '../config/valeurs';
+import type { PreReglages } from '../config/preReglages';
+import type { Jeu } from '../jeu/jeu';
+import { add, cross, normalize, scale } from '../physics/vec3';
+import { qAxeAngle, qEntre, qRot } from '../physics/quat';
+import { chargerAsset } from '../rendu/assets/chargeur';
+import { moyenneMax, type StatsFrames, statsFrames } from './statistiques';
+
+export interface ContexteBanc {
+  scene: Scene;
+  engine: AbstractEngine;
+  jeu: Jeu;
+  instrumentation: SceneInstrumentation;
+  rendu: string;
+  preReglages: PreReglages;
+  ui: HTMLElement;
+}
+
+export interface ResultatSegment extends StatsFrames {
+  nom: string;
+  drawCallsMoyen: number;
+  drawCallsMax: number;
+  trianglesMoyen: number;
+  trianglesMax: number;
+}
+
+export interface ResultatBanc {
+  scene: string;
+  date: string;
+  navigateur: string;
+  rendu: string;
+  gpu: string;
+  preReglage: string;
+  resolution: string;
+  scalingFinal: number;
+  ipsCible: number;
+  atteint: boolean;
+  segments: ResultatSegment[];
+}
+
+export interface EtatBanc {
+  phase: 'echauffement' | 'mesure' | 'fini' | 'erreur';
+  segment?: string;
+  resultat?: ResultatBanc;
+  erreur?: string;
+}
+
+interface Segment {
+  nom: string;
+  duree_s: number;
+  /** Appelé à chaque image ; u ∈ [0, 1] avance sur la durée du segment. */
+  animer?: (dt: number, u: number) => void;
+}
+
+/** Scènes de banc reconnues par `?banc=`. */
+export const SCENES_BANC = ['claie', 'temoin', 'orbite'] as const;
+
+/**
+ * Banc de performance (EVO-06 S0) : trajet de caméra fixe et reproductible, mesure des temps de
+ * frame (moyenne, p50, p95, p99), des draw calls et des triangles actifs. Le résultat s'affiche
+ * dans un panneau copiable (pour le S25 Ultra) et s'expose à `window.__newship.banc()`
+ * (pour `tools/banc/lancer.ts` sur pcob).
+ */
+export class Banc {
+  etat: EtatBanc = { phase: 'echauffement' };
+  private segments: Segment[];
+  private index = -1;
+  private ecoule = 0;
+  private durees: number[] = [];
+  private drawCalls: number[] = [];
+  private triangles: number[] = [];
+  private readonly resultats: ResultatSegment[] = [];
+
+  constructor(
+    readonly nom: string,
+    private readonly ctx: ContexteBanc,
+  ) {
+    this.segments = this.definirSegments(nom);
+    if (nom === 'orbite') {
+      const j = ctx.jeu.joueur;
+      const p = normalize(j.etat.p);
+      ctx.jeu.allerA(
+        'osier',
+        (Math.asin(p.y) * 180) / Math.PI,
+        (Math.atan2(p.x, p.z) * 180) / Math.PI,
+        2500,
+        true,
+      );
+    }
+    if (nom === 'temoin') void this.poserTemoins();
+    ctx.scene.onAfterRenderObservable.add(() => this.tick());
+  }
+
+  private definirSegments(nom: string): Segment[] {
+    const j = this.ctx.jeu.joueur;
+    const tour =
+      (site: number) =>
+      (dt: number): void => {
+        j.site = site;
+        j.cap = normalize(qRot(qAxeAngle(j.haut, (2 * Math.PI * dt) / BANC.tourHorizon_s), j.cap));
+      };
+    switch (nom) {
+      case 'claie':
+      case 'temoin':
+        return [
+          { nom: 'tour-horizon', duree_s: BANC.tourHorizon_s, animer: tour(0) },
+          { nom: 'tour-ciel', duree_s: BANC.tourHorizon_s, animer: tour(0.6) },
+        ];
+      case 'orbite':
+        return [{ nom: 'orbite-2500m', duree_s: BANC.segment_s }];
+      default:
+        this.etat = {
+          phase: 'erreur',
+          erreur: `scène de banc inconnue : « ${nom} » (connues : ${SCENES_BANC.join(', ')})`,
+        };
+        return [];
+    }
+  }
+
+  /** 25 caisses témoins (asset glb + KTX2) en grille devant le joueur, posées sur la forme. */
+  private async poserTemoins(): Promise<void> {
+    try {
+      const { jeu, scene } = this.ctx;
+      const c = await chargerAsset(scene, 'temoin/temoin_caisse.glb');
+      const j = jeu.joueur;
+      const racine = jeu.vue.corps.get(j.etat.corps)?.racine;
+      const droite = normalize(cross(j.haut, j.cap));
+      for (let a = 0; a < 5; a++) {
+        for (let b = 0; b < 5; b++) {
+          const cible = add(j.etat.p, add(scale(j.cap, 4 + a * 2.5), scale(droite, (b - 2) * 2.5)));
+          const dir = normalize(cible);
+          const p = jeu.monde.formes.poser(j.etat.corps, dir, 0);
+          const q = qEntre({ x: 0, y: 1, z: 0 }, dir);
+          const inst = c.instantiateModelsToScene((n) => `${n}_banc_${a}_${b}`);
+          for (const n of inst.rootNodes) {
+            if (!(n instanceof TransformNode)) continue;
+            const r = n;
+            if (racine) r.parent = racine;
+            r.position.set(p.x, p.y, p.z);
+            r.rotationQuaternion = new Quaternion(q.x, q.y, q.z, q.w);
+          }
+        }
+      }
+    } catch (e) {
+      this.etat = { phase: 'erreur', erreur: `témoin introuvable ou illisible : ${String(e)}` };
+    }
+  }
+
+  private tick(): void {
+    if (this.etat.phase === 'fini' || this.etat.phase === 'erreur') return;
+    const dt = this.ctx.engine.getDeltaTime();
+    this.ecoule += dt / 1000;
+    if (this.index < 0) {
+      if (this.ecoule >= BANC.echauffement_s) this.passerAu(0);
+      return;
+    }
+    const seg = this.segments[this.index]!;
+    seg.animer?.(dt / 1000, Math.min(1, this.ecoule / seg.duree_s));
+    this.durees.push(dt);
+    this.drawCalls.push(this.ctx.instrumentation.drawCallsCounter.current);
+    this.triangles.push(Math.round(this.ctx.scene.getActiveIndices() / 3));
+    if (this.ecoule >= seg.duree_s) {
+      const dc = moyenneMax(this.drawCalls);
+      const tr = moyenneMax(this.triangles);
+      this.resultats.push({
+        nom: seg.nom,
+        ...statsFrames(this.durees),
+        drawCallsMoyen: dc.moyenne,
+        drawCallsMax: dc.max,
+        trianglesMoyen: tr.moyenne,
+        trianglesMax: tr.max,
+      });
+      if (this.index + 1 < this.segments.length) this.passerAu(this.index + 1);
+      else this.terminer();
+    }
+  }
+
+  private passerAu(i: number): void {
+    this.index = i;
+    this.ecoule = 0;
+    this.durees = [];
+    this.drawCalls = [];
+    this.triangles = [];
+    this.etat = { phase: 'mesure', segment: this.segments[i]!.nom };
+  }
+
+  private terminer(): void {
+    const { engine, preReglages, rendu } = this.ctx;
+    const info = (
+      engine as unknown as { getGlInfo?: () => { vendor: string; renderer: string } }
+    ).getGlInfo?.();
+    const ipsCible = Math.round(1000 / preReglages.valeurs.budgetMs);
+    const resultat: ResultatBanc = {
+      scene: this.nom,
+      date: new Date().toISOString(),
+      navigateur: navigator.userAgent,
+      rendu,
+      gpu: info ? `${info.vendor} — ${info.renderer}` : 'inconnu',
+      preReglage: preReglages.niveau,
+      resolution: `${engine.getRenderWidth()}×${engine.getRenderHeight()}`,
+      scalingFinal: engine.getHardwareScalingLevel(),
+      ipsCible,
+      // Atteint si la moyenne tient la cible sur chaque segment, et le p95 au moins 80 % de la cible.
+      atteint: this.resultats.every((s) => s.ips >= ipsCible && 1000 / s.p95Ms >= 0.8 * ipsCible),
+      segments: this.resultats,
+    };
+    this.etat = { phase: 'fini', resultat };
+    console.info('[banc]', JSON.stringify(resultat));
+    this.afficher(resultat);
+  }
+
+  private afficher(r: ResultatBanc): void {
+    const el = document.createElement('div');
+    el.className = 'ns-banc';
+    const lignes = r.segments
+      .map(
+        (s) =>
+          `<tr><td>${s.nom}</td><td>${s.ips}</td><td>${s.p95Ms}</td><td>${s.p99Ms}</td><td>${s.drawCallsMoyen} / ${s.drawCallsMax}</td><td>${s.trianglesMoyen.toLocaleString('fr-FR')}</td></tr>`,
+      )
+      .join('');
+    el.innerHTML = `
+      <h2>Banc « ${r.scene} » — ${r.atteint ? 'cible atteinte' : 'cible manquée'}</h2>
+      <p>${r.rendu} · ${r.gpu}<br/>préréglage ${r.preReglage} · ${r.resolution} · scaling ${r.scalingFinal} · cible ${r.ipsCible} i/s</p>
+      <table><tr><th>segment</th><th>i/s</th><th>p95 ms</th><th>p99 ms</th><th>draw calls moy./max</th><th>triangles</th></tr>${lignes}</table>
+      <textarea readonly rows="6"></textarea>
+      <button data-act="copier">Copier le JSON</button>`;
+    const zone = el.querySelector('textarea')!;
+    zone.value = JSON.stringify(r, null, 2);
+    el.querySelector('[data-act="copier"]')?.addEventListener('click', () => {
+      void navigator.clipboard?.writeText(zone.value);
+      zone.select();
+    });
+    this.ctx.ui.appendChild(el);
+  }
+}

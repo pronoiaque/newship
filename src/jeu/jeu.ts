@@ -39,6 +39,7 @@ import { Journal } from '../ui/journal';
 import { Menu, type OptionsJeu } from '../ui/menu';
 import { Audio } from '../audio/audio';
 import { ATMOSPHERES } from '../config/valeurs';
+import { PreReglages } from '../config/preReglages';
 
 type Mode = 'vaisseau' | 'combinaison';
 
@@ -67,7 +68,7 @@ export class Jeu {
   mode: Mode = 'combinaison';
   readonly entrees: Entrees;
   readonly camera: FreeCamera;
-  private readonly vue: VueSysteme;
+  readonly vue: VueSysteme;
   private readonly cockpit: Cockpit;
   readonly ui: Interface;
   private readonly carte: Carte;
@@ -102,6 +103,7 @@ export class Jeu {
     readonly univers: Universe,
     canvas: HTMLCanvasElement,
     uiRacine: HTMLElement,
+    readonly preReglages: PreReglages = new PreReglages(null, false),
   ) {
     this.monde = new Monde(univers);
     this.horloge = new Horloge(univers.boucle.duree_s, univers.boucle.avertissement_s);
@@ -123,7 +125,7 @@ export class Jeu {
     this.ui = new Interface(uiRacine);
     this.carte = new Carte(uiRacine, this.monde);
     this.journal = new Journal(uiRacine, univers, this.savoir, (t) => this.audio.dire(t));
-    this.menu = new Menu(uiRacine, this.entrees, this.ui, this.options, {
+    this.menu = new Menu(uiRacine, this.entrees, this.ui, this.options, this.preReglages, {
       nouvellePartie: () => {
         this.savoir.effacer();
         this.reveil(false);

@@ -46,7 +46,29 @@ re-proportionne-t-elle en Vannier **sans casser le retarget des animations UAL**
 - Une caisse Kenney (CC0) **telle quelle** (`temoin_caisse.glb`), pour tester le chargement,
   le KTX2 et le registre de bout en bout.
 
+
+## Outils prêts dans le dépôt (sprint S0)
+
+- **`tools/blender/newship_export.py`** : dans Blender, `ne.verifier('<catégorie>')` contrôle les
+  conventions (LOD, `COL_*`, `ANC_*`, budgets de `tools/blender/budgets.json`, textures en
+  puissances de 2, pivot au sol), puis `ne.exporter('<chemin>.glb', '<catégorie>')` exporte en
+  refusant les erreurs bloquantes. `ne.gabarits()` ajoute un Vannier de 1,2 m et une porte de 1,5 m
+  pour les captures d'échelle.
+- **Optimisation** (Node, aucun binaire natif) :
+  `npx tsx tools/assets/optimiser.ts assets-sources/<fichier>.glb public/assets/<lot>/<fichier>.glb`
+  applique meshopt et KTX2. Le dossier `assets-sources/` est ignoré par git : on y dépose les exports bruts.
+- **Registre** : ajoute une entrée dans `assets/registre.json`, puis lance
+  `npx tsx tools/assets/credits.ts --ecrire` et `npm run check:assets`. La CI refuse une licence hors
+  liste blanche, un budget dépassé ou un fichier orphelin.
+- **Témoin** : la caisse témoin existe déjà (`public/assets/temoin/temoin_caisse.glb`, générée par
+  `npm run assets:temoin`). Le point 4 ci-dessus est donc **facultatif** ; une caisse Kenney reste
+  bienvenue pour tester un asset externe.
+- **Banc sur pcob** :
+  `npm run build && npx vite preview` puis, dans un autre terminal,
+  `npm run banc -- --scene claie --preset haut --visible` (et `--scene temoin`). Le JSON est écrit
+  dans `docs/bancs/` : committe-le avec la livraison.
+
 ## Mesure sur pcob (avec actob)
 
-Quand actob aura poussé le banc S0, lance sur pcob `npm run banc -- --scene temoin` et remets le JSON
-dans `LIVRAISON-S0.md`.
+Le banc S0 est disponible (voir ci-dessus) : lance-le en `--visible` sur pcob, scènes `claie` et
+`temoin`, et cite les deux JSON dans `LIVRAISON-S0.md`.

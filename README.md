@@ -121,8 +121,11 @@ Le journal se lit comme un graphe : chaque rumeur mène à des faits, et les fai
 ```bash
 npm install
 npm run dev     # 🌌 réveil au Hamac, sur Osier
-npm run ci      # ✅ types, lint, univers, 178 tests, build
+npm run ci      # ✅ types, lint, univers, assets, 220 tests, build
+npm run banc    # 📈 banc de performance (après npm run build && npx vite preview)
 ```
+
+> Les modèles 3D sont en **Git LFS** : `git lfs install` une fois, avant de cloner.
 
 | 🎮 | Commande |
 |---|---|
@@ -130,7 +133,8 @@ npm run ci      # ✅ types, lint, univers, 178 tests, build
 | ⌨️ | **ZQSD** (ou WASD selon le clavier) : marcher / poussée · **Espace / Ctrl** : monter / descendre · **A / E** : roulis · **Maj** : courir / boost |
 | ✋ | **F** : interagir (s'asseoir aux commandes, lire, écouter, tisser) · **T** : lampe · **V** : assistance à l'atterrissage |
 | 🗺️ | **M** : carte et rendez-vous · **J** : journal · **G** : signalscope · **L** : enregistreur · **R** : Peigne |
-| ⚙️ | **Échap** : menu (vitesse, accessibilité, remappage, joystick) · **F3** ou `?debug` : debug |
+| ⚙️ | **Échap** : menu (qualité graphique, vitesse, accessibilité, remappage, joystick) · **F3** ou `?debug` : debug |
+| 📈 | `?preset=bas\|moyen\|haut\|ultra` : qualité graphique · `?banc=claie\|temoin\|orbite` : banc de performance |
 | 🕹️ | Thrustmaster **T.16000M** reconnu tout seul ; manette standard et écran tactile aussi |
 
 ## 🗺️ Feuille de route
@@ -144,6 +148,7 @@ npm run ci      # ✅ types, lint, univers, 178 tests, build
 | ⏳ | **M4** Boucle, supernova, journal | ✅ livré |
 | 📜 | **M5** Contenu narratif et voix | ✅ livré (voix Piper : outil en squelette) |
 | 📱 | **M6** Mobile, audio adaptatif, PWA | ✅ livré |
+| 🏘️ | **EVO-06** Monde vivant (village de la Claie, PNJ, itinéraires) | 🔧 S0 outillage livré |
 
 ## 📚 Documentation
 

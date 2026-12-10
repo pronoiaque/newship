@@ -10,7 +10,7 @@
 
 | Clé | Valeur |
 |---|---|
-| Version | 0.2.0 (jalons M2 à M6 : jeu complet) |
+| Version | 0.3.0 (EVO-06, sprint S0 : outillage) |
 | Univers | `content/universe.json` 0.1.0, échelle ×10, validé le 2026-12-04 |
 
 ## [deps]
@@ -30,9 +30,16 @@ Versions figées exactement (sans `^`), relevées sur npm le 2026-12-04.
 | zod | 4.6.7 | outils et tests uniquement (non embarqué dans le jeu) |
 | tsx | 4.23.15 | |
 | @types/node / globals | 26.6.11 / 17.15.0 | |
+| @babylonjs/loaders | 9.38.1 | **S0** : chargeur glTF (enregistrement dynamique) |
+| @babylonjs/ktx2decoder · babylonjs-ktx2decoder | 9.38.1 | **S0** : transcodeurs KTX2, copiés dans `public/decodeurs/` (aucun CDN) |
+| @gltf-transform/core · extensions · functions | 4.5.1 | **S0** : optimisation et inspection des glb (outils) |
+| meshoptimizer | 1.3.0 | **S0** : compression meshopt (outils) et décodeur servi au jeu |
+| ktx2-encoder | 0.6.0 | **S0** : encodeur Basis en WebAssembly (outils) ; `toktx` exige glibc ≥ 2.34, absent d'actob |
+| sharp | 0.35.6 | **S0** : décodage des images pour l'encodage KTX2 (outils) |
 
 Aucune dépendance ajoutée en M2–M6 : collisions par formes SDF maison (EVO-05), interface en DOM
 et DynamicTexture, audio en Web Audio. Havok reste réservé aux futurs objets libres (EVO-05 §7).
+Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 
 ## Lecture
 
@@ -47,6 +54,11 @@ et DynamicTexture, audio en Web Audio. Havok reste réservé aux futurs objets l
 - **GAME_SPEED_DEFAUT** est un index dans `GAME_SPEED_PRESETS` : 2 = « Normal » ×1 (EVO-04 Q-MOT-03).
 - **Relief** (EVO-05) : une forme SDF par corps, source unique du rendu et des collisions.
   Les clés à majuscules internes (`tolerancePxPC`…) sont listées mais non vérifiées par le test.
+- **Préréglages** (EVO-06 §6) : `haut` = GTX 960 de 2 Go (pcob), `moyen` = S25 Ultra. Les valeurs
+  `bloom` et `ssao` valent 1 (actif) ou 0. Seuls `scaling` et `budgetMs` agissent en S0 ; les
+  autres seront lus par le rendu à partir de S1.
+- **Joueur** : un Vannier de 1,2 m (EVO-06 Q-ART-05), œil à 1,05 m, saut d'environ 1 m.
+
 ## [physics]
 
 | Clé | Valeur |
@@ -241,12 +253,12 @@ et DynamicTexture, audio en Web Audio. Havok reste réservé aux futurs objets l
 
 | Clé | Valeur |
 |---|---|
-| `JOUEUR.rayonCapsule` | 0.35 |
-| `JOUEUR.hauteur` | 1.8 |
-| `JOUEUR.marche` | 6 |
-| `JOUEUR.course` | 10 |
+| `JOUEUR.rayonCapsule` | 0.3 |
+| `JOUEUR.hauteur` | 1.2 |
+| `JOUEUR.marche` | 5 |
+| `JOUEUR.course` | 8.5 |
 | `JOUEUR.froude` | 0.7 |
-| `JOUEUR.saut` | 6 |
+| `JOUEUR.saut` | 4.5 |
 | `JOUEUR.controleAir` | 0.2 |
 | `JOUEUR.penteMarche_deg` | 35 |
 | `JOUEUR.penteGlisse_deg` | 50 |
@@ -326,17 +338,82 @@ et DynamicTexture, audio en Web Audio. Havok reste réservé aux futurs objets l
 
 | Clé | Valeur |
 |---|---|
-| `PERF.scalingPC` | 1.5 |
-| `PERF.scalingMobile` | 2 |
 | `PERF.scalingMax` | 2 |
-| `PERF.budgetPCms` | 16.66666667 |
-| `PERF.budgetMobileMs` | 33.33333333 |
 | `PERF.degradationApres_s` | 3 |
 | `PERF.remonteeApres_s` | 10 |
 | `PERF.remonteeRatio` | 0.75 |
 | `PERF.pasRemontee` | 0.25 |
 | `PERF.lissage` | 0.1 |
 | `PERF.frameIgnoreeMs` | 250 |
+
+## [prereglages]
+
+| Clé | Valeur |
+|---|---|
+| `PREREGLAGES.bas.scaling` | 2 |
+| `PREREGLAGES.bas.budgetMs` | 33.33333333 |
+| `PREREGLAGES.bas.cascades` | 0 |
+| `PREREGLAGES.bas.tailleOmbre` | 1024 |
+| `PREREGLAGES.bas.vegetation` | 0.25 |
+| `PREREGLAGES.bas.squelettesMax` | 4 |
+| `PREREGLAGES.bas.distancePnjComplet` | 10 |
+| `PREREGLAGES.bas.bloom` | 0 |
+| `PREREGLAGES.bas.ssao` | 0 |
+| `PREREGLAGES.moyen.scaling` | 1.5 |
+| `PREREGLAGES.moyen.budgetMs` | 22.22222222 |
+| `PREREGLAGES.moyen.cascades` | 2 |
+| `PREREGLAGES.moyen.tailleOmbre` | 1024 |
+| `PREREGLAGES.moyen.vegetation` | 0.5 |
+| `PREREGLAGES.moyen.squelettesMax` | 8 |
+| `PREREGLAGES.moyen.distancePnjComplet` | 15 |
+| `PREREGLAGES.moyen.bloom` | 1 |
+| `PREREGLAGES.moyen.ssao` | 0 |
+| `PREREGLAGES.haut.scaling` | 1 |
+| `PREREGLAGES.haut.budgetMs` | 16.66666667 |
+| `PREREGLAGES.haut.cascades` | 3 |
+| `PREREGLAGES.haut.tailleOmbre` | 2048 |
+| `PREREGLAGES.haut.vegetation` | 0.8 |
+| `PREREGLAGES.haut.squelettesMax` | 12 |
+| `PREREGLAGES.haut.distancePnjComplet` | 25 |
+| `PREREGLAGES.haut.bloom` | 1 |
+| `PREREGLAGES.haut.ssao` | 0 |
+| `PREREGLAGES.ultra.scaling` | 1 |
+| `PREREGLAGES.ultra.budgetMs` | 16.66666667 |
+| `PREREGLAGES.ultra.cascades` | 3 |
+| `PREREGLAGES.ultra.tailleOmbre` | 2048 |
+| `PREREGLAGES.ultra.vegetation` | 1 |
+| `PREREGLAGES.ultra.squelettesMax` | 16 |
+| `PREREGLAGES.ultra.distancePnjComplet` | 30 |
+| `PREREGLAGES.ultra.bloom` | 1 |
+| `PREREGLAGES.ultra.ssao` | 1 |
+
+## [assets]
+
+| Clé | Valeur |
+|---|---|
+| `ASSETS.triangles.prop` | 1500 |
+| `ASSETS.triangles.maison` | 8000 |
+| `ASSETS.triangles.batiment` | 25000 |
+| `ASSETS.triangles.personnage` | 12000 |
+| `ASSETS.triangles.arbre` | 30000 |
+| `ASSETS.triangles.decor` | 4000 |
+| `ASSETS.texturePx.prop` | 1024 |
+| `ASSETS.texturePx.maison` | 1024 |
+| `ASSETS.texturePx.batiment` | 2048 |
+| `ASSETS.texturePx.personnage` | 1024 |
+| `ASSETS.texturePx.arbre` | 2048 |
+| `ASSETS.texturePx.decor` | 1024 |
+| `ASSETS.texturePx.texture` | 2048 |
+| `ASSETS.materiauxMax` | 2 |
+| `ASSETS.totalMo` | 300 |
+
+## [banc]
+
+| Clé | Valeur |
+|---|---|
+| `BANC.echauffement_s` | 4 |
+| `BANC.segment_s` | 20 |
+| `BANC.tourHorizon_s` | 20 |
 
 ## [origin]
 
@@ -381,3 +458,5 @@ et DynamicTexture, audio en Web Audio. Havok reste réservé aux futurs objets l
 | PATCH-009 | 2026-12-04 | Enroulement des tuiles inversé (main gauche, Babylon) | Le sol proche était éliminé par le culling : on voyait les étoiles sous ses pieds et l'intérieur de l'autre hémisphère. |
 | PATCH-010 | 2026-12-04 | `ORIENTATION_DEG.osier` = −133° | Le réveil au Hamac se faisait en pleine nuit. |
 | PATCH-011 | 2026-12-04 | Pose des lieux intérieurs : pas réduit et repli sur le point le plus proche | Le tracé sautait la coque fine percée de Maille (champ non 1-lipschitzien) ; l'entrée est posée au bord d'une ouverture. |
+| PATCH-012 | 2026-12-10 | Service worker : cache puis revalidation pour les fichiers sans empreinte (modèles, textures, décodeurs) ; cache `newship-v2` | En « cache d'abord » strict, un modèle mis à jour (même nom) n'aurait jamais été rechargé. |
+| PATCH-013 | 2026-12-10 | Scaling de départ et budget de frame tirés du **préréglage** (`PREREGLAGES`) au lieu de `PERF.scalingPC` / `scalingMobile` | EVO-06 : la cible PC est la GTX 960 (Haut, scaling 1) et le S25 Ultra (Moyen, 1,5) ; le joueur peut changer de niveau au menu. |

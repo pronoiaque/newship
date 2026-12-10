@@ -2,7 +2,22 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : M2 à M6 — jeu complet (**livré le 2026-12-04, en attente de validation**)
+## Jalon courant : EVO-06 « monde vivant », sprint S0 — outillage (**livré le 2026-12-10**)
+
+M0 à M6 sont **fusionnés** dans `main` (2026-12-04). EVO-06 est conçue (`docs/MONDE-VIVANT.md`)
+et planifiée (`docs/PLAN-EVO-06.md`). Le sprint S0 apporte :
+
+- la chaîne d'assets : chargeur glTF avec décodeurs KTX2 et meshopt **servis en local** (aucun CDN),
+  `tools/assets/optimiser.ts`, registre `assets/registre.json` et `npm run check:assets` en CI
+  (licences, budgets, orphelins, `CREDITS.md` à jour), Git LFS pour `public/assets/` ;
+- un asset témoin généré (`temoin/temoin_caisse.glb`, 512² KTX2, collision `COL_box_caisse`) ;
+- les préréglages Bas, Moyen, Haut et Ultra : menu « Qualité graphique », `?preset=`, Haut par
+  défaut sur PC (GTX 960), Moyen sur tactile (S25 Ultra) ;
+- le banc de performance : `?banc=claie|temoin|orbite`, panneau copiable, `npm run banc` ;
+- le joueur Vannier de 1,2 m ;
+- les outils Blender de pcob : `tools/blender/newship_export.py` et `budgets.json`.
+
+### Historique des jalons
 
 | Jalon | Statut |
 |---|---|
@@ -58,6 +73,9 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 - `?t=300` : démarre la boucle à 300 s.
 - `?aller=corps,lat,lon,alt[,pied]` : téléporte (à bord, ou à pied avec `pied`).
 - `?rendu=webgl2`, `?scale=1.25`, `?nosw` (sans service worker).
+- `?preset=bas|moyen|haut|ultra` : force le préréglage graphique (sinon choix du menu, puis détection).
+- `?banc=claie|temoin|orbite` : banc de performance (échauffement, deux segments de 20 s, résultat
+  dans un panneau avec « Copier le JSON »).
 
 ## Arborescence du code
 
@@ -83,7 +101,7 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 
 ## Prochaine action
 
-1. L'auteur fusionne les PR dans l'ordre, puis la PR « jeu complet » (base `docs/readme`).
-2. L'auteur lance `npm run dev`, joue une boucle, mesure les i/s (`?debug`) en WebGPU et en
-   `?rendu=webgl2`, essaie le T.16000M, et note ce qui gêne.
-3. Ensuite : voix Piper réelles, allègement du bundle, réglages fins au banc (`VALEURS.md`).
+1. pcob exécute `docs/blender/COMMANDE-S0.md` (Vannier, maison-panier, saule géant) et lance le banc
+   `npm run banc -- --scene claie --preset haut --visible` (puis `--scene temoin`) ; le S25 Ultra
+   ouvre `?banc=claie&preset=moyen`.
+2. Ces mesures fixent les budgets réels avant le sprint S1 (Claie, premier quartier).
