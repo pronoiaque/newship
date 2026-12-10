@@ -51,7 +51,7 @@
 
 ---
 
-## S1 — Rendu de base
+## S1 — Rendu de base (**livré le 2026-12-10**)
 
 **But** : un sol, un ciel, une lumière et une végétation dignes d'une GTX 960, avant le village.
 
@@ -63,13 +63,14 @@
 | **Ciel et atmosphère** : diffusion Rayleigh et Mie approchée, couleur de la Veilleuse qui évolue au fil de la boucle, étoiles | `src/rendu/ciel.ts` (remplace l'atmosphère actuelle) |
 | **Post-traitement** : tonemapping neutre, bloom léger, FXAA, étalonnage par monde ; SSAO à demi-résolution en Ultra | `src/rendu/post.ts` |
 | **Végétation instanciée** : herbe, roseaux et fougères en thin instances, vent dans le vertex shader, densité selon la distance, fondu d'apparition | `src/rendu/vegetation.ts` |
-| **Eau** : rivière lente sur spline, normales qui défilent, écume | `src/rendu/eau.ts`, `src/monde/forme/formes.ts` (lit de rivière) |
 
 **Tests** :
 - tuiles du worker identiques à celles du thread principal (même seed, mêmes sommets) ;
 - densité de végétation déterministe.
 
 **Acceptation** : banc sur Osier hors village, ≥ 60 i/s sur pcob et ≥ 45 i/s sur le S25 Ultra ; planche de captures (aube, midi, crépuscule, 20:00).
+
+**Écart** : l'eau (rivière sur spline, écume) passe en S2, confiée à pcob avec le lit de rivière de la Claie.
 
 ---
 
@@ -79,6 +80,7 @@
 
 | Tâche | Fichiers |
 |---|---|
+| **Eau** (venue de S1) : rivière lente sur spline, normales qui défilent, écume | `src/rendu/eau.ts`, `src/monde/forme/formes.ts` (lit de rivière) |
 | **Combe de Claie** dans la SDF d'Osier : cuvette lisse d'environ 220 m, terrasses, lit de la rivière, crête de la Rampe | `src/monde/forme/formes.ts` (Écorce d'Osier), `valeurs.ts` (VILLAGE) |
 | **Plan de masse** déclaratif : quartiers, axes, places, emplacements typés, sentiers (graphe) | `content/village-claie.json`, `src/monde/village/plan.ts` |
 | **Catalogue de prefabs** : glb, LOD, primitives `COL_*` lues dans le glTF, ancrage, portes | `src/monde/village/prefabs.ts` |

@@ -316,6 +316,7 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 
 | Clé | Valeur |
 |---|---|
+| `RELIEF.tuilesEnVolMax` | 16 |
 | `RELIEF.segmentsTuile` | 24 |
 | `RELIEF.tolerancePxPC` | 2 |
 | `RELIEF.tolerancePxMobile` | 4 |
@@ -386,6 +387,92 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `PREREGLAGES.ultra.distancePnjComplet` | 30 |
 | `PREREGLAGES.ultra.bloom` | 1 |
 | `PREREGLAGES.ultra.ssao` | 1 |
+
+## [rendu]
+
+| Clé | Valeur |
+|---|---|
+| `RENDU.ombreDistance` | 220 |
+| `RENDU.ombreLambda` | 0.85 |
+| `RENDU.ombreBiais` | 0.0008 |
+| `RENDU.ombreBiaisNormal` | 0.02 |
+| `RENDU.ombreCascadesRelief` | 1 |
+| `RENDU.exposition` | 1.05 |
+| `RENDU.contraste` | 1.12 |
+| `RENDU.vignette` | 1.4 |
+| `RENDU.bloomSeuil` | 0.82 |
+| `RENDU.bloomPoids` | 0.32 |
+| `RENDU.ssaoDistance` | 120 |
+
+## [ciel]
+
+| Clé | Valeur |
+|---|---|
+| `CIEL.rayonDome` | 3000 |
+| `CIEL.intensite` | 1.4 |
+| `CIEL.demiAngleMin` | 0.012 |
+| `CIEL.ambiantNuit` | 0.1 |
+| `CIEL.ambiantJour` | 0.55 |
+| `CIEL.veilleuseDebut` | #fff0d8 |
+| `CIEL.veilleuseFin` | #ff8a50 |
+
+## [sol]
+
+| Clé | Valeur |
+|---|---|
+| `SOL.echelle_m` | 2.5 |
+| `SOL.distanceFondu_m` | 260 |
+| `SOL.intensite` | 0.65 |
+
+## [vegetation]
+
+| Clé | Valeur |
+|---|---|
+| `VEGETATION.cellule_m` | 8 |
+| `VEGETATION.parCellule` | 45 |
+| `VEGETATION.rayonVue_m` | 70 |
+| `VEGETATION.penteMin` | 0.82 |
+| `VEGETATION.partFougeres` | 0.12 |
+| `VEGETATION.altitudeRoseaux` | -1 |
+| `VEGETATION.budgetMs` | 2.5 |
+| `VEGETATION.vent` | 0.12 |
+
+## [etalonnage]
+
+| Clé | Valeur |
+|---|---|
+| `ETALONNAGE.espace.saturation` | 0 |
+| `ETALONNAGE.espace.teinte` | 30 |
+| `ETALONNAGE.espace.densite` | 0 |
+| `ETALONNAGE.espace.exposition` | 1 |
+| `ETALONNAGE.osier.saturation` | 12 |
+| `ETALONNAGE.osier.teinte` | 45 |
+| `ETALONNAGE.osier.densite` | 8 |
+| `ETALONNAGE.osier.exposition` | 1 |
+| `ETALONNAGE.lisiere.saturation` | 6 |
+| `ETALONNAGE.lisiere.teinte` | 25 |
+| `ETALONNAGE.lisiere.densite` | 18 |
+| `ETALONNAGE.lisiere.exposition` | 0.95 |
+| `ETALONNAGE.diapason.saturation` | -6 |
+| `ETALONNAGE.diapason.teinte` | 200 |
+| `ETALONNAGE.diapason.densite` | 10 |
+| `ETALONNAGE.diapason.exposition` | 1.05 |
+| `ETALONNAGE.soufflet.saturation` | 8 |
+| `ETALONNAGE.soufflet.teinte` | 35 |
+| `ETALONNAGE.soufflet.densite` | 20 |
+| `ETALONNAGE.soufflet.exposition` | 0.95 |
+| `ETALONNAGE.reflux.saturation` | -10 |
+| `ETALONNAGE.reflux.teinte` | 210 |
+| `ETALONNAGE.reflux.densite` | 6 |
+| `ETALONNAGE.reflux.exposition` | 1 |
+| `ETALONNAGE.ourlet.saturation` | -4 |
+| `ETALONNAGE.ourlet.teinte` | 40 |
+| `ETALONNAGE.ourlet.densite` | 4 |
+| `ETALONNAGE.ourlet.exposition` | 1.05 |
+| `ETALONNAGE.frimas.saturation` | -12 |
+| `ETALONNAGE.frimas.teinte` | 200 |
+| `ETALONNAGE.frimas.densite` | 14 |
+| `ETALONNAGE.frimas.exposition` | 1.1 |
 
 ## [assets]
 
