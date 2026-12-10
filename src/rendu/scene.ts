@@ -50,7 +50,7 @@ export class VueSysteme {
   readonly corps = new Map<string, VueCorps>();
   private readonly etoile: Mesh;
   private readonly halo: Mesh;
-  private readonly lumiere: PointLight;
+  readonly lumiere: PointLight;
   readonly lampe: SpotLight;
   private readonly atmos = new Map<string, Mesh>();
   private readonly anneau: Mesh[] = [];

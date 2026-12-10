@@ -307,6 +307,38 @@ export const PREREGLAGES = {
   },
 } as const satisfies Record<NiveauPreReglage, Record<string, number>>;
 
+// [rendu] — EVO-06 S1 : ombres, post-traitement, sol, ciel, végétation, eau.
+export const RENDU = {
+  /** Portée des ombres en cascades (m) et répartition log/linéaire des cascades. */
+  ombreDistance: 220,
+  ombreLambda: 0.85,
+  ombreBiais: 0.0008,
+  ombreBiaisNormal: 0.02,
+  /** Le relief (tuiles) ne porte d'ombre que dans ce nombre de cascades proches. */
+  ombreCascadesRelief: 1,
+  exposition: 1.05,
+  contraste: 1.12,
+  vignette: 1.4,
+  bloomSeuil: 0.82,
+  bloomPoids: 0.32,
+  ssaoDistance: 120,
+} as const;
+
+/** Étalonnage par monde (courbes de couleur globales) ; `espace` hors de tout corps. */
+export const ETALONNAGE: Record<
+  string,
+  { saturation: number; teinte: number; densite: number; exposition: number }
+> = {
+  espace: { saturation: 0, teinte: 30, densite: 0, exposition: 1 },
+  osier: { saturation: 12, teinte: 45, densite: 8, exposition: 1 },
+  lisiere: { saturation: 6, teinte: 25, densite: 18, exposition: 0.95 },
+  diapason: { saturation: -6, teinte: 200, densite: 10, exposition: 1.05 },
+  soufflet: { saturation: 8, teinte: 35, densite: 20, exposition: 0.95 },
+  reflux: { saturation: -10, teinte: 210, densite: 6, exposition: 1 },
+  ourlet: { saturation: -4, teinte: 40, densite: 4, exposition: 1.05 },
+  frimas: { saturation: -12, teinte: 200, densite: 14, exposition: 1.1 },
+};
+
 // [assets] — budgets par catégorie (EVO-06 §8, docs/blender/PROMPT-PCOB.md).
 export type CategorieAsset =
   | 'prop'
