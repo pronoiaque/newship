@@ -1,0 +1,44 @@
+{
+  "scene": "claie",
+  "date": "2026-12-10T21:06:51.556Z",
+  "navigateur": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+  "rendu": "WebGPU",
+  "gpu": "inconnu",
+  "preReglage": "haut",
+  "resolution": "1920×1080",
+  "scalingFinal": 1,
+  "ipsCible": 60,
+  "atteint": false,
+  "segments": [
+    {
+      "nom": "tour-horizon",
+      "images": 1199,
+      "moyenneMs": 16.69,
+      "p50Ms": 16.7,
+      "p95Ms": 17.4,
+      "p99Ms": 17.7,
+      "maxMs": 41.2,
+      "ips": 59.9,
+      "ips1pcBas": 56.5,
+      "drawCallsMoyen": 158,
+      "drawCallsMax": 245,
+      "trianglesMoyen": 219593,
+      "trianglesMax": 355570
+    },
+    {
+      "nom": "tour-ciel",
+      "images": 1200,
+      "moyenneMs": 16.68,
+      "p50Ms": 16.7,
+      "p95Ms": 17.3,
+      "p99Ms": 17.8,
+      "maxMs": 26.6,
+      "ips": 59.95,
+      "ips1pcBas": 56.18,
+      "drawCallsMoyen": 100,
+      "drawCallsMax": 233,
+      "trianglesMoyen": 135672,
+      "trianglesMax": 309834
+    }
+  ]
+}
