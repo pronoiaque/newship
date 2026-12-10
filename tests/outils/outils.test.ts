@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { centile, moyenneMax, statsFrames } from '../../src/outils/statistiques';
 import { PreReglages, niveauDetecte } from '../../src/config/preReglages';
 import { PREREGLAGES } from '../../src/config/valeurs';
+import { cibleTenue } from '../../src/outils/banc';
 
 describe('statistiques du banc', () => {
   it('centile au rang le plus proche', () => {
@@ -72,5 +73,15 @@ describe('préréglages graphiques', () => {
       expect(n[i]!.vegetation).toBeGreaterThan(n[i - 1]!.vegetation);
       expect(n[i]!.squelettesMax).toBeGreaterThan(n[i - 1]!.squelettesMax);
     }
+  });
+});
+
+describe('critère de réussite du banc', () => {
+  it('60 Hz synchronisé (59,9 i/s, p95 17,4 ms) tient la cible de 60 i/s', () => {
+    expect(cibleTenue({ ips: 59.9, p95Ms: 17.4 }, 60)).toBe(true);
+  });
+  it('50 i/s ou des accrocs fréquents ne la tiennent pas', () => {
+    expect(cibleTenue({ ips: 50, p95Ms: 20 }, 60)).toBe(false);
+    expect(cibleTenue({ ips: 59, p95Ms: 25 }, 60)).toBe(false);
   });
 });

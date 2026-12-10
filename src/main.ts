@@ -38,12 +38,16 @@ async function demarrer(): Promise<void> {
   const tactile = matchMedia('(pointer: coarse)').matches;
   const preReglages = new PreReglages(stockageLocal(), tactile, params.get('preset'));
   const scaleForce = Number(params.get('scale')) || undefined;
+  // ?banc=<scène> : mesure de performance (EVO-06 S0). La résolution reste celle du préréglage
+  // pendant le banc (pas de mise à l'échelle adaptative), pour des mesures comparables.
+  const nomBanc = params.get('banc');
+  const scalingAuto = scaleForce === undefined && !nomBanc;
   let scaling = new AdaptiveScaling(scalingConfigPour(preReglages.niveau, scaleForce));
-  scaling.actif = scaleForce === undefined;
+  scaling.actif = scalingAuto;
   engine.setHardwareScalingLevel(scaling.level);
   preReglages.surChangement((n) => {
     scaling = new AdaptiveScaling(scalingConfigPour(n, scaleForce));
-    scaling.actif = scaleForce === undefined;
+    scaling.actif = scalingAuto;
     engine.setHardwareScalingLevel(scaling.level);
   });
   configurerChargeur();
@@ -65,8 +69,6 @@ async function demarrer(): Promise<void> {
   const debug = new DebugOverlay(ui);
   const instrumentation = new SceneInstrumentation(scene);
   scene.onBeforeRenderObservable.add(() => jeu.frame());
-  // ?banc=<scène> : mesure de performance (EVO-06 S0), résultat affiché et exposé.
-  const nomBanc = params.get('banc');
   const banc = nomBanc
     ? new Banc(nomBanc, { scene, engine, jeu, instrumentation, rendu, preReglages, ui })
     : null;
