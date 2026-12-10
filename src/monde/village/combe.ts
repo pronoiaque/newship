@@ -1,0 +1,206 @@
+import { VILLAGE } from '../../config/valeurs';
+import type { Vec3 } from '../../physics/vec3';
+import type { RepereCombe } from './repere';
+import type { PlanVillage } from './plan';
+
+const sat = (x: number): number => Math.min(1, Math.max(0, x));
+const lisse = (x: number): number => {
+  const c = sat(x);
+  return c * c * (3 - 2 * c);
+};
+
+interface Pad {
+  x: number;
+  z: number;
+  r: number;
+  h: number;
+}
+
+/** Point d'une polyligne : distance, abscisse curviligne (m). */
+export function distancePolyligne(
+  pts: readonly (readonly [number, number])[],
+  x: number,
+  z: number,
+): { d: number; u: number } {
+  let best = Infinity;
+  let bu = 0;
+  let acc = 0;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const [ax, az] = pts[i]!;
+    const [bx, bz] = pts[i + 1]!;
+    const dx = bx - ax;
+    const dz = bz - az;
+    const L2 = dx * dx + dz * dz;
+    const L = Math.sqrt(L2);
+    const t = sat(((x - ax) * dx + (z - az) * dz) / L2);
+    const d = Math.hypot(x - ax - dx * t, z - az - dz * t);
+    if (d < best) {
+      best = d;
+      bu = acc + t * L;
+    }
+    acc += L;
+  }
+  return { d: best, u: bu };
+}
+
+/** Lissage de Catmull-Rom d'une polyligne (n subdivisions par segment). */
+export function lisserPolyligne(
+  pts: readonly (readonly [number, number])[],
+  n = 6,
+): [number, number][] {
+  const out: [number, number][] = [];
+  const P = (i: number) => pts[Math.max(0, Math.min(pts.length - 1, i))]!;
+  for (let i = 0; i + 1 < pts.length; i++) {
+    const p0 = P(i - 1);
+    const p1 = P(i);
+    const p2 = P(i + 1);
+    const p3 = P(i + 2);
+    for (let k = 0; k < n; k++) {
+      const t = k / n;
+      const t2 = t * t;
+      const t3 = t2 * t;
+      const f = (a: number, b: number, c: number, d: number) =>
+        0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+      out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
+    }
+  }
+  out.push([...pts[pts.length - 1]!] as [number, number]);
+  return out;
+}
+
+/**
+ * La combe de Claie (EVO-06 S2) : cuvette lisse creusée dans l'écorce d'Osier, terrasses sur le
+ * versant, crête relevée sous la Rampe, places et emplacements aplanis, lit de la rivière.
+ * Elle modifie `hauteur(dir)` de l'écorce : rendu, contact et pose voient le même sol.
+ */
+export class Combe {
+  private readonly hCentre: number;
+  private readonly hCrete: number;
+  private readonly pads: Pad[] = [];
+  readonly riviere: [number, number][];
+  /** Niveau de l'eau (au-dessus du rayon nominal) le long de la rivière, par mètre d'abscisse. */
+  private readonly niveaux: number[] = [];
+  private readonly longueur: number;
+  private readonly azRampe: number;
+  readonly sMax: number;
+
+  constructor(
+    readonly repere: RepereCombe,
+    plan: PlanVillage,
+    private readonly base: (d: Vec3) => number,
+    padsEmplacements: { x: number; z: number; r: number }[],
+  ) {
+    this.sMax = VILLAGE.rayonCombe_m + VILLAGE.raccord_m;
+    this.hCentre = base(repere.n);
+    this.hCrete = this.hCentre + VILLAGE.rehausseCrete_m;
+    this.azRampe = (plan.rampe.azimut_deg * Math.PI) / 180;
+    // Places puis emplacements : la hauteur d'un pad est celle du profil (sans pad) en son centre.
+    const sources = [
+      ...plan.places.map((p) => ({ x: p.centre[0], z: p.centre[1], r: p.rayon })),
+      ...padsEmplacements,
+    ];
+    for (const p of sources) this.pads.push({ ...p, h: this.profil(p.x, p.z, base(repere.dir(p.x, p.z)), false) });
+    // Rivière : lissée, puis niveau d'eau monotone (jamais plus haut que l'amont).
+    this.riviere = lisserPolyligne(plan.riviere.points, 6);
+    let L = 0;
+    for (let i = 0; i + 1 < this.riviere.length; i++) {
+      const [ax, az] = this.riviere[i]!;
+      const [bx, bz] = this.riviere[i + 1]!;
+      L += Math.hypot(bx - ax, bz - az);
+    }
+    this.longueur = L;
+    let min = Infinity;
+    for (let u = 0; u <= Math.ceil(L); u++) {
+      const [x, z] = this.pointRiviere(u);
+      const h = this.profil(x, z, base(repere.dir(x, z)), true) - VILLAGE.eauSousSol_m;
+      min = Math.min(min, h);
+      this.niveaux.push(min);
+    }
+  }
+
+  /** Point de la rivière à l'abscisse u (m). */
+  pointRiviere(u: number): [number, number] {
+    let acc = 0;
+    for (let i = 0; i + 1 < this.riviere.length; i++) {
+      const [ax, az] = this.riviere[i]!;
+      const [bx, bz] = this.riviere[i + 1]!;
+      const L = Math.hypot(bx - ax, bz - az);
+      if (acc + L >= u || i + 2 === this.riviere.length) {
+        const t = sat((u - acc) / L);
+        return [ax + (bx - ax) * t, az + (bz - az) * t];
+      }
+      acc += L;
+    }
+    return [...this.riviere[0]!] as [number, number];
+  }
+
+  get longueurRiviere(): number {
+    return this.longueur;
+  }
+
+  /** Niveau de l'eau (au-dessus du rayon nominal) à l'abscisse u. */
+  niveauEau(u: number): number {
+    const i = Math.max(0, Math.min(this.niveaux.length - 1, u));
+    const a = Math.floor(i);
+    const b = Math.min(this.niveaux.length - 1, a + 1);
+    return this.niveaux[a]! + (this.niveaux[b]! - this.niveaux[a]!) * (i - a);
+  }
+
+  /** Profil de la cuvette (sans pads si `avecPads` est faux, sans rivière). */
+  private profil(x: number, z: number, h: number, avecPads: boolean): number {
+    const s = Math.hypot(x, z);
+    const R = VILLAGE.rayonCombe_m;
+    if (s >= this.sMax) return h;
+    const D = VILLAGE.profondeur_m;
+    // Versant : de 0 (fond) à 1 (crête).
+    const v = lisse((s - VILLAGE.rayonFond_m) / (R - VILLAGE.rayonFond_m));
+    const lineaire = v * D;
+    const p = VILLAGE.palierTerrasse_m;
+    const k = lineaire / p;
+    const marches = (Math.floor(k) + lisse(k - Math.floor(k))) * p;
+    const montee = lineaire * (1 - VILLAGE.partTerrasse) + marches * VILLAGE.partTerrasse;
+    let hb = this.hCrete - D + montee + (h - this.hCentre) * VILLAGE.grainConserve;
+    // Crête de la Rampe : bosse sur le bord, centrée sur l'azimut de la Rampe.
+    const az = Math.atan2(z, x);
+    let da = Math.abs(az - this.azRampe);
+    if (da > Math.PI) da = 2 * Math.PI - da;
+    const wa = 1 - lisse(da / ((VILLAGE.creteRampeLargeur_deg * Math.PI) / 180));
+    const wr = 1 - lisse(Math.abs(s - R) / VILLAGE.creteRampeRadial_m);
+    hb += VILLAGE.creteRampe_m * wa * wr;
+    // Raccord avec le relief brut au-delà de la crête.
+    const w = 1 - lisse((s - R) / VILLAGE.raccord_m);
+    let out = h + (hb - h) * w;
+    if (avecPads)
+      for (const pd of this.pads) {
+        const dp = Math.hypot(x - pd.x, z - pd.z);
+        const marge = Math.max(3, pd.r * 0.8);
+        if (dp >= pd.r + marge) continue;
+        out += (pd.h - out) * lisse((pd.r + marge - dp) / marge);
+      }
+    return out;
+  }
+
+  /** Hauteur du sol (au-dessus du rayon nominal) : le profil, puis le lit de la rivière. */
+  hauteur(d: Vec3, h: number): number {
+    if (d.x * this.repere.n.x + d.y * this.repere.n.y + d.z * this.repere.n.z < Math.cos(this.sMax / this.repere.rayon)) return h;
+    const { x, z } = this.repere.local(d);
+    let out = this.profil(x, z, h, true);
+    const { d: dr, u } = distancePolyligne(this.riviere, x, z);
+    const hw = VILLAGE.litDemiLargeur_m;
+    const lim = hw + 30;
+    if (dr < lim) {
+      const eau = this.niveauEau(u);
+      const lit =
+        dr < hw
+          ? eau - VILLAGE.litProfondeur_m * (1 - (dr / hw) ** 2)
+          : eau + (dr - hw) * VILLAGE.pente_berge;
+      out = Math.min(out, lit);
+    }
+    return out;
+  }
+
+  /** Abscisse et distance à la rivière d'un point (x, z). */
+  surRiviere(x: number, z: number): { d: number; u: number } {
+    return distancePolyligne(this.riviere, x, z);
+  }
+}

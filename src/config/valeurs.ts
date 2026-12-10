@@ -447,3 +447,63 @@ export const ENTREES = {
   appuiLong_ms: 400,
   doubleAppui_ms: 300,
 } as const;
+
+// [village] — Claie, la structure (EVO-06 S2) : combe, prefabs, collisions, marchabilité, eau.
+export const VILLAGE = {
+  /** Rayon de la combe jusqu'à la crête (m, arc au sol) ; diamètre ≈ 220 m. */
+  rayonCombe_m: 110,
+  /** Profondeur du fond sous la crête (m). */
+  profondeur_m: 25,
+  /** Rayon du fond presque plat (place, Hamac, rivière). */
+  rayonFond_m: 32,
+  /** Raccord entre la crête et le relief brut d'Osier (m). */
+  raccord_m: 30,
+  /** Hauteur d'un palier de terrasse sur le versant (m). */
+  palierTerrasse_m: 3.5,
+  /** Part des terrasses dans le profil du versant (0 : versant lisse, 1 : marches). */
+  partTerrasse: 0.4,
+  /** Part du relief brut conservée dans la combe (grain du sol). */
+  grainConserve: 0.12,
+  /** Surélévation de la crête au-dessus du relief au centre (m). */
+  rehausseCrete_m: 4,
+  /** Crête de la Rampe : surélévation (m), demi-largeur angulaire (°) et radiale (m). */
+  creteRampe_m: 7,
+  creteRampeLargeur_deg: 16,
+  creteRampeRadial_m: 20,
+  /** Lit de la rivière : demi-largeur du lit (m), profondeur au milieu (m), pente des berges. */
+  litDemiLargeur_m: 4,
+  litProfondeur_m: 1.1,
+  pente_berge: 0.45,
+  /** L'eau affleure sous le sol le plus bas rencontré depuis la source (m). */
+  eauSousSol_m: 0.35,
+  /** Facteur de Lipschitz du champ d'écorce d'Osier (pente maximale du versant ≈ 0,7). */
+  facteurSdfOsier: 0.8,
+  /** Collisions des prefabs : grille de hachage (m) et borne du champ hors des primitives (m). */
+  celluleComposite_m: 8,
+  margeComposite_m: 2,
+  /** Pose : enfouissement maximal d'un pied de pilotis (m), flottement toléré (m). */
+  enfouissementMax_m: 0.6,
+  flottementMax_m: 0.05,
+  /** Interpénétration tolérée entre deux prefabs non liés (m). */
+  interpenetrationMax_m: 0.02,
+  /** Coïncidence collision / visuel (m). */
+  toleranceVisuel_m: 0.05,
+  /** Aire du vaisseau, au réveil, laissée libre autour de son point de pose (m). */
+  aireVaisseau_m: 7,
+  /** Marchabilité : pas de la grille (m), hauteur de sondage du dégagement (m). */
+  grilleMarche_m: 0.5,
+  degagement_m: 0.6,
+  /** Rendu : distances de bascule LOD0→LOD1→LOD2→imposteur (m), rafraîchissement (images). */
+  lod1_m: 40,
+  lod2_m: 100,
+  imposteur_m: 170,
+  majLod_images: 12,
+  /** Au-delà, le village n'est plus tenu à jour (on le voit depuis l'orbite comme le relief). */
+  visibleJusqua_m: 3000,
+  /** Budget de draw calls du village (prefabs + eau), hors ombres. */
+  budgetDrawCalls: 120,
+  /** Eau : vitesse du courant (m/s), échelle des normales (m), largeur de l'écume (m). */
+  eauVitesse_ms: 0.35,
+  eauEchelleNormales_m: 6,
+  eauEcume_m: 0.9,
+} as const;
