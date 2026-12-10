@@ -1,4 +1,4 @@
-# MONDE-VIVANT — art 3D, village de Claie, PNJ incarnés, chemins vers les secrets (EVO-06, **conçue**)
+# MONDE-VIVANT — art 3D, village de Claie, PNJ incarnés, chemins vers les secrets (EVO-06, **conçue, hypothèses validées le 2026-12-10**)
 
 > Demande de l'auteur (2026-12-10), en substance :
 > - synthétiser ce que les anciens projets avaient fait ou prévu côté art 3D, décors, villages,
@@ -30,7 +30,7 @@
 
 | # | Q : point à trancher | R : décision retenue |
 |---|---|---|
-| Q-ART-01 | Matériel cible ? | **GTX 960 (pcob) = plancher.** On vise 1080p à 60 i/s au village, avec un minimum de 45 i/s dans les pires scènes (tempête de Soufflet, foule). Le mobile passe en **meilleur effort**, avec un préréglage « bas » qui ne contraint plus la conception. |
+| Q-ART-01 | Matériel cible ? | **GTX 960 de 2 Go (pcob) = plancher PC**, avec WebGPU. On vise 1080p à 60 i/s au village, avec un minimum de 45 i/s dans les pires scènes (tempête de Soufflet, foule). **Mobile de référence : Samsung S25 Ultra** (confirmé par l'auteur), en préréglage « Moyen », à 30 i/s minimum et 60 visés. |
 | Q-ART-02 | Style graphique ? | **Stylisé artisanal**, en PBR léger : formes un peu exagérées et matières lisibles (osier tressé, toile cirée, cuivre patiné, argile, mousse). **Pas de photoréalisme**, qui serait hors de portée d'une GTX 960 sur toute une planète et ne s'accorderait pas avec les kits CC0 disponibles. |
 | Q-ART-03 | Origine des assets ? | Dans l'ordre : **CC0** (Quaternius, KayKit, Kenney, Poly Haven, ambientCG), puis **MIT** pour les générateurs (ez-tree), puis **CC-BY** au cas par cas avec crédit. **Aucun asset non commercial** ni « fan-made », et **rien d'Outer Wilds** (le dossier ATHERBOIS en cite : exclu). Tout asset passe par un **remodelage maison** (palette, tressage, proportions vanniers). |
 | Q-ART-04 | Taille du village ? | **Claie, environ 140 constructions et 8 quartiers**, en **amphithéâtre sur trois niveaux** (sol de la combe, pilotis et passerelles, canopée des saules géants). Sur Osier (R = 400 m), l'horizon est à **28 m** de l'œil : un village plat serait invisible, d'où ce village vertical dans un creux (§3.1). |
@@ -243,7 +243,7 @@ Les villageois d'ambiance reçoivent un profil tiré par seed : tempo, amplitude
 | Post-traitement | tonemapping neutre, bloom léger (lanternes, fils, Veilleuse), étalonnage par monde, FXAA ; SSAO à demi-résolution en option |
 | Végétation | herbe et roseaux en thin instances avec vent dans le vertex shader, fondu d'apparition, densité selon la distance |
 
-**Mesure obligatoire** : un banc `?banc=claie` joue un parcours de caméra fixe et enregistre les temps de frame. Il tourne **sur pcob (GTX 960)** à chaque sprint, et le résultat est consigné dans VALEURS.md.
+**Mesure obligatoire** : un banc `?banc=claie` joue un parcours de caméra fixe et enregistre les temps de frame. Il tourne **sur pcob (GTX 960, 2 Go) et sur le S25 Ultra** à chaque sprint, et le résultat est consigné dans VALEURS.md.
 
 ### 6.2 Optimisations de l'existant (puisque la contrainte de machine modeste tombe)
 
@@ -252,7 +252,7 @@ Les villageois d'ambiance reçoivent un profil tiré par seed : tempo, amplitude
 - **Matériau de sol** : triplanar avec 4 couches de matière (herbe, argile, roche, mousse) choisies par pente et altitude, au lieu des vertex colors seuls. Textures ambientCG ou Poly Haven recolorées à la palette du lore.
 - **Ciel et atmosphère** : diffusion simplifiée (Rayleigh et Mie approchés) ; la couleur de la Veilleuse évolue au fil de la boucle.
 - **Eau** : rivière lente sur spline, avec normales qui défilent, réfraction bon marché et écume aux pierres.
-- **Préréglages** Bas, Moyen, Haut et Ultra. « Haut » correspond à la GTX 960 ; « Bas » sert au mobile, en meilleur effort.
+- **Préréglages** Bas, Moyen, Haut et Ultra. « Haut » correspond à la GTX 960 ; « Moyen » au S25 Ultra (ombres en 2 cascades, herbe moins dense, PNJ complets à moins de 15 m) ; « Bas » sert de filet de sécurité.
 
 ---
 
@@ -343,15 +343,20 @@ Chaque sprint se termine par une mesure sur pcob et une passe dans Chrome via le
 
 ---
 
-## 12. Hypothèses à vérifier
+## 12. Hypothèses : réponses de l'auteur (2026-12-10) et points encore ouverts
 
-1. **La GTX 960 de pcob a 2 Go ou 4 Go** ? Le budget de VRAM (700 Mo de textures) suppose 2 Go par prudence. Avec 4 Go, on peut doubler les textures du village.
-2. **WebGPU tourne sur pcob** (Chrome, pilote NVIDIA, Vulkan) ? Sinon, le budget WebGL2 (250 draw calls) devient la règle.
-3. **Le joueur à 1,2 m** (Q-ART-05) te convient ? Le ressenti de taille du village en dépend directement.
-4. **Mobile en meilleur effort** (Q-ART-01) : tu confirmes que la tablette n'est plus une cible bloquante ?
-5. **Git LFS** : le quota du compte (1 Go gratuit en stockage et en bande passante par mois) suffit pour ≤ 300 Mo d'assets et la CI ? Sinon, il faudra un dépôt d'assets séparé ou une publication en release.
-6. **pcob a Blender et le MCP Blender** installés et accessibles pendant les sprints ?
-7. **Quaternius Universal Base Characters** se re-proportionne bien en Vannier (grosse tête, 3 doigts) sans casser le retarget UAL : à prototyper en premier, sinon base KayKit.
-8. **TRELLIS sur Hugging Face** : disponibilité et quota GPU du compte, et qualité des props après retouche.
-9. **Le village à environ 140 constructions** reste sous le budget de 350 draw calls avec atlas et thin instances : à confirmer par le banc dès le sprint 2.
-10. **Les routines fixées sur l'horloge** ne figent pas trop le village. On peut ajouter des micro-variations selon le savoir du joueur (un PNJ réagit à ce que tu sais déjà).
+Réponses de l'auteur :
+
+1. La GTX 960 de pcob a **2 Go** : le budget de 700 Mo de textures est confirmé.
+2. **WebGPU tourne sur pcob** : le budget WebGPU (350 draw calls) s'applique, WebGL2 reste un repli.
+3. Le **joueur à 1,2 m** est **validé**.
+4. Le mobile reste une cible, avec pour référence le **S25 Ultra**, qui « tient la route ». Il est testé à chaque sprint.
+5. **Git LFS** : le quota laisse de la marge, **validé**.
+6. **Blender et le MCP Blender sont prêts** sur pcob.
+
+Points encore ouverts, à vérifier en cours de route :
+
+1. **Quaternius Universal Base Characters** se re-proportionne bien en Vannier (grosse tête, 3 doigts) sans casser le retarget UAL : à prototyper en premier, sinon base KayKit.
+2. **TRELLIS sur Hugging Face** : disponibilité et quota GPU du compte, et qualité des props après retouche.
+3. **Le village à environ 140 constructions** reste sous le budget de 350 draw calls avec atlas et thin instances : à confirmer par le banc dès le sprint 2.
+4. **Les routines fixées sur l'horloge** ne figent pas trop le village. On peut ajouter des micro-variations selon le savoir du joueur (un PNJ réagit à ce que tu sais déjà).
