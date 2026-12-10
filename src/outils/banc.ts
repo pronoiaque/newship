@@ -35,6 +35,8 @@ export interface ResultatBanc {
   navigateur: string;
   rendu: string;
   gpu: string;
+  /** Rendu logiciel (SwiftShader, llvmpipe, adaptateur WebGPU de repli) : mesure sans valeur. */
+  logiciel: boolean;
   preReglage: string;
   resolution: string;
   scalingFinal: number;
@@ -190,28 +192,28 @@ export class Banc {
   }
 
   private terminer(): void {
-    const { engine, preReglages, rendu } = this.ctx;
-    const info = (
-      engine as unknown as { getGlInfo?: () => { vendor: string; renderer: string } }
-    ).getGlInfo?.();
-    const ipsCible = Math.round(1000 / preReglages.valeurs.budgetMs);
-    const resultat: ResultatBanc = {
-      scene: this.nom,
-      date: new Date().toISOString(),
-      navigateur: navigator.userAgent,
-      rendu,
-      gpu: info ? `${info.vendor} — ${info.renderer}` : 'inconnu',
-      preReglage: preReglages.niveau,
-      resolution: `${engine.getRenderWidth()}×${engine.getRenderHeight()}`,
-      scalingFinal: engine.getHardwareScalingLevel(),
-      ipsCible,
-      // Atteint si la moyenne tient la cible sur chaque segment, et le p95 au moins 80 % de la cible.
-      atteint: this.resultats.every((s) => s.ips >= ipsCible && 1000 / s.p95Ms >= 0.8 * ipsCible),
-      segments: this.resultats,
-    };
-    this.etat = { phase: 'fini', resultat };
-    console.info('[banc]', JSON.stringify(resultat));
-    this.afficher(resultat);
+    this.etat = { phase: 'mesure', segment: 'synthèse' };
+    void infoGpu(this.ctx.engine, this.ctx.rendu).then(({ gpu, logiciel }) => {
+      const { engine, preReglages, rendu } = this.ctx;
+      const ipsCible = Math.round(1000 / preReglages.valeurs.budgetMs);
+      const resultat: ResultatBanc = {
+        scene: this.nom,
+        date: new Date().toISOString(),
+        navigateur: navigator.userAgent,
+        rendu,
+        gpu,
+        logiciel,
+        preReglage: preReglages.niveau,
+        resolution: `${engine.getRenderWidth()}×${engine.getRenderHeight()}`,
+        scalingFinal: engine.getHardwareScalingLevel(),
+        ipsCible,
+        atteint: !logiciel && this.resultats.every((s) => cibleTenue(s, ipsCible)),
+        segments: this.resultats,
+      };
+      this.etat = { phase: 'fini', resultat };
+      console.info('[banc]', JSON.stringify(resultat));
+      this.afficher(resultat);
+    });
   }
 
   private afficher(r: ResultatBanc): void {
@@ -225,7 +227,7 @@ export class Banc {
       .join('');
     el.innerHTML = `
       <h2>Banc « ${r.scene} » — ${r.atteint ? 'cible atteinte' : 'cible manquée'}</h2>
-      <p>${r.rendu} · ${r.gpu}<br/>préréglage ${r.preReglage} · ${r.resolution} · scaling ${r.scalingFinal} · cible ${r.ipsCible} i/s</p>
+      <p>${r.rendu} · ${r.gpu}${r.logiciel ? ' · <strong>rendu logiciel : mesure sans valeur</strong>' : ''}<br/>préréglage ${r.preReglage} · ${r.resolution} · scaling ${r.scalingFinal} · cible ${r.ipsCible} i/s</p>
       <table><tr><th>segment</th><th>i/s</th><th>p95 ms</th><th>p99 ms</th><th>draw calls moy./max</th><th>triangles</th></tr>${lignes}</table>
       <textarea readonly rows="6"></textarea>
       <button data-act="copier">Copier le JSON</button>`;
@@ -237,4 +239,49 @@ export class Banc {
     });
     this.ctx.ui.appendChild(el);
   }
+}
+
+/**
+ * Cible tenue sur un segment : moyenne ≥ 95 % de la cible (la synchro verticale à 60 Hz donne
+ * 59,9 i/s) et p95 ≤ 125 % du budget de frame (gigue normale d'un rendu synchronisé).
+ */
+export function cibleTenue(s: { ips: number; p95Ms: number }, ipsCible: number): boolean {
+  return s.ips >= 0.95 * ipsCible && s.p95Ms <= 1.25 * (1000 / ipsCible);
+}
+
+const RE_LOGICIEL = /swiftshader|llvmpipe|softpipe|lavapipe|software|basic render|microsoft basic/i;
+
+/** Nom du GPU (WebGPU : adapter.info ; WebGL2 : renderer non masqué) et détection du rendu logiciel. */
+async function infoGpu(
+  engine: unknown,
+  rendu: string,
+): Promise<{ gpu: string; logiciel: boolean }> {
+  try {
+    const gpuApi = (
+      navigator as unknown as { gpu?: { requestAdapter(o: object): Promise<unknown> } }
+    ).gpu;
+    if (rendu === 'WebGPU' && gpuApi) {
+      const a = (await gpuApi.requestAdapter({ powerPreference: 'high-performance' })) as {
+        info?: {
+          vendor?: string;
+          architecture?: string;
+          device?: string;
+          description?: string;
+          isFallbackAdapter?: boolean;
+        };
+        isFallbackAdapter?: boolean;
+      } | null;
+      const i = a?.info;
+      if (i) {
+        const gpu = [i.vendor, i.architecture, i.device, i.description].filter(Boolean).join(' / ');
+        const repli = Boolean(i.isFallbackAdapter ?? a?.isFallbackAdapter);
+        return { gpu: gpu || 'inconnu', logiciel: repli || RE_LOGICIEL.test(gpu) };
+      }
+    }
+  } catch {
+    // adapter indisponible : on retombe sur les informations WebGL ci-dessous
+  }
+  const gl = (engine as { getGlInfo?: () => { vendor: string; renderer: string } }).getGlInfo?.();
+  const gpu = gl ? `${gl.vendor} — ${gl.renderer}` : 'inconnu';
+  return { gpu, logiciel: RE_LOGICIEL.test(gpu) };
 }

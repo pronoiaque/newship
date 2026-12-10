@@ -69,8 +69,9 @@ def verifier(categorie, objets=None):
 
     Renvoie un dict {erreurs, avertissements, mesures} et l'affiche.
     """
-    if categorie not in BUDGETS['triangles']:
-        raise ValueError(f'catégorie inconnue : {categorie} ({", ".join(BUDGETS["triangles"])})')
+    if categorie not in BUDGETS['triangles'] and categorie != 'animation':
+        connues = ', '.join([*BUDGETS['triangles'], 'animation'])
+        raise ValueError(f'catégorie inconnue : {categorie} ({connues})')
     objets = list(objets or [o for o in bpy.context.scene.objects if o.visible_get()])
     dg = bpy.context.evaluated_depsgraph_get()
     erreurs, avert = [], []
@@ -95,7 +96,8 @@ def verifier(categorie, objets=None):
             for slot in o.material_slots:
                 if slot.material:
                     materiaux.add(slot.material.name)
-    budget = BUDGETS['triangles'][categorie]
+    # « animation » : clips seuls (ossature sans maillage), pas de budget de triangles.
+    budget = BUDGETS['triangles'].get(categorie, 0)
     lod0 = tris_lod.get(0, 0)
     if lod0 > budget:
         erreurs.append(f'LOD0 : {lod0} triangles > budget {budget} ({categorie})')
@@ -156,7 +158,7 @@ def exporter(chemin, categorie, objets=None, force=False):
         export_normals=True,
         export_materials='EXPORT',
         export_animations=categorie in ('personnage', 'animation'),
-        export_skins=categorie == 'personnage',
+        export_skins=categorie in ('personnage', 'animation'),
         export_morph=categorie == 'personnage',
     )
     print(f'exporté : {chemin}')

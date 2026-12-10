@@ -10,13 +10,19 @@
  *   --preset <niveau>  bas | moyen | haut | ultra (défaut haut)
  *   --visible          fenêtre visible : **recommandé sur pcob** (vrai GPU, pas de rendu logiciel)
  *   --webgl2           forcer WebGL2 au lieu de WebGPU
+ *   --navigateur <n>   chrome | chromium | <chemin d'exécutable> (défaut : Chrome s'il est installé,
+ *                      sinon le Chromium du système, sinon celui de Playwright)
+ *   --accepter-logiciel  garder une mesure faite en rendu logiciel (sinon : erreur, code 3)
  *   --sortie <fichier> JSON de sortie (défaut docs/bancs/<date>_<machine>_<scène>_<préréglage>.json)
+ *
+ * Sous Linux, Vulkan est activé (`--enable-features=Vulkan`) : sans lui, Chromium sert un WebGPU
+ * logiciel (SwiftShader) et la mesure ne vaut rien (constat de pcob, LIVRAISON-S0 §1).
  *
  * Sur le S25 Ultra, ouvrir simplement <url>?banc=claie&preset=moyen : le résultat s'affiche dans
  * un panneau, avec un bouton « Copier le JSON ».
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { hostname } from 'node:os';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { hostname, platform } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
@@ -37,11 +43,31 @@ const sortie = opt(
   join(racine, 'docs', 'bancs', `${jour}_${hostname()}_${scene}_${preset}.json`),
 );
 
-const navigateur = await chromium.launch({
-  channel: 'chrome',
-  headless: !visible,
-  args: ['--enable-unsafe-webgpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'],
-});
+const drapeaux = ['--enable-unsafe-webgpu', '--ignore-gpu-blocklist', '--enable-gpu-rasterization'];
+if (platform() === 'linux') drapeaux.push('--enable-features=Vulkan');
+
+/** Chrome installé, sinon Chromium du système, sinon le Chromium embarqué de Playwright. */
+async function lancerNavigateur() {
+  const choix = opt('navigateur', '');
+  const base = { headless: !visible, args: drapeaux };
+  if (choix && choix !== 'chrome' && choix !== 'chromium') {
+    return chromium.launch({ ...base, executablePath: choix });
+  }
+  if (choix !== 'chromium') {
+    try {
+      return await chromium.launch({ ...base, channel: 'chrome' });
+    } catch (e) {
+      if (choix === 'chrome') throw e;
+    }
+  }
+  const systeme = ['/usr/bin/chromium-browser', '/usr/bin/chromium', '/snap/bin/chromium'].find(
+    (f) => existsSync(f),
+  );
+  return chromium.launch(systeme ? { ...base, executablePath: systeme } : base);
+}
+
+const navigateur = await lancerNavigateur();
+console.log(`Navigateur : ${navigateur.browserType().name()} ${navigateur.version()}`);
 const page = await navigateur.newPage({
   viewport: { width: 1920, height: 1080 },
   deviceScaleFactor: 1,
@@ -70,6 +96,7 @@ const etat = (await page.evaluate(() =>
   resultat?: {
     rendu: string;
     gpu: string;
+    logiciel: boolean;
     resolution: string;
     ipsCible: number;
     atteint: boolean;
@@ -94,6 +121,13 @@ console.table(
   })),
 );
 console.log(r.atteint ? '✓ cible atteinte' : '✗ cible manquée');
+if (r.logiciel && !args.includes('--accepter-logiciel')) {
+  console.error(
+    `✗ Rendu LOGICIEL détecté (${r.gpu}) : mesure sans valeur, non enregistrée.\n` +
+      '  Lancer en --visible, vérifier les pilotes Vulkan, ou forcer --accepter-logiciel.',
+  );
+  process.exit(3);
+}
 mkdirSync(dirname(sortie), { recursive: true });
 writeFileSync(sortie, `${JSON.stringify(r, null, 2)}\n`);
 console.log(`Résultat : ${sortie}`);
