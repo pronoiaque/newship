@@ -11,6 +11,87 @@
       "licence": "CC0-1.0",
       "modifications": "aucune (généré : motif d'osier, meshopt, KTX2 ETC1S)",
       "produitPar": "actob"
+    },
+    {
+      "id": "vannier_base",
+      "chemin": "personnages/vannier/vannier_base.glb",
+      "categorie": "personnage",
+      "titre": "Vannier, corps de base (1,2 m, ossature UAL, 8 morph targets)",
+      "source": "Quaternius, Universal Base Characters [Standard] (Superhero_Male) ; écorce Poly Haven bark_willow (CC0, D. Savva et D. Barresi)",
+      "url": "https://quaternius.itch.io/universal-base-characters",
+      "auteur": "Quaternius",
+      "licence": "CC0-1.0",
+      "modifications": "re-proportionné en Vannier (tête ~1/4, jambes courtes, 3 doigts), visage lissé, yeux et paupières recréés (iris ambré à pupille horizontale), peau d'écorce + lichen en COLOR_0, décimation, morph targets forme_* et paupiere_* ; ossature UAL inchangée (65 os)",
+      "produitPar": "pcob"
+    },
+    {
+      "id": "vannier_coiffe_capuche",
+      "chemin": "personnages/vannier/vannier_coiffe_capuche.glb",
+      "categorie": "personnage",
+      "titre": "Vannier, capuche tressée (skinnée sur Head)",
+      "source": "création originale pcob (tools/blender/s0)",
+      "auteur": "NewShip (pcob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : tressage Geometry Nodes appliqué",
+      "produitPar": "pcob"
+    },
+    {
+      "id": "vannier_acc_sacoche",
+      "chemin": "personnages/vannier/vannier_acc_sacoche.glb",
+      "categorie": "personnage",
+      "titre": "Vannier, sacoche et ceinture tressées (skinnées sur pelvis)",
+      "source": "création originale pcob (tools/blender/s0)",
+      "auteur": "NewShip (pcob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : tressage Geometry Nodes appliqué",
+      "produitPar": "pcob"
+    },
+    {
+      "id": "vannier_anims",
+      "chemin": "personnages/vannier/vannier_anims.glb",
+      "categorie": "animation",
+      "titre": "Vannier, 8 clips (marche, course, attente, parole, accroupi, saluer, appeler, designer)",
+      "source": "Quaternius, Universal Animation Library 1 et 2 [Standard] (miroirs OpenGameArt) ; clip saluer : pcob",
+      "url": "https://opengameart.org/content/universal-animation-library",
+      "auteur": "Quaternius",
+      "licence": "CC0-1.0",
+      "modifications": "retargetés sur l'ossature du Vannier (rotations en espace monde, translation du bassin × 0,525) ; saluer = Idle_Loop + bras droit keyé par pcob",
+      "produitPar": "pcob"
+    },
+    {
+      "id": "claie_maison_panier_a",
+      "chemin": "claie/claie_maison_panier_a.glb",
+      "categorie": "maison",
+      "titre": "Maison-panier sur pilotis, variante a",
+      "source": "création originale pcob (tools/blender/s0/maison_build.py)",
+      "auteur": "NewShip (pcob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : tressage Geometry Nodes appliqué, texture de vannerie générée, LOD0/1/2, COL_*, ANC_*",
+      "produitPar": "pcob"
+    },
+    {
+      "id": "osier_saule_geant_a",
+      "chemin": "osier/osier_saule_geant_a.glb",
+      "categorie": "arbre",
+      "titre": "Saule géant de 55 m (gaine d'ascenseur, nacelle d'essai)",
+      "source": "ez-tree 1.1.0 (géométrie, paramètres tools/blender/s0/ez-tree/saule_params.json) ; écorce Poly Haven bark_willow (CC0)",
+      "url": "https://github.com/dgreenheck/ez-tree",
+      "auteur": "Daniel Greenheck (ez-tree) ; NewShip (pcob)",
+      "licence": "MIT",
+      "modifications": "port pleureur par force de croissance vers le bas, mis à 55 m, feuilles d'ez-tree remplacées par des rideaux de rameaux (texture originale), gaine, couloir, nacelle tressée, LOD par décimation ; métadonnées de l'imposteur dans les extras de la racine",
+      "produitPar": "pcob"
+    },
+    {
+      "id": "osier_saule_geant_a_imposteur",
+      "chemin": "osier/osier_saule_geant_a_imposteur.png",
+      "categorie": "texture",
+      "titre": "Saule géant, atlas d'imposteur 8 vues (4 × 2 tuiles de 512 × 1024)",
+      "source": "rendu pcob du LOD0 de osier_saule_geant_a",
+      "url": "https://github.com/dgreenheck/ez-tree",
+      "auteur": "NewShip (pcob)",
+      "licence": "MIT",
+      "modifications": "aucune (rendu) : vues orthographiques tous les 45°, fond transparent",
+      "produitPar": "pcob"
     }
   ]
 }
