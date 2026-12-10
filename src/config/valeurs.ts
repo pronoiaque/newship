@@ -337,6 +337,26 @@ export const CIEL = {
 } as const;
 
 /** Sol triplanaire (EVO-06 S1) : détail des quatre matières sur la couleur du monde. */
+/** Végétation instanciée (EVO-06 S1) : herbe, roseaux, fougères posés par cellules déterministes. */
+export const VEGETATION = {
+  /** Côté d'une cellule de placement (m). */
+  cellule_m: 8,
+  /** Plantes par cellule à densité 1 (préréglage Ultra), avant la variation locale. */
+  parCellule: 45,
+  /** Rayon de vue de la végétation à densité 1 (m) ; réduit avec la densité. */
+  rayonVue_m: 70,
+  /** Sol trop pentu (cosinus de la pente) : pas de plante. */
+  penteMin: 0.82,
+  /** Part des fougères. */
+  partFougeres: 0.12,
+  /** Sous cette altitude (m au-dessus du rayon nominal), les roseaux abondent. */
+  altitudeRoseaux: -1,
+  /** Temps de placement accordé par image (ms) : les cellules se remplissent sur plusieurs images. */
+  budgetMs: 2.5,
+  /** Amplitude du vent (m au sommet d'une plante de 1 m). */
+  vent: 0.12,
+} as const;
+
 export const SOL = {
   /** Taille d'une répétition de la texture de détail, au plus près (m). */
   echelle_m: 2.5,

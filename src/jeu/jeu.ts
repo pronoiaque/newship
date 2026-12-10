@@ -42,6 +42,7 @@ import { ATMOSPHERES } from '../config/valeurs';
 import { PreReglages } from '../config/preReglages';
 import { LumiereProche } from '../rendu/lumiere';
 import { PostTraitement } from '../rendu/post';
+import { VegetationProche } from '../rendu/vegetation';
 import { Ciel, couleurVeilleuse } from '../rendu/ciel';
 
 type Mode = 'vaisseau' | 'combinaison';
@@ -76,6 +77,7 @@ export class Jeu {
   readonly vue: VueSysteme;
   private readonly cockpit: Cockpit;
   private readonly lumiereProche: LumiereProche;
+  private readonly vegetation: VegetationProche;
   private readonly post: PostTraitement;
   private readonly ciel: Ciel;
   readonly ui: Interface;
@@ -131,6 +133,7 @@ export class Jeu {
     this.vue = new VueSysteme(scene, this.monde, this.lieux, mobile);
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
+    this.vegetation = new VegetationProche(scene, preReglages);
     this.ciel = new Ciel(scene, this.vue.ambiant);
     this.cockpit = new Cockpit(scene, this.camera);
     this.ui = new Interface(uiRacine);
@@ -588,6 +591,11 @@ export class Jeu {
       [this.vue.vaisseau],
     );
     this.post.etalonner(proche);
+    this.vegetation.mettreAJour(
+      proche ? (this.vue.corps.get(proche) ?? null) : null,
+      t,
+      performance.now() / 1000,
+    );
     // Ciel (EVO-06 S1) : dôme de diffusion dans l'atmosphère, couleur de la Veilleuse qui rougit.
     const pCorps = m.rails.position(corpsCourant, t);
     const pEtoile = m.rails.position('veilleuse', t);

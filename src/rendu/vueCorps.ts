@@ -38,6 +38,8 @@ export const budget = { restantMs: RELIEF.budgetMs, tuilesFrame: 0 };
 export class VueCorps {
   readonly racine: TransformNode;
   readonly materiau: StandardMaterial;
+  /** Dernière position de la caméra dans le repère du corps (végétation, etc.). */
+  camLocal: Vec3 = { x: 0, y: 0, z: 0 };
   private readonly tuiles = new Map<string, Tuile>();
   private volume: Mesh | null = null;
   private versionVolume = '';
@@ -88,6 +90,7 @@ export class VueCorps {
    */
   mettreAJour(camLocal: Vec3, t: number, pxParRad: number): void {
     this.horloge++;
+    this.camLocal = camLocal;
     const dist = length(camLocal);
     const f = this.forme;
     if (f.type === 'volume') {
@@ -184,7 +187,12 @@ export class VueCorps {
     const t0 = performance.now();
     const m = construireTuile(this.forme, k, RELIEF.segmentsTuile, t);
     const mesh = versMesh(`tuile-${this.forme.id}-${cle(k)}`, m, this.scene);
-    mesh.setVerticesData('solLocal', attributSol(m.positions, m.centre, this.forme.rayon), false, 4);
+    mesh.setVerticesData(
+      'solLocal',
+      attributSol(m.positions, m.centre, this.forme.rayon),
+      false,
+      4,
+    );
     mesh.material = this.materiau;
     mesh.parent = this.racine;
     this.tuiles.set(cle(k), { mesh, vu: this.horloge });

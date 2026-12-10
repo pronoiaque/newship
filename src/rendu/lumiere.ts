@@ -22,6 +22,7 @@ const MASQUE_NORMAL = 0x0fffffff;
 
 /** Maillages qui ne projettent pas d'ombre (voiles, lueurs, balises). */
 const SANS_OMBRE = /^(atm-|imp-|balises-|halo|fond-|v-flamme|v-verriere|COL_)/;
+const RECOIT_SEULEMENT = /^veg-/;
 
 /**
  * Lumière du corps proche (EVO-06 S1) : la Veilleuse est une lumière ponctuelle pour tout le
@@ -132,8 +133,7 @@ export class LumiereProche {
     if (this.enAttente.size && this.racine) {
       for (const m of this.enAttente) {
         if (m.isDisposed()) continue;
-        const proche =
-          m.isDescendantOf(this.racine) || porteurs.some((n) => m.isDescendantOf(n));
+        const proche = m.isDescendantOf(this.racine) || porteurs.some((n) => m.isDescendantOf(n));
         if (proche) this.marquerMaillage(m, true);
       }
       this.enAttente.clear();
@@ -150,9 +150,11 @@ export class LumiereProche {
     m.receiveShadows = ombre;
     const carte = this.csm?.getShadowMap();
     if (!carte?.renderList) return;
+    // La végétation reçoit les ombres sans en projeter (des milliers d'instances par cascade).
+    const projette = ombre && !RECOIT_SEULEMENT.test(m.name);
     const i = carte.renderList.indexOf(m);
-    if (ombre && i < 0) carte.renderList.push(m);
-    else if (!ombre && i >= 0) carte.renderList.splice(i, 1);
+    if (projette && i < 0) carte.renderList.push(m);
+    else if (!projette && i >= 0) carte.renderList.splice(i, 1);
   }
 
   dispose(): void {
