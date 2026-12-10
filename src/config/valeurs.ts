@@ -169,13 +169,14 @@ export const VAISSEAU = {
 } as const;
 
 // [joueur] — EVO-05 §6.3, valeurs de départ du banc.
+// Le joueur est un Vannier (LORE §3.1, EVO-06 Q-ART-05) : 1,2 m, œil à 1,05 m.
 export const JOUEUR = {
-  rayonCapsule: 0.35,
-  hauteur: 1.8,
-  marche: 6,
-  course: 10,
+  rayonCapsule: 0.3,
+  hauteur: 1.2,
+  marche: 5,
+  course: 8.5,
   froude: 0.7,
-  saut: 6,
+  saut: 4.5,
   controleAir: 0.2,
   penteMarche_deg: 35,
   penteGlisse_deg: 50,
@@ -244,17 +245,107 @@ export const LIEUX = {
 
 // [perf]
 export const PERF = {
-  scalingPC: 1.5,
-  scalingMobile: 2,
   scalingMax: 2,
-  budgetPCms: 1000 / 60,
-  budgetMobileMs: 1000 / 30,
   degradationApres_s: 3,
   remonteeApres_s: 10,
   remonteeRatio: 0.75,
   pasRemontee: 0.25,
   lissage: 0.1,
   frameIgnoreeMs: 250,
+} as const;
+
+// [prereglages] — EVO-06 §6 : « haut » = GTX 960 (pcob), « moyen » = S25 Ultra.
+// scaling : setHardwareScalingLevel de départ ; budgetMs : budget de frame du scaling adaptatif ;
+// cascades/tailleOmbre : ombres CSM (0 = pas d'ombres) ; vegetation : densité relative ;
+// squelettesMax / distancePnjComplet (m) : PNJ animés par squelette (au-delà : VAT) ;
+// bloom / ssao : 1 = actif.
+export type NiveauPreReglage = 'bas' | 'moyen' | 'haut' | 'ultra';
+export const PREREGLAGES = {
+  bas: {
+    scaling: 2,
+    budgetMs: 1000 / 30,
+    cascades: 0,
+    tailleOmbre: 1024,
+    vegetation: 0.25,
+    squelettesMax: 4,
+    distancePnjComplet: 10,
+    bloom: 0,
+    ssao: 0,
+  },
+  moyen: {
+    scaling: 1.5,
+    budgetMs: 1000 / 45,
+    cascades: 2,
+    tailleOmbre: 1024,
+    vegetation: 0.5,
+    squelettesMax: 8,
+    distancePnjComplet: 15,
+    bloom: 1,
+    ssao: 0,
+  },
+  haut: {
+    scaling: 1,
+    budgetMs: 1000 / 60,
+    cascades: 3,
+    tailleOmbre: 2048,
+    vegetation: 0.8,
+    squelettesMax: 12,
+    distancePnjComplet: 25,
+    bloom: 1,
+    ssao: 0,
+  },
+  ultra: {
+    scaling: 1,
+    budgetMs: 1000 / 60,
+    cascades: 3,
+    tailleOmbre: 2048,
+    vegetation: 1,
+    squelettesMax: 16,
+    distancePnjComplet: 30,
+    bloom: 1,
+    ssao: 1,
+  },
+} as const satisfies Record<NiveauPreReglage, Record<string, number>>;
+
+// [assets] — budgets par catégorie (EVO-06 §8, docs/blender/PROMPT-PCOB.md).
+export type CategorieAsset =
+  | 'prop'
+  | 'maison'
+  | 'batiment'
+  | 'personnage'
+  | 'arbre'
+  | 'decor'
+  | 'texture'
+  | 'animation'
+  | 'son';
+export const ASSETS = {
+  triangles: {
+    prop: 1500,
+    maison: 8000,
+    batiment: 25000,
+    personnage: 12000,
+    arbre: 30000,
+    decor: 4000,
+  },
+  texturePx: {
+    prop: 1024,
+    maison: 1024,
+    batiment: 2048,
+    personnage: 1024,
+    arbre: 2048,
+    decor: 1024,
+    texture: 2048,
+  },
+  materiauxMax: 2,
+  /** Volume total maximal de public/assets (Mo), sous le quota LFS. */
+  totalMo: 300,
+} as const;
+
+// [banc] — mesure de performance (?banc=<scène>).
+export const BANC = {
+  echauffement_s: 4,
+  segment_s: 20,
+  tourHorizon_s: 20,
 } as const;
 
 // [origin]

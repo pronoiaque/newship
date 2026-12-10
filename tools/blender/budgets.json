@@ -1,0 +1,26 @@
+{
+  "_source": "généré depuis src/config/valeurs.ts (ASSETS) par tools/blender/budgets.ts",
+  "triangles": {
+    "prop": 1500,
+    "maison": 8000,
+    "batiment": 25000,
+    "personnage": 12000,
+    "arbre": 30000,
+    "decor": 4000
+  },
+  "texturePx": {
+    "prop": 1024,
+    "maison": 1024,
+    "batiment": 2048,
+    "personnage": 1024,
+    "arbre": 2048,
+    "decor": 1024,
+    "texture": 2048
+  },
+  "materiauxMax": 2,
+  "echelle": {
+    "vannier_m": 1.2,
+    "porteHauteur_m": 1.5,
+    "porteLargeur_m": 0.8
+  }
+}

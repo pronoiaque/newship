@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "id": "temoin_caisse",
+      "chemin": "temoin/temoin_caisse.glb",
+      "categorie": "prop",
+      "titre": "Caisse-panier témoin de la chaîne d'assets",
+      "source": "NewShip, tools/assets/creer-temoin.ts",
+      "auteur": "NewShip (généré)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (généré : motif d'osier, meshopt, KTX2 ETC1S)",
+      "produitPar": "actob"
+    }
+  ]
+}

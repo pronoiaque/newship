@@ -56,6 +56,26 @@ describe('scaphandre : collide-and-slide', () => {
     expect(j.mort).toBeNull();
   });
 
+  it('Vannier de 1,2 m : œil à 1,05 m, passe une porte de 1,5 m, saute environ 1 m', () => {
+    const j = joueurAuHamac();
+    let t = 0;
+    for (let i = 0; i < 60; i++) j.pas(H, (t += H), commandesJoueurNeutres());
+    const f = monde.formes.get('osier')!;
+    const hautOeil = length(j.oeil()) - length(j.etat.p);
+    expect(hautOeil).toBeCloseTo(1.05, 1);
+    expect(JOUEUR.hauteur).toBeLessThan(1.5 - 0.1);
+    const sol0 = f.sdf(j.etat.p, t);
+    j.pas(H, (t += H), { ...commandesJoueurNeutres(), sauter: true });
+    let apogee = 0;
+    for (let i = 0; i < 180; i++) {
+      j.pas(H, (t += H), commandesJoueurNeutres());
+      apogee = Math.max(apogee, f.sdf(j.etat.p, t) - sol0);
+    }
+    // SDF d'écorce sous-estimée (×0,85) : la hauteur réelle est un peu plus grande que mesurée.
+    expect(apogee).toBeGreaterThan(0.7);
+    expect(apogee).toBeLessThan(1.4);
+  });
+
   it('une chute de haut tue (au-delà de 20 m/s)', () => {
     const j = new Joueur(monde, 'osier', add(sol, scale(dirHamac, 60)));
     let t = 0;

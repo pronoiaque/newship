@@ -12,19 +12,20 @@ const frames = (s: AdaptiveScaling, ms: number, secondes: number): number => {
 };
 
 describe('scaling adaptatif (§4.1)', () => {
-  it('1,5 sur PC, 2 sur mobile/HiDPI', () => {
-    expect(new AdaptiveScaling(scalingConfigPour(false)).level).toBe(1.5);
-    expect(new AdaptiveScaling(scalingConfigPour(true)).level).toBe(2);
+  it('niveau de départ selon le préréglage : 1 (Haut), 1,5 (Moyen), 2 (Bas)', () => {
+    expect(new AdaptiveScaling(scalingConfigPour('moyen')).level).toBe(1.5);
+    expect(new AdaptiveScaling(scalingConfigPour('bas')).level).toBe(2);
+    expect(new AdaptiveScaling(scalingConfigPour('haut')).level).toBe(1);
   });
 
   it('reste à 1,5 quand on tient 60 i/s', () => {
-    const s = new AdaptiveScaling(scalingConfigPour(false));
+    const s = new AdaptiveScaling(scalingConfigPour('moyen'));
     frames(s, 16, 20);
     expect(s.level).toBe(1.5);
   });
 
   it('descend à 2 après ~3 s au-dessus du budget, pas avant', () => {
-    const s = new AdaptiveScaling(scalingConfigPour(false));
+    const s = new AdaptiveScaling(scalingConfigPour('moyen'));
     frames(s, 25, 2);
     expect(s.level).toBe(1.5);
     frames(s, 25, 2);
@@ -32,7 +33,7 @@ describe('scaling adaptatif (§4.1)', () => {
   });
 
   it('remonte prudemment, par pas de 0,25 toutes les 10 s', () => {
-    const s = new AdaptiveScaling(scalingConfigPour(false));
+    const s = new AdaptiveScaling(scalingConfigPour('moyen'));
     frames(s, 25, 5);
     expect(s.level).toBe(2);
     frames(s, 8, 9);
@@ -46,7 +47,7 @@ describe('scaling adaptatif (§4.1)', () => {
   });
 
   it('ignore les frames aberrantes (onglet en arrière-plan)', () => {
-    const s = new AdaptiveScaling(scalingConfigPour(false));
+    const s = new AdaptiveScaling(scalingConfigPour('moyen'));
     for (let i = 0; i < 20; i++) s.update(1000);
     expect(s.level).toBe(1.5);
   });

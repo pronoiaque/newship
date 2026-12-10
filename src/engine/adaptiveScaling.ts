@@ -1,4 +1,4 @@
-import { PERF } from '../config/valeurs';
+import { type NiveauPreReglage, PERF, PREREGLAGES } from '../config/valeurs';
 
 export interface ScalingConfig {
   base: number;
@@ -60,12 +60,13 @@ export class AdaptiveScaling {
   }
 }
 
-/** Configuration par défaut selon l'appareil : 1,5 sur PC, 2 sur mobile et HiDPI. */
-export function scalingConfigPour(mobileOuHiDpi: boolean, base?: number): ScalingConfig {
+/** Configuration du scaling pour un préréglage (EVO-06) ; `base` force un niveau (?scale=). */
+export function scalingConfigPour(niveau: NiveauPreReglage, base?: number): ScalingConfig {
+  const p = PREREGLAGES[niveau];
   return {
-    base: base ?? (mobileOuHiDpi ? PERF.scalingMobile : PERF.scalingPC),
-    max: PERF.scalingMax,
-    budgetMs: mobileOuHiDpi ? PERF.budgetMobileMs : PERF.budgetPCms,
+    base: base ?? p.scaling,
+    max: Math.max(PERF.scalingMax, base ?? p.scaling),
+    budgetMs: p.budgetMs,
     degradationApres_s: PERF.degradationApres_s,
     remonteeApres_s: PERF.remonteeApres_s,
     remonteeRatio: PERF.remonteeRatio,

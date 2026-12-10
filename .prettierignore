@@ -7,3 +7,5 @@ docs/
 tools/m0/
 *.md
 package-lock.json
+public/decodeurs/
+assets-sources/

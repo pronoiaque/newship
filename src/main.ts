@@ -7,6 +7,9 @@ import { AdaptiveScaling, scalingConfigPour } from './engine/adaptiveScaling';
 import { distance } from './physics/vec3';
 import { DebugOverlay } from './ui/debugOverlay';
 import { Jeu } from './jeu/jeu';
+import { PreReglages } from './config/preReglages';
+import { configurerChargeur } from './rendu/assets/chargeur';
+import { Banc } from './outils/banc';
 import './style.css';
 import './ui/interface.css';
 
@@ -32,17 +35,24 @@ async function demarrer(): Promise<void> {
       location.replace(url);
     });
   }
-  const mobileOuHiDpi = matchMedia('(pointer: coarse)').matches || devicePixelRatio >= 2;
+  const tactile = matchMedia('(pointer: coarse)').matches;
+  const preReglages = new PreReglages(stockageLocal(), tactile, params.get('preset'));
   const scaleForce = Number(params.get('scale')) || undefined;
-  const scaling = new AdaptiveScaling(scalingConfigPour(mobileOuHiDpi, scaleForce));
+  let scaling = new AdaptiveScaling(scalingConfigPour(preReglages.niveau, scaleForce));
   scaling.actif = scaleForce === undefined;
   engine.setHardwareScalingLevel(scaling.level);
+  preReglages.surChangement((n) => {
+    scaling = new AdaptiveScaling(scalingConfigPour(n, scaleForce));
+    scaling.actif = scaleForce === undefined;
+    engine.setHardwareScalingLevel(scaling.level);
+  });
+  configurerChargeur();
 
   const scene = new Scene(engine);
   scene.skipPointerMovePicking = true;
   scene.autoClear = true;
 
-  const jeu = new Jeu(scene, engine, universe, canvas, ui);
+  const jeu = new Jeu(scene, engine, universe, canvas, ui, preReglages);
   // ?t=secondes : démarrer plus tard dans la boucle (sondes visuelles, tests).
   const tDepart = Number(params.get('t'));
   if (tDepart > 0) jeu.horloge.t = Math.min(tDepart, universe.boucle.duree_s - 1);
@@ -55,6 +65,11 @@ async function demarrer(): Promise<void> {
   const debug = new DebugOverlay(ui);
   const instrumentation = new SceneInstrumentation(scene);
   scene.onBeforeRenderObservable.add(() => jeu.frame());
+  // ?banc=<scène> : mesure de performance (EVO-06 S0), résultat affiché et exposé.
+  const nomBanc = params.get('banc');
+  const banc = nomBanc
+    ? new Banc(nomBanc, { scene, engine, jeu, instrumentation, rendu, preReglages, ui })
+    : null;
 
   let dernierOverlay = 0;
   let images = 0;
@@ -106,8 +121,18 @@ async function demarrer(): Promise<void> {
     }),
     allerA: (c: string, lat: number, lon: number, alt: number, aBord = true) =>
       jeu.allerA(c, lat, lon, alt, aBord),
+    preReglage: () => preReglages.niveau,
+    banc: () => banc?.etat ?? null,
   });
   Object.assign(window, { __newship: debugExpose });
+}
+
+function stockageLocal(): Storage | null {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
 }
 
 /** Exposé au test de fumée ; `pret` passe à vrai après 60 images rendues. */

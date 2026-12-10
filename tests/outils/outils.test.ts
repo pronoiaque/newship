@@ -1,0 +1,76 @@
+import { describe, expect, it } from 'vitest';
+import { centile, moyenneMax, statsFrames } from '../../src/outils/statistiques';
+import { PreReglages, niveauDetecte } from '../../src/config/preReglages';
+import { PREREGLAGES } from '../../src/config/valeurs';
+
+describe('statistiques du banc', () => {
+  it('centile au rang le plus proche', () => {
+    const t = Array.from({ length: 100 }, (_, i) => i + 1);
+    expect(centile(t, 50)).toBe(50);
+    expect(centile(t, 95)).toBe(95);
+    expect(centile(t, 99)).toBe(99);
+    expect(centile(t, 100)).toBe(100);
+    expect(centile([], 50)).toBe(0);
+  });
+
+  it('60 i/s réguliers, puis un accroc visible au p99', () => {
+    const s = statsFrames(Array(1000).fill(1000 / 60));
+    expect(s.ips).toBeCloseTo(60, 1);
+    expect(s.p99Ms).toBeCloseTo(16.67, 1);
+    const accrocs = [...Array(980).fill(16), ...Array(20).fill(50)];
+    const a = statsFrames(accrocs);
+    expect(a.p99Ms).toBe(50);
+    expect(a.ips1pcBas).toBe(20);
+    expect(a.ips).toBeGreaterThan(55);
+  });
+
+  it('ignore les durées nulles ou infinies', () => {
+    expect(statsFrames([0, Infinity, 20, 20]).images).toBe(2);
+    expect(moyenneMax([100, 200, 300])).toEqual({ moyenne: 200, max: 300 });
+  });
+});
+
+describe('préréglages graphiques', () => {
+  const memoire = () => {
+    const m = new Map<string, string>();
+    return {
+      getItem: (k: string) => m.get(k) ?? null,
+      setItem: (k: string, v: string) => m.set(k, v),
+    };
+  };
+
+  it('détection : tactile → Moyen (S25 Ultra), sinon Haut (GTX 960)', () => {
+    expect(niveauDetecte(true)).toBe('moyen');
+    expect(niveauDetecte(false)).toBe('haut');
+  });
+
+  it('?preset= prime sur le choix sauvegardé, qui prime sur la détection', () => {
+    const s = memoire();
+    const a = new PreReglages(s, false);
+    expect(a.niveau).toBe('haut');
+    a.definir('ultra');
+    expect(new PreReglages(s, false).niveau).toBe('ultra');
+    expect(new PreReglages(s, false, 'bas').niveau).toBe('bas');
+    expect(new PreReglages(s, false, 'n’importe-quoi').niveau).toBe('ultra');
+  });
+
+  it('prévient les abonnés au changement, une seule fois par changement', () => {
+    const p = new PreReglages(memoire(), true);
+    const vus: string[] = [];
+    p.surChangement((n) => vus.push(n));
+    p.definir('moyen');
+    p.definir('bas');
+    p.definir('bas');
+    expect(vus).toEqual(['bas']);
+    expect(p.valeurs).toBe(PREREGLAGES.bas);
+  });
+
+  it('les niveaux sont ordonnés : plus haut = plus de détails', () => {
+    const n = [PREREGLAGES.bas, PREREGLAGES.moyen, PREREGLAGES.haut, PREREGLAGES.ultra];
+    for (let i = 1; i < n.length; i++) {
+      expect(n[i]!.scaling).toBeLessThanOrEqual(n[i - 1]!.scaling);
+      expect(n[i]!.vegetation).toBeGreaterThan(n[i - 1]!.vegetation);
+      expect(n[i]!.squelettesMax).toBeGreaterThan(n[i - 1]!.squelettesMax);
+    }
+  });
+});

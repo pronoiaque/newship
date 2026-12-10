@@ -1,6 +1,7 @@
 import { GAME_SPEED_PRESETS } from '../config/valeurs';
 import { type Action, type Entrees, LIAISONS_DEFAUT } from '../entrees/entrees';
 import type { Interface } from './interface';
+import { NIVEAUX, NOMS_NIVEAUX, type PreReglages, estNiveau } from '../config/preReglages';
 
 export interface OptionsJeu {
   vitesseIdx: number;
@@ -49,6 +50,7 @@ export class Menu {
     private readonly entrees: Entrees,
     private readonly ui: Interface,
     private readonly options: OptionsJeu,
+    private readonly preReglages: PreReglages,
     private readonly actions: { nouvellePartie: () => void; appliquer: () => void },
   ) {
     this.el = document.createElement('div');
@@ -86,6 +88,9 @@ export class Menu {
             <select data-opt="vitesse">${GAME_SPEED_PRESETS.map((p, i) => `<option value="${i}" ${i === o.vitesseIdx ? 'selected' : ''}>${p.nom} ×${p.valeur}</option>`).join('')}</select>
           </label>
           <label><input type="checkbox" data-opt="assistance" ${o.assistance ? 'checked' : ''}/> Atterrissage assisté</label>
+          <label>Qualité graphique
+            <select data-opt="qualite">${NIVEAUX.map((n) => `<option value="${n}" ${n === this.preReglages.niveau ? 'selected' : ''}>${NOMS_NIVEAUX[n]}</option>`).join('')}</select>
+          </label>
           <h3>Accessibilité</h3>
           <label>Taille du texte <input type="range" min="0.8" max="1.6" step="0.1" value="${this.ui.echelleTexte}" data-opt="texte"/></label>
           <label><input type="checkbox" data-opt="flash" ${this.ui.reduireFlash ? 'checked' : ''}/> Réduire les flashs</label>
@@ -132,6 +137,9 @@ export class Menu {
         });
     on('vitesse', (e) => (o.vitesseIdx = Number(e.value)));
     on('assistance', (e) => (o.assistance = e.checked));
+    on('qualite', (e) => {
+      if (estNiveau(e.value)) this.preReglages.definir(e.value);
+    });
     on('texte', (e) => (this.ui.echelleTexte = Number(e.value)));
     on('flash', (e) => (this.ui.reduireFlash = e.checked));
     on('compteur', (e) => (this.ui.montrerCompteur = e.checked));
