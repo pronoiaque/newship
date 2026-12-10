@@ -11,6 +11,7 @@
 | EVO-03 | Portage complet du générateur d'univers en TypeScript (données + rendu de LIEUX.md et GRAPHE.md) | conçue | à décider |
 | EVO-04 | Moteur et UX d'ensemble : rails analytiques, horloge et rendez-vous du lore, repères, sphères d'influence, machine d'états du contact, cockpit et casque diégétiques | **intégrée** le 2026-12-04 (PR « jeu complet » ; Q&R : 17 R, `docs/MOTEUR-UX.md`) | M2–M5 |
 | EVO-05 | Relief modelé : forme SDF unique par corps (rendu, collision, pose, instruments), sphère-cube en quadtree + volumes, transitions point → imposteur → globe → sol, contrôleur de personnage sur relief, relief daté | **intégrée** le 2026-12-04 (PR « jeu complet » ; Q&R : 13 R, `docs/RELIEF.md`) | M2–M5 |
+| EVO-06 | Monde vivant : direction artistique 3D, village de Claie (≈ 140 constructions, 8 quartiers), PNJ incarnés avec personnalité de mouvement et routines, secrets ancrés et itinéraires générés par seed et testés, intérieur de la Nasse, pipeline d'assets libres ; cible GTX 960 | **conçue** le 2026-12-10 (Auto Q&R : 15 R, `docs/MONDE-VIVANT.md`), attend le feu vert | M7+ |
 
 ## EVO-01 — Socle M1
 
