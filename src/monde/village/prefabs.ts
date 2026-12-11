@@ -35,6 +35,8 @@ export interface PrefabDef {
   cols: PrimitiveCol[];
   ancres: Ancre[];
   aabb: { min: [number, number, number]; max: [number, number, number] };
+  /** Matériaux (un draw call par matériau et par niveau de détail affiché). */
+  materiaux: number;
   /** Points des faces horizontales du LOD0 (planchers), pour le test collision ⇄ visuel. */
   sols: [number, number, number][];
   /** Métadonnées d'imposteur (saules), si le glb en porte. */

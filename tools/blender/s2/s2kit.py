@@ -183,3 +183,11 @@ def captures(rac, lods, sh, cible, dist, vann=None, vues=((35, 14), (0, 6))):
         R.cam(cible, dist, az, el); R.shot(f'{sh}/{rac.name}_{i}.png')
     if v: kit.retirer(v)
     lods[1].hide_render = lods[2].hide_render = False
+
+def col_paroi_centre(rac, prefixe, c, r, z0, h, pans=12, sans=()):
+    arc = 2 * math.pi * r / pans
+    for i in range(pans):
+        if i in sans: continue
+        an = -math.pi / 2 + i / pans * 2 * math.pi
+        kit.col_box(f'COL_box_{prefixe}_{i+1}', (arc / 2 * 1.02, 0.05, h / 2),
+                    Vector((c.x + math.cos(an) * r, c.y + math.sin(an) * r, z0 + h / 2)), an + math.pi / 2, rac)

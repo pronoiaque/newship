@@ -55,6 +55,8 @@ export const schemaPlan = z.object({
   ),
   riviere: z.object({ points: z.array(xz).min(3), gue: xz }),
   rampe: z.object({ azimut_deg: z.number() }),
+  /** Gradins de l'amphithéâtre : anneaux plats [rayon intérieur, rayon extérieur] (m). */
+  gradins: z.array(xz).default([]),
   emplacements: z.array(emplacement),
   sentiers: z.object({
     noeuds: z.array(z.object({ id: z.string(), x: z.number(), z: z.number() })),

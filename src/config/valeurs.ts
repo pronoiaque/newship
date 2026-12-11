@@ -461,28 +461,33 @@ export const VILLAGE = {
   /** Hauteur d'un palier de terrasse sur le versant (m). */
   palierTerrasse_m: 3.5,
   /** Part des terrasses dans le profil du versant (0 : versant lisse, 1 : marches). */
-  partTerrasse: 0.4,
+  partTerrasse: 0.3,
   /** Part du relief brut conservée dans la combe (grain du sol). */
-  grainConserve: 0.12,
+  grainConserve: 0.03,
   /** Surélévation de la crête au-dessus du relief au centre (m). */
   rehausseCrete_m: 4,
   /** Crête de la Rampe : surélévation (m), demi-largeur angulaire (°) et radiale (m). */
-  creteRampe_m: 7,
+  creteRampe_m: 3,
   creteRampeLargeur_deg: 16,
   creteRampeRadial_m: 20,
   /** Lit de la rivière : demi-largeur du lit (m), profondeur au milieu (m), pente des berges. */
   litDemiLargeur_m: 4,
   litProfondeur_m: 1.1,
-  pente_berge: 0.45,
+  pente_berge: 0.5,
   /** L'eau affleure sous le sol le plus bas rencontré depuis la source (m). */
   eauSousSol_m: 0.35,
-  /** Facteur de Lipschitz du champ d'écorce d'Osier (pente maximale du versant ≈ 0,7). */
-  facteurSdfOsier: 0.8,
-  /** Collisions des prefabs : grille de hachage (m) et borne du champ hors des primitives (m). */
+  /** Facteur de Lipschitz du champ d'écorce d'Osier (pente ≤ 0,62 dans la combe, comme ailleurs). */
+  facteurSdfOsier: 0.85,
+  /**
+   * Collisions des prefabs : grille de hachage (m) et borne du champ hors des primitives (m). La
+   * borne dépasse le plus grand rayon de contact (coque du vaisseau, 3 m) : sinon le vaisseau se
+   * croirait au contact partout dans le village.
+   */
   celluleComposite_m: 8,
-  margeComposite_m: 2,
-  /** Pose : enfouissement maximal d'un pied de pilotis (m), flottement toléré (m). */
-  enfouissementMax_m: 0.6,
+  margeComposite_m: 8,
+  /** Pose : enfouissement maximal d’un pied (m ; la Rampe, rigide sur 30 m, épouse mal la courbure
+   * d’Osier : 30²/2R ≈ 1,1 m), flottement toléré (m). */
+  enfouissementMax_m: 0.9,
   flottementMax_m: 0.05,
   /** Interpénétration tolérée entre deux prefabs non liés (m). */
   interpenetrationMax_m: 0.02,

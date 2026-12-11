@@ -131,18 +131,26 @@ export class Village {
     const a = add(scale(b.e1, Math.cos(r)), scale(b.e2, Math.sin(r)));
     const c = cross(a, b.n);
     const q = quatBase(a, b.n, c);
-    // Sur pieds : la base est posée au plus bas des pieds (les autres s'enfoncent un peu).
+    // Sur pieds : la base est posée au plus bas des pieds (les autres s'enfoncent un peu). Le
+    // prefab est rigide et le sol s'incurve : chaque pied est projeté exactement sur la combe.
     let hb = this.sol(x, z);
     const ps = pieds(def);
     if (ps.length) {
-      hb = Infinity;
-      for (const f of ps) {
-        const fx = x + (f.x * Math.cos(r) - f.z * Math.sin(r)) * e.echelle;
-        const fz = z + (f.x * Math.sin(r) + f.z * Math.cos(r)) * e.echelle;
-        hb = Math.min(hb, this.sol(fx, fz));
+      // Deux passes : la position horizontale des pieds dépend un peu de la hauteur de la base.
+      for (let passe = 0; passe < 2; passe++) {
+        const o = scale(b.n, this.rayon + hb);
+        let min = Infinity;
+        for (const f of ps) {
+          const P = add(o, qRot(q, scale(f, e.echelle)));
+          const rP = length(P);
+          const l = this.repere.local(scale(P, 1 / rP));
+          min = Math.min(min, hb + this.sol(l.x, l.z) - (rP - this.rayon));
+        }
+        hb = min;
       }
     }
-    const origine = scale(b.n, this.rayon + hb + e.hauteur_m);
+    // 1 cm d'ancrage : absorbe l'écart entre le repère tangent et la projection de la combe.
+    const origine = scale(b.n, this.rayon + hb - (ps.length ? 0.01 : 0) + e.hauteur_m);
     return { id: e.id, type: e.type, quartier: e.quartier, def, origine, q, echelle: e.echelle, x, z };
   }
 

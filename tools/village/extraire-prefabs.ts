@@ -106,7 +106,8 @@ async function extraire(io: NodeIO, chemin: string, id: string, categorie: strin
       const forme = String(ex.forme) as PrimitiveCol['forme'];
       const dims: [number, number, number] =
         forme === 'box'
-          ? ((ex.demi_dimensions_m as number[]).map(r4) as [number, number, number])
+          ? // extras en axes Blender (Z en haut) ; le nœud glTF a Y en haut : (x, z, y).
+            ((([a, b, c]) => [a, c, b])((ex.demi_dimensions_m as number[]).map(r4)) as [number, number, number])
           : forme === 'sphere'
             ? [r4(Number(ex.rayon_m)), 0, 0]
             : [r4(Number(ex.rayon_m)), r4(Number(ex.hauteur_m)), 0];
@@ -160,6 +161,7 @@ async function extraire(io: NodeIO, chemin: string, id: string, categorie: strin
       min: [r4(min[0]!), r4(min[1]!), r4(-max[2]!)],
       max: [r4(max[0]!), r4(max[1]!), r4(-min[2]!)],
     },
+    materiaux: doc.getRoot().listMaterials().length,
     sols: sols.filter((_, i) => i % pas === 0),
     ...(imposteur ? { imposteur } : {}),
   };

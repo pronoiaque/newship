@@ -14,6 +14,8 @@ interface Pad {
   z: number;
   r: number;
   h: number;
+  /** Largeur du raccord : assez large pour que la pente reste marchable. */
+  marge: number;
 }
 
 /** Point d'une polyligne : distance, abscisse curviligne (m). */
@@ -77,12 +79,13 @@ export class Combe {
   private readonly hCentre: number;
   private readonly hCrete: number;
   private readonly pads: Pad[] = [];
+  private readonly ancresGradins: [number, number][];
   readonly riviere: [number, number][];
   /** Niveau de l'eau (au-dessus du rayon nominal) le long de la rivière, par mètre d'abscisse. */
   private readonly niveaux: number[] = [];
   private readonly longueur: number;
   private readonly azRampe: number;
-  readonly sMax: number;
+  sMax: number;
 
   constructor(
     readonly repere: RepereCombe,
@@ -94,12 +97,36 @@ export class Combe {
     this.hCentre = base(repere.n);
     this.hCrete = this.hCentre + VILLAGE.rehausseCrete_m;
     this.azRampe = (plan.rampe.azimut_deg * Math.PI) / 180;
+    // Gradins : reparamétrisation radiale linéaire par morceaux (chaque gradin se replie sur son
+    // rayon moyen ; les intervalles s'étirent en conséquence). Continue, monotone.
+    const ancres: [number, number][] = [[0, 0]];
+    for (const [a, b] of plan.gradins) ancres.push([a, (a + b) / 2], [b, (a + b) / 2]);
+    ancres.push([VILLAGE.rayonCombe_m, VILLAGE.rayonCombe_m]);
+    this.ancresGradins = ancres;
     // Places puis emplacements : la hauteur d'un pad est celle du profil (sans pad) en son centre.
+    // Les places passent en dernier : leur replat l'emporte sur les raccords des emplacements.
     const sources = [
-      ...plan.places.map((p) => ({ x: p.centre[0], z: p.centre[1], r: p.rayon })),
       ...padsEmplacements,
+      ...plan.places.map((p) => ({ x: p.centre[0], z: p.centre[1], r: p.rayon })),
     ];
-    for (const p of sources) this.pads.push({ ...p, h: this.profil(p.x, p.z, base(repere.dir(p.x, p.z)), false) });
+    for (const p of sources) {
+      const h = this.profil(p.x, p.z, base(repere.dir(p.x, p.z)), false);
+      // Raccord : on l'élargit jusqu'à ce que la pente du raccord reste sous 0,7.
+      const ecartA = (d: number): number => {
+        let e = 0;
+        for (let k = 0; k < 16; k++) {
+          const a = (k / 16) * 2 * Math.PI;
+          const x = p.x + Math.cos(a) * d;
+          const z = p.z + Math.sin(a) * d;
+          e = Math.max(e, Math.abs(this.profil(x, z, base(repere.dir(x, z)), false) - h));
+        }
+        return e;
+      };
+      let marge = Math.max(3, p.r * 0.4);
+      while (marge < 30 && (1.5 * ecartA(p.r + marge)) / marge > 0.5) marge += 1;
+      this.pads.push({ ...p, h, marge });
+      this.sMax = Math.max(this.sMax, Math.hypot(p.x, p.z) + p.r + marge + 1);
+    }
     // Rivière : lissée, puis niveau d'eau monotone (jamais plus haut que l'amont).
     this.riviere = lisserPolyligne(plan.riviere.points, 6);
     let L = 0;
@@ -150,10 +177,40 @@ export class Combe {
   private profil(x: number, z: number, h: number, avecPads: boolean): number {
     const s = Math.hypot(x, z);
     const R = VILLAGE.rayonCombe_m;
-    if (s >= this.sMax) return h;
+    let out = h;
+    if (s < VILLAGE.rayonCombe_m + VILLAGE.raccord_m) out = this.cuvette(x, z, s, h);
+    if (avecPads)
+      for (const pd of this.pads) {
+        const dp = Math.hypot(x - pd.x, z - pd.z);
+        if (dp >= pd.r + pd.marge) continue;
+        out += (pd.h - out) * lisse((pd.r + pd.marge - dp) / pd.marge);
+      }
+    void R;
+    return out;
+  }
+
+  /** Rayon « déplié » des gradins (identité au-delà de la crête). */
+  private rayonGradins(s: number): number {
+    const a = this.ancresGradins;
+    for (let i = 0; i + 1 < a.length; i++) {
+      const [s0, t0] = a[i]!;
+      const [s1, t1] = a[i + 1]!;
+      if (s <= s1) return s1 > s0 ? t0 + ((s - s0) / (s1 - s0)) * (t1 - t0) : t1;
+    }
+    return s;
+  }
+
+  /** Cuvette, terrasses et crête (sans les replats). */
+  private cuvette(x0: number, z0: number, s0: number, h: number): number {
+    const R = VILLAGE.rayonCombe_m;
+    const s = this.rayonGradins(s0);
+    const kk = s0 > 1e-9 ? s / s0 : 1;
+    const x = x0 * kk;
+    const z = z0 * kk;
     const D = VILLAGE.profondeur_m;
     // Versant : de 0 (fond) à 1 (crête).
-    const v = lisse((s - VILLAGE.rayonFond_m) / (R - VILLAGE.rayonFond_m));
+    // Versant linéaire (pente constante ≈ 0,32, ×1,36 entre les gradins) : la pente reste ≤ 0,62.
+    const v = sat((s - VILLAGE.rayonFond_m) / (R - VILLAGE.rayonFond_m));
     const lineaire = v * D;
     const p = VILLAGE.palierTerrasse_m;
     const k = lineaire / p;
@@ -169,15 +226,7 @@ export class Combe {
     hb += VILLAGE.creteRampe_m * wa * wr;
     // Raccord avec le relief brut au-delà de la crête.
     const w = 1 - lisse((s - R) / VILLAGE.raccord_m);
-    let out = h + (hb - h) * w;
-    if (avecPads)
-      for (const pd of this.pads) {
-        const dp = Math.hypot(x - pd.x, z - pd.z);
-        const marge = Math.max(3, pd.r * 0.8);
-        if (dp >= pd.r + marge) continue;
-        out += (pd.h - out) * lisse((pd.r + marge - dp) / marge);
-      }
-    return out;
+    return h + (hb - h) * w;
   }
 
   /** Hauteur du sol (au-dessus du rayon nominal) : le profil, puis le lit de la rivière. */
@@ -185,18 +234,43 @@ export class Combe {
     if (d.x * this.repere.n.x + d.y * this.repere.n.y + d.z * this.repere.n.z < Math.cos(this.sMax / this.repere.rayon)) return h;
     const { x, z } = this.repere.local(d);
     let out = this.profil(x, z, h, true);
-    const { d: dr, u } = distancePolyligne(this.riviere, x, z);
-    const hw = VILLAGE.litDemiLargeur_m;
-    const lim = hw + 30;
-    if (dr < lim) {
-      const eau = this.niveauEau(u);
-      const lit =
-        dr < hw
-          ? eau - VILLAGE.litProfondeur_m * (1 - (dr / hw) ** 2)
-          : eau + (dr - hw) * VILLAGE.pente_berge;
-      out = Math.min(out, lit);
-    }
+    out = Math.min(out, this.lit(x, z));
     return out;
+  }
+
+  /**
+   * Lit de la rivière : minimum, sur tous les segments, du profil « fond parabolique puis berge »
+   * autour de chaque segment. Chaque terme est continu (projection bornée sur son segment) : le
+   * minimum l'est aussi, même dans les courbes où le point le plus proche saute de segment.
+   */
+  private lit(x: number, z: number): number {
+    const hw = VILLAGE.litDemiLargeur_m;
+    // Le lit remonte doucement vers la crête : il rejoint le relief brut avant le bord de la zone.
+    const ferme = Math.max(0, Math.hypot(x, z) - 100) * 0.12;
+    let best = Infinity;
+    let acc = 0;
+    const r = this.riviere;
+    for (let i = 0; i + 1 < r.length; i++) {
+      const [ax, az] = r[i]!;
+      const [bx, bz] = r[i + 1]!;
+      const dx = bx - ax;
+      const dz = bz - az;
+      const L2 = dx * dx + dz * dz;
+      const L = Math.sqrt(L2);
+      const t = sat(((x - ax) * dx + (z - az) * dz) / L2);
+      const d = Math.hypot(x - ax - dx * t, z - az - dz * t);
+      const eau = this.niveauEau(acc + t * L);
+      const v =
+        d < hw ? eau - VILLAGE.litProfondeur_m * (1 - (d / hw) ** 2) : eau + (d - hw) * VILLAGE.pente_berge;
+      if (v < best) best = v;
+      acc += L;
+    }
+    return best + ferme;
+  }
+
+  /** La direction est-elle dans la zone modelée (combe et replats) ? */
+  contient(d: Vec3): boolean {
+    return d.x * this.repere.n.x + d.y * this.repere.n.y + d.z * this.repere.n.z >= Math.cos(this.sMax / this.repere.rayon);
   }
 
   /** Abscisse et distance à la rivière d'un point (x, z). */

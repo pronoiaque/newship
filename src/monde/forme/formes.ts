@@ -255,7 +255,9 @@ export class Ecorce implements Forme {
   sdf(p: Vec3, t: number): number {
     const r = length(p);
     const d = r > 1e-6 ? scale(p, 1 / r) : v3(0, 1, 0);
-    const s = (r - (this.rayon + this.hauteur(d, t))) * this.facteur;
+    const h = this.hauteur(d, t);
+    const k = this.facteur;
+    const s = (r - (this.rayon + h)) * k;
     return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
   }
 
