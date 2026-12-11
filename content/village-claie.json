@@ -9,10 +9,10 @@
    "id": "place",
    "nom": "La Place aux lanternes",
    "centre": [
-    36,
-    -16
+    4,
+    -15
    ],
-   "rayon": 18
+   "rayon": 12
   },
   {
    "id": "hamac",
@@ -27,8 +27,8 @@
    "id": "hune",
    "nom": "La Hune",
    "centre": [
-    -16,
-    10
+    -12,
+    6
    ],
    "rayon": 8
   },
@@ -36,8 +36,8 @@
    "id": "musee",
    "nom": "Le Musée bas",
    "centre": [
-    -16,
-    3
+    -12,
+    0
    ],
    "rayon": 6
   },
@@ -54,10 +54,10 @@
    "id": "ateliers",
    "nom": "Les Ateliers",
    "centre": [
-    -45,
-    -45
+    -30,
+    38
    ],
-   "rayon": 25
+   "rayon": 22
   },
   {
    "id": "riviere",
@@ -111,12 +111,12 @@
    "nom": "Allée de la Place",
    "points": [
     [
-     4,
-     -2
+     2,
+     -3
     ],
     [
-     34,
-     -16
+     4,
+     -15
     ]
    ]
   },
@@ -141,40 +141,22 @@
  ],
  "places": [
   {
-   "id": "place_lanternes",
-   "nom": "La Place aux lanternes",
-   "centre": [
-    34,
-    -16
-   ],
-   "rayon": 12
-  },
-  {
-   "id": "place_hamac",
-   "nom": "Le Hamac",
-   "centre": [
-    0,
-    0
-   ],
-   "rayon": 8
-  },
-  {
-   "id": "place_ateliers",
-   "nom": "La cour des Ateliers",
-   "centre": [
-    -36,
-    -44
-   ],
-   "rayon": 17
-  },
-  {
    "id": "crete_rampe",
    "nom": "Le replat de la Rampe",
    "centre": [
     0,
-    112
+    120
    ],
-   "rayon": 16
+   "rayon": 12
+  },
+  {
+   "id": "place_lanternes",
+   "nom": "La Place aux lanternes",
+   "centre": [
+    4,
+    -15
+   ],
+   "rayon": 9
   }
  ],
  "riviere": {
@@ -226,11 +208,11 @@
  },
  "gradins": [
   [
-   43,
-   51
+   41,
+   53
   ],
   [
-   73,
+   75,
    81
   ]
  ],
@@ -240,18 +222,17 @@
    "prefab": "osier_saule_geant_a",
    "type": "saule",
    "quartier": "hamac",
-   "x": -16,
-   "z": 10,
-   "echelle": 1.15,
-   "aplanir_m": 12
+   "x": -12,
+   "z": 6,
+   "echelle": 1.15
   },
   {
    "id": "ascenseur_hune",
    "prefab": "claie_ascenseur",
    "type": "ascenseur",
    "quartier": "hune",
-   "x": -16,
-   "z": 17,
+   "x": -12,
+   "z": 13,
    "rot_deg": 0
   },
   {
@@ -266,8 +247,8 @@
    "prefab": "claie_tour_lanternes",
    "type": "tour",
    "quartier": "place",
-   "x": 40,
-   "z": -20
+   "x": 7,
+   "z": -17
   },
   {
    "id": "rampe",
@@ -275,8 +256,8 @@
    "type": "rampe",
    "quartier": "rampe",
    "x": 0,
-   "z": 110,
-   "rot_deg": 0
+   "z": 114,
+   "rot_deg": 90
   },
   {
    "id": "moulin_brises",
@@ -377,27 +358,27 @@
    "prefab": "claie_plateforme",
    "type": "plateforme",
    "quartier": "ateliers",
-   "x": -49,
-   "z": -44,
-   "rot_deg": 180
+   "x": -39.4,
+   "z": 30.78,
+   "rot_deg": 46.27
   },
   {
    "id": "plateforme_2",
    "prefab": "claie_plateforme",
    "type": "plateforme",
    "quartier": "ateliers",
-   "x": -39,
-   "z": -44,
-   "rot_deg": 180
+   "x": -32.5,
+   "z": 38,
+   "rot_deg": 31.37
   },
   {
    "id": "plateforme_3",
    "prefab": "claie_plateforme",
    "type": "plateforme",
    "quartier": "ateliers",
-   "x": -23,
-   "z": -44,
-   "rot_deg": 180
+   "x": -18.9,
+   "z": 46.29,
+   "rot_deg": 31.37
   },
   {
    "id": "passerelle_1",
@@ -419,14 +400,23 @@
    "id": "maison_1",
    "prefab": "claie_maison_panier_b",
    "type": "maison",
+   "quartier": "riviere",
+   "x": 47,
+   "z": 0,
+   "rot_deg": 0
+  },
+  {
+   "id": "maison_2",
+   "prefab": "claie_maison_panier_c",
+   "type": "maison",
    "quartier": "jardins",
    "x": 40.7,
    "z": 23.5,
    "rot_deg": 30
   },
   {
-   "id": "maison_2",
-   "prefab": "claie_maison_panier_c",
+   "id": "maison_3",
+   "prefab": "claie_maison_panier_d",
    "type": "maison",
    "quartier": "jardins",
    "x": 23.5,
@@ -434,8 +424,8 @@
    "rot_deg": 60
   },
   {
-   "id": "maison_3",
-   "prefab": "claie_maison_panier_d",
+   "id": "maison_4",
+   "prefab": "claie_maison_panier_a",
    "type": "maison",
    "quartier": "jardins",
    "x": 0,
@@ -443,30 +433,12 @@
    "rot_deg": 90
   },
   {
-   "id": "maison_4",
-   "prefab": "claie_maison_panier_a",
-   "type": "maison",
-   "quartier": "jardins",
-   "x": -23.5,
-   "z": 40.7,
-   "rot_deg": 120
-  },
-  {
-   "id": "maison_5",
-   "prefab": "claie_maison_panier_b",
-   "type": "maison",
-   "quartier": "jardins",
-   "x": -38.43,
-   "z": 27.06,
-   "rot_deg": 144.85
-  },
-  {
    "id": "maison_6",
    "prefab": "claie_maison_panier_c",
    "type": "maison",
    "quartier": "jardins",
-   "x": 75.52,
-   "z": 15.02,
+   "x": 76.5,
+   "z": 15.22,
    "rot_deg": 11.25
   },
   {
@@ -474,8 +446,8 @@
    "prefab": "claie_maison_panier_d",
    "type": "maison",
    "quartier": "jardins",
-   "x": 67.61,
-   "z": 36.85,
+   "x": 68.49,
+   "z": 37.33,
    "rot_deg": 28.59
   },
   {
@@ -483,36 +455,45 @@
    "prefab": "claie_maison_panier_a",
    "type": "maison",
    "quartier": "jardins",
-   "x": 34.81,
-   "z": 68.68,
-   "rot_deg": 63.12
+   "x": 35.26,
+   "z": 69.58,
+   "rot_deg": 63.13
+  },
+  {
+   "id": "maison_9",
+   "prefab": "claie_maison_panier_b",
+   "type": "maison",
+   "quartier": "jardins",
+   "x": 17.5,
+   "z": 76.01,
+   "rot_deg": 77.03
   },
   {
    "id": "maison_10",
    "prefab": "claie_maison_panier_c",
    "type": "maison",
    "quartier": "jardins",
-   "x": -42.78,
-   "z": 64.02,
-   "rot_deg": 123.75
+   "x": -15.22,
+   "z": 76.5,
+   "rot_deg": 101.25
   },
   {
    "id": "atelier_jonc",
    "prefab": "claie_maison_panier_d",
    "type": "maison",
    "quartier": "ateliers",
-   "x": -75.52,
-   "z": -15.02,
-   "rot_deg": 191.25
+   "x": -43.33,
+   "z": 64.85,
+   "rot_deg": 123.75
   },
   {
    "id": "maison_14",
    "prefab": "claie_maison_panier_c",
    "type": "maison",
-   "quartier": "riviere",
-   "x": 3.57,
-   "z": -76.92,
-   "rot_deg": -87.34
+   "quartier": "ateliers",
+   "x": -52.54,
+   "z": -57.65,
+   "rot_deg": 227.66
   }
  ],
  "sentiers": {
@@ -524,8 +505,8 @@
    },
    {
     "id": "place",
-    "x": 34,
-    "z": -16
+    "x": 4,
+    "z": -15
    },
    {
     "id": "gue",
@@ -534,8 +515,8 @@
    },
    {
     "id": "ateliers",
-    "x": -40,
-    "z": -36
+    "x": -30,
+    "z": 38
    },
    {
     "id": "grand_saule",
@@ -623,8 +604,8 @@
   },
   {
    "lieu": "os4",
-   "x": 34,
-   "z": -16
+   "x": 2,
+   "z": -13
   },
   {
    "lieu": "os5",
@@ -638,8 +619,8 @@
   },
   {
    "lieu": "os9",
-   "x": -16,
-   "z": 3
+   "x": -12,
+   "z": 0
   },
   {
    "lieu": "os11",

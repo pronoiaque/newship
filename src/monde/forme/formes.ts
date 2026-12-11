@@ -49,6 +49,8 @@ export interface Forme {
   /** Cellules par côté pour le maillage volumique. */
   cellules?: number;
   atmosphere?: Atmosphere;
+  /** Zones sans végétation (bâtiments, allées, lit de rivière : EVO-06 S2). */
+  exclureVegetation?: (p: Vec3) => boolean;
   /** Structures tisserandes : légère émission géométrique. */
   emission?: RGB;
 }
@@ -135,6 +137,7 @@ export class Ecorce implements Forme {
   atmosphere?: Atmosphere;
   graviteLocale?: Forme['graviteLocale'];
   private extraSdf?: (p: Vec3, t: number) => number;
+  exclureVegetation?: (p: Vec3) => boolean;
   /** Modelage local du relief (la combe de Claie sur Osier), appliqué après les terrasses. */
   modeleur?: (d: Vec3, h: number) => number;
   /** Facteur de Lipschitz du champ (pente maximale du relief). */
@@ -649,6 +652,7 @@ export class Formes {
           const v = new Village(dirLatLon(plan.centre.lat, plan.centre.lon), R, brut, plan);
           e.modeleur = (dir, h) => v.combe.hauteur(dir, h);
           e.facteur = VILLAGE.facteurSdfOsier;
+          e.exclureVegetation = (p) => v.sansVegetation(p);
           e.ajouter((p) => v.composite.sdf(p), Math.max(e.rayonEnglobant, v.composite.rayonMax));
           this.village = v;
         }

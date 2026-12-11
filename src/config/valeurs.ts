@@ -452,22 +452,22 @@ export const ENTREES = {
 export const VILLAGE = {
   /** Rayon de la combe jusqu'à la crête (m, arc au sol) ; diamètre ≈ 220 m. */
   rayonCombe_m: 110,
-  /** Profondeur du fond sous la crête (m). */
-  profondeur_m: 25,
+  /** Profondeur du fond sous la crête (m) : la courbure d’Osier en reprend ~15 m à 110 m. */
+  profondeur_m: 35,
   /** Rayon du fond presque plat (place, Hamac, rivière). */
-  rayonFond_m: 32,
+  rayonFond_m: 22,
   /** Raccord entre la crête et le relief brut d'Osier (m). */
   raccord_m: 30,
   /** Hauteur d'un palier de terrasse sur le versant (m). */
   palierTerrasse_m: 3.5,
   /** Part des terrasses dans le profil du versant (0 : versant lisse, 1 : marches). */
-  partTerrasse: 0.3,
+  partTerrasse: 0.15,
   /** Part du relief brut conservée dans la combe (grain du sol). */
   grainConserve: 0.03,
   /** Surélévation de la crête au-dessus du relief au centre (m). */
   rehausseCrete_m: 4,
   /** Crête de la Rampe : surélévation (m), demi-largeur angulaire (°) et radiale (m). */
-  creteRampe_m: 3,
+  creteRampe_m: 1,
   creteRampeLargeur_deg: 16,
   creteRampeRadial_m: 20,
   /** Lit de la rivière : demi-largeur du lit (m), profondeur au milieu (m), pente des berges. */

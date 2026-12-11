@@ -217,7 +217,6 @@ export class Marchabilite {
     const j = Math.floor(na.col / n);
     const tanP = Math.tan((JOUEUR.penteMarche_deg * Math.PI) / 180);
     const comp = this.village.composite;
-    const R = this.village.rayon;
     const rc = JOUEUR.rayonCapsule;
     for (let dj = -1; dj <= 1; dj++)
       for (let di = -1; di <= 1; di++) {

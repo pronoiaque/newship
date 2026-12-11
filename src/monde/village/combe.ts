@@ -123,7 +123,7 @@ export class Combe {
         return e;
       };
       let marge = Math.max(3, p.r * 0.4);
-      while (marge < 30 && (1.5 * ecartA(p.r + marge)) / marge > 0.5) marge += 1;
+      while (marge < 30 && (1.5 * ecartA(p.r + marge)) / marge > 0.45) marge += 1;
       this.pads.push({ ...p, h, marge });
       this.sMax = Math.max(this.sMax, Math.hypot(p.x, p.z) + p.r + marge + 1);
     }

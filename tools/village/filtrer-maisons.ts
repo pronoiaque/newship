@@ -43,7 +43,7 @@ brut.emplacements = brut.emplacements.filter((x) => !ids.has(x.id));
 type M = { id: string; type: string; x?: number; z?: number; quartier?: string };
 const maisons = (brut.emplacements as M[]).filter((x) => x.type === 'maison');
 const atelier = maisons.reduce((a, b) =>
-  Math.hypot(a.x! + 45, a.z! + 45) <= Math.hypot(b.x! + 45, b.z! + 45) ? a : b,
+  Math.hypot(a.x! + 30, a.z! - 38) <= Math.hypot(b.x! + 30, b.z! - 38) ? a : b,
 );
 atelier.id = 'atelier_jonc';
 atelier.quartier = 'ateliers';

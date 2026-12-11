@@ -25,16 +25,16 @@ def ajouter(e, r):
     if 'x' in e: occupe.append((e['x'], e['z'], r))
 rot_vers_centre = lambda x, z: round(math.degrees(math.atan2(-x, z)), 2)
 
-occupe += [(34, -16, 30), (0, 112, 42)]   # places (rayon + raccord)
+occupe += [(4, -15, 12), (0, 106, 24)]   # places (rayon + raccord)
 # Le Hamac et le Grand Saule ; la Hune sur son ascenseur, au-dessus du tronc.
 occupe.append((0, 0, 4))
-ajouter({'id': 'grand_saule', 'prefab': 'osier_saule_geant_a', 'type': 'saule', 'quartier': 'hamac', 'x': -16, 'z': 10, 'echelle': 1.15, 'aplanir_m': 12}, 6)
-ajouter({'id': 'ascenseur_hune', 'prefab': 'claie_ascenseur', 'type': 'ascenseur', 'quartier': 'hune', 'x': -16, 'z': 17, 'rot_deg': 0}, 2)
+ajouter({'id': 'grand_saule', 'prefab': 'osier_saule_geant_a', 'type': 'saule', 'quartier': 'hamac', 'x': -12, 'z': 6, 'echelle': 1.15}, 6)
+ajouter({'id': 'ascenseur_hune', 'prefab': 'claie_ascenseur', 'type': 'ascenseur', 'quartier': 'hune', 'x': -12, 'z': 13, 'rot_deg': 0}, 2)
 ajouter({'id': 'hune', 'prefab': 'claie_hune', 'type': 'hune', 'quartier': 'hune', 'sur': 'ascenseur_hune:ANC_support_haut'}, 0)
 # Place aux lanternes, tour.
-ajouter({'id': 'tour_lanternes', 'prefab': 'claie_tour_lanternes', 'type': 'tour', 'quartier': 'place', 'x': 40, 'z': -20}, 14)
+ajouter({'id': 'tour_lanternes', 'prefab': 'claie_tour_lanternes', 'type': 'tour', 'quartier': 'place', 'x': 7, 'z': -17}, 14)
 # Rampe d'envol sur la crête nord (azimut 90°) ; moulin à brises sur la crête ouest.
-ajouter({'id': 'rampe', 'prefab': 'claie_rampe_envol', 'type': 'rampe', 'quartier': 'rampe', 'x': 0, 'z': 110, 'rot_deg': 0}, 0)
+ajouter({'id': 'rampe', 'prefab': 'claie_rampe_envol', 'type': 'rampe', 'quartier': 'rampe', 'x': 0, 'z': 114, 'rot_deg': 90}, 0)
 occupe.append((0, 111, 18))
 ajouter({'id': 'moulin_brises', 'prefab': 'claie_moulin_brises', 'type': 'moulin', 'quartier': 'rampe', 'x': -98, 'z': -40, 'rot_deg': rot_vers_centre(-98, -40), 'aplanir_m': 5}, 9)
 # Moulin à aubes : à 5,5 m de la rivière, roue (+x local) vers l'eau.
@@ -51,16 +51,22 @@ for i, (n, x, z) in enumerate([('b', -64, 46), ('c', 50, 60), ('a', 84, -6), ('b
 for i, (x, z) in enumerate([(-64, 46), (50, 60), (-30, -74)]):
     E.append({'id': f'nacelle_{i+1}', 'prefab': 'claie_nacelle', 'type': 'nacelle', 'quartier': 'canopee', 'x': x + 9, 'z': z + 3, 'hauteur_m': 21 + 3 * i})
 # Ateliers : trois plateformes, une passerelle, un pont de corde.
-P = [(-49, -44), (-39, -44), (-23, -44)]
+# sur le premier gradin (plat), le long d'arcs de 10 m puis 16 m.
+R1 = 50.0
+th = [math.radians(142), None, None]
+th[1] = th[0] - 10 / R1
+th[2] = th[1] - 16 / R1
+P = [(round(R1 * math.cos(t), 2), round(R1 * math.sin(t), 2)) for t in th]
 for i, (x, z) in enumerate(P):
-    assert libre(x, z, 4), (x, z)
-    ajouter({'id': f'plateforme_{i+1}', 'prefab': 'claie_plateforme', 'type': 'plateforme', 'quartier': 'ateliers', 'x': x, 'z': z, 'rot_deg': 180}, 4)
+    a = th[min(i, 1)] - (5 if i == 0 else 8) / R1 if i < 2 else th[2] + 8 / R1
+    rot = round(math.degrees(math.atan2(math.cos(a), -math.sin(a))) + 180, 2)
+    ajouter({'id': f'plateforme_{i+1}', 'prefab': 'claie_plateforme', 'type': 'plateforme', 'quartier': 'ateliers', 'x': x, 'z': z, 'rot_deg': rot}, 4)
 E.append({'id': 'passerelle_1', 'prefab': 'claie_passerelle_6', 'type': 'passerelle', 'quartier': 'ateliers', 'de': 'plateforme_1', 'vers': 'plateforme_2'})
 E.append({'id': 'pont_1', 'prefab': 'claie_pont_corde_12', 'type': 'pont', 'quartier': 'ateliers', 'de': 'plateforme_2', 'vers': 'plateforme_3'})
-occupe += [(-44, -44, 3), (-31, -44, 3), (-36, -44, 19)]
+occupe += [((P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2, 6), ((P[1][0] + P[2][0]) / 2, (P[1][1] + P[2][1]) / 2, 9)]
 # Maisons-paniers : deux anneaux, porte vers le centre ; l'atelier de Jonc est la première.
 n = 0
-for rayon, nb, phase in ((47, 12, 0.0), (77, 16, 0.5)):
+for rayon, nb, phase in ((47, 12, 0.0), (78, 16, 0.5)):
     for k in range(nb):
         an = (k + phase) / nb * 2 * math.pi
         for essai in range(6):
@@ -82,34 +88,32 @@ print('maisons', n, 'emplacements', len(E))
 plan = {
     'centre': {'lieu': 'os12', 'lat': 15.6, 'lon': -98.1},
     'quartiers': [
-        {'id': 'place', 'nom': 'La Place aux lanternes', 'centre': [36, -16], 'rayon': 18},
+        {'id': 'place', 'nom': 'La Place aux lanternes', 'centre': [4, -15], 'rayon': 12},
         {'id': 'hamac', 'nom': 'Le Hamac et le Grand Saule', 'centre': [-6, 5], 'rayon': 18},
-        {'id': 'hune', 'nom': 'La Hune', 'centre': [-16, 10], 'rayon': 8},
-        {'id': 'musee', 'nom': 'Le Musée bas', 'centre': [-16, 3], 'rayon': 6},
+        {'id': 'hune', 'nom': 'La Hune', 'centre': [-12, 6], 'rayon': 8},
+        {'id': 'musee', 'nom': 'Le Musée bas', 'centre': [-12, 0], 'rayon': 6},
         {'id': 'rampe', 'nom': "La Rampe d'envol", 'centre': [0, 110], 'rayon': 25},
-        {'id': 'ateliers', 'nom': 'Les Ateliers', 'centre': [-45, -45], 'rayon': 25},
+        {'id': 'ateliers', 'nom': 'Les Ateliers', 'centre': [-30, 38], 'rayon': 22},
         {'id': 'riviere', 'nom': 'La Rivière lente et le Gué', 'centre': [0, -36], 'rayon': 30},
         {'id': 'jardins', 'nom': 'Les Jardins de mousse et les Ruches', 'centre': [55, 55], 'rayon': 30},
         {'id': 'canopee', 'nom': 'La canopée', 'centre': [0, 0], 'rayon': 100},
     ],
     'axes': [
         {'id': 'grande_allee', 'nom': 'Grande allée (Hamac → Rampe)', 'points': [[0, 4], [4, 40], [0, 96]]},
-        {'id': 'allee_place', 'nom': 'Allée de la Place', 'points': [[4, -2], [34, -16]]},
+        {'id': 'allee_place', 'nom': 'Allée de la Place', 'points': [[2, -3], [4, -15]]},
         {'id': 'allee_gue', 'nom': 'Allée du Gué', 'points': [[0, -4], [2, -33], [8, -60]]},
     ],
     'places': [
-        {'id': 'place_lanternes', 'nom': 'La Place aux lanternes', 'centre': [34, -16], 'rayon': 12},
-        {'id': 'place_hamac', 'nom': 'Le Hamac', 'centre': [0, 0], 'rayon': 8},
-        {'id': 'place_ateliers', 'nom': 'La cour des Ateliers', 'centre': [-36, -44], 'rayon': 17},
-        {'id': 'crete_rampe', 'nom': "Le replat de la Rampe", 'centre': [0, 112], 'rayon': 16},
+        {'id': 'crete_rampe', 'nom': "Le replat de la Rampe", 'centre': [0, 120], 'rayon': 12},
+        {'id': 'place_lanternes', 'nom': 'La Place aux lanternes', 'centre': [4, -15], 'rayon': 9},
     ],
     'riviere': {'points': riviere, 'gue': [2, -34]},
     'rampe': {'azimut_deg': 90},
-    'gradins': [[43, 51], [73, 81]],
+    'gradins': [[41, 53], [75, 81]],
     'emplacements': E,
     'sentiers': {
-        'noeuds': [{'id': 'hamac', 'x': 0, 'z': 0}, {'id': 'place', 'x': 34, 'z': -16}, {'id': 'gue', 'x': 2, 'z': -34},
-                   {'id': 'ateliers', 'x': -40, 'z': -36}, {'id': 'grand_saule', 'x': -12, 'z': 4}, {'id': 'rampe', 'x': 0, 'z': 90},
+        'noeuds': [{'id': 'hamac', 'x': 0, 'z': 0}, {'id': 'place', 'x': 4, 'z': -15}, {'id': 'gue', 'x': 2, 'z': -34},
+                   {'id': 'ateliers', 'x': -30, 'z': 38}, {'id': 'grand_saule', 'x': -12, 'z': 4}, {'id': 'rampe', 'x': 0, 'z': 90},
                    {'id': 'jardins', 'x': 40, 'z': 40}, {'id': 'moulin', 'x': -46, 'z': 4}],
         'aretes': [['hamac', 'place'], ['hamac', 'gue'], ['hamac', 'grand_saule'], ['hamac', 'rampe'], ['gue', 'ateliers'],
                    ['grand_saule', 'moulin'], ['moulin', 'ateliers'], ['place', 'jardins'], ['jardins', 'rampe']],
@@ -119,10 +123,10 @@ plan = {
         {'lieu': 'os12', 'x': 0, 'z': 0},
         {'lieu': 'os1', 'emplacement': 'hune', 'ancre': 'ANC_lanterne_1', 'hauteur_m': -3.0},
         {'lieu': 'os2', 'emplacement': 'rampe', 'ancre': 'ANC_envol_1'},
-        {'lieu': 'os4', 'x': 34, 'z': -16},
+        {'lieu': 'os4', 'x': 2, 'z': -13},
         {'lieu': 'os5', 'x': 62, 'z': 74},
         {'lieu': 'os6', 'emplacement': 'atelier_jonc', 'ancre': 'ANC_porte_1'},
-        {'lieu': 'os9', 'x': -16, 'z': 3},
+        {'lieu': 'os9', 'x': -12, 'z': 0},
         {'lieu': 'os11', 'x': 2, 'z': -34},
     ],
 }

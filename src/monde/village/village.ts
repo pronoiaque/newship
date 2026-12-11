@@ -1,7 +1,7 @@
 import { type Vec3, add, cross, dot, length, normalize, scale, sub } from '../../physics/vec3';
 import { type Quat, qMul, qRot } from '../../physics/quat';
-import { Composite, type PrimitiveMonde } from '../forme/composites';
-import { Combe } from './combe';
+import { Composite, englobante, type PrimitiveMonde } from '../forme/composites';
+import { Combe, distancePolyligne } from './combe';
 import { type Emplacement, type PlanVillage, planClaie } from './plan';
 import { type PrefabDef, pieds, prefab, quat, vec } from './prefabs';
 import { RepereCombe } from './repere';
@@ -91,6 +91,49 @@ export class Village {
           source: p.id,
         });
     this.composite = new Composite(prims);
+    // Masque sans végétation (grille de 1 m) : emprises des prefabs, allées, lit de la rivière.
+    const n = this.masqueN;
+    const demi = n / 2;
+    const marquer = (x: number, z: number) => {
+      const i = Math.floor(x + demi);
+      const j = Math.floor(z + demi);
+      if (i >= 0 && j >= 0 && i < n && j < n) this.masque[j * n + i] = 1;
+    };
+    for (const p of prims) {
+      const { min, max } = englobante(p);
+      const coins = [min, max, { x: min.x, y: max.y, z: min.z }, { x: max.x, y: min.y, z: max.z }];
+      let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      for (const c of coins) {
+        const l = this.repere.local(normalize(c));
+        x0 = Math.min(x0, l.x); x1 = Math.max(x1, l.x); z0 = Math.min(z0, l.z); z1 = Math.max(z1, l.z);
+      }
+      if (x1 - x0 > 40 || z1 - z0 > 40) continue;
+      for (let x = Math.floor(x0) - 1; x <= x1 + 1; x++) for (let z = Math.floor(z0) - 1; z <= z1 + 1; z++) marquer(x, z);
+    }
+    for (let j = 0; j < n; j++)
+      for (let i = 0; i < n; i++) {
+        const x = i - demi + 0.5;
+        const z = j - demi + 0.5;
+        if (this.combe.surRiviere(x, z).d < 5.5) marquer(x, z);
+        else
+          for (const a of plan.axes)
+            if (distancePolyligne(a.points, x, z).d < 1.3) {
+              marquer(x, z);
+              break;
+            }
+      }
+  }
+
+  private readonly masqueN = 300;
+  private readonly masque = new Uint8Array(300 * 300);
+
+  /** Pas de végétation ici (point du corps) ? */
+  sansVegetation(p: Vec3): boolean {
+    const l = this.repere.local(normalize(p));
+    const i = Math.floor(l.x + this.masqueN / 2);
+    const j = Math.floor(l.z + this.masqueN / 2);
+    if (i < 0 || j < 0 || i >= this.masqueN || j >= this.masqueN) return false;
+    return this.masque[j * this.masqueN + i] === 1;
   }
 
   /** Hauteur du sol (au-dessus du rayon nominal) au point (x, z) de la combe. */

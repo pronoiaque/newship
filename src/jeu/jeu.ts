@@ -13,6 +13,7 @@ import {
 import { Monde } from '../monde/monde';
 import { Horloge } from '../temps/horloge';
 import { Savoir, type Stockage } from './savoir';
+import { VueVillage } from '../rendu/village';
 import { type LieuPose, lieuAPortee, lieuObserve, poserLieux } from './lieux';
 import { Vaisseau, commandesNeutres, type CommandesVaisseau } from '../physique/vaisseau';
 import { Joueur, type CommandesJoueur } from '../physique/joueur';
@@ -71,6 +72,8 @@ export class Jeu {
   readonly horloge: Horloge;
   readonly savoir: Savoir;
   readonly lieux: LieuPose[];
+  /** Rendu du village de Claie (EVO-06 S2). */
+  village: VueVillage | null = null;
   vaisseau: Vaisseau;
   joueur: Joueur;
   mode: Mode = 'combinaison';
@@ -134,6 +137,9 @@ export class Jeu {
 
     VueCorps.atelier ??= AtelierTuiles.creer(univers);
     this.vue = new VueSysteme(scene, this.monde, this.lieux, mobile);
+    // Village de Claie (EVO-06 S2), sous la racine d'Osier : éclairé et porteur d'ombres.
+    const osier = this.vue.corps.get('osier');
+    if (osier && this.monde.formes.village) this.village = new VueVillage(scene, osier, this.monde.formes.village);
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);
