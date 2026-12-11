@@ -502,6 +502,13 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `BANC.segment_s` | 20 |
 | `BANC.tourHorizon_s` | 20 |
 
+Mesures du banc Claie sur pcob (GTX 960, WebGPU, Haut, 1920×1080 ; cible tenue si i/s ≥ 57 et
+p95 ≤ 20,8 ms) :
+
+- S2 (2026-12-11) : 59,4 / 59,9 i/s, 114 à 134 draw calls ;
+- S3 (2026-12-11) : 57,2 / 59,7 i/s, p95 20,3 / 19,6 ms, 135 à 156 draw calls (trois passages
+  sur trois au-dessus de la cible, marge de 0,2 à 0,4 i/s) ; `docs/bancs/2026-12-11_pcob_claie_haut_s3.json`.
+
 ## [village]
 
 Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabilité, eau.
@@ -542,6 +549,36 @@ Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabil
 | `VILLAGE.eauVitesse_ms` | 0.35 | vitesse du courant |
 | `VILLAGE.eauEchelleNormales_m` | 6 | échelle des normales de l'eau |
 | `VILLAGE.eauEcume_m` | 0.9 | largeur de l'écume le long des berges |
+
+Claie, la vie (EVO-06 S3) : props, lanternes, faune légère, brises porteuses, ambiances sonores.
+
+| Clé | Valeur | Rôle |
+|---|---|---|
+| `VILLAGE.propPetit_m` | 1 | emprise sous laquelle un prop disparaît au-delà du LOD1 |
+| `VILLAGE.secteursProps` | 4 | secteurs de fusion des props (en plus du fond) |
+| `VILLAGE.propsLod1_m` | 22 | bascule LOD0 → LOD1 des props |
+| `VILLAGE.propsLod2_m` | 55 | bascule LOD1 → LOD2 des props (petits props masqués) |
+| `VILLAGE.propsVisibles_m` | 110 | au-delà, les props ne sont plus affichés |
+| `VILLAGE.lanternes.bas` | 0 | lumières de lanternes en préréglage Bas |
+| `VILLAGE.lanternes.moyen` | 6 | … en Moyen (S25 Ultra) |
+| `VILLAGE.lanternes.haut` | 16 | … en Haut (GTX 960) : les 16 plus proches |
+| `VILLAGE.lanternes.ultra` | 16 | … en Ultra |
+| `VILLAGE.lanternePortee_m` | 9 | portée d'une lanterne |
+| `VILLAGE.lanterneIntensite` | 1.4 | intensité d'une lanterne la nuit |
+| `VILLAGE.lanternesMaj_images` | 15 | réaffectation des lumières (images) |
+| `VILLAGE.lanternesParMaillage` | 5 | lanternes au plus par maillage (limite des blocs d'uniformes) |
+| `VILLAGE.faune.oiseaux` | 10 | oiseaux-navettes (vol en huit) |
+| `VILLAGE.faune.insectes` | 60 | insectes-lanternes |
+| `VILLAGE.faune.papillons` | 36 | papillons de pollen (le jour) |
+| `VILLAGE.faune.poissons` | 18 | poissons-rubans |
+| `VILLAGE.faune.rongeurs` | 8 | rongeurs-pelotes |
+| `VILLAGE.faune.escargots` | 12 | escargots de résine |
+| `VILLAGE.fauneVisible_m` | 90 | au-delà, la faune n'est plus animée |
+| `VILLAGE.brises.particules` | 260 | particules par colonne de brise |
+| `VILLAGE.brises.hauteur_m` | 18 | hauteur d'une colonne |
+| `VILLAGE.brises.vitesse_ms` | 1.6 | vitesse de montée du pollen |
+| `VILLAGE.ambianceVolume` | 0.5 | volume général des ambiances |
+| `VILLAGE.ambiancePortee_m` | 35 | portée d'une source d'ambiance |
 
 ## [origin]
 

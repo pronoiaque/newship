@@ -37,10 +37,16 @@ export interface PrefabDef {
   aabb: { min: [number, number, number]; max: [number, number, number] };
   /** Matériaux (un draw call par matériau et par niveau de détail affiché). */
   materiaux: number;
+  /** Noms des matériaux : le rendu fusionne par nom (un draw call par nom et par secteur). */
+  nomsMateriaux: string[];
   /** Points des faces horizontales du LOD0 (planchers), pour le test collision ⇄ visuel. */
   sols: [number, number, number][];
   /** Métadonnées d'imposteur (saules), si le glb en porte. */
   imposteur?: { fichier: string; cadre_m: [number, number]; centre_y_m: number } | undefined;
+  /** Props (S3) : famille d'objets (artisanat, recuperation, quotidien, nature). */
+  famille?: string | undefined;
+  /** Couleurs de sommet (COLOR_0, sRGB) du LOD0 : vérifiées contre la palette de Claie. */
+  couleurs?: string[] | undefined;
 }
 
 export interface Catalogue {

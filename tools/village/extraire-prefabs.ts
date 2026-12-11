@@ -139,10 +139,13 @@ async function extraire(
   const max = [-Infinity, -Infinity, -Infinity];
   const sols: [number, number, number][] = [];
   let imposteur: PrefabDef['imposteur'];
+  let famille: string | undefined;
+  const couleurs = new Set<string>();
   const visiter = (n: Node, parent: M4): void => {
     const m = mul(parent, trs(n));
     const nom = n.getName();
     const ex = n.getExtras() as Record<string, unknown>;
+    if (typeof ex.famille === 'string') famille = ex.famille;
     if (typeof ex.imposteur === 'string') {
       const meta = JSON.parse(ex.imposteur) as {
         fichier: string;
@@ -171,6 +174,17 @@ async function extraire(
       for (const prim of n.getMesh()!.listPrimitives()) {
         const pos = prim.getAttribute('POSITION')!;
         const idx = prim.getIndices();
+        const col = prim.getAttribute('COLOR_0');
+        if (col) {
+          const srgb = (c: number) =>
+            Math.round(255 * (c <= 0.0031308 ? 12.92 * c : 1.055 * Math.pow(c, 1 / 2.4) - 0.055));
+          for (let i = 0; i < col.getCount(); i++) {
+            const c = col.getElement(i, [0, 0, 0, 0]);
+            couleurs.add(
+              '#' + [0, 1, 2].map((k) => srgb(c[k]!).toString(16).padStart(2, '0')).join(''),
+            );
+          }
+        }
         const P: number[][] = [];
         for (let i = 0; i < pos.getCount(); i++) {
           const v = appl(m, pos.getElement(i, [0, 0, 0]));
@@ -215,8 +229,15 @@ async function extraire(
       max: [r4(max[0]!), r4(max[1]!), r4(-min[2]!)],
     },
     materiaux: doc.getRoot().listMaterials().length,
+    nomsMateriaux: doc
+      .getRoot()
+      .listMaterials()
+      .map((m) => m.getName())
+      .sort(),
     sols: sols.filter((_, i) => i % pas === 0),
     ...(imposteur ? { imposteur } : {}),
+    ...(famille ? { famille } : {}),
+    ...(couleurs.size ? { couleurs: [...couleurs].sort() } : {}),
   };
 }
 

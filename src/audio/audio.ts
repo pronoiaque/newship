@@ -75,6 +75,11 @@ export class Audio {
     }
   }
 
+  /** Graphe audio (contexte et bus maître) une fois démarré : pour les ambiances (S3). */
+  get graphe(): { ctx: AudioContext; maitre: GainNode } | null {
+    return this.ctx && this.maitre ? { ctx: this.ctx, maitre: this.maitre } : null;
+  }
+
   regler(volume: number, voix: boolean): void {
     this.volume = volume;
     this.voix = voix;
