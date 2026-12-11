@@ -2,7 +2,32 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : EVO-06 « monde vivant », sprint S0 — outillage (**livré le 2026-12-10**)
+## Jalon courant : EVO-06 « monde vivant », sprint S1 — rendu de base (**livré le 2026-12-10**)
+
+Le sprint S1 apporte, en GLSL **et** WGSL (WebGPU d'abord, repli WebGL2) :
+
+- **lumière proche** (`src/rendu/lumiere.ts`) : directionnelle de la Veilleuse avec ombres CSM
+  (cascades et taille selon le préréglage, PCF), projeteurs filtrés par cascade, relief limité à la
+  première cascade ; la végétation reçoit les ombres sans en projeter ;
+- **post-traitement** (`src/rendu/post.ts`) : HDR, tonemapping neutre, bloom, FXAA, vignette,
+  étalonnage par monde (`ETALONNAGE`) ; MSAA ×4 et SSAO à demi-résolution en Ultra ;
+- **ciel** (`src/rendu/ciel.ts`) : dôme Rayleigh + Mie, disque de la Veilleuse qui rougit au fil
+  de la boucle, ambiante hémisphérique jour / nuit ;
+- **sol triplanaire** (`src/rendu/materiaux/sol.ts`) : quatre matières Poly Haven CC0 (herbe,
+  argile, roche, mousse) en un KTX2 UASTC, mélange par pente, altitude et bruit, fondu au loin ;
+  position dans le corps en attribut de sommet `solLocal` ;
+- **végétation** (`src/monde/vegetation.ts`, `src/rendu/vegetation.ts`) : herbe, roseaux, fougères
+  en thin instances (3 dessins), placement déterministe par cellules, vent et fondu tramé ;
+- **tuiles en Web Workers** (`src/monde/forme/travailleur.ts`, `src/rendu/atelierTuiles.ts`) :
+  1 à 2 workers, tuile parente gardée jusqu'au retour des enfants, `?worker=0` pour le repli.
+
+Banc Claie sur actob (Intel HD 520, WebGPU, Haut, 1280×720, scaling 1) : 41,5 i/s au tour
+d'horizon, 50,3 i/s vers le ciel, 246 draw calls en moyenne. La cible de 60 i/s se juge sur la
+GTX 960 de pcob.
+
+L'**eau** passe en S2 (pcob). Captures : `/home/taiji/Documents/IA/Claude/Jeux Video 2026/NewShip/captures/s1-*.png`.
+
+### Sprint S0 — outillage (livré le 2026-12-10)
 
 M0 à M6 sont **fusionnés** dans `main` (2026-12-04). EVO-06 est conçue (`docs/MONDE-VIVANT.md`)
 et planifiée (`docs/PLAN-EVO-06.md`). Le sprint S0 apporte :
@@ -72,7 +97,8 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 - `?debug` : affiche le panneau de debug au lancement (F3 le bascule).
 - `?t=300` : démarre la boucle à 300 s.
 - `?aller=corps,lat,lon,alt[,pied]` : téléporte (à bord, ou à pied avec `pied`).
-- `?rendu=webgl2`, `?scale=1.25`, `?nosw` (sans service worker).
+- `?rendu=webgl2`, `?scale=1.25`, `?nosw` (sans service worker), `?worker=0` (tuiles maillées
+  sur le fil principal).
 - `?preset=bas|moyen|haut|ultra` : force le préréglage graphique (sinon choix du menu, puis détection).
 - `?banc=claie|temoin|orbite` : banc de performance (échauffement, deux segments de 20 s, résultat
   dans un panneau avec « Copier le JSON »).
@@ -97,11 +123,15 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 - **Dialogues longs** : `tools/generate-content.ts` est un squelette (EVO-03) ; le jeu utilise
   les indices et textes de `universe.json`.
 - Le bundle reste lourd (Babylon par chemins profonds) : passe d'allègement à faire.
+- WebGPU : erreur bénigne « Destroyed texture … used in a submit » quand le scaling automatique
+  change la résolution avec le pipeline de post-traitement (absente au banc, scaling figé).
+- `?t=400` : le joueur démarre en l'air près de Lisière au lieu d'Osier (à vérifier sur main).
+- Le placement de la végétation (~0,7 ms par cellule) tourne sur le fil principal, étalé sous
+  budget ; à passer dans les workers si le banc le réclame.
 - `src/physics/` (Verlet, orbites) ne sert plus au jeu ; conservé pour le banc de calibration.
 
 ## Prochaine action
 
-1. pcob exécute `docs/blender/COMMANDE-S0.md` (Vannier, maison-panier, saule géant) et lance le banc
-   `npm run banc -- --scene claie --preset haut --visible` (puis `--scene temoin`) ; le S25 Ultra
-   ouvre `?banc=claie&preset=moyen`.
-2. Ces mesures fixent les budgets réels avant le sprint S1 (Claie, premier quartier).
+1. pcob lance le banc S1 sur la GTX 960 : `npm run banc -- --scene claie --preset haut --visible`
+   (cible ≥ 60 i/s), et le S25 Ultra ouvre `?banc=claie&preset=moyen` (cible ≥ 45 i/s).
+2. pcob réalise S2 (Claie, la structure) avec l'eau : `docs/blender/COMMANDE-S2.md`.

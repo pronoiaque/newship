@@ -218,6 +218,8 @@ export const ATMOSPHERES: Record<string, Atmosphere> = {
 
 // [relief] — EVO-05 : formes procédurales.
 export const RELIEF = {
+  /** Tuiles demandées aux Web Workers et pas encore revenues, au plus (EVO-06 S1). */
+  tuilesEnVolMax: 16,
   /** Segments par côté de tuile (sommets = segments + 1). */
   segmentsTuile: 24,
   /** Erreur géométrique projetée tolérée (px) avant de subdiviser. */
@@ -306,6 +308,80 @@ export const PREREGLAGES = {
     ssao: 1,
   },
 } as const satisfies Record<NiveauPreReglage, Record<string, number>>;
+
+// [rendu] — EVO-06 S1 : ombres, post-traitement, sol, ciel, végétation, eau.
+export const RENDU = {
+  /** Portée des ombres en cascades (m) et répartition log/linéaire des cascades. */
+  ombreDistance: 220,
+  ombreLambda: 0.85,
+  ombreBiais: 0.0008,
+  ombreBiaisNormal: 0.02,
+  /** Le relief (tuiles) ne porte d'ombre que dans ce nombre de cascades proches. */
+  ombreCascadesRelief: 1,
+  exposition: 1.05,
+  contraste: 1.12,
+  vignette: 1.4,
+  bloomSeuil: 0.82,
+  bloomPoids: 0.32,
+  ssaoDistance: 120,
+} as const;
+
+/** Ciel vu de l'intérieur d'une atmosphère (EVO-06 S1). */
+export const CIEL = {
+  rayonDome: 3000,
+  intensite: 1.4,
+  /** Demi-angle minimal du disque de la Veilleuse (rad), pour qu'il reste visible. */
+  demiAngleMin: 0.012,
+  ambiantNuit: 0.1,
+  ambiantJour: 0.55,
+  veilleuseDebut: '#fff0d8',
+  veilleuseFin: '#ff8a50',
+} as const;
+
+/** Sol triplanaire (EVO-06 S1) : détail des quatre matières sur la couleur du monde. */
+/** Végétation instanciée (EVO-06 S1) : herbe, roseaux, fougères posés par cellules déterministes. */
+export const VEGETATION = {
+  /** Côté d'une cellule de placement (m). */
+  cellule_m: 8,
+  /** Plantes par cellule à densité 1 (préréglage Ultra), avant la variation locale. */
+  parCellule: 45,
+  /** Rayon de vue de la végétation à densité 1 (m) ; réduit avec la densité. */
+  rayonVue_m: 70,
+  /** Sol trop pentu (cosinus de la pente) : pas de plante. */
+  penteMin: 0.82,
+  /** Part des fougères. */
+  partFougeres: 0.12,
+  /** Sous cette altitude (m au-dessus du rayon nominal), les roseaux abondent. */
+  altitudeRoseaux: -1,
+  /** Temps de placement accordé par image (ms) : les cellules se remplissent sur plusieurs images. */
+  budgetMs: 2.5,
+  /** Amplitude du vent (m au sommet d'une plante de 1 m). */
+  vent: 0.12,
+} as const;
+
+export const SOL = {
+  /** Taille d'une répétition de la texture de détail, au plus près (m). */
+  echelle_m: 2.5,
+  /** Au-delà, le détail s'efface (fondu de 60 % à 100 % de cette distance). */
+  distanceFondu_m: 260,
+  /** Force du détail (0 : couleur du monde seule). */
+  intensite: 0.65,
+} as const;
+
+/** Étalonnage par monde (courbes de couleur globales) ; `espace` hors de tout corps. */
+export const ETALONNAGE: Record<
+  string,
+  { saturation: number; teinte: number; densite: number; exposition: number }
+> = {
+  espace: { saturation: 0, teinte: 30, densite: 0, exposition: 1 },
+  osier: { saturation: 12, teinte: 45, densite: 8, exposition: 1 },
+  lisiere: { saturation: 6, teinte: 25, densite: 18, exposition: 0.95 },
+  diapason: { saturation: -6, teinte: 200, densite: 10, exposition: 1.05 },
+  soufflet: { saturation: 8, teinte: 35, densite: 20, exposition: 0.95 },
+  reflux: { saturation: -10, teinte: 210, densite: 6, exposition: 1 },
+  ourlet: { saturation: -4, teinte: 40, densite: 4, exposition: 1.05 },
+  frimas: { saturation: -12, teinte: 200, densite: 14, exposition: 1.1 },
+};
 
 // [assets] — budgets par catégorie (EVO-06 §8, docs/blender/PROMPT-PCOB.md).
 export type CategorieAsset =

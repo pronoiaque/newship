@@ -40,10 +40,18 @@ import { Menu, type OptionsJeu } from '../ui/menu';
 import { Audio } from '../audio/audio';
 import { ATMOSPHERES } from '../config/valeurs';
 import { PreReglages } from '../config/preReglages';
+import { LumiereProche } from '../rendu/lumiere';
+import { PostTraitement } from '../rendu/post';
+import { VegetationProche } from '../rendu/vegetation';
+import { AtelierTuiles } from '../rendu/atelierTuiles';
+import { VueCorps } from '../rendu/vueCorps';
+import { Ciel, couleurVeilleuse } from '../rendu/ciel';
 
 type Mode = 'vaisseau' | 'combinaison';
 
 const DEG = 180 / Math.PI;
+/** En deçà de cette altitude (en rayons du corps), le corps est « proche » : ombres et étalonnage. */
+const RENDU_PROCHE_RAYONS = 3;
 
 function stockageNavigateur(): Stockage | null {
   try {
@@ -70,6 +78,10 @@ export class Jeu {
   readonly camera: FreeCamera;
   readonly vue: VueSysteme;
   private readonly cockpit: Cockpit;
+  private readonly lumiereProche: LumiereProche;
+  private readonly vegetation: VegetationProche;
+  private readonly post: PostTraitement;
+  private readonly ciel: Ciel;
   readonly ui: Interface;
   private readonly carte: Carte;
   private readonly journal: Journal;
@@ -120,7 +132,12 @@ export class Jeu {
     this.camera.inputs.clear();
     scene.setRenderingAutoClearDepthStencil(1, true, true, false);
 
+    VueCorps.atelier ??= AtelierTuiles.creer(univers);
     this.vue = new VueSysteme(scene, this.monde, this.lieux, mobile);
+    this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
+    this.post = new PostTraitement(scene, this.camera, preReglages);
+    this.vegetation = new VegetationProche(scene, preReglages);
+    this.ciel = new Ciel(scene, this.vue.ambiant);
     this.cockpit = new Cockpit(scene, this.camera);
     this.ui = new Interface(uiRacine);
     this.carte = new Carte(uiRacine, this.monde);
@@ -560,11 +577,46 @@ export class Jeu {
     });
     // Atmosphère : voilée quand on est dedans (on la voit au-dessus de soi).
     const corpsCourant = this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps;
+    const alt = altitude(m, this.mode === 'vaisseau' ? v.etat : this.joueur.etat, t);
+    const rayonCourant = m.rails.def(corpsCourant).rayon;
     this.vue.atmosphereVue(
       corpsCourant,
-      altitude(m, this.mode === 'vaisseau' ? v.etat : this.joueur.etat, t) <
-        (ATMOSPHERES[corpsCourant]?.epaisseurR ?? 0) * m.rails.def(corpsCourant).rayon,
+      alt < (ATMOSPHERES[corpsCourant]?.epaisseurR ?? 0) * rayonCourant,
     );
+    // Corps proche : éclairé par la directionnelle à ombres (EVO-06 S1) tant qu'on en est près.
+    const proche = alt < RENDU_PROCHE_RAYONS * rayonCourant ? corpsCourant : null;
+    const dirLumiere = normalize(
+      sub(m.rails.position(corpsCourant, t), m.rails.position('veilleuse', t)),
+    );
+    this.lumiereProche.mettreAJour(
+      proche ? (this.vue.corps.get(proche)?.racine ?? null) : null,
+      dirLumiere,
+      [this.vue.vaisseau],
+    );
+    this.post.etalonner(proche);
+    this.vegetation.mettreAJour(
+      proche ? (this.vue.corps.get(proche) ?? null) : null,
+      t,
+      performance.now() / 1000,
+    );
+    // Ciel (EVO-06 S1) : dôme de diffusion dans l'atmosphère, couleur de la Veilleuse qui rougit.
+    const pCorps = m.rails.position(corpsCourant, t);
+    const pEtoile = m.rails.position('veilleuse', t);
+    const versEtoile = sub(pEtoile, oeil);
+    const dEtoile = length(versEtoile);
+    const atm = ATMOSPHERES[corpsCourant];
+    const epaisseur = (atm?.epaisseurR ?? 0) * rayonCourant;
+    const couleur = couleurVeilleuse(t / this.horloge.duree);
+    this.vue.lumiere.diffuse = couleur;
+    this.lumiereProche.soleil.diffuse = couleur;
+    this.ciel.mettreAJour({
+      haut: normalize(sub(oeil, pCorps)),
+      soleil: scale(versEtoile, 1 / dEtoile),
+      demiAngle: Math.atan(m.rails.rayon('veilleuse', t) / dEtoile),
+      couleurAtm: atm?.couleur ?? null,
+      densite: atm ? Math.min(1, Math.max(0, 1 - alt / epaisseur)) : 0,
+      couleurSoleil: couleur,
+    });
     this.interfaceFrame(oeil, q);
   }
 

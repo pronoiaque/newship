@@ -9,6 +9,7 @@ import { RELIEF } from '../config/valeurs';
 import type { Forme } from '../monde/forme/formes';
 import {
   type CleTuile,
+  type Maillage,
   construireTuile,
   directionTuile,
   espacementTuile,
@@ -17,6 +18,9 @@ import {
 import { type Vec3, dot, length, normalize, scale, sub } from '../physics/vec3';
 import type { Quat } from '../physics/quat';
 import { versMesh } from './maillageBabylon';
+import { PluginSol } from './materiaux/sol';
+import { attributSol } from '../monde/forme/tuileAtelier';
+import type { AtelierTuiles } from './atelierTuiles';
 
 const cle = (k: CleTuile): string => `${k.face}/${k.niveau}/${k.ix}/${k.iy}`;
 
@@ -37,6 +41,14 @@ export const budget = { restantMs: RELIEF.budgetMs, tuilesFrame: 0 };
 export class VueCorps {
   readonly racine: TransformNode;
   readonly materiau: StandardMaterial;
+  /** Atelier de tuiles partagé (Web Workers) ; null : maillage synchrone. */
+  static atelier: AtelierTuiles | null = null;
+  /** Tuiles demandées à l'atelier, pas encore revenues. */
+  private readonly enVol = new Set<string>();
+  /** Incrémentée à chaque invalidation : les tuiles d'une génération passée sont jetées. */
+  private generation = 0;
+  /** Dernière position de la caméra dans le repère du corps (végétation, etc.). */
+  camLocal: Vec3 = { x: 0, y: 0, z: 0 };
   private readonly tuiles = new Map<string, Tuile>();
   private volume: Mesh | null = null;
   private versionVolume = '';
@@ -57,6 +69,8 @@ export class VueCorps {
     this.materiau.specularColor = Color3.Black();
     this.materiau.diffuseColor = Color3.White();
     if (forme.emission) this.materiau.emissiveColor = new Color3(...forme.emission);
+    // Écorce : sol triplanaire à quatre matières (EVO-06 S1).
+    if (forme.type === 'ecorce') new PluginSol(this.materiau);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(
         `imp-${forme.id}`,
@@ -85,6 +99,7 @@ export class VueCorps {
    */
   mettreAJour(camLocal: Vec3, t: number, pxParRad: number): void {
     this.horloge++;
+    this.camLocal = camLocal;
     const dist = length(camLocal);
     const f = this.forme;
     if (f.type === 'volume') {
@@ -172,18 +187,44 @@ export class VueCorps {
   }
 
   private construire(enfants: CleTuile[], t: number): boolean {
+    const atelier = VueCorps.atelier;
+    if (atelier) {
+      // Asynchrone : la tuile parente reste affichée jusqu'au retour des quatre enfants.
+      if (atelier.enCours >= RELIEF.tuilesEnVolMax) return false;
+      for (const k of enfants) this.demander(atelier, k, t);
+      return false;
+    }
     if (budget.restantMs <= 0) return false;
     for (const k of enfants) if (!this.tuiles.has(cle(k))) this.construireUne(k, t);
     return true;
   }
 
+  private demander(atelier: AtelierTuiles, k: CleTuile, t: number): void {
+    const c = cle(k);
+    if (this.tuiles.has(c) || this.enVol.has(c)) return;
+    this.enVol.add(c);
+    const gen = this.generation;
+    void atelier.demander(this.forme.id, k, RELIEF.segmentsTuile, t).then((m) => {
+      if (gen !== this.generation) return;
+      this.enVol.delete(c);
+      if (!m || this.tuiles.has(c) || this.racine.isDisposed()) return;
+      this.ajouter(c, m, m.solLocal);
+    });
+  }
+
+  private ajouter(c: string, m: Maillage, solLocal: Float32Array): void {
+    const mesh = versMesh(`tuile-${this.forme.id}-${c}`, m, this.scene);
+    mesh.setVerticesData('solLocal', solLocal, false, 4);
+    mesh.material = this.materiau;
+    mesh.parent = this.racine;
+    mesh.setEnabled(false);
+    this.tuiles.set(c, { mesh, vu: this.horloge });
+  }
+
   private construireUne(k: CleTuile, t: number): void {
     const t0 = performance.now();
     const m = construireTuile(this.forme, k, RELIEF.segmentsTuile, t);
-    const mesh = versMesh(`tuile-${this.forme.id}-${cle(k)}`, m, this.scene);
-    mesh.material = this.materiau;
-    mesh.parent = this.racine;
-    this.tuiles.set(cle(k), { mesh, vu: this.horloge });
+    this.ajouter(cle(k), m, attributSol(m.positions, m.centre, this.forme.rayon));
     budget.restantMs -= performance.now() - t0;
     budget.tuilesFrame++;
   }
@@ -192,6 +233,8 @@ export class VueCorps {
   invalider(): void {
     for (const tu of this.tuiles.values()) tu.mesh.dispose();
     this.tuiles.clear();
+    this.enVol.clear();
+    this.generation++;
   }
 
   setEnabled(on: boolean): void {

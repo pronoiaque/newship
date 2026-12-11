@@ -1,0 +1,169 @@
+import type { Scene } from '@babylonjs/core/scene';
+import { MaterialPluginBase } from '@babylonjs/core/Materials/materialPluginBase';
+import { ShaderLanguage } from '@babylonjs/core/Materials/shaderLanguage';
+import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import type { UniformBuffer } from '@babylonjs/core/Materials/uniformBuffer';
+import { Texture } from '@babylonjs/core/Materials/Textures/texture';
+import { Constants } from '@babylonjs/core/Engines/constants';
+import { SOL } from '../../config/valeurs';
+
+/**
+ * Sol triplanaire (EVO-06 S1) : la couleur reste celle du monde (couleurs de sommets issues de la
+ * forme), la texture de détail `sol/sol_details.ktx2` y ajoute le grain de quatre matières rangées
+ * dans ses canaux (R herbe, G argile, B roche, A mousse). Le mélange dépend de la pente, de
+ * l'altitude et d'un bruit lent ; deux échelles pour casser la répétition ; fondu avec la distance.
+ * Coordonnées dans le **repère du corps** (pas de glissement quand la caméra bouge), fournies par
+ * l'attribut de sommet `solLocal` (xyz : position dans le corps, w : altitude), écrit par
+ * `attributSol` (src/monde/forme/tuileAtelier.ts). Aucun uniforme par maillage : en WebGPU, ils n'atteignent pas ce shader partagé.
+ */
+
+let detailsPartages: { scene: Scene; tex: Texture } | null = null;
+
+function texturesSol(scene: Scene): { tex: Texture } {
+  if (detailsPartages?.scene === scene) return detailsPartages;
+  const tex = new Texture(`${import.meta.env.BASE_URL}assets/sol/sol_details.ktx2`, scene, {
+    noMipmap: false,
+    samplingMode: Constants.TEXTURE_TRILINEAR_SAMPLINGMODE,
+  });
+  tex.wrapU = tex.wrapV = Texture.WRAP_ADDRESSMODE;
+  tex.anisotropicFilteringLevel = 4;
+  detailsPartages = { scene, tex };
+  return detailsPartages;
+}
+
+const GLSL_VERTEX_DEF = `attribute vec4 solLocal;
+varying vec4 vSolLocal;
+varying vec3 vSolNormale;`;
+const GLSL_VERTEX_FIN = `vSolLocal = solLocal;
+vSolNormale = normal;`;
+
+const GLSL_FRAGMENT_DEF = `const vec4 solParams = vec4(0.0, ${SOL.echelle_m.toFixed(3)}, ${SOL.distanceFondu_m.toFixed(1)}, ${SOL.intensite.toFixed(3)});
+uniform sampler2D solDetails;
+varying vec4 vSolLocal;
+varying vec3 vSolNormale;
+vec4 solTriplanaire(vec3 p, vec3 w, float echelle) {
+  return texture2D(solDetails, p.zy / echelle) * w.x + texture2D(solDetails, p.xz / echelle) * w.y
+    + texture2D(solDetails, p.xy / echelle) * w.z;
+}`;
+const GLSL_FRAGMENT_DIFFUSE = `{
+  vec3 nS = normalize(vSolNormale);
+  vec3 upS = normalize(vSolLocal.xyz);
+  vec3 wS = pow(abs(nS), vec3(4.0));
+  wS /= (wS.x + wS.y + wS.z);
+  float distS = length(vPositionW - vEyePosition.xyz);
+  vec4 procheS = solTriplanaire(vSolLocal.xyz, wS, solParams.y);
+  vec4 loinS = solTriplanaire(vSolLocal.xyz, wS, solParams.y * 7.3);
+  vec4 bruitS = solTriplanaire(vSolLocal.xyz, wS, solParams.y * 41.0);
+  vec4 detS = mix(procheS, loinS, smoothstep(6.0, 40.0, distS) * 0.6);
+  float penteS = dot(nS, upS);
+  float altS = vSolLocal.w;
+  float roche = smoothstep(0.86, 0.68, penteS);
+  float argile = (1.0 - roche) * smoothstep(0.55, 0.75, bruitS.g) * smoothstep(6.0, -4.0, altS) ;
+  float mousse = (1.0 - roche) * smoothstep(0.52, 0.7, bruitS.a) * (1.0 - argile);
+  float herbe = max(0.0, 1.0 - roche - argile - mousse);
+  float dS = detS.r * herbe + detS.g * argile + detS.b * roche + detS.a * mousse;
+  float fondu = 1.0 - smoothstep(solParams.z * 0.6, solParams.z, distS);
+  float lumS = dot(baseColor.rgb, vec3(0.299, 0.587, 0.114));
+  vec3 teinte = mix(baseColor.rgb, vec3(lumS) * vec3(0.95, 0.93, 0.9), roche * 0.55);
+  teinte = mix(teinte, teinte * vec3(1.12, 0.92, 0.72), argile * 0.6);
+  teinte = mix(teinte, teinte * vec3(0.82, 1.05, 0.78), mousse * 0.5);
+  baseColor.rgb = teinte * mix(1.0, 2.0 * dS, fondu * solParams.w);
+}`;
+
+const WGSL_VERTEX_DEF = `attribute solLocal: vec4f;
+varying vSolLocal: vec4f;
+varying vSolNormale: vec3f;`;
+const WGSL_VERTEX_FIN = `vertexOutputs.vSolLocal = vertexInputs.solLocal;
+vertexOutputs.vSolNormale = vertexInputs.normal;`;
+
+const WGSL_FRAGMENT_DEF = `const solParams = vec4f(0.0, ${SOL.echelle_m.toFixed(3)}, ${SOL.distanceFondu_m.toFixed(1)}, ${SOL.intensite.toFixed(3)});
+var solDetailsSampler: sampler;
+var solDetails: texture_2d<f32>;
+varying vSolLocal: vec4f;
+varying vSolNormale: vec3f;
+fn solTriplanaire(p: vec3f, w: vec3f, echelle: f32) -> vec4f {
+  return textureSample(solDetails, solDetailsSampler, p.zy / echelle) * w.x
+    + textureSample(solDetails, solDetailsSampler, p.xz / echelle) * w.y
+    + textureSample(solDetails, solDetailsSampler, p.xy / echelle) * w.z;
+}`;
+const WGSL_FRAGMENT_DIFFUSE = `{
+  let nS = normalize(fragmentInputs.vSolNormale);
+  let upS = normalize(fragmentInputs.vSolLocal.xyz);
+  var wS = pow(abs(nS), vec3f(4.0));
+  wS = wS / (wS.x + wS.y + wS.z);
+  let distS = length(fragmentInputs.vPositionW - scene.vEyePosition.xyz);
+  let procheS = solTriplanaire(fragmentInputs.vSolLocal.xyz, wS, solParams.y);
+  let loinS = solTriplanaire(fragmentInputs.vSolLocal.xyz, wS, solParams.y * 7.3);
+  let bruitS = solTriplanaire(fragmentInputs.vSolLocal.xyz, wS, solParams.y * 41.0);
+  let detS = mix(procheS, loinS, smoothstep(6.0, 40.0, distS) * 0.6);
+  let penteS = dot(nS, upS);
+  let altS = fragmentInputs.vSolLocal.w;
+  let roche = smoothstep(0.86, 0.68, penteS);
+  let argile = (1.0 - roche) * smoothstep(0.55, 0.75, bruitS.g) * smoothstep(6.0, -4.0, altS);
+  let mousse = (1.0 - roche) * smoothstep(0.52, 0.7, bruitS.a) * (1.0 - argile);
+  let herbe = max(0.0, 1.0 - roche - argile - mousse);
+  let dS = detS.r * herbe + detS.g * argile + detS.b * roche + detS.a * mousse;
+  let fondu = 1.0 - smoothstep(solParams.z * 0.6, solParams.z, distS);
+  let lumS = dot(baseColor.rgb, vec3f(0.299, 0.587, 0.114));
+  var teinte = mix(baseColor.rgb, vec3f(lumS) * vec3f(0.95, 0.93, 0.9), roche * 0.55);
+  teinte = mix(teinte, teinte * vec3f(1.12, 0.92, 0.72), argile * 0.6);
+  teinte = mix(teinte, teinte * vec3f(0.82, 1.05, 0.78), mousse * 0.5);
+  baseColor = vec4f(teinte * mix(1.0, 2.0 * dS, fondu * solParams.w), baseColor.a);
+}`;
+
+export class PluginSol extends MaterialPluginBase {
+  private readonly textures: { tex: Texture };
+
+  constructor(materiau: StandardMaterial) {
+    super(materiau, 'Sol', 200, undefined, true, false, true);
+    this.textures = texturesSol(materiau.getScene());
+    this._enable(true);
+  }
+
+  override getClassName(): string {
+    return 'PluginSol';
+  }
+
+  override isCompatible(langage: ShaderLanguage): boolean {
+    return langage === ShaderLanguage.GLSL || langage === ShaderLanguage.WGSL;
+  }
+
+  override getSamplers(samplers: string[]): void {
+    samplers.push('solDetails');
+  }
+
+  override getAttributes(attributes: string[]): void {
+    attributes.push('solLocal');
+  }
+
+  // Le sol n'est dessiné qu'une fois la texture chargée (locale, quelques centaines de ms au
+  // démarrage) : en WebGPU, la texture est figée dans le contexte de chaque maillage à sa liaison.
+  override isReadyForSubMesh(): boolean {
+    return this.textures.tex.isReady();
+  }
+
+  // Les textures passent par le tampon d'uniformes (obligatoire en WebGPU).
+  override bindForSubMesh(ubo: UniformBuffer): void {
+    ubo.setTexture('solDetails', this.textures.tex);
+  }
+
+  override getCustomCode(
+    type: string,
+    langage: ShaderLanguage = ShaderLanguage.GLSL,
+  ): Record<string, string> | null {
+    const wgsl = langage === ShaderLanguage.WGSL;
+    if (type === 'vertex') {
+      return {
+        CUSTOM_VERTEX_DEFINITIONS: wgsl ? WGSL_VERTEX_DEF : GLSL_VERTEX_DEF,
+        CUSTOM_VERTEX_MAIN_END: wgsl ? WGSL_VERTEX_FIN : GLSL_VERTEX_FIN,
+      };
+    }
+    if (type === 'fragment') {
+      return {
+        CUSTOM_FRAGMENT_DEFINITIONS: wgsl ? WGSL_FRAGMENT_DEF : GLSL_FRAGMENT_DEF,
+        CUSTOM_FRAGMENT_UPDATE_DIFFUSE: wgsl ? WGSL_FRAGMENT_DIFFUSE : GLSL_FRAGMENT_DIFFUSE,
+      };
+    }
+    return null;
+  }
+}

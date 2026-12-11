@@ -50,7 +50,8 @@ export class VueSysteme {
   readonly corps = new Map<string, VueCorps>();
   private readonly etoile: Mesh;
   private readonly halo: Mesh;
-  private readonly lumiere: PointLight;
+  readonly lumiere: PointLight;
+  readonly ambiant: HemisphericLight;
   readonly lampe: SpotLight;
   private readonly atmos = new Map<string, Mesh>();
   private readonly anneau: Mesh[] = [];
@@ -70,6 +71,7 @@ export class VueSysteme {
   ) {
     scene.clearColor = new Color4(0.006, 0.008, 0.018, 1);
     const ambiant = new HemisphericLight('ambiant', new Vector3(0, 1, 0), scene);
+    this.ambiant = ambiant;
     ambiant.intensity = 0.1;
     ambiant.diffuse = new Color3(0.55, 0.6, 0.8);
     ambiant.groundColor = new Color3(0.2, 0.17, 0.22);
@@ -464,9 +466,10 @@ export class VueSysteme {
     return n;
   }
 
-  /** Atmosphère visible de l'intérieur : on la cache pour ne pas voiler la vue au sol. */
+  /** Coquille d'atmosphère : visible de l'extérieur seulement. */
   atmosphereVue(corps: string | null, dedans: boolean): void {
-    for (const [id, a] of this.atmos) a.visibility = id === corps && dedans ? 0.35 : 1;
+    // De l'intérieur, le dôme de ciel (ciel.ts) remplace la coquille.
+    for (const [id, a] of this.atmos) a.setEnabled(!(id === corps && dedans));
   }
 
   /** Hauteur de coque pour la pose (débogage visuel). */

@@ -14,7 +14,7 @@ export interface Maillage {
 }
 
 // Faces du cube : normale, axe u, axe v.
-const FACES: [Vec3, Vec3, Vec3][] = [
+export const FACES: [Vec3, Vec3, Vec3][] = [
   [
     { x: 1, y: 0, z: 0 },
     { x: 0, y: 0, z: -1 },

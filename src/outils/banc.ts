@@ -155,6 +155,8 @@ export class Banc {
 
   private tick(): void {
     if (this.etat.phase === 'fini' || this.etat.phase === 'erreur') return;
+    // Synthèse en cours (lecture asynchrone du GPU) : plus rien à mesurer, pas de segment en double.
+    if (this.index >= this.segments.length) return;
     const dt = this.ctx.engine.getDeltaTime();
     this.ecoule += dt / 1000;
     if (this.index < 0) {
@@ -192,6 +194,7 @@ export class Banc {
   }
 
   private terminer(): void {
+    this.index = this.segments.length;
     this.etat = { phase: 'mesure', segment: 'synthèse' };
     void infoGpu(this.ctx.engine, this.ctx.rendu).then(({ gpu, logiciel }) => {
       const { engine, preReglages, rendu } = this.ctx;
