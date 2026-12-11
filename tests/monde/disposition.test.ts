@@ -129,3 +129,31 @@ describe('Claie : disposition des props (EVO-06 S3)', () => {
     expect(gainDistance(distanceSource(riv, 0, 110))).toBeLessThan(0.05);
   });
 });
+
+describe('Claie : les rampes des maisons se montent (retour d’Olivier après S3)', () => {
+  it('le joueur monte la rampe jusqu’à la terrasse sans tomber', async () => {
+    const { Joueur, commandesJoueurNeutres } = await import('../../src/physique/joueur');
+    const { sub, normalize, add, dot } = await import('../../src/physics/vec3');
+    const maison = v.poses.find((p) => p.def.id.startsWith('claie_maison_panier'))!;
+    const pied = maison.def.cols.find((c) => c.nom === 'COL_cyl_pied_rampe')!;
+    const porte = maison.def.ancres.find((a) => a.nom.startsWith('ANC_porte'))!;
+    const P = versCorps(maison, vec(pied.t));
+    const cible = versCorps(maison, vec(porte.t));
+    const haut = normalize(P);
+    const depart = add(P, scale(haut, 0.4));
+    const j = new Joueur(monde, 'osier', depart);
+    const d = sub(cible, depart);
+    j.cap = normalize(sub(d, scale(haut, dot(d, haut))));
+    const c = { ...commandesJoueurNeutres(), deplacement: { x: 0, y: 1 } };
+    let t = 100;
+    let hMax = 0;
+    for (let i = 0; i < 60 * 8; i++) {
+      j.pas(1 / 60, (t += 1 / 60), c);
+      const r = length(j.etat.p);
+      const l = v.repere.local(normalize(j.etat.p));
+      hMax = Math.max(hMax, r - R - v.sol(l.x, l.z));
+    }
+    // La terrasse est à 3,15 m au-dessus du pied des pilotis.
+    expect(hMax).toBeGreaterThan(2.8);
+  }, 60_000);
+});

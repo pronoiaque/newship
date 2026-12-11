@@ -123,7 +123,8 @@ export class Joueur {
       }
     }
     // Regard (lacet autour de la verticale, site borné).
-    this.cap = normalize(plan(tourner(this.cap, this.haut, -c.lacet), this.haut));
+    // Souris à droite (lacet > 0) : on tourne vers `droite()` (haut × cap), comme la touche D.
+    this.cap = normalize(plan(tourner(this.cap, this.haut, c.lacet), this.haut));
     this.site = Math.max(-1.5, Math.min(1.5, this.site + c.site));
 
     // --- Vitesse voulue ---

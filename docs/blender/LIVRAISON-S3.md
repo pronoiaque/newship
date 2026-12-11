@@ -125,3 +125,13 @@ Les captures sont dans `docs/blender/captures/s3/` :
 - **La première tombée de la nuit** provoque un à-coup : les shaders avec lumières sont compilés à
   ce moment-là.
 - **Le banc du S25 Ultra** (Moyen, 6 lanternes) reste à mesurer.
+
+## 8. Retours d'Olivier après la première version de la PR
+
+| Retour | Cause | Correction |
+|---|---|---|
+| Les axes de la souris sont inversés, même après le réglage du menu. | À pied, le lacet tournait à l'opposé de la touche D : souris à droite, regard à gauche. Le menu n'inverse que l'axe vertical. | Sens du lacet corrigé dans `src/physique/joueur.ts`, avec un test. Le cockpit était déjà juste. |
+| En marchant vers le vaisseau, on voit sous le sol sans tomber. | Le plafond de 400 tuiles est atteint, si bien que le terrain reste grossier sous le joueur. Dans un creux, une corde entre deux sommets passe au-dessus du vrai relief, jusqu'à un mètre ; la physique, elle, suit le relief exact. | Les sommets des tuiles sont abaissés de la flèche des cellules voisines (`src/monde/forme/maillage.ts`) : le maillage affiché reste sous le sol. Aucune tuile en plus, donc rien de perdu au banc. Un test le vérifie. Affiner plus près de la caméra aurait coûté 3 à 13 i/s (ombres). |
+| Les escaliers des maisons sont étroits, les rampes se traversent et l'on tombe. | La rampe faisait 1,2 m de large ; ses mains courantes de corde et les garde-corps de la terrasse n'avaient aucune collision. | La rampe passe à 1,6 m, avec des garde-corps pleins de 0,9 m qui ont leur collision (`COL_box_rampe_garde_*`). La terrasse a aussi des garde-corps pleins sur les côtés et à l'avant. Ces changements valent pour les 4 maisons et la plateforme. Un test fait monter le joueur jusqu'à la terrasse. |
+
+Après ces corrections, `npm run ci` est vert (315 tests) et le banc donne 57,4 / 59,3 i/s : la cible est atteinte.

@@ -22,6 +22,16 @@ function joueurAuHamac(): Joueur {
 }
 
 describe('scaphandre : collide-and-slide', () => {
+  it('souris à droite : le regard tourne du côté où la touche D fait aller', () => {
+    const j = joueurAuHamac();
+    const droite = j.droite();
+    const cap0 = j.cap;
+    j.pas(H, 100, { ...commandesJoueurNeutres(), lacet: 0.2 });
+    const d = j.cap;
+    expect(d.x * droite.x + d.y * droite.y + d.z * droite.z).toBeGreaterThan(0.1);
+    expect(d.x * cap0.x + d.y * cap0.y + d.z * cap0.z).toBeGreaterThan(0.9);
+  });
+
   it('reste debout sur Osier sans traverser le sol (10 s)', () => {
     const j = joueurAuHamac();
     let t = 100;
