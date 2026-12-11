@@ -40,7 +40,7 @@ jobs:
 
   fumee:
     name: Test de fumée (Playwright, 60 s)
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Aussi sur les PR : S1 avait cassé main sans que la PR le montre (rendu logiciel de la CI).
     needs: verifier
     runs-on: ubuntu-latest
     steps:

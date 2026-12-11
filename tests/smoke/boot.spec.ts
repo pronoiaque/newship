@@ -26,7 +26,9 @@ test('se réveille au Hamac, tourne 60 s sans erreur, carte et journal s’ouvre
   });
   page.on('pageerror', (e) => erreurs.push(e.message));
 
-  await page.goto('/?nosw');
+  // Préréglage Bas : la CI rend sans GPU (SwiftShader) ; ombres et post-traitement de S1 y
+  // coûtent plusieurs secondes par image et font expirer les captures.
+  await page.goto('/?nosw&preset=bas');
   await page.waitForFunction(() => window.__newship?.pret === true, null, { timeout: 60_000 });
   const rendu = await page.evaluate(() => window.__newship!.rendu);
   info.annotations.push({ type: 'rendu', description: rendu });
