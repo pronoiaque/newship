@@ -58,7 +58,8 @@ export class Marchabilite {
     const n1 = Math.floor((2 * demi) / pas1) + 2;
     const sol1 = new Float64Array(n1 * n1);
     for (let j = 0; j < n1; j++)
-      for (let i = 0; i < n1; i++) sol1[j * n1 + i] = village.sol(-demi + i * pas1, -demi + j * pas1);
+      for (let i = 0; i < n1; i++)
+        sol1[j * n1 + i] = village.sol(-demi + i * pas1, -demi + j * pas1);
     const solAt = (x: number, z: number): number => {
       const fx = (x + demi) / pas1;
       const fz = (z + demi) / pas1;
@@ -77,18 +78,33 @@ export class Marchabilite {
     const cle2 = (i: number, j: number) => i * 100003 + j;
     for (const p of village.composite.primitives) {
       const { min, max } = englobante(p);
-      let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, h0 = Infinity, h1 = -Infinity;
+      let x0 = Infinity,
+        x1 = -Infinity,
+        z0 = Infinity,
+        z1 = -Infinity,
+        h0 = Infinity,
+        h1 = -Infinity;
       for (const x of [min.x, max.x])
         for (const y of [min.y, max.y])
           for (const z of [min.z, max.z]) {
             const q = { x, y, z };
             const r = Math.hypot(x, y, z);
             const l = rep.local(scale(q, 1 / r));
-            x0 = Math.min(x0, l.x); x1 = Math.max(x1, l.x);
-            z0 = Math.min(z0, l.z); z1 = Math.max(z1, l.z);
-            h0 = Math.min(h0, r - R); h1 = Math.max(h1, r - R);
+            x0 = Math.min(x0, l.x);
+            x1 = Math.max(x1, l.x);
+            z0 = Math.min(z0, l.z);
+            z1 = Math.max(z1, l.z);
+            h0 = Math.min(h0, r - R);
+            h1 = Math.max(h1, r - R);
           }
-      const pp: PrimPlan = { forme: p.forme, p: p.p, qi: { x: -p.q.x, y: -p.q.y, z: -p.q.z, w: p.q.w }, dims: p.dims, hMin: h0, hMax: h1 };
+      const pp: PrimPlan = {
+        forme: p.forme,
+        p: p.p,
+        qi: { x: -p.q.x, y: -p.q.y, z: -p.q.z, w: p.q.w },
+        dims: p.dims,
+        hMin: h0,
+        hMax: h1,
+      };
       for (let i = Math.floor((x0 + demi) / pas); i <= Math.ceil((x1 + demi) / pas); i++)
         for (let j = Math.floor((z0 + demi) / pas); j <= Math.ceil((z1 + demi) / pas); j++) {
           if (i < 0 || j < 0 || i >= n || j >= n) continue;
@@ -127,9 +143,15 @@ export class Marchabilite {
           // Surface assez plate ?
           const e = 0.02;
           const nrm = normalize({
-            x: sdPrimitive(pp, add(scale(d, R + h), { x: e, y: 0, z: 0 })) - sdPrimitive(pp, add(scale(d, R + h), { x: -e, y: 0, z: 0 })),
-            y: sdPrimitive(pp, add(scale(d, R + h), { x: 0, y: e, z: 0 })) - sdPrimitive(pp, add(scale(d, R + h), { x: 0, y: -e, z: 0 })),
-            z: sdPrimitive(pp, add(scale(d, R + h), { x: 0, y: 0, z: e })) - sdPrimitive(pp, add(scale(d, R + h), { x: 0, y: 0, z: -e })),
+            x:
+              sdPrimitive(pp, add(scale(d, R + h), { x: e, y: 0, z: 0 })) -
+              sdPrimitive(pp, add(scale(d, R + h), { x: -e, y: 0, z: 0 })),
+            y:
+              sdPrimitive(pp, add(scale(d, R + h), { x: 0, y: e, z: 0 })) -
+              sdPrimitive(pp, add(scale(d, R + h), { x: 0, y: -e, z: 0 })),
+            z:
+              sdPrimitive(pp, add(scale(d, R + h), { x: 0, y: 0, z: e })) -
+              sdPrimitive(pp, add(scale(d, R + h), { x: 0, y: 0, z: -e })),
           });
           if (dot(nrm, d) < this.cosPente) continue;
           candidats.push(h);
@@ -155,13 +177,17 @@ export class Marchabilite {
     for (const l of village.plan.liaisons) {
       const a = this.proche(village.ancre(l.de).p, 1.5);
       const b = this.proche(village.ancre(l.vers).p, 1.5);
-      if (a < 0 || b < 0) throw new Error(`liaison ${l.de} → ${l.vers} : ancrage hors de la grille marchable`);
+      if (a < 0 || b < 0)
+        throw new Error(`liaison ${l.de} → ${l.vers} : ancrage hors de la grille marchable`);
       this.lier(a, b);
     }
   }
 
   private lier(a: number, b: number): void {
-    for (const [u, v] of [[a, b], [b, a]] as const) {
+    for (const [u, v] of [
+      [a, b],
+      [b, a],
+    ] as const) {
       let l = this.extra.get(u);
       if (!l) this.extra.set(u, (l = []));
       l.push(v);
@@ -172,7 +198,10 @@ export class Marchabilite {
   position(i: number): Vec3 {
     const nd = this.noeuds[i]!;
     const c = nd.col;
-    return scale({ x: this.dirs[c * 3]!, y: this.dirs[c * 3 + 1]!, z: this.dirs[c * 3 + 2]! }, this.village.rayon + nd.h);
+    return scale(
+      { x: this.dirs[c * 3]!, y: this.dirs[c * 3 + 1]!, z: this.dirs[c * 3 + 2]! },
+      this.village.rayon + nd.h,
+    );
   }
 
   /** Nœud le plus proche d'un point (repère du corps), à moins de `rayon` m ; −1 sinon. */
@@ -194,8 +223,8 @@ export class Marchabilite {
         if (d0 < 0) continue;
         for (let m = d0; m < d0 + this.nombre[col]!; m++) {
           const nd = this.noeuds[m]!;
-          const dx = (-this.demi + i * this.pas - l.x);
-          const dz = (-this.demi + j * this.pas - l.z);
+          const dx = -this.demi + i * this.pas - l.x;
+          const dz = -this.demi + j * this.pas - l.z;
           const dh = nd.h - h;
           if (Math.abs(dh) > 0.8) continue;
           const dd = Math.hypot(dx, dz, dh * 2);
@@ -267,7 +296,9 @@ export class Marchabilite {
     const pb = this.position(b);
     const g = new Map<number, number>([[a, 0]]);
     const pere = new Map<number, number>();
-    const ouverts: [number, number][] = [[Math.hypot(...Object.values(sub(this.position(a), pb))), a]];
+    const ouverts: [number, number][] = [
+      [Math.hypot(...Object.values(sub(this.position(a), pb))), a],
+    ];
     const ferme = new Set<number>();
     while (ouverts.length) {
       // Tas binaire minimal.

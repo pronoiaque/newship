@@ -21,7 +21,7 @@
     "check:universe": "tsx tools/validate-universe.ts",
     "ci": "npm run typecheck && npm run lint && npm run format:check && npm run check:universe && npm run check:assets && npm run test && vite build",
     "postinstall": "tsx tools/assets/copier-decodeurs.ts",
-    "check:assets": "tsx tools/assets/verifier.ts",
+    "check:assets": "tsx tools/assets/verifier.ts && tsx tools/village/extraire-prefabs.ts --verifier",
     "assets:temoin": "tsx tools/assets/creer-temoin.ts",
     "assets:optimiser": "tsx tools/assets/optimiser.ts",
     "assets:credits": "tsx tools/assets/credits.ts --ecrire",

@@ -39,7 +39,7 @@ const emplacement = z
     de: z.string().optional(),
     vers: z.string().optional(),
   })
-    .refine((e) => (e.de && e.vers) || e.sur || (e.x !== undefined && e.z !== undefined), {
+  .refine((e) => (e.de && e.vers) || e.sur || (e.x !== undefined && e.z !== undefined), {
     message: 'un emplacement a (x, z), (de, vers) ou sur',
   });
 

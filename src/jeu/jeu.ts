@@ -139,7 +139,8 @@ export class Jeu {
     this.vue = new VueSysteme(scene, this.monde, this.lieux, mobile);
     // Village de Claie (EVO-06 S2), sous la racine d'Osier : éclairé et porteur d'ombres.
     const osier = this.vue.corps.get('osier');
-    if (osier && this.monde.formes.village) this.village = new VueVillage(scene, osier, this.monde.formes.village);
+    if (osier && this.monde.formes.village)
+      this.village = new VueVillage(scene, osier, this.monde.formes.village);
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);

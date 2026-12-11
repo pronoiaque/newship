@@ -77,7 +77,10 @@ export function pieds(p: PrefabDef): Vec3[] {
 }
 
 /** Point d'une primitive dans le repère du prefab (utile aux tests). */
-export function versPrefab(c: { t: [number, number, number]; q: [number, number, number, number] }, local: Vec3): Vec3 {
+export function versPrefab(
+  c: { t: [number, number, number]; q: [number, number, number, number] },
+  local: Vec3,
+): Vec3 {
   return add(vec(c.t), qRot(quat(c.q), local));
 }
 

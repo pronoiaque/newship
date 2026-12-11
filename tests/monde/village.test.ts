@@ -36,7 +36,10 @@ describe('Claie : combe et plan de masse (EVO-06 S2)', () => {
     const fond = v.sol(0, 0);
     let crete = -Infinity;
     for (let a = 0; a < 12; a++)
-      crete = Math.max(crete, v.sol(Math.cos(a) * VILLAGE.rayonCombe_m, Math.sin(a) * VILLAGE.rayonCombe_m));
+      crete = Math.max(
+        crete,
+        v.sol(Math.cos(a) * VILLAGE.rayonCombe_m, Math.sin(a) * VILLAGE.rayonCombe_m),
+      );
     const moyenne =
       [0, 1, 2, 3, 4, 5].reduce((s, a) => s + v.sol(Math.cos(a) * 110, Math.sin(a) * 110), 0) / 6;
     expect(moyenne - fond).toBeGreaterThan(18);
@@ -45,7 +48,8 @@ describe('Claie : combe et plan de masse (EVO-06 S2)', () => {
 
   it("l'eau de la rivière ne remonte jamais vers l'amont et reste sous ses berges", () => {
     const c = v.combe;
-    for (let s = 1; s < c.longueurRiviere; s++) expect(c.niveauEau(s)).toBeLessThanOrEqual(c.niveauEau(s - 1) + 1e-9);
+    for (let s = 1; s < c.longueurRiviere; s++)
+      expect(c.niveauEau(s)).toBeLessThanOrEqual(c.niveauEau(s - 1) + 1e-9);
     for (let s = 0; s < c.longueurRiviere; s += 5) {
       const [x, z] = c.pointRiviere(s);
       expect(v.sol(x, z)).toBeLessThan(c.niveauEau(s));
@@ -111,7 +115,12 @@ describe('Claie : combe et plan de masse (EVO-06 S2)', () => {
         const A = boites[i]!;
         const B = boites[j]!;
         const sep =
-          A.max.x < B.min.x || B.max.x < A.min.x || A.max.y < B.min.y || B.max.y < A.min.y || A.max.z < B.min.z || B.max.z < A.min.z;
+          A.max.x < B.min.x ||
+          B.max.x < A.min.x ||
+          A.max.y < B.min.y ||
+          B.max.y < A.min.y ||
+          A.max.z < B.min.z ||
+          B.max.z < A.min.z;
         if (sep) continue;
         // Boîtes qui se touchent : on vérifie au centre de l'intersection.
         const c = {
@@ -120,7 +129,9 @@ describe('Claie : combe et plan de masse (EVO-06 S2)', () => {
           z: (Math.max(A.min.z, B.min.z) + Math.min(A.max.z, B.max.z)) / 2,
         };
         const solo = (p: typeof a) => new Composite([p], 1e6, 1e6).sdf(c);
-        expect(Math.max(solo(a), solo(b)), `${a.source} ⟂ ${b.source}`).toBeGreaterThan(-VILLAGE.interpenetrationMax_m);
+        expect(Math.max(solo(a), solo(b)), `${a.source} ⟂ ${b.source}`).toBeGreaterThan(
+          -VILLAGE.interpenetrationMax_m,
+        );
       }
   });
 
@@ -140,7 +151,9 @@ describe('Claie : combe et plan de masse (EVO-06 S2)', () => {
     const lieux = poserLieux(u, monde);
     for (const s of v.plan.sites) {
       const l = lieux.find((x) => x.id === s.lieu)!;
-      expect(length(sub(l.p, v.pointSol(0, 0))), s.lieu).toBeLessThan(VILLAGE.rayonCombe_m * 1.3 + 60);
+      expect(length(sub(l.p, v.pointSol(0, 0))), s.lieu).toBeLessThan(
+        VILLAGE.rayonCombe_m * 1.3 + 60,
+      );
     }
     const hune = lieux.find((l) => l.id === 'os1')!;
     expect(auDessus(hune.p)).toBeGreaterThan(40);
@@ -161,7 +174,9 @@ describe('Claie : combe et plan de masse (EVO-06 S2)', () => {
         const d = solo.sdf(q);
         if (Math.abs(d) > 0.3 || solo.sdf(add(q, scale(up, -(d + 0.02)))) > 0.005) continue;
         n++;
-        expect(Math.abs(d), `${p.id} ${s.join(',')}`).toBeLessThanOrEqual(VILLAGE.toleranceVisuel_m);
+        expect(Math.abs(d), `${p.id} ${s.join(',')}`).toBeLessThanOrEqual(
+          VILLAGE.toleranceVisuel_m,
+        );
       }
     }
     expect(n).toBeGreaterThan(50);
@@ -170,7 +185,8 @@ describe('Claie : combe et plan de masse (EVO-06 S2)', () => {
   it('budget de draw calls du village', () => {
     const utilises = new Set(v.poses.map((p) => p.def.id));
     let dc = 0;
-    for (const p of catalogue().prefabs) if (utilises.has(p.id)) dc += p.materiaux * 3 + (p.imposteur ? 1 : 0);
+    for (const p of catalogue().prefabs)
+      if (utilises.has(p.id)) dc += p.materiaux * 3 + (p.imposteur ? 1 : 0);
     dc += 1; // l'eau
     expect(dc).toBeLessThanOrEqual(VILLAGE.budgetDrawCalls);
   });
@@ -204,7 +220,10 @@ describe('Claie : marchabilité (A*)', () => {
     expect(b).toBeGreaterThanOrEqual(0);
     const c = m.chemin(a, b);
     expect(c).not.toBeNull();
-    expect(dot(normalize(m.position(c![c!.length - 1]!)), normalize(m.position(b)))).toBeCloseTo(1, 6);
+    expect(dot(normalize(m.position(c![c!.length - 1]!)), normalize(m.position(b)))).toBeCloseTo(
+      1,
+      6,
+    );
   }, 120_000);
 });
 

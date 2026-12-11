@@ -38,12 +38,32 @@ function trs(n: Node): M4 {
   const [tx, ty, tz] = n.getTranslation();
   const [x, y, z, w] = n.getRotation();
   const [sx, sy, sz] = n.getScale();
-  const xx = x * x, yy = y * y, zz = z * z, xy = x * y, xz = x * z, yz = y * z, wx = w * x, wy = w * y, wz = w * z;
+  const xx = x * x,
+    yy = y * y,
+    zz = z * z,
+    xy = x * y,
+    xz = x * z,
+    yz = y * z,
+    wx = w * x,
+    wy = w * y,
+    wz = w * z;
   return [
-    (1 - 2 * (yy + zz)) * sx, 2 * (xy + wz) * sx, 2 * (xz - wy) * sx, 0,
-    2 * (xy - wz) * sy, (1 - 2 * (xx + zz)) * sy, 2 * (yz + wx) * sy, 0,
-    2 * (xz + wy) * sz, 2 * (yz - wx) * sz, (1 - 2 * (xx + yy)) * sz, 0,
-    tx, ty, tz, 1,
+    (1 - 2 * (yy + zz)) * sx,
+    2 * (xy + wz) * sx,
+    2 * (xz - wy) * sx,
+    0,
+    2 * (xy - wz) * sy,
+    (1 - 2 * (xx + zz)) * sy,
+    2 * (yz + wx) * sy,
+    0,
+    2 * (xz + wy) * sz,
+    2 * (yz - wx) * sz,
+    (1 - 2 * (xx + yy)) * sz,
+    0,
+    tx,
+    ty,
+    tz,
+    1,
   ];
 }
 
@@ -55,21 +75,41 @@ function quatDe(m: M4): [number, number, number, number] {
     return v.map((x) => x / l);
   };
   const [a, b, c] = [col(0), col(1), col(2)];
-  const m00 = a[0]!, m10 = a[1]!, m20 = a[2]!, m01 = b[0]!, m11 = b[1]!, m21 = b[2]!, m02 = c[0]!, m12 = c[1]!, m22 = c[2]!;
+  const m00 = a[0]!,
+    m10 = a[1]!,
+    m20 = a[2]!,
+    m01 = b[0]!,
+    m11 = b[1]!,
+    m21 = b[2]!,
+    m02 = c[0]!,
+    m12 = c[1]!,
+    m22 = c[2]!;
   const tr = m00 + m11 + m22;
   let x, y, z, w;
   if (tr > 0) {
     const s = Math.sqrt(tr + 1) * 2;
-    w = 0.25 * s; x = (m21 - m12) / s; y = (m02 - m20) / s; z = (m10 - m01) / s;
+    w = 0.25 * s;
+    x = (m21 - m12) / s;
+    y = (m02 - m20) / s;
+    z = (m10 - m01) / s;
   } else if (m00 > m11 && m00 > m22) {
     const s = Math.sqrt(1 + m00 - m11 - m22) * 2;
-    w = (m21 - m12) / s; x = 0.25 * s; y = (m01 + m10) / s; z = (m02 + m20) / s;
+    w = (m21 - m12) / s;
+    x = 0.25 * s;
+    y = (m01 + m10) / s;
+    z = (m02 + m20) / s;
   } else if (m11 > m22) {
     const s = Math.sqrt(1 + m11 - m00 - m22) * 2;
-    w = (m02 - m20) / s; x = (m01 + m10) / s; y = 0.25 * s; z = (m12 + m21) / s;
+    w = (m02 - m20) / s;
+    x = (m01 + m10) / s;
+    y = 0.25 * s;
+    z = (m12 + m21) / s;
   } else {
     const s = Math.sqrt(1 + m22 - m00 - m11) * 2;
-    w = (m10 - m01) / s; x = (m02 + m20) / s; y = (m12 + m21) / s; z = 0.25 * s;
+    w = (m10 - m01) / s;
+    x = (m02 + m20) / s;
+    y = (m12 + m21) / s;
+    z = 0.25 * s;
   }
   return [x, y, z, w];
 }
@@ -86,7 +126,12 @@ const appl = (m: M4, p: number[]): number[] => [
   m[2]! * p[0]! + m[6]! * p[1]! + m[10]! * p[2]! + m[14]!,
 ];
 
-async function extraire(io: NodeIO, chemin: string, id: string, categorie: string): Promise<PrefabDef> {
+async function extraire(
+  io: NodeIO,
+  chemin: string,
+  id: string,
+  categorie: string,
+): Promise<PrefabDef> {
   const doc = await io.read(join(RACINE, 'public', 'assets', chemin));
   const cols: PrimitiveCol[] = [];
   const ancres: Ancre[] = [];
@@ -99,7 +144,11 @@ async function extraire(io: NodeIO, chemin: string, id: string, categorie: strin
     const nom = n.getName();
     const ex = n.getExtras() as Record<string, unknown>;
     if (typeof ex.imposteur === 'string') {
-      const meta = JSON.parse(ex.imposteur) as { fichier: string; cadre_m: [number, number]; centre_y_m: number };
+      const meta = JSON.parse(ex.imposteur) as {
+        fichier: string;
+        cadre_m: [number, number];
+        centre_y_m: number;
+      };
       imposteur = { fichier: meta.fichier, cadre_m: meta.cadre_m, centre_y_m: meta.centre_y_m };
     }
     if (nom.startsWith('COL_')) {
@@ -107,7 +156,11 @@ async function extraire(io: NodeIO, chemin: string, id: string, categorie: strin
       const dims: [number, number, number] =
         forme === 'box'
           ? // extras en axes Blender (Z en haut) ; le nœud glTF a Y en haut : (x, z, y).
-            ((([a, b, c]) => [a, c, b])((ex.demi_dimensions_m as number[]).map(r4)) as [number, number, number])
+            ((([a, b, c]) => [a, c, b])((ex.demi_dimensions_m as number[]).map(r4)) as [
+              number,
+              number,
+              number,
+            ])
           : forme === 'sphere'
             ? [r4(Number(ex.rayon_m)), 0, 0]
             : [r4(Number(ex.rayon_m)), r4(Number(ex.hauteur_m)), 0];
@@ -190,7 +243,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   if (process.argv.includes('--verifier')) {
     const actuel = readFileSync(SORTIE, 'utf8');
     if (actuel !== txt) {
-      console.error('content/prefabs-claie.json n’est pas à jour : npx tsx tools/village/extraire-prefabs.ts');
+      console.error(
+        'content/prefabs-claie.json n’est pas à jour : npx tsx tools/village/extraire-prefabs.ts',
+      );
       process.exit(1);
     }
     console.log(`prefabs : ${c.prefabs.length} à jour`);

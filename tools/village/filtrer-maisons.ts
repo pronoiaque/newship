@@ -18,12 +18,26 @@ import { pieds } from '../../src/monde/village/prefabs';
 import { Village, versCorps } from '../../src/monde/village/village';
 import { length, normalize } from '../../src/physics/vec3';
 
-const CHEMIN = join(fileURLToPath(import.meta.url), '..', '..', '..', 'content', 'village-claie.json');
-const brut = JSON.parse(readFileSync(CHEMIN, 'utf8')) as { emplacements: { id: string; type: string }[] };
+const CHEMIN = join(
+  fileURLToPath(import.meta.url),
+  '..',
+  '..',
+  '..',
+  'content',
+  'village-claie.json',
+);
+const brut = JSON.parse(readFileSync(CHEMIN, 'utf8')) as {
+  emplacements: { id: string; type: string }[];
+};
 const plan = schemaPlan.parse(brut);
 const monde = new Monde(universe as unknown as Universe);
 const e = monde.formes.get('osier') as Ecorce;
-const v = new Village(dirLatLon(plan.centre.lat, plan.centre.lon), e.rayon, (d) => e.hauteurAvantModelage(d, 0), plan);
+const v = new Village(
+  dirLatLon(plan.centre.lat, plan.centre.lon),
+  e.rayon,
+  (d) => e.hauteurAvantModelage(d, 0),
+  plan,
+);
 const retirees: string[] = [];
 for (const p of v.poses) {
   if (p.type !== 'maison') continue;

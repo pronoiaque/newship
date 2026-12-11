@@ -33,7 +33,10 @@ interface Compilee {
 }
 
 /** Distance signée à une primitive (repère du corps). */
-export function sdPrimitive(c: { forme: FormePrimitive; p: Vec3; qi: Quat; dims: Vec3 }, q: Vec3): number {
+export function sdPrimitive(
+  c: { forme: FormePrimitive; p: Vec3; qi: Quat; dims: Vec3 },
+  q: Vec3,
+): number {
   const l = qRot(c.qi, sub(q, c.p));
   switch (c.forme) {
     case 'box':
@@ -59,8 +62,14 @@ export function englobante(c: PrimitiveMonde): { min: Vec3; max: Vec3 } {
     c.forme === 'box'
       ? [{ x: -d.x, y: -d.y, z: -d.z }, d]
       : c.forme === 'sphere'
-        ? [{ x: -d.x, y: -d.x, z: -d.x }, { x: d.x, y: d.x, z: d.x }]
-        : [{ x: -d.x, y: 0, z: -d.x }, { x: d.x, y: d.y, z: d.x }];
+        ? [
+            { x: -d.x, y: -d.x, z: -d.x },
+            { x: d.x, y: d.x, z: d.x },
+          ]
+        : [
+            { x: -d.x, y: 0, z: -d.x },
+            { x: d.x, y: d.y, z: d.x },
+          ];
   for (const x of [lo.x, hi.x])
     for (const y of [lo.y, hi.y])
       for (const z of [lo.z, hi.z]) {
@@ -91,7 +100,11 @@ export class Composite {
   private readonly centre: Vec3 = { x: 0, y: 0, z: 0 };
   private readonly rayonBord: number = 0;
 
-  constructor(prims: PrimitiveMonde[], cellule: number = VILLAGE.celluleComposite_m, marge: number = VILLAGE.margeComposite_m) {
+  constructor(
+    prims: PrimitiveMonde[],
+    cellule: number = VILLAGE.celluleComposite_m,
+    marge: number = VILLAGE.margeComposite_m,
+  ) {
     this.primitives = prims;
     this.cellule = cellule;
     this.marge = marge;
@@ -125,9 +138,15 @@ export class Composite {
     }
     this.rayonMax = rmax + marge;
     if (prims.length) {
-      this.centre = { x: (bmin.x + bmax.x) / 2, y: (bmin.y + bmax.y) / 2, z: (bmin.z + bmax.z) / 2 };
+      this.centre = {
+        x: (bmin.x + bmax.x) / 2,
+        y: (bmin.y + bmax.y) / 2,
+        z: (bmin.z + bmax.z) / 2,
+      };
       this.rayonBord =
-        Math.hypot(bmax.x - bmin.x, bmax.y - bmin.y, bmax.z - bmin.z) / 2 + marge + cellule * Math.sqrt(3);
+        Math.hypot(bmax.x - bmin.x, bmax.y - bmin.y, bmax.z - bmin.z) / 2 +
+        marge +
+        cellule * Math.sqrt(3);
     }
   }
 
@@ -143,7 +162,9 @@ export class Composite {
   /** Distance signée bornée à la marge (m). */
   sdf(q: Vec3): number {
     const s = this.cellule;
-    const l = this.grille.get(Composite.cle(Math.floor(q.x / s), Math.floor(q.y / s), Math.floor(q.z / s)));
+    const l = this.grille.get(
+      Composite.cle(Math.floor(q.x / s), Math.floor(q.y / s), Math.floor(q.z / s)),
+    );
     let d = this.marge;
     if (!l) {
       const c = this.centre;
@@ -159,6 +180,10 @@ export class Composite {
   /** Primitives inscrites dans la cellule d'un point (marchabilité). */
   autour(q: Vec3): readonly Compilee[] {
     const s = this.cellule;
-    return this.grille.get(Composite.cle(Math.floor(q.x / s), Math.floor(q.y / s), Math.floor(q.z / s))) ?? [];
+    return (
+      this.grille.get(
+        Composite.cle(Math.floor(q.x / s), Math.floor(q.y / s), Math.floor(q.z / s)),
+      ) ?? []
+    );
   }
 }

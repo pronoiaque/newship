@@ -104,7 +104,8 @@ export class Eau {
 
   /** Les normales défilent dans le sens du courant. */
   animer(dt: number): void {
-    this.decalage = (this.decalage + (dt * VILLAGE.eauVitesse_ms) / VILLAGE.eauEchelleNormales_m) % 1;
+    this.decalage =
+      (this.decalage + (dt * VILLAGE.eauVitesse_ms) / VILLAGE.eauEchelleNormales_m) % 1;
     this.normales.uOffset = -this.decalage;
   }
 }
@@ -133,7 +134,15 @@ function carteNormales(scene: Scene): Texture {
       d[i + 2] = Math.round(((1 / l) * 0.5 + 0.5) * 255);
       d[i + 3] = 255;
     }
-  const t = RawTexture.CreateRGBATexture(d, N, N, scene, true, false, Texture.TRILINEAR_SAMPLINGMODE);
+  const t = RawTexture.CreateRGBATexture(
+    d,
+    N,
+    N,
+    scene,
+    true,
+    false,
+    Texture.TRILINEAR_SAMPLINGMODE,
+  );
   t.wrapU = Texture.WRAP_ADDRESSMODE;
   t.wrapV = Texture.WRAP_ADDRESSMODE;
   return t;

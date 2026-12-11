@@ -62,7 +62,8 @@ export function lisserPolyligne(
       const t2 = t * t;
       const t3 = t2 * t;
       const f = (a: number, b: number, c: number, d: number) =>
-        0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
+        0.5 *
+        (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3);
       out.push([f(p0[0], p1[0], p2[0], p3[0]), f(p0[1], p1[1], p2[1], p3[1])]);
     }
   }
@@ -231,7 +232,11 @@ export class Combe {
 
   /** Hauteur du sol (au-dessus du rayon nominal) : le profil, puis le lit de la rivière. */
   hauteur(d: Vec3, h: number): number {
-    if (d.x * this.repere.n.x + d.y * this.repere.n.y + d.z * this.repere.n.z < Math.cos(this.sMax / this.repere.rayon)) return h;
+    if (
+      d.x * this.repere.n.x + d.y * this.repere.n.y + d.z * this.repere.n.z <
+      Math.cos(this.sMax / this.repere.rayon)
+    )
+      return h;
     const { x, z } = this.repere.local(d);
     let out = this.profil(x, z, h, true);
     out = Math.min(out, this.lit(x, z));
@@ -261,7 +266,9 @@ export class Combe {
       const d = Math.hypot(x - ax - dx * t, z - az - dz * t);
       const eau = this.niveauEau(acc + t * L);
       const v =
-        d < hw ? eau - VILLAGE.litProfondeur_m * (1 - (d / hw) ** 2) : eau + (d - hw) * VILLAGE.pente_berge;
+        d < hw
+          ? eau - VILLAGE.litProfondeur_m * (1 - (d / hw) ** 2)
+          : eau + (d - hw) * VILLAGE.pente_berge;
       if (v < best) best = v;
       acc += L;
     }
@@ -270,7 +277,10 @@ export class Combe {
 
   /** La direction est-elle dans la zone modelée (combe et replats) ? */
   contient(d: Vec3): boolean {
-    return d.x * this.repere.n.x + d.y * this.repere.n.y + d.z * this.repere.n.z >= Math.cos(this.sMax / this.repere.rayon);
+    return (
+      d.x * this.repere.n.x + d.y * this.repere.n.y + d.z * this.repere.n.z >=
+      Math.cos(this.sMax / this.repere.rayon)
+    );
   }
 
   /** Abscisse et distance à la rivière d'un point (x, z). */

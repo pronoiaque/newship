@@ -24,21 +24,41 @@ export interface PosePrefab {
 
 /** Quaternion d'une base orthonormée directe (colonnes a, b, c = images de x, y, z). */
 export function quatBase(a: Vec3, b: Vec3, c: Vec3): Quat {
-  const m00 = a.x, m10 = a.y, m20 = a.z, m01 = b.x, m11 = b.y, m21 = b.z, m02 = c.x, m12 = c.y, m22 = c.z;
+  const m00 = a.x,
+    m10 = a.y,
+    m20 = a.z,
+    m01 = b.x,
+    m11 = b.y,
+    m21 = b.z,
+    m02 = c.x,
+    m12 = c.y,
+    m22 = c.z;
   const tr = m00 + m11 + m22;
   let x: number, y: number, z: number, w: number;
   if (tr > 0) {
     const s = Math.sqrt(tr + 1) * 2;
-    w = 0.25 * s; x = (m21 - m12) / s; y = (m02 - m20) / s; z = (m10 - m01) / s;
+    w = 0.25 * s;
+    x = (m21 - m12) / s;
+    y = (m02 - m20) / s;
+    z = (m10 - m01) / s;
   } else if (m00 > m11 && m00 > m22) {
     const s = Math.sqrt(1 + m00 - m11 - m22) * 2;
-    w = (m21 - m12) / s; x = 0.25 * s; y = (m01 + m10) / s; z = (m02 + m20) / s;
+    w = (m21 - m12) / s;
+    x = 0.25 * s;
+    y = (m01 + m10) / s;
+    z = (m02 + m20) / s;
   } else if (m11 > m22) {
     const s = Math.sqrt(1 + m11 - m00 - m22) * 2;
-    w = (m02 - m20) / s; x = (m01 + m10) / s; y = 0.25 * s; z = (m12 + m21) / s;
+    w = (m02 - m20) / s;
+    x = (m01 + m10) / s;
+    y = 0.25 * s;
+    z = (m12 + m21) / s;
   } else {
     const s = Math.sqrt(1 + m22 - m00 - m11) * 2;
-    w = (m10 - m01) / s; x = (m02 + m20) / s; y = (m12 + m21) / s; z = 0.25 * s;
+    w = (m10 - m01) / s;
+    x = (m02 + m20) / s;
+    y = (m12 + m21) / s;
+    z = 0.25 * s;
   }
   const l = Math.hypot(x, y, z, w);
   return { x: x / l, y: y / l, z: z / l, w: w / l };
@@ -74,7 +94,8 @@ export class Village {
       .filter((e) => e.aplanir_m !== undefined && e.x !== undefined)
       .map((e) => ({ x: e.x!, z: e.z!, r: e.aplanir_m! }));
     this.combe = new Combe(this.repere, plan, base, pads);
-    const sol = (x: number, z: number): number => this.combe.hauteur(this.repere.dir(x, z), base(this.repere.dir(x, z)));
+    const sol = (x: number, z: number): number =>
+      this.combe.hauteur(this.repere.dir(x, z), base(this.repere.dir(x, z)));
     this.sol = sol;
     // 1. Emplacements posés au sol ; 2. ceux tendus entre deux autres (passerelles, ponts).
     for (const e of plan.emplacements) if (!e.de && !e.sur) this.ajouter(this.poserAuSol(e));
@@ -102,13 +123,20 @@ export class Village {
     for (const p of prims) {
       const { min, max } = englobante(p);
       const coins = [min, max, { x: min.x, y: max.y, z: min.z }, { x: max.x, y: min.y, z: max.z }];
-      let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+      let x0 = Infinity,
+        x1 = -Infinity,
+        z0 = Infinity,
+        z1 = -Infinity;
       for (const c of coins) {
         const l = this.repere.local(normalize(c));
-        x0 = Math.min(x0, l.x); x1 = Math.max(x1, l.x); z0 = Math.min(z0, l.z); z1 = Math.max(z1, l.z);
+        x0 = Math.min(x0, l.x);
+        x1 = Math.max(x1, l.x);
+        z0 = Math.min(z0, l.z);
+        z1 = Math.max(z1, l.z);
       }
       if (x1 - x0 > 40 || z1 - z0 > 40) continue;
-      for (let x = Math.floor(x0) - 1; x <= x1 + 1; x++) for (let z = Math.floor(z0) - 1; z <= z1 + 1; z++) marquer(x, z);
+      for (let x = Math.floor(x0) - 1; x <= x1 + 1; x++)
+        for (let z = Math.floor(z0) - 1; z <= z1 + 1; z++) marquer(x, z);
     }
     for (let j = 0; j < n; j++)
       for (let i = 0; i < n; i++) {
@@ -194,7 +222,17 @@ export class Village {
     }
     // 1 cm d'ancrage : absorbe l'écart entre le repère tangent et la projection de la combe.
     const origine = scale(b.n, this.rayon + hb - (ps.length ? 0.01 : 0) + e.hauteur_m);
-    return { id: e.id, type: e.type, quartier: e.quartier, def, origine, q, echelle: e.echelle, x, z };
+    return {
+      id: e.id,
+      type: e.type,
+      quartier: e.quartier,
+      def,
+      origine,
+      q,
+      echelle: e.echelle,
+      x,
+      z,
+    };
   }
 
   private poserSur(e: Emplacement): PosePrefab {
@@ -204,7 +242,17 @@ export class Village {
     const q = qMul(a.q, { x: 0, y: Math.sin(r / 2), z: 0, w: Math.cos(r / 2) });
     const origine = add(a.p, scale(normalize(a.p), e.hauteur_m));
     const loc = this.repere.local(normalize(origine));
-    return { id: e.id, type: e.type, quartier: e.quartier, def, origine, q, echelle: e.echelle, x: loc.x, z: loc.z };
+    return {
+      id: e.id,
+      type: e.type,
+      quartier: e.quartier,
+      def,
+      origine,
+      q,
+      echelle: e.echelle,
+      x: loc.x,
+      z: loc.z,
+    };
   }
 
   private poserEntre(e: Emplacement): PosePrefab {

@@ -502,6 +502,47 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `BANC.segment_s` | 20 |
 | `BANC.tourHorizon_s` | 20 |
 
+## [village]
+
+Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabilité, eau.
+
+| Clé | Valeur | Rôle |
+|---|---|---|
+| `VILLAGE.rayonCombe_m` | 110 | rayon de la combe jusqu'à la crête (diamètre ≈ 220 m) |
+| `VILLAGE.profondeur_m` | 35 | profondeur du fond sous la crête (la courbure d'Osier en reprend ~15 m) |
+| `VILLAGE.rayonFond_m` | 22 | rayon du fond plat (Hamac, Place, Grand Saule) |
+| `VILLAGE.raccord_m` | 30 | raccord crête → relief brut |
+| `VILLAGE.palierTerrasse_m` | 3.5 | hauteur d'un palier de terrasse |
+| `VILLAGE.partTerrasse` | 0.15 | part des terrasses dans le versant |
+| `VILLAGE.grainConserve` | 0.03 | part du relief brut gardée dans la combe |
+| `VILLAGE.rehausseCrete_m` | 4 | crête au-dessus du relief au centre |
+| `VILLAGE.creteRampe_m` | 1 | bosse de la crête sous la Rampe |
+| `VILLAGE.creteRampeLargeur_deg` | 16 | demi-largeur angulaire de la bosse |
+| `VILLAGE.creteRampeRadial_m` | 20 | demi-largeur radiale de la bosse |
+| `VILLAGE.litDemiLargeur_m` | 4 | demi-largeur du lit de la rivière |
+| `VILLAGE.litProfondeur_m` | 1.1 | profondeur du lit au milieu |
+| `VILLAGE.pente_berge` | 0.5 | pente des berges |
+| `VILLAGE.eauSousSol_m` | 0.35 | l'eau affleure sous le sol le plus bas depuis la source |
+| `VILLAGE.facteurSdfOsier` | 0.85 | facteur de Lipschitz de l'écorce d'Osier (pente ≤ 0,62) |
+| `VILLAGE.celluleComposite_m` | 8 | cellule de la grille de hachage des collisions |
+| `VILLAGE.margeComposite_m` | 8 | borne du champ composite hors des primitives (> rayon de coque) |
+| `VILLAGE.enfouissementMax_m` | 0.9 | enfouissement maximal d'un pied |
+| `VILLAGE.flottementMax_m` | 0.05 | flottement toléré d'un pied |
+| `VILLAGE.interpenetrationMax_m` | 0.02 | interpénétration tolérée entre prefabs non liés |
+| `VILLAGE.toleranceVisuel_m` | 0.05 | coïncidence collision / visuel (planchers) |
+| `VILLAGE.aireVaisseau_m` | 7 | aire libre autour du vaisseau au réveil |
+| `VILLAGE.grilleMarche_m` | 0.5 | pas de la grille de marchabilité |
+| `VILLAGE.degagement_m` | 0.6 | hauteur de sondage du dégagement |
+| `VILLAGE.lod1_m` | 40 | bascule LOD0 → LOD1 (distance d'un secteur) |
+| `VILLAGE.lod2_m` | 100 | bascule LOD1 → LOD2 |
+| `VILLAGE.imposteur_m` | 170 | bascule vers les imposteurs des saules |
+| `VILLAGE.majLod_images` | 12 | rafraîchissement des niveaux (images) |
+| `VILLAGE.visibleJusqua_m` | 3000 | au-delà, le village n'est plus tenu à jour |
+| `VILLAGE.budgetDrawCalls` | 120 | budget de draw calls du village (hors ombres) |
+| `VILLAGE.eauVitesse_ms` | 0.35 | vitesse du courant |
+| `VILLAGE.eauEchelleNormales_m` | 6 | échelle des normales de l'eau |
+| `VILLAGE.eauEcume_m` | 0.9 | largeur de l'écume le long des berges |
+
 ## [origin]
 
 | Clé | Valeur |
