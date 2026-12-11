@@ -499,7 +499,7 @@ export const VILLAGE = {
   grilleMarche_m: 0.5,
   degagement_m: 0.6,
   /** Rendu : distances de bascule LOD0→LOD1→LOD2→imposteur (m), rafraîchissement (images). */
-  lod1_m: 40,
+  lod1_m: 30,
   lod2_m: 100,
   imposteur_m: 170,
   majLod_images: 12,
@@ -511,4 +511,28 @@ export const VILLAGE = {
   eauVitesse_ms: 0.35,
   eauEchelleNormales_m: 6,
   eauEcume_m: 0.9,
+  // ---- S3 : la vie (props, lanternes, faune, brises, ambiances) ----
+  /** Les props d'emprise plus petite (m) ne sont plus affichés au-delà du LOD1. */
+  propPetit_m: 1,
+  /** Props : secteurs de fusion (en plus du fond) et distances de LOD propres (m). */
+  secteursProps: 4,
+  propsLod1_m: 22,
+  propsLod2_m: 55,
+  propsVisibles_m: 110,
+  /** Lumières ponctuelles des lanternes (les plus proches gagnent), par préréglage. */
+  lanternes: { bas: 0, moyen: 6, haut: 16, ultra: 16 },
+  /** Portée (m) et intensité d'une lanterne ; réaffectation toutes les N images. */
+  lanternePortee_m: 9,
+  lanterneIntensite: 1.4,
+  lanternesMaj_images: 15,
+  /** Lanternes au plus par maillage (WebGL2 : 14 blocs d'uniformes par étage de shader). */
+  lanternesParMaillage: 5,
+  /** Faune légère : effectifs par espèce, distance d'animation (m). */
+  faune: { oiseaux: 10, insectes: 60, papillons: 36, poissons: 18, rongeurs: 8, escargots: 12 },
+  fauneVisible_m: 90,
+  /** Brises porteuses : particules par colonne, hauteur (m), vitesse de montée (m/s). */
+  brises: { particules: 260, hauteur_m: 18, vitesse_ms: 1.6 },
+  /** Ambiance sonore : volume général, portée d'une source (m). */
+  ambianceVolume: 0.5,
+  ambiancePortee_m: 35,
 } as const;

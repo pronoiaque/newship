@@ -65,7 +65,7 @@ def maison(v):
     PIL = K.pilotis([(math.cos(a) * 1.6, math.sin(a) * 1.6) for a in [i / 6 * 2 * math.pi + math.pi / 6 for i in range(6)]]
                     + [(-1.1, TY1 + 0.2), (1.1, TY1 + 0.2)])
     pieces += [o for _, o in PIL]
-    objs, col_r, bas = K.rampe('rampe', 0, TY1, ZP)
+    objs, col_r, bas, rails = K.rampe('rampe', 0, TY1, ZP)
     pieces += objs
     # cadre de porte, fenêtre ronde, garde-corps de terrasse (cordes)
     pieces += [kit.boite('jambage_g', (0.08, 0.12, PORTE_H), Vector((-PORTE_L / 2 - 0.04, -RM, ZP + PORTE_H / 2))),
@@ -76,9 +76,14 @@ def maison(v):
     fen = bpy.context.active_object; fen.name = 'fenetre'
     bpy.ops.object.transform_apply(location=True, rotation=True)
     pieces.append(fen)
+    # Garde-corps de terrasse : planches pleines avec collision (côtés, et avant hors de la rampe).
+    GC = []
     for sx in (-1, 1):
+        GC.append(((0.04, (TY0 - TY1) / 2, 0.45), Vector((sx * 1.3, (TY0 + TY1) / 2, ZP + 0.45))))
+        GC.append(((0.25, 0.04, 0.45), Vector((sx * 1.1, TY1, ZP + 0.45))))
         pieces.append(K.baton(f'gc_pot_{sx}', (sx * 1.3, TY1, ZP), (sx * 1.3, TY1, ZP + 0.95), 0.04))
-        pieces.append(K.corde(f'gc_{sx}', (sx * 1.3, TY1, ZP + 0.9), (sx * 1.3, TY0, ZP + 0.9), 0.08, 4, 0.02))
+    for i, (d, c) in enumerate(GC):
+        pieces.append(kit.boite(f'gc_{i}', (d[0] * 2, d[1] * 2, d[2] * 2), c))
     ANC_L = Vector((0.75, -RM - 0.25, ZP + 1.8))
     pieces += K.lanterne(ANC_L)
     pieces.append(kit.boite('potence', (0.04, 0.3, 0.04), ANC_L + Vector((0, 0.13, 0.02))))
@@ -88,7 +93,9 @@ def maison(v):
     d, c, rz = col_terr; kit.col_box('COL_box_terrasse', d, c, rz, rac)
     for i, (c, _) in enumerate(PIL):
         kit.col_cyl(f'COL_cyl_pilotis_{i+1}', 0.1, Z0, c, rac)
-    d, c, rx = col_r; kit.col_box('COL_box_rampe', d, c, 0, rac, rotx=rx)
+    K.col_rampe(rac, col_r, rails)
+    for i, (d, c) in enumerate(GC):
+        kit.col_box(f'COL_box_garde_{i + 1}', d, c, 0, rac)
     kit.col_cyl('COL_cyl_pied_rampe', 0.08, 0.3, bas, rac)
     K.col_paroi(rac, 'mur', RM, ZP, HM, 12, sans=(0,))
     for sx, n in ((-1, 'g'), (1, 'd')):

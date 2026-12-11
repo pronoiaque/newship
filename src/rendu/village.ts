@@ -15,6 +15,20 @@ import { type Vec3, length, sub } from '../physics/vec3';
 import { chargerAsset } from './assets/chargeur';
 import type { VueCorps } from './vueCorps';
 import { Eau } from './eau';
+import { emprise } from '../monde/village/disposition';
+import { Lanternes } from './lanternes';
+import { Faune } from './faune';
+import { Brises } from './particules';
+import { Ambiances, type SourceAmbiance } from '../audio/ambiances';
+import type { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
+import type { PreReglages } from '../config/preReglages';
+import { normalize } from '../physics/vec3';
+
+/** Ce que le jeu prête au village (S3) : préréglages (lanternes) et audio (ambiances). */
+export interface OptionsVillage {
+  preReglages?: PreReglages;
+  audio?: { graphe: { ctx: AudioContext; maitre: GainNode } | null };
+}
 
 /**
  * Rendu du village de Claie (EVO-06 S2). Le village est statique : il est découpé en secteurs
@@ -40,6 +54,8 @@ interface Secteur {
   /** Maillages fusionnés par niveau (0, 1, 2, 3 = loin). */
   niveaux: Mesh[][];
   actif: number;
+  /** Distances de bascule LOD0 → 1 → 2 → 3. */
+  seuils: [number, number, number];
 }
 
 const DEMI_TOUR = Matrix.RotationY(Math.PI);
@@ -49,16 +65,46 @@ export class VueVillage {
   private readonly observateur: Observer<Scene>;
   private images = 0;
   readonly eau: Eau;
+  readonly lanternes: Lanternes;
+  readonly faune: Faune;
+  readonly brises: Brises;
+  readonly ambiances: Ambiances;
+  /** 0 en plein jour, 1 la nuit (soleil sous l'horizon du village). */
+  nuit = 0;
   pret = false;
 
   constructor(
     private readonly scene: Scene,
     private readonly vue: VueCorps,
     private readonly village: Village,
+    private readonly options: OptionsVillage = {},
   ) {
     this.eau = new Eau(scene, vue.racine, village);
+    const niveau = options.preReglages?.niveau ?? 'haut';
+    this.lanternes = new Lanternes(scene, vue.racine, village, VILLAGE.lanternes[niveau]);
+    this.faune = new Faune(scene, vue.racine, village);
+    this.brises = new Brises(scene, vue.racine, village);
+    const xz = (noms: string[]): [number, number][] =>
+      village.props.filter((p) => noms.includes(p.def.id.slice(11))).map((p) => [p.x, p.z]);
+    const sources: SourceAmbiance[] = [
+      { type: 'riviere', points: village.plan.riviere.points as [number, number][] },
+      {
+        type: 'atelier',
+        points: xz(['etabli', 'maillet_billot', 'metier_tresser', 'ratelier_outils']),
+      },
+      { type: 'carillons', points: xz(['carillon', 'mobile']) },
+      { type: 'ruches', points: xz(['ruche']) },
+    ];
+    this.ambiances = new Ambiances(sources.filter((x) => x.points.length));
     this.observateur = scene.onBeforeRenderObservable.add(() => this.mettreAJour());
     void this.charger();
+  }
+
+  /** Cellule d'un prop : 0 = le fond (r < 30 m), puis secteurs angulaires. */
+  private static celluleProp(p: PosePrefab): number {
+    if (Math.hypot(p.x, p.z) < 30) return 0;
+    const n = VILLAGE.secteursProps;
+    return 1 + (Math.floor(((Math.atan2(p.z, p.x) + Math.PI) / (2 * Math.PI)) * n) % n);
   }
 
   /** Secteur d'une pose : 0 = le fond, puis 8 secteurs angulaires × 2 anneaux. */
@@ -71,10 +117,11 @@ export class VueVillage {
 
   private async charger(): Promise<void> {
     const sources = new Map<string, Source>();
-    const ids = [...new Set(this.village.poses.map((p) => p.def.id))];
+    const toutes = [...this.village.poses, ...this.village.props];
+    const ids = [...new Set(toutes.map((p) => p.def.id))];
     await Promise.all(
       ids.map(async (id) => {
-        const def = this.village.poses.find((p) => p.def.id === id)!.def;
+        const def = toutes.find((p) => p.def.id === id)!.def;
         try {
           sources.set(id, { def, lods: await this.lods(def) });
         } catch (e) {
@@ -82,21 +129,28 @@ export class VueVillage {
         }
       }),
     );
-    // Regroupement des poses par secteur.
+    // Regroupement : les prefabs par secteur (fond + 8 × 2) ; les props par quartiers de la combe
+    // (le fond, puis `secteursProps` secteurs angulaires), avec leurs propres distances de LOD.
+    // Peu de cellules : chaque cellule coûte un draw call par matériau.
     const parSecteur = new Map<number, PosePrefab[]>();
-    for (const p of this.village.poses) {
-      const k = VueVillage.secteurDe(p);
+    for (const p of toutes) {
+      const k = p.type === 'prop' ? 1000 + VueVillage.celluleProp(p) : VueVillage.secteurDe(p);
       parSecteur.set(k, [...(parSecteur.get(k) ?? []), p]);
     }
     const materiaux = new Map<string, Material>();
+    // Géométrie extraite une fois par maillage source (et sous-maillage), copiée à chaque pose.
+    const extraits = new Map<string, VertexData>();
     for (const [k, poses] of parSecteur) {
       const niveaux: Mesh[][] = [[], [], [], []];
-      for (let niv = 0; niv < 4; niv++) {
+      // Les props n'ont pas de niveau 3 (au-delà de leur portée, ils ne sont plus affichés).
+      for (let niv = 0; niv < (k >= 1000 ? 3 : 4); niv++) {
         // Par matériau : liste des (géométrie, matrice).
         const lots = new Map<string, { mat: Material | null; vd: VertexData[] }>();
         for (const p of poses) {
           const src = sources.get(p.def.id);
           if (!src) continue;
+          // Les petits props disparaissent au-delà du LOD1 (invisibles à 100 m).
+          if (niv >= 2 && p.type === 'prop' && emprise(p.def) < VILLAGE.propPetit_m) continue;
           const P = Matrix.Compose(
             new Vector3(p.echelle, p.echelle, p.echelle),
             new Quaternion(p.q.x, p.q.y, p.q.z, p.q.w),
@@ -126,7 +180,10 @@ export class VueVillage {
                       sm.materialIndex
                     ] ?? null)
                   : mesh.material;
-              const vd = extraire(mesh, sm);
+              const cleSrc = `${mesh.uniqueId}:${sm ? sm.materialIndex + ':' + sm.indexStart : '-'}`;
+              let brut = extraits.get(cleSrc);
+              if (!brut) extraits.set(cleSrc, (brut = extraire(mesh, sm)));
+              const vd = copier(brut);
               vd.transform(M);
               const cle = mat?.name ?? 'sans';
               const l = lots.get(cle) ?? { mat, vd: [] };
@@ -137,12 +194,19 @@ export class VueVillage {
         }
         for (const [cle, { mat, vd }] of lots) {
           if (!vd.length) continue;
+          // Couleurs de sommet : présentes partout ou nulle part (sinon la fusion échoue).
+          if (vd.some((x) => x.colors) && vd.some((x) => !x.colors))
+            for (const x of vd)
+              x.colors ??= new Float32Array((x.positions!.length / 3) * 4).fill(1);
           const tout = vd[0]!;
           if (vd.length > 1) tout.merge(vd.slice(1), true);
-          const ombre = niv === 0 && !cle.includes('feuillage');
+          // Les props (palette, fil) reçoivent les ombres sans en projeter : trois cascades de
+          // plus pour des objets bas coûtaient 4 i/s sur la GTX 960.
+          const ombre = niv === 0 && !/feuillage|claie_palette|claie_fil/.test(cle);
           const m = new Mesh(`${ombre ? 'vil' : 'imp-vil'}-s${k}-l${niv}-${cle}`, this.scene);
+          if (cle === 'claie_palette') m.material = this.palette(mat);
           tout.applyToMesh(m);
-          m.material = mat;
+          m.material ??= mat;
           m.parent = this.vue.racine;
           m.isPickable = false;
           m.setEnabled(false);
@@ -158,13 +222,38 @@ export class VueVillage {
         cz += p.origine.z / poses.length;
       }
       const centre = { x: cx, y: cy, z: cz };
-      const rayon = Math.max(...poses.map((p) => length(sub(p.origine, centre))));
-      this.secteurs.push({ centre, rayon, niveaux, actif: -1 });
+      let rayon = 0;
+      for (const p of poses) rayon = Math.max(rayon, length(sub(p.origine, centre)));
+      const seuils: [number, number, number] =
+        k >= 1000
+          ? [VILLAGE.propsLod1_m, VILLAGE.propsLod2_m, VILLAGE.propsVisibles_m]
+          : [VILLAGE.lod1_m, VILLAGE.lod2_m, VILLAGE.imposteur_m];
+      this.secteurs.push({ centre, rayon, niveaux, actif: -1, seuils });
     }
     // Les sources ne servent plus : on libère leurs maillages.
     for (const s of sources.values())
       for (const l of s.lods) for (const { mesh } of l) mesh.dispose(false, false);
+    this.lanternes.eclairer(
+      this.secteurs.map((s) => ({ meshes: s.niveaux[0]!, centre: s.centre, rayon: s.rayon })),
+    );
     this.pret = true;
+  }
+
+  private materiauPalette: Material | null = null;
+
+  /**
+   * Les props n'ont que des couleurs de sommet : un StandardMaterial (Lambert) suffit et coûte
+   * bien moins, par pixel, que le PBR que crée le chargeur glTF.
+   */
+  private palette(source: Material | null): Material {
+    if (!this.materiauPalette) {
+      const m = new StandardMaterial('claie_palette_std', this.scene);
+      m.specularColor = Color3.Black();
+      m.diffuseColor = Color3.White();
+      this.materiauPalette = m;
+      void source;
+    }
+    return this.materiauPalette;
   }
 
   /** Maillages LOD0/1/2 d'un prefab (instanciés une fois, hors scène visible). */
@@ -245,24 +334,39 @@ export class VueVillage {
     const loin =
       length(cam) - this.village.rayon > VILLAGE.visibleJusqua_m || !this.vue.racine.isEnabled();
     if (!this.eau.mesh.isDisposed()) this.eau.mesh.setEnabled(!loin);
+    const dt = Math.min(0.1, this.scene.getEngine().getDeltaTime() / 1000);
+    this.nuit = this.calculerNuit();
+    const l = this.village.repere.local(normalize(cam));
+    const dansCombe = !loin && Math.hypot(l.x, l.z) < VILLAGE.rayonCombe_m + 60;
+    this.faune.mettreAJour(dt, cam, this.nuit, !loin);
+    this.brises.mettreAJour(cam, !loin);
+    this.ambiances.mettreAJour(this.options.audio?.graphe ?? null, l.x, l.z, dansCombe, this.nuit);
     if (!this.pret) return;
-    if (!loin) this.eau.animer(this.scene.getEngine().getDeltaTime() / 1000);
+    this.lanternes.mettreAJour(cam, this.nuit, dansCombe);
+    if (!loin) this.eau.animer(dt);
     if (++this.images % VILLAGE.majLod_images !== 0 && !loin) return;
     for (const s of this.secteurs) {
       const d = Math.max(0, length(sub(s.centre, cam)) - s.rayon);
-      const niv = loin
-        ? -1
-        : d < VILLAGE.lod1_m
-          ? 0
-          : d < VILLAGE.lod2_m
-            ? 1
-            : d < VILLAGE.imposteur_m
-              ? 2
-              : 3;
+      const niv = loin ? -1 : d < s.seuils[0] ? 0 : d < s.seuils[1] ? 1 : d < s.seuils[2] ? 2 : 3;
       if (niv === s.actif) continue;
       s.niveaux.forEach((ms, i) => ms.forEach((m) => m.setEnabled(i === niv)));
       s.actif = niv;
     }
+  }
+
+  /** Nuit au village : hauteur du soleil (lumière directionnelle du corps proche) sur l'horizon. */
+  private calculerNuit(): number {
+    const soleil = this.scene.getLightByName('soleil-proche') as DirectionalLight | null;
+    if (!soleil) return 0;
+    const n = this.village.repere.n;
+    const up = Vector3.TransformNormal(
+      new Vector3(n.x, n.y, n.z),
+      this.vue.racine.getWorldMatrix(),
+    );
+    up.normalize();
+    const d = soleil.direction.normalizeToNew();
+    const hauteur = -Vector3.Dot(d, up);
+    return Math.min(1, Math.max(0, (0.08 - hauteur) / 0.2));
   }
 
   /** Draw calls du village affiché (hors ombres) : maillages actifs. */
@@ -274,7 +378,23 @@ export class VueVillage {
 
   dispose(): void {
     this.scene.onBeforeRenderObservable.remove(this.observateur);
+    this.lanternes.dispose();
+    this.faune.dispose();
+    this.brises.dispose();
   }
+}
+
+/** Copie d'une géométrie extraite (tableaux typés : moins de déchets que des number[]). */
+function copier(v: VertexData): VertexData {
+  const o = new VertexData();
+  const f = (a: ArrayLike<number> | null | undefined) => (a ? Float32Array.from(a) : null);
+  o.positions = f(v.positions);
+  o.normals = f(v.normals);
+  o.uvs = f(v.uvs);
+  o.colors = f(v.colors);
+  o.tangents = f(v.tangents);
+  o.indices = v.indices ? Uint32Array.from(v.indices) : null;
+  return o;
 }
 
 /** Géométrie (positions, normales, UV, couleurs) d'un maillage, ou d'un de ses sous-maillages. */

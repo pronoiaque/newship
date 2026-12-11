@@ -6,7 +6,7 @@ import { VILLAGE } from '../../src/config/valeurs';
 import { dirLatLon } from '../../src/monde/forme/formes';
 import { Composite, englobante } from '../../src/monde/forme/composites';
 import { Marchabilite } from '../../src/monde/chemins/marchabilite';
-import { pieds, vec, catalogue } from '../../src/monde/village/prefabs';
+import { pieds, vec } from '../../src/monde/village/prefabs';
 import { versCorps, type Village } from '../../src/monde/village/village';
 import { poserLieux } from '../../src/jeu/lieux';
 import { type Vec3, cross, dot, length, normalize, scale, sub, add } from '../../src/physics/vec3';
@@ -183,11 +183,10 @@ describe('Claie : combe et plan de masse (EVO-06 S2)', () => {
   });
 
   it('budget de draw calls du village', () => {
-    const utilises = new Set(v.poses.map((p) => p.def.id));
-    let dc = 0;
-    for (const p of catalogue().prefabs)
-      if (utilises.has(p.id)) dc += p.materiaux * 3 + (p.imposteur ? 1 : 0);
-    dc += 1; // l'eau
+    // Rendu par secteurs (1 + 8 × 2) : un maillage par nom de matériau et par secteur affiché.
+    const noms = new Set<string>();
+    for (const p of [...v.poses, ...v.props]) for (const n of p.def.nomsMateriaux) noms.add(n);
+    const dc = noms.size * 17 + 1 /* eau */ + 6 /* faune */ + 3; /* brises */
     expect(dc).toBeLessThanOrEqual(VILLAGE.budgetDrawCalls);
   });
 });

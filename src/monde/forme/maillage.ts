@@ -1,5 +1,5 @@
 import type { Vec3 } from '../../physics/vec3';
-import { cross, normalize, scale, sub } from '../../physics/vec3';
+import { cross, length, normalize, scale, sub } from '../../physics/vec3';
 import type { Forme } from './formes';
 import { gradient } from './sdf';
 
@@ -97,6 +97,31 @@ export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: 
     for (let i = 0; i < S; i++) {
       const d = directionCube(k.face, u0 + (i - 1) * du, v0 + (j - 1) * du);
       pts[j * S + i] = scale(d, forme.rayon + forme.hauteur(d, t));
+    }
+  // Creux (cuvette de Claie) : entre deux sommets, la corde passe au-dessus du vrai relief. Sur
+  // une tuile grossière, l'écart atteint un mètre et l'œil du joueur, posé sur le relief exact,
+  // passait sous le sol affiché. Chaque sommet est abaissé de la plus grande « flèche » des
+  // cellules qui le touchent (moyenne des coins − relief au milieu) : le maillage reste sous le sol.
+  const fleche = new Float32Array(S * S);
+  for (let j = 0; j + 1 < S; j++)
+    for (let i = 0; i + 1 < S; i++) {
+      const h = (a: number, b: number) => length(pts[b * S + a]!) - forme.rayon;
+      const moy = (h(i, j) + h(i + 1, j) + h(i, j + 1) + h(i + 1, j + 1)) / 4;
+      const dm = directionCube(k.face, u0 + (i - 0.5) * du, v0 + (j - 0.5) * du);
+      const f = moy - forme.hauteur(dm, t);
+      if (f <= 0.02) continue;
+      for (const [a, b] of [
+        [i, j],
+        [i + 1, j],
+        [i, j + 1],
+        [i + 1, j + 1],
+      ] as const)
+        fleche[b * S + a] = Math.max(fleche[b * S + a]!, f);
+    }
+  for (let q = 0; q < S * S; q++)
+    if (fleche[q]! > 0) {
+      const p = pts[q]!;
+      pts[q] = scale(p, (length(p) - fleche[q]!) / length(p));
     }
   const centre = scale(directionTuile(k), forme.rayon + forme.hauteur(directionTuile(k), t));
   const V = segments + 1;
