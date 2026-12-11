@@ -283,7 +283,7 @@ export class VegetationProche {
           manque++;
           continue;
         }
-        this.cache.set(k, plantesCellule(f, c, densite, t));
+        this.cache.set(k, plantesCellule(f, c, densite, t, f.exclureVegetation));
       }
       if (manque === 0) {
         this.reconstruire(dir, f.rayon);

@@ -4,6 +4,9 @@ import { type Vec3, dot, length, normalize, scale, v3 } from '../../physics/vec3
 import type { Rails } from '../rails';
 import type { Evenements } from '../evenements';
 import { Bruit, hachage } from './bruit';
+import { VILLAGE } from '../../config/valeurs';
+import { Village } from '../village/village';
+import { planClaie } from '../village/plan';
 import {
   coque,
   sdBoite,
@@ -46,6 +49,8 @@ export interface Forme {
   /** Cellules par côté pour le maillage volumique. */
   cellules?: number;
   atmosphere?: Atmosphere;
+  /** Zones sans végétation (bâtiments, allées, lit de rivière : EVO-06 S2). */
+  exclureVegetation?: (p: Vec3) => boolean;
   /** Structures tisserandes : légère émission géométrique. */
   emission?: RGB;
 }
@@ -132,6 +137,11 @@ export class Ecorce implements Forme {
   atmosphere?: Atmosphere;
   graviteLocale?: Forme['graviteLocale'];
   private extraSdf?: (p: Vec3, t: number) => number;
+  exclureVegetation?: (p: Vec3) => boolean;
+  /** Modelage local du relief (la combe de Claie sur Osier), appliqué après les terrasses. */
+  modeleur?: (d: Vec3, h: number) => number;
+  /** Facteur de Lipschitz du champ (pente maximale du relief). */
+  facteur = 0.85;
 
   constructor(
     readonly id: string,
@@ -227,6 +237,12 @@ export class Ecorce implements Forme {
   }
 
   hauteur(d: Vec3, t: number): number {
+    const h = this.hauteurAvantModelage(d, t);
+    return this.modeleur ? this.modeleur(d, h) : h;
+  }
+
+  /** Relief avec les terrasses des lieux, avant le modelage local (combe). */
+  hauteurAvantModelage(d: Vec3, t: number): number {
     let h = this.brute(d, t);
     for (const s of this.spots) {
       const c = dot(d, s.dir);
@@ -242,7 +258,9 @@ export class Ecorce implements Forme {
   sdf(p: Vec3, t: number): number {
     const r = length(p);
     const d = r > 1e-6 ? scale(p, 1 / r) : v3(0, 1, 0);
-    const s = (r - (this.rayon + this.hauteur(d, t))) * 0.85;
+    const h = this.hauteur(d, t);
+    const k = this.facteur;
+    const s = (r - (this.rayon + h)) * k;
     return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
   }
 
@@ -317,6 +335,8 @@ export class FormeEtoile implements Forme {
 /** Fabrique et met en cache les formes des 30 corps. */
 export class Formes {
   private readonly m = new Map<string, Forme>();
+  /** Le village de Claie, posé sur Osier (EVO-06 S2). */
+  village: Village | null = null;
 
   constructor(
     defs: readonly BodyDef[],
@@ -625,6 +645,17 @@ export class Formes {
       default: {
         const st = STYLES[d.id] ?? { amp: 0.08, freq: 2.5, octaves: 6, style: 'roche' as Style };
         const e = new Ecorce(d.id, R, st, d.palette, spots, ev);
+        if (d.id === 'osier') {
+          // Combe de Claie : cuvette, terrasses, lit de la rivière ; prefabs et leurs collisions.
+          const plan = planClaie();
+          const brut = (dir: Vec3): number => e.hauteurAvantModelage(dir, 0);
+          const v = new Village(dirLatLon(plan.centre.lat, plan.centre.lon), R, brut, plan);
+          e.modeleur = (dir, h) => v.combe.hauteur(dir, h);
+          e.facteur = VILLAGE.facteurSdfOsier;
+          e.exclureVegetation = (p) => v.sansVegetation(p);
+          e.ajouter((p) => v.composite.sdf(p), Math.max(e.rayonEnglobant, v.composite.rayonMax));
+          this.village = v;
+        }
         if (d.id === 'bobine') {
           // Fils enroulés autour du noyau : matière (rendu + contact) et gravité filaire.
           const fils = [0, 1, 2, 3, 4].map((i) => ({ incl: 0.35 + i * 0.55, rot: i * 1.2 }));

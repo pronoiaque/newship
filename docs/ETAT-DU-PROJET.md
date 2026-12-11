@@ -2,7 +2,22 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : EVO-06 « monde vivant », sprint S1 — rendu de base (**livré le 2026-12-10**)
+## Jalon courant : EVO-06 « monde vivant », sprint S2 — Claie, la structure (**livré le 2026-12-11**, PR en revue)
+
+Livré par pcob (code et assets), détail dans `docs/blender/LIVRAISON-S2.md` :
+
+- **combe de Claie** dans l'écorce d'Osier (`src/monde/village/combe.ts`) : 220 m, 35 m de
+  profondeur, deux gradins plats, crête, replats, lit de la rivière ; **eau** (`src/rendu/eau.ts`) ;
+- **plan de masse** (`content/village-claie.json`) : 32 emplacements, quartiers, allées, sentiers,
+  sites des lieux d'Osier ; **catalogue de prefabs** extrait des glb et vérifié en CI ;
+- **collisions composites** (`src/monde/forme/composites.ts`) et **marchabilité** A\*
+  (`src/monde/chemins/marchabilite.ts`) : chaque porte est accessible depuis le Hamac ;
+- **rendu** par secteurs fusionnés (`src/rendu/village.ts`) ; lot S2 de 14 prefabs et 3 saules.
+
+Banc Claie sur pcob (GTX 960, WebGPU, Haut, 1920×1080) : **59,4 / 59,9 i/s**, 114 à 134 draw calls
+(`docs/bancs/2026-12-11_pcob_claie_haut.json`). Captures : `docs/blender/captures/s2/`.
+
+### Sprint S1 — rendu de base (livré le 2026-12-10)
 
 Le sprint S1 apporte, en GLSL **et** WGSL (WebGPU d'abord, repli WebGL2) :
 
@@ -128,10 +143,12 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 - `?t=400` : le joueur démarre en l'air près de Lisière au lieu d'Osier (à vérifier sur main).
 - Le placement de la végétation (~0,7 ms par cellule) tourne sur le fil principal, étalé sous
   budget ; à passer dans les workers si le banc le réclame.
+- WebGPU (Chromium 158 + Vulkan, GTX 960) : pertes de périphérique intermittentes au démarrage,
+  aussi sur `main`, puis repli WebGL2 ; le lanceur du banc n'est pas touché.
+- Test de fumée local impossible sur Ubuntu 20.04 (Playwright n'y fournit plus son Chromium).
 - `src/physics/` (Verlet, orbites) ne sert plus au jeu ; conservé pour le banc de calibration.
 
 ## Prochaine action
 
-1. pcob lance le banc S1 sur la GTX 960 : `npm run banc -- --scene claie --preset haut --visible`
-   (cible ≥ 60 i/s), et le S25 Ultra ouvre `?banc=claie&preset=moyen` (cible ≥ 45 i/s).
-2. pcob réalise S2 (Claie, la structure) avec l'eau : `docs/blender/COMMANDE-S2.md`.
+1. Olivier relit et fusionne la PR S2 ; le S25 Ultra ouvre `?banc=claie&preset=moyen` (≥ 45 i/s).
+2. S3 (Claie, la vie) : props, lanternes, faune, ambiances ; densifier les maisons sur les gradins.

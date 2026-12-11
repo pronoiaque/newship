@@ -1,6 +1,6 @@
 import type { Universe } from '../content/schema';
 import { LIEUX } from '../config/valeurs';
-import { type Vec3, dot, length, normalize, scale, sub } from '../physics/vec3';
+import { type Vec3, add, dot, length, normalize, scale, sub } from '../physics/vec3';
 import type { Monde } from '../monde/monde';
 import { dirLatLon } from '../monde/forme/formes';
 import { alea, hachage } from '../monde/forme/bruit';
@@ -27,7 +27,22 @@ export interface LieuPose {
  */
 export function poserLieux(u: Universe, monde: Monde): LieuPose[] {
   const persos = new Map(u.personnages.map((p) => [p.lieu, p.nom]));
+  const sites = sitesDuVillage(monde);
   return u.lieux.map((l) => {
+    const site = sites.get(l.id);
+    if (site)
+      return {
+        id: l.id,
+        corps: l.corps,
+        nom: l.nom,
+        indice: l.indice,
+        interieur: l.interieur,
+        critique: l.critique,
+        arc: l.arc,
+        p: site,
+        observe: false,
+        personnage: persos.get(l.id) ?? null,
+      };
     let dir: Vec3;
     if (l.position) dir = dirLatLon(l.position.lat, l.position.lon);
     else {
@@ -50,6 +65,26 @@ export function poserLieux(u: Universe, monde: Monde): LieuPose[] {
       personnage: persos.get(l.id) ?? null,
     };
   });
+}
+
+/**
+ * Lieux d'Osier rattachés à leur bâtiment ou à leur site dans Claie (EVO-06 S2) : la Hune, la
+ * Rampe, la Place, l'Atelier, le Musée bas, le Hamac… (`content/village-claie.json`, `sites`).
+ * Un site désigne un ancrage (`emplacement` + `ancre`), un emplacement, ou un point (x, z) de la
+ * combe ; `hauteur_m` s'ajoute au-dessus.
+ */
+export function sitesDuVillage(monde: Monde): Map<string, Vec3> {
+  const v = monde.formes.village;
+  const out = new Map<string, Vec3>();
+  if (!v) return out;
+  for (const s of v.plan.sites) {
+    let p: Vec3;
+    if (s.emplacement && s.ancre) p = v.ancre(`${s.emplacement}:${s.ancre}`).p;
+    else if (s.emplacement) p = v.pose(s.emplacement).origine;
+    else p = v.pointSol(s.x ?? 0, s.z ?? 0);
+    out.set(s.lieu, add(p, scale(normalize(p), s.hauteur_m)));
+  }
+  return out;
 }
 
 /** Lieu atteint par le joueur (à pied, dans le rayon de découverte). */
