@@ -135,6 +135,9 @@ function paroi(y: number, z: number, cote = 1, retrait = 0): Vec3 {
   return v3(cote * (N.demiLargeur * r * Math.sqrt(Math.max(0, 1 - yy * yy)) - retrait), y, z);
 }
 
+/** Point du flanc de la coque à (y, z) : pour ce qu'on y accroche. */
+export const pointCoque = paroi;
+
 function construireCoque(m: Modele<Matiere>): void {
   const S = Array.from({ length: NU + 1 }, (_, i) =>
     Array.from({ length: NV + 1 }, (_, j) => sommet(i, j)),
@@ -475,6 +478,13 @@ function lanterne(m: Modele<Matiere>, c: Vec3, e: number): void {
   );
 }
 
+/** Dessus du pupitre : u de l'œil vers la vitre (0 à 1), v de gauche à droite (0 à 1). */
+export function pupitre(u: number, v: number): Vec3 {
+  const t = (v - 0.5) * 1.9;
+  const r = 0.86 + u * 0.3;
+  return v3(Math.sin(t) * r, N.plancher + 0.62 + u * 0.22, 0.9 + Math.cos(t) * r * 0.95);
+}
+
 function construireDedans(m: Modele<Matiere>): void {
   const y0 = N.plancher;
   // Plancher : lames découpées au contour de la coque.
@@ -552,11 +562,6 @@ function construireDedans(m: Modele<Matiere>): void {
     [0.07, 0.3],
     [0.24, 0.37],
   ]);
-  const pupitre = (u: number, v: number): Vec3 => {
-    const t = (v - 0.5) * 1.9;
-    const r = 0.86 + u * 0.3;
-    return v3(Math.sin(t) * r, y0 + 0.62 + u * 0.22, zs - 0.05 + Math.cos(t) * r * 0.95);
-  };
   m.nappe('bois', 5, 28, pupitre, { uv: (u, v) => [u, v * 4] });
   m.nappe('bois', 5, 28, (u, v) => add(pupitre(u, v), v3(0, -0.06)), { envers: true });
   for (const u of [0, 1])

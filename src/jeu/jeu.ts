@@ -7,6 +7,7 @@ import {
   CAMERA,
   GAME_SPEED_DEFAUT,
   GAME_SPEED_PRESETS,
+  DIEGESE,
   PHYSIQUE,
   PNJ,
   VAISSEAU,
@@ -40,7 +41,12 @@ import { Entrees } from '../entrees/entrees';
 import { installerTactile } from '../entrees/tactile';
 import { VueSysteme } from '../rendu/scene';
 import { Cockpit } from '../rendu/cockpit';
-import { Interface, type InfosHud } from '../ui/interface';
+import { Interface } from '../ui/interface';
+import type { Repere } from '../ui/cadran';
+import type { Signal } from '../ui/cornet';
+import { Legendes } from '../ui/touches';
+import { Diegese } from '../rendu/diegese/diegese';
+import { degagerPancartes, piedsPancartes } from './hamac';
 import { Carte } from '../ui/carte';
 import { Journal } from '../ui/journal';
 import { Menu, type OptionsJeu } from '../ui/menu';
@@ -96,8 +102,12 @@ export class Jeu {
   private readonly post: PostTraitement;
   private readonly ciel: Ciel;
   readonly ui: Interface;
-  private readonly carte: Carte;
-  private readonly journal: Journal;
+  /** Informations portées par des objets du monde (EVO-06). */
+  readonly diegese: Diegese;
+  /** Répétition des gestes dans le carnet (ms). */
+  private prochainePage = 0;
+  readonly carte: Carte;
+  readonly journal: Journal;
   private readonly menu: Menu;
   readonly audio = new Audio();
   readonly options: OptionsJeu = {
@@ -166,10 +176,31 @@ export class Jeu {
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);
     this.ciel = new Ciel(scene, this.vue.ambiant);
-    this.cockpit = new Cockpit(scene, this.vue.nasse.tableau);
     this.ui = new Interface(uiRacine);
-    this.carte = new Carte(uiRacine, this.monde);
-    this.journal = new Journal(uiRacine, univers, this.savoir, (t) => this.audio.dire(t));
+    const legendes = new Legendes(this.entrees);
+    this.carte = new Carte(this.monde);
+    this.journal = new Journal(univers, this.savoir, legendes, (t) => this.audio.dire(t));
+    const { corps: chez, lieu: idReveil } = univers.boucle.reveil;
+    const hamac = this.lieux.find((l) => l.id === idReveil)!;
+    const racineHamac = this.vue.corps.get(chez)?.racine;
+    const pieds = piedsPancartes(this.monde, chez, hamac.p);
+    degagerPancartes(this.monde, chez, pieds, hamac.p);
+    this.diegese = new Diegese(scene, this.camera, {
+      nasse: this.vue.nasse,
+      ui: this.ui,
+      journal: this.journal,
+      carte: this.carte,
+      legendes,
+      graphe: () => this.audio.graphe,
+      hamac: racineHamac
+        ? {
+            racine: racineHamac,
+            pieds,
+            regard: hamac.p,
+          }
+        : null,
+    });
+    this.cockpit = new Cockpit(scene, this.vue.nasse.tableau, this.diegese.etiquettes.toile.mat);
     this.menu = new Menu(uiRacine, this.entrees, this.ui, this.options, this.preReglages, {
       nouvellePartie: () => {
         this.savoir.effacer();
@@ -237,6 +268,7 @@ export class Jeu {
     this.avertiCetteBoucle = false;
     this.dernierRdv = 0;
     this.ui.reveil();
+    this.diegese.ranger();
     if (!premier) {
       const n2 = this.savoir.boucles;
       this.ui.annoncer(`Tu te réveilles au Hamac. Boucle ${n2 + 1}.`, 'grande');
@@ -327,6 +359,11 @@ export class Jeu {
       return;
     }
     if (e.vient('journal')) this.journal.basculer();
+    if (this.journal.visible) {
+      this.feuilleter();
+      return;
+    }
+    if (e.vient('bracelet')) this.diegese.bracelet.basculer();
     if (e.vient('carte')) this.carte.basculer();
     if (e.vient('signalscope')) this.signalscope = !this.signalscope;
     if (e.vient('lampe')) {
@@ -342,6 +379,20 @@ export class Jeu {
     if (e.vient('enregistreur')) this.enregistrer();
     if (e.vient('peigne')) this.voyagerParFil();
     if (e.vient('interagir')) this.interagir();
+  }
+
+  /** Carnet ouvert : les commandes de déplacement tournent les pages et changent de ligne. */
+  private feuilleter(): void {
+    const { lateral, avant } = this.entrees.axes;
+    const dx = Math.abs(lateral) > 0.5 ? Math.sign(lateral) : 0;
+    const dy = Math.abs(avant) > 0.5 ? -Math.sign(avant) : 0;
+    const now = performance.now();
+    if (!dx && !dy) this.prochainePage = 0;
+    else if (now > this.prochainePage) {
+      this.journal.naviguer(dx, dy);
+      this.prochainePage = now + 280;
+    }
+    if (this.entrees.vient('interagir')) this.journal.valider();
   }
 
   /** Enregistreur (L) : marque datée à la position actuelle, relue dans le journal. */
@@ -437,6 +488,7 @@ export class Jeu {
       t,
     );
     this.habitants?.parlerA(h);
+    this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
     this.ui.sousTitrer(`${h.nom} : ${r.texte}`, PNJ.replique_s * 1000);
     this.audio.babil(h.id, r.texte);
     if (r.apprend) {
@@ -446,17 +498,11 @@ export class Jeu {
     }
   }
 
-  private distanceAuVaisseau(): number {
-    const t = this.horloge.t;
-    const a = versMonde(this.monde, this.joueur.etat.corps, this.joueur.etat.p, t);
-    const b = versMonde(this.monde, this.vaisseau.etat.corps, this.vaisseau.etat.p, t);
-    return length(sub(a, b));
-  }
-
   private commandesVaisseau(): CommandesVaisseau {
     const ax = this.entrees.axes;
     const e = this.entrees;
     const c = commandesNeutres();
+    if (this.journal.visible) return c;
     c.poussee = { x: ax.lateral, y: ax.vertical, z: ax.avant };
     // Souris / stick : attitude (tangage, lacet) ; Q / E ou torsion : roulis.
     c.rotation = {
@@ -549,9 +595,9 @@ export class Jeu {
     this.lieuCourant = lieu.id;
     const deja = this.savoir.aVisite(lieu.id);
     const v = this.savoir.visiter(lieu.id, t, !this.habitants?.pret);
-    this.ui.annoncer(`${lieu.nom}`, 'lieu');
+    this.ui.annoncer(`${lieu.nom}`, deja ? 'lieu' : 'lieu neuf');
     if (v.manque.length > 0)
-      this.ui.sousTitrer(`« ${lieu.indice} » — il manque encore quelque chose pour comprendre.`);
+      this.ui.annoncer(`« ${lieu.indice} » Il manque quelque chose pour comprendre.`, 'savoir');
     const pnj = this.univers.personnages.find((p) => p.lieu === lieu.id);
     const nouveaux = v.appris.filter((x) => !x.startsWith('K-'));
     if (pnj && !this.habitants?.pret && v.manque.length === 0) {
@@ -583,38 +629,34 @@ export class Jeu {
     }
   }
 
-  /** Les trois fins (deux visibles, une secrète). */
+  /** Les trois fins (deux visibles, une secrète) : une page du carnet attend la réponse. */
   private proposerFin(): void {
     const fins = this.savoir.finsDisponibles();
-    if (!fins.length || document.querySelector('.ns-fin')) return;
+    if (!fins.length || this.journal.enChoix) return;
     this.enPause = true;
-    document.exitPointerLock?.();
-    const d = document.createElement('div');
-    d.className = 'ns-fin';
-    d.innerHTML =
-      `<h2>La Graine s’ouvre au témoin.</h2><p>${this.savoir.texte('V-CHOIX')}</p>` +
-      fins.map((f) => `<button data-fin="${f.id}">${f.nom}</button>`).join('') +
-      '<button data-fin="">Pas encore</button>';
-    document.getElementById('ui')!.appendChild(d);
-    d.querySelectorAll<HTMLButtonElement>('button').forEach((b) =>
-      b.addEventListener('click', () => {
-        const id = b.dataset.fin;
-        if (!id) {
-          d.remove();
+    this.journal.proposer(
+      'La Graine s’ouvre au témoin.',
+      this.savoir.texte('V-CHOIX'),
+      [...fins, { id: '', nom: 'Pas encore' }],
+      (id) => {
+        const fin = fins.find((f) => f.id === id);
+        if (!fin) {
           this.enPause = false;
           return;
         }
-        const fin = fins.find((f) => f.id === id)!;
-        this.savoir.conclure(id);
-        d.innerHTML = `<h2>${fin.nom}</h2><p>${fin.resume}</p><p class="ns-aide">Fins vues : ${this.savoir.fins().length} / ${this.univers.fins.length}</p><button data-fin="rejouer">Revivre la boucle</button>`;
+        this.savoir.conclure(fin.id);
         this.audio.dire(fin.resume);
-        d.querySelector('button')!.addEventListener('click', () => {
-          d.remove();
-          this.enPause = false;
-          this.horloge.reinitialiser();
-          this.reveil(false);
-        });
-      }),
+        this.journal.proposer(
+          fin.nom,
+          `${fin.resume} — Fins vues : ${this.savoir.fins().length} sur ${this.univers.fins.length}.`,
+          [{ id: '', nom: 'Revivre la boucle' }],
+          () => {
+            this.enPause = false;
+            this.horloge.reinitialiser();
+            this.reveil(false);
+          },
+        );
+      },
     );
   }
 
@@ -701,7 +743,7 @@ export class Jeu {
     this.lumiereProche.mettreAJour(
       proche ? (this.vue.corps.get(proche)?.racine ?? null) : null,
       dirLumiere,
-      [this.vue.vaisseau],
+      [this.vue.vaisseau, this.diegese.mains],
     );
     this.post.etalonner(proche);
     this.vegetation.mettreAJour(
@@ -728,27 +770,6 @@ export class Jeu {
       couleurSoleil: couleur,
     });
     this.interfaceFrame(oeil, q);
-  }
-
-  private projeter(dirMonde: Vec3, q: Quat): { x: number; y: number; derriere: boolean } {
-    const local = qRot(qConj(q), dirMonde);
-    const W = this.engine.getRenderWidth() * this.engine.getHardwareScalingLevel();
-    const H = this.engine.getRenderHeight() * this.engine.getHardwareScalingLevel();
-    const f = H / 2 / Math.tan(this.camera.fov / 2);
-    const derriere = local.z <= 0.01;
-    const z = Math.max(local.z, 0.01);
-    let x = (local.x / z) * f;
-    let y = (-local.y / z) * f;
-    if (derriere) {
-      const n = Math.hypot(local.x, local.y) || 1;
-      x = (local.x / n) * W * 0.45;
-      y = (-local.y / n) * H * 0.45;
-    }
-    return {
-      x: Math.max(-W / 2 + 20, Math.min(W / 2 - 20, x)),
-      y: Math.max(-H / 2 + 20, Math.min(H / 2 - 20, y)),
-      derriere,
-    };
   }
 
   private interfaceFrame(oeil: Vec3, q: Quat): void {
@@ -780,17 +801,11 @@ export class Jeu {
     const distCible = Math.max(0, length(dCible) - m.rails.def(cible).rayon);
     const vApproche = dot(vRel, normalize(dCible));
     const alt = this.mode === 'vaisseau' ? v.altitude(t) : altitude(m, this.joueur.etat, t);
-    let alerte: string | null = null;
-    if (
+    const approche =
       this.mode === 'vaisseau' &&
       v.vol !== 'POSE' &&
       alt < 400 &&
-      length(v.etat.v) > Math.max(12, alt * 0.12)
-    )
-      alerte = 'APPROCHE RAPIDE';
-    if (this.mode === 'vaisseau' && v.carburant < VAISSEAU.carburant_s * 0.1)
-      alerte = alerte ?? 'CARBURANT BAS';
-    if (this.mode === 'combinaison' && this.joueur.o2 < 60) alerte = 'OXYGÈNE BAS';
+      length(v.etat.v) > Math.max(12, alt * 0.12);
 
     // Trajectoire prédite (2 min), rafraîchie 4 fois par seconde.
     if (now - this.derniereTraj > 250) {
@@ -801,27 +816,30 @@ export class Jeu {
     const corpsNom = m.rails.def(mobile.corps).nom;
     const atm = ATMOSPHERES[mobile.corps];
     const dansAtm = !!atm && alt < atm.epaisseurR * m.rails.def(mobile.corps).rayon;
-    // Boussole du casque : azimut dans le plan local (nord = +Y du corps projeté).
+    // Boussole du bracelet : azimut dans le plan local (nord = +Y du corps projeté).
     const j = this.joueur;
     const nord = normalize(sub(v3(0, 1, 0), scale(j.haut, dot(v3(0, 1, 0), j.haut))));
     const est = cross(j.haut, nord);
     const azimut = (d: Vec3): number => (Math.atan2(dot(d, est), dot(d, nord)) * DEG + 360) % 360;
     const cap = azimut(j.cap);
-    const balises: InfosHud['balisesBoussole'] = [];
+    const reperes: Repere[] = [];
     if (this.mode === 'combinaison') {
-      const pv = versLocal(m, j.etat.corps, versMonde(m, v.etat.corps, v.etat.p, t), t);
-      const dv = sub(pv, j.etat.p);
-      balises.push({ nom: 'Vaisseau', azimut_deg: azimut(dv), dessus: dot(dv, j.haut) > 0 });
+      const reperer = (nom: string, d: Vec3, genre: Repere['genre']): void => {
+        const h = dot(d, j.haut);
+        const niveau = h > 2 ? 1 : h < -2 ? -1 : 0;
+        reperes.push({ nom, azimut_deg: azimut(d), niveau, distance: length(d), genre });
+      };
       for (const l of this.lieux) {
         if (l.corps !== j.etat.corps || l.observe) continue;
         const dl = sub(l.p, j.etat.p);
-        if (length(dl) > 600) continue;
-        balises.push({
-          nom: this.savoir.aVisite(l.id) ? l.nom : '?',
-          azimut_deg: azimut(dl),
-          dessus: dot(dl, j.haut) > 2,
-        });
+        if (length(dl) > DIEGESE.porteeReperes_m) continue;
+        const vu = this.savoir.aVisite(l.id);
+        reperer(vu ? l.nom : 'Lieu inconnu', dl, vu ? 'visite' : 'inconnu');
       }
+      reperes.sort((a, b) => a.distance - b.distance);
+      const pv = versLocal(m, j.etat.corps, versMonde(m, v.etat.corps, v.etat.p, t), t);
+      reperer('La Nasse', sub(pv, j.etat.p), 'vaisseau');
+      reperes.unshift(reperes.pop()!);
     }
     const pj = normalize(j.etat.p);
     const lieuxGlobe = this.lieux
@@ -834,54 +852,57 @@ export class Jeu {
           visite: this.savoir.aVisite(l.id),
         };
       });
-    let interaction: string | null = null;
-    if (this.mode === 'combinaison' && this.presDuSiege())
-      interaction = 'F : prendre les commandes';
-    else if (
-      this.mode === 'combinaison' &&
-      !this.placeABord() &&
-      this.distanceAuVaisseau() < VAISSEAU.rayonEmbarquement
-    )
-      interaction = 'La passerelle est baissée : monte à bord';
-    else if (this.mode === 'vaisseau' && v.vol === 'POSE')
-      interaction = 'F : se lever · Espace : décoller';
-    const vv = length(vRel) > 0.5 ? this.projeter(vRel, q) : null;
-    const pc = this.projeter(dCible, q);
-    this.ui.mettreAJour({
-      mode: this.mode,
-      vecteurVitesse: vv && !vv.derriere ? vv : null,
-      cible: {
-        nom: m.rails.def(cible).nom,
-        x: pc.x,
-        y: pc.y,
-        distance: distCible,
-        eta: vApproche > 0.5 ? distCible / vApproche : null,
-        derriere: pc.derriere,
+    const qv = orientationMonde(m, v.etat, t);
+    const versBord = (d: Vec3): Vec3 => qRot(qConj(qv), d);
+    const aBordAPied = this.mode === 'combinaison' && this.placeABord() !== null;
+    const h = this.mode === 'combinaison' && !aBordAPied ? this.interlocuteur() : null;
+    const noeud = h ? this.habitants?.noeud(h) : null;
+    this.ui.mettreAJour();
+    this.diegese.mettreAJour(Math.min(0.1, this.engine.getDeltaTime() / 1000), {
+      pilote: this.mode === 'vaisseau',
+      aBord: aBordAPied,
+      pose: v.vol === 'POSE',
+      dehors: this.vueExterne,
+      bracelet: {
+        cap_deg: cap,
+        reperes,
+        o2_s: j.o2,
+        jetpack_s: j.jetpack,
+        gravite: length(g),
+        air: dansAtm
+          ? atm!.respirable
+            ? 'Air respirable'
+            : `Atmosphère${atm!.givrante ? ' givrante' : ' étouffante'}`
+          : 'Vide',
+        corps: corpsNom,
+        t,
+        avertissement: this.horloge.enAvertissement(),
+        globe:
+          this.mode === 'combinaison'
+            ? { lat: Math.asin(pj.y) * DEG, lon: Math.atan2(pj.z, pj.x) * DEG, lieux: lieuxGlobe }
+            : null,
       },
-      alerte,
-      cap_deg: cap,
-      site_deg: j.site * DEG,
-      balisesBoussole: balises,
-      o2: j.o2 / 360,
-      jetpack: j.jetpack / 12,
-      gravite: length(g),
-      atmosphere: dansAtm
-        ? atm!.respirable
-          ? 'Air respirable'
-          : `Atmosphère${atm!.givrante ? ' givrante' : ''}`
-        : 'Vide',
-      corps: corpsNom,
-      globe:
-        this.mode === 'combinaison'
-          ? { lat: Math.asin(pj.y) * DEG, lon: Math.atan2(pj.z, pj.x) * DEG, lieux: lieuxGlobe }
-          : null,
-      interaction,
       boucle: this.savoir.boucles,
-      temps: this.horloge.heure(),
-      avertissement: this.horloge.enAvertissement(),
+      vol: {
+        vitesse: length(vRel) > 0.5 ? versBord(vRel) : null,
+        cible: {
+          nom: m.rails.def(cible).nom,
+          dir: versBord(dCible),
+          distance: distCible,
+          eta_s: vApproche > 0.5 ? distCible / vApproche : null,
+        },
+        approche,
+        essence: v.carburant < VAISSEAU.carburant_s * DIEGESE.essenceBasse,
+      },
+      signaux: this.signalscope ? this.ecouter(oeil, q) : null,
+      joueur: this.positionMonde(),
+      trajectoire: this.trajectoire,
+      connu: (id) =>
+        this.savoir.connait(id) ||
+        this.lieux.some((l) => l.corps === id.slice(2) && this.savoir.aVisite(l.id)),
+      interlocuteur: h && noeud ? { nom: h.nom, noeud } : null,
     });
-    if (this.mode === 'vaisseau' || this.placeABord()) {
-      const qv = orientationMonde(m, v.etat, t);
+    if (this.mode === 'vaisseau' || aBordAPied) {
       const loc = this.trajectoire.map((p) =>
         qRot(qConj(qv), sub(p, versMonde(m, v.etat.corps, v.etat.p, t))),
       );
@@ -899,37 +920,11 @@ export class Jeu {
         duree: this.horloge.duree,
         gravite: length(g),
         trajectoire: loc.map((p) => ({ x: p.x, z: p.z })),
-        alerte: alerte === 'APPROCHE RAPIDE',
+        alerte: approche,
+        message: this.diegese.messageArdoise,
+        echelle: this.ui.echelleTexte,
       });
     }
-    // Signalscope : personnages et lieux critiques non visités, à moins de 20 km.
-    if (this.signalscope) {
-      const sig: { nom: string; relatif_deg: number; force: number }[] = [];
-      const droite = qRot(q, v3(1, 0, 0));
-      for (const l of this.lieux) {
-        if (!(l.personnage || l.critique) || this.savoir.aVisite(l.id)) continue;
-        const w = versMonde(m, l.corps, l.p, t);
-        const d = sub(w, oeil);
-        const L = length(d);
-        if (L > 20000) continue;
-        const n = normalize(d);
-        sig.push({
-          nom: l.personnage ?? '?',
-          relatif_deg: Math.atan2(dot(n, droite), dot(n, avant)) * DEG,
-          force: (1 - L / 20000) * Math.max(0, dot(n, avant)),
-        });
-      }
-      sig.sort((a, b) => b.force - a.force);
-      this.ui.signalscope(true, sig);
-    } else this.ui.signalscope(false, []);
-    this.carte.dessiner(
-      t,
-      this.positionMonde(),
-      this.trajectoire,
-      (id) =>
-        this.savoir.connait(id) ||
-        this.lieux.some((l) => l.corps === id.slice(2) && this.savoir.aVisite(l.id)),
-    );
     // Audio : chant de Diapason si l'on est près de Diapason / Harmonique.
     const dDiap = length(sub(m.rails.position('diapason', t), oeil));
     const chant = this.monde.ev.chant(t) ? Math.max(0, 1 - dDiap / 8000) : 0;
@@ -941,6 +936,27 @@ export class Jeu {
       chant,
       dansAtm ? 0.5 : 0,
     );
+  }
+
+  /** Cornet d'écoute : personnages et lieux critiques non visités, à moins de 20 km. */
+  private ecouter(oeil: Vec3, q: Quat): Signal[] {
+    const t = this.horloge.t;
+    const avant = qRot(q, v3(0, 0, 1));
+    const droite = qRot(q, v3(1, 0, 0));
+    const out: Signal[] = [];
+    for (const l of this.lieux) {
+      if (!(l.personnage || l.critique) || this.savoir.aVisite(l.id)) continue;
+      const d = sub(versMonde(this.monde, l.corps, l.p, t), oeil);
+      const L = length(d);
+      if (L > 20000) continue;
+      const n = normalize(d);
+      out.push({
+        nom: l.personnage ?? '?',
+        relatif_deg: Math.atan2(dot(n, droite), dot(n, avant)) * DEG,
+        force: (1 - L / 20000) * Math.max(0, dot(n, avant)),
+      });
+    }
+    return out.sort((a, b) => b.force - a.force);
   }
 
   /** Trajectoire balistique sur 2 minutes (pas de 1 s), en coordonnées monde. */

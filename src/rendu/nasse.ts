@@ -173,6 +173,11 @@ export class VueNasse {
     }
   }
 
+  /** Matière partagée avec les objets du joueur (bracelet, carnet…). */
+  matiere(m: Matiere): PBRMaterial {
+    return this.mats.get(m)!;
+  }
+
   private poser(modele: Modele<Matiere>, nom: string, parent: TransformNode): void {
     for (const [k, d] of modele.parts) {
       // « v-verre » : ne porte pas d'ombre (lumiere.ts).

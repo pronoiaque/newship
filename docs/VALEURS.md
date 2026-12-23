@@ -249,7 +249,6 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `VAISSEAU.vitesseMaxAssistance` | 18 |
 | `VAISSEAU.vitesseMinAssistance` | 2 |
 | `VAISSEAU.rayonSiege` | 1.5 |
-| `VAISSEAU.rayonEmbarquement` | 9 |
 
 ## [joueur]
 
@@ -581,6 +580,32 @@ Claie, la vie (EVO-06 S3) : props, lanternes, faune légère, brises porteuses, 
 | `VILLAGE.brises.vitesse_ms` | 1.6 | vitesse de montée du pollen |
 | `VILLAGE.ambianceVolume` | 0.5 | volume général des ambiances |
 | `VILLAGE.ambiancePortee_m` | 35 | portée d'une source d'ambiance |
+
+## [diegese]
+
+Informations portées par des objets (bracelet, carnet, ruban, verrière, étiquettes).
+
+| Clé | Valeur | Rôle |
+|---|---|---|
+| `DIEGESE.o2Bas_s` | 60 | oxygène restant (s) où l'alerte commence |
+| `DIEGESE.o2Critique_s` | 20 | oxygène restant (s) où elle presse |
+| `DIEGESE.essenceBasse` | 0.1 | part du plein sous laquelle le voyant s'allume |
+| `DIEGESE.perlesJauge` | 12 | perles de chaque jauge du bracelet |
+| `DIEGESE.reperesMax` | 14 | repères au plus sur la couronne |
+| `DIEGESE.porteeReperes_m` | 600 | portée des repères de la couronne |
+| `DIEGESE.viseeBoussole_deg` | 12 | écart au cap sous lequel un repère est nommé |
+| `DIEGESE.lueurTextes` | 0.62 | part de lumière propre des textes |
+| `DIEGESE.geste_s` | 0.35 | durée du geste (bras, carnet, carte) |
+| `DIEGESE.coupOeil_s` | 3.5 | bracelet levé pour un message |
+| `DIEGESE.apercu_s` | 7 | carnet qui dépasse de la sacoche |
+| `DIEGESE.encre_s` | 2.2 | durée d'écriture d'une note |
+| `DIEGESE.rubanPolice_px` | 46 | corps du texte du ruban (px sur 1024) |
+| `DIEGESE.rubanLargeur` | 1 | largeur du ruban (m par m de distance) |
+| `DIEGESE.inviteLargeur` | 0.46 | largeur de l'invite (m par m de distance) |
+| `DIEGESE.lecture_cps` | 17 | vitesse de lecture (caractères par s) |
+| `DIEGESE.verriereRetrait_m` | 0.2 | retrait des traits sous la vitre |
+| `DIEGESE.viseur_rad` | 0.024 | rayon apparent des traits |
+| `DIEGESE.plaque_rad` | 0.42 | largeur apparente de la plaque de cible |
 
 ## [origin]
 

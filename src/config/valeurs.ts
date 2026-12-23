@@ -167,9 +167,8 @@ export const VAISSEAU = {
   altitudeRecapture: 6,
   vitesseMaxAssistance: 18,
   vitesseMinAssistance: 2,
-  /** Distance au siège (m) pour prendre les commandes ; portée de l'invite « passerelle ». */
+  /** Distance au siège (m) pour prendre les commandes. */
   rayonSiege: 1.5,
-  rayonEmbarquement: 9,
   /** Durée d'ouverture de la porte et de la passerelle (s). */
   ouverture_s: 1.6,
 } as const;
@@ -569,4 +568,35 @@ export const PNJ = {
   clipIps: 60,
   /** Un squelette acquis n'est rendu à la foule qu'au-delà de cette marge (m). */
   hysteresis_m: 3,
+} as const;
+
+// [diegese] — informations portées par des objets : bracelet, carnet, ruban, verrière, étiquettes.
+export const DIEGESE = {
+  /** Oxygène restant (s) : l'alerte commence, puis presse (buée, tintement). */
+  o2Bas_s: 60,
+  o2Critique_s: 20,
+  /** Carburant (part du plein) sous lequel le voyant s'allume. */
+  essenceBasse: 0.1,
+  /** Perles de chaque jauge du bracelet ; repères au plus sur la couronne. */
+  perlesJauge: 12,
+  reperesMax: 14,
+  /** Portée des repères de la couronne (m) ; un repère à moins de cet angle du cap est nommé. */
+  porteeReperes_m: 600,
+  viseeBoussole_deg: 12,
+  /** Part de lumière propre des textes (lisibles la nuit), de 0 à 1. */
+  lueurTextes: 0.62,
+  /** Durées (s) : geste du bras, coup d'œil sur un message, aperçu du carnet, encre d'une note. */
+  geste_s: 0.35,
+  coupOeil_s: 3.5,
+  apercu_s: 7,
+  encre_s: 2.2,
+  /** Ruban de parole : corps du texte (px sur 1024), largeur (m par m de distance), lecture. */
+  rubanPolice_px: 46,
+  rubanLargeur: 1,
+  inviteLargeur: 0.46,
+  lecture_cps: 17,
+  /** Traits de la verrière : retrait sous la vitre (m), taille apparente (rad). */
+  verriereRetrait_m: 0.2,
+  viseur_rad: 0.024,
+  plaque_rad: 0.42,
 } as const;
