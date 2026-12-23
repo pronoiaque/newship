@@ -8,6 +8,7 @@ import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import type { AnimationGroup } from '@babylonjs/core/Animations/animationGroup';
 import type { AssetContainer } from '@babylonjs/core/assetContainer';
 import type { MorphTargetManager } from '@babylonjs/core/Morph/morphTargetManager';
+import { Material } from '@babylonjs/core/Materials/material';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { PNJ } from '../config/valeurs';
 import type { PreReglages } from '../config/preReglages';
@@ -24,6 +25,9 @@ interface Articulation {
   /** Axes du personnage (x droite, y haut) exprimés dans le repère du parent, en pose de repos. */
   x: Vector3;
   y: Vector3;
+  /** Pose du clip avant retouche, rendue à l'os avant l'image suivante. */
+  clip: Quaternion;
+  retouche: boolean;
 }
 
 interface Avatar {
@@ -83,6 +87,7 @@ export class VueHabitants {
   readonly reseau = new Reseau();
   private readonly materiau: StandardMaterial;
   private readonly observateur: Observer<Scene>;
+  private readonly avantClips: Observer<Scene>;
   private enParole: Avatar | null = null;
   /** Clips d'origine, par nom. */
   private readonly sources = new Map<string, AnimationGroup>();
@@ -105,7 +110,13 @@ export class VueHabitants {
     const m = new StandardMaterial('habitants', scene);
     m.specularColor = new Color3(0.06, 0.055, 0.05);
     m.specularPower = 24;
+    // Couleurs en RGBA dans les glb : sans ceci, Babylon les croit transparentes et ne trie plus en
+    // profondeur (l'intérieur des vêtements passe devant les visages).
+    m.transparencyMode = Material.MATERIAL_OPAQUE;
+    // Le sens des faces est celui que le chargeur glTF a posé sur chaque maillage.
+    m.sideOrientation = null;
     this.materiau = m;
+    this.avantClips = scene.onBeforeAnimationsObservable.add(() => this.rendrePoses());
     this.observateur = scene.onAfterAnimationsObservable.add(() => this.animerActifs());
     void this.charger(lieux);
   }
@@ -142,8 +153,6 @@ export class VueHabitants {
 
   /** COLOR_0 est linéaire ; le StandardMaterial attend du sRGB. */
   private preparer(mesh: AbstractMesh): void {
-    // Le chargeur retourne le sens des faces (glTF : repère droitier) : on garde le sien.
-    if (mesh.material) this.materiau.sideOrientation = mesh.material.sideOrientation;
     const c = mesh.getVerticesData(VertexBuffer.ColorKind);
     if (!c) return;
     const pas = c.length / mesh.getTotalVertices();
@@ -233,6 +242,8 @@ export class VueHabitants {
       n,
       x: Vector3.TransformNormal(new Vector3(s, 0, 0), inv).normalize(),
       y: Vector3.TransformNormal(new Vector3(0, s, 0), inv).normalize(),
+      clip: new Quaternion(),
+      retouche: false,
     };
   }
 
@@ -393,6 +404,19 @@ export class VueHabitants {
     }
   }
 
+  /**
+   * Un clip en fondu part de la pose courante, et n'écrit pas toujours l'os : sans ce retour à la
+   * pose du clip, les retouches s'additionneraient d'image en image.
+   */
+  private rendrePoses(): void {
+    for (const a of this.avatars)
+      for (const j of [a.tete, a.buste]) {
+        if (!j?.retouche) continue;
+        j.n.rotationQuaternion?.copyFrom(j.clip);
+        j.retouche = false;
+      }
+  }
+
   /** Après les clips : port de tête, regard, dos voûté (les plus proches seulement). */
   private animerActifs(): void {
     for (const a of this.avatars) {
@@ -403,6 +427,8 @@ export class VueHabitants {
         const q = j?.n.rotationQuaternion;
         if (!j || !q) return;
         const r = Quaternion.RotationAxis(j.y, lacet).multiply(Quaternion.RotationAxis(j.x, -site));
+        j.clip.copyFrom(q);
+        j.retouche = true;
         r.multiplyToRef(q, q);
       };
       tourner(a.tete, a.regard[0] * 0.75, a.regard[1] + a.h.profil.voute * 0.8);
@@ -435,6 +461,7 @@ export class VueHabitants {
   static vitesse = vitesseMarche;
 
   dispose(): void {
+    this.scene.onBeforeAnimationsObservable.remove(this.avantClips);
     this.scene.onAfterAnimationsObservable.remove(this.observateur);
     for (const a of this.avatars) a.pivot.dispose();
   }
