@@ -1,63 +1,48 @@
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
-import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
-import { Matrix } from '@babylonjs/core/Maths/math.vector';
+import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
+import '@babylonjs/core/Meshes/thinInstanceMesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
-import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
-import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
-import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { PointLight } from '@babylonjs/core/Lights/pointLight';
 import { CreateCylinder } from '@babylonjs/core/Meshes/Builders/cylinderBuilder';
-import { CreateDisc } from '@babylonjs/core/Meshes/Builders/discBuilder';
 import {
   CADRANS_NASSE,
-  type Matiere,
+  type EntreesManches,
   NASSE,
   PASSERELLE,
+  type PoseManche,
+  angleAiguille,
   cadran,
   construireManche,
   construireNasse,
+  construireNasseLointaine,
   construirePasserelle,
   construirePorte,
+  poserManches,
 } from '../modeles/nasse';
-import type { Modele } from '../modeles/maillage';
-import { vannerie } from '../modeles/textures';
+import { orientationManche } from '../modeles/pilote';
 import { PENTE_PASSERELLE } from '../physique/coqueNasse';
-import { VAISSEAU } from '../config/valeurs';
+import { BORD, NASSE_LOIN, VAISSEAU } from '../config/valeurs';
 import type { Vec3 } from '../physics/vec3';
-
-/** Couleur, rugosité, métal, tressage. */
-const MATIERES: Record<Matiere, [string, number, number, boolean?]> = {
-  osier: ['#c39452', 0.75, 0, true],
-  doublure: ['#d3aa70', 0.8, 0, true],
-  osier_fonce: ['#6b4526', 0.7, 0],
-  bois: ['#7d5433', 0.65, 0],
-  cuivre: ['#c4703f', 0.42, 0.55],
-  laiton: ['#d2a04a', 0.38, 0.55],
-  toile: ['#9a9b76', 0.85, 0],
-  tissu_rouge: ['#a2402f', 0.95, 0],
-  tissu_bleu: ['#3f6076', 0.95, 0],
-  tissu_creme: ['#e2d3b0', 0.95, 0],
-  fer: ['#3b3734', 0.5, 0.4],
-  feuille: ['#5d8a45', 0.7, 0],
-  verre: ['#cfeaf0', 0.1, 0],
-  lueur: ['#ffb765', 1, 0],
-};
+import { MatieresNasse } from './matieresNasse';
 
 export interface EtatNasse {
   poussee: number;
   /** Portes ouvertes (vaisseau posé). */
   ouverte: boolean;
-  /** Commandes du pilote : tangage, lacet, roulis, vertical, avant. */
-  manches: { tangage: number; roulis: number; avant: number; vertical: number };
+  /** Commandes du pilote : tangage, roulis, lacet, avant, côté, vertical. */
+  manches: EntreesManches;
   /** Aiguilles de 0 à 1, dans l'ordre des cadrans. */
   aiguilles: readonly number[];
   /** Distance de la caméra (m) : l'aménagement n'est dessiné que de près. */
   distance: number;
+  /** 0 = on est dehors, 1 = dans la cabine : la lanterne prend le relais du jour. */
+  interieur?: number;
 }
 
 const NOMS_CADRANS = ['VITESSE', 'ALTITUDE', 'GRAVITÉ', 'ESSENCE', 'COQUE', 'HEURE'];
@@ -67,60 +52,88 @@ const NOMS_CADRANS = ['VITESSE', 'ALTITUDE', 'GRAVITÉ', 'ESSENCE', 'COQUE', 'HE
  * on décolle, sans changement de décor.
  */
 export class VueNasse {
-  private readonly mats = new Map<Matiere, PBRMaterial>();
+  readonly matieres: MatieresNasse;
+  /** Aménagement et tout ce qu'on ne voit que de près. */
   private readonly dedans: TransformNode;
+  private readonly pres: TransformNode;
+  private readonly loin: Mesh[];
   private readonly porte: TransformNode;
   private readonly passerelle: TransformNode;
   private readonly manches: TransformNode[] = [];
-  private readonly aiguilles: { n: TransformNode; base: Quaternion; axe: Vector3; v: number }[] =
-    [];
-  private readonly flammes: Mesh[] = [];
+  private entrees: Required<EntreesManches> = {
+    tangage: 0,
+    roulis: 0,
+    lacet: 0,
+    avant: 0,
+    lateral: 0,
+    vertical: 0,
+  };
+  /** Poses affichées des manches (gauche, droit) : les mains du pilote les suivent. */
+  posesManches: [PoseManche, PoseManche] = poserManches(this.entrees);
+  private aiguille!: Mesh;
+  private readonly aiguilles: { p: Vector3; base: Quaternion; v: number }[] = [];
+  private readonly matAiguilles = new Float32Array(CADRANS_NASSE.length * 16);
+  private readonly flammes: Mesh;
   private readonly lampe: PointLight;
   private ouverture = 1;
+  private estLoin = false;
 
   constructor(
     private readonly scene: Scene,
     readonly racine: TransformNode,
   ) {
-    this.creerMatieres();
+    this.matieres = new MatieresNasse(scene);
+    const noeud = (nom: string, parent: TransformNode): TransformNode => {
+      const n = new TransformNode(nom, scene);
+      n.parent = parent;
+      return n;
+    };
+    this.pres = noeud('v-pres', racine);
+    this.dedans = noeud('v-dedans', this.pres);
     const { dehors, dedans } = construireNasse();
-    this.poser(dehors, 'v-coque', racine);
-    this.dedans = new TransformNode('v-dedans', scene);
-    this.dedans.parent = racine;
-    this.poser(dedans, 'v-int', this.dedans);
-    this.porte = new TransformNode('v-porte', scene);
-    this.porte.parent = racine;
-    this.poser(construirePorte(), 'v-porte', this.porte);
-    this.passerelle = new TransformNode('v-passerelle', scene);
-    this.passerelle.parent = racine;
+    this.matieres.poser(dehors, 'v-coque', this.pres);
+    this.matieres.poser(dedans, 'v-int', this.dedans);
+    this.porte = noeud('v-porte', this.pres);
+    this.matieres.poser(construirePorte(), 'v-porte', this.porte);
+    this.loin = this.matieres.poser(construireNasseLointaine(), 'v-loin', racine, true);
+    for (const m of this.loin) m.setEnabled(false);
+    // La passerelle se voit de loin (le joueur la cherche) : hors des deux modèles.
+    this.passerelle = noeud('v-passerelle', racine);
     const p = PASSERELLE.pivot;
     this.passerelle.position.set(p.x, p.y, p.z);
-    this.poser(construirePasserelle(), 'v-passerelle', this.passerelle);
-    for (const x of [-0.42, 0.42]) {
-      const m = new TransformNode('v-manche', scene);
-      m.parent = this.dedans;
-      m.position.set(x, NASSE.plancher + 0.7, 1.66);
-      this.poser(construireManche(), 'v-int-manche', m);
+    this.matieres.poser(construirePasserelle(), 'v-passerelle', this.passerelle);
+    const manche = construireManche();
+    for (const c of ['g', 'd']) {
+      const m = noeud(`v-manche-${c}`, this.dedans);
+      m.rotationQuaternion = Quaternion.Identity();
+      this.matieres.poser(manche, 'v-int-manche', m);
       this.manches.push(m);
     }
     this.creerCadrans();
+    this.creerAiguilles();
     const mfl = new StandardMaterial('mat-flamme', scene);
     mfl.disableLighting = true;
     mfl.emissiveColor = Color3.FromHexString('#ffb46b');
     mfl.alpha = 0.7;
-    for (const c of [-1, 1]) {
+    // Les deux flammes en un maillage, origine à la tuyère : l'étirement se fait vers l'arrière.
+    const flammes = [-1, 1].map((c) => {
       const f = CreateCylinder(
         'v-flamme',
         { height: 2.4, diameterTop: 0.62, diameterBottom: 0, tessellation: 16 },
         scene,
       );
-      f.setPivotPoint(new Vector3(0, 1.2, 0));
-      f.rotation.x = Math.PI / 2;
-      f.position.set(c * 2.35, 0.35 - 1.2, -2.75);
-      f.material = mfl;
-      f.parent = racine;
-      this.flammes.push(f);
-    }
+      f.bakeTransformIntoVertices(
+        Matrix.Translation(0, -1.2, 0)
+          .multiply(Matrix.RotationX(Math.PI / 2))
+          .multiply(Matrix.Translation(c * 2.35, 0, 0)),
+      );
+      return f;
+    });
+    this.flammes = Mesh.MergeMeshes(flammes, true)!;
+    this.flammes.name = 'v-flamme';
+    this.flammes.position.set(0, 0.35, -2.75);
+    this.flammes.material = mfl;
+    this.flammes.parent = racine;
     // La lanterne du plafond n'éclaire que la Nasse.
     this.lampe = new PointLight('v-lanterne', new Vector3(0, 0.75, -0.3), scene);
     this.lampe.parent = racine;
@@ -128,124 +141,108 @@ export class VueNasse {
     this.lampe.specular = this.lampe.diffuse.scale(0.3);
     this.lampe.intensity = 4.5;
     this.lampe.range = 9;
-    this.lampe.includedOnlyMeshes = racine.getChildMeshes(false);
-    for (const m of racine.getChildMeshes(false)) m.isPickable = false;
+    this.eclairer(racine.getChildMeshes(false));
   }
 
-  private creerMatieres(): void {
-    const px = vannerie();
-    const tex = (d: Uint8Array, gamma: boolean): RawTexture => {
-      const t = RawTexture.CreateRGBATexture(
-        d,
-        px.taille,
-        px.taille,
-        this.scene,
-        true,
-        false,
-        Texture.TRILINEAR_SAMPLINGMODE,
-      );
-      t.wrapU = t.wrapV = Texture.WRAP_ADDRESSMODE;
-      t.anisotropicFilteringLevel = 8;
-      t.gammaSpace = gamma;
-      return t;
-    };
-    const couleur = tex(px.couleur, true);
-    const relief = tex(px.normale, false);
-    for (const [k, [c, r, me, tresse]] of Object.entries(MATIERES) as [
-      Matiere,
-      (typeof MATIERES)[Matiere],
-    ][]) {
-      const m = new PBRMaterial(`nasse-${k}`, this.scene);
-      m.albedoColor = Color3.FromHexString(c).toLinearSpace();
-      m.roughness = r;
-      m.metallic = me;
-      m.maxSimultaneousLights = 5;
-      if (tresse) {
-        m.albedoTexture = couleur;
-        m.bumpTexture = relief;
-      }
-      if (k === 'verre') {
-        m.alpha = 0.1;
-        m.backFaceCulling = false;
-      }
-      if (k === 'lueur') m.emissiveColor = m.albedoColor.scale(1.6);
-      this.mats.set(k, m);
-    }
+  /** Ajoute des objets de la cabine à ceux qu'éclaire la lanterne. */
+  eclairer(meshes: AbstractMesh[]): void {
+    for (const m of meshes) m.isPickable = false;
+    this.lampe.includedOnlyMeshes = [...this.lampe.includedOnlyMeshes, ...meshes];
   }
 
-  private poser(modele: Modele<Matiere>, nom: string, parent: TransformNode): void {
-    for (const [k, d] of modele.parts) {
-      // « v-verre » : ne porte pas d'ombre (lumiere.ts).
-      const mesh = new Mesh(k === 'verre' ? 'v-verre' : `${nom}-${k}`, this.scene);
-      const v = new VertexData();
-      v.positions = d.positions;
-      v.normals = d.normales;
-      v.uvs = d.uvs;
-      v.indices = d.indices;
-      v.applyToMesh(mesh);
-      mesh.material = this.mats.get(k)!;
-      mesh.parent = parent;
-    }
-  }
-
+  /** Les six cadrans d'émail : un maillage, un atlas peint une fois. */
   private creerCadrans(): void {
-    const fer = this.mats.get('tissu_rouge')!;
-    CADRANS_NASSE.forEach(([v, r], i) => {
-      const { p, n } = cadran(v);
+    const v = { positions: [], normals: [], uvs: [], indices: [] } as Record<string, number[]>;
+    const COTES = 32;
+    CADRANS_NASSE.forEach(([t, r], i) => {
+      const { p, n } = cadran(t);
       const N = new Vector3(n.x, n.y, n.z);
       const haut = new Vector3(0, 1, 0).subtract(N.scale(N.y)).normalize();
       // Repère du cadran : z vers le fond (à l'opposé de l'œil), y vers le haut.
-      const q = Quaternion.RotationQuaternionFromAxis(
-        Vector3.Cross(haut, N.negate()),
-        haut,
-        N.negate(),
-      );
-      const face = CreateDisc('v-int-cadran', { radius: r * 0.98, tessellation: 28 }, this.scene);
-      face.parent = this.dedans;
-      face.position.set(p.x + n.x * 0.021, p.y + n.y * 0.021, p.z + n.z * 0.021);
-      face.rotationQuaternion = q;
-      face.material = this.graduer(NOMS_CADRANS[i]!, i);
-      const pivot = new TransformNode('v-aiguille', this.scene);
-      pivot.parent = this.dedans;
-      pivot.position.set(p.x + n.x * 0.027, p.y + n.y * 0.027, p.z + n.z * 0.027);
-      pivot.rotationQuaternion = q.clone();
-      const a = CreateCylinder(
-        'v-int-aiguille',
-        { height: r * 0.95, diameterTop: 0, diameterBottom: 0.011, tessellation: 6 },
-        this.scene,
-      );
-      a.bakeTransformIntoVertices(Matrix.Translation(0, r * 0.3, 0));
-      a.material = fer;
-      a.parent = pivot;
-      this.aiguilles.push({ n: pivot, base: q, axe: new Vector3(0, 0, 1), v: 0 });
+      const droite = Vector3.Cross(haut, N.negate());
+      const q = Quaternion.RotationQuaternionFromAxis(droite, haut, N.negate());
+      const c = new Vector3(p.x, p.y, p.z);
+      const base = v.positions!.length / 3;
+      for (let k = 0; k <= COTES; k++) {
+        const a = (k / COTES) * 2 * Math.PI;
+        const [x, y] = k ? [Math.cos(a), Math.sin(a)] : [0, 0];
+        const s = c
+          .add(N.scale(0.021))
+          .add(droite.scale(x * r * 0.98))
+          .add(haut.scale(y * r * 0.98));
+        v.positions!.push(s.x, s.y, s.z);
+        v.normals!.push(N.x, N.y, N.z);
+        v.uvs!.push(((i % 3) + 0.5 + x / 2) / 3, 1 - (Math.floor(i / 3) + 0.5 - y / 2) / 2);
+        if (k) v.indices!.push(base, base + (k % COTES) + 1, base + k);
+      }
+      this.aiguilles.push({ p: c.add(N.scale(0.027)), base: q, v: 0 });
+    });
+    const face = new Mesh('v-int-cadrans', this.scene);
+    Object.assign(new VertexData(), v).applyToMesh(face);
+    face.parent = this.dedans;
+    face.material = this.graduer();
+  }
+
+  /** Aiguilles : instances d'une seule forme, longueur propre à chaque cadran. */
+  private creerAiguilles(): void {
+    const a = CreateCylinder(
+      'v-int-aiguille',
+      { height: 0.95, diameterTop: 0, diameterBottom: 0.011, tessellation: 6 },
+      this.scene,
+    );
+    a.bakeTransformIntoVertices(Matrix.Translation(0, 0.3, 0));
+    const n = a.getTotalVertices();
+    a.setVerticesData('uv2', this.matieres.palette('tissu_rouge', n));
+    const c = Color3.FromHexString('#a2402f').toLinearSpace();
+    a.setVerticesData(
+      'color',
+      Float32Array.from({ length: n * 4 }, (_, i) => [c.r, c.g, c.b, 1][i % 4]!),
+    );
+    a.material = this.matieres.groupes.uni;
+    a.parent = this.dedans;
+    a.alwaysSelectAsActiveMesh = true;
+    this.aiguille = a;
+    this.tournerAiguilles();
+    a.thinInstanceSetBuffer('matrix', this.matAiguilles, 16, false);
+  }
+
+  private tournerAiguilles(): void {
+    this.aiguilles.forEach((a, i) => {
+      const r = CADRANS_NASSE[i]![1];
+      const q = a.base.multiply(Quaternion.RotationAxis(new Vector3(0, 0, 1), -angleAiguille(a.v)));
+      Matrix.Compose(new Vector3(1, r, 1), q, a.p).copyToArray(this.matAiguilles, i * 16);
     });
   }
 
-  /** Cadran d'émail : nom et graduations, peints une fois. */
-  private graduer(nom: string, i: number): StandardMaterial {
-    const t = new DynamicTexture(`tex-cadran-${i}`, { width: 256, height: 256 }, this.scene, true);
+  /** Atlas des cadrans : nom et graduations. */
+  private graduer(): StandardMaterial {
+    const t = new DynamicTexture('tex-cadrans', { width: 768, height: 512 }, this.scene, true);
     const c = t.getContext() as CanvasRenderingContext2D;
     c.fillStyle = '#efe2c2';
-    c.fillRect(0, 0, 256, 256);
-    c.strokeStyle = '#3a2a1c';
-    c.fillStyle = '#3a2a1c';
-    for (let k = 0; k <= 20; k++) {
-      const a = (-0.75 + (k / 20) * 1.5) * Math.PI;
-      const gros = k % 5 === 0;
-      c.lineWidth = gros ? 7 : 3;
-      // Essence et coque : le bas de l'échelle est rouge ; vitesse et heure : le haut.
-      const rouge = i === 3 || i === 4 ? k <= 4 : i === 0 || i === 5 ? k >= 17 : false;
-      c.strokeStyle = rouge ? '#b8371f' : '#3a2a1c';
-      c.beginPath();
-      c.moveTo(128 + Math.sin(a) * (gros ? 88 : 98), 128 - Math.cos(a) * (gros ? 88 : 98));
-      c.lineTo(128 + Math.sin(a) * 116, 128 - Math.cos(a) * 116);
-      c.stroke();
-    }
+    c.fillRect(0, 0, 768, 512);
     c.font = 'bold 30px system-ui, sans-serif';
     c.textAlign = 'center';
-    c.fillText(nom, 128, 196);
-    t.update(false);
-    const m = new StandardMaterial(`mat-cadran-${i}`, this.scene);
+    NOMS_CADRANS.forEach((nom, i) => {
+      c.save();
+      c.translate((i % 3) * 256 + 128, Math.floor(i / 3) * 256 + 128);
+      for (let k = 0; k <= 20; k++) {
+        const a = angleAiguille(k / 20);
+        const gros = k % 5 === 0;
+        c.lineWidth = gros ? 7 : 3;
+        // Essence et coque : le bas de l'échelle est rouge ; vitesse et heure : le haut.
+        const rouge = i === 3 || i === 4 ? k <= 4 : i === 0 || i === 5 ? k >= 17 : false;
+        c.strokeStyle = rouge ? '#b8371f' : '#3a2a1c';
+        c.beginPath();
+        c.moveTo(Math.sin(a) * (gros ? 88 : 98), -Math.cos(a) * (gros ? 88 : 98));
+        c.lineTo(Math.sin(a) * 116, -Math.cos(a) * 116);
+        c.stroke();
+      }
+      c.fillStyle = '#3a2a1c';
+      c.fillText(nom, 0, 68);
+      c.restore();
+    });
+    t.update();
+    const m = new StandardMaterial('mat-cadrans', this.scene);
     m.diffuseTexture = t;
     m.emissiveTexture = t;
     m.emissiveColor = new Color3(0.35, 0.35, 0.35);
@@ -260,8 +257,14 @@ export class VueNasse {
   }
 
   mettreAJour(dt: number, e: EtatNasse): void {
-    this.dedans.setEnabled(e.distance < 90);
-    this.lampe.setEnabled(e.distance < 60);
+    this.estLoin = e.distance > (this.estLoin ? NASSE_LOIN.retour_m : NASSE_LOIN.distance_m);
+    if (this.pres.isEnabled(false) === this.estLoin) {
+      this.pres.setEnabled(!this.estLoin);
+      for (const m of this.loin) m.setEnabled(this.estLoin);
+    }
+    this.lampe.setEnabled(!this.estLoin);
+    // Dedans, l'œil s'accoutume : la lanterne éclaire plus fort que vue du pré.
+    this.lampe.intensity = 4.5 + (BORD.lanterne - 4.5) * (e.interieur ?? 0);
     const cible = e.ouverte ? 1 : 0;
     const pas = dt / VAISSEAU.ouverture_s;
     this.ouverture += Math.max(-pas, Math.min(pas, cible - this.ouverture));
@@ -272,23 +275,25 @@ export class VueNasse {
     this.passerelle.setEnabled(o > 0.02);
     this.passerelle.scaling.x = 0.1 + 0.9 * o;
     this.passerelle.rotation.z = -PENTE_PASSERELLE * o;
-    this.flammes.forEach((f) => {
-      f.setEnabled(e.poussee > 0.05);
-      f.scaling.y = (0.35 + e.poussee) * (0.92 + 0.08 * Math.sin(performance.now() * 0.05));
-    });
+    this.flammes.setEnabled(e.poussee > 0.05);
+    this.flammes.scaling.z =
+      (0.35 + e.poussee) * (0.92 + 0.08 * Math.sin(performance.now() * 0.05));
+    if (this.estLoin) return;
     const k = Math.min(1, dt * 9);
-    const [g, d] = this.manches;
-    const vers = (n: TransformNode, x: number, z: number): void => {
-      n.rotation.x += (x * 0.35 - n.rotation.x) * k;
-      n.rotation.z += (z * 0.35 - n.rotation.z) * k;
-    };
-    vers(d!, e.manches.tangage, -e.manches.roulis);
-    vers(g!, e.manches.avant, -e.manches.vertical);
+    for (const c of Object.keys(this.entrees) as (keyof EntreesManches)[])
+      this.entrees[c] += (Math.max(-1, Math.min(1, e.manches[c] ?? 0)) - this.entrees[c]) * k;
+    this.posesManches = poserManches(this.entrees);
+    this.posesManches.forEach((m, i) => {
+      const n = this.manches[i]!;
+      const q = orientationManche(m);
+      n.position.set(m.p.x, m.p.y, m.p.z);
+      n.rotationQuaternion!.set(q.x, q.y, q.z, q.w);
+    });
     this.aiguilles.forEach((a, i) => {
       a.v += (Math.max(0, Math.min(1, e.aiguilles[i] ?? 0)) - a.v) * Math.min(1, dt * 6);
-      const angle = -(-0.75 + a.v * 1.5) * Math.PI;
-      a.n.rotationQuaternion = a.base.multiply(Quaternion.RotationAxis(a.axe, angle));
     });
+    this.tournerAiguilles();
+    this.aiguille.thinInstanceBufferUpdated('matrix');
   }
 
   /** Point du vaisseau (repère local) — pour la caméra du pilote. */

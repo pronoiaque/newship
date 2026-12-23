@@ -1,5 +1,6 @@
 import { type Vec3, add, normalize, scale, v3 } from '../physics/vec3';
 import { Modele, anneau, courbe } from './maillage';
+import { NASSE_LOIN } from '../config/valeurs';
 
 /**
  * La Nasse (LORE, MONDE-VIVANT §7) : **un seul modèle** pour l'extérieur et l'intérieur. La porte
@@ -62,10 +63,8 @@ const dansVerriere = (p: Vec3): number => {
   return Math.acos(Math.min(1, Math.max(-1, c))) / N.verriere.angle;
 };
 
-const NU = 88;
-const NV = 72;
 /** Paramètres d'un sommet, ramené sur le bord d'une ouverture s'il en est voisin. */
-function sommet(i: number, j: number): { s: number; a: number; f: number } {
+function sommet(i: number, j: number, NU: number, NV: number): { s: number; a: number; f: number } {
   const s0 = Math.sin((i / NU - 0.5) * Math.PI);
   const a0 = (j / NV) * 2 * Math.PI;
   const f = (s: number, a: number): number => {
@@ -136,8 +135,10 @@ function paroi(y: number, z: number, cote = 1, retrait = 0): Vec3 {
 }
 
 function construireCoque(m: Modele<Matiere>): void {
+  const NU = Math.round(88 * m.detail);
+  const NV = Math.round(72 * m.detail);
   const S = Array.from({ length: NU + 1 }, (_, i) =>
-    Array.from({ length: NV + 1 }, (_, j) => sommet(i, j)),
+    Array.from({ length: NV + 1 }, (_, j) => sommet(i, j, NU, NV)),
   );
   const trou = (i: number, j: number): boolean =>
     [S[i]![j]!, S[i + 1]![j]!, S[i]![j + 1]!, S[i + 1]![j + 1]!].some((q) => q.f < 0.9999);
@@ -600,14 +601,7 @@ function construireDedans(m: Modele<Matiere>): void {
       m.tube('fer', [add(q, scale(d, r * 0.78)), add(q, scale(d, r * 0.93))], 0.004, 4);
     }
   }
-  // Vitre-carte au-dessus du pupitre : fils et perles du système.
-  m.tube(
-    'laiton',
-    anneau(v3(0.62, y0 + 1.0, 1.72), v3(0.16, 0, -0.1), v3(0, 0.18), 24),
-    0.012,
-    6,
-    true,
-  );
+  consoles(m);
 
   // Nid-couchette à la poupe : vannerie ronde, coussins, couverture.
   const nid = v3(0, y0 + 0.1, -2.02);
@@ -935,6 +929,15 @@ export function construireNasse(): { dehors: Modele<Matiere>; dedans: Modele<Mat
   return { dehors, dedans };
 }
 
+/** Modèle allégé, vu de loin : coque, réacteurs, pieds, lanterne, porte ; ni verre ni cabine. */
+export function construireNasseLointaine(): Modele<Matiere> {
+  const m = new Modele<Matiere>(NASSE_LOIN.detail, 0.036);
+  construireCoque(m);
+  construireDehors(m);
+  m.parts.delete('verre');
+  return m;
+}
+
 /** Porte tressée : épouse la coque, coulisse vers l'arrière. */
 export function construirePorte(): Modele<Matiere> {
   const m = new Modele<Matiere>();
@@ -973,6 +976,82 @@ export function construirePasserelle(): Modele<Matiere> {
   for (let x = 0.14; x < L; x += 0.24)
     m.bloc('bois', v3(x, 0.02, 0), v3(0.095, 0.022, 0.44), undefined, 0.12, 6);
   return m;
+}
+
+/**
+ * Manches, à portée de bras d'un Vannier : pied (pivot) sur une console qui sort du pupitre.
+ * Gauche : poussées (avant, côté, hauteur) ; droite : attitude (tangage, roulis, lacet).
+ */
+export const MANCHES = {
+  x: 0.34,
+  y: N.plancher + 0.58,
+  z: 1.47,
+  /** Milieu de la poignée au-dessus du pivot. */
+  prise: 0.255,
+  /** Inclinaison (rad) et course verticale (m) à fond de commande. */
+  inclinaison: 0.35,
+  course: 0.035,
+} as const;
+
+/** Commandes du pilote, chacune dans [−1, 1]. */
+export interface EntreesManches {
+  tangage: number;
+  roulis: number;
+  avant: number;
+  vertical: number;
+  lacet?: number;
+  lateral?: number;
+}
+
+/** Pose d'un manche : position du pivot, rotations (x puis z, lacet autour de la tige). */
+export interface PoseManche {
+  p: Vec3;
+  x: number;
+  y: number;
+  z: number;
+}
+
+/** Position des deux manches (gauche, droit) pour des commandes données. */
+export function poserManches(e: EntreesManches): [PoseManche, PoseManche] {
+  const b = (x: number): number => Math.max(-1, Math.min(1, x)) * MANCHES.inclinaison;
+  const { x, y, z, course } = MANCHES;
+  return [
+    {
+      p: v3(-x, y + b(e.vertical) * (course / MANCHES.inclinaison), z),
+      x: b(e.avant),
+      y: 0,
+      z: -b(e.lateral ?? 0),
+    },
+    { p: v3(x, y, z), x: b(e.tangage), y: b(e.lacet ?? 0), z: -b(e.roulis) },
+  ];
+}
+
+/** Aiguilles : trois quarts de tour, de −135° (0) à +135° (1), sens horaire vu du pilote. */
+export const angleAiguille = (v: number): number =>
+  (-0.75 + 1.5 * Math.max(0, Math.min(1, v))) * Math.PI;
+
+/** Consoles des manches, en porte-à-faux sous le bord du pupitre. */
+function consoles(m: Modele<Matiere>): void {
+  const { x, y, z } = MANCHES;
+  for (const c of [-1, 1]) {
+    m.bloc('bois', v3(c * x, y - 0.05, z + 0.12), v3(0.075, 0.022, 0.2), undefined, 0.25, 8);
+    m.tube(
+      'laiton',
+      anneau(v3(c * x, y - 0.026, z), v3(0.055), v3(0, 0, 0.055), 20),
+      0.007,
+      6,
+      true,
+    );
+    m.tube(
+      'osier_fonce',
+      courbe(
+        [v3(c * x, y - 0.06, z + 0.05), v3(c * x, y - 0.16, z + 0.2), v3(c * x, y - 0.3, z + 0.34)],
+        5,
+      ),
+      0.018,
+      7,
+    );
+  }
 }
 
 /** Manche à balai : pivot à l'origine. */

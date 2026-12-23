@@ -24,7 +24,8 @@ export type Action =
   | 'assistance'
   | 'menu'
   | 'debug'
-  | 'lampe';
+  | 'lampe'
+  | 'vue';
 
 export type Contexte = 'vaisseau' | 'combinaison' | 'menu';
 
@@ -35,7 +36,7 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   gauche: ['KeyA', 'ArrowLeft'],
   droite: ['KeyD', 'ArrowRight'],
   monter: ['Space'],
-  descendre: ['ControlLeft', 'KeyC'],
+  descendre: ['ControlLeft'],
   roulisG: ['KeyQ'],
   roulisD: ['KeyE'],
   boost: ['ShiftLeft'],
@@ -52,6 +53,7 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   menu: ['Escape'],
   debug: ['F3'],
   lampe: ['KeyT'],
+  vue: ['KeyC'],
 };
 
 const CLE_STOCKAGE = 'newship.entrees.v1';
@@ -72,6 +74,16 @@ export function reglagesDefaut(): Reglages {
     sliderMode: 'centre',
     chapeauFormat: 'auto',
   };
+}
+
+/** Réglages sauvegardés complétés par les défauts : une action ajoutée depuis garde sa touche. */
+export function fusionnerReglages(sauves: Partial<Reglages>): Reglages {
+  const d = reglagesDefaut();
+  const liaisons = { ...d.liaisons, ...sauves.liaisons };
+  // C appartenait à « descendre » avant la vue de poursuite.
+  if (sauves.liaisons && !sauves.liaisons.vue)
+    liaisons.descendre = liaisons.descendre.filter((c) => c !== 'KeyC');
+  return { ...d, ...sauves, liaisons };
 }
 
 /** Axes continus d'une frame, déjà filtrés, dans [-1, 1]. */
@@ -160,7 +172,7 @@ export class Entrees {
   private charger(): Reglages {
     try {
       const brut = typeof localStorage !== 'undefined' ? localStorage.getItem(CLE_STOCKAGE) : null;
-      if (brut) return { ...reglagesDefaut(), ...(JSON.parse(brut) as Partial<Reglages>) };
+      if (brut) return fusionnerReglages(JSON.parse(brut) as Partial<Reglages>);
     } catch {
       /* réglages corrompus : on repart des défauts */
     }
@@ -279,6 +291,7 @@ export class Entrees {
       if (vient(6)) this.appuisFrame.add('enregistreur');
       if (vient(7)) this.appuisFrame.add('peigne');
       if (vient(8)) this.appuisFrame.add('menu');
+      if (vient(9)) this.appuisFrame.add('vue');
     } else {
       // Manette standard (Xbox / DualSense).
       ax.lateral += filtrerAxe(pad.axes[0] ?? 0);
@@ -300,6 +313,7 @@ export class Entrees {
       if (vient(1)) this.appuisFrame.add('signalscope');
       if (vient(12)) this.appuisFrame.add('enregistreur');
       if (vient(13)) this.appuisFrame.add('peigne');
+      if (vient(11)) this.appuisFrame.add('vue');
     }
     this.boutonsPrec = pad.buttons.map((b) => b.pressed);
   }

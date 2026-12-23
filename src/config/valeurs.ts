@@ -174,6 +174,67 @@ export const VAISSEAU = {
   ouverture_s: 1.6,
 } as const;
 
+// [nasse] — vue de poursuite, mode intérieur, périscope, maquette, modèle allégé (lot « nasse »).
+export const NASSE_VUE = {
+  /** Durée de la bascule cockpit ↔ poursuite (s) : la caméra sort par la verrière. */
+  bascule_s: 1.4,
+  /** Place de la caméra derrière la Nasse (m) et inclinaison vers le bas (rad). */
+  recul_m: 15,
+  hauteur_m: 4.4,
+  plongee_rad: 0.12,
+  /** Ressort amorti : retard d'orientation (s), pulsation (1/s) et gain du recul sous poussée. */
+  retard_s: 0.22,
+  pulsation: 4,
+  gain_recul: 1.4,
+  /** Distance gardée au relief (m) ; vitesse de redescente après un obstacle (m/s). */
+  marge_sol_m: 1.2,
+  redescente_ms: 5,
+  /** Raccord de l'œil quand on s'assied ou qu'on se lève (s). */
+  raccord_s: 0.7,
+} as const;
+
+export const BORD = {
+  /** Hystérésis du mode intérieur : on entre à cette profondeur sous la coque, on sort au-delà (m). */
+  entree_m: 0.3,
+  sortie_m: 0.15,
+  /** Pesanteur de bord (m/s²), vers le plancher ; pas de marche et de course en cabine (m/s). */
+  pesanteur: 9,
+  marche: 2.6,
+  course: 4,
+  saut: 2.2,
+  /** Rotation propre au-delà de laquelle on ne lâche pas les manches (rad/s). */
+  rotation_max: 0.15,
+  /** Fondu des sons et de la lumière entre dehors et dedans (s). */
+  fondu_s: 0.8,
+  /** Intensité de la lanterne vue de la cabine (4,5 vue du dehors). */
+  lanterne: 6,
+  /** Coupure (Hz) et volume des bruits du dehors, coque refermée sur soi. */
+  coupure_hz: 420,
+  dehors_volume: 0.4,
+} as const;
+
+export const PERISCOPE = {
+  taille_px: 256,
+  cadence_hz: 15,
+  /** Il sort du pupitre sous cette altitude (m), et rentre au-delà de la seconde. */
+  altitude_m: 150,
+  altitude_repli_m: 180,
+  deploiement_s: 0.9,
+  champ_deg: 62,
+  portee_m: 700,
+} as const;
+
+export const MAQUETTE = {
+  cadence_hz: 10,
+  /** Rayon du cerceau (m) et exposant qui resserre les orbites lointaines. */
+  rayon_m: 0.22,
+  exposant: 0.62,
+  portee_m: 47000,
+} as const;
+
+/** Au-delà, la Nasse passe à son modèle allégé (m) ; elle reprend le modèle complet en deçà. */
+export const NASSE_LOIN = { distance_m: 46, retour_m: 42, detail: 0.32 } as const;
+
 // [joueur] — EVO-05 §6.3, valeurs de départ du banc.
 // Le joueur est un Vannier (LORE §3.1, EVO-06 Q-ART-05) : 1,2 m, œil à 1,05 m.
 export const JOUEUR = {

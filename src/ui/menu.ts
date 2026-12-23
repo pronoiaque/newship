@@ -33,6 +33,7 @@ const NOMS: Record<Action, string> = {
   menu: 'Menu',
   debug: 'Débogage',
   lampe: 'Lampe',
+  vue: 'Vue de poursuite',
 };
 
 /**
