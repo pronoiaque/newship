@@ -299,8 +299,55 @@ export const RELIEF = {
   /** Plafond de tuiles visibles. */
   tuilesMaxPC: 400,
   tuilesMaxMobile: 200,
+  /** Horizon (rad) vu d'un creux, caméra sous le rayon nominal : les collines voisines. */
+  horizonCreux_rad: 0.4,
   /** Cellules par côté du maillage volumique (surface nets). */
   cellulesVolume: 56,
+} as const;
+
+// [creusements] — montagnes, canyons et grottes (EVO-06 S5)
+export const CREUSEMENTS = {
+  /** Champ d'un sommet : sûr jusqu'à une pente de 1,6 (58°). */
+  facteurSommet: 0.53,
+  /** Champ d'une grotte : absorbe le relief de la roche et la courbure du repère. */
+  facteurCavite: 0.86,
+  /** Relief de la roche des grottes : amplitude (m) et fréquence (1/m). */
+  reliefRoche_m: 0.4,
+  frequenceRoche: 0.33,
+  /** Irrégularité des parois de canyon : fréquence (1/m). */
+  frequenceParoi: 0.09,
+  /** Un remblai (corniche) ne s'étend pas à plus de cette distance de son bord (m). */
+  talusMax_m: 6,
+  /** Raccord adouci entre deux vides d'une grotte (m). */
+  raccord_m: 1,
+  /** Au-dessus de cette altitude, plus d'herbe (m). */
+  limiteHerbe_m: 30,
+  /** Ni plante ni décor : marge autour des bouches de grotte et des itinéraires (m). */
+  degagement_m: 1.5,
+  /** Maillage des grottes : côté d'une cellule (m), débord sur le terrain (m). */
+  cellule_m: 0.6,
+  debord_m: 1.3,
+  /** Les tuiles sont découpées à cette distance du vide (m), si leurs sommets sont assez serrés (m). */
+  decoupe_m: 0.35,
+  decoupeEspacement_m: 2,
+  /** Jour dans une grotte : décroissance (m) et minimum. */
+  jourPortee_m: 8,
+  jourMin: 0.02,
+  /** Les grottes sont dessinées à moins de cette distance (m). */
+  visible_m: 700,
+} as const;
+
+// [supports] — objets qui portent les secrets (EVO-06 S5)
+export const SUPPORTS = {
+  /** Portée de lecture (m) : à la main sur un astre ; plus large sur une structure sans pesanteur. */
+  portee_m: 3,
+  porteeStructure_m: 8,
+  /** Fresque : hauteur du centre (m), distance maximale de la paroi au lieu (m). */
+  hauteurFresque_m: 1.15,
+  paroiMax_m: 14,
+  /** Signes : non lus, lus. */
+  couleurSigne: '#ffc268',
+  couleurLu: '#7fa3b5',
 } as const;
 
 // [lieux]

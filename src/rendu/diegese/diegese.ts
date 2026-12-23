@@ -39,8 +39,8 @@ export interface EtatDiegese {
   joueur: Vec3;
   trajectoire: readonly Vec3[];
   connu: (id: string) => boolean;
-  /** Habitant à portée de voix. */
-  interlocuteur: { nom: string; noeud: TransformNode } | null;
+  /** Habitant, objet à lire ou nacelle à portée : ce que fait la touche d'action. */
+  invite: { nom: string; texte: string; noeud: TransformNode } | null;
 }
 
 interface Pieces {
@@ -225,10 +225,8 @@ export class Diegese implements Relais {
     this.visiere.mettreAJour(dt, alerte ? 0.3 + 0.7 * manque : 0);
 
     // --- Paroles ---
-    const i = e.interlocuteur;
-    this.ruban.inviter(
-      i && !deuxMains ? { ...i, texte: 'parler', touches: legendes.touches('interagir') } : null,
-    );
+    const i = e.invite;
+    this.ruban.inviter(i && !deuxMains ? { ...i, touches: legendes.touches('interagir') } : null);
     const v = Math.tan(this.camera.fov / 2);
     const engine = this.camera.getEngine();
     this.ruban.mettreAJour(dt, { v, h: v * engine.getAspectRatio(this.camera) }, echelle);

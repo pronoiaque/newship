@@ -21,6 +21,7 @@ import { versMesh } from './maillageBabylon';
 import { PluginSol } from './materiaux/sol';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
+import { VueCavites } from './cavites';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
 const RACINE = /^\d\/0\//;
@@ -58,6 +59,8 @@ export class VueCorps {
   private horloge = 0;
   /** Nombre de tuiles affichées (debug). */
   affichees = 0;
+  /** Grottes de l'écorce (EVO-06 S5). */
+  readonly cavites: VueCavites | null = null;
 
   constructor(
     private readonly scene: Scene,
@@ -73,6 +76,7 @@ export class VueCorps {
     if (forme.emission) this.materiau.emissiveColor = new Color3(...forme.emission);
     // Écorce : sol triplanaire à quatre matières (EVO-06 S1).
     if (forme.type === 'ecorce') new PluginSol(this.materiau);
+    if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(
         `imp-${forme.id}`,
@@ -124,61 +128,92 @@ export class VueCorps {
       return;
     }
     if (f.type !== 'ecorce') return;
+    this.cavites?.mettreAJour(camLocal, t, VueCorps.atelier);
     const tol = this.mobile ? RELIEF.tolerancePxMobile : RELIEF.tolerancePxPC;
     const resol = this.mobile ? RELIEF.resolutionMobile : RELIEF.resolutionPC;
     const plafond = this.mobile ? RELIEF.tuilesMaxMobile : RELIEF.tuilesMaxPC;
     const S = RELIEF.segmentsTuile;
     const camDir = dist > 1e-6 ? scale(camLocal, 1 / dist) : { x: 0, y: 1, z: 0 };
-    // Horizon : au-delà, les tuiles sont cachées par la courbure.
-    const cosHorizon = dist > f.rayon ? f.rayon / dist : -1;
+    // Horizon : au-delà, les tuiles sont cachées par la courbure. Dans un creux (caméra sous le
+    // rayon nominal), il reste les collines voisines.
+    const horizon = dist > f.rayon ? Math.acos(f.rayon / dist) + 0.15 : RELIEF.horizonCreux_rad;
+    const visible = (dirT: Vec3, demiAngle: number): boolean =>
+      Math.acos(Math.max(-1, Math.min(1, dot(dirT, camDir)))) <=
+      horizon + demiAngle + (f.creusements?.margeHorizon(dirT, demiAngle) ?? 0);
     const choisies: CleTuile[] = [];
-    const visite = (k: CleTuile): void => {
+    // Raffinement par ordre d'erreur à l'écran : quand le plafond est atteint, ce sont les tuiles
+    // lointaines qui restent grossières, jamais le sol sous les pieds.
+    const file: { k: CleTuile; px: number }[] = [];
+    const proposer = (k: CleTuile): void => {
       const dirT = directionTuile(k);
       const demiAngle = (Math.PI / 4) * 2 ** -k.niveau * 1.5;
-      // Culling d'horizon : l'angle entre la tuile et la caméra dépasse l'horizon + la tuile.
-      const c = dot(dirT, camDir);
-      if (
-        k.niveau > 0 &&
-        Math.acos(Math.max(-1, Math.min(1, c))) > Math.acos(cosHorizon) + demiAngle + 0.15
-      )
-        return;
+      if (k.niveau > 0 && !visible(dirT, demiAngle)) return;
       const e = espacementTuile(f.rayon, k.niveau, S);
-      const centre = scale(dirT, f.rayon);
-      const dTuile = Math.max(1, length(sub(camLocal, centre)) - f.rayon * demiAngle);
+      const dTuile = Math.max(1, length(sub(camLocal, scale(dirT, f.rayon))) - f.rayon * demiAngle);
       const px = (e / dTuile) * pxParRad;
-      if (px > tol && e > resol && k.niveau < 20 && choisies.length < plafond) {
-        const enfants: CleTuile[] = [];
-        for (let j = 0; j < 2; j++)
-          for (let i = 0; i < 2; i++)
-            enfants.push({
-              face: k.face,
-              niveau: k.niveau + 1,
-              ix: k.ix * 2 + i,
-              iy: k.iy * 2 + j,
-            });
-        // On ne descend que si les enfants sont prêts (ou constructibles) : pas de trou.
-        const prets = enfants.every((en) => this.tuiles.has(cle(en)));
-        if (prets || this.construire(enfants, t)) {
-          // Un ancêtre dont les enfants sont affichés reste en mémoire : s'il était libéré, le
-          // quadtree s'arrêterait au-dessus de lui et le sol retomberait d'un coup sur une tuile
-          // très grossière (trou sous les pieds) le temps de le reconstruire.
-          const moi = this.tuiles.get(cle(k));
-          if (moi) moi.vu = this.horloge;
-          // De même pour les quatre enfants, y compris ceux que l'horizon cache.
-          for (const en of enfants) {
-            const tu = this.tuiles.get(cle(en));
-            if (tu) tu.vu = this.horloge;
-          }
-          for (const en of enfants) visite(en);
-          return;
+      if (px <= tol || e <= resol || k.niveau >= 20) {
+        choisies.push(k);
+        return;
+      }
+      // Tas binaire : la plus grande erreur en tête.
+      let i = file.length;
+      file.push({ k, px });
+      while (i > 0) {
+        const pere = (i - 1) >> 1;
+        if (file[pere]!.px >= file[i]!.px) break;
+        [file[pere], file[i]] = [file[i]!, file[pere]!];
+        i = pere;
+      }
+    };
+    const tirer = (): CleTuile => {
+      const tete = file[0]!;
+      const fin = file.pop()!;
+      if (file.length) {
+        file[0] = fin;
+        let i = 0;
+        for (;;) {
+          let m = i;
+          for (const c of [2 * i + 1, 2 * i + 2])
+            if (c < file.length && file[c]!.px > file[m]!.px) m = c;
+          if (m === i) break;
+          [file[m], file[i]] = [file[i]!, file[m]!];
+          i = m;
         }
       }
-      choisies.push(k);
+      return tete.k;
     };
     for (let face = 0; face < 6; face++) {
       const racine = { face, niveau: 0, ix: 0, iy: 0 };
       if (!this.tuiles.has(cle(racine))) this.construireUne(racine, t);
-      visite(racine);
+      proposer(racine);
+    }
+    while (file.length) {
+      const k = tirer();
+      if (choisies.length + file.length + 4 > plafond) {
+        choisies.push(k);
+        continue;
+      }
+      const enfants: CleTuile[] = [];
+      for (let j = 0; j < 2; j++)
+        for (let i = 0; i < 2; i++)
+          enfants.push({ face: k.face, niveau: k.niveau + 1, ix: k.ix * 2 + i, iy: k.iy * 2 + j });
+      // On ne descend que si les enfants sont prêts (ou constructibles) : pas de trou.
+      const prets = enfants.every((en) => this.tuiles.has(cle(en)));
+      if (!prets && !this.construire(enfants, t)) {
+        choisies.push(k);
+        continue;
+      }
+      // Un ancêtre dont les enfants sont affichés reste en mémoire : s'il était libéré, le
+      // quadtree s'arrêterait au-dessus de lui et le sol retomberait d'un coup sur une tuile
+      // très grossière (trou sous les pieds) le temps de le reconstruire.
+      const moi = this.tuiles.get(cle(k));
+      if (moi) moi.vu = this.horloge;
+      // De même pour les quatre enfants, y compris ceux que l'horizon cache.
+      for (const en of enfants) {
+        const tu = this.tuiles.get(cle(en));
+        if (tu) tu.vu = this.horloge;
+      }
+      for (const en of enfants) proposer(en);
     }
     const actives = new Set(choisies.map(cle));
     for (const [k, tu] of this.tuiles) {

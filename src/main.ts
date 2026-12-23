@@ -7,6 +7,7 @@ import { AdaptiveScaling, scalingConfigPour } from './engine/adaptiveScaling';
 import { distance } from './physics/vec3';
 import { DebugOverlay } from './ui/debugOverlay';
 import { Jeu } from './jeu/jeu';
+import type { Itineraire } from './monde/chemins/itineraires';
 import { PreReglages } from './config/preReglages';
 import { configurerChargeur } from './rendu/assets/chargeur';
 import { Banc } from './outils/banc';
@@ -123,6 +124,16 @@ async function demarrer(): Promise<void> {
     }),
     allerA: (c: string, lat: number, lon: number, alt: number, aBord = true) =>
       jeu.allerA(c, lat, lon, alt, aBord),
+    // Rejoue un itinéraire de content/itineraires.json avec le vrai scaphandre (null : arrête).
+    suivreItineraire: async (id: string | null) => {
+      const f = (await import('../content/itineraires.json')).default as unknown as {
+        itineraires: Itineraire[];
+      };
+      const it = f.itineraires.find((i) => i.id === id) ?? null;
+      const s = jeu.suivreItineraire(it);
+      return s ? it!.longueur_m : f.itineraires.map((i) => i.id);
+    },
+    suivi: () => jeu.suivi(),
     preReglage: () => preReglages.niveau,
     banc: () => banc?.etat ?? null,
   });

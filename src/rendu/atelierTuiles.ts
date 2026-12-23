@@ -7,10 +7,14 @@ import type { Universe } from '../content/schema';
 import type { CleTuile } from '../monde/forme/maillage';
 import type { TuileFabriquee } from '../monde/forme/tuileAtelier';
 
+/** Charge d'une grotte, en tuiles (temps de maillage comparés). */
+const POIDS_CAVITE = 60;
+
 export class AtelierTuiles {
   private readonly travailleurs: Worker[] = [];
   private readonly attente = new Map<number, (t: TuileFabriquee | null) => void>();
-  private suivant = 0;
+  /** Demandes en cours par Worker (une grotte compte pour plusieurs tuiles). */
+  private readonly charge: number[] = [];
   private id = 0;
 
   private constructor(univers: Universe, nombre: number) {
@@ -30,6 +34,7 @@ export class AtelierTuiles {
       };
       w.postMessage({ univers });
       this.travailleurs.push(w);
+      this.charge.push(0);
     }
   }
 
@@ -50,17 +55,36 @@ export class AtelierTuiles {
     return this.attente.size;
   }
 
+  /** Maillage d'une grotte (EVO-06 S5), hors du quota des tuiles. */
+  demanderCavite(corps: string, cavite: number, t: number): Promise<TuileFabriquee | null> {
+    return this.confier({ corps, cavite, t }, POIDS_CAVITE);
+  }
+
   demander(
     corps: string,
     cle: CleTuile,
     segments: number,
     t: number,
   ): Promise<TuileFabriquee | null> {
+    return this.confier({ corps, cle, segments, t }, 1);
+  }
+
+  /**
+   * Confie une demande au Worker le moins chargé. Une grotte pèse plus lourd qu'une tuile, et elles
+   * vont toutes au premier Worker : le second continue de servir le sol pendant ce temps.
+   */
+  private confier(demande: object, poids: number): Promise<TuileFabriquee | null> {
     const id = ++this.id;
-    const w = this.travailleurs[this.suivant++ % this.travailleurs.length]!;
+    let i = 0;
+    if (poids === 1)
+      for (let k = 1; k < this.charge.length; k++) if (this.charge[k]! < this.charge[i]!) i = k;
+    this.charge[i]! += poids;
     return new Promise((resoudre) => {
-      this.attente.set(id, resoudre);
-      w.postMessage({ id, corps, cle, segments, t });
+      this.attente.set(id, (m) => {
+        this.charge[i]! -= poids;
+        resoudre(m);
+      });
+      this.travailleurs[i]!.postMessage({ id, ...demande });
     });
   }
 
