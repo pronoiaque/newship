@@ -57,7 +57,7 @@ const GLSL_FRAGMENT_DIFFUSE = `{
   vec4 detS = mix(procheS, loinS, smoothstep(6.0, 40.0, distS) * 0.6);
   float penteS = dot(nS, upS);
   float altS = vSolLocal.w;
-  float roche = smoothstep(0.86, 0.68, penteS);
+  float roche = max(smoothstep(0.86, 0.68, penteS), 1.0 - smoothstep(0.2, 0.8, vColor.a));
   float argile = (1.0 - roche) * smoothstep(0.55, 0.75, bruitS.g) * smoothstep(6.0, -4.0, altS) ;
   float mousse = (1.0 - roche) * smoothstep(0.52, 0.7, bruitS.a) * (1.0 - argile);
   float herbe = max(0.0, 1.0 - roche - argile - mousse);
@@ -98,7 +98,7 @@ const WGSL_FRAGMENT_DIFFUSE = `{
   let detS = mix(procheS, loinS, smoothstep(6.0, 40.0, distS) * 0.6);
   let penteS = dot(nS, upS);
   let altS = fragmentInputs.vSolLocal.w;
-  let roche = smoothstep(0.86, 0.68, penteS);
+  let roche = max(smoothstep(0.86, 0.68, penteS), 1.0 - smoothstep(0.2, 0.8, fragmentInputs.vColor.a));
   let argile = (1.0 - roche) * smoothstep(0.55, 0.75, bruitS.g) * smoothstep(6.0, -4.0, altS);
   let mousse = (1.0 - roche) * smoothstep(0.52, 0.7, bruitS.a) * (1.0 - argile);
   let herbe = max(0.0, 1.0 - roche - argile - mousse);
@@ -110,6 +110,32 @@ const WGSL_FRAGMENT_DIFFUSE = `{
   teinte = mix(teinte, teinte * vec3f(0.82, 1.05, 0.78), mousse * 0.5);
   baseColor = vec4f(teinte * mix(1.0, 2.0 * dS, fondu * solParams.w), baseColor.a);
 }`;
+
+/**
+ * Jour des grottes (EVO-06 S5) : le canal alpha des couleurs de sommet (1 à l'air libre) éteint la
+ * Veilleuse, le ciel et les lanternes, mais pas les projecteurs : au fond, seule la lampe éclaire.
+ * Les lumières sont additionnées l'une après l'autre ; au début de chacune, on corrige la part de la
+ * précédente.
+ */
+const LUMIERES_MAX = 8;
+function codeJour(wgsl: boolean): Record<string, string> {
+  const corriger = 'if (!spotS) { diffuseBase = precS + (diffuseBase - precS) * jourS; }';
+  const code: Record<string, string> = {
+    CUSTOM_FRAGMENT_BEFORE_LIGHTS: wgsl
+      ? 'let jourS = fragmentInputs.vColor.a; var precS = vec3f(0.0); var spotS = true;'
+      : 'float jourS = vColor.a; vec3 precS = vec3(0.0); bool spotS = true;',
+    '!aggShadow\\s*=\\s*aggShadow\\s*\\/\\s*numLights;': `${corriger}\naggShadow=aggShadow/numLights;`,
+  };
+  for (let i = 0; i < LUMIERES_MAX; i++)
+    code[`CUSTOM_LIGHT${i}_COLOR`] = `${corriger}
+precS = diffuseBase;
+spotS = false;
+#ifdef SPOTLIGHT${i}
+spotS = true;
+#endif
+`;
+  return code;
+}
 
 export class PluginSol extends MaterialPluginBase {
   private readonly textures: { tex: Texture };
@@ -162,6 +188,7 @@ export class PluginSol extends MaterialPluginBase {
       return {
         CUSTOM_FRAGMENT_DEFINITIONS: wgsl ? WGSL_FRAGMENT_DEF : GLSL_FRAGMENT_DEF,
         CUSTOM_FRAGMENT_UPDATE_DIFFUSE: wgsl ? WGSL_FRAGMENT_DIFFUSE : GLSL_FRAGMENT_DIFFUSE,
+        ...codeJour(wgsl),
       };
     }
     return null;

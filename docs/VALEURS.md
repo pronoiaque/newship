@@ -327,7 +327,43 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RELIEF.budgetMs` | 5 |
 | `RELIEF.tuilesMaxPC` | 400 |
 | `RELIEF.tuilesMaxMobile` | 200 |
+| `RELIEF.horizonCreux_rad` | 0.4 |
 | `RELIEF.cellulesVolume` | 56 |
+
+## [creusements]
+
+Montagnes, canyons et grottes d'Osier (EVO-06 S5, `src/monde/forme/creusements.ts`).
+
+| Clé | Valeur |
+|---|---|
+| `CREUSEMENTS.facteurSommet` | 0.53 |
+| `CREUSEMENTS.facteurCavite` | 0.86 |
+| `CREUSEMENTS.reliefRoche_m` | 0.4 |
+| `CREUSEMENTS.frequenceRoche` | 0.33 |
+| `CREUSEMENTS.frequenceParoi` | 0.09 |
+| `CREUSEMENTS.talusMax_m` | 6 |
+| `CREUSEMENTS.raccord_m` | 1 |
+| `CREUSEMENTS.limiteHerbe_m` | 30 |
+| `CREUSEMENTS.cellule_m` | 0.6 |
+| `CREUSEMENTS.debord_m` | 1.3 |
+| `CREUSEMENTS.decoupe_m` | 0.35 |
+| `CREUSEMENTS.decoupeEspacement_m` | 2 |
+| `CREUSEMENTS.jourPortee_m` | 8 |
+| `CREUSEMENTS.jourMin` | 0.02 |
+| `CREUSEMENTS.visible_m` | 700 |
+
+## [supports]
+
+Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
+
+| Clé | Valeur |
+|---|---|
+| `SUPPORTS.portee_m` | 3 |
+| `SUPPORTS.porteeStructure_m` | 8 |
+| `SUPPORTS.hauteurFresque_m` | 1.15 |
+| `SUPPORTS.paroiMax_m` | 14 |
+| `SUPPORTS.couleurSigne` | #ffc268 |
+| `SUPPORTS.couleurLu` | #7fa3b5 |
 
 ## [lieux]
 
@@ -627,3 +663,5 @@ Claie, la vie (EVO-06 S3) : props, lanternes, faune légère, brises porteuses, 
 | PATCH-011 | 2026-12-04 | Pose des lieux intérieurs : pas réduit et repli sur le point le plus proche | Le tracé sautait la coque fine percée de Maille (champ non 1-lipschitzien) ; l'entrée est posée au bord d'une ouverture. |
 | PATCH-012 | 2026-12-10 | Service worker : cache puis revalidation pour les fichiers sans empreinte (modèles, textures, décodeurs) ; cache `newship-v2` | En « cache d'abord » strict, un modèle mis à jour (même nom) n'aurait jamais été rechargé. |
 | PATCH-013 | 2026-12-10 | Scaling de départ et budget de frame tirés du **préréglage** (`PREREGLAGES`) au lieu de `PERF.scalingPC` / `scalingMobile` | EVO-06 : la cible PC est la GTX 960 (Haut, scaling 1) et le S25 Ultra (Moyen, 1,5) ; le joueur peut changer de niveau au menu. |
+| PATCH-014 | 2026-12-23 | Tuiles : la plus grande erreur d'écran d'abord, au lieu du parcours en profondeur | Le plafond de 400 tuiles était toujours atteint avant d'arriver au sol proche : au Hamac, aucune tuile du niveau le plus fin. |
+| PATCH-015 | 2026-12-23 | Losanges flottants supprimés (annule PATCH-008) | Q-ART-08 : un secret est toujours porté par un objet physique, posé ou accroché à une surface. |
