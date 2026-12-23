@@ -5,11 +5,13 @@ import { Combe, distancePolyligne } from './combe';
 import { type Emplacement, type PlanVillage, planClaie } from './plan';
 import { type PrefabDef, pieds, prefab, quat, vec } from './prefabs';
 import { RepereCombe } from './repere';
+import { VILLAGE } from '../../config/valeurs';
+import { type PropPlace, type TerrainVillage, disposer } from './disposition';
 
 /** Un prefab posé : repère du prefab → repère du corps. */
 export interface PosePrefab {
   id: string;
-  type: Emplacement['type'];
+  type: Emplacement['type'] | 'prop';
   quartier: string;
   def: PrefabDef;
   /** Origine du prefab (repère du corps). */
@@ -78,6 +80,44 @@ export class Village {
   readonly combe: Combe;
   readonly plan: PlanVillage;
   readonly poses: PosePrefab[] = [];
+  private readonly terrainProps: TerrainVillage;
+  private propsCache: { disposition: PropPlace[]; props: PosePrefab[] } | null = null;
+
+  /**
+   * Props disposés par seed (S3), posés comme des prefabs. Calculés à la première demande : le
+   * worker des tuiles n'en a pas besoin (les props n'entrent pas dans le champ).
+   */
+  get props(): PosePrefab[] {
+    return this.disposer().props;
+  }
+
+  /** Disposition brute (quartier, prop, rotation) des props. */
+  get disposition(): PropPlace[] {
+    return this.disposer().disposition;
+  }
+
+  private disposer(): { disposition: PropPlace[]; props: PosePrefab[] } {
+    if (this.propsCache) return this.propsCache;
+    const disposition = disposer(this.terrainProps);
+    const props: PosePrefab[] = [];
+    for (const d of disposition) {
+      const b = this.repere.base(d.x, d.z);
+      const a = add(scale(b.e1, Math.cos(d.rot)), scale(b.e2, Math.sin(d.rot)));
+      props.push({
+        id: d.id,
+        type: 'prop',
+        quartier: d.quartier,
+        def: d.def,
+        origine: scale(b.n, this.rayon + d.base),
+        q: quatBase(a, b.n, cross(a, b.n)),
+        echelle: d.echelle,
+        x: d.x,
+        z: d.z,
+      });
+    }
+    this.propsCache = { disposition, props };
+    return this.propsCache;
+  }
   readonly composite: Composite;
   private readonly parId = new Map<string, PosePrefab>();
 
@@ -102,7 +142,7 @@ export class Village {
     for (const e of plan.emplacements) if (e.sur) this.ajouter(this.poserSur(e));
     for (const e of plan.emplacements) if (e.de) this.ajouter(this.poserEntre(e));
     const prims: PrimitiveMonde[] = [];
-    for (const p of this.poses)
+    const ajouterCols = (p: PosePrefab): void => {
       for (const c of p.def.cols)
         prims.push({
           forme: c.forme,
@@ -111,7 +151,43 @@ export class Village {
           dims: scale(vec(c.dims), p.echelle),
           source: p.id,
         });
+    };
+    for (const p of this.poses) ajouterCols(p);
+    // 3. Props (S3) : disposés plus tard (à la demande) autour des prefabs et de leurs
+    // collisions. Ils n'entrent pas dans le champ : il sert aussi au maillage des tuiles du
+    // terrain, où une table deviendrait un cylindre d'herbe. Ce sont des décors traversables ;
+    // leurs COL_* restent dans les glb pour un futur champ de contact séparé.
+    const degager: [number, number][] = [];
+    for (const p of this.poses) {
+      for (const a of p.def.ancres)
+        if (a.nom.startsWith('ANC_porte')) {
+          const l = this.repere.local(normalize(versCorps(p, vec(a.t))));
+          degager.push([l.x, l.z]);
+        }
+      for (const c of p.def.cols)
+        if (c.nom.includes('pied_rampe')) {
+          const l = this.repere.local(normalize(versCorps(p, vec(c.t))));
+          degager.push([l.x, l.z]);
+        }
+    }
+    const noeuds = new Map(plan.sentiers.noeuds.map((n) => [n.id, [n.x, n.z] as [number, number]]));
+    const chemins: [number, number][][] = [
+      ...plan.axes.map((a) => a.points as [number, number][]),
+      ...plan.sentiers.aretes.map(([a, b]) => [noeuds.get(a)!, noeuds.get(b)!]),
+    ];
+    this.chemins = chemins;
+    this.degager = degager;
     this.composite = new Composite(prims);
+    this.terrainProps = {
+      sol,
+      rayonCombe: VILLAGE.rayonCombe_m,
+      riviere: (x, z) => this.combe.surRiviere(x, z),
+      niveauEau: (u) => this.combe.niveauEau(u),
+      chemins,
+      degager,
+      composite: this.composite,
+      point: (x, z, h) => scale(this.repere.dir(x, z), this.rayon + h),
+    };
     // Masque sans végétation (grille de 1 m) : emprises des prefabs, allées, lit de la rivière.
     const n = this.masqueN;
     const demi = n / 2;
@@ -151,6 +227,10 @@ export class Village {
             }
       }
   }
+
+  /** Allées et sentiers (x, z) ; points dégagés (portes, pieds de rampe). */
+  readonly chemins: [number, number][][];
+  readonly degager: [number, number][];
 
   private readonly masqueN = 300;
   private readonly masque = new Uint8Array(300 * 300);

@@ -1,0 +1,52 @@
+{
+  "_doc": "Règles de disposition des props de Claie (EVO-06 S3) : src/monde/village/disposition.ts. densite = props par 100 m² ; desordre ∈ [0, 1] (0 : orienté vers le centre du quartier ; 1 : au hasard) ; familles = poids par prop ; riviere = [dmin, dmax] (m) pour les props de berge ; surEau = posé sur l'eau.",
+  "seed": 20261211,
+  "exclusions": { "sentier_m": 1.6, "porte_m": 2.2, "riviere_m": 6, "prefab_m": 0.5, "entreProps_m": 0.25, "pente": 0.3, "bord_m": 4, "bordAllee_m": 1.5 },
+  "quartiers": [
+    {
+      "id": "place", "centre": [4, -15], "rayon": 13, "densite": 7, "desordre": 0.25,
+      "familles": { "banc": 5, "lanterne_sol": 3, "table": 2, "tabouret": 3, "vaisselle": 1, "toupies": 1, "panier_petit": 2, "cage_insectes": 1, "tableau_rumeurs": 1, "carillon": 1 },
+      "fixes": [
+        { "prop": "fontaine_puits", "x": 0, "z": -12, "rot_deg": 0 },
+        { "prop": "tableau_rumeurs", "x": 10, "z": -10, "rot_deg": 210 }
+      ]
+    },
+    {
+      "id": "hamac", "centre": [-4, 4], "rayon": 16, "densite": 2.2, "desordre": 0.6,
+      "familles": { "carillon": 2, "mobile": 2, "natte": 1, "lanterne_sol": 2, "rechaud": 1, "racine_aerienne": 1, "mousse_coussin": 2, "panier_petit": 1, "cerf_volant": 1, "toupies": 1 }
+    },
+    {
+      "id": "musee", "centre": [-14, -2], "rayon": 8, "densite": 3, "desordre": 0.5,
+      "familles": { "fil_sous_verre": 3, "eclat_arche": 1, "coffre_cuivre": 1, "plaque_cuivre": 1, "engrenage": 1 }
+    },
+    {
+      "id": "hune", "centre": [-16, 12], "rayon": 7, "densite": 2, "desordre": 0.7,
+      "familles": { "corde_lovee": 2, "coffre_cuivre": 1, "engrenage": 1, "tuyaux_cuivre": 1 }
+    },
+    {
+      "id": "rampe", "centre": [0, 108], "rayon": 22, "densite": 1.4, "desordre": 0.5,
+      "familles": { "tuyaux_cuivre": 2, "pot_resine": 3, "corde_lovee": 2, "tole_toit": 1, "coffre_cuivre": 2, "rouleau_toile": 2, "engrenage": 1, "plaque_cuivre": 2, "banderole": 1 }
+    },
+    {
+      "id": "ateliers", "centre": [-30, 38], "rayon": 22, "densite": 2.6, "desordre": 0.4,
+      "familles": { "etabli": 3, "ratelier_outils": 2, "maillet_billot": 2, "metier_tresser": 2, "gerbe_osier": 3, "tas_gerbes": 2, "corde_lovee": 2, "cuve_teinture": 2, "chaudron": 2, "sechoir_gerbes": 2, "linge": 1, "rouleau_toile": 1, "pot_resine": 2, "panier_grand": 2, "hotte": 1, "plaque_cuivre": 1, "tole_toit": 1, "banderole": 1, "linteau_arche": 1 }
+    },
+    {
+      "id": "riviere", "centre": [0, -36], "rayon": 32, "densite": 1.6, "desordre": 0.6,
+      "familles": { "roseaux": 5, "nasse": 3, "galets": 3, "filet_seche": 2, "nenuphars": 3, "panier_grand": 1, "linge": 1, "saule_jeune": 1 },
+      "berge": { "roseaux": [4, 9], "nasse": [4.5, 8], "galets": [4, 10], "nenuphars": [0, 2.5] },
+      "surEau": ["nenuphars"]
+    },
+    {
+      "id": "jardins", "centre": [55, 55], "rayon": 30, "densite": 1.8, "desordre": 0.5,
+      "familles": { "ruche": 4, "bac_semis": 4, "mousse_coussin": 3, "cage_insectes": 1, "sechoir_gerbes": 1, "treillis_hex": 2, "cloture_treillis": 1, "lanterne_sol": 2, "champignon_ombrelle": 1, "fougere": 2, "panier_petit": 1, "linge": 1 }
+    },
+    {
+      "id": "canopee", "centre": [0, 0], "rayon": 106, "densite": 0.12, "desordre": 1,
+      "familles": { "fougere": 4, "souche": 2, "champignon_ombrelle": 2, "lichen_rocher": 2, "galets": 2, "bloc_argile": 1, "saule_jeune": 2, "mousse_coussin": 2, "racine_aerienne": 1 }
+    }
+  ],
+  "alignements": [
+    { "prop": "lanterne_mat", "le_long": "axes", "pas_m": 11, "decalage_m": 2.3 }
+  ]
+}

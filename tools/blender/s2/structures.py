@@ -24,7 +24,7 @@ def plateforme():
     pieces = [deck]
     PIL = K.pilotis([(sx * 1.9, sy * 1.9) for sx in (-1, 1) for sy in (-1, 1)] + [(0, 1.9), (0, -1.9)], r=0.12)
     pieces += [o for _, o in PIL]
-    objs, cr, bas = K.rampe('rampe', 0, -2.2, ZP)
+    objs, cr, bas, rails = K.rampe('rampe', 0, -2.2, ZP)
     pieces += objs
     for (x, y) in ((2.2, 2.2), (-2.2, 2.2)):
         pieces.append(K.baton('pot', (x, y, ZP), (x, y, ZP + 1.0), 0.05))
@@ -35,7 +35,7 @@ def plateforme():
     rac, lods = K.finir(nom, pieces)
     d, c, rz = cd; kit.col_box('COL_box_deck', d, c, rz, rac)
     for i, (c, _) in enumerate(PIL): kit.col_cyl(f'COL_cyl_pilotis_{i+1}', 0.12, Z0, c, rac)
-    d, c, rx = cr; kit.col_box('COL_box_rampe', d, c, 0, rac, rotx=rx)
+    K.col_rampe(rac, cr, rails)
     kit.col_cyl('COL_cyl_pied_rampe', 0.08, 0.3, bas, rac)
     kit.ancre('ANC_lanterne_1', Vector((2.0, -2.0, ZP + 2.15)), 0, rac)
     K.captures(rac, lods, SH, (0, -3, 2.5), 16, vann=(0.8, -9, 0))

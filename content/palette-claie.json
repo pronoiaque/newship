@@ -1,0 +1,33 @@
+{
+  "_doc": "Palette de Claie (EVO-06 S3) : seules couleurs admises dans les props (COLOR_0, sRGB). Vérifiée par tests/monde/disposition.test.ts.",
+  "couleurs": {
+    "osier_clair": "#c8a46a",
+    "osier_fonce": "#8a6a3a",
+    "bois": "#6e4a2c",
+    "bois_clair": "#a07a4e",
+    "corde": "#b89a6a",
+    "toile_ciree": "#3e6e6a",
+    "toile_ocre": "#c98a3a",
+    "toile_ecrue": "#d8ccb0",
+    "cuivre": "#b8693a",
+    "cuivre_vert": "#5f9e84",
+    "argile": "#a8664a",
+    "pierre": "#8c8a80",
+    "feuille": "#5c7a3a",
+    "feuille_claire": "#8fae5a",
+    "lichen": "#c9cfc4",
+    "resine": "#d9a032",
+    "teinture_rouge": "#a8443a",
+    "teinture_indigo": "#3c4f8a",
+    "teinture_jaune": "#d8b43a",
+    "ivoire": "#ece4cf",
+    "champignon": "#d8c0a0",
+    "chapeau": "#b0503a",
+    "suie": "#3a3430",
+    "blanc_emissif": "#ffffff"
+  },
+  "emissifs": {
+    "claie_mousse": "#9be37a",
+    "claie_fil": "#6fe3e0"
+  }
+}

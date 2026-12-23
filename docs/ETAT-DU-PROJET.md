@@ -2,7 +2,23 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : EVO-06 « monde vivant », sprint S2 — Claie, la structure (**livré le 2026-12-11**, PR en revue)
+## Jalon courant : EVO-06 « monde vivant », sprint S3 — Claie, la vie (**livré le 2026-12-11**, PR en revue)
+
+Livré par pcob (code et assets), détail dans `docs/blender/LIVRAISON-S3.md` :
+
+- **disposition des props par seed** (`src/monde/village/disposition.ts`,
+  `content/disposition-claie.json`) : environ 307 props dans 9 quartiers, plus les lanternes
+  d'allée ; ni sur une allée, ni devant une porte, ni flottant (testé) ;
+- **74 types d'objets placés** : les 17 prefabs de S2 et **57 props** (artisanat, récupération
+  tisserande, vie quotidienne, nature), en palette fixe (`content/palette-claie.json`, testée) ;
+- **lanternes** (`src/rendu/lanternes.ts`) : les 16 plus proches s'allument la nuit ;
+  **faune légère** (`src/rendu/faune.ts`, 6 espèces) ; **brises porteuses**
+  (`src/rendu/particules.ts`) ; **ambiances sonores** synthétisées (`src/audio/ambiances.ts`).
+
+Banc Claie sur pcob (GTX 960, WebGPU, Haut) : **57,2 / 59,7 i/s**, la cible est atteinte trois fois
+sur trois mais la marge est faible ; 135 à 156 draw calls. Captures : `docs/blender/captures/s3/`.
+
+### Sprint S2 — Claie, la structure (livré le 2026-12-11)
 
 Livré par pcob (code et assets), détail dans `docs/blender/LIVRAISON-S2.md` :
 
@@ -150,5 +166,7 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 
 ## Prochaine action
 
-1. Olivier relit et fusionne la PR S2 ; le S25 Ultra ouvre `?banc=claie&preset=moyen` (≥ 45 i/s).
-2. S3 (Claie, la vie) : props, lanternes, faune, ambiances ; densifier les maisons sur les gradins.
+1. Olivier relit et fusionne la PR S3 ; le S25 Ultra ouvre `?banc=claie&preset=moyen` (≥ 45 i/s).
+2. actob : trou dans le terrain affiché sur les pentes de la cuvette (tuiles proches absentes,
+   aussi sur `main`) ; voir `docs/blender/LIVRAISON-S3.md` §5.
+3. S4 (PNJ incarnés) : Vanniers à trois doigts (pouce, index, majeur), UAL, routines.

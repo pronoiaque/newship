@@ -22,6 +22,8 @@ import { PluginSol } from './materiaux/sol';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 
+/** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
+const RACINE = /^\d\/0\//;
 const cle = (k: CleTuile): string => `${k.face}/${k.niveau}/${k.ix}/${k.iy}`;
 
 interface Tuile {
@@ -157,6 +159,16 @@ export class VueCorps {
         // On ne descend que si les enfants sont prêts (ou constructibles) : pas de trou.
         const prets = enfants.every((en) => this.tuiles.has(cle(en)));
         if (prets || this.construire(enfants, t)) {
+          // Un ancêtre dont les enfants sont affichés reste en mémoire : s'il était libéré, le
+          // quadtree s'arrêterait au-dessus de lui et le sol retomberait d'un coup sur une tuile
+          // très grossière (trou sous les pieds) le temps de le reconstruire.
+          const moi = this.tuiles.get(cle(k));
+          if (moi) moi.vu = this.horloge;
+          // De même pour les quatre enfants, y compris ceux que l'horizon cache.
+          for (const en of enfants) {
+            const tu = this.tuiles.get(cle(en));
+            if (tu) tu.vu = this.horloge;
+          }
           for (const en of enfants) visite(en);
           return;
         }
@@ -178,7 +190,7 @@ export class VueCorps {
     // Libération des tuiles inutilisées depuis longtemps (les racines restent).
     if (this.horloge % 120 === 0) {
       for (const [k, tu] of this.tuiles) {
-        if (!k.includes('/0/') && this.horloge - tu.vu > 600) {
+        if (!RACINE.test(k) && this.horloge - tu.vu > 600) {
           tu.mesh.dispose();
           this.tuiles.delete(k);
         }

@@ -83,9 +83,11 @@ def plancher_lattes(nom, larg, long, z_haut, centre=Vector(), ep=EP, rotz=0.0, l
     o = kit.boite(nom, (larg, long, ep), c, rotz=rotz)
     return o, ((larg / 2, long / 2, ep / 2), c, rotz)
 
-def rampe(nom, x, y_haut, z_haut, larg=1.2, sens=-1, ep=0.12):
+def rampe(nom, x, y_haut, z_haut, larg=1.6, sens=-1, ep=0.12):
     """Rampe-escalier droite qui descend de (x, y_haut, z_haut) jusqu'au sol, vers sens*Y.
-    Renvoie (objets visuels, COL box, pied) ; marches en lattes pour la lecture visuelle."""
+    Renvoie (objets visuels, COL box du tablier, pied, COL box des deux garde-corps).
+    Les garde-corps sont des planches pleines (0,9 m) qui ont leur collision : on ne tombe plus
+    de la rampe ni ne passe au travers (retour d'Olivier après S3)."""
     run = z_haut / math.tan(PENTE_RAMPE)
     L = math.hypot(run, z_haut)
     a = math.atan2(z_haut, run)
@@ -99,11 +101,23 @@ def rampe(nom, x, y_haut, z_haut, larg=1.2, sens=-1, ep=0.12):
     for i in range(1, n):   # lattes transversales (relief des marches)
         p = Vector((x, y_haut + sens * run * i / n, z_haut * (1 - i / n)))
         objs.append(baton(f'{nom}_latte_{i}', p + Vector((-larg / 2, 0, 0.02)), p + Vector((larg / 2, 0, 0.02)), 0.03, 4))
-    for sx in (-1, 1):       # rampes de corde
-        objs.append(corde(f'{nom}_main_{sx}', (x + sx * larg / 2, y_haut, z_haut + 0.9), (x + sx * larg / 2, y_haut + sens * run, 0.9), 0.15, 6, 0.02))
-        objs.append(baton(f'{nom}_pot_{sx}', (x + sx * larg / 2, y_haut + sens * run, 0), (x + sx * larg / 2, y_haut + sens * run, 1.0), 0.05))
+    rails = []
+    HR, ER = 0.9, 0.08   # hauteur et épaisseur des garde-corps
+    for sx in (-1, 1):
+        cr = mid + nrm * (HR / 2) + Vector((sx * (larg / 2 + ER / 2), 0, 0))
+        objs.append(planche(f'{nom}_garde_{sx}', (ER, L, HR), cr, rotx=rotx))
+        objs.append(baton(f'{nom}_main_{sx}', (x + sx * (larg / 2 + ER / 2), y_haut, z_haut + HR + 0.03),
+                          (x + sx * (larg / 2 + ER / 2), y_haut + sens * run, HR + 0.03), 0.04, 6))
+        rails.append(((ER / 2, L / 2, HR / 2), cr, rotx))
     bas = Vector((x, y_haut + sens * run, 0))
-    return objs, ((larg / 2, L / 2, ep / 2), c, rotx), bas
+    return objs, ((larg / 2, L / 2, ep / 2), c, rotx), bas, rails
+
+def col_rampe(rac, col_r, rails):
+    """COL du tablier et des deux garde-corps d'une rampe."""
+    d, c, rx = col_r
+    kit.col_box('COL_box_rampe', d, c, 0, rac, rotx=rx)
+    for i, (d, c, rx) in enumerate(rails):
+        kit.col_box(f'COL_box_rampe_garde_{i + 1}', d, c, 0, rac, rotx=rx)
 
 def pilotis(cs, h=Z0, r=0.1):
     return [(Vector((c[0], c[1], 0)), kit.cylindre(f'pilotis_{i}', r, h, 7, centre=Vector((c[0], c[1], 0)))) for i, c in enumerate(cs)]
