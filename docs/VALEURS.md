@@ -600,7 +600,7 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `DIEGESE.apercu_s` | 7 | carnet qui dépasse de la sacoche |
 | `DIEGESE.encre_s` | 2.2 | durée d'écriture d'une note |
 | `DIEGESE.rubanPolice_px` | 46 | corps du texte du ruban (px sur 1024) |
-| `DIEGESE.rubanLargeur` | 1 | largeur du ruban (m par m de distance) |
+| `DIEGESE.rubanLargeur` | 0.94 | largeur du ruban (m par m de distance) |
 | `DIEGESE.inviteLargeur` | 0.46 | largeur de l'invite (m par m de distance) |
 | `DIEGESE.lecture_cps` | 17 | vitesse de lecture (caractères par s) |
 | `DIEGESE.verriereRetrait_m` | 0.2 | retrait des traits sous la vitre |

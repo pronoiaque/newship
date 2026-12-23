@@ -29,7 +29,8 @@ export function placerRuban(
   champ: Champ,
   largeur: number,
 ): { x: number; y: number; cote: -1 | 0 | 1 } {
-  const [ml, mh] = [champ.h - largeur / 2 - 0.05, champ.v - (largeur * H) / 2 - 0.05];
+  // Marge de côté : baguettes et ondulation, qui viennent vers l'œil.
+  const [ml, mh] = [champ.h - largeur / 2 - 0.12, champ.v - (largeur * H) / 2 - 0.05];
   const borner = (x: number, m: number): number => Math.max(-m, Math.min(m, x));
   if (!tete) return { x: 0, y: borner(-0.38, mh), cote: 0 };
   // Derrière soi, le ruban reste au bord, du côté de celui qui parle.

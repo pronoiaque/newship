@@ -75,9 +75,10 @@ describe('ruban de parole', () => {
       }
     expect(placerRuban(v3(0.4, 0, -2), champ, 1).x).toBeGreaterThan(0);
     // Tête haute dans la vue : le ruban passe à côté et laisse voir le visage.
-    const p = placerRuban(v3(0, 0.6, 2), champ, 1);
+    const l = DIEGESE.rubanLargeur;
+    const p = placerRuban(v3(0, 0.6, 2), champ, l);
     expect(p.cote).not.toBe(0);
-    expect(Math.abs(p.x) - 0.5).toBeGreaterThan(0.15);
+    expect(Math.abs(p.x) - l / 2).toBeGreaterThan(0.15);
   });
 
   it('découpe les longues répliques sans rien perdre et laisse le temps de lire', () => {

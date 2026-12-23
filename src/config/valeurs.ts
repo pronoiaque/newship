@@ -592,7 +592,7 @@ export const DIEGESE = {
   encre_s: 2.2,
   /** Ruban de parole : corps du texte (px sur 1024), largeur (m par m de distance), lecture. */
   rubanPolice_px: 46,
-  rubanLargeur: 1,
+  rubanLargeur: 0.94,
   inviteLargeur: 0.46,
   lecture_cps: 17,
   /** Traits de la verrière : retrait sous la vitre (m), taille apparente (rad). */
