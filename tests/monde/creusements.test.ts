@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import itineraires from '../../content/itineraires.json';
 import universe from '../../content/universe.json';
 import { CREUSEMENTS, JOUEUR } from '../../src/config/valeurs';
 import type { Universe } from '../../src/content/schema';
 import { alea } from '../../src/monde/forme/bruit';
+import { type FichierItineraires, versVec } from '../../src/monde/chemins/itineraires';
 import { mailleCavite } from '../../src/monde/forme/mailleCavite';
 import { Monde } from '../../src/monde/monde';
 import { type Vec3, add, length, normalize, scale } from '../../src/physics/vec3';
@@ -120,5 +122,28 @@ describe('creusements d’Osier (EVO-06 S5)', () => {
     expect(c.sansVegetation(c.sites.get('os3')!)).toBe(true);
     expect(c.sansVegetation(c.etapes['echeveau-cime']!)).toBe(true);
     expect(c.sansVegetation(c.etapes['lezarde-nord']!)).toBe(false);
+  });
+
+  it('ni plante ni décor au-dessus des ouvertures ni sur les itinéraires', () => {
+    const exclu = osier.exclureVegetation!;
+    // Le sol « à ciel ouvert » passe au-dessus du puits : un décor posé là flotterait dans le vide.
+    const puits = c.cavites.find((z) => z.nom === 'puits-aux-echos')!;
+    const axe = puits.repere.n;
+    expect(exclu(scale(axe, R + osier.hauteur!(axe, 0)))).toBe(true);
+    // Partout où la surface à ciel ouvert est percée, l'exclusion est vraie.
+    let percees = 0;
+    for (const z of c.cavites)
+      for (let x = -90; x <= 90; x += 1.5)
+        for (let y = -90; y <= 90; y += 1.5) {
+          const d = z.repere.dir(x, y);
+          const p = scale(d, R + osier.hauteur!(d, 0));
+          if (c.percee(p) >= 0) continue;
+          percees++;
+          expect(exclu(p), z.nom).toBe(true);
+        }
+    expect(percees).toBeGreaterThan(20);
+    for (const it of (itineraires as unknown as FichierItineraires).itineraires)
+      for (const t of it.troncons)
+        if (!t.transport) for (const q of t.pts) expect(exclu(versVec(q)), it.id).toBe(true);
   });
 });

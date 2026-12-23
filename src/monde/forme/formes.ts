@@ -8,6 +8,7 @@ import { VILLAGE } from '../../config/valeurs';
 import { Village } from '../village/village';
 import { planClaie } from '../village/plan';
 import { Creusements } from './creusements';
+import { couloirs } from '../chemins/degagement';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
 import {
@@ -677,7 +678,8 @@ export class Formes {
             (ctx) => planOsier(ctx, plan, lieux),
           );
           e.creusements = c;
-          e.exclureVegetation = (p) => v.sansVegetation(p) || c.sansVegetation(p);
+          const itineraires = couloirs('osier');
+          e.exclureVegetation = (p) => v.sansVegetation(p) || c.sansVegetation(p) || itineraires(p);
           e.ajouter((p) => v.composite.sdf(p), R + c.altitudeMax);
         }
         if (d.id === 'bobine') {

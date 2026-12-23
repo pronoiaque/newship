@@ -42,7 +42,7 @@ export class VueSupports {
     this.teintes = new Map(
       Object.entries(COULEURS_SUPPORT).map(([k, h]) => [
         k as MatiereSupport,
-        Color3.FromHexString(h).toLinearSpace(),
+        Color3.FromHexString(h),
       ]),
     );
     this.matiere = new StandardMaterial('mat-supports', scene);
@@ -94,7 +94,7 @@ export class VueSupports {
       for (const [mat, d] of this.modeles.get(s.type)!.parts) {
         if ((mat === 'signe') !== signes) continue;
         const c = signes
-          ? Color3.FromHexString(lu ? SUPPORTS.couleurLu : SUPPORTS.couleurSigne).toLinearSpace()
+          ? Color3.FromHexString(lu ? SUPPORTS.couleurLu : SUPPORTS.couleurSigne)
           : this.teintes.get(mat)!;
         const base = pos.length / 3;
         for (let i = 0; i < d.positions.length; i += 3) {

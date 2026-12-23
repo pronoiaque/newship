@@ -66,7 +66,7 @@ export function planOsier(
     [58, -14],
     [63, 18],
     [72, 46],
-    [76, 80],
+    [78, 94],
   ]);
   elements.push(...chas.elements);
   Object.assign(etapes, chas.etapes);

@@ -102,6 +102,8 @@ export function devant(forme: Forme, s: Support): Vec3 {
 export class Generateur {
   private readonly passages;
   private readonly forme: Forme;
+  /** Points déjà tracés et rejoués depuis le départ (ou la descente de nacelle). */
+  private fait: Vec3[] = [];
   constructor(
     monde: Monde,
     readonly corps: string,
@@ -117,7 +119,7 @@ export class Generateur {
    * Grille de 1 m, puis plus fine si l'on ne passe pas (portes et rampes des maisons). Là où le
    * scaphandre bute, le voisinage est interdit et l'on cherche un autre passage.
    */
-  private marche(a: Vec3, b: Vec3): Vec3[] {
+  private marche(a: Vec3, b: Vec3): void {
     const d = length(sub(a, b));
     for (const pas of d < 160 ? [1, 0.5, 0.35] : [1]) {
       const noeudsMax = pas === 1 ? Math.min(90_000, 4000 + d * 400) : 90_000;
@@ -125,9 +127,16 @@ export class Generateur {
       for (let essai = 0; essai < 40; essai++) {
         const c = e.chemin(a, b);
         if (!c) break;
-        const trace = alleger(this.forme, c);
-        const bute = this.rejouer(this.corps, trace);
-        if (!bute) return trace;
+        const trace = alleger(this.forme, c).map((p) => versVec(arrondi(p)));
+        const dernier = this.fait[this.fait.length - 1];
+        if (dernier && length(sub(trace[0]!, dernier)) < 0.3) trace.shift();
+        // Rejoué depuis le départ : l'élan et l'orientation d'arrivée comptent.
+        const tout = [...this.fait, ...trace];
+        const bute = this.rejouer(this.corps, tout);
+        if (!bute) {
+          this.fait = tout;
+          return;
+        }
         e.interdire(bute, 0.8 * Math.max(pas, 0.5));
       }
     }
@@ -135,27 +144,27 @@ export class Generateur {
   }
 
   /** Marche longue : jalonnée tous les 70 m environ le long de la ligne droite. */
-  private marcheLongue(a: Vec3, b: Vec3): Vec3[] {
+  private marcheLongue(a: Vec3, b: Vec3): void {
     const d = length(sub(a, b));
     const n = d > 200 ? Math.round(d / 70) : 1;
-    const out = [a];
+    let ici = a;
     for (let i = 1; i <= n; i++) {
-      const ici = out[out.length - 1]!;
       const dir = normalize(add(scale(a, 1 - i / n), scale(b, i / n)));
       const jalon = i === n ? b : scale(dir, this.forme.rayon + this.forme.hauteur!(dir, 0));
       try {
-        out.push(...this.marche(ici, jalon).slice(i === 1 ? 0 : 1));
+        this.marche(ici, jalon);
+        ici = this.fait[this.fait.length - 1]!;
       } catch (e) {
         // Jalon mal placé (paroi, eau) : on vise le suivant.
         if (i === n) throw e;
       }
     }
-    return out.slice(1);
   }
 
   /** Chaîne les étapes depuis `depart` ; lève une erreur si l'une d'elles est impraticable. */
   tracer(id: string, lieu: string | null, nom: string, depart: Vec3, etapes: Etape[]): Itineraire {
     const troncons: Troncon[] = [];
+    this.fait = [];
     let ici = depart;
     let total = 0;
     const ajouter = (type: TypePassage, n: string, pts: Vec3[], transport = false): void => {
@@ -169,12 +178,12 @@ export class Generateur {
       ici = pts[pts.length - 1]!;
     };
     const aPied = (type: TypePassage, n: string, cibles: readonly Vec3[]): void => {
-      const pts: Vec3[] = [];
-      for (const c of cibles) {
-        const m = this.marcheLongue(pts[pts.length - 1] ?? ici, c);
-        pts.push(...(pts.length ? m.slice(1) : m));
+      const debut = this.fait.length;
+      for (const c of cibles) this.marcheLongue(this.fait[this.fait.length - 1] ?? ici, c);
+      if (this.fait.length > debut) {
+        // Les tronçons se touchent : chacun repart du dernier point du précédent.
+        ajouter(type, n, this.fait.slice(Math.max(0, debut - 1)));
       }
-      ajouter(type, n, pts);
     };
     for (const e of etapes) {
       if (e.vers) {
@@ -186,8 +195,10 @@ export class Generateur {
       if (!p) throw new Error(`passage inconnu : ${e.passage}`);
       const pts = e.envers ? [...p.points].reverse() : p.points;
       if (length(sub(pts[0]!, ici)) > 2.5) aPied('sentier', 'Sentier', [pts[0]!]);
-      if (p.transport) ajouter(p.type, p.nom, pts, true);
-      else aPied(p.type, p.nom, pts.slice(1));
+      if (p.transport) {
+        ajouter(p.type, p.nom, pts, true);
+        this.fait = [];
+      } else aPied(p.type, p.nom, pts.slice(1));
       this.journal(`${id} : ${p.nom}, ${total.toFixed(0)} m`);
     }
     return { id, corps: this.corps, lieu, nom, longueur_m: Math.round(total), troncons };

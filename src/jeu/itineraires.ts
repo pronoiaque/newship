@@ -18,7 +18,11 @@ export class Suiveur {
   ecartMax = 0;
   etat: 'en-route' | 'arrive' | 'bloque' = 'en-route';
 
-  constructor(it: Itineraire) {
+  constructor(
+    it: Itineraire,
+    /** Temps sans approcher du point visé avant de se déclarer bloqué (s). */
+    private readonly patience = 4,
+  ) {
     for (const t of it.troncons)
       t.pts.forEach((p, k) =>
         this.suite.push({ p: versVec(p), transport: t.transport === true && k > 0 }),
@@ -63,7 +67,7 @@ export class Suiveur {
       if (d < this.meilleur - 0.05) {
         this.meilleur = d;
         this.bloque = 0;
-      } else if ((this.bloque += dt) > 4) {
+      } else if ((this.bloque += dt) > this.patience) {
         this.etat = 'bloque';
         return c;
       }
@@ -96,20 +100,27 @@ export class Suiveur {
   }
 }
 
-/** Rejoue un tracé à 60 Hz ; rend le point où le scaphandre bute, ou null s'il arrive au bout. */
+/**
+ * Rejoue un tracé à 60 Hz, plus sévèrement que les tests : une hésitation d'une seconde suffit à
+ * refuser le passage, pour ne garder que des tracés francs. Rend le point où le scaphandre bute, ou null s'il
+ * arrive au bout.
+ */
 export function rejouer(monde: Monde, corps: string, pts: readonly Vec3[]): Vec3 | null {
-  const s = new Suiveur({
-    id: '',
-    corps,
-    lieu: null,
-    nom: '',
-    longueur_m: 0,
-    troncons: [{ type: 'sentier', nom: '', pts: pts.map((p) => [p.x, p.y, p.z]) }],
-  });
+  const s = new Suiveur(
+    {
+      id: '',
+      corps,
+      lieu: null,
+      nom: '',
+      longueur_m: 0,
+      troncons: [{ type: 'sentier', nom: '', pts: pts.map((p) => [p.x, p.y, p.z]) }],
+    },
+    1,
+  );
   const j = new Joueur(monde, corps, add(s.depart, scale(normalize(s.depart), 0.05)));
   const h = 1 / PHYSIQUE.hz;
-  for (let t = 100; s.etat === 'en-route'; t += h) {
-    j.pas(h, t, s.commandes(j, h));
+  for (let t = 100; s.etat === 'en-route';) {
+    j.pas(h, (t += h), s.commandes(j, h));
     if (j.mort || j.blessure > 0) return j.etat.p;
   }
   return s.etat === 'arrive' ? null : scale(add(j.etat.p, s.cible ?? j.etat.p), 0.5);

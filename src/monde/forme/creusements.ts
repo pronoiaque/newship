@@ -137,8 +137,8 @@ class ZoneSommet extends Zone {
     const n =
       this.bruit.n3(x / 52, 3.1, z / 52) +
       0.45 * this.bruit.n3(x / 23, 9.7, z / 23) * lisse(s / 40);
-    // Le contour ondule, sauf près de la cime (petit replat de 3 m).
-    const sm = (Math.sqrt(s * s + 9) - 3) * (1 + f.aretes * n * lisse(s / 30));
+    // Le contour ondule, sauf près de la cime (petit replat de 8 m).
+    const sm = (Math.sqrt(s * s + 64) - 8) * (1 + f.aretes * n * lisse(s / 30));
     const t = sm / f.rayon;
     let h = this.pied;
     h += t < 1 ? f.hauteur * (1 - t) ** f.exposant : -0.6 * (sm - f.rayon);
@@ -520,7 +520,7 @@ export class Creusements {
 
   /** Pas de végétation : bouches des grottes, chemins taillés, haute montagne. */
   sansVegetation(p: Vec3): boolean {
-    if (this.percee(p) < 1) return true;
+    if (this.percee(p) < CREUSEMENTS.degagement_m) return true;
     const d = normalize(p);
     for (const t of this.tranchees)
       if (t.def.genre !== 'canyon' && t.contient(d) && t.auBord(d) < 0.4) return true;
@@ -652,7 +652,7 @@ export class ContexteCreusements {
     for (let i = 0; i < 600; i++) {
       // Au pied, le terrain d'origine dépasse encore du flanc : la corniche part de là.
       if (i % 2 === 0) out.push([x, Math.max(h(x, z), this.base(s.repere.dir(x, z))), z]);
-      if (Math.hypot(x, z) < 5) break;
+      if (Math.hypot(x, z) < 8) break;
       const gx = (h(x + 1, z) - h(x - 1, z)) / 2;
       const gz = (h(x, z + 1) - h(x, z - 1)) / 2;
       const g = Math.hypot(gx, gz) || 1e-6;

@@ -262,6 +262,8 @@ export const CREUSEMENTS = {
   raccord_m: 1,
   /** Au-dessus de cette altitude, plus d'herbe (m). */
   limiteHerbe_m: 30,
+  /** Ni plante ni décor : marge autour des bouches de grotte et des itinéraires (m). */
+  degagement_m: 1.5,
   /** Maillage des grottes : côté d'une cellule (m), débord sur le terrain (m). */
   cellule_m: 0.6,
   debord_m: 1.3,

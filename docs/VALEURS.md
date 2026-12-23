@@ -344,6 +344,7 @@ Montagnes, canyons et grottes d'Osier (EVO-06 S5, `src/monde/forme/creusements.t
 | `CREUSEMENTS.talusMax_m` | 6 |
 | `CREUSEMENTS.raccord_m` | 1 |
 | `CREUSEMENTS.limiteHerbe_m` | 30 |
+| `CREUSEMENTS.degagement_m` | 1.5 |
 | `CREUSEMENTS.cellule_m` | 0.6 |
 | `CREUSEMENTS.debord_m` | 1.3 |
 | `CREUSEMENTS.decoupe_m` | 0.35 |
