@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { type Page, expect, test } from '@playwright/test';
 
 interface NewShipDebug {
   pret: boolean;
@@ -6,6 +6,7 @@ interface NewShipDebug {
   temps: () => number;
   distanceAuSoleil: (id: string) => number;
   etat: () => { mode: string; vol: string; corps: string; auSol: boolean; savoir: number };
+  jeu: { diegese: { objet: { enMain: string | null } } };
 }
 declare global {
   interface Window {
@@ -13,9 +14,38 @@ declare global {
   }
 }
 
+/** Objet 3D que le joueur tient en main (carte, carnet…). */
+const enMain = (page: Page): Promise<string | null> =>
+  page.evaluate(() => window.__newship!.jeu.diegese.objet.enMain);
+
+/**
+ * Éléments HTML visibles à l'écran, hors exceptions (scène, débogage, paupières, éclair) : il ne
+ * doit y en avoir aucun, toute l'information est portée par des objets du monde.
+ */
+const surimpressions = (page: Page): Promise<string[]> =>
+  page.evaluate(() => {
+    const permis = '#scene, #debug, #debug *, .ns-paupiere, .ns-flash';
+    return [...document.body.querySelectorAll<HTMLElement>('*')]
+      .filter((e) => {
+        if (e.matches(permis) || e.matches('script, style')) return false;
+        const s = getComputedStyle(e);
+        const r = e.getBoundingClientRect();
+        const cache = !e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+        if (cache || r.width === 0 || r.height === 0) return false;
+        const ecrit = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim());
+        const peint =
+          s.backgroundImage !== 'none' ||
+          !/^(transparent|rgba\(.*, 0\))$/.test(s.backgroundColor) ||
+          parseFloat(s.borderTopWidth) > 0;
+        return ecrit || peint || e.matches('canvas, img, svg, video');
+      })
+      .map((e) => `${e.tagName.toLowerCase()}#${e.id}.${e.className}`);
+  });
+
 /**
  * Test de fumée (§4) : réveil au Hamac, 60 s de jeu sans erreur, l'horloge avance, Osier suit
- * son rail (rayon constant), le joueur reste au sol ; puis à bord, carte et journal s'ouvrent.
+ * son rail (rayon constant), le joueur reste au sol ; puis la carte et le carnet se prennent en
+ * main (objets 3D), sans qu'aucune information HTML ne s'affiche.
  */
 test('se réveille au Hamac, tourne 60 s sans erreur, carte et journal s’ouvrent', async ({
   page,
@@ -48,16 +78,20 @@ test('se réveille au Hamac, tourne 60 s sans erreur, carte et journal s’ouvre
   expect(etat.auSol).toBe(true);
   await expect(page.locator('#debug')).toContainText('i/s');
   await expect(page.locator('#erreur')).toBeHidden();
+  expect(await surimpressions(page)).toEqual([]);
   await page.screenshot({ path: info.outputPath('reveil.png') });
 
   await page.keyboard.press('KeyM');
+  await expect.poll(() => enMain(page), { timeout: 15_000 }).toBe('carte');
   await page.waitForTimeout(800);
-  await expect(page.locator('.ns-carte')).toBeVisible();
+  expect(await surimpressions(page)).toEqual([]);
   await page.screenshot({ path: info.outputPath('carte.png') });
   await page.keyboard.press('KeyM');
+  await expect.poll(() => enMain(page), { timeout: 15_000 }).not.toBe('carte');
   await page.keyboard.press('KeyJ');
+  await expect.poll(() => enMain(page), { timeout: 15_000 }).toBe('carnet');
   await page.waitForTimeout(800);
-  await expect(page.locator('.ns-journal')).toBeVisible();
+  expect(await surimpressions(page)).toEqual([]);
   await page.screenshot({ path: info.outputPath('journal.png') });
   await page.keyboard.press('KeyJ');
 

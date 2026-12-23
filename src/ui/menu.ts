@@ -25,8 +25,8 @@ const NOMS: Record<Action, string> = {
   courir: 'Courir',
   interagir: 'Interagir / embarquer',
   carte: 'Carte',
-  journal: 'Journal',
-  signalscope: 'Signalscope',
+  journal: 'Carnet',
+  signalscope: 'Cornet d’écoute',
   enregistreur: 'Enregistreur',
   peigne: 'Peigne (voyage par fil)',
   assistance: 'Atterrissage assisté',
@@ -34,6 +34,7 @@ const NOMS: Record<Action, string> = {
   debug: 'Débogage',
   lampe: 'Lampe',
   vue: 'Vue de poursuite',
+  bracelet: 'Lever le bracelet',
 };
 
 /**
@@ -95,7 +96,8 @@ export class Menu {
           <h3>Accessibilité</h3>
           <label>Taille du texte <input type="range" min="0.8" max="1.6" step="0.1" value="${this.ui.echelleTexte}" data-opt="texte"/></label>
           <label><input type="checkbox" data-opt="flash" ${this.ui.reduireFlash ? 'checked' : ''}/> Réduire les flashs</label>
-          <label><input type="checkbox" data-opt="compteur" ${this.ui.montrerCompteur ? 'checked' : ''}/> Afficher le compteur de boucle</label>
+          <label><input type="checkbox" data-opt="compteur" ${this.ui.montrerCompteur ? 'checked' : ''}/> Compteur de boucle sur le bracelet</label>
+          <label><input type="checkbox" data-opt="soustitres" ${this.ui.sousTitresEcran ? 'checked' : ''}/> Sous-titres à l'écran</label>
           <label><input type="checkbox" data-opt="voix" ${o.voix ? 'checked' : ''}/> Voix synthétique (Web Speech)</label>
           <label>Volume <input type="range" min="0" max="1" step="0.05" value="${o.volume}" data-opt="volume"/></label>
           <label><input type="checkbox" data-opt="inverser" ${r.inverserY ? 'checked' : ''}/> Inverser l'axe vertical</label>
@@ -144,6 +146,7 @@ export class Menu {
     on('texte', (e) => (this.ui.echelleTexte = Number(e.value)));
     on('flash', (e) => (this.ui.reduireFlash = e.checked));
     on('compteur', (e) => (this.ui.montrerCompteur = e.checked));
+    on('soustitres', (e) => (this.ui.sousTitresEcran = e.checked));
     on('voix', (e) => (o.voix = e.checked));
     on('volume', (e) => (o.volume = Number(e.value)));
     on('inverser', (e) => (r.inverserY = e.checked));

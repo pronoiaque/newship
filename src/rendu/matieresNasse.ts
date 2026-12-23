@@ -107,6 +107,32 @@ export class MatieresNasse {
     verre.backFaceCulling = false;
   }
 
+  private readonly seules = new Map<Matiere, PBRMaterial>();
+
+  /** Une matière à part, pour les objets qui n'ont pas la palette dans leurs sommets. */
+  matiere(m: Matiere): PBRMaterial {
+    let x = this.seules.get(m);
+    if (!x) {
+      const [, rugosite, metal, tresse] = MATIERES[m];
+      x = new PBRMaterial(`nasse-seule-${m}`, this.scene);
+      x.albedoColor = lineaire(m);
+      x.roughness = rugosite;
+      x.metallic = metal;
+      x.maxSimultaneousLights = 5;
+      if (tresse) {
+        x.albedoTexture = this.groupes.tresse.albedoTexture;
+        x.bumpTexture = this.groupes.tresse.bumpTexture;
+      }
+      if (m === 'verre') {
+        x.alpha = 0.1;
+        x.backFaceCulling = false;
+      }
+      if (m === 'lueur') x.emissiveColor = x.albedoColor.scale(1.6);
+      this.seules.set(m, x);
+    }
+    return x;
+  }
+
   /** UV2 constants : rugosité et métal d'une matière, pour un maillage déjà coloré. */
   palette(m: Matiere, sommets: number): Float32Array {
     const u = (NOMS.indexOf(m) + 0.5) / NOMS.length;

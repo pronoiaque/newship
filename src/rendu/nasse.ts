@@ -29,6 +29,8 @@ import { orientationManche } from '../modeles/pilote';
 import { PENTE_PASSERELLE } from '../physique/coqueNasse';
 import { BORD, NASSE_LOIN, VAISSEAU } from '../config/valeurs';
 import type { Vec3 } from '../physics/vec3';
+import type { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
+import type { Matiere } from '../modeles/nasse';
 import { MatieresNasse } from './matieresNasse';
 
 export interface EtatNasse {
@@ -148,6 +150,11 @@ export class VueNasse {
   eclairer(meshes: AbstractMesh[]): void {
     for (const m of meshes) m.isPickable = false;
     this.lampe.includedOnlyMeshes = [...this.lampe.includedOnlyMeshes, ...meshes];
+  }
+
+  /** Matière partagée avec les objets du joueur (bracelet, carnet…). */
+  matiere(m: Matiere): PBRMaterial {
+    return this.matieres.matiere(m);
   }
 
   /** Les six cadrans d'émail : un maillage, un atlas peint une fois. */
