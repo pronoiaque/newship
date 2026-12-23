@@ -9,6 +9,7 @@ import {
   GAME_SPEED_PRESETS,
   PHYSIQUE,
   PNJ,
+  SUPPORTS,
   VAISSEAU,
 } from '../config/valeurs';
 import { Monde } from '../monde/monde';
@@ -18,6 +19,11 @@ import { VueVillage } from '../rendu/village';
 import { VueHabitants } from '../rendu/habitants';
 import { repondre } from '../pnj/dialogue';
 import type { Habitant } from '../pnj/habitants';
+import { GESTES, type Support, placerSupports, supportAPortee } from '../monde/supports';
+import { type Ascenseur, ascenseurAPortee, ascenseursDe } from '../monde/chemins/passages';
+import type { Itineraire } from '../monde/chemins/itineraires';
+import { Suiveur } from './itineraires';
+import { VueSupports } from '../rendu/supports';
 import { type LieuPose, lieuAPortee, lieuObserve, poserLieux } from './lieux';
 import { Vaisseau, commandesNeutres, type CommandesVaisseau } from '../physique/vaisseau';
 import { Joueur, type CommandesJoueur } from '../physique/joueur';
@@ -116,6 +122,11 @@ export class Jeu {
   private derniereTraj = 0;
   private dernierRdv = 0;
   private lieuCourant: string | null = null;
+  /** Objets qui portent les secrets (EVO-06 S5), et ascenseurs à contrepoids. */
+  readonly supports: Support[];
+  private readonly vueSupports: VueSupports;
+  private readonly ascenseurs: Ascenseur[];
+  private suiveur: Suiveur | null = null;
   private finEnCours = false;
   private avertiCetteBoucle = false;
   private sequence: { fin: number; action: () => void } | null = null;
@@ -146,7 +157,12 @@ export class Jeu {
     scene.setRenderingAutoClearDepthStencil(1, true, true, false);
 
     VueCorps.atelier ??= AtelierTuiles.creer(univers);
-    this.vue = new VueSysteme(scene, this.monde, this.lieux, mobile);
+    this.vue = new VueSysteme(scene, this.monde, mobile);
+    this.supports = placerSupports(this.lieux, (c) => this.monde.formes.get(c));
+    this.vueSupports = new VueSupports(scene, this.vue.corps, this.supports, (l) =>
+      this.savoir.aVisite(l),
+    );
+    this.ascenseurs = ascenseursDe(this.monde);
     // Village de Claie (EVO-06 S2), sous la racine d'Osier : éclairé et porteur d'ombres.
     const osier = this.vue.corps.get('osier');
     if (osier && this.monde.formes.village)
@@ -173,6 +189,7 @@ export class Jeu {
     this.menu = new Menu(uiRacine, this.entrees, this.ui, this.options, this.preReglages, {
       nouvellePartie: () => {
         this.savoir.effacer();
+        this.vueSupports.toutActualiser();
         this.reveil(false);
       },
       appliquer: () => this.appliquerOptions(),
@@ -191,10 +208,6 @@ export class Jeu {
       q: { x: 0, y: 0, z: 0, w: 1 },
     });
     this.reveil(true);
-    this.vue.construireBalises(
-      this.lieux,
-      new Set(this.lieux.filter((l) => this.savoir.aVisite(l.id)).map((l) => l.id)),
-    );
   }
 
   private appliquerOptions(): void {
@@ -396,8 +409,16 @@ export class Jeu {
         this.ui.annoncer('Aux commandes.');
         return;
       }
+      const a = this.accesPortee();
+      if (a) {
+        this.joueur.poserSur(this.joueur.etat.corps, a.vers);
+        this.ui.sousTitrer(a.monte ? 'La nacelle monte.' : 'La nacelle descend.');
+        return;
+      }
+      const s = this.supportEnMain();
       const h = this.interlocuteur();
-      if (h) this.parler(h);
+      if (h && !(s && this.regarde(s.p))) this.parler(h);
+      else if (s) this.decouvrir(this.lieux.find((l) => l.id === s.lieu)!);
       return;
     }
     const v = this.vaisseau;
@@ -412,6 +433,27 @@ export class Jeu {
       this.joueur.cap = normalize(qRot(v.etat.q, v3(0.35, 0, -1)));
       this.mode = 'combinaison';
     } else this.ui.annoncer('Pose-toi d’abord.');
+  }
+
+  /** Support de secret à portée de main. */
+  private supportEnMain(): Support | null {
+    const j = this.joueur.etat;
+    return supportAPortee(this.supports, j.corps, j.p, (s) =>
+      this.monde.formes.get(s.corps)?.type === 'ecorce'
+        ? SUPPORTS.portee_m
+        : SUPPORTS.porteeStructure_m,
+    );
+  }
+
+  private regarde(p: Vec3): boolean {
+    const d = sub(p, this.joueur.etat.p);
+    return dot(d, this.joueur.cap) > 0.6 * length(d);
+  }
+
+  /** Ascenseur à contrepoids dont un des bouts est à portée. */
+  private accesPortee(): { vers: Vec3; monte: boolean } | null {
+    const j = this.joueur.etat;
+    return ascenseurAPortee(this.ascenseurs, j.corps, j.p);
   }
 
   private interlocuteur(): Habitant | null {
@@ -490,8 +532,8 @@ export class Jeu {
       this.vaisseau.pas(h, t, c);
       if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
     } else {
-      const c = this.commandesJoueur();
-      if (!premier) {
+      const c = this.suiveur?.commandes(this.joueur, h) ?? this.commandesJoueur();
+      if (!premier && !this.suiveur) {
         c.lacet = 0;
         c.site = 0;
       }
@@ -547,6 +589,14 @@ export class Jeu {
       return;
     }
     this.lieuCourant = lieu.id;
+    // On arrive : le lieu dit son nom ; son secret se lit sur l'objet qui le porte (F).
+    if (this.supports.some((s) => s.lieu === lieu.id)) this.ui.annoncer(lieu.nom, 'lieu');
+    else this.decouvrir(lieu);
+  }
+
+  /** Lit le secret d'un lieu : sur son support (F), ou à vue pour ceux de la Veilleuse. */
+  private decouvrir(lieu: LieuPose): void {
+    const t = this.horloge.t;
     const deja = this.savoir.aVisite(lieu.id);
     const v = this.savoir.visiter(lieu.id, t, !this.habitants?.pret);
     this.ui.annoncer(`${lieu.nom}`, 'lieu');
@@ -561,11 +611,7 @@ export class Jeu {
     }
     for (const id of nouveaux) this.ui.annoncer(this.savoir.texte(id), 'savoir');
     if (nouveaux.length) this.audio.carillon();
-    if (!deja)
-      this.vue.construireBalises(
-        this.lieux,
-        new Set(this.lieux.filter((l) => this.savoir.aVisite(l.id)).map((l) => l.id)),
-      );
+    if (!deja) this.vueSupports.actualiser(lieu.corps);
     if (v.appris.includes('V-CHOIX') || (lieu.corps === 'graine' && this.savoir.connait('V-CHOIX')))
       this.proposerFin();
   }
@@ -655,6 +701,7 @@ export class Jeu {
     const qVaisseau = orientationMonde(m, v.etat, t);
     const pVaisseau = versMonde(m, v.etat.corps, v.etat.p, t);
     this.vue.mettreAJour(t, oeil, this.camera, pxParRad, { p: pVaisseau, q: qVaisseau });
+    this.vueSupports.mettreAJour(this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps);
     const jv = this.joueur;
     this.habitants?.mettreAJour(
       this.enPause ? 0 : Math.min(0.1, this.engine.getDeltaTime() / 1000),
@@ -845,6 +892,12 @@ export class Jeu {
       interaction = 'La passerelle est baissée : monte à bord';
     else if (this.mode === 'vaisseau' && v.vol === 'POSE')
       interaction = 'F : se lever · Espace : décoller';
+    if (!interaction && this.mode === 'combinaison') {
+      const a = this.accesPortee();
+      const s = this.supportEnMain();
+      if (a) interaction = a.monte ? 'F : monter dans la nacelle' : 'F : descendre par la nacelle';
+      else if (s) interaction = `F : ${GESTES[s.type]}`;
+    }
     const vv = length(vRel) > 0.5 ? this.projeter(vRel, q) : null;
     const pc = this.projeter(dCible, q);
     this.ui.mettreAJour({
@@ -992,6 +1045,23 @@ export class Jeu {
       this.equiper(this.joueur);
       this.mode = 'combinaison';
     }
+  }
+
+  /** Rejoue un itinéraire à l'écran (contrôle visuel, `__newship.suivreItineraire`) ; null : arrête. */
+  suivreItineraire(it: Itineraire | null): Suiveur | null {
+    this.suiveur = it ? new Suiveur(it) : null;
+    if (!it || !this.suiveur) return null;
+    const p = this.suiveur.depart;
+    this.joueur = new Joueur(this.monde, it.corps, add(p, scale(normalize(p), 0.1)));
+    this.equiper(this.joueur);
+    this.mode = 'combinaison';
+    return this.suiveur;
+  }
+
+  /** État de l'itinéraire rejoué (sondes visuelles). */
+  suivi(): { etat: string; avancement: [number, number]; ecartMax: number } | null {
+    const s = this.suiveur;
+    return s && { etat: s.etat, avancement: s.avancement, ecartMax: s.ecartMax };
   }
 
   /** Matrice de vue inutilisée (caméra à l'origine) — exposée pour les étiquettes éventuelles. */

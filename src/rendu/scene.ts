@@ -19,7 +19,6 @@ import { ATMOSPHERES } from '../config/valeurs';
 import type { Monde } from '../monde/monde';
 import { type Vec3, add, length, normalize, scale, sub } from '../physics/vec3';
 import { type Quat, qConj, qRot } from '../physics/quat';
-import type { LieuPose } from '../jeu/lieux';
 import { VueCorps, budget } from './vueCorps';
 import { RELIEF } from '../config/valeurs';
 
@@ -59,13 +58,11 @@ export class VueSysteme {
   private readonly fond: Mesh;
   readonly vaisseau: TransformNode;
   readonly nasse: VueNasse;
-  private readonly balises = new Map<string, Mesh>();
   private derniereIles = 1;
 
   constructor(
     private readonly scene: Scene,
     private readonly monde: Monde,
-    lieux: readonly LieuPose[],
     mobile: boolean,
   ) {
     scene.clearColor = new Color4(0.006, 0.008, 0.018, 1);
@@ -190,9 +187,6 @@ export class VueSysteme {
     this.queue.material = mq;
     this.queue.isPickable = false;
 
-    // --- Balises des lieux (une par corps, fusionnées) ---
-    this.construireBalises(lieux, new Set());
-
     // --- Fond d'étoiles (points sur une grande sphère, suit la caméra) ---
     this.fond = this.creerFond();
 
@@ -200,82 +194,6 @@ export class VueSysteme {
     this.vaisseau = new TransformNode('vaisseau', scene);
     this.vaisseau.rotationQuaternion = Quaternion.Identity();
     this.nasse = new VueNasse(scene, this.vaisseau);
-  }
-
-  /** Reconstruit les balises (une couleur pour les lieux déjà visités). */
-  construireBalises(lieux: readonly LieuPose[], visites: ReadonlySet<string>): void {
-    for (const b of this.balises.values()) b.dispose();
-    this.balises.clear();
-    const parCorps = new Map<string, LieuPose[]>();
-    for (const l of lieux) {
-      if (l.observe) continue;
-      const tab = parCorps.get(l.corps) ?? [];
-      tab.push(l);
-      parCorps.set(l.corps, tab);
-    }
-    for (const [corps, tab] of parCorps) {
-      const vue = this.corps.get(corps);
-      if (!vue) continue;
-      const pos: number[] = [];
-      const col: number[] = [];
-      const idx: number[] = [];
-      for (const l of tab) {
-        const n = normalize(l.p);
-        // Repère tangent pour une petite flèche verticale (pilier à 4 faces).
-        const t1 = normalize(
-          Math.abs(n.y) < 0.9 ? { x: -n.z, y: 0, z: n.x } : { x: 1, y: 0, z: 0 },
-        );
-        const t2 = {
-          x: n.y * t1.z - n.z * t1.y,
-          y: n.z * t1.x - n.x * t1.z,
-          z: n.x * t1.y - n.y * t1.x,
-        };
-        // Losange lumineux flottant au-dessus du lieu (jamais autour de l'œil du joueur).
-        const h = l.critique ? 14 : 10;
-        const w = l.critique ? 0.9 : 0.6;
-        const base = pos.length / 3;
-        const c = visites.has(l.id)
-          ? [0.55, 0.85, 1, 1]
-          : l.critique
-            ? [1, 0.78, 0.35, 1]
-            : [0.95, 0.9, 0.75, 1];
-        const centre = add(l.p, scale(n, h));
-        const pts = [
-          add(centre, scale(t1, w)),
-          add(centre, scale(t2, w)),
-          add(centre, scale(t1, -w)),
-          add(centre, scale(t2, -w)),
-          add(centre, scale(n, w * 1.6)),
-          add(centre, scale(n, -w * 1.6)),
-        ];
-        for (const p of pts) {
-          pos.push(p.x, p.y, p.z);
-          col.push(...c);
-        }
-        for (let k = 0; k < 4; k++) {
-          const a = base + k;
-          const b = base + ((k + 1) % 4);
-          idx.push(a, b, base + 4, b, a, base + 5);
-        }
-      }
-      const mesh = new Mesh(`balises-${corps}`, this.scene);
-      const vd = new VertexData();
-      vd.positions = pos;
-      vd.colors = col;
-      vd.indices = idx;
-      const nor: number[] = [];
-      VertexData.ComputeNormals(pos, idx, nor);
-      vd.normals = nor;
-      vd.applyToMesh(mesh);
-      const m = new StandardMaterial(`mat-balises-${corps}`, this.scene);
-      m.disableLighting = true;
-      m.emissiveColor = Color3.White();
-      m.backFaceCulling = false;
-      mesh.material = m;
-      mesh.parent = vue.racine;
-      mesh.isPickable = false;
-      this.balises.set(corps, mesh);
-    }
   }
 
   private creerFond(): Mesh {

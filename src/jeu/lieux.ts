@@ -76,6 +76,9 @@ export function poserLieux(u: Universe, monde: Monde): LieuPose[] {
 export function sitesDuVillage(monde: Monde): Map<string, Vec3> {
   const v = monde.formes.village;
   const out = new Map<string, Vec3>();
+  // Sites creusés ou dressés dans le relief (EVO-06 S5) : fond du Puits, butte, pied de falaise.
+  for (const f of monde.formes.tous())
+    for (const [lieu, p] of f.creusements?.sites ?? []) out.set(lieu, p);
   if (!v) return out;
   for (const s of v.plan.sites) {
     let p: Vec3;
