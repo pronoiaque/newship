@@ -72,6 +72,12 @@ export class Periscope {
       { radius: OCULAIRE.rayon + 0.013, tessellation: 40 },
       scene,
     );
+    // Le disque de Babylon met v = 0 en haut ; l'image rendue, en bas. L'avant doit être en haut.
+    const uv = verre.getVerticesData('uv')!;
+    verre.setVerticesData(
+      'uv',
+      Float32Array.from(uv, (x, i) => (i % 2 ? 1 - x : x)),
+    );
     const m = new PBRMaterial('mat-periscope', scene);
     m.unlit = true;
     m.albedoTexture = this.rtt;
