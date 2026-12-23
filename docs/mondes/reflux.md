@@ -1,0 +1,108 @@
+# Reflux, l'éboulement qui remonte (EVO-10)
+
+> Planète, R = 400 m, g = 9 m/s², à 28 000 m de la Veilleuse. 17 lieux, 5 critiques (re1, re2, re3,
+> re4, re6). Avec sa lune **Remous**, 9 lieux.
+
+**Aujourd'hui dans le code** : relief `plateaux` de −9 à +8 m. `pontReflux(t)` donne la fenêtre de
+15:00 à 19:00, mais **aucun pont n'existe** et rien ne remonte. Tout ce qui suit est proposé.
+
+## En deux secondes
+
+Une planète pâle en terrasses, d'où **des pierres montent en silence** pour s'emboîter dans des tours à
+moitié faites. La poussière converge vers les impacts au lieu de s'en éloigner.
+
+## Le mécanisme : notre futur est son passé
+
+Une ruine s'est écroulée une fois. Reflux rejoue l'écroulement **à l'envers**. Chaque pierre a donc une
+trajectoire exacte, calculée comme une vraie chute, puis lue de la fin vers le début.
+
+Une chute de 25 m dure 2,4 s et finit à 21 m/s. Lue à l'envers, la pierre **bondit** du sol à 21 m/s et
+se pose doucement en haut. Cela donne deux familles, avec deux usages :
+
+| Famille | Trajectoire | Pour le joueur |
+|---|---|---|
+| **Éclats** (moins de 3 m) | chute libre inversée | danger au départ. Une ombre se resserre et la poussière reflue 4 s avant |
+| **Dalles** (4 à 8 m) | descendues autrefois au bout de fils, donc remontées à 1,2 m/s | **des ascenseurs**, à heure fixe |
+
+### Minute par minute
+
+| Horloge | Ce qui se passe | Ce que cela ouvre ou ferme |
+|---|---|---|
+| 0:00 → 5:00 | Champ de débris : une volée d'éclats toutes les 40 s | on apprend à lire les départs (re1) |
+| 5:00 → 15:00 | les piles du Pont se relèvent, puis le tablier, du bord vers le centre | impossible de traverser ; des dalles mènent aux balcons |
+| **15:00 → 19:00** | **le Pont est entier** (re2) | l'Archive inversée (re3) est accessible à pied |
+| 19:00 → 20:00 | des échafaudages apparaissent, le tablier se démonte proprement, les blocs repartent vers la carrière | c'est la construction du pont, vue à l'envers |
+| **20:00 → 21:59** | **le sol se met à rougeoyer, sans cause visible** | la supernova est déjà arrivée ici : dans son passé |
+| 21:59 | la Cité est entière (re4), intacte, brûlante | personne n'y est jamais entré à temps |
+
+Le rougeoiement est la vraie révélation du monde. Tout le système attend la catastrophe ; Reflux, lui,
+**s'en souvient déjà**. Il part de l'hémisphère que la supernova frappera et gagne le reste.
+
+## Surface, volumes, fluides
+
+- **Terrasses** de 6 à 14 m, à bord net, couvertes d'empreintes en creux : la place des pierres parties.
+- **Gorge du Pont** : 60 m de large, 45 m de profondeur. Le tablier compte 48 dalles.
+- **Cascade montante** : une nappe d'eau de 20 m de haut qui remplit son propre bassin supérieur.
+- **Matières** : craie blanche, joints gris-bleu, poussière qui rampe vers les impacts. Le rougeoiement
+  passe du brun à l'orangé, dans les creux d'abord.
+
+L'éclairement est faible, de 0,15 à 0,39 fois celui d'Osier. La pénombre fait partie du monde, et le
+rougeoiement final y devient la source principale.
+
+## Lieux
+
+| Lieu | Forme 3D | Accès | Secret porté |
+|---|---|---|---|
+| ★ **re1**, Champ de débris montants | cirque de 120 m criblé d'empreintes | atterrissage au bord | l'heure du Pont, gravée sur une dalle qui passe |
+| ★ **re6**, Horloge à rebours | cadran couché de 30 m, dont le sable remonte dans une vasque | 265 m depuis re1 | le temps restant, à la seconde |
+| ★ **re4**, Cité qui se relève | 24 tours de craie, de 12 à 40 m, à des stades différents | rues libres, étages par les dalles | elle n'est entière qu'à la dernière seconde |
+| ★ **re2**, Pont à rebours | arche de 60 m à deux piles | 161 m depuis re4 | il mène à l'Archive |
+| ★ **re3**, Archive inversée | rotonde creusée, rayonnages au plafond | 293 m au-delà du Pont | l'accord à rebours, et le rôle du témoin |
+| **re15**, Pilier du temps | monolithe noir de 22 m, seul objet qui s'érode vers l'avant | plaine sud | il pointe vers Remous |
+
+Les **Ruines du début** (re14) sont à 887 m du Pont dont elles sont censées être le reste. Elles doivent
+passer juste dessous.
+
+**Remous** reprend l'idée en petit : chaque zone rejoue ses 30 secondes. Un même rocher tombe 44 fois par
+boucle.
+
+## Air, lumière, dangers
+
+- **Son** : chaque choc est enveloppé à l'envers, il enfle puis se coupe net. Aucun autre monde n'a ce
+  son.
+- **Danger** : les éclats au départ, la chute depuis une dalle, la chaleur du sol après 20:00.
+- Le joueur, lui, vit à l'endroit. Ses propres traces (re5) sont **déjà là** et s'effacent sous ses pas.
+
+## Génération
+
+- Pièces : `src/monde/mobiles.ts` (B6), environ 600 `sdBoite`, chacune avec `t_pose`, `t_départ`, pose de
+  repos et pose de départ. La trajectoire est une formule fermée : aucune simulation.
+- Ordre d'assemblage : une pierre ne se pose que si ses appuis sont posés. L'ordre est trié à la
+  construction, une fois.
+- Terrain : style `plateaux` durci dans `src/monde/mondes/reflux.ts` ; empreintes par soustraction dans
+  la hauteur.
+- Rougeoiement : front de B1 sans déplacement, qui ne pilote que l'émission.
+- `vitesseSol` sert ici pour la première fois : le joueur est entraîné par sa dalle.
+
+**Limite actuelle** : `composites.ts` indexe des primitives fixes. L'index par tranches de 30 s est
+indispensable : sans lui, chaque pas testerait 600 pièces.
+
+## Budget
+
+600 000 triangles et 110 draw calls en Haut, 260 000 et 85 en Moyen. Les pièces : 12 gabarits, donc
+12 draw calls et autant pour les ombres. CPU : 3,5 ms, le plus haut du lot, à cause des collisions
+mobiles.
+
+## Tests automatiques
+
+- À 15:00, 17:00 et 18:59, le tablier n'a aucun trou de plus de 30 cm ; à 14:30, il en a un.
+- Aucune pièce n'en traverse une autre une fois posée ; aucune ne se pose sans appui.
+- Position continue de chaque pièce : pas de saut supérieur à 40 cm par image.
+- Un joueur debout sur une dalle monte avec elle sans décoller ni s'enfoncer de plus de 5 cm.
+- Rejeu re4 → re2 → re3 en partant à 15:00.
+
+## Acceptation visuelle
+
+- Une vidéo de 10 s passée à l'envers doit paraître **normale** : c'est le vrai test du monde.
+- Le départ d'un éclat s'anticipe à l'œil, sans repère d'interface.
+- À 21:30, on comprend que la lumière ne vient pas de l'étoile.

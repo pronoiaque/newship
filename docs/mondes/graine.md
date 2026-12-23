@@ -1,0 +1,90 @@
+# La Graine, la boucle tissée en direct (EVO-14)
+
+> Anomalie, R = 60 m, g = 6 m/s², sur une orbite très allongée. 6 lieux, 2 critiques (gr1, gr2).
+
+**Aujourd'hui dans le code** : une coque de 55 m percée d'un trou entre 19:00 et 21:30, un petit cœur et
+une dalle. L'intérieur subit 25 m/s² près du centre. Tout ce qui suit est proposé.
+
+## En deux secondes
+
+Une **pelote de fils ivoire sur un noyau noir**, qui se desserre à mesure qu'elle approche de l'étoile.
+On voit battre une lueur violette entre les brins.
+
+## Le mécanisme : la chaleur desserre, la Graine referme
+
+La Graine passe au plus près de la Veilleuse à 5 858 m et file alors à 76 m/s. Voici la lumière qu'elle
+reçoit, en multiples de celle d'Osier au réveil :
+
+| Horloge | Éclairement | Cocon |
+|---|---|---|
+| avant 19:00 | moins de 4,6 | 60 anneaux de fil serrés, coque lisse |
+| **19:00** | 4,6 | les brins se détendent, un passage de 8 m s'ouvre au Seuil |
+| 20:15 | 6,9 | cocon gonflé, fentes partout, le Métier se voit du dehors |
+| **21:30** | 6,0 | **la Graine se referme elle-même**, d'un geste, brin par brin |
+| 21:59 | (non calculé) | elle replie la boucle |
+
+À 21:30, elle reçoit encore plus de lumière qu'à l'ouverture. La chaleur explique donc l'ouverture, mais
+pas la fermeture. C'est une bonne nouvelle pour le récit : **la fermeture est un acte**, le seul du
+système qui ne soit pas mécanique.
+
+## L'intérieur : honnête
+
+L'intérieur est exactement aussi grand que l'extérieur le laisse croire : une centaine de mètres. Pas de brume, pas de porte qui mène
+ailleurs, pas d'espace replié. C'est ce qui l'éloigne des lieux finaux déjà vus dans d'autres jeux.
+
+Au centre se trouve **le Métier**. Il tisse, en direct, **la boucle en cours** : un fil par astre, dont la
+position vient de `Rails`. Le joueur reconnaît Osier, voit Maille passer, retrouve le fil tendu de
+Dévidoir à Rouet et le trou laissé par Cendre depuis 15:00. **Tout ce qu'il a appris est là, sous sa
+main**, et chaque pan de tissu correspond à une minute vécue.
+
+- Pesanteur : 2 m/s², tournée vers la paroi. On marche sur la face interne du cocon, tout autour du
+  Métier.
+- Le tissu avance de 1 cm par seconde : 13,2 m pour la boucle entière.
+- Son propre trajet y figure, en fil vert : le témoin est dans l'étoffe.
+
+## Lieux
+
+| Lieu | Forme 3D | Accès | Secret porté |
+|---|---|---|---|
+| ★ **gr1**, le Seuil | iris de 60 anneaux de fil | de 19:00 à 21:30, en jouant les trois accords | elle s'ouvre au témoin |
+| ★ **gr2**, le Métier | cadre circulaire de 40 m, 30 fils, un peigne | trois passerelles de fil | semer ou dénouer |
+| **gr3**, Chambre des témoins | alcôve tapissée de motifs, un par boucle | paroi interne | les boucles passées |
+| **gr4**, le Fil d'au-delà | un fil unique qui traverse la coque et s'en va | derrière le Métier | vers une autre Graine |
+| **gr5**, Cocon intérieur | brins épais, chacun parcouru d'une lueur lente | en marchant sur la paroi | les Tisserands endormis |
+
+## Air, lumière, dangers
+
+- **Son** : les trois accords, joués par le Métier lui-même, au rythme des passages d'astres.
+- **Lumière** : le violet des fils, et les rais de l'étoile qui tournent par les fentes.
+- **Danger** : aucun à l'intérieur. Approcher, en revanche, est le plus dur du jeu : une cible à 76 m/s,
+  près d'une étoile gonflée.
+
+## Génération
+
+- Cocon : 60 tores inclinés de façon déterministe (`sdTore`), dont le rayon et l'écart suivent
+  l'éclairement calculé. Rendu en tubes instanciés, déformés dans le shader.
+- Métier : lignes tirées de `Rails.position`, projetées sur le cadre ; un tampon de 1 320 points par
+  astre, calculé une fois. La révélation suit l'horloge dans le shader.
+- Trajet du joueur : une position enregistrée par seconde.
+- `graviteLocale` remplace la loi en 1/r² à l'intérieur.
+
+**Limite actuelle** : `version()` bascule la coque d'« ouvert » à « fermé » en une image. Les anneaux
+instanciés suppriment ce saut et le remaillage de 0,8 s qui l'accompagne.
+
+## Budget
+
+350 000 triangles et 60 draw calls en Haut, 180 000 et 45 en Moyen. Tubes à six côtés, quatre de loin.
+CPU : 2 ms.
+
+## Tests automatiques
+
+- Aucun passage de plus de 1 m avant 19:00 ni après 21:30 ; un passage d'au moins 6 m entre les deux.
+- Sur le Métier, la position de chaque astre coïncide avec `Rails` à toute heure.
+- La pesanteur intérieure ne dépasse pas 2,5 m/s².
+- Rejeu complet : entrée à 19:30, Seuil, Métier, choix, avant 21:30.
+
+## Acceptation visuelle
+
+- On reconnaît le système solaire dans le tissu **sans qu'on le dise**.
+- La fermeture de 21:30 paraît volontaire.
+- Aucun testeur ne cite un autre jeu en découvrant l'intérieur.
