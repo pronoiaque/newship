@@ -62,6 +62,10 @@ export class Joueur {
   dansFluide = false;
   givre = 0;
   gravite: Vec3 = v3();
+  /** Solide ajouté au relief (la Nasse posée) : distance signée, ou Infinity. */
+  obstacle: ((corps: string, p: Vec3) => number) | null = null;
+  /** À l'abri (dans la Nasse) : air respirable partout. */
+  abri = false;
   /** Dernière vitesse d'atterrissage (pour l'interface). */
   dernierAtterrissage = 0;
 
@@ -176,12 +180,17 @@ export class Joueur {
       if (forme.fluide.givrant) this.givre = Math.min(1, this.givre + dt / 60);
     } else this.givre = Math.max(0, this.givre - dt / 30);
     const respirable =
-      !!atm?.respirable && forme !== undefined && forme.sdf(e.p, t) < atm.epaisseurR * forme.rayon;
+      this.abri ||
+      (!!atm?.respirable &&
+        forme !== undefined &&
+        forme.sdf(e.p, t) < atm.epaisseurR * forme.rayon);
     this.o2 = respirable ? Math.min(JOUEUR.o2_s, this.o2 + dt * 30) : Math.max(0, this.o2 - dt);
     if (this.o2 <= 0) this.mort = 'asphyxie';
     if (this.givre >= 1) this.mort = 'givre';
 
     // --- Collide-and-slide (sous-pas : jamais plus d'un demi-rayon par itération) ---
+    const solide = (q: Vec3): number =>
+      Math.min(forme?.sdf(q, t) ?? Infinity, this.obstacle?.(e.corps, q) ?? Infinity);
     const avantSol = this.auSol;
     const vAvant = v;
     const n = Math.max(1, Math.min(24, Math.ceil((length(v) * dt) / (JOUEUR.rayonCapsule * 0.5))));
@@ -196,9 +205,9 @@ export class Joueur {
         // Deux sphères : pieds et tête de la capsule.
         for (const hauteur of [JOUEUR.rayonCapsule, JOUEUR.hauteur - JOUEUR.rayonCapsule]) {
           const centre = add(p, scale(this.haut, hauteur));
-          const d = forme.sdf(centre, t) - JOUEUR.rayonCapsule;
+          const d = solide(centre) - JOUEUR.rayonCapsule;
           if (d >= 0) continue;
-          const nn = gradient((q) => forme.sdf(q, t), centre, 0.05);
+          const nn = gradient(solide, centre, 0.05);
           p = add(p, scale(nn, -d + 1e-4));
           const vn = dot(v, nn);
           if (vn < 0) {
@@ -219,10 +228,10 @@ export class Joueur {
     // --- Sol : détection, collage, pentes ---
     if (forme) {
       const pieds = add(p, scale(this.haut, JOUEUR.rayonCapsule));
-      const d = forme.sdf(pieds, t) - JOUEUR.rayonCapsule;
+      const d = solide(pieds) - JOUEUR.rayonCapsule;
       const montee = dot(v, this.haut);
       if (!contactSol && d < JOUEUR.collage && avantSol && montee < 1) {
-        const nn = gradient((q) => forme.sdf(q, t), pieds, 0.05);
+        const nn = gradient(solide, pieds, 0.05);
         if (dot(nn, this.haut) > Math.cos(JOUEUR.penteGlisse_deg * DEG)) {
           p = sub(p, scale(nn, Math.max(0, d)));
           contactSol = nn;

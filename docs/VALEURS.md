@@ -248,7 +248,8 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `VAISSEAU.altitudeRecapture` | 6 |
 | `VAISSEAU.vitesseMaxAssistance` | 18 |
 | `VAISSEAU.vitesseMinAssistance` | 2 |
-| `VAISSEAU.rayonEmbarquement` | 6 |
+| `VAISSEAU.rayonSiege` | 1.5 |
+| `VAISSEAU.rayonEmbarquement` | 9 |
 
 ## [joueur]
 
