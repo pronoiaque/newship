@@ -2,6 +2,7 @@ import type { Vec3 } from '../../physics/vec3';
 import { cross, length, normalize, scale, sub } from '../../physics/vec3';
 import type { Forme } from './formes';
 import { gradient } from './sdf';
+import { CREUSEMENTS } from '../../config/valeurs';
 
 /** Données de maillage indépendantes du moteur (testables sous Node). */
 export interface Maillage {
@@ -184,7 +185,81 @@ export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: 
     const sb = V * V + ((e + 1) % bord.length);
     idx.push(a, b, sa, b, sb, sa);
   }
-  return { positions, normales, couleurs, indices: new Uint32Array(idx), centre };
+  const m = { positions, normales, couleurs, indices: new Uint32Array(idx), centre };
+  const cr = forme.creusements;
+  const demiAngle = (Math.PI / 4) * 2 ** -k.niveau * 1.5;
+  if (
+    cr &&
+    espacementTuile(forme.rayon, k.niveau, segments) <= CREUSEMENTS.decoupeEspacement_m &&
+    cr.toucheCavite(directionTuile(k), demiAngle)
+  )
+    return decouper(m, (p) => cr.percee(p) - CREUSEMENTS.decoupe_m, V * V);
+  return m;
+}
+
+/**
+ * Découpe une tuile aux bouches des grottes : les triangles sont tranchés le long de la courbe où
+ * `garde` s'annule (négatif : à enlever). Les jupes (sommets à partir de `debutJupes`) qui touchent
+ * une bouche disparaissent.
+ */
+function decouper(m: Maillage, garde: (p: Vec3) => number, debutJupes: number): Maillage {
+  const n = m.positions.length / 3;
+  const g = new Float64Array(n);
+  let touche = false;
+  for (let i = 0; i < n; i++) {
+    g[i] = garde({
+      x: m.positions[i * 3]! + m.centre.x,
+      y: m.positions[i * 3 + 1]! + m.centre.y,
+      z: m.positions[i * 3 + 2]! + m.centre.z,
+    });
+    if (g[i]! < 0) touche = true;
+  }
+  if (!touche) return m;
+  const pos = Array.from(m.positions);
+  const nor = Array.from(m.normales);
+  const col = Array.from(m.couleurs);
+  const idx: number[] = [];
+  const aretes = new Map<number, number>();
+  /** Sommet sur l'arête (a gardé, b enlevé), à l'annulation de `garde`. */
+  const couper = (a: number, b: number): number => {
+    const cle = a * n + b;
+    const deja = aretes.get(cle);
+    if (deja !== undefined) return deja;
+    const ga = Math.min(g[a]!, 50);
+    const t = ga / (ga - g[b]!);
+    const v = pos.length / 3;
+    for (let c = 0; c < 3; c++) {
+      pos.push(pos[a * 3 + c]! + (pos[b * 3 + c]! - pos[a * 3 + c]!) * t);
+      nor.push(nor[a * 3 + c]! + (nor[b * 3 + c]! - nor[a * 3 + c]!) * t);
+    }
+    for (let c = 0; c < 4; c++) col.push(col[a * 4 + c]! + (col[b * 4 + c]! - col[a * 4 + c]!) * t);
+    aretes.set(cle, v);
+    return v;
+  };
+  for (let i = 0; i < m.indices.length; i += 3) {
+    const t = [m.indices[i]!, m.indices[i + 1]!, m.indices[i + 2]!];
+    const dehors = t.filter((v) => g[v]! < 0).length;
+    if (dehors === 0) {
+      idx.push(...t);
+      continue;
+    }
+    if (dehors === 3 || t.some((v) => v >= debutJupes)) continue;
+    const poly: number[] = [];
+    for (let e = 0; e < 3; e++) {
+      const a = t[e]!;
+      const b = t[(e + 1) % 3]!;
+      if (g[a]! >= 0) poly.push(a);
+      if (g[a]! >= 0 !== g[b]! >= 0) poly.push(g[a]! >= 0 ? couper(a, b) : couper(b, a));
+    }
+    for (let e = 1; e + 1 < poly.length; e++) idx.push(poly[0]!, poly[e]!, poly[e + 1]!);
+  }
+  return {
+    positions: new Float32Array(pos),
+    normales: new Float32Array(nor),
+    couleurs: new Float32Array(col),
+    indices: new Uint32Array(idx),
+    centre: m.centre,
+  };
 }
 
 /**

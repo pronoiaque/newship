@@ -22,7 +22,7 @@ const MASQUE_NORMAL = 0x0fffffff;
 
 /** Maillages qui ne projettent pas d'ombre (voiles, lueurs, balises). */
 const SANS_OMBRE = /^(atm-|imp-|balises-|halo|fond-|v-flamme|v-verre|COL_)/;
-const RECOIT_SEULEMENT = /^(veg-|v-int-)/;
+const RECOIT_SEULEMENT = /^(veg-|v-int-|grotte-)/;
 
 /**
  * Lumière du corps proche (EVO-06 S1) : la Veilleuse est une lumière ponctuelle pour tout le

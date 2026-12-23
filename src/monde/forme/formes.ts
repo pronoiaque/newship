@@ -7,6 +7,10 @@ import { Bruit, hachage } from './bruit';
 import { VILLAGE } from '../../config/valeurs';
 import { Village } from '../village/village';
 import { planClaie } from '../village/plan';
+import { Creusements } from './creusements';
+import { couloirs } from '../chemins/degagement';
+import { planOsier } from './reliefOsier';
+import { dirLatLon } from './repereCorps';
 import {
   coque,
   sdBoite,
@@ -53,6 +57,10 @@ export interface Forme {
   exclureVegetation?: (p: Vec3) => boolean;
   /** Structures tisserandes : légère émission géométrique. */
   emission?: RGB;
+  /** Montagnes, canyons et grottes de l'écorce (EVO-06 S5). */
+  creusements?: Creusements | undefined;
+  /** Hauteur du sol avant les creusements (écorces). */
+  hauteurSansCreusements?(d: Vec3, t: number): number;
 }
 
 const hex = (h: string): RGB => [
@@ -71,11 +79,7 @@ const lisse = (x: number): number => {
   return c * c * (3 - 2 * c);
 };
 
-export const dirLatLon = (lat: number, lon: number): Vec3 => {
-  const a = (lat * Math.PI) / 180;
-  const b = (lon * Math.PI) / 180;
-  return { x: Math.cos(a) * Math.cos(b), y: Math.sin(a), z: Math.cos(a) * Math.sin(b) };
-};
+export { dirLatLon };
 
 type Style =
   | 'collines'
@@ -142,6 +146,8 @@ export class Ecorce implements Forme {
   modeleur?: (d: Vec3, h: number) => number;
   /** Facteur de Lipschitz du champ (pente maximale du relief). */
   facteur = 0.85;
+  /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
+  creusements?: Creusements;
 
   constructor(
     readonly id: string,
@@ -237,6 +243,12 @@ export class Ecorce implements Forme {
   }
 
   hauteur(d: Vec3, t: number): number {
+    const h = this.hauteurSansCreusements(d, t);
+    return this.creusements ? this.creusements.hauteur(d, h) : h;
+  }
+
+  /** Relief modelé (combe), avant les montagnes, les canyons et les grottes. */
+  hauteurSansCreusements(d: Vec3, t: number): number {
     const h = this.hauteurAvantModelage(d, t);
     return this.modeleur ? this.modeleur(d, h) : h;
   }
@@ -258,9 +270,10 @@ export class Ecorce implements Forme {
   sdf(p: Vec3, t: number): number {
     const r = length(p);
     const d = r > 1e-6 ? scale(p, 1 / r) : v3(0, 1, 0);
-    const h = this.hauteur(d, t);
+    const h = this.hauteurSansCreusements(d, t);
     const k = this.facteur;
-    const s = (r - (this.rayon + h)) * k;
+    let s = (r - (this.rayon + h)) * k;
+    if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
     return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
   }
 
@@ -276,6 +289,7 @@ export class Ecorce implements Forme {
     if (this.p.style === 'lisiere') c = mix(c, c2, lisse((d.x + 0.2) / 0.4) * 0.5);
     const grain = this.bruit.n3(p.x * 0.08, p.y * 0.08, p.z * 0.08) * 0.08;
     c = mix(c, [c[0] * 0.55, c[1] * 0.5, c[2] * 0.5], sat(pente * 2.2));
+    if (this.creusements) c = this.creusements.teinte(p, pente, c);
     void t;
     return [sat(c[0] + grain), sat(c[1] + grain), sat(c[2] + grain)];
   }
@@ -343,8 +357,10 @@ export class Formes {
     private readonly rails: Rails,
     private readonly ev: Evenements,
     lieuxParCorps: ReadonlyMap<string, Vec3[]>,
+    /** Direction des lieux par identifiant (creusements ancrés aux lieux). */
+    lieux: ReadonlyMap<string, Vec3> = new Map(),
   ) {
-    for (const d of defs) this.m.set(d.id, this.fabriquer(d, lieuxParCorps.get(d.id) ?? []));
+    for (const d of defs) this.m.set(d.id, this.fabriquer(d, lieuxParCorps.get(d.id) ?? [], lieux));
   }
 
   get(id: string): Forme | undefined {
@@ -390,7 +406,7 @@ export class Formes {
     return meilleur.p;
   }
 
-  private fabriquer(d: BodyDef, spots: Vec3[]): Forme {
+  private fabriquer(d: BodyDef, spots: Vec3[], lieux: ReadonlyMap<string, Vec3>): Forme {
     const R = d.rayon;
     const ev = this.ev;
     switch (d.id) {
@@ -655,6 +671,16 @@ export class Formes {
           e.exclureVegetation = (p) => v.sansVegetation(p);
           e.ajouter((p) => v.composite.sdf(p), Math.max(e.rayonEnglobant, v.composite.rayonMax));
           this.village = v;
+          // Montagne, canyon et grottes (S5) : posés sur le relief déjà modelé.
+          const c = new Creusements(
+            R,
+            (dir) => e.hauteurSansCreusements(dir, 0),
+            (ctx) => planOsier(ctx, plan, lieux),
+          );
+          e.creusements = c;
+          const itineraires = couloirs('osier');
+          e.exclureVegetation = (p) => v.sansVegetation(p) || c.sansVegetation(p) || itineraires(p);
+          e.ajouter((p) => v.composite.sdf(p), R + c.altitudeMax);
         }
         if (d.id === 'bobine') {
           // Fils enroulés autour du noyau : matière (rendu + contact) et gravité filaire.

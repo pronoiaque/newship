@@ -4,6 +4,7 @@
  */
 import type { Monde } from '../monde';
 import { type CleTuile, type Maillage, construireTuile } from './maillage';
+import { mailleCavite } from './mailleCavite';
 import type { Vec3 } from '../../physics/vec3';
 
 export interface DemandeTuile {
@@ -11,6 +12,14 @@ export interface DemandeTuile {
   corps: string;
   cle: CleTuile;
   segments: number;
+  t: number;
+}
+
+/** Demande du maillage d'une grotte (EVO-06 S5) : indice dans `forme.creusements.cavites`. */
+export interface DemandeCavite {
+  id: number;
+  corps: string;
+  cavite: number;
   t: number;
 }
 
@@ -40,6 +49,13 @@ export function fabriquerTuile(monde: Monde, d: DemandeTuile): TuileFabriquee {
   const forme = monde.formes.get(d.corps);
   if (!forme) throw new Error(`Corps inconnu : ${d.corps}`);
   const m = construireTuile(forme, d.cle, d.segments, d.t);
+  return { ...m, id: d.id, solLocal: attributSol(m.positions, m.centre, forme.rayon) };
+}
+
+export function fabriquerCavite(monde: Monde, d: DemandeCavite): TuileFabriquee {
+  const forme = monde.formes.get(d.corps);
+  if (!forme) throw new Error(`Corps inconnu : ${d.corps}`);
+  const m = mailleCavite(forme, d.cavite, d.t);
   return { ...m, id: d.id, solLocal: attributSol(m.positions, m.centre, forme.rayon) };
 }
 

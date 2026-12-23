@@ -2,7 +2,7 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : EVO-06 « monde vivant » — S6, diégèse et objets (2026-12-23)
+## Jalon courant : EVO-06 « monde vivant » — S5, S6, diégèse et objets (2026-12-24)
 
 - **La Nasse se pilote pour de bon** (S6) : décollage et atterrissage réparés ; vue de poursuite (C) ;
   mode intérieur automatique quand on monte à pied ; mains, périscope, maquette du système ; on peut
@@ -12,6 +12,13 @@
   `?debug`, et les sous-titres en option.
 - **Objets en masse** (`docs/OBJETS.md`) : 84 à Claie, 74 recettes sur les 29 autres corps. Les
   objets ne projettent pas d'ombre et n'arrêtent pas le vaisseau.
+- **Relief d'Osier** (S5) : 3 grottes (le Chas, l'Ourdissoir, le Puits aux échos), 1 canyon (la
+  Lézarde, 310 m), 1 montagne (l'Écheveau, +78 m), 1 rivière. Le terrain de Claie est inchangé.
+- **Secrets ancrés** (S5) : 254 supports à lire avec F, à la place des losanges flottants.
+- **Itinéraires d'Osier** (S5) : 14, tous parcourus à pied par les tests (`content/itineraires.json`).
+  À relancer si le relief ou le village change : `npx tsx tools/itineraires/generer.ts` (environ 5 min).
+- Reste de S5 : épingles du joueur sans touche ni affichage ; nacelle de la Hune sans animation ;
+  « ? » encore visibles au bracelet pour les lieux inconnus (contraire à Q-ART-08).
 - **Mondes suivants conçus** : EVO-07 à EVO-16, `docs/PLAN-EVO-07-MONDES.md`. Feu vert requis.
 - Mesuré sur actob seulement (Intel HD 520) ; ni GTX 960 ni S25 Ultra.
 
