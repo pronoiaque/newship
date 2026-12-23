@@ -194,7 +194,7 @@ export class Modele<M extends string = string> {
         const y = s(Math.sin(a)) * demi.y;
         return add(c, add(add(scale(axes[0], x), scale(axes[1], y)), scale(axes[2], z)));
       },
-      { boucleV: true, envers: true, uv: (u, v) => [v * 2, u] },
+      { boucleV: true, uv: (u, v) => [v * 2, u] },
     );
   }
 }

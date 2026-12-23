@@ -50,6 +50,7 @@ import { PreReglages } from '../config/preReglages';
 import { LumiereProche } from '../rendu/lumiere';
 import { PostTraitement } from '../rendu/post';
 import { VegetationProche } from '../rendu/vegetation';
+import { DecorAstres } from '../rendu/decor';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
 import { VueCorps } from '../rendu/vueCorps';
 import { Ciel, couleurVeilleuse } from '../rendu/ciel';
@@ -93,6 +94,7 @@ export class Jeu {
   private readonly cockpit: Cockpit;
   private readonly lumiereProche: LumiereProche;
   private readonly vegetation: VegetationProche;
+  readonly decor: DecorAstres;
   private readonly post: PostTraitement;
   private readonly ciel: Ciel;
   readonly ui: Interface;
@@ -165,6 +167,7 @@ export class Jeu {
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);
+    this.decor = new DecorAstres(scene, this.monde, preReglages, this.lieux);
     this.ciel = new Ciel(scene, this.vue.ambiant);
     this.cockpit = new Cockpit(scene, this.vue.nasse.tableau);
     this.ui = new Interface(uiRacine);
@@ -249,11 +252,12 @@ export class Jeu {
       );
   }
 
-  /** Le joueur se heurte à la Nasse posée, et y respire. */
+  /** Le joueur se heurte à la Nasse posée et aux gros objets du décor. */
   private equiper(j: Joueur): void {
     j.obstacle = (corps, p) => {
       const v = this.vaisseau;
-      return v.vol === 'POSE' && v.etat.corps === corps ? sdNasse(v.versBord(p)) : Infinity;
+      const nasse = v.vol === 'POSE' && v.etat.corps === corps ? sdNasse(v.versBord(p)) : Infinity;
+      return Math.min(nasse, this.decor?.sdf(corps, p) ?? Infinity);
     };
   }
 
@@ -704,6 +708,7 @@ export class Jeu {
       [this.vue.vaisseau],
     );
     this.post.etalonner(proche);
+    this.decor.mettreAJour(proche ? (this.vue.corps.get(proche) ?? null) : null, t);
     this.vegetation.mettreAJour(
       proche ? (this.vue.corps.get(proche) ?? null) : null,
       t,

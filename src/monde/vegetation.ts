@@ -45,8 +45,8 @@ export function hacher(...n: number[]): number {
 }
 
 /** Nombre de cellules par côté de face pour une écorce de rayon `rayon`. */
-export function cellulesParFace(rayon: number): number {
-  return Math.max(1, Math.round(((Math.PI / 2) * rayon) / VEGETATION.cellule_m));
+export function cellulesParFace(rayon: number, cote: number = VEGETATION.cellule_m): number {
+  return Math.max(1, Math.round(((Math.PI / 2) * rayon) / cote));
 }
 
 /** Coordonnées (u, v) ∈ [-1, 1] d'une direction projetée sur le plan d'une face (inverse affinée). */
@@ -66,7 +66,11 @@ function uvSurFace(dir: Vec3, face: number): { u: number; v: number } {
 }
 
 /** Cellule contenant une direction (repère du corps). */
-export function celluleDe(dir: Vec3, rayon: number): CleCellule {
+export function celluleDe(
+  dir: Vec3,
+  rayon: number,
+  cote: number = VEGETATION.cellule_m,
+): CleCellule {
   let face = 0;
   let meilleur = -Infinity;
   for (let f = 0; f < 6; f++) {
@@ -77,14 +81,18 @@ export function celluleDe(dir: Vec3, rayon: number): CleCellule {
     }
   }
   const { u, v } = uvSurFace(dir, face);
-  const n = cellulesParFace(rayon);
+  const n = cellulesParFace(rayon, cote);
   const indice = (x: number) => Math.min(n - 1, Math.max(0, Math.floor(((x + 1) / 2) * n)));
   return { face, i: indice(u), j: indice(v) };
 }
 
 /** Centre (direction) d'une cellule. */
-export function centreCellule(c: CleCellule, rayon: number): Vec3 {
-  const n = cellulesParFace(rayon);
+export function centreCellule(
+  c: CleCellule,
+  rayon: number,
+  cote: number = VEGETATION.cellule_m,
+): Vec3 {
+  const n = cellulesParFace(rayon, cote);
   return directionCube(c.face, -1 + (2 * (c.i + 0.5)) / n, -1 + (2 * (c.j + 0.5)) / n);
 }
 
@@ -148,18 +156,20 @@ export function plantesCellule(
 }
 
 /** Cellules dont le centre est à moins de `rayonVue` (m, sur la surface) de la direction `dir`. */
-export function cellulesAutour(dir: Vec3, rayon: number, rayonVue: number): CleCellule[] {
-  const n = cellulesParFace(rayon);
-  const cosMax = Math.cos((rayonVue + VEGETATION.cellule_m) / rayon);
+export function cellulesAutour(
+  dir: Vec3,
+  rayon: number,
+  rayonVue: number,
+  cote: number = VEGETATION.cellule_m,
+): CleCellule[] {
+  const n = cellulesParFace(rayon, cote);
+  const cosMax = Math.cos((rayonVue + cote) / rayon);
   // Marge : la projection étire les cellules jusqu'à ~1,4× près des arêtes du cube.
-  const etendue = Math.ceil((1.5 * rayonVue) / VEGETATION.cellule_m) + 1;
+  const etendue = Math.ceil((1.5 * rayonVue) / cote) + 1;
   const sortie: CleCellule[] = [];
   for (let f = 0; f < 6; f++) {
     // Une face s'étend à 54,7° de sa normale : au-delà (plus l'angle de vue), elle est hors du disque.
-    if (
-      dot(dir, FACES[f]![0]) <
-      Math.cos(Math.min(Math.PI, 0.9553 + (rayonVue + VEGETATION.cellule_m) / rayon))
-    )
+    if (dot(dir, FACES[f]![0]) < Math.cos(Math.min(Math.PI, 0.9553 + (rayonVue + cote) / rayon)))
       continue;
     const { u, v } = uvSurFace(dir, f);
     const ci = Math.min(n - 1, Math.max(0, Math.floor(((u + 1) / 2) * n)));
@@ -167,7 +177,7 @@ export function cellulesAutour(dir: Vec3, rayon: number, rayonVue: number): CleC
     for (let j = Math.max(0, cj - etendue); j <= Math.min(n - 1, cj + etendue); j++) {
       for (let i = Math.max(0, ci - etendue); i <= Math.min(n - 1, ci + etendue); i++) {
         const c = { face: f, i, j };
-        if (dot(centreCellule(c, rayon), dir) >= cosMax) sortie.push(c);
+        if (dot(centreCellule(c, rayon, cote), dir) >= cosMax) sortie.push(c);
       }
     }
   }

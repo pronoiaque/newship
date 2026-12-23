@@ -440,6 +440,23 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `VEGETATION.budgetMs` | 2.5 |
 | `VEGETATION.vent` | 0.12 |
 
+## [decor]
+
+| Clé | Valeur |
+|---|---|
+| `DECOR.variantes` | 2 |
+| `DECOR.cellule_m` | 20 |
+| `DECOR.parCellule` | 4 |
+| `DECOR.parVolume` | 160 |
+| `DECOR.rayonVue_m` | 150 |
+| `DECOR.porteePetits` | 0.5 |
+| `DECOR.petit_m` | 1 |
+| `DECOR.penteMin` | 0.85 |
+| `DECOR.enterre` | 0.3 |
+| `DECOR.lieu_m` | 9 |
+| `DECOR.claie_m` | 20 |
+| `DECOR.budgetMs` | 2 |
+
 ## [etalonnage]
 
 | Clé | Valeur |

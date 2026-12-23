@@ -361,8 +361,36 @@ export const VEGETATION = {
   altitudeRoseaux: -1,
   /** Temps de placement accordé par image (ms) : les cellules se remplissent sur plusieurs images. */
   budgetMs: 2.5,
+  /** Astres où pousse l'herbe ; ailleurs, givre, cristal ou cendre : aucune plante. */
+  corps: ['osier', 'pelote'] as readonly string[],
   /** Amplitude du vent (m au sommet d'une plante de 1 m). */
   vent: 0.12,
+} as const;
+
+// [decor] — objets des autres astres, posés par cellules déterministes.
+export const DECOR = {
+  /** Tirages différents de chaque recette. */
+  variantes: 2,
+  /** Côté d'une cellule de placement (m). */
+  cellule_m: 20,
+  /** Objets par cellule à densité 1, avant la variation locale. */
+  parCellule: 4,
+  /** Objets d'une structure sans relief radial (station, épave), à densité 1. */
+  parVolume: 160,
+  /** Rayon de vue à densité 1 (m) ; réduit avec la densité. */
+  rayonVue_m: 150,
+  /** Portée des petits objets (moins de `petit_m` de haut), en part du rayon de vue. */
+  porteePetits: 0.5,
+  petit_m: 1,
+  /** Sol trop pentu (cosinus de la pente) : rien. */
+  penteMin: 0.85,
+  /** Enfoncement toléré sur un sol bosselé, en part du rayon de l'objet. */
+  enterre: 0.3,
+  /** Dégagement autour des lieux à visiter (m). */
+  lieu_m: 9,
+  /** Dégagement autour de la combe de Claie (m). */
+  claie_m: 20,
+  budgetMs: 2,
 } as const;
 
 export const SOL = {
