@@ -249,8 +249,47 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `VAISSEAU.vitesseMaxAssistance` | 18 |
 | `VAISSEAU.vitesseMinAssistance` | 2 |
 | `VAISSEAU.rayonSiege` | 1.5 |
-| `VAISSEAU.rayonEmbarquement` | 9 |
 | `VAISSEAU.ouverture_s` | 1.6 | Durée d'ouverture de la porte et de la passerelle |
+
+## [nasse]
+
+| Clé | Valeur |
+|---|---|
+| `NASSE_VUE.bascule_s` | 1.4 |
+| `NASSE_VUE.recul_m` | 15 |
+| `NASSE_VUE.hauteur_m` | 4.4 |
+| `NASSE_VUE.plongee_rad` | 0.12 |
+| `NASSE_VUE.retard_s` | 0.22 |
+| `NASSE_VUE.pulsation` | 4 |
+| `NASSE_VUE.gain_recul` | 1.4 |
+| `NASSE_VUE.marge_sol_m` | 1.2 |
+| `NASSE_VUE.redescente_ms` | 5 |
+| `NASSE_VUE.raccord_s` | 0.7 |
+| `BORD.entree_m` | 0.3 |
+| `BORD.sortie_m` | 0.15 |
+| `BORD.pesanteur` | 9 |
+| `BORD.marche` | 2.6 |
+| `BORD.course` | 4 |
+| `BORD.saut` | 2.2 |
+| `BORD.rotation_max` | 0.15 |
+| `BORD.fondu_s` | 0.8 |
+| `BORD.lanterne` | 6 |
+| `BORD.coupure_hz` | 420 |
+| `BORD.dehors_volume` | 0.4 |
+| `PERISCOPE.taille_px` | 256 |
+| `PERISCOPE.cadence_hz` | 15 |
+| `PERISCOPE.altitude_m` | 150 |
+| `PERISCOPE.altitude_repli_m` | 180 |
+| `PERISCOPE.deploiement_s` | 0.9 |
+| `PERISCOPE.champ_deg` | 62 |
+| `PERISCOPE.portee_m` | 700 |
+| `MAQUETTE.cadence_hz` | 10 |
+| `MAQUETTE.rayon_m` | 0.22 |
+| `MAQUETTE.exposant` | 0.62 |
+| `MAQUETTE.portee_m` | 47000 |
+| `NASSE_LOIN.distance_m` | 46 |
+| `NASSE_LOIN.retour_m` | 42 |
+| `NASSE_LOIN.detail` | 0.32 |
 
 ## [joueur]
 
@@ -601,6 +640,32 @@ Claie, la vie (EVO-06 S3) : props, lanternes, faune légère, brises porteuses, 
 | `VILLAGE.brises.vitesse_ms` | 1.6 | vitesse de montée du pollen |
 | `VILLAGE.ambianceVolume` | 0.5 | volume général des ambiances |
 | `VILLAGE.ambiancePortee_m` | 35 | portée d'une source d'ambiance |
+
+## [diegese]
+
+Informations portées par des objets (bracelet, carnet, ruban, verrière, étiquettes).
+
+| Clé | Valeur | Rôle |
+|---|---|---|
+| `DIEGESE.o2Bas_s` | 60 | oxygène restant (s) où l'alerte commence |
+| `DIEGESE.o2Critique_s` | 20 | oxygène restant (s) où elle presse |
+| `DIEGESE.essenceBasse` | 0.1 | part du plein sous laquelle le voyant s'allume |
+| `DIEGESE.perlesJauge` | 12 | perles de chaque jauge du bracelet |
+| `DIEGESE.reperesMax` | 14 | repères au plus sur la couronne |
+| `DIEGESE.porteeReperes_m` | 600 | portée des repères de la couronne |
+| `DIEGESE.viseeBoussole_deg` | 12 | écart au cap sous lequel un repère est nommé |
+| `DIEGESE.lueurTextes` | 0.62 | part de lumière propre des textes |
+| `DIEGESE.geste_s` | 0.35 | durée du geste (bras, carnet, carte) |
+| `DIEGESE.coupOeil_s` | 3.5 | bracelet levé pour un message |
+| `DIEGESE.apercu_s` | 7 | carnet qui dépasse de la sacoche |
+| `DIEGESE.encre_s` | 2.2 | durée d'écriture d'une note |
+| `DIEGESE.rubanPolice_px` | 46 | corps du texte du ruban (px sur 1024) |
+| `DIEGESE.rubanLargeur` | 0.94 | largeur du ruban (m par m de distance) |
+| `DIEGESE.inviteLargeur` | 0.46 | largeur de l'invite (m par m de distance) |
+| `DIEGESE.lecture_cps` | 17 | vitesse de lecture (caractères par s) |
+| `DIEGESE.verriereRetrait_m` | 0.2 | retrait des traits sous la vitre |
+| `DIEGESE.viseur_rad` | 0.024 | rayon apparent des traits |
+| `DIEGESE.plaque_rad` | 0.42 | largeur apparente de la plaque de cible |
 
 ## [origin]
 

@@ -1,3 +1,6 @@
+import { BORD } from '../config/valeurs';
+import { SonCabine } from './cabine';
+
 /**
  * Audio procédural (Web Audio, aucun fichier) : drone d'ambiance qui s'assombrit avec la boucle,
  * souffle des réacteurs, Chant de Diapason, babil des personnages (formants aléatoires mais
@@ -10,6 +13,9 @@ export class Audio {
   private drone: { osc: OscillatorNode[]; gain: GainNode; filtre: BiquadFilterNode } | null = null;
   private souffle: { gain: GainNode; filtre: BiquadFilterNode } | null = null;
   private chant: { gain: GainNode } | null = null;
+  /** Tout ce qui sonne dehors (vent, drone, chant, ambiances) : la coque l'étouffe. */
+  private dehors: { entree: GainNode; filtre: BiquadFilterNode } | null = null;
+  private cabine: SonCabine | null = null;
   volume = 0.7;
   voix = false;
 
@@ -23,13 +29,20 @@ export class Audio {
       maitre.gain.value = this.volume;
       maitre.connect(ctx.destination);
       this.maitre = maitre;
+      const entree = ctx.createGain();
+      const mur = ctx.createBiquadFilter();
+      mur.type = 'lowpass';
+      mur.frequency.value = 20000;
+      entree.connect(mur).connect(maitre);
+      this.dehors = { entree, filtre: mur };
+      this.cabine = new SonCabine(ctx, maitre);
       // Drone : trois sinus désaccordés, filtrés.
       const filtre = ctx.createBiquadFilter();
       filtre.type = 'lowpass';
       filtre.frequency.value = 600;
       const gd = ctx.createGain();
       gd.gain.value = 0.05;
-      filtre.connect(gd).connect(maitre);
+      filtre.connect(gd).connect(entree);
       const osc = [55, 82.4, 110.3].map((f) => {
         const o = ctx.createOscillator();
         o.type = 'sine';
@@ -52,13 +65,13 @@ export class Audio {
       fs.Q.value = 0.7;
       const gs = ctx.createGain();
       gs.gain.value = 0;
-      bruit.connect(fs).connect(gs).connect(maitre);
+      bruit.connect(fs).connect(gs).connect(entree);
       bruit.start();
       this.souffle = { gain: gs, filtre: fs };
       // Chant de Diapason : accord de cloches.
       const gc = ctx.createGain();
       gc.gain.value = 0;
-      gc.connect(maitre);
+      gc.connect(entree);
       for (const f of [392, 587.3, 784, 987.8]) {
         const o = ctx.createOscillator();
         o.type = 'triangle';
@@ -75,9 +88,18 @@ export class Audio {
     }
   }
 
-  /** Graphe audio (contexte et bus maître) une fois démarré : pour les ambiances (S3). */
+  /** Graphe audio (contexte et bus des bruits du dehors) une fois démarré : pour les ambiances. */
   get graphe(): { ctx: AudioContext; maitre: GainNode } | null {
-    return this.ctx && this.maitre ? { ctx: this.ctx, maitre: this.maitre } : null;
+    return this.ctx && this.dehors ? { ctx: this.ctx, maitre: this.dehors.entree } : null;
+  }
+
+  /** `k` : 0 dehors, 1 dans la cabine de la Nasse. */
+  interieur(k: number): void {
+    if (!this.ctx || !this.dehors) return;
+    const t = this.ctx.currentTime;
+    this.dehors.filtre.frequency.setTargetAtTime(20000 * (BORD.coupure_hz / 20000) ** k, t, 0.1);
+    this.dehors.entree.gain.setTargetAtTime(1 - (1 - BORD.dehors_volume) * k, t, 0.1);
+    this.cabine?.mettreAJour(k);
   }
 
   regler(volume: number, voix: boolean): void {

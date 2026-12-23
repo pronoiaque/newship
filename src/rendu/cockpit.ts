@@ -5,6 +5,14 @@ import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTextur
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder';
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder';
+import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
+import type { Material } from '@babylonjs/core/Materials/material';
+import { DIEGESE } from '../config/valeurs';
+import { CADRANS_NASSE, cadran } from '../modeles/nasse';
+import { type Vec3, add, cross, normalize, scale, sub, v3 } from '../physics/vec3';
+import { ajuster, distance } from '../ui/dessin';
+import { caseEtiquette } from '../ui/etiquettes';
+import { type Pose, coudre } from './diegese/support';
 
 export interface InfosCockpit {
   vitesse: number;
@@ -23,6 +31,10 @@ export interface InfosCockpit {
   trajectoire: { x: number; z: number }[];
   /** Avertissement d'approche rapide. */
   alerte: boolean;
+  /** Message passager, écrit au bas de l'ardoise. */
+  message: string | null;
+  /** Taille du texte (accessibilité). */
+  echelle: number;
 }
 
 const km = (m: number): string =>
@@ -37,8 +49,10 @@ export class Cockpit {
   private readonly racine: TransformNode;
   private readonly tex: DynamicTexture;
   private dernier = 0;
+  private cle = '';
+  private readonly voyants: StandardMaterial[] = [];
 
-  constructor(scene: Scene, support: TransformNode) {
+  constructor(scene: Scene, support: TransformNode, etiquettes: Material) {
     this.racine = new TransformNode('v-int-console', scene);
     this.racine.parent = support;
     // Ardoise encadrée de laiton, couchée sur le pupitre.
@@ -64,6 +78,39 @@ export class Cockpit {
       b.material = laiton;
       b.parent = this.racine;
     }
+    // Voyants : une perle de verre au sommet du cadran qu'elle concerne, et sa plaque tissée.
+    const plaques: Pose[] = [];
+    for (const [nom, k] of [
+      ['approche', 0],
+      ['essence', 3],
+    ] as const) {
+      const [v, r] = CADRANS_NASSE[k]!;
+      const { p, n } = cadran(v);
+      const haut = normalize(sub(v3(0, 1), scale(n, n.y)));
+      const en = (h: number, z: number): Vec3 => add(p, add(scale(haut, h), scale(n, z)));
+      const mat = new StandardMaterial(`mat-voyant-${nom}`, scene);
+      mat.specularColor = new Color3(0.4, 0.4, 0.4);
+      this.voyants.push(mat);
+      const perle = CreateSphere('v-int-voyant', { diameter: 0.036, segments: 10 }, scene);
+      const socle = CreateSphere('v-int-cadre', { diameter: 0.046, segments: 8 }, scene);
+      const a = en(r * 1.18 + 0.012, 0.024);
+      const b = en(r * 1.18 + 0.012, 0.012);
+      perle.position.set(a.x, a.y, a.z);
+      perle.material = mat;
+      perle.parent = support;
+      socle.position.set(b.x, b.y, b.z);
+      socle.material = laiton;
+      socle.parent = support;
+      plaques.push({
+        c: caseEtiquette(nom),
+        p: en(r * 1.18 + 0.05, 0.02),
+        droite: cross(n, haut),
+        haut,
+        l: 0.112,
+        h: 0.028,
+      });
+    }
+    coudre(scene, 'etiq-voyants', plaques, support, etiquettes);
     const p = { x: 0, y: -0.245, z: 1.845 };
     this.racine.position.set(p.x, p.y, p.z);
     this.racine.rotation.x = 0.88;
@@ -72,8 +119,32 @@ export class Cockpit {
 
   mettreAJour(i: InfosCockpit): void {
     const now = performance.now();
-    if (now - this.dernier < 100) return;
+    const bat = 0.55 + 0.45 * Math.sin(now * 0.012);
+    [i.alerte, i.carburant < DIEGESE.essenceBasse].forEach((on, k) => {
+      const m = this.voyants[k]!;
+      m.diffuseColor.set(on ? 0.5 : 0.22, 0.05, 0.03);
+      m.emissiveColor.set(on ? bat : 0, on ? 0.16 * bat : 0, 0);
+    });
+    if (now - this.dernier < 250) return;
     this.dernier = now;
+    // Même lecture, même image : l'ardoise n'est pas refaite.
+    const f1 = i.trajectoire.filter((_, n) => n % 20 === 0);
+    const cle = [
+      Math.floor(i.t),
+      i.vitesse.toFixed(1),
+      km(i.altitude),
+      i.gravite.toFixed(1),
+      Math.round(i.carburant * 100),
+      Math.round(i.degats * 100),
+      i.etat,
+      i.assistance,
+      i.message ?? `${i.cible}${i.distanceCible === null ? '' : distance(i.distanceCible)}`,
+      i.alerte,
+      i.echelle,
+      f1.map((p) => `${distance(Math.abs(p.x))},${distance(Math.abs(p.z))}`).join(';'),
+    ].join('|');
+    if (cle === this.cle) return;
+    this.cle = cle;
     const ctx = this.tex.getContext() as CanvasRenderingContext2D;
     const W = 1024;
     const H = 392;
@@ -106,7 +177,8 @@ export class Cockpit {
 
     // Instruments.
     ctx.textAlign = 'left';
-    ctx.font = '30px ui-monospace, monospace';
+    const corps = Math.round(30 * Math.min(1.3, i.echelle));
+    ctx.font = `${corps}px ui-monospace, monospace`;
     const lignes: [string, string, string?][] = [
       ['VIT', `${i.vitesse.toFixed(1)} m/s`, i.alerte ? '#ff6a3c' : undefined],
       ['ALT', km(i.altitude)],
@@ -154,13 +226,14 @@ export class Cockpit {
     ctx.textAlign = 'center';
     ctx.fillText(`trajectoire 2 min · ${km(maxD)}`, rx, ry + rr + 30 > H ? H - 10 : ry + rr + 30);
     ctx.textAlign = 'left';
-    ctx.fillText(
-      i.cible
-        ? `▸ ${i.cible} ${i.distanceCible !== null ? km(i.distanceCible) : ''}`
-        : `◦ ${i.corps}`,
-      250,
-      372,
-    );
+    const bas =
+      i.message ??
+      (i.cible
+        ? `▸ ${i.cible} ${i.distanceCible !== null ? distance(i.distanceCible) : ''}`
+        : `◦ ${i.corps}`);
+    ctx.fillStyle = i.message ? '#ffd79a' : '#c9a66b';
+    ajuster(ctx, bas, (i.message ? 30 : 24) * i.echelle, 440, 40);
+    ctx.fillText(bas, 250, 372);
     this.tex.update();
   }
 }

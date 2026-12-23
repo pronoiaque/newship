@@ -1,4 +1,4 @@
-/* Interface de jeu (M2–M6) : HUD, casque, panneaux, menu, tactile. */
+/* HTML restant : menu Échap, paupières, éclair, sous-titres en option, tactile, banc. */
 :root {
   --ns-texte: 1;
   --ns-laiton: #c9a66b;
@@ -9,125 +9,12 @@
   display: none;
 }
 
-#aide {
-  max-width: 60vw;
-  font-size: calc(11px * var(--ns-texte));
-}
-
 .ns-interface {
   position: absolute;
   inset: 0;
   font-size: calc(14px * var(--ns-texte));
   color: var(--ns-encre);
   text-shadow: 0 0 4px #000;
-}
-
-.ns-hud > *,
-.ns-reticule {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-}
-
-.ns-reticule {
-  width: 18px;
-  height: 18px;
-  margin: -9px 0 0 -9px;
-  border: 1.5px solid rgba(246, 231, 200, 0.7);
-  border-radius: 50%;
-}
-
-.ns-vv {
-  margin: -10px 0 0 -8px;
-  color: #7fd0ff;
-  font-size: 18px;
-}
-
-.ns-cible {
-  margin: -8px 0 0 12px;
-  white-space: nowrap;
-  color: #ffd79a;
-  font-size: calc(12px * var(--ns-texte));
-}
-
-.ns-cible::before {
-  content: '◇ ';
-}
-
-.ns-cible.derriere {
-  opacity: 0.6;
-}
-
-.ns-alerte {
-  margin: 60px 0 0 -120px;
-  width: 240px;
-  text-align: center;
-  font-weight: 700;
-  color: #ff6a3c;
-  letter-spacing: 0.15em;
-  animation: ns-clignote 0.8s infinite alternate;
-}
-
-@keyframes ns-clignote {
-  to {
-    opacity: 0.35;
-  }
-}
-
-.ns-casque {
-  position: absolute;
-  inset: 0;
-}
-
-.ns-boussole {
-  position: absolute;
-  top: 14px;
-  left: 25%;
-  width: 50%;
-  height: 26px;
-  border-bottom: 1px solid rgba(200, 225, 255, 0.35);
-  background: linear-gradient(90deg, transparent, rgba(10, 20, 30, 0.35), transparent);
-}
-
-.ns-boussole span {
-  position: absolute;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: calc(12px * var(--ns-texte));
-}
-
-.ns-boussole .cardinal {
-  color: #fff;
-  font-weight: 700;
-}
-
-.ns-boussole .balise {
-  top: 12px;
-  color: #ffcf7a;
-  font-size: calc(10px * var(--ns-texte));
-}
-
-.ns-jauges {
-  position: absolute;
-  right: 16px;
-  bottom: 16px;
-  width: 220px;
-  padding: 8px 10px;
-  background: rgba(8, 14, 22, 0.45);
-  border: 1px solid rgba(200, 225, 255, 0.2);
-  border-radius: 10px;
-}
-
-.ns-globe {
-  position: absolute;
-  right: 18px;
-  bottom: 160px;
-  width: 120px;
-  height: 120px;
-}
-
-.ns-ligne {
-  margin: 2px 0;
 }
 
 .ns-barre {
@@ -157,54 +44,6 @@
   background: #ffcf7a;
 }
 
-.ns-interaction {
-  position: absolute;
-  left: 50%;
-  top: 62%;
-  transform: translateX(-50%);
-  padding: 4px 12px;
-  background: rgba(20, 14, 8, 0.6);
-  border: 1px solid var(--ns-laiton);
-  border-radius: 6px;
-}
-
-.ns-annonces {
-  position: absolute;
-  top: 60px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(640px, 90vw);
-  text-align: center;
-}
-
-.ns-annonce {
-  margin: 6px auto;
-  padding: 6px 12px;
-  background: rgba(14, 10, 6, 0.6);
-  border-left: 3px solid var(--ns-laiton);
-  border-radius: 4px;
-  transition: opacity 1s;
-}
-
-.ns-annonce.grande {
-  font-size: 1.3em;
-  border-left-color: #ffb76b;
-}
-
-.ns-annonce.savoir {
-  border-left-color: #8fd3ff;
-  font-style: italic;
-}
-
-.ns-annonce.lieu {
-  font-variant: small-caps;
-  letter-spacing: 0.08em;
-}
-
-.ns-annonce.sortie {
-  opacity: 0;
-}
-
 .ns-soustitre {
   position: absolute;
   bottom: 70px;
@@ -213,33 +52,6 @@
   width: min(820px, 92vw);
   text-align: center;
   font-size: 1.1em;
-}
-
-.ns-compteur {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  color: var(--ns-laiton);
-}
-
-.ns-signal {
-  position: absolute;
-  left: 16px;
-  bottom: 60px;
-  padding: 8px 10px;
-  background: rgba(8, 14, 22, 0.5);
-  border-radius: 8px;
-}
-
-.ns-titre {
-  font-weight: 700;
-  color: var(--ns-laiton);
-  margin-bottom: 4px;
-  letter-spacing: 0.08em;
-}
-
-.avertissement .ns-reticule {
-  border-color: #ff6a3c;
 }
 
 .ns-paupiere {
@@ -307,10 +119,7 @@
   }
 }
 
-.ns-carte,
-.ns-journal,
-.ns-menu,
-.ns-fin {
+.ns-menu {
   position: absolute;
   inset: 4vh 4vw;
   pointer-events: auto;
@@ -322,35 +131,9 @@
   z-index: 5;
 }
 
-.ns-carte,
-.ns-journal {
-  display: flex;
-}
-
-.ns-carte[hidden],
-.ns-journal[hidden],
-.ns-menu[hidden] {
+.ns-menu[hidden],
+.ns-soustitre[hidden] {
   display: none;
-}
-
-.ns-carte canvas,
-.ns-journal canvas {
-  flex: 1;
-  min-width: 0;
-  height: 100%;
-}
-
-.ns-rdv,
-.ns-detail {
-  width: 300px;
-  padding: 14px;
-  overflow: auto;
-  border-left: 1px solid rgba(201, 166, 107, 0.35);
-}
-
-.ns-aide {
-  margin-top: 10px;
-  opacity: 0.6;
 }
 
 .ns-menu {
@@ -358,8 +141,7 @@
   overflow: auto;
 }
 
-.ns-menu h2,
-.ns-fin h2 {
+.ns-menu h2 {
   margin: 0 0 8px;
   color: #ffb76b;
 }
@@ -385,8 +167,7 @@
   margin: 6px 0;
 }
 
-.ns-menu button,
-.ns-fin button {
+.ns-menu button {
   margin: 4px 6px 4px 0;
   padding: 6px 12px;
   min-height: 36px;
@@ -409,12 +190,6 @@
   font:
     12px ui-monospace,
     monospace;
-}
-
-.ns-fin {
-  inset: 25vh 20vw auto;
-  padding: 24px;
-  text-align: center;
 }
 
 .ns-tactile {
@@ -464,12 +239,6 @@
   background: rgba(30, 26, 20, 0.6);
   border: 1px solid #6b5a40;
   border-radius: 12px;
-}
-
-@media (pointer: coarse) {
-  #aide {
-    display: none;
-  }
 }
 
 .ns-banc {

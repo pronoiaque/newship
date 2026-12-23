@@ -8,11 +8,13 @@ export function installerTactile(parent: HTMLElement, e: Entrees): void {
   if (!matchMedia('(pointer: coarse)').matches) return;
   const zone = document.createElement('div');
   zone.className = 'ns-tactile';
+  e.peripherique = 'tactile';
   zone.innerHTML = `<div class="ns-manche"><i></i></div>
     <div class="ns-boutons-t">
       <button data-a="interagir">F</button><button data-a="sauter">⤒</button>
       <button data-a="carte">🗺</button><button data-a="journal">📖</button>
-      <button data-a="signalscope">📡</button><button data-a="menu">☰</button>
+      <button data-a="signalscope">📡</button><button data-a="bracelet">⌚</button>
+      <button data-a="menu">☰</button>
     </div>`;
   parent.appendChild(zone);
   const manche = zone.querySelector<HTMLElement>('.ns-manche')!;

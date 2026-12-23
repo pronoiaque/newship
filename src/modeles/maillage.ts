@@ -17,6 +17,19 @@ const vide = (): Maillage => ({ positions: [], normales: [], uvs: [], indices: [
 export class Modele<M extends string = string> {
   readonly parts = new Map<M, Maillage>();
 
+  /**
+   * `detail` < 1 : modèle allégé (vu de loin). Les tubes, tours et blocs perdent des côtés, et les
+   * brins de moins de `finesse` mètres de rayon disparaissent.
+   */
+  constructor(
+    readonly detail = 1,
+    readonly finesse = 0,
+  ) {}
+
+  private cotes(n: number, min: number): number {
+    return this.detail >= 1 ? n : Math.max(min, Math.round(n * this.detail));
+  }
+
   part(m: M): Maillage {
     let p = this.parts.get(m);
     if (!p) this.parts.set(m, (p = vide()));
@@ -86,6 +99,12 @@ export class Modele<M extends string = string> {
     ferme = false,
     uvParMetre = 2,
   ): void {
+    if (this.detail < 1) {
+      if ((typeof rayon === 'number' ? rayon : rayon(0)) < this.finesse) return;
+      const pas = Math.max(1, Math.round(0.8 / this.detail));
+      pts = pts.filter((_, i) => i % pas === 0 || (!ferme && i === pts.length - 1));
+      cotes = this.cotes(cotes, 4);
+    }
     const n = pts.length;
     if (n < 2) return;
     const nb = ferme ? n : n - 1;
@@ -127,6 +146,7 @@ export class Modele<M extends string = string> {
   /** Disque plein. */
   bouchon(m: M, c: Vec3, n: Vec3, r: number, cotes = 16): void {
     if (r < 1e-4) return;
+    cotes = this.cotes(cotes, 4);
     const d = this.part(m);
     const base = d.positions.length / 3;
     const a = normalize(cross(Math.abs(n.y) > 0.9 ? v3(1, 0, 0) : v3(0, 1, 0), n));
@@ -156,6 +176,7 @@ export class Modele<M extends string = string> {
 
   /** Solide de révolution : profil (rayon, hauteur) autour de `axe` depuis `c`. */
   tour(m: M, c: Vec3, axe: Vec3, profil: readonly [number, number][], cotes = 20): void {
+    cotes = this.cotes(cotes, 6);
     const n = normalize(axe);
     const a = normalize(cross(Math.abs(n.y) > 0.9 ? v3(1, 0, 0) : v3(0, 1, 0), n));
     const b = cross(n, a);
@@ -181,6 +202,7 @@ export class Modele<M extends string = string> {
     rond = 0.18,
     n = 10,
   ): void {
+    n = this.cotes(n, 4);
     const s = (x: number): number => Math.sign(x) * Math.abs(x) ** rond;
     this.nappe(
       m,

@@ -24,7 +24,12 @@ export type Action =
   | 'assistance'
   | 'menu'
   | 'debug'
-  | 'lampe';
+  | 'lampe'
+  | 'vue'
+  | 'bracelet';
+
+/** Dernier périphérique touché : les étiquettes du monde montrent ses commandes. */
+export type Peripherique = 'clavier' | 'manette' | 'joystick' | 'tactile';
 
 export type Contexte = 'vaisseau' | 'combinaison' | 'menu';
 
@@ -35,7 +40,7 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   gauche: ['KeyA', 'ArrowLeft'],
   droite: ['KeyD', 'ArrowRight'],
   monter: ['Space'],
-  descendre: ['ControlLeft', 'KeyC'],
+  descendre: ['ControlLeft'],
   roulisG: ['KeyQ'],
   roulisD: ['KeyE'],
   boost: ['ShiftLeft'],
@@ -43,7 +48,8 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   sauter: ['Space'],
   courir: ['ShiftLeft'],
   interagir: ['KeyF'],
-  carte: ['KeyM'],
+  // « M » n'est pas à la même place sur AZERTY (Semicolon) et sur QWERTY (KeyM).
+  carte: ['KeyM', 'Semicolon'],
   journal: ['KeyJ', 'Tab'],
   signalscope: ['KeyG'],
   enregistreur: ['KeyL'],
@@ -52,6 +58,8 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   menu: ['Escape'],
   debug: ['F3'],
   lampe: ['KeyT'],
+  vue: ['KeyC'],
+  bracelet: ['KeyB'],
 };
 
 const CLE_STOCKAGE = 'newship.entrees.v1';
@@ -72,6 +80,16 @@ export function reglagesDefaut(): Reglages {
     sliderMode: 'centre',
     chapeauFormat: 'auto',
   };
+}
+
+/** Réglages sauvegardés complétés par les défauts : une action ajoutée depuis garde sa touche. */
+export function fusionnerReglages(sauves: Partial<Reglages>): Reglages {
+  const d = reglagesDefaut();
+  const liaisons = { ...d.liaisons, ...sauves.liaisons };
+  // C appartenait à « descendre » avant la vue de poursuite.
+  if (sauves.liaisons && !sauves.liaisons.vue)
+    liaisons.descendre = liaisons.descendre.filter((c) => c !== 'KeyC');
+  return { ...d, ...sauves, liaisons };
 }
 
 /** Axes continus d'une frame, déjà filtrés, dans [-1, 1]. */
@@ -123,6 +141,7 @@ export class Entrees {
   readonly tactile = { x: 0, y: 0, rx: 0, ry: 0, monter: false };
   chapeau: Chapeau = { x: 0, y: 0 };
   manetteActive: string | null = null;
+  peripherique: Peripherique = 'clavier';
   /** Dernière manette brute (pour la page de calibration). */
   derniereManette: ManetteLue | null = null;
   /** Action en attente de remappage : la prochaine touche lui est liée. */
@@ -160,7 +179,7 @@ export class Entrees {
   private charger(): Reglages {
     try {
       const brut = typeof localStorage !== 'undefined' ? localStorage.getItem(CLE_STOCKAGE) : null;
-      if (brut) return { ...reglagesDefaut(), ...(JSON.parse(brut) as Partial<Reglages>) };
+      if (brut) return fusionnerReglages(JSON.parse(brut) as Partial<Reglages>);
     } catch {
       /* réglages corrompus : on repart des défauts */
     }
@@ -185,6 +204,7 @@ export class Entrees {
     }
     if (['Tab', 'F3', 'Space'].includes(e.code)) e.preventDefault();
     if (e.repeat) return;
+    this.peripherique = 'clavier';
     this.touches.add(e.code);
     for (const [a, codes] of Object.entries(this.reglages.liaisons) as [Action, string[]][])
       if (codes.includes(e.code)) this.appuisFrame.add(a);
@@ -242,6 +262,8 @@ export class Entrees {
     this.derniereManette = pad ?? null;
     this.manetteActive = pad?.id ?? null;
     if (!pad) return;
+    if (pad.buttons.some((b) => b.pressed) || pad.axes.slice(0, 2).some((v) => Math.abs(v) > 0.5))
+      this.peripherique = estT16000M(pad.id) ? 'joystick' : 'manette';
     const ax = this.axes;
     const appui = (i: number) => !!pad.buttons[i]?.pressed;
     const vient = (i: number) => appui(i) && !this.boutonsPrec[i];
@@ -279,6 +301,9 @@ export class Entrees {
       if (vient(6)) this.appuisFrame.add('enregistreur');
       if (vient(7)) this.appuisFrame.add('peigne');
       if (vient(8)) this.appuisFrame.add('menu');
+      // Même bouton : la vue de poursuite au siège, le bracelet à pied (jeu.ts).
+      if (vient(9)) this.appuisFrame.add('vue');
+      if (vient(9)) this.appuisFrame.add('bracelet');
     } else {
       // Manette standard (Xbox / DualSense).
       ax.lateral += filtrerAxe(pad.axes[0] ?? 0);
@@ -300,6 +325,9 @@ export class Entrees {
       if (vient(1)) this.appuisFrame.add('signalscope');
       if (vient(12)) this.appuisFrame.add('enregistreur');
       if (vient(13)) this.appuisFrame.add('peigne');
+      if (vient(11)) this.appuisFrame.add('vue');
+      if (vient(14)) this.appuisFrame.add('bracelet');
+      if (vient(15)) this.appuisFrame.add('lampe');
     }
     this.boutonsPrec = pad.buttons.map((b) => b.pressed);
   }

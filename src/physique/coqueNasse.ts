@@ -42,14 +42,15 @@ const LAMES: [number, number][] = Array.from({ length: 13 }, (_, i): [number, nu
   return [z, l];
 }).filter(([, l]) => l > 0.1);
 
-export function sdNasse(p: Vec3): number {
+/** Champ de la Nasse ; `ouverte` : porte et passerelle ouvertes (posée), sinon coque close. */
+export function sdNasse(p: Vec3, ouverte = true): number {
   // Loin : une borne suffit (le champ reste 1-lipschitzien à peu près).
   const loin = Math.hypot(p.x, p.y, p.z) - 6.2;
   if (loin > 1) return loin;
   const d = distanceCoque(p);
   // Coque creuse, percée par la porte.
   let coque = Math.abs(d + N.epaisseur / 2) - N.epaisseur / 2;
-  if (p.x > 0) {
+  if (ouverte && p.x > 0) {
     // Le percement descend sous le seuil : la passerelle et le plancher y font le sol, sans marche.
     const porte = sdBoite(
       v3(0, p.y - N.porte.y + 0.25, p.z - N.porte.z),
@@ -63,13 +64,14 @@ export function sdNasse(p: Vec3): number {
     s = Math.min(s, sdBoite(v3(p.x, p.y - N.plancher + 0.1, p.z - z), v3(l, 0.1, PAS_LAME / 2)));
   // Passerelle (dalle dont le dessus passe par la charnière).
   const q = sub(p, add(PASSERELLE.pivot, scale(axe, PASSERELLE.longueur / 2)));
-  s = Math.min(
-    s,
-    sdBoite(
-      v3(q.x * axe.x + q.y * axe.y, q.x * normale.x + q.y * normale.y + 0.06, q.z),
-      v3(PASSERELLE.longueur / 2 + 0.1, 0.06, 0.44),
-    ),
-  );
+  if (ouverte)
+    s = Math.min(
+      s,
+      sdBoite(
+        v3(q.x * axe.x + q.y * axe.y, q.x * normale.x + q.y * normale.y + 0.06, q.z),
+        v3(PASSERELLE.longueur / 2 + 0.1, 0.06, 0.44),
+      ),
+    );
   // Meubles : siège, pupitre, nid, poêle, coffre.
   const cyl = (x: number, z: number, r: number, h: number): number =>
     sdCylindre(v3(p.x - x, p.y - N.plancher - h / 2, p.z - z), r, h / 2);

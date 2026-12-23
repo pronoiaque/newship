@@ -453,6 +453,11 @@ export class VueHabitants {
     this.enParole = this.avatars.find((a) => a.h === h) ?? null;
   }
 
+  /** Pivot (pieds) d'un habitant : le ruban de parole s'y rattache. */
+  noeud(h: Habitant): TransformNode | null {
+    return this.avatars.find((a) => a.h === h)?.pivot ?? null;
+  }
+
   finParole(): void {
     this.enParole = null;
   }

@@ -1,0 +1,204 @@
+import type { Action, Entrees, Peripherique, Reglages } from '../entrees/entrees';
+
+/**
+ * Noms des commandes, tels qu'on les lit sur les étiquettes du monde (EVO-06, tout diégétique).
+ * Source : les liaisons réelles d'`entrees.ts` pour le clavier ; pour les manettes, la table des
+ * boutons ci-dessous (un test vérifie qu'elle dit la même chose que la lecture des manettes).
+ */
+
+/** Gestes faits de plusieurs commandes, ou d'un axe. */
+export type Geste =
+  | Action
+  | 'deplacer'
+  | 'regarder'
+  | 'piloter'
+  | 'poussee'
+  | 'verticale'
+  | 'roulis'
+  | 'pages'
+  | 'lignes'
+  | 'zoom';
+
+/** Boutons des manettes : (numéro, action, nom lisible). */
+export const BOUTONS_STANDARD: readonly [number, Action, string][] = [
+  [0, 'sauter', 'A'],
+  [1, 'signalscope', 'B'],
+  [2, 'interagir', 'X'],
+  [3, 'carte', 'Y'],
+  [8, 'journal', 'Vue'],
+  [9, 'menu', 'Menu'],
+  [10, 'boost', 'L3'],
+  [10, 'courir', 'L3'],
+  [11, 'vue', 'R3'],
+  [12, 'enregistreur', 'Croix ↑'],
+  [13, 'peigne', 'Croix ↓'],
+  [14, 'bracelet', 'Croix ←'],
+  [15, 'lampe', 'Croix →'],
+];
+export const BOUTONS_T16000M: readonly [number, Action, string][] = [
+  [0, 'boost', 'B1'],
+  [1, 'interagir', 'B2'],
+  [2, 'carte', 'B3'],
+  [4, 'signalscope', 'B5'],
+  [5, 'assistance', 'B6'],
+  [6, 'enregistreur', 'B7'],
+  [7, 'peigne', 'B8'],
+  [8, 'menu', 'B9'],
+  [9, 'bracelet', 'B10'],
+  [9, 'vue', 'B10'],
+];
+
+const AXES: Record<'manette' | 'joystick' | 'tactile', Partial<Record<Geste, string[]>>> = {
+  manette: {
+    deplacer: ['Stick G'],
+    regarder: ['Stick D'],
+    piloter: ['Stick D'],
+    poussee: ['Stick G'],
+    verticale: ['RT', 'LT'],
+    monter: ['RT'],
+    descendre: ['LT'],
+    roulis: ['LB', 'RB'],
+    pages: ['Stick G ↔'],
+    lignes: ['Stick G ↕'],
+  },
+  joystick: {
+    deplacer: ['Gaz', 'Chapeau'],
+    piloter: ['Manche'],
+    poussee: ['Gaz'],
+    verticale: ['Chapeau ↕'],
+    monter: ['Chapeau ↑'],
+    descendre: ['Chapeau ↓'],
+    roulis: ['Manche ↔'],
+    pages: ['Chapeau ↔'],
+    frein: ['B4', 'B2'],
+    journal: ['B4', 'B3'],
+  },
+  tactile: {
+    deplacer: ['Pouce G'],
+    regarder: ['Pouce D'],
+    piloter: ['Pouce D'],
+    poussee: ['Pouce G'],
+    pages: ['Pouce G ↔'],
+    lignes: ['Pouce G ↕'],
+    interagir: ['F'],
+    sauter: ['⤒'],
+    monter: ['⤒'],
+    menu: ['☰'],
+  },
+};
+
+const NOMS_CODES: Record<string, string> = {
+  Space: 'Espace',
+  ControlLeft: 'Ctrl',
+  ControlRight: 'Ctrl D',
+  ShiftLeft: 'Maj',
+  ShiftRight: 'Maj D',
+  AltLeft: 'Alt',
+  AltRight: 'Alt Gr',
+  Tab: 'Tab',
+  Escape: 'Échap',
+  Enter: 'Entrée',
+  Backspace: 'Retour',
+  ArrowUp: '↑',
+  ArrowDown: '↓',
+  ArrowLeft: '←',
+  ArrowRight: '→',
+};
+/** Touches de lettres qui changent de place sur un clavier AZERTY. */
+const AZERTY: Record<string, string> = {
+  KeyQ: 'A',
+  KeyW: 'Z',
+  KeyA: 'Q',
+  KeyZ: 'W',
+  Semicolon: 'M',
+  KeyM: ',',
+};
+
+export type Disposition = ReadonlyMap<string, string> | null;
+
+/** Nom gravé d'une touche (`KeyboardEvent.code`) selon la disposition du clavier. */
+export function nomTouche(code: string, disposition: Disposition, azerty: boolean): string {
+  const fixe = NOMS_CODES[code];
+  if (fixe) return fixe;
+  const lu = disposition?.get(code);
+  if (lu) return lu.toUpperCase();
+  if (azerty && AZERTY[code]) return AZERTY[code];
+  return code.replace(/^(Key|Digit)/, '').replace(/^Numpad/, 'Pavé ');
+}
+
+/** Ce qu'il faut savoir des entrées pour écrire une étiquette. */
+export type SourceTouches = Pick<Entrees, 'peripherique'> & {
+  reglages: Pick<Reglages, 'liaisons'>;
+};
+
+export class Legendes {
+  private disposition: Disposition = null;
+  private readonly azerty: boolean;
+
+  constructor(
+    private readonly entrees: SourceTouches,
+    langue = typeof navigator !== 'undefined' ? navigator.language : 'fr',
+  ) {
+    this.azerty = langue.startsWith('fr');
+    // La vraie disposition, quand le navigateur la donne (Chrome).
+    const clavier = (
+      globalThis.navigator as unknown as {
+        keyboard?: { getLayoutMap?: () => Promise<ReadonlyMap<string, string>> };
+      }
+    )?.keyboard;
+    clavier
+      ?.getLayoutMap?.()
+      .then((d) => (this.disposition = d))
+      .catch(() => undefined);
+  }
+
+  /** Change dès qu'une étiquette doit être refaite. */
+  get signature(): string {
+    return `${this.entrees.peripherique}|${this.disposition ? 1 : 0}|${JSON.stringify(this.entrees.reglages.liaisons)}`;
+  }
+
+  get peripherique(): Peripherique {
+    return this.entrees.peripherique;
+  }
+
+  private clavier(a: Action): string {
+    const noms = this.entrees.reglages.liaisons[a].map((c) =>
+      nomTouche(c, this.disposition, this.azerty),
+    );
+    // Entre deux touches, on grave celle qui porte une lettre.
+    return noms.find((n) => /^\p{Lu}$/u.test(n)) ?? noms[0] ?? '—';
+  }
+
+  /** Touches à presser pour un geste, avec le périphérique en main. */
+  touches(g: Geste, p: Peripherique = this.entrees.peripherique): string[] {
+    if (p !== 'clavier') {
+      const axe = AXES[p][g];
+      if (axe) return axe;
+      const table = p === 'manette' ? BOUTONS_STANDARD : p === 'joystick' ? BOUTONS_T16000M : [];
+      const b = table.find(([, a]) => a === g);
+      if (b) return [b[2]];
+    }
+    const k = (a: Action): string => this.clavier(a);
+    switch (g) {
+      case 'deplacer':
+        return [k('avant'), k('gauche'), k('arriere'), k('droite')];
+      case 'regarder':
+      case 'piloter':
+        return ['Souris'];
+      case 'poussee':
+        return [k('avant'), k('arriere')];
+      case 'verticale':
+        return [k('monter'), k('descendre')];
+      case 'roulis':
+        return [k('roulisG'), k('roulisD')];
+      case 'pages':
+        return [k('gauche'), k('droite')];
+      case 'lignes':
+        return [k('avant'), k('arriere')];
+      case 'zoom':
+        return ['Molette'];
+      default:
+        return [k(g)];
+    }
+  }
+}
