@@ -241,7 +241,9 @@ export class Joueur {
     if (contactSol) {
       const pente = Math.acos(Math.min(1, dot(contactSol, this.haut))) / DEG;
       this.normaleSol = contactSol;
-      this.glisse = pente > JOUEUR.penteMarche_deg;
+      // Les lattes de la passerelle accrochent : on n'y glisse pas, même la Nasse posée de biais.
+      const lattes = (this.obstacle?.(e.corps, p) ?? Infinity) < forme!.sdf(p, t);
+      this.glisse = pente > JOUEUR.penteMarche_deg && !lattes;
       if (!avantSol) {
         // Atterrissage : dégâts au-delà de 12 m/s, mort au-delà de 20 m/s.
         const vImpact = Math.max(impact, -dot(vAvant, contactSol));

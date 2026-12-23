@@ -66,8 +66,8 @@ export interface MaillagePerso {
   verrous: Uint8Array;
 }
 
-type Sdf = (p: Vec3) => number;
-type Rgb = [number, number, number];
+export type Sdf = (p: Vec3) => number;
+export type Rgb = [number, number, number];
 
 /** Os utiles, en pose de repos : nom, début, fin, rayon de chair. */
 const cote = (s: 1 | -1, l: 'l' | 'r'): [string, Vec3, Vec3, number][] => [
@@ -111,13 +111,13 @@ const segment = (p: Vec3, a: Vec3, b: Vec3): [d: number, k: number] => {
   );
   return [length(sub(ap, scale(ab, k))), k];
 };
-const cone =
+export const cone =
   (a: Vec3, b: Vec3, ra: number, rb: number): Sdf =>
   (p) => {
     const [d, k] = segment(p, a, b);
     return d - (ra + (rb - ra) * k);
   };
-const ellipse =
+export const ellipse =
   (c: Vec3, r: Vec3): Sdf =>
   (p) => {
     const q = v3((p.x - c.x) / r.x, (p.y - c.y) / r.y, (p.z - c.z) / r.z);
@@ -126,7 +126,7 @@ const ellipse =
     return g < 1e-9 ? -Math.min(r.x, r.y, r.z) : (k * (k - 1)) / g;
   };
 /** Union douce : les volumes se fondent sur la distance k. */
-const fondre =
+export const fondre =
   (k: number, ...f: Sdf[]): Sdf =>
   (p) => {
     let d = f[0]!(p);
@@ -152,12 +152,12 @@ const mel = (a: Rgb, b: Rgb, k: number): Rgb => [
   a[1] + (b[1] - a[1]) * k,
   a[2] + (b[2] - a[2]) * k,
 ];
-const lisse = (a: number, b: number, x: number): number => {
+export const lisse = (a: number, b: number, x: number): number => {
   const k = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return k * k * (3 - 2 * k);
 };
 
-class Sculpture {
+export class Sculpture {
   pos: number[] = [];
   nor: number[] = [];
   col: number[] = [];

@@ -21,7 +21,9 @@ import type { Habitant } from '../pnj/habitants';
 import { type LieuPose, lieuAPortee, lieuObserve, poserLieux } from './lieux';
 import { Vaisseau, commandesNeutres, type CommandesVaisseau } from '../physique/vaisseau';
 import { Joueur, type CommandesJoueur } from '../physique/joueur';
-import { aBord, sdNasse } from '../physique/coqueNasse';
+import { sdNasse } from '../physique/coqueNasse';
+import { Passager } from '../physique/passager';
+import { CameraVaisseau, type Pose } from './camera';
 import { NASSE } from '../modeles/nasse';
 import {
   type EtatMobile,
@@ -31,6 +33,7 @@ import {
   versMonde,
   vitesseMonde,
   altitude,
+  hautLocal,
 } from '../physique/repere';
 import { FixedStepper } from '../physics/verlet';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
@@ -40,6 +43,7 @@ import { Entrees } from '../entrees/entrees';
 import { installerTactile } from '../entrees/tactile';
 import { VueSysteme } from '../rendu/scene';
 import { Cockpit } from '../rendu/cockpit';
+import { Cabine } from '../rendu/cabine';
 import { Interface, type InfosHud } from '../ui/interface';
 import { Carte } from '../ui/carte';
 import { Journal } from '../ui/journal';
@@ -92,6 +96,13 @@ export class Jeu {
   readonly camera: FreeCamera;
   readonly vue: VueSysteme;
   private readonly cockpit: Cockpit;
+  /** Mains du pilote, périscope et carte de bord. */
+  readonly cabine: Cabine;
+  /** Mode intérieur : `passager.aBord`, déduit de la position du joueur. */
+  readonly passager: Passager;
+  private readonly camVaisseau = new CameraVaisseau();
+  /** Dernière vue rendue, relative au vaisseau : pour raccorder assis et debout. */
+  private derniereVue: Pose | null = null;
   private readonly lumiereProche: LumiereProche;
   private readonly vegetation: VegetationProche;
   readonly decor: DecorAstres;
@@ -133,6 +144,7 @@ export class Jeu {
     readonly preReglages: PreReglages = new PreReglages(null, false),
   ) {
     this.monde = new Monde(univers);
+    this.passager = new Passager(this.monde);
     this.horloge = new Horloge(univers.boucle.duree_s, univers.boucle.avertissement_s);
     this.savoir = new Savoir(univers, stockageNavigateur());
     this.lieux = poserLieux(univers, this.monde);
@@ -170,6 +182,7 @@ export class Jeu {
     this.decor = new DecorAstres(scene, this.monde, preReglages, this.lieux);
     this.ciel = new Ciel(scene, this.vue.ambiant);
     this.cockpit = new Cockpit(scene, this.vue.nasse.tableau);
+    this.cabine = new Cabine(scene, this.vue.nasse, this.monde.rails);
     this.ui = new Interface(uiRacine);
     this.carte = new Carte(uiRacine, this.monde);
     this.journal = new Journal(uiRacine, univers, this.savoir, (t) => this.audio.dire(t));
@@ -228,6 +241,9 @@ export class Jeu {
       q,
     });
     this.vaisseau.vol = 'POSE';
+    this.vueExterne = false;
+    this.passager.debarquer();
+    this.camVaisseau.reinitialiser();
     this.equiper(this.joueur);
     this.echanges.clear();
     this.habitants?.finParole();
@@ -263,11 +279,7 @@ export class Jeu {
 
   /** Position du joueur dans la Nasse, ou null s'il n'est pas à bord. */
   private placeABord(): Vec3 | null {
-    const v = this.vaisseau;
-    const j = this.joueur;
-    if (v.vol !== 'POSE' || v.etat.corps !== j.etat.corps) return null;
-    const p = v.versBord(add(j.etat.p, scale(j.haut, 0.5)));
-    return aBord(p) ? p : null;
+    return this.passager.aBord ? add(this.passager.p, v3(0, 0.5, 0)) : null;
   }
 
   private presDuSiege(): boolean {
@@ -346,6 +358,7 @@ export class Jeu {
     if (e.vient('enregistreur')) this.enregistrer();
     if (e.vient('peigne')) this.voyagerParFil();
     if (e.vient('interagir')) this.interagir();
+    if (e.vient('vue') && this.mode === 'vaisseau') this.vueExterne = !this.vueExterne;
   }
 
   /** Enregistreur (L) : marque datée à la position actuelle, relue dans le journal. */
@@ -396,6 +409,7 @@ export class Jeu {
     if (this.mode === 'combinaison') {
       if (this.presDuSiege()) {
         this.mode = 'vaisseau';
+        this.raccorderVue();
         this.regardLibre = { lacet: 0, site: 0 };
         this.ui.annoncer('Aux commandes.');
         return;
@@ -405,8 +419,8 @@ export class Jeu {
       return;
     }
     const v = this.vaisseau;
-    if (v.vol === 'POSE') {
-      // On se lève derrière le siège : la porte et la passerelle sont ouvertes.
+    if (Passager.peutSeLever(v)) {
+      // On se lève derrière le siège. En vol libre aussi : la cabine garde sa pesanteur.
       this.joueur = Object.assign(new Joueur(this.monde, v.etat.corps, v.deboutPresDuSiege()), {
         o2: this.joueur.o2,
         jetpack: this.joueur.jetpack,
@@ -414,8 +428,17 @@ export class Jeu {
       this.equiper(this.joueur);
       this.joueur.haut = normalize(qRot(v.etat.q, v3(0, 1, 0)));
       this.joueur.cap = normalize(qRot(v.etat.q, v3(0.35, 0, -1)));
+      this.passager.embarquer(this.joueur, v);
+      this.vueExterne = false;
+      this.camVaisseau.quitter();
+      this.raccorderVue();
       this.mode = 'combinaison';
-    } else this.ui.annoncer('Pose-toi d’abord.');
+    } else this.ui.annoncer('Pas maintenant : la Nasse a besoin de tes mains.');
+  }
+
+  /** Le changement de place se fait en glissant depuis la vue actuelle, sans coupure. */
+  private raccorderVue(): void {
+    if (this.derniereVue) this.camVaisseau.partirDe(this.derniereVue);
   }
 
   private interlocuteur(): Habitant | null {
@@ -499,10 +522,17 @@ export class Jeu {
         c.lacet = 0;
         c.site = 0;
       }
-      this.joueur.abri = this.placeABord() !== null;
-      this.joueur.pas(h, t, c);
-      // Le vaisseau, inoccupé, continue de subir la physique (s'il n'est pas posé).
+      // Le vaisseau, sans pilote, continue de subir la physique (s'il n'est pas posé).
       if (this.vaisseau.vol !== 'POSE') this.vaisseau.pas(h, t, commandesNeutres());
+      this.joueur.abri = this.passager.aBord;
+      if (this.passager.aBord) {
+        this.passager.pas(h, t, this.joueur, this.vaisseau, c);
+        if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
+      } else {
+        this.joueur.pas(h, t, c);
+        // Porte franchie à pied : le mode intérieur s'installe seul.
+        this.passager.guetter(this.joueur, this.vaisseau);
+      }
       if (this.joueur.mort) {
         const causes: Record<string, string> = {
           chute: 'Chute mortelle.',
@@ -630,35 +660,52 @@ export class Jeu {
     const v = this.vaisseau;
     let oeil: Vec3;
     let q: Quat;
+    const dt = this.enPause ? 0 : Math.min(0.1, this.engine.getDeltaTime() / 1000);
+    const qVaisseau = orientationMonde(m, v.etat, t);
+    const pVaisseau = versMonde(m, v.etat.corps, v.etat.p, t);
+    const vaisseau = { p: pVaisseau, q: qVaisseau };
     if (this.mode === 'vaisseau') {
-      const qv = orientationMonde(m, v.etat, t);
-      if (v.vol === 'POSE' && !this.vueExterne) {
-        // Posé : regard libre dans le cockpit.
+      if (v.vol === 'POSE') {
+        // Posé : regard libre, dans le cockpit ou autour de la Nasse.
         this.regardLibre.lacet += this.entrees.axes.regardX;
         this.regardLibre.site = Math.max(
           -1.2,
           Math.min(1.2, this.regardLibre.site + this.entrees.axes.regardY),
         );
       } else this.regardLibre = { lacet: 0, site: 0 };
-      const qLibre = qMul(
-        qAxeAngle(v3(0, 1, 0), this.regardLibre.lacet),
-        qAxeAngle(v3(1, 0, 0), this.regardLibre.site),
-      );
-      q = qMul(qv, qLibre);
-      const decal = this.vueExterne ? v3(0, 4, -16) : NASSE.oeil;
-      oeil = add(versMonde(m, v.etat.corps, v.etat.p, t), qRot(qv, decal));
+      const f = m.formes.get(v.etat.corps);
+      const pose = this.camVaisseau.pas(dt, {
+        vaisseau,
+        poussee: v.vol === 'POSE' ? v3() : qRot(qConj(v.etat.q), v.derniereAcc),
+        externe: this.vueExterne,
+        regard: this.regardLibre,
+        haut: qRot(
+          m.rails.rotation(v.etat.corps, t),
+          hautLocal(graviteLocale(m, v.etat, t), v.etat.p),
+        ),
+        distanceSol: (p) => f?.sdf(versLocal(m, v.etat.corps, p, t), t) ?? Infinity,
+      });
+      oeil = pose.p;
+      q = pose.q;
     } else {
       const j = this.joueur;
       const rot = m.rails.rotation(j.etat.corps, t);
-      oeil = versMonde(m, j.etat.corps, j.oeil(), t);
-      q = qMul(rot, qRegard(j.regard(), j.haut));
+      const pose = this.camVaisseau.raccorder(
+        dt,
+        {
+          p: versMonde(m, j.etat.corps, j.oeil(), t),
+          q: qMul(rot, qRegard(j.regard(), j.haut)),
+        },
+        vaisseau,
+      );
+      oeil = pose.p;
+      q = pose.q;
     }
+    this.derniereVue = CameraVaisseau.relative({ p: oeil, q }, vaisseau);
     this.camera.position.set(0, 0, 0);
     this.camera.rotationQuaternion!.set(q.x, q.y, q.z, q.w);
     const pxParRad = this.engine.getRenderHeight() / this.camera.fov;
-    const qVaisseau = orientationMonde(m, v.etat, t);
-    const pVaisseau = versMonde(m, v.etat.corps, v.etat.p, t);
-    this.vue.mettreAJour(t, oeil, this.camera, pxParRad, { p: pVaisseau, q: qVaisseau });
+    this.vue.mettreAJour(t, oeil, this.camera, pxParRad, vaisseau);
     const jv = this.joueur;
     this.habitants?.mettreAJour(
       this.enPause ? 0 : Math.min(0.1, this.engine.getDeltaTime() / 1000),
@@ -668,16 +715,18 @@ export class Jeu {
         ? { corps: v.etat.corps, p: v.etat.p }
         : { corps: jv.etat.corps, p: jv.oeil() },
     );
-    const ax = this.entrees.axes;
-    const aux = this.mode === 'vaisseau' && v.vol !== 'POSE' ? 1 : 0;
-    this.vue.nasse.mettreAJour(Math.min(0.1, this.engine.getDeltaTime() / 1000), {
+    // Les manches montrent ce que reçoit le vaisseau, souris comprise.
+    const cmd = this.mode === 'vaisseau' ? this.commandesVaisseau() : commandesNeutres();
+    this.vue.nasse.mettreAJour(dt, {
       poussee: v.intensitePoussee,
       ouverte: v.vol === 'POSE',
       manches: {
-        tangage: aux * ax.tangage,
-        roulis: aux * ax.roulis,
-        avant: aux * ax.avant,
-        vertical: aux * ax.vertical,
+        tangage: cmd.rotation.x,
+        lacet: cmd.rotation.y,
+        roulis: -cmd.rotation.z,
+        avant: cmd.poussee.z,
+        lateral: cmd.poussee.x,
+        vertical: cmd.poussee.y,
       },
       aiguilles: [
         Math.sqrt(v.vitesse() / 400),
@@ -688,7 +737,21 @@ export class Jeu {
         t / this.horloge.duree,
       ],
       distance: length(sub(pVaisseau, oeil)),
+      interieur: this.cabine.interieur,
     });
+    this.cabine.mettreAJour(dt, {
+      auxCommandes: this.mode === 'vaisseau',
+      bascule: this.camVaisseau.bascule,
+      aBord: this.passager.aBord,
+      enVol: v.vol !== 'POSE',
+      altitude: v.altitude(t),
+      corps: this.vue.corps.get(v.etat.corps)?.racine ?? null,
+      t,
+      position: pVaisseau,
+      avant: qRot(qVaisseau, v3(0, 0, 1)),
+      cible: this.cible,
+    });
+    this.audio.interieur(this.cabine.interieur);
     // Atmosphère : voilée quand on est dedans (on la voit au-dessus de soi).
     const corpsCourant = this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps;
     const alt = altitude(m, this.mode === 'vaisseau' ? v.etat : this.joueur.etat, t);
@@ -992,9 +1055,13 @@ export class Jeu {
       };
       this.vaisseau.vol = alt < 1 ? 'POSE' : 'APPROCHE';
       this.mode = 'vaisseau';
+      this.passager.embarquer(this.joueur, this.vaisseau);
+      this.camVaisseau.reinitialiser();
     } else {
       this.joueur = new Joueur(this.monde, corps, add(sol, scale(n, alt + 0.1)));
       this.joueur.cap = t1;
+      this.passager.debarquer();
+      this.camVaisseau.reinitialiser();
       this.equiper(this.joueur);
       this.mode = 'combinaison';
     }

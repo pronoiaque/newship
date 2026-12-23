@@ -130,7 +130,7 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 | 🎮 | Commande |
 |---|---|
 | 🖱️ | **clic** : capturer la souris et viser |
-| ⌨️ | **ZQSD** (ou WASD selon le clavier) : marcher / poussée · **Espace / Ctrl** : monter / descendre · **A / E** : roulis · **Maj** : courir / boost |
+| ⌨️ | **ZQSD** (ou WASD selon le clavier) : marcher / poussée · **Espace / Ctrl** : monter / descendre · **A / E** : roulis · **C** : vue de poursuite (en vaisseau) · **Maj** : courir / boost |
 | ✋ | **F** : interagir (s'asseoir aux commandes, lire, écouter, tisser) · **T** : lampe · **V** : assistance à l'atterrissage |
 | 🗺️ | **M** : carte et rendez-vous · **J** : journal · **G** : signalscope · **L** : enregistreur · **R** : Peigne |
 | ⚙️ | **Échap** : menu (qualité graphique, vitesse, accessibilité, remappage, joystick) · **F3** ou `?debug` : debug |

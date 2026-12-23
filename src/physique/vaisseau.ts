@@ -163,9 +163,10 @@ export class Vaisseau {
     const v1 = add(e.v, scale(a, dt));
     const p1 = add(e.p, scale(v1, dt));
     if (forme && forme.type !== 'etoile') {
-      const hit = lancerSphere(forme, e.p, p1, VAISSEAU.rayonCoque, t);
-      if (hit) {
-        this.contact(hit.point, hit.normale, v1, haut, t);
+      const hit = lancerSphere(forme, e.p, p1, VAISSEAU.rayonCoque * this.echelle(e.p, t), t);
+      // Déjà au contact et on s'en éloigne : c'est un décollage, pas un choc.
+      if (hit && !(hit.f === 0 && dot(v1, hit.normale) > 0)) {
+        this.contact(hit.point, hit.normale, v1, haut, t, dt);
         return;
       }
     } else if (forme && forme.type === 'etoile' && forme.sdf(p1, t) < 0) {
@@ -184,7 +185,24 @@ export class Vaisseau {
     else this.vol = 'ESPACE';
   }
 
-  private contact(point: Vec3, n: Vec3, v: Vec3, haut: Vec3, t: number): void {
+  /**
+   * Échelle du champ près du sol : celui des écorces est sous-estimé exprès (tracé sûr). Sans elle,
+   * la coque « touchait » un demi-mètre trop haut : pieds en l'air, et décollage impossible.
+   */
+  private echelle(p: Vec3, t: number): number {
+    const f = this.monde.formes.get(this.etat.corps);
+    if (!f || f.sdf(p, t) > VAISSEAU.rayonCoque * 4) return 1;
+    const h = 0.1;
+    const s = (q: Vec3): number => f.sdf(q, t);
+    const g = v3(
+      s(v3(p.x + h, p.y, p.z)) - s(v3(p.x - h, p.y, p.z)),
+      s(v3(p.x, p.y + h, p.z)) - s(v3(p.x, p.y - h, p.z)),
+      s(v3(p.x, p.y, p.z + h)) - s(v3(p.x, p.y, p.z - h)),
+    );
+    return Math.min(1, Math.max(0.5, length(g) / (2 * h)));
+  }
+
+  private contact(point: Vec3, n: Vec3, v: Vec3, haut: Vec3, t: number, dt: number): void {
     const e = this.etat;
     const vit = length(v);
     const vn = dot(v, n);
@@ -218,6 +236,11 @@ export class Vaisseau {
     // Glissade / rebond amorti.
     const vt = sub(v, scale(n, vn));
     e.v = add(scale(vt, 0.85), scale(n, Math.max(0, -vn) * 0.25));
+    // La glissade avance vraiment : sinon la Nasse resterait accrochée à une pente trop raide.
+    const p = add(point, scale(e.v, dt));
+    const f = this.monde.formes.get(e.corps)!;
+    const d = f.sdf(p, t) / this.echelle(p, t) - VAISSEAU.rayonCoque;
+    e.p = d < 0 ? add(p, scale(n, -d)) : p;
     this.vol = 'APPROCHE';
   }
 

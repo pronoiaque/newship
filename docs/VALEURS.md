@@ -252,6 +252,46 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `VAISSEAU.rayonEmbarquement` | 9 |
 | `VAISSEAU.ouverture_s` | 1.6 | Durée d'ouverture de la porte et de la passerelle |
 
+## [nasse]
+
+| Clé | Valeur |
+|---|---|
+| `NASSE_VUE.bascule_s` | 1.4 |
+| `NASSE_VUE.recul_m` | 15 |
+| `NASSE_VUE.hauteur_m` | 4.4 |
+| `NASSE_VUE.plongee_rad` | 0.12 |
+| `NASSE_VUE.retard_s` | 0.22 |
+| `NASSE_VUE.pulsation` | 4 |
+| `NASSE_VUE.gain_recul` | 1.4 |
+| `NASSE_VUE.marge_sol_m` | 1.2 |
+| `NASSE_VUE.redescente_ms` | 5 |
+| `NASSE_VUE.raccord_s` | 0.7 |
+| `BORD.entree_m` | 0.3 |
+| `BORD.sortie_m` | 0.15 |
+| `BORD.pesanteur` | 9 |
+| `BORD.marche` | 2.6 |
+| `BORD.course` | 4 |
+| `BORD.saut` | 2.2 |
+| `BORD.rotation_max` | 0.15 |
+| `BORD.fondu_s` | 0.8 |
+| `BORD.lanterne` | 6 |
+| `BORD.coupure_hz` | 420 |
+| `BORD.dehors_volume` | 0.4 |
+| `PERISCOPE.taille_px` | 256 |
+| `PERISCOPE.cadence_hz` | 15 |
+| `PERISCOPE.altitude_m` | 150 |
+| `PERISCOPE.altitude_repli_m` | 180 |
+| `PERISCOPE.deploiement_s` | 0.9 |
+| `PERISCOPE.champ_deg` | 62 |
+| `PERISCOPE.portee_m` | 700 |
+| `MAQUETTE.cadence_hz` | 10 |
+| `MAQUETTE.rayon_m` | 0.22 |
+| `MAQUETTE.exposant` | 0.62 |
+| `MAQUETTE.portee_m` | 47000 |
+| `NASSE_LOIN.distance_m` | 46 |
+| `NASSE_LOIN.retour_m` | 42 |
+| `NASSE_LOIN.detail` | 0.32 |
+
 ## [joueur]
 
 | Clé | Valeur |
