@@ -2,7 +2,27 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : EVO-06 « monde vivant », sprint S3 — Claie, la vie (**livré le 2026-12-11**, PR en revue)
+## Jalon courant : EVO-06 « monde vivant », sprint S4 — les habitants, et la Nasse (2026-12-23)
+
+- **49 habitants** : 9 personnages nommés et 40 villageois, en 25 modèles **sculptés par code**
+  (`src/modeles/personnage.ts`, `apparences.ts`, `tools/pnj/sculpter-habitants.ts`), sans Blender.
+  Seule l'ossature vient de Quaternius (CC0). Deux niveaux de détail, clignement des yeux.
+- **Routines** (`content/pnj.json`, `src/pnj/routine.ts`) : fonction pure de l'horloge, donc même
+  journée à chaque boucle ; déplacements sur `content/sentiers-claie.json` ; une place à chacun,
+  jamais deux au même endroit (testé sur toute la boucle).
+- **Dialogues** (`src/pnj/dialogue.ts`) : F pour parler ; une rumeur par échange, dite à la première
+  personne ; le journal garde son propre texte.
+- **Rendu** (`src/rendu/habitants.ts`) : squelettes complets limités par le préréglage, les autres
+  avancent par paliers. **Écart au plan : pas de VAT**, le nombre d'habitants ne le demandait pas.
+- **La Nasse** (`src/modeles/nasse.ts`, `src/rendu/nasse.ts`, `src/physique/coqueNasse.ts`), avancée
+  du sprint S6 : extérieur et intérieur continus, on y monte à pied par la passerelle.
+- Banc `?banc=foule`. Mesuré sur actob seulement (Intel HD 520) ; **ni la GTX 960 ni le S25 Ultra
+  n'ont été mesurés** depuis ces ajouts.
+
+Pour régénérer les modèles : `npx tsx tools/pnj/sculpter-habitants.ts --part i/n`, avec `i` **à partir
+de 0** (`0/2` puis `1/2`).
+
+### Sprint S3 — Claie, la vie (livré le 2026-12-11)
 
 Livré par pcob (code et assets), détail dans `docs/blender/LIVRAISON-S3.md` :
 

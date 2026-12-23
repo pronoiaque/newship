@@ -167,7 +167,11 @@ export const VAISSEAU = {
   altitudeRecapture: 6,
   vitesseMaxAssistance: 18,
   vitesseMinAssistance: 2,
-  rayonEmbarquement: 6,
+  /** Distance au siège (m) pour prendre les commandes ; portée de l'invite « passerelle ». */
+  rayonSiege: 1.5,
+  rayonEmbarquement: 9,
+  /** Durée d'ouverture de la porte et de la passerelle (s). */
+  ouverture_s: 1.6,
 } as const;
 
 // [joueur] — EVO-05 §6.3, valeurs de départ du banc.
@@ -537,4 +541,36 @@ export const VILLAGE = {
   /** Ambiance sonore : volume général, portée d'une source (m). */
   ambianceVolume: 0.5,
   ambiancePortee_m: 35,
+} as const;
+
+// [pnj] — EVO-06 S4 : habitants de Claie.
+export const PNJ = {
+  /** Allures (m/s) à tempo 1, et vitesses pour lesquelles les clips ne glissent pas. */
+  marche_ms: 1,
+  course_ms: 1.9,
+  clipMarche_ms: 0.75,
+  clipCourse_ms: 1.8,
+  /** Heure (s) à laquelle les villageois rentrent. */
+  retour_s: 1140,
+  /** Places en spirale autour d'un point partagé : écart (m) et nombre ; fondu vers la sienne (m). */
+  ecartPlaces_m: 0.62,
+  placesMax: 80,
+  fonduPlace_m: 4,
+  /** Distance d'interaction (m), et distance à laquelle on cesse de parler. */
+  parler_m: 2.6,
+  finParler_m: 5,
+  replique_s: 7,
+  /** Regard vers le joueur : portée (m) et débattement de la tête (rad). */
+  regard_m: 7,
+  regardMax_rad: 1.1,
+  /** Après une conversation, l'habitant rattrape son retard à cette fraction de sa vitesse. */
+  rattrapage: 0.4,
+  /** Foule : portée d'affichage (m) ; images par seconde des clips. */
+  fouleVisible_m: 260,
+  clipIps: 60,
+  /** Un squelette acquis n'est rendu à la foule qu'au-delà de cette marge (m). */
+  hysteresis_m: 3,
+  /** Lumière d'appoint (part de la couleur propre), de nuit et de jour : visages lisibles à contre-jour. */
+  appointNuit: 0.05,
+  appointJour: 0.3,
 } as const;

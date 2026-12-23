@@ -124,7 +124,12 @@
 
 ---
 
-## S4 — PNJ incarnés
+## S4 — PNJ incarnés (**livré en partie le 2026-12-23**)
+
+> **Réalisé autrement** : modèles sculptés par code au lieu du kit Blender (`src/modeles/`), un fichier
+> par habitant ; dialogue, routines et déplacement dans `src/pnj/` ; pas de VAT.
+> **Pas encore fait** : évitement local entre marcheurs, bouche et lichens animés sur la parole,
+> statues et fresques tisserandes, vidéo, banc « foule » sur pcob.
 
 **But** : 9 Vanniers nommés et environ 40 villageois, chacun reconnaissable à sa silhouette et à sa façon de bouger.
 

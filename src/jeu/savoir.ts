@@ -143,7 +143,7 @@ export class Savoir {
    * Visite d'un lieu : on apprend K-<lieu> (« j'y suis allé ») et ce que le lieu révèle, à
    * condition de connaître ce qu'il requiert ; sinon seul l'indice est noté.
    */
-  visiter(lieuId: string, t: number): Visite {
+  visiter(lieuId: string, t: number, avecPersonnages = true): Visite {
     const l = this.lieux.get(lieuId);
     if (!l) return { lieu: lieuId, appris: [], manque: [] };
     if (!this.s.lieuxVisites.includes(lieuId)) this.s.lieuxVisites.push(lieuId);
@@ -154,8 +154,8 @@ export class Savoir {
       t,
       lieuId,
     );
-    // Les personnages du lieu donnent ce qu'ils savent.
-    for (const p of this.u.personnages)
+    // Les personnages du lieu donnent ce qu'ils savent (sauf s'ils sont incarnés : on leur parle).
+    for (const p of avecPersonnages ? this.u.personnages : [])
       if (p.lieu === lieuId && manque.length === 0)
         appris.push(...this.apprendre(p.donne, t, lieuId));
     this.sauver();

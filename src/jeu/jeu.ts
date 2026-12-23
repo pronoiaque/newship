@@ -8,15 +8,21 @@ import {
   GAME_SPEED_DEFAUT,
   GAME_SPEED_PRESETS,
   PHYSIQUE,
+  PNJ,
   VAISSEAU,
 } from '../config/valeurs';
 import { Monde } from '../monde/monde';
 import { Horloge } from '../temps/horloge';
 import { Savoir, type Stockage } from './savoir';
 import { VueVillage } from '../rendu/village';
+import { VueHabitants } from '../rendu/habitants';
+import { repondre } from '../pnj/dialogue';
+import type { Habitant } from '../pnj/habitants';
 import { type LieuPose, lieuAPortee, lieuObserve, poserLieux } from './lieux';
 import { Vaisseau, commandesNeutres, type CommandesVaisseau } from '../physique/vaisseau';
 import { Joueur, type CommandesJoueur } from '../physique/joueur';
+import { aBord, sdNasse } from '../physique/coqueNasse';
+import { NASSE } from '../modeles/nasse';
 import {
   type EtatMobile,
   graviteLocale,
@@ -74,6 +80,10 @@ export class Jeu {
   readonly lieux: LieuPose[];
   /** Rendu du village de Claie (EVO-06 S2). */
   village: VueVillage | null = null;
+  /** Habitants de Claie et personnages des autres corps (EVO-06 S4). */
+  habitants: VueHabitants | null = null;
+  /** Échanges tenus avec chacun dans cette boucle. */
+  private echanges = new Map<string, number>();
   vaisseau: Vaisseau;
   joueur: Joueur;
   mode: Mode = 'combinaison';
@@ -144,11 +154,19 @@ export class Jeu {
         preReglages,
         audio: this.audio,
       });
+    if (this.monde.formes.village)
+      this.habitants = new VueHabitants(
+        scene,
+        this.monde,
+        (c) => this.vue.corps.get(c)?.racine ?? null,
+        this.lieux,
+        preReglages,
+      );
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);
     this.ciel = new Ciel(scene, this.vue.ambiant);
-    this.cockpit = new Cockpit(scene, this.camera);
+    this.cockpit = new Cockpit(scene, this.vue.nasse.tableau);
     this.ui = new Interface(uiRacine);
     this.carte = new Carte(uiRacine, this.monde);
     this.journal = new Journal(uiRacine, univers, this.savoir, (t) => this.audio.dire(t));
@@ -202,11 +220,14 @@ export class Jeu {
     const q = qRegard(scale(t1, -1), nSol);
     this.vaisseau = new Vaisseau(this.monde, {
       corps,
-      p: add(sol, scale(nSol, VAISSEAU.rayonCoque + 0.6)),
+      p: add(sol, scale(nSol, VAISSEAU.rayonCoque)),
       v: v3(),
       q,
     });
     this.vaisseau.vol = 'POSE';
+    this.equiper(this.joueur);
+    this.echanges.clear();
+    this.habitants?.finParole();
     this.appliquerOptions();
     // Le joueur regarde son vaisseau.
     this.joueur.cap = normalize(sub(t1, scale(n, dot(t1, n))));
@@ -226,6 +247,28 @@ export class Jeu {
           : 'Osier, le Hamac. Le vaisseau attend.',
         'grande',
       );
+  }
+
+  /** Le joueur se heurte à la Nasse posée, et y respire. */
+  private equiper(j: Joueur): void {
+    j.obstacle = (corps, p) => {
+      const v = this.vaisseau;
+      return v.vol === 'POSE' && v.etat.corps === corps ? sdNasse(v.versBord(p)) : Infinity;
+    };
+  }
+
+  /** Position du joueur dans la Nasse, ou null s'il n'est pas à bord. */
+  private placeABord(): Vec3 | null {
+    const v = this.vaisseau;
+    const j = this.joueur;
+    if (v.vol !== 'POSE' || v.etat.corps !== j.etat.corps) return null;
+    const p = v.versBord(add(j.etat.p, scale(j.haut, 0.5)));
+    return aBord(p) ? p : null;
+  }
+
+  private presDuSiege(): boolean {
+    const p = this.placeABord();
+    return !!p && Math.hypot(p.x, p.z - NASSE.oeil.z) < VAISSEAU.rayonSiege;
   }
 
   /** Fin de boucle : supernova (à 22:00) ou mort. */
@@ -346,30 +389,61 @@ export class Jeu {
   }
 
   private interagir(): void {
-    const t = this.horloge.t;
     if (this.mode === 'combinaison') {
-      if (this.distanceAuVaisseau() < VAISSEAU.rayonEmbarquement) {
+      if (this.presDuSiege()) {
         this.mode = 'vaisseau';
         this.regardLibre = { lacet: 0, site: 0 };
-        this.ui.annoncer('À bord.');
+        this.ui.annoncer('Aux commandes.');
+        return;
       }
+      const h = this.interlocuteur();
+      if (h) this.parler(h);
       return;
     }
     const v = this.vaisseau;
-    if (v.vol === 'POSE' || v.vitesse() < 1) {
-      // Sortie par le sas, dans le repère du corps du vaisseau.
-      const sas = v.sas();
-      this.joueur = Object.assign(new Joueur(this.monde, v.etat.corps, sas), {
+    if (v.vol === 'POSE') {
+      // On se lève derrière le siège : la porte et la passerelle sont ouvertes.
+      this.joueur = Object.assign(new Joueur(this.monde, v.etat.corps, v.deboutPresDuSiege()), {
         o2: this.joueur.o2,
         jetpack: this.joueur.jetpack,
       });
-      const f = this.monde.formes.get(v.etat.corps);
-      if (f) this.joueur.etat.v = v3();
+      this.equiper(this.joueur);
       this.joueur.haut = normalize(qRot(v.etat.q, v3(0, 1, 0)));
-      this.joueur.cap = normalize(qRot(v.etat.q, v3(0, 0, 1)));
+      this.joueur.cap = normalize(qRot(v.etat.q, v3(0.35, 0, -1)));
       this.mode = 'combinaison';
-      void t;
-    } else this.ui.annoncer('Trop rapide pour sortir.');
+    } else this.ui.annoncer('Pose-toi d’abord.');
+  }
+
+  private interlocuteur(): Habitant | null {
+    const j = this.joueur;
+    return this.habitants?.aPortee(j.etat.corps, j.etat.p, j.cap) ?? null;
+  }
+
+  /** Un échange avec un habitant : une rumeur nouvelle s'il en a, sinon il bavarde. */
+  private parler(h: Habitant): void {
+    const t = this.horloge.t;
+    const n = this.echanges.get(h.id) ?? 0;
+    this.echanges.set(h.id, n + 1);
+    const p = this.univers.personnages.find((x) => x.id === h.id);
+    const lieu = this.univers.lieux.find((l) => l.id === p?.lieu);
+    const peut = !lieu || lieu.requis.every((r) => this.savoir.connait(r) || r === `K-${lieu.id}`);
+    const r = repondre(
+      h,
+      p?.donne ?? [],
+      (id) => this.savoir.connait(id),
+      (id) => this.savoir.texte(id),
+      peut,
+      n,
+      t,
+    );
+    this.habitants?.parlerA(h);
+    this.ui.sousTitrer(`${h.nom} : ${r.texte}`, PNJ.replique_s * 1000);
+    this.audio.babil(h.id, r.texte);
+    if (r.apprend) {
+      this.savoir.apprendre([r.apprend], t, lieu?.id ?? null);
+      this.ui.annoncer(this.savoir.texte(r.apprend), 'savoir');
+      this.audio.carillon();
+    }
   }
 
   private distanceAuVaisseau(): number {
@@ -421,6 +495,7 @@ export class Jeu {
         c.lacet = 0;
         c.site = 0;
       }
+      this.joueur.abri = this.placeABord() !== null;
       this.joueur.pas(h, t, c);
       // Le vaisseau, inoccupé, continue de subir la physique (s'il n'est pas posé).
       if (this.vaisseau.vol !== 'POSE') this.vaisseau.pas(h, t, commandesNeutres());
@@ -473,13 +548,13 @@ export class Jeu {
     }
     this.lieuCourant = lieu.id;
     const deja = this.savoir.aVisite(lieu.id);
-    const v = this.savoir.visiter(lieu.id, t);
+    const v = this.savoir.visiter(lieu.id, t, !this.habitants?.pret);
     this.ui.annoncer(`${lieu.nom}`, 'lieu');
     if (v.manque.length > 0)
       this.ui.sousTitrer(`« ${lieu.indice} » — il manque encore quelque chose pour comprendre.`);
     const pnj = this.univers.personnages.find((p) => p.lieu === lieu.id);
     const nouveaux = v.appris.filter((x) => !x.startsWith('K-'));
-    if (pnj && v.manque.length === 0) {
+    if (pnj && !this.habitants?.pret && v.manque.length === 0) {
       const texte = pnj.donne.map((d) => this.savoir.texte(d)).join(' ');
       this.ui.sousTitrer(`${pnj.nom} : ${texte}`, 9000);
       this.audio.babil(pnj.id, texte);
@@ -566,7 +641,7 @@ export class Jeu {
         qAxeAngle(v3(1, 0, 0), this.regardLibre.site),
       );
       q = qMul(qv, qLibre);
-      const decal = this.vueExterne ? v3(0, 4, -16) : v3(0, 0.9, 0.9);
+      const decal = this.vueExterne ? v3(0, 4, -16) : NASSE.oeil;
       oeil = add(versMonde(m, v.etat.corps, v.etat.p, t), qRot(qv, decal));
     } else {
       const j = this.joueur;
@@ -576,14 +651,39 @@ export class Jeu {
     }
     this.camera.position.set(0, 0, 0);
     this.camera.rotationQuaternion!.set(q.x, q.y, q.z, q.w);
-    this.cockpit.setEnabled(this.mode === 'vaisseau' && !this.vueExterne);
     const pxParRad = this.engine.getRenderHeight() / this.camera.fov;
     const qVaisseau = orientationMonde(m, v.etat, t);
-    this.vue.mettreAJour(t, oeil, this.camera, pxParRad, {
-      p: versMonde(m, v.etat.corps, v.etat.p, t),
-      q: qVaisseau,
+    const pVaisseau = versMonde(m, v.etat.corps, v.etat.p, t);
+    this.vue.mettreAJour(t, oeil, this.camera, pxParRad, { p: pVaisseau, q: qVaisseau });
+    const jv = this.joueur;
+    this.habitants?.mettreAJour(
+      this.enPause ? 0 : Math.min(0.1, this.engine.getDeltaTime() / 1000),
+      t,
+      this.mode === 'combinaison' ? { corps: jv.etat.corps, p: jv.etat.p, oeil: jv.oeil() } : null,
+      this.mode === 'vaisseau'
+        ? { corps: v.etat.corps, p: v.etat.p }
+        : { corps: jv.etat.corps, p: jv.oeil() },
+    );
+    const ax = this.entrees.axes;
+    const aux = this.mode === 'vaisseau' && v.vol !== 'POSE' ? 1 : 0;
+    this.vue.nasse.mettreAJour(Math.min(0.1, this.engine.getDeltaTime() / 1000), {
       poussee: v.intensitePoussee,
-      visible: this.mode === 'combinaison' || this.vueExterne,
+      ouverte: v.vol === 'POSE',
+      manches: {
+        tangage: aux * ax.tangage,
+        roulis: aux * ax.roulis,
+        avant: aux * ax.avant,
+        vertical: aux * ax.vertical,
+      },
+      aiguilles: [
+        Math.sqrt(v.vitesse() / 400),
+        Math.log10(1 + Math.max(0, v.altitude(t))) / 5,
+        length(graviteLocale(m, v.etat, t)) / 20,
+        v.carburant / VAISSEAU.carburant_s,
+        1 - v.degats,
+        t / this.horloge.duree,
+      ],
+      distance: length(sub(pVaisseau, oeil)),
     });
     // Atmosphère : voilée quand on est dedans (on la voit au-dessus de soi).
     const corpsCourant = this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps;
@@ -619,7 +719,7 @@ export class Jeu {
     const couleur = couleurVeilleuse(t / this.horloge.duree);
     this.vue.lumiere.diffuse = couleur;
     this.lumiereProche.soleil.diffuse = couleur;
-    this.ciel.mettreAJour({
+    const jour = this.ciel.mettreAJour({
       haut: normalize(sub(oeil, pCorps)),
       soleil: scale(versEtoile, 1 / dEtoile),
       demiAngle: Math.atan(m.rails.rayon('veilleuse', t) / dEtoile),
@@ -627,6 +727,7 @@ export class Jeu {
       densite: atm ? Math.min(1, Math.max(0, 1 - alt / epaisseur)) : 0,
       couleurSoleil: couleur,
     });
+    this.habitants?.eclairer(jour);
     this.interfaceFrame(oeil, q);
   }
 
@@ -735,10 +836,16 @@ export class Jeu {
         };
       });
     let interaction: string | null = null;
-    if (this.mode === 'combinaison' && this.distanceAuVaisseau() < VAISSEAU.rayonEmbarquement)
-      interaction = 'F : embarquer';
+    if (this.mode === 'combinaison' && this.presDuSiege())
+      interaction = 'F : prendre les commandes';
+    else if (
+      this.mode === 'combinaison' &&
+      !this.placeABord() &&
+      this.distanceAuVaisseau() < VAISSEAU.rayonEmbarquement
+    )
+      interaction = 'La passerelle est baissée : monte à bord';
     else if (this.mode === 'vaisseau' && v.vol === 'POSE')
-      interaction = 'F : sortir · Espace : décoller';
+      interaction = 'F : se lever · Espace : décoller';
     const vv = length(vRel) > 0.5 ? this.projeter(vRel, q) : null;
     const pc = this.projeter(dCible, q);
     this.ui.mettreAJour({
@@ -774,7 +881,7 @@ export class Jeu {
       temps: this.horloge.heure(),
       avertissement: this.horloge.enAvertissement(),
     });
-    if (this.mode === 'vaisseau' && !this.vueExterne) {
+    if (this.mode === 'vaisseau' || this.placeABord()) {
       const qv = orientationMonde(m, v.etat, t);
       const loc = this.trajectoire.map((p) =>
         qRot(qConj(qv), sub(p, versMonde(m, v.etat.corps, v.etat.p, t))),
@@ -883,6 +990,7 @@ export class Jeu {
     } else {
       this.joueur = new Joueur(this.monde, corps, add(sol, scale(n, alt + 0.1)));
       this.joueur.cap = t1;
+      this.equiper(this.joueur);
       this.mode = 'combinaison';
     }
   }

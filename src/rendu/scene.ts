@@ -1,3 +1,4 @@
+import { VueNasse } from './nasse';
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
@@ -10,13 +11,11 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
-import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder';
 import { CreateCylinder } from '@babylonjs/core/Meshes/Builders/cylinderBuilder';
 import { CreateTube } from '@babylonjs/core/Meshes/Builders/tubeBuilder';
 import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder';
-import { CreateCapsule } from '@babylonjs/core/Meshes/Builders/capsuleBuilder';
 import type { Camera } from '@babylonjs/core/Cameras/camera';
-import { ATMOSPHERES, VAISSEAU } from '../config/valeurs';
+import { ATMOSPHERES } from '../config/valeurs';
 import type { Monde } from '../monde/monde';
 import { type Vec3, add, length, normalize, scale, sub } from '../physics/vec3';
 import { type Quat, qConj, qRot } from '../physics/quat';
@@ -59,7 +58,7 @@ export class VueSysteme {
   private readonly queue: Mesh;
   private readonly fond: Mesh;
   readonly vaisseau: TransformNode;
-  private readonly flamme: Mesh;
+  readonly nasse: VueNasse;
   private readonly balises = new Map<string, Mesh>();
   private derniereIles = 1;
 
@@ -200,57 +199,7 @@ export class VueSysteme {
     // --- Vaisseau ---
     this.vaisseau = new TransformNode('vaisseau', scene);
     this.vaisseau.rotationQuaternion = Quaternion.Identity();
-    const coque = new StandardMaterial('mat-coque', scene);
-    coque.diffuseColor = Color3.FromHexString('#c9b48c');
-    coque.specularColor = new Color3(0.1, 0.1, 0.1);
-    const bois = new StandardMaterial('mat-bois', scene);
-    bois.diffuseColor = Color3.FromHexString('#7a5634');
-    bois.specularColor = Color3.Black();
-    const corpsV = CreateCapsule('v-corps', { radius: 1.6, height: 6.4, tessellation: 16 }, scene);
-    corpsV.rotation.x = Math.PI / 2;
-    corpsV.material = coque;
-    corpsV.parent = this.vaisseau;
-    const verriere = CreateSphere('v-verriere', { diameter: 2.2, segments: 12 }, scene);
-    verriere.position.set(0, 0.9, 1.6);
-    const mv = new StandardMaterial('mat-verre', scene);
-    mv.diffuseColor = new Color3(0.4, 0.6, 0.7);
-    mv.alpha = 0.35;
-    verriere.material = mv;
-    verriere.parent = this.vaisseau;
-    for (const [x, z] of [
-      [1.6, 1.5],
-      [-1.6, 1.5],
-      [0, -2.2],
-    ] as const) {
-      const pied = CreateCylinder('v-patin', { height: 2.2, diameter: 0.25 }, scene);
-      pied.position.set(x, -1.6, z);
-      pied.material = bois;
-      pied.parent = this.vaisseau;
-      const sabot = CreateCylinder('v-sabot', { height: 0.15, diameter: 0.9 }, scene);
-      sabot.position.set(x, -2.7, z);
-      sabot.material = bois;
-      sabot.parent = this.vaisseau;
-    }
-    for (const x of [-1, 1]) {
-      const aile = CreateBox('v-aile', { width: 2.6, height: 0.18, depth: 2.2 }, scene);
-      aile.position.set(x * 2.4, -0.2, -0.6);
-      aile.material = bois;
-      aile.parent = this.vaisseau;
-    }
-    this.flamme = CreateCylinder(
-      'v-flamme',
-      { height: 3, diameterTop: 1.1, diameterBottom: 0 },
-      scene,
-    );
-    this.flamme.rotation.x = Math.PI / 2;
-    this.flamme.position.set(0, 0, -5);
-    const mfl = new StandardMaterial('mat-flamme', scene);
-    mfl.disableLighting = true;
-    mfl.emissiveColor = Color3.FromHexString('#ffb46b');
-    mfl.alpha = 0.7;
-    this.flamme.material = mfl;
-    this.flamme.parent = this.vaisseau;
-    for (const m of this.vaisseau.getChildMeshes()) m.isPickable = false;
+    this.nasse = new VueNasse(scene, this.vaisseau);
   }
 
   /** Reconstruit les balises (une couleur pour les lieux déjà visités). */
@@ -392,7 +341,7 @@ export class VueSysteme {
     cam: Vec3,
     camera: Camera,
     pxParRad: number,
-    vaisseau: { p: Vec3; q: Quat; poussee: number; visible: boolean },
+    vaisseau: { p: Vec3; q: Quat },
   ): void {
     const m = this.monde;
     budget.restantMs = RELIEF.budgetMs;
@@ -446,12 +395,9 @@ export class VueSysteme {
     segment(this.queue, sub(bout, cam), sub(pEr, cam), 90);
 
     // Vaisseau.
-    this.vaisseau.setEnabled(vaisseau.visible);
     const rv = sub(vaisseau.p, cam);
     this.vaisseau.position.set(rv.x, rv.y, rv.z);
     this.vaisseau.rotationQuaternion!.set(vaisseau.q.x, vaisseau.q.y, vaisseau.q.z, vaisseau.q.w);
-    this.flamme.setEnabled(vaisseau.poussee > 0.05);
-    this.flamme.scaling.y = 0.4 + vaisseau.poussee;
 
     // Le fond suit la caméra (infiniteDistance) ; la lampe aussi.
     this.lampe.position.copyFrom(camera.position);
@@ -471,7 +417,4 @@ export class VueSysteme {
     // De l'intérieur, le dôme de ciel (ciel.ts) remplace la coquille.
     for (const [id, a] of this.atmos) a.setEnabled(!(id === corps && dedans));
   }
-
-  /** Hauteur de coque pour la pose (débogage visuel). */
-  static readonly hauteurPatins = VAISSEAU.hauteurPatins;
 }

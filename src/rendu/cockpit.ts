@@ -1,5 +1,4 @@
 import type { Scene } from '@babylonjs/core/scene';
-import type { Camera } from '@babylonjs/core/Cameras/camera';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
@@ -30,7 +29,7 @@ const km = (m: number): string =>
   Math.abs(m) >= 1000 ? `${(m / 1000).toFixed(2)} km` : `${m.toFixed(0)} m`;
 
 /**
- * Cockpit diégétique (EVO-04 §6) : la console est un objet 3D attaché à la caméra, ses
+ * Cockpit diégétique (EVO-04 §6) : la console est une ardoise posée sur le pupitre de la Nasse, ses
  * instruments sont peints dans une DynamicTexture (lanterne-horloge, vitesse, altitude,
  * carburant, état du contact, cible, trajectoire prédite sur 2 minutes).
  */
@@ -39,12 +38,11 @@ export class Cockpit {
   private readonly tex: DynamicTexture;
   private dernier = 0;
 
-  constructor(scene: Scene, camera: Camera) {
-    this.racine = new TransformNode('cockpit', scene);
-    this.racine.parent = camera;
-    const console = CreatePlane('console', { width: 1.1, height: 0.42 }, scene);
-    console.position.set(0, -0.42, 0.75);
-    console.rotation.x = 0.55;
+  constructor(scene: Scene, support: TransformNode) {
+    this.racine = new TransformNode('v-int-console', scene);
+    this.racine.parent = support;
+    // Ardoise encadrée de laiton, couchée sur le pupitre.
+    const console = CreatePlane('v-int-ardoise', { width: 0.58, height: 0.222 }, scene);
     this.tex = new DynamicTexture('tex-console', { width: 1024, height: 392 }, scene, true);
     const m = new StandardMaterial('mat-console', scene);
     m.disableLighting = true;
@@ -52,30 +50,24 @@ export class Cockpit {
     m.diffuseColor = Color3.Black();
     console.material = m;
     console.parent = this.racine;
-    // Montants de la verrière et rebord (bois et laiton).
-    const bois = new StandardMaterial('mat-montant', scene);
-    bois.diffuseColor = Color3.FromHexString('#3a2a1c');
-    bois.emissiveColor = Color3.FromHexString('#1a120b');
-    bois.specularColor = Color3.Black();
-    for (const x of [-1, 1]) {
-      const mt = CreateBox('montant', { width: 0.05, height: 1.6, depth: 0.05 }, scene);
-      mt.position.set(x * 0.95, 0.15, 0.9);
-      mt.rotation.z = x * 0.35;
-      mt.material = bois;
-      mt.parent = this.racine;
+    const laiton = new StandardMaterial('mat-cadre', scene);
+    laiton.diffuseColor = Color3.FromHexString('#a87c34');
+    laiton.specularColor = new Color3(0.2, 0.17, 0.1);
+    for (const [w, h, x, y] of [
+      [0.62, 0.02, 0, 0.12],
+      [0.62, 0.02, 0, -0.12],
+      [0.02, 0.25, 0.3, 0],
+      [0.02, 0.25, -0.3, 0],
+    ] as const) {
+      const b = CreateBox('v-int-cadre', { width: w, height: h, depth: 0.03 }, scene);
+      b.position.set(x, y, 0.005);
+      b.material = laiton;
+      b.parent = this.racine;
     }
-    const rebord = CreateBox('rebord', { width: 2.2, height: 0.08, depth: 0.3 }, scene);
-    rebord.position.set(0, -0.62, 0.85);
-    rebord.material = bois;
-    rebord.parent = this.racine;
-    for (const mesh of this.racine.getChildMeshes()) {
-      mesh.isPickable = false;
-      mesh.renderingGroupId = 1;
-    }
-  }
-
-  setEnabled(on: boolean): void {
-    this.racine.setEnabled(on);
+    const p = { x: 0, y: -0.245, z: 1.845 };
+    this.racine.position.set(p.x, p.y, p.z);
+    this.racine.rotation.x = 0.88;
+    for (const mesh of this.racine.getChildMeshes()) mesh.isPickable = false;
   }
 
   mettreAJour(i: InfosCockpit): void {

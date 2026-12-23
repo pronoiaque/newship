@@ -1,0 +1,610 @@
+{
+  "points": {
+    "place_1": {
+      "x": 0,
+      "z": -11
+    },
+    "place_2": {
+      "x": 7,
+      "z": -9
+    },
+    "place_3": {
+      "x": 1,
+      "z": -19
+    },
+    "place_4": {
+      "x": 11,
+      "z": -13
+    },
+    "gue": {
+      "x": 5,
+      "z": -29
+    },
+    "berge": {
+      "x": -30,
+      "z": -8
+    },
+    "moulin": {
+      "x": -46,
+      "z": 6
+    },
+    "musee": {
+      "x": -17,
+      "z": -3
+    },
+    "saule": {
+      "x": -6,
+      "z": 10
+    },
+    "ascenseur": {
+      "liaison": 0,
+      "cote": "de"
+    },
+    "hune": {
+      "liaison": 0,
+      "cote": "vers"
+    },
+    "allee": {
+      "x": 3,
+      "z": 32
+    },
+    "rampe_pied": {
+      "x": 4,
+      "z": 88
+    },
+    "rampe": {
+      "ancre": "rampe:ANC_envol_1"
+    },
+    "crete": {
+      "x": 14,
+      "z": 97
+    },
+    "ateliers": {
+      "x": -27,
+      "z": 32
+    },
+    "atelier_jonc": {
+      "ancre": "atelier_jonc:ANC_porte_1",
+      "porte": true
+    },
+    "jardins": {
+      "x": 38,
+      "z": 44
+    },
+    "ruches": {
+      "x": 57,
+      "z": 50
+    },
+    "combe_saules": {
+      "x": 60,
+      "z": 72
+    },
+    "belvedere": {
+      "x": -34,
+      "z": 56
+    },
+    "maison_1": {
+      "ancre": "maison_1:ANC_porte_1",
+      "porte": true
+    },
+    "maison_2": {
+      "ancre": "maison_2:ANC_porte_1",
+      "porte": true
+    },
+    "maison_3": {
+      "ancre": "maison_3:ANC_porte_1",
+      "porte": true
+    },
+    "maison_4": {
+      "ancre": "maison_4:ANC_porte_1",
+      "porte": true
+    },
+    "maison_6": {
+      "ancre": "maison_6:ANC_porte_1",
+      "porte": true
+    },
+    "maison_7": {
+      "ancre": "maison_7:ANC_porte_1",
+      "porte": true
+    },
+    "maison_8": {
+      "ancre": "maison_8:ANC_porte_1",
+      "porte": true
+    },
+    "maison_9": {
+      "ancre": "maison_9:ANC_porte_1",
+      "porte": true
+    },
+    "maison_10": {
+      "ancre": "maison_10:ANC_porte_1",
+      "porte": true
+    },
+    "maison_14": {
+      "ancre": "maison_14:ANC_porte_1",
+      "porte": true
+    }
+  },
+  "nommes": [
+    {
+      "id": "clisse",
+      "nom": "Doyenne Clisse",
+      "echelle": 0.94,
+      "profil": {
+        "tempo": 0.62,
+        "amplitude": 0.7,
+        "voute": 0.32,
+        "tete": -0.05,
+        "curiosite": 0.8,
+        "sautille": 0
+      },
+      "routine": [
+        [
+          0,
+          "hune",
+          "parole"
+        ],
+        [
+          330,
+          "musee",
+          "attente"
+        ],
+        [
+          620,
+          "place_1",
+          "parole"
+        ],
+        [
+          880,
+          "place_1",
+          "regarder"
+        ],
+        [
+          960,
+          "hune",
+          "regarder"
+        ]
+      ],
+      "repliques": [
+        "Les fils du musée… Je les ai époussetés toute ma vie sans savoir les lire.",
+        "Assieds-toi si tu veux. La journée est courte, ces temps-ci.",
+        "Mes perles s’usent. Moi aussi, mais moins vite."
+      ],
+      "paroles": {
+        "R-ACCORDS": "Ma grand-mère disait : « Trois chants ouvrent la porte du ciel. » Je n’ai jamais su lesquels.",
+        "R-NAVETTE": "Pose ta main sur la Navette d’ivoire, au musée. En soixante ans, je ne l’ai jamais sentie froide.",
+        "R-MUSEE": "Je vais t’avouer une chose : ces « cordes » du musée, personne ne les a jamais lues. Moi non plus."
+      }
+    },
+    {
+      "id": "jonc",
+      "nom": "Jonc",
+      "echelle": 1.08,
+      "profil": {
+        "tempo": 0.88,
+        "amplitude": 1.05,
+        "voute": 0.1,
+        "tete": -0.08,
+        "curiosite": 0.4,
+        "sautille": 0
+      },
+      "routine": [
+        [
+          0,
+          "rampe",
+          "designer"
+        ],
+        [
+          300,
+          "atelier_jonc",
+          "designer"
+        ],
+        [
+          760,
+          "rampe_pied",
+          "attente"
+        ],
+        [
+          880,
+          "rampe_pied",
+          "regarder"
+        ],
+        [
+          960,
+          "rampe",
+          "designer"
+        ],
+        [
+          1200,
+          "rampe",
+          "regarder"
+        ]
+      ],
+      "repliques": [
+        "La Nasse tient avec de la résine et de la mauvaise foi.",
+        "Touche pas au joint. Il est vivant, je crois.",
+        "Si ça grince, c’est bon signe. Si ça ne grince plus, cours."
+      ],
+      "paroles": {
+        "R-REACTEUR": "Si ton réacteur grésille, c’est que tu frôles un fil. Ne l’accuse pas trop vite !",
+        "R-QUENOUILLE": "Ne pose jamais la Nasse moteur allumé sur un caillou de fibres. Jamais."
+      }
+    },
+    {
+      "id": "liane",
+      "nom": "Liane",
+      "echelle": 0.72,
+      "profil": {
+        "tempo": 1.35,
+        "amplitude": 1.2,
+        "voute": -0.05,
+        "tete": 0.1,
+        "curiosite": 1,
+        "sautille": 0.8
+      },
+      "routine": [
+        [
+          0,
+          "place_2",
+          "attente"
+        ],
+        [
+          70,
+          "gue",
+          "accroupi"
+        ],
+        [
+          190,
+          "place_1",
+          "saluer"
+        ],
+        [
+          300,
+          "saule",
+          "attente"
+        ],
+        [
+          400,
+          "allee",
+          "saluer"
+        ],
+        [
+          520,
+          "jardins",
+          "accroupi"
+        ],
+        [
+          690,
+          "place_2",
+          "attente"
+        ],
+        [
+          880,
+          "place_2",
+          "regarder"
+        ],
+        [
+          950,
+          "gue",
+          "accroupi"
+        ],
+        [
+          1080,
+          "place_1",
+          "parole"
+        ],
+        [
+          1200,
+          "maison_1",
+          "attente"
+        ]
+      ],
+      "repliques": [
+        "Hm hm hmm… Tu connais la suite, toi ?",
+        "J’ai compté douze poissons-rubans. Ou deux fois six.",
+        "Le puits m’a répondu, je te jure !"
+      ],
+      "paroles": {
+        "R-PUITS": "Tu sais quoi ? Le vieux puits, la nuit, il chante. Si, si. Colle ton oreille !",
+        "R-BERCEUSE": "Hmm hmm hmm… Cet air ? Personne ne me l’a appris. Il était déjà là."
+      }
+    },
+    {
+      "id": "rotin",
+      "nom": "Rotin",
+      "echelle": 1.02,
+      "profil": {
+        "tempo": 0.95,
+        "amplitude": 0.7,
+        "voute": -0.06,
+        "tete": 0.14,
+        "curiosite": 0.5,
+        "sautille": 0
+      },
+      "routine": [
+        [
+          0,
+          "rampe",
+          "designer"
+        ]
+      ],
+      "repliques": [
+        "Une carte n’est jamais finie. Elle est seulement interrompue.",
+        "Ce point rouge ? Non. Pas aujourd’hui."
+      ],
+      "fixe": {
+        "lieu": "os8"
+      },
+      "paroles": {
+        "R-VIME": "Vime est partie vers Lisière il y a dix ans. Elle n’est jamais revenue. J’ai gardé sa place à table.",
+        "R-ANNEAU": "J’ai vu l’anneau d’Ourlet perdre des pans entiers. Ça ne s’use pas comme ça, un anneau.",
+        "R-BOURRE": "Entre Soufflet et Reflux, attention : il flotte des cailloux de fibres. Doux à l’œil, moins à la coque."
+      }
+    },
+    {
+      "id": "raphia",
+      "nom": "Raphia",
+      "echelle": 1.0,
+      "profil": {
+        "tempo": 0.85,
+        "amplitude": 1.35,
+        "voute": -0.04,
+        "tete": 0.04,
+        "curiosite": 0.7,
+        "sautille": 0
+      },
+      "routine": [
+        [
+          0,
+          "place_3",
+          "parole"
+        ],
+        [
+          420,
+          "allee",
+          "appeler"
+        ],
+        [
+          600,
+          "place_3",
+          "parole"
+        ],
+        [
+          880,
+          "place_3",
+          "regarder"
+        ],
+        [
+          960,
+          "place_3",
+          "parole"
+        ],
+        [
+          1205,
+          "maison_3",
+          "regarder"
+        ]
+      ],
+      "repliques": [
+        "Approche ! L’histoire commence toujours quand quelqu’un arrive.",
+        "On dit que le ciel est une corbeille renversée. On dit beaucoup de choses.",
+        "Applaudis à la fin. Il y aura une fin, crois-moi."
+      ],
+      "paroles": {
+        "R-CARENE": "Au-delà d’Ourlet tourne une épave énorme. Ce n’est pas un conte, celui-là : je l’ai vue.",
+        "R-CONFINS": "Tout au bout du système, une tour clignote. Personne ne sait pour qui.",
+        "R-TROIS": "Les anciens étaient trois à décider. Toujours trois. Retiens ça, petite navette."
+      }
+    },
+    {
+      "id": "chanvre",
+      "nom": "Chanvre",
+      "echelle": 0.98,
+      "profil": {
+        "tempo": 0.8,
+        "amplitude": 0.8,
+        "voute": 0.05,
+        "tete": 0.3,
+        "curiosite": 0.3,
+        "sautille": 0
+      },
+      "routine": [
+        [
+          0,
+          "hune",
+          "regarder"
+        ],
+        [
+          480,
+          "place_4",
+          "designer"
+        ],
+        [
+          700,
+          "hune",
+          "regarder"
+        ]
+      ],
+      "repliques": [
+        "Mm ? Ah, tu es là depuis longtemps ?",
+        "J’ai encore perdu une étoile. Elle était pourtant là hier.",
+        "Lève la tête. Non, plus haut."
+      ],
+      "paroles": {
+        "R-OMBRELLE": "Regarde tout près de l’étoile, sans te brûler : une voile y brille. Je ne l’ai pas rêvée.",
+        "R-FRIMAS": "La géante bleue a des aurores en forme de fils. De fils tendus, comme sur un métier.",
+        "R-TACHE": "Une tache sombre grandit sur la Veilleuse. Je la mesure chaque matin. Je n’aime pas ce que je mesure."
+      }
+    },
+    {
+      "id": "jute",
+      "nom": "Jute",
+      "echelle": 1.0,
+      "profil": {
+        "tempo": 1.25,
+        "amplitude": 1.1,
+        "voute": -0.08,
+        "tete": 0.02,
+        "curiosite": 0.6,
+        "sautille": 0
+      },
+      "routine": [
+        [
+          0,
+          "rampe_pied",
+          "attente"
+        ],
+        [
+          240,
+          "crete",
+          "saluer"
+        ],
+        [
+          430,
+          "place_4",
+          "parole"
+        ],
+        [
+          640,
+          "rampe",
+          "designer"
+        ],
+        [
+          880,
+          "rampe",
+          "regarder"
+        ],
+        [
+          960,
+          "crete",
+          "attente"
+        ]
+      ],
+      "repliques": [
+        "Encore debout ? J’avais parié sur la deuxième seconde de vol.",
+        "Ma place, normalement, c’est la tienne.",
+        "Reviens entier. J’ai besoin de quelqu’un à battre."
+      ],
+      "paroles": {
+        "R-REMOUS": "Sur la lune de Reflux, j’ai vu tomber deux fois le même rocher. Le même, je te dis !",
+        "R-HARMONIQUE": "Va sur la lune de Diapason et saute. Tu toucheras presque le ciel."
+      }
+    },
+    {
+      "id": "alfa",
+      "nom": "Alfa",
+      "echelle": 0.96,
+      "profil": {
+        "tempo": 0.9,
+        "amplitude": 1.0,
+        "voute": 0.08,
+        "tete": -0.12,
+        "curiosite": 0.9,
+        "sautille": 0
+      },
+      "routine": [
+        [
+          0,
+          "combe_saules",
+          "accroupi"
+        ],
+        [
+          380,
+          "ruches",
+          "designer"
+        ],
+        [
+          640,
+          "jardins",
+          "accroupi"
+        ],
+        [
+          880,
+          "jardins",
+          "regarder"
+        ],
+        [
+          960,
+          "combe_saules",
+          "accroupi"
+        ]
+      ],
+      "repliques": [
+        "Chut. La mousse écoute.",
+        "Sens-moi ce pollen. Trop doré pour la saison.",
+        "Les saules penchent tous du même côté. Pas celui du vent."
+      ],
+      "paroles": {
+        "R-LICHENS": "Nos lichens ne sont pas d’ici. Ils viennent du ciel : regarde comme ils poussent, tournés vers le haut.",
+        "R-SAULES": "As-tu remarqué ? Les saules géants poussent toujours en ligne droite. Aucune graine ne fait ça toute seule."
+      }
+    },
+    {
+      "id": "sisal",
+      "nom": "Sisal",
+      "echelle": 1.05,
+      "profil": {
+        "tempo": 0.75,
+        "amplitude": 0.75,
+        "voute": 0,
+        "tete": 0.16,
+        "curiosite": 0.4,
+        "sautille": 0
+      },
+      "routine": [
+        [
+          0,
+          "rampe",
+          "regarder"
+        ]
+      ],
+      "repliques": [
+        "Ici, on n’attend pas. On regarde venir.",
+        "Un, deux, trois. Trois doigts, mille ans."
+      ],
+      "fixe": {
+        "lieu": "pe1"
+      },
+      "paroles": {
+        "R-ERRANTE": "Une comète revient cette année. La dernière fois, c’était il y a mille ans. J’ai refait le calcul trois fois.",
+        "R-CENDRE": "Cendre fume plus que d’habitude. Note-le, toi aussi : à deux, on nous croira."
+      }
+    }
+  ],
+  "villageois": {
+    "nombre": 40,
+    "seed": 2212,
+    "lieux": [
+      "place_1",
+      "place_2",
+      "place_3",
+      "place_4",
+      "gue",
+      "berge",
+      "moulin",
+      "musee",
+      "saule",
+      "allee",
+      "rampe_pied",
+      "ateliers",
+      "jardins",
+      "ruches",
+      "belvedere",
+      "crete"
+    ],
+    "repliques": [
+      "Belle lumière, ce matin.",
+      "Tu décolles bientôt ? Tout le village en parle.",
+      "Attention à la rivière, elle est plus lente que toi.",
+      "J’ai retressé tout le toit. Regarde pas de trop près.",
+      "La Doyenne est dans la Hune, comme toujours.",
+      "Tu as une tête à avoir déjà vécu cette journée.",
+      "Bon vent, pilote.",
+      "Il paraît que le puits a encore chanté."
+    ],
+    "repliquesSoir": [
+      "La Veilleuse a une drôle de couleur…",
+      "Je rentre. Tu devrais aussi.",
+      "Tu sens cette chaleur ?"
+    ]
+  }
+}

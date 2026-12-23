@@ -1,9 +1,19 @@
 import { ATMOSPHERES, SOI, VAISSEAU } from '../config/valeurs';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
-import { type Quat, qAxeAngle, qAxes, qEntreLimite, qMul, qNorm, qRot } from '../physics/quat';
+import {
+  type Quat,
+  qAxeAngle,
+  qAxes,
+  qConj,
+  qEntreLimite,
+  qMul,
+  qNorm,
+  qRot,
+} from '../physics/quat';
 import type { Monde } from '../monde/monde';
 import { type EtatMobile, altitude, changerDominant, graviteLocale, hautLocal } from './repere';
 import { lancerSphere } from './contact';
+import { NASSE } from '../modeles/nasse';
 
 export type EtatVol = 'ESPACE' | 'ATMOSPHERE' | 'APPROCHE' | 'POSE' | 'IMPACT';
 
@@ -217,13 +227,14 @@ export class Vaisseau {
     this.dernierImpact = { vitesse: vit, t };
   }
 
-  /** Point de sortie du pilote (à côté du sas, sur le sol). */
-  sas(): Vec3 {
-    const ax = qAxes(this.etat.q);
-    return add(
-      add(this.etat.p, scale(ax.droite, VAISSEAU.rayonCoque + 1.2)),
-      scale(ax.haut, -VAISSEAU.hauteurPatins + 0.9),
-    );
+  /** Là où se lève le pilote : debout derrière le siège, sur le plancher. */
+  deboutPresDuSiege(): Vec3 {
+    return this.pointLocal(v3(0, NASSE.plancher + 0.02, 0.2));
+  }
+
+  /** Point du corps → repère du vaisseau. */
+  versBord(p: Vec3): Vec3 {
+    return qRot(qConj(this.etat.q), sub(p, this.etat.p));
   }
 
   /** Ré-oriente le vaisseau posé (utile au réveil). */
