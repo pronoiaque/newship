@@ -32,3 +32,7 @@ En M1, seul le **validateur** a été porté en TypeScript (`tools/lib/universeC
 exécuté en CI). Les données source (`tools/m0/univers_data.py`) et le rendu des documents
 restent en Python : les porter n'apporte rien tant que l'univers ne bouge pas. À décider
 le jour où l'on modifie l'univers (M5 au plus tard).
+
+## EVO-07 à EVO-16 — Les autres mondes (conçues)
+
+Voir [PLAN-EVO-07-MONDES.md](PLAN-EVO-07-MONDES.md) et `docs/mondes/`. Feu vert requis.

@@ -2,7 +2,20 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : EVO-06 « monde vivant », sprint S4 — les habitants, et la Nasse (2026-12-23)
+## Jalon courant : EVO-06 « monde vivant » — S6, diégèse et objets (2026-12-23)
+
+- **La Nasse se pilote pour de bon** (S6) : décollage et atterrissage réparés ; vue de poursuite (C) ;
+  mode intérieur automatique quand on monte à pied ; mains, périscope, maquette du système ; on peut
+  se lever à l'arrêt dans l'espace. Reste : corps du pilote vu du dehors, cockpit à alléger.
+- **Plus aucune information en surimpression** : bracelet (B), carnet, cornet, carte, ruban de parole,
+  étiquettes et pancartes. Restent en HTML : menu Échap, commandes tactiles, banc, message d'échec,
+  `?debug`, et les sous-titres en option.
+- **Objets en masse** (`docs/OBJETS.md`) : 84 à Claie, 74 recettes sur les 29 autres corps. Les
+  objets ne projettent pas d'ombre et n'arrêtent pas le vaisseau.
+- **Mondes suivants conçus** : EVO-07 à EVO-16, `docs/PLAN-EVO-07-MONDES.md`. Feu vert requis.
+- Mesuré sur actob seulement (Intel HD 520) ; ni GTX 960 ni S25 Ultra.
+
+### Sprint S4 — les habitants, et la Nasse habitable (livré le 2026-12-23)
 
 - **49 habitants** : 9 personnages nommés et 40 villageois, en 25 modèles **sculptés par code**
   (`src/modeles/personnage.ts`, `apparences.ts`, `tools/pnj/sculpter-habitants.ts`), sans Blender.

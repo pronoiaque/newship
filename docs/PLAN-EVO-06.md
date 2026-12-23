@@ -201,4 +201,6 @@
 
 ## Après EVO-06
 
+> Remplacé par [PLAN-EVO-07-MONDES.md](PLAN-EVO-07-MONDES.md) (2026-12-23).
+
 Les autres mondes reprennent le même pipeline : chaque monde reçoit son lot d'assets, ses sites et ses itinéraires. Ordre proposé, en suivant le chemin critique : Bobine, Lisière, Diapason, Soufflet, Ourlet et Maille, Reflux, la Graine.
