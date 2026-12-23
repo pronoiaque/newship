@@ -137,6 +137,8 @@ export const SOI = {
   finR: 15,
   /** Zone d'influence des structures sans gravité (stations, épaves), en rayons. */
   structuresR: 8,
+  /** En deçà (rayons d'un astre), on lui appartient quoi qu'il passe à côté. */
+  solR: 1.1,
 } as const;
 
 // [champs] — champs locaux datés par l'horloge.

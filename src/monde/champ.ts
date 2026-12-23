@@ -75,10 +75,18 @@ export class Champ {
     return scale(acc, apesanteur);
   }
 
-  /** Corps dominant : la plus petite zone d'influence qui contient le point ; sinon l'étoile. */
+  /**
+   * Corps dominant parmi les zones d'influence qui contiennent le point ; sinon l'étoile.
+   * 1. Au ras du sol d'un astre, on lui appartient, quoi qu'il passe à côté (si deux
+   *    astres se touchent : le satellite, sinon le plus gros). Sans cette règle, Lisière, à peine plus petite qu'Osier,
+   *    capturait le joueur posé sur Osier de 6:20 à 10:20 à chaque boucle.
+   * 2. Sinon, entre corps sans lien, celui dont on est le plus enfoncé dans la zone
+   *    (distance / rayon de la zone) ; puis on descend vers ses satellites, niveau par niveau.
+   */
   dominant(p: Vec3, t: number): string {
-    let meilleur = 'veilleuse';
-    let rayonMeilleur = Infinity;
+    const zones: { id: string; x: number }[] = [];
+    let sol: string | null = null;
+    let rayonSol = 0;
     for (const id of this.rails.ids) {
       const d = this.rails.def(id);
       if (d.type === 'etoile' || !this.rails.visible(id, t)) continue;
@@ -95,11 +103,35 @@ export class Champ {
         soi = Math.min(soi, 0.45 * length(sub(pc, this.rails.position(parent, t))));
       }
       const r = length(sub(p, pc));
-      if (r < soi && soi < rayonMeilleur) {
-        meilleur = id;
-        rayonMeilleur = soi;
+      if (r >= soi) continue;
+      if (gravitant && r < d.rayon * SOI.solR) {
+        const satellite = sol !== null && this.descend(id, sol);
+        const parent = sol !== null && this.descend(sol, id);
+        if (satellite || (!parent && d.rayon > rayonSol)) {
+          sol = id;
+          rayonSol = d.rayon;
+        }
       }
+      zones.push({ id, x: r / soi });
+    }
+    if (sol) return sol;
+    // Du corps principal vers ses satellites, niveau par niveau.
+    let meilleur = 'veilleuse';
+    let reste = zones;
+    while (reste.length) {
+      const racines = reste.filter((z) => !reste.some((a) => this.descend(z.id, a.id)));
+      meilleur = racines.reduce((a, b) => (b.x < a.x ? b : a)).id;
+      const choisi = meilleur;
+      reste = reste.filter((z) => this.descend(z.id, choisi));
     }
     return meilleur;
+  }
+
+  /** `id` est-il un satellite (direct ou non) de `ancetre` ? */
+  private descend(id: string, ancetre: string): boolean {
+    for (const parent of this.rails.def(id).parents)
+      if (parent !== 'veilleuse' && (parent === ancetre || this.descend(parent, ancetre)))
+        return true;
+    return false;
   }
 }

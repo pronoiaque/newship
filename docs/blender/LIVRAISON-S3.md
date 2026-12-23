@@ -135,3 +135,14 @@ Les captures sont dans `docs/blender/captures/s3/` :
 | Les escaliers des maisons sont étroits, les rampes se traversent et l'on tombe. | La rampe faisait 1,2 m de large ; ses mains courantes de corde et les garde-corps de la terrasse n'avaient aucune collision. | La rampe passe à 1,6 m, avec des garde-corps pleins de 0,9 m qui ont leur collision (`COL_box_rampe_garde_*`). La terrasse a aussi des garde-corps pleins sur les côtés et à l'avant. Ces changements valent pour les 4 maisons et la plateforme. Un test fait monter le joueur jusqu'à la terrasse. |
 
 Après ces corrections, `npm run ci` est vert (315 tests) et le banc donne 57,4 / 59,3 i/s : la cible est atteinte.
+
+## 9. Relecture et corrections d'actob (2026-12-23)
+
+| Retour | Suite donnée |
+|---|---|
+| Ciel visible sous le terrain | **Corrigé** (`vueCorps.ts`). Les tuiles intermédiaires, non affichées, étaient libérées après 600 images : le quadtree s'arrêtait au-dessus d'elles et le terrain passait de 208 tuiles à 6. Test : `tests/monde/tuiles.test.ts`. |
+| Départ ou téléportation sur Lisière entre t = 380 et 620 s | **Corrigé** (`champ.ts`). Le défaut touchait aussi la partie normale : Lisière, qui passe à 3 900 m, devenait le corps dominant du joueur posé sur Osier. Un test vérifie tous les astres sur toute la boucle. |
+| Props presque noirs au soleil | **Corrigé** (`village.ts`) : `COLOR_0` est linéaire, le StandardMaterial attend du sRGB. |
+| Cylindre en vannerie dans le ciel | Ce n'est pas un défaut : c'est la Hune, au sommet du Grand Saule. |
+| Axe vertical de la souris | Le code est juste par défaut ; l'option « Inverser l'axe vertical » du menu est mémorisée par le navigateur. |
+| Feuillage des saules en traînées, 36 i/s depuis la crête | **Restent ouverts** : ils demandent une reprise des textures (pcob) et une mesure sur la GTX 960. |

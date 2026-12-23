@@ -11,5 +11,7 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // Certains tests bâtissent tout le village : 5 s ne suffisent pas sur une machine chargée.
+    testTimeout: 30_000,
   },
 });

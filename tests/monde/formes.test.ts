@@ -172,6 +172,31 @@ describe('formes procédurales (EVO-05)', () => {
     expect(g1 / g2).toBeGreaterThan(3);
   });
 
+  it('un corps garde ce qui est posé sur lui toute la boucle, même quand un autre passe près', () => {
+    const fautes: string[] = [];
+    for (const id of monde.rails.ids) {
+      const d = monde.rails.def(id);
+      if (d.type === 'etoile' || d.loi === 'aucune') continue;
+      for (let t = 0; t < 1320; t += 20) {
+        if (!monde.rails.visible(id, t)) continue;
+        const c = monde.rails.position(id, t);
+        for (const [x, y, z] of [
+          [1, 0, 0],
+          [-1, 0, 0],
+          [0, 1, 0],
+          [0, 0, 1],
+          [0, 0, -1],
+        ] as const) {
+          const r = d.rayon * 1.05;
+          const dom = monde.champ.dominant({ x: c.x + x * r, y: c.y + y * r, z: c.z + z * r }, t);
+          if (dom !== id && !monde.rails.def(dom).parents.includes(id))
+            fautes.push(`${id} → ${dom} à ${t} s`);
+        }
+      }
+    }
+    expect(fautes).toEqual([]);
+  });
+
   it('le corps dominant près d’Osier est Osier, loin de tout c’est la Veilleuse', () => {
     const pO = monde.rails.position('osier', 0);
     expect(monde.champ.dominant({ x: pO.x + 500, y: pO.y, z: pO.z }, 0)).toBe('osier');

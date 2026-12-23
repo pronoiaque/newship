@@ -217,6 +217,7 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `SOI.pleinR` | 10 |
 | `SOI.finR` | 15 |
 | `SOI.structuresR` | 8 |
+| `SOI.solR` | 1.1 |
 
 ## [champs]
 

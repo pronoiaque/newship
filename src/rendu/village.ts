@@ -204,7 +204,11 @@ export class VueVillage {
           // plus pour des objets bas coûtaient 4 i/s sur la GTX 960.
           const ombre = niv === 0 && !/feuillage|claie_palette|claie_fil/.test(cle);
           const m = new Mesh(`${ombre ? 'vil' : 'imp-vil'}-s${k}-l${niv}-${cle}`, this.scene);
-          if (cle === 'claie_palette') m.material = this.palette(mat);
+          if (cle === 'claie_palette') {
+            m.material = this.palette(mat);
+            // glTF : COLOR_0 est linéaire ; le StandardMaterial attend du sRGB (sinon tout est noir).
+            versSrgb(tout.colors);
+          }
           tout.applyToMesh(m);
           m.material ??= mat;
           m.parent = this.vue.racine;
@@ -385,6 +389,16 @@ export class VueVillage {
 }
 
 /** Copie d'une géométrie extraite (tableaux typés : moins de déchets que des number[]). */
+/** Couleurs de sommet RVBA linéaires → sRGB, sur place (l'alpha ne change pas). */
+function versSrgb(c: { [i: number]: number; length: number } | null | undefined): void {
+  if (!c) return;
+  for (let i = 0; i < c.length; i++)
+    if (i % 4 !== 3) {
+      const v = c[i]!;
+      c[i] = v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+    }
+}
+
 function copier(v: VertexData): VertexData {
   const o = new VertexData();
   const f = (a: ArrayLike<number> | null | undefined) => (a ? Float32Array.from(a) : null);
