@@ -1,52 +1,425 @@
 {
   "_doc": "Règles de disposition des props de Claie (EVO-06 S3) : src/monde/village/disposition.ts. densite = props par 100 m² ; desordre ∈ [0, 1] (0 : orienté vers le centre du quartier ; 1 : au hasard) ; familles = poids par prop ; riviere = [dmin, dmax] (m) pour les props de berge ; surEau = posé sur l'eau.",
   "seed": 20261211,
-  "exclusions": { "sentier_m": 1.6, "porte_m": 2.2, "riviere_m": 6, "prefab_m": 0.5, "entreProps_m": 0.25, "pente": 0.3, "bord_m": 4, "bordAllee_m": 1.5 },
+  "exclusions": {
+    "sentier_m": 1.6,
+    "porte_m": 2.2,
+    "riviere_m": 6,
+    "prefab_m": 0.5,
+    "entreProps_m": 0.25,
+    "pente": 0.3,
+    "bord_m": 4,
+    "bordAllee_m": 1.5
+  },
   "quartiers": [
     {
-      "id": "place", "centre": [4, -15], "rayon": 13, "densite": 7, "desordre": 0.25,
-      "familles": { "banc": 5, "lanterne_sol": 3, "table": 2, "tabouret": 3, "vaisselle": 1, "toupies": 1, "panier_petit": 2, "cage_insectes": 1, "tableau_rumeurs": 1, "carillon": 1 },
+      "id": "place",
+      "centre": [
+        4,
+        -15
+      ],
+      "rayon": 13,
+      "densite": 7,
+      "desordre": 0.25,
+      "familles": {
+        "banc": 5,
+        "lanterne_sol": 3,
+        "table": 2,
+        "tabouret": 3,
+        "vaisselle": 1,
+        "toupies": 1,
+        "panier_petit": 2,
+        "cage_insectes": 1,
+        "tableau_rumeurs": 1,
+        "carillon": 1,
+        "cruche": 1,
+        "jarre": 1,
+        "pile_bols": 2,
+        "marmite": 1,
+        "theiere": 2,
+        "plateau_fruits": 2,
+        "corbeille_pains": 2,
+        "bougeoir": 1,
+        "coussins": 1,
+        "fauteuil_osier": 1,
+        "berceau": 1,
+        "malle_osier": 1,
+        "paravent": 1,
+        "tapis_rond": 1,
+        "etagere_bocaux": 1,
+        "balai": 1,
+        "quilles": 2,
+        "bascule": 1,
+        "tambour": 2,
+        "carnets": 1,
+        "patere": 1,
+        "plateau_jeu": 2,
+        "pelotes": 1,
+        "tonneau": 1,
+        "charrette": 1,
+        "carillon_tubes": 1,
+        "chaise_pilote": 1
+      },
       "fixes": [
-        { "prop": "fontaine_puits", "x": 0, "z": -12, "rot_deg": 0 },
-        { "prop": "tableau_rumeurs", "x": 10, "z": -10, "rot_deg": 210 }
+        {
+          "prop": "fontaine_puits",
+          "x": 0,
+          "z": -12,
+          "rot_deg": 0
+        },
+        {
+          "prop": "tableau_rumeurs",
+          "x": 10,
+          "z": -10,
+          "rot_deg": 210
+        }
       ]
     },
     {
-      "id": "hamac", "centre": [-4, 4], "rayon": 16, "densite": 2.2, "desordre": 0.6,
-      "familles": { "carillon": 2, "mobile": 2, "natte": 1, "lanterne_sol": 2, "rechaud": 1, "racine_aerienne": 1, "mousse_coussin": 2, "panier_petit": 1, "cerf_volant": 1, "toupies": 1 }
+      "id": "hamac",
+      "centre": [
+        -4,
+        4
+      ],
+      "rayon": 16,
+      "densite": 2.2,
+      "desordre": 0.6,
+      "familles": {
+        "carillon": 2,
+        "mobile": 2,
+        "natte": 1,
+        "lanterne_sol": 2,
+        "rechaud": 1,
+        "racine_aerienne": 1,
+        "mousse_coussin": 2,
+        "panier_petit": 1,
+        "cerf_volant": 1,
+        "toupies": 1,
+        "cruche": 1,
+        "marmite": 1,
+        "theiere": 1,
+        "bougeoir": 1,
+        "coussins": 2,
+        "fauteuil_osier": 1,
+        "berceau": 1,
+        "malle_osier": 1,
+        "paravent": 1,
+        "tapis_rond": 1,
+        "quilles": 1,
+        "rondins": 1,
+        "carillon_tubes": 1,
+        "rocher_moussu": 1,
+        "grande_fougere": 1,
+        "tronc_couche": 1,
+        "champignons_geants": 1,
+        "nid": 1,
+        "racines": 1
+      }
     },
     {
-      "id": "musee", "centre": [-14, -2], "rayon": 8, "densite": 3, "desordre": 0.5,
-      "familles": { "fil_sous_verre": 3, "eclat_arche": 1, "coffre_cuivre": 1, "plaque_cuivre": 1, "engrenage": 1 }
+      "id": "musee",
+      "centre": [
+        -14,
+        -2
+      ],
+      "rayon": 8,
+      "densite": 3,
+      "desordre": 0.5,
+      "familles": {
+        "fil_sous_verre": 3,
+        "eclat_arche": 1,
+        "coffre_cuivre": 1,
+        "plaque_cuivre": 1,
+        "engrenage": 1,
+        "bougeoir": 1,
+        "carnets": 1,
+        "sablier": 1,
+        "ecorces": 1,
+        "roue_dentee": 1,
+        "hublot": 1,
+        "tableau_cadrans": 2,
+        "caisson": 1,
+        "scaphandre": 1,
+        "cairn": 1,
+        "champignons_geants": 1,
+        "coquille": 1,
+        "cristaux": 2
+      }
     },
     {
-      "id": "hune", "centre": [-16, 12], "rayon": 7, "densite": 2, "desordre": 0.7,
-      "familles": { "corde_lovee": 2, "coffre_cuivre": 1, "engrenage": 1, "tuyaux_cuivre": 1 }
+      "id": "hune",
+      "centre": [
+        -16,
+        12
+      ],
+      "rayon": 7,
+      "densite": 2,
+      "desordre": 0.7,
+      "familles": {
+        "corde_lovee": 2,
+        "coffre_cuivre": 1,
+        "engrenage": 1,
+        "tuyaux_cuivre": 1,
+        "tambour": 1,
+        "carnets": 1,
+        "sablier": 1,
+        "helice": 1,
+        "lampe_epave": 1,
+        "carillon_tubes": 1,
+        "chaise_pilote": 1,
+        "cairn": 2,
+        "fleurs_etoiles": 1,
+        "cristaux": 1
+      }
     },
     {
-      "id": "rampe", "centre": [0, 108], "rayon": 22, "densite": 1.4, "desordre": 0.5,
-      "familles": { "tuyaux_cuivre": 2, "pot_resine": 3, "corde_lovee": 2, "tole_toit": 1, "coffre_cuivre": 2, "rouleau_toile": 2, "engrenage": 1, "plaque_cuivre": 2, "banderole": 1 }
+      "id": "rampe",
+      "centre": [
+        0,
+        108
+      ],
+      "rayon": 22,
+      "densite": 1.4,
+      "desordre": 0.5,
+      "familles": {
+        "tuyaux_cuivre": 2,
+        "pot_resine": 3,
+        "corde_lovee": 2,
+        "tole_toit": 1,
+        "coffre_cuivre": 2,
+        "rouleau_toile": 2,
+        "engrenage": 1,
+        "plaque_cuivre": 2,
+        "banderole": 1,
+        "amphore_couchee": 1,
+        "malle_osier": 1,
+        "patere": 1,
+        "tonneau": 1,
+        "caisse": 3,
+        "planches": 1,
+        "enclume": 1,
+        "charrette": 1,
+        "bouees": 1,
+        "roue_dentee": 1,
+        "bidons": 2,
+        "caisson": 1,
+        "helice": 1,
+        "scaphandre": 1,
+        "bobine_cable": 2,
+        "lampe_epave": 1,
+        "buisson_baies": 1
+      }
     },
     {
-      "id": "ateliers", "centre": [-30, 38], "rayon": 22, "densite": 2.6, "desordre": 0.4,
-      "familles": { "etabli": 3, "ratelier_outils": 2, "maillet_billot": 2, "metier_tresser": 2, "gerbe_osier": 3, "tas_gerbes": 2, "corde_lovee": 2, "cuve_teinture": 2, "chaudron": 2, "sechoir_gerbes": 2, "linge": 1, "rouleau_toile": 1, "pot_resine": 2, "panier_grand": 2, "hotte": 1, "plaque_cuivre": 1, "tole_toit": 1, "banderole": 1, "linteau_arche": 1 }
+      "id": "ateliers",
+      "centre": [
+        -30,
+        38
+      ],
+      "rayon": 22,
+      "densite": 2.6,
+      "desordre": 0.4,
+      "familles": {
+        "etabli": 3,
+        "ratelier_outils": 2,
+        "maillet_billot": 2,
+        "metier_tresser": 2,
+        "gerbe_osier": 3,
+        "tas_gerbes": 2,
+        "corde_lovee": 2,
+        "cuve_teinture": 2,
+        "chaudron": 2,
+        "sechoir_gerbes": 2,
+        "linge": 1,
+        "rouleau_toile": 1,
+        "pot_resine": 2,
+        "panier_grand": 2,
+        "hotte": 1,
+        "plaque_cuivre": 1,
+        "tole_toit": 1,
+        "banderole": 1,
+        "linteau_arche": 1,
+        "jarre": 1,
+        "marmite": 1,
+        "etagere_bocaux": 1,
+        "balai": 1,
+        "seau": 1,
+        "rouet_fil": 2,
+        "devidoir_fil": 2,
+        "bobines": 3,
+        "pelotes": 2,
+        "quenouilles": 1,
+        "echelle": 1,
+        "brouette": 1,
+        "chevalet_scie": 1,
+        "tonneau": 1,
+        "caisse": 1,
+        "planches": 2,
+        "rondins": 1,
+        "enclume": 1,
+        "soufflet_forge": 1,
+        "tour_potier": 2,
+        "pots_empiles": 2,
+        "presse": 1,
+        "ecorces": 1,
+        "traineau": 1,
+        "roue_dentee": 1,
+        "hublot": 1,
+        "bidons": 1,
+        "tuyau_coude": 1,
+        "tableau_cadrans": 1,
+        "bobine_cable": 1,
+        "bocaux_vis": 2
+      }
     },
     {
-      "id": "riviere", "centre": [0, -36], "rayon": 32, "densite": 1.6, "desordre": 0.6,
-      "familles": { "roseaux": 5, "nasse": 3, "galets": 3, "filet_seche": 2, "nenuphars": 3, "panier_grand": 1, "linge": 1, "saule_jeune": 1 },
-      "berge": { "roseaux": [4, 9], "nasse": [4.5, 8], "galets": [4, 10], "nenuphars": [0, 2.5] },
-      "surEau": ["nenuphars"]
+      "id": "riviere",
+      "centre": [
+        0,
+        -36
+      ],
+      "rayon": 32,
+      "densite": 1.6,
+      "desordre": 0.6,
+      "familles": {
+        "roseaux": 5,
+        "nasse": 3,
+        "galets": 3,
+        "filet_seche": 2,
+        "nenuphars": 3,
+        "panier_grand": 1,
+        "linge": 1,
+        "saule_jeune": 1,
+        "amphore_couchee": 1,
+        "seau": 1,
+        "caisse": 1,
+        "claie_sechage": 1,
+        "barque": 1,
+        "rames": 2,
+        "casier": 2,
+        "bouees": 2,
+        "epuisette": 1,
+        "tuyau_coude": 1,
+        "antenne_plat": 1,
+        "galets_riviere": 3,
+        "grande_fougere": 1,
+        "roseaux_massettes": 3,
+        "mare_nenuphars": 2,
+        "coquille": 2
+      },
+      "berge": {
+        "roseaux": [
+          4,
+          9
+        ],
+        "nasse": [
+          4.5,
+          8
+        ],
+        "galets": [
+          4,
+          10
+        ],
+        "nenuphars": [
+          0,
+          2.5
+        ]
+      },
+      "surEau": [
+        "nenuphars"
+      ]
     },
     {
-      "id": "jardins", "centre": [55, 55], "rayon": 30, "densite": 1.8, "desordre": 0.5,
-      "familles": { "ruche": 4, "bac_semis": 4, "mousse_coussin": 3, "cage_insectes": 1, "sechoir_gerbes": 1, "treillis_hex": 2, "cloture_treillis": 1, "lanterne_sol": 2, "champignon_ombrelle": 1, "fougere": 2, "panier_petit": 1, "linge": 1 }
+      "id": "jardins",
+      "centre": [
+        55,
+        55
+      ],
+      "rayon": 30,
+      "densite": 1.8,
+      "desordre": 0.5,
+      "familles": {
+        "ruche": 4,
+        "bac_semis": 4,
+        "mousse_coussin": 3,
+        "cage_insectes": 1,
+        "sechoir_gerbes": 1,
+        "treillis_hex": 2,
+        "cloture_treillis": 1,
+        "lanterne_sol": 2,
+        "champignon_ombrelle": 1,
+        "fougere": 2,
+        "panier_petit": 1,
+        "linge": 1,
+        "jarre": 1,
+        "plateau_fruits": 1,
+        "fauteuil_osier": 1,
+        "etagere_bocaux": 1,
+        "seau": 1,
+        "arrosoir": 2,
+        "bascule": 1,
+        "echelle": 1,
+        "brouette": 2,
+        "pots_empiles": 1,
+        "presse": 1,
+        "claie_sechage": 2,
+        "traineau": 1,
+        "charrette": 1,
+        "epuisette": 1,
+        "antenne_plat": 1,
+        "helice": 1,
+        "rocher_moussu": 1,
+        "fleurs_etoiles": 1,
+        "souche_creuse": 1,
+        "buisson_baies": 2,
+        "courges": 3,
+        "lianes": 1,
+        "fourmiliere": 1
+      }
     },
     {
-      "id": "canopee", "centre": [0, 0], "rayon": 106, "densite": 0.12, "desordre": 1,
-      "familles": { "fougere": 4, "souche": 2, "champignon_ombrelle": 2, "lichen_rocher": 2, "galets": 2, "bloc_argile": 1, "saule_jeune": 2, "mousse_coussin": 2, "racine_aerienne": 1 }
+      "id": "canopee",
+      "centre": [
+        0,
+        0
+      ],
+      "rayon": 106,
+      "densite": 0.12,
+      "desordre": 1,
+      "familles": {
+        "fougere": 4,
+        "souche": 2,
+        "champignon_ombrelle": 2,
+        "lichen_rocher": 2,
+        "galets": 2,
+        "bloc_argile": 1,
+        "saule_jeune": 2,
+        "mousse_coussin": 2,
+        "racine_aerienne": 1,
+        "rondins": 1,
+        "ecorces": 1,
+        "rocher_moussu": 2,
+        "cairn": 1,
+        "grande_fougere": 3,
+        "fleurs_etoiles": 2,
+        "souche_creuse": 2,
+        "tronc_couche": 2,
+        "champignons_geants": 2,
+        "buisson_baies": 2,
+        "nid": 1,
+        "lianes": 2,
+        "racines": 2,
+        "fourmiliere": 1,
+        "cristaux": 1
+      }
     }
   ],
   "alignements": [
-    { "prop": "lanterne_mat", "le_long": "axes", "pas_m": 11, "decalage_m": 2.3 }
+    {
+      "prop": "lanterne_mat",
+      "le_long": "axes",
+      "pas_m": 11,
+      "decalage_m": 2.3
+    }
   ]
 }

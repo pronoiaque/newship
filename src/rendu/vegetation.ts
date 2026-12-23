@@ -163,7 +163,7 @@ const WGSL_FRAGMENT = `let dV = length(fragmentInputs.vPositionW - scene.vEyePos
 let fV = clamp((dV - uniforms.vegParams.x * 0.7) / (uniforms.vegParams.x * 0.3), 0.0, 1.0);
 if (fV > fract(sin(dot(fragmentInputs.position.xy, vec2f(12.9898, 78.233))) * 43758.5453)) { discard; }`;
 
-class PluginVent extends MaterialPluginBase {
+export class PluginVent extends MaterialPluginBase {
   /** x : temps (s) ; yzw : vent (m) dans le repère monde. */
   readonly vent = [0, 0, 0, 0];
   rayonVue: number = VEGETATION.rayonVue_m;
@@ -247,7 +247,12 @@ export class VegetationProche {
   /** Appelé à chaque image : `vue` = corps proche (écorce) ou null ; `temps` en secondes. */
   mettreAJour(vue: VueCorps | null, t: number, temps: number): void {
     const densite = this.preReglages.valeurs.vegetation;
-    const ok = vue !== null && vue.forme.type === 'ecorce' && !!vue.forme.hauteur && densite > 0;
+    const ok =
+      vue !== null &&
+      vue.forme.type === 'ecorce' &&
+      !!vue.forme.hauteur &&
+      densite > 0 &&
+      VEGETATION.corps.includes(vue.forme.id);
     if (!ok) {
       if (this.vue) for (const m of this.meshes) m.setEnabled(false);
       this.vue = null;
