@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { DECOR } from '../../src/config/valeurs';
 import { poserLieux } from '../../src/jeu/lieux';
+import { alleger } from '../../src/modeles/astres/alleger';
 import { ASTRES, MONDES, typesDecor } from '../../src/modeles/astres';
 import { type Objet, degager, objetsCellule, objetsVolume, sdObjets } from '../../src/monde/decor';
 import { directionCube } from '../../src/monde/forme/maillage';
@@ -70,6 +71,22 @@ describe('Objets des autres astres', () => {
         if (l.corps === id) expect(length(sub(l.p, x.p))).toBeGreaterThanOrEqual(DECOR.lieu_m);
     }
     expect(poser(id)).toEqual(o);
+  });
+
+  it('la version lointaine est bien plus légère, sans jamais disparaître', () => {
+    let pres = 0;
+    let loin = 0;
+    for (const id of ['lisiere', 'ourlet', 'carene'])
+      for (const t of typesDecor(id))
+        for (const d of t.etabli.m.parts.values()) {
+          const g = { ...d, couleurs: d.positions.flatMap((_, i) => (i % 3 ? [] : [1, 1, 1, 1])) };
+          const a = alleger(g, DECOR.lodTriangles);
+          expect(a.indices.length, t.cle).toBeGreaterThan(0);
+          expect(a.positions.every(Number.isFinite), t.cle).toBe(true);
+          pres += g.indices.length;
+          loin += a.indices.length;
+        }
+    expect(loin / pres).toBeLessThan(0.45);
   });
 
   it('un objet solide arrête, un objet léger se traverse', () => {

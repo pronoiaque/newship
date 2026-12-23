@@ -12,6 +12,7 @@ import type { Scene } from '@babylonjs/core/scene';
 import '@babylonjs/core/Meshes/thinInstanceMesh';
 import type { PreReglages } from '../config/preReglages';
 import { DECOR } from '../config/valeurs';
+import { alleger, type MaillageCouleur } from '../modeles/astres/alleger';
 import { MONDES, ateliersDecor, type TypeDecor } from '../modeles/astres';
 import {
   type Objet,
@@ -31,6 +32,8 @@ import type { VueCorps } from './vueCorps';
 interface Modele extends TypePose {
   type: TypeDecor;
   meshes: Mesh[];
+  /** Version allégée, au-delà de `DECOR.lod_m`. */
+  loin: Mesh[];
 }
 
 const cleC = (c: CleCellule): string => `${c.face}/${c.i}/${c.j}`;
@@ -99,7 +102,8 @@ export class DecorAstres {
 
   /** Appelé à chaque image : `vue` = corps proche ou null. */
   mettreAJour(vue: VueCorps | null, t: number): void {
-    const densite = this.preReglages.valeurs.vegetation;
+    // Racine : ces astres n'ont pas d'herbe, on peut garder plus d'objets sur les réglages légers.
+    const densite = Math.sqrt(this.preReglages.valeurs.vegetation);
     const f = vue?.forme;
     if (!vue || !f || !MONDES[f.id] || densite <= 0) {
       if (this.vue) this.masquer();
@@ -184,7 +188,7 @@ export class DecorAstres {
   private masquer(): void {
     const id = this.vue?.forme.id;
     for (const m of (id && this.modeles.get(id)) || [])
-      for (const x of m.meshes) x.setEnabled(false);
+      for (const x of [...m.meshes, ...m.loin]) x.setEnabled(false);
     // Astre quitté avant d'être fini : on le refera entier au retour.
     if (id && this.aFabriquer.length) this.liberer(id);
     this.aFabriquer = [];
@@ -195,7 +199,8 @@ export class DecorAstres {
   }
 
   private liberer(id: string): void {
-    for (const m of this.modeles.get(id) ?? []) for (const x of m.meshes) x.dispose();
+    for (const m of this.modeles.get(id) ?? [])
+      for (const x of [...m.meshes, ...m.loin]) x.dispose();
     this.modeles.delete(id);
   }
 
@@ -220,52 +225,62 @@ export class DecorAstres {
     const couleurs = MONDES[type.cle.split('/')[0]!]!.couleurs;
     const portee = type.hauteur < DECOR.petit_m ? 'pres' : 'loin';
     const meshes: Mesh[] = [];
+    const loin: Mesh[] = [];
     for (const lueur of [false, true]) {
-      const pos: number[] = [];
-      const nor: number[] = [];
-      const col: number[] = [];
-      const ind: number[] = [];
+      const g: MaillageCouleur = { positions: [], normales: [], couleurs: [], indices: [] };
       for (const [role, d] of type.etabli.m.parts) {
         if ((role === 'lueur') !== lueur) continue;
-        const base = pos.length / 3;
+        const base = g.positions.length / 3;
         const c = Color3.FromHexString(couleurs[role]);
-        for (const x of d.positions) pos.push(x);
-        for (const x of d.normales) nor.push(x);
-        for (const i of d.indices) ind.push(base + i);
-        for (let i = 0; i < d.positions.length; i += 3) col.push(c.r, c.g, c.b, 1);
+        for (const x of d.positions) g.positions.push(x);
+        for (const x of d.normales) g.normales.push(x);
+        for (const i of d.indices) g.indices.push(base + i);
+        for (let i = 0; i < d.positions.length; i += 3) g.couleurs.push(c.r, c.g, c.b, 1);
       }
-      if (!ind.length) continue;
-      const vd = new VertexData();
-      vd.positions = pos;
-      vd.normals = nor;
-      vd.colors = col;
-      vd.indices = ind;
-      const m = new Mesh(`imp-decor-${type.cle}${lueur ? '-lueur' : ''}`, this.scene);
-      vd.applyToMesh(m);
-      m.material = this.mats[lueur ? 'lueur' : 'mat'][portee];
-      m.parent = vue.racine;
-      m.isPickable = false;
-      m.alwaysSelectAsActiveMesh = true;
-      m.setEnabled(false);
-      meshes.push(m);
+      if (!g.indices.length) continue;
+      const creer = (x: MaillageCouleur, nom: string): Mesh => {
+        const vd = new VertexData();
+        vd.positions = x.positions;
+        vd.normals = x.normales;
+        vd.colors = x.couleurs;
+        vd.indices = x.indices;
+        const m = new Mesh(`imp-decor-${type.cle}-${nom}${lueur ? '-lueur' : ''}`, this.scene);
+        vd.applyToMesh(m);
+        m.material = this.mats[lueur ? 'lueur' : 'mat'][portee];
+        m.parent = vue.racine;
+        m.isPickable = false;
+        m.alwaysSelectAsActiveMesh = true;
+        m.setEnabled(false);
+        return m;
+      };
+      meshes.push(creer(g, 'pres'));
+      loin.push(creer(alleger(g, lueur ? DECOR.lodTriangles / 4 : DECOR.lodTriangles), 'loin'));
     }
     const { poids, rayon, hauteur, recette } = type;
-    return { type, meshes, poids, rayon, hauteur, solide: recette.solide };
+    return { type, meshes, loin, poids, rayon, hauteur, solide: recette.solide };
   }
 
   private reconstruire(objets: Objet[], types: Modele[], origine: Vec3): void {
     this.poses = objets;
     this.centreProches = v3(Infinity);
     this.instances = objets.length;
+    // Une structure entière tient sous l'œil : tout y est détaillé ; sur un astre, seul le proche.
+    const proche = (o: Objet): boolean =>
+      length(origine) === 0 || length(sub(o.p, origine)) < DECOR.lod_m;
     types.forEach((m, k) => {
       const siens = objets.filter((o) => o.type === k);
-      const mats = new Float32Array(siens.length * 16);
-      siens.forEach((o, i) => matrice(o, sub(o.p, origine)).copyToArray(mats, i * 16));
-      for (const x of m.meshes) {
-        x.setEnabled(siens.length > 0);
-        if (!siens.length) continue;
-        x.position.set(origine.x, origine.y, origine.z);
-        x.thinInstanceSetBuffer('matrix', mats, 16, true);
+      for (const [meshes, liste] of [
+        [m.meshes, siens.filter(proche)],
+        [m.loin, siens.filter((o) => !proche(o))],
+      ] as const) {
+        const mats = new Float32Array(liste.length * 16);
+        liste.forEach((o, i) => matrice(o, sub(o.p, origine)).copyToArray(mats, i * 16));
+        for (const x of meshes) {
+          x.setEnabled(liste.length > 0);
+          if (!liste.length) continue;
+          x.position.set(origine.x, origine.y, origine.z);
+          x.thinInstanceSetBuffer('matrix', mats, 16, true);
+        }
       }
     });
   }

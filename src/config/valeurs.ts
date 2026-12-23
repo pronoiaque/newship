@@ -374,11 +374,14 @@ export const DECOR = {
   /** Côté d'une cellule de placement (m). */
   cellule_m: 20,
   /** Objets par cellule à densité 1, avant la variation locale. */
-  parCellule: 4,
+  parCellule: 10,
   /** Objets d'une structure sans relief radial (station, épave), à densité 1. */
   parVolume: 160,
   /** Rayon de vue à densité 1 (m) ; réduit avec la densité. */
   rayonVue_m: 150,
+  /** Au-delà (m), version allégée des modèles, d'environ `lodTriangles` triangles. */
+  lod_m: 45,
+  lodTriangles: 70,
   /** Portée des petits objets (moins de `petit_m` de haut), en part du rayon de vue. */
   porteePetits: 0.5,
   petit_m: 1,

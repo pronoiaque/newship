@@ -446,9 +446,11 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 |---|---|
 | `DECOR.variantes` | 2 |
 | `DECOR.cellule_m` | 20 |
-| `DECOR.parCellule` | 4 |
+| `DECOR.parCellule` | 10 |
 | `DECOR.parVolume` | 160 |
 | `DECOR.rayonVue_m` | 150 |
+| `DECOR.lod_m` | 45 |
+| `DECOR.lodTriangles` | 70 |
 | `DECOR.porteePetits` | 0.5 |
 | `DECOR.petit_m` | 1 |
 | `DECOR.penteMin` | 0.85 |
