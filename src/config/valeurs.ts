@@ -552,8 +552,9 @@ export const PNJ = {
   clipCourse_ms: 1.8,
   /** Heure (s) à laquelle les villageois rentrent. */
   retour_s: 1140,
-  /** Dispersion autour d'un point partagé (m), et fondu vers sa place en fin de trajet (m). */
-  rayonPlace_m: 2.6,
+  /** Places en spirale autour d'un point partagé : écart (m) et nombre ; fondu vers la sienne (m). */
+  ecartPlaces_m: 0.62,
+  placesMax: 80,
   fonduPlace_m: 4,
   /** Distance d'interaction (m), et distance à laquelle on cesse de parler. */
   parler_m: 2.6,
@@ -569,4 +570,7 @@ export const PNJ = {
   clipIps: 60,
   /** Un squelette acquis n'est rendu à la foule qu'au-delà de cette marge (m). */
   hysteresis_m: 3,
+  /** Lumière d'appoint (part de la couleur propre), de nuit et de jour : visages lisibles à contre-jour. */
+  appointNuit: 0.05,
+  appointJour: 0.3,
 } as const;

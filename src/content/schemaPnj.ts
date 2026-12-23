@@ -27,6 +27,7 @@ const schema = z.object({
       profil,
       routine: z.array(z.tuple([z.number().min(0), z.string(), z.enum(ACTES)])).min(1),
       repliques: z.array(z.string()).min(1),
+      paroles: z.record(z.string(), z.string()),
       fixe: z.object({ lieu: z.string() }).optional(),
     }),
   ),

@@ -168,7 +168,12 @@
         "Les fils du musée… Je les ai époussetés toute ma vie sans savoir les lire.",
         "Assieds-toi si tu veux. La journée est courte, ces temps-ci.",
         "Mes perles s’usent. Moi aussi, mais moins vite."
-      ]
+      ],
+      "paroles": {
+        "R-ACCORDS": "Ma grand-mère disait : « Trois chants ouvrent la porte du ciel. » Je n’ai jamais su lesquels.",
+        "R-NAVETTE": "Pose ta main sur la Navette d’ivoire, au musée. En soixante ans, je ne l’ai jamais sentie froide.",
+        "R-MUSEE": "Je vais t’avouer une chose : ces « cordes » du musée, personne ne les a jamais lues. Moi non plus."
+      }
     },
     {
       "id": "jonc",
@@ -218,7 +223,11 @@
         "La Nasse tient avec de la résine et de la mauvaise foi.",
         "Touche pas au joint. Il est vivant, je crois.",
         "Si ça grince, c’est bon signe. Si ça ne grince plus, cours."
-      ]
+      ],
+      "paroles": {
+        "R-REACTEUR": "Si ton réacteur grésille, c’est que tu frôles un fil. Ne l’accuse pas trop vite !",
+        "R-QUENOUILLE": "Ne pose jamais la Nasse moteur allumé sur un caillou de fibres. Jamais."
+      }
     },
     {
       "id": "liane",
@@ -293,7 +302,11 @@
         "Hm hm hmm… Tu connais la suite, toi ?",
         "J’ai compté douze poissons-rubans. Ou deux fois six.",
         "Le puits m’a répondu, je te jure !"
-      ]
+      ],
+      "paroles": {
+        "R-PUITS": "Tu sais quoi ? Le vieux puits, la nuit, il chante. Si, si. Colle ton oreille !",
+        "R-BERCEUSE": "Hmm hmm hmm… Cet air ? Personne ne me l’a appris. Il était déjà là."
+      }
     },
     {
       "id": "rotin",
@@ -320,6 +333,11 @@
       ],
       "fixe": {
         "lieu": "os8"
+      },
+      "paroles": {
+        "R-VIME": "Vime est partie vers Lisière il y a dix ans. Elle n’est jamais revenue. J’ai gardé sa place à table.",
+        "R-ANNEAU": "J’ai vu l’anneau d’Ourlet perdre des pans entiers. Ça ne s’use pas comme ça, un anneau.",
+        "R-BOURRE": "Entre Soufflet et Reflux, attention : il flotte des cailloux de fibres. Doux à l’œil, moins à la coque."
       }
     },
     {
@@ -370,7 +388,12 @@
         "Approche ! L’histoire commence toujours quand quelqu’un arrive.",
         "On dit que le ciel est une corbeille renversée. On dit beaucoup de choses.",
         "Applaudis à la fin. Il y aura une fin, crois-moi."
-      ]
+      ],
+      "paroles": {
+        "R-CARENE": "Au-delà d’Ourlet tourne une épave énorme. Ce n’est pas un conte, celui-là : je l’ai vue.",
+        "R-CONFINS": "Tout au bout du système, une tour clignote. Personne ne sait pour qui.",
+        "R-TROIS": "Les anciens étaient trois à décider. Toujours trois. Retiens ça, petite navette."
+      }
     },
     {
       "id": "chanvre",
@@ -405,7 +428,12 @@
         "Mm ? Ah, tu es là depuis longtemps ?",
         "J’ai encore perdu une étoile. Elle était pourtant là hier.",
         "Lève la tête. Non, plus haut."
-      ]
+      ],
+      "paroles": {
+        "R-OMBRELLE": "Regarde tout près de l’étoile, sans te brûler : une voile y brille. Je ne l’ai pas rêvée.",
+        "R-FRIMAS": "La géante bleue a des aurores en forme de fils. De fils tendus, comme sur un métier.",
+        "R-TACHE": "Une tache sombre grandit sur la Veilleuse. Je la mesure chaque matin. Je n’aime pas ce que je mesure."
+      }
     },
     {
       "id": "jute",
@@ -455,7 +483,11 @@
         "Encore debout ? J’avais parié sur la deuxième seconde de vol.",
         "Ma place, normalement, c’est la tienne.",
         "Reviens entier. J’ai besoin de quelqu’un à battre."
-      ]
+      ],
+      "paroles": {
+        "R-REMOUS": "Sur la lune de Reflux, j’ai vu tomber deux fois le même rocher. Le même, je te dis !",
+        "R-HARMONIQUE": "Va sur la lune de Diapason et saute. Tu toucheras presque le ciel."
+      }
     },
     {
       "id": "alfa",
@@ -500,7 +532,11 @@
         "Chut. La mousse écoute.",
         "Sens-moi ce pollen. Trop doré pour la saison.",
         "Les saules penchent tous du même côté. Pas celui du vent."
-      ]
+      ],
+      "paroles": {
+        "R-LICHENS": "Nos lichens ne sont pas d’ici. Ils viennent du ciel : regarde comme ils poussent, tournés vers le haut.",
+        "R-SAULES": "As-tu remarqué ? Les saules géants poussent toujours en ligne droite. Aucune graine ne fait ça toute seule."
+      }
     },
     {
       "id": "sisal",
@@ -527,6 +563,10 @@
       ],
       "fixe": {
         "lieu": "pe1"
+      },
+      "paroles": {
+        "R-ERRANTE": "Une comète revient cette année. La dernière fois, c’était il y a mille ans. J’ai refait le calcul trois fois.",
+        "R-CENDRE": "Cendre fume plus que d’habitude. Note-le, toi aussi : à deux, on nous croira."
       }
     }
   ],

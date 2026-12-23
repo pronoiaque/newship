@@ -250,6 +250,7 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `VAISSEAU.vitesseMinAssistance` | 2 |
 | `VAISSEAU.rayonSiege` | 1.5 |
 | `VAISSEAU.rayonEmbarquement` | 9 |
+| `VAISSEAU.ouverture_s` | 1.6 | Durée d'ouverture de la porte et de la passerelle |
 
 ## [joueur]
 
@@ -609,6 +610,30 @@ Claie, la vie (EVO-06 S3) : props, lanternes, faune légère, brises porteuses, 
 | `ENTREES.appuiLong_ms` | 400 |
 | `ENTREES.doubleAppui_ms` | 300 |
 
+
+## [habitants]
+
+| Clé | Valeur |
+|---|---|
+| `PNJ.marche_ms` | 1 |
+| `PNJ.course_ms` | 1.9 |
+| `PNJ.clipMarche_ms` | 0.75 |
+| `PNJ.clipCourse_ms` | 1.8 |
+| `PNJ.retour_s` | 1140 |
+| `PNJ.ecartPlaces_m` | 0.62 |
+| `PNJ.placesMax` | 80 |
+| `PNJ.fonduPlace_m` | 4 |
+| `PNJ.parler_m` | 2.6 |
+| `PNJ.finParler_m` | 5 |
+| `PNJ.replique_s` | 7 |
+| `PNJ.regard_m` | 7 |
+| `PNJ.regardMax_rad` | 1.1 |
+| `PNJ.rattrapage` | 0.4 |
+| `PNJ.fouleVisible_m` | 260 |
+| `PNJ.clipIps` | 60 |
+| `PNJ.hysteresis_m` | 3 |
+| `PNJ.appointNuit` | 0.05 |
+| `PNJ.appointJour` | 0.3 |
 
 ## Registre des patchs
 

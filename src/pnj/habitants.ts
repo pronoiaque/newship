@@ -44,6 +44,8 @@ export interface DonneesPnj {
     profil: Profil;
     routine: Etape[];
     repliques: string[];
+    /** Rumeurs dites de vive voix, par identifiant (le journal garde son propre texte). */
+    paroles: Record<string, string>;
     /** Hors de Claie : reste à un lieu de l'univers. */
     fixe?: { lieu: string };
   }[];
@@ -66,6 +68,7 @@ export interface Habitant {
   profil: Profil;
   routine: Etape[];
   repliques: string[];
+  paroles: Record<string, string>;
   fixe?: string | undefined;
   /** Décalage de phase (0 à 1) : animations et place autour d'un point partagé. */
   phase: number;
@@ -114,6 +117,7 @@ export function peupler(longueur: (de: string, vers: string) => number): Habitan
       },
       routine: [],
       repliques: d.villageois.repliques,
+      paroles: {},
       phase: r(),
     };
     // La journée : d'un lieu à l'autre, toujours avec le temps d'arriver ; à la maison le soir.

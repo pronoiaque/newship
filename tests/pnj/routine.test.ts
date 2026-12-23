@@ -19,7 +19,7 @@ const village = monde.formes.village!;
 const reseau = new Reseau();
 const longueur = (a: string, b: string): number => reseau.trajet(a, b).longueur;
 const habitants = peupler(longueur);
-const routines = new Routines(reseau, village);
+const routines = new Routines(reseau, village, habitants);
 const mobiles = habitants.filter((h) => !h.fixe);
 
 describe('habitants', () => {
@@ -36,13 +36,26 @@ describe('habitants', () => {
 
   it('les 9 personnages nommés présents dans l’univers sont incarnés', () => {
     const attendus = u.personnages.filter((p) => !p.absente).map((p) => p.id);
-    expect(habitants.filter((h) => h.nomme).map((h) => h.id).sort()).toEqual(attendus.sort());
+    expect(
+      habitants
+        .filter((h) => h.nomme)
+        .map((h) => h.id)
+        .sort(),
+    ).toEqual(attendus.sort());
     expect(habitants.length).toBe(49);
+  });
+
+  it('chaque rumeur se dit de vive voix, sans que l’habitant se nomme lui-même', () => {
+    for (const p of u.personnages.filter((x) => !x.absente)) {
+      const h = habitants.find((x) => x.id === p.id)!;
+      expect(Object.keys(h.paroles).sort(), p.id).toEqual([...p.donne].sort());
+      for (const t of Object.values(h.paroles)) expect(t).not.toContain(p.nom.split(' ').at(-1)!);
+    }
   });
 
   it('même seed, même journée : la position à t donné ne dépend de rien d’autre', () => {
     const b = peupler(longueur);
-    const r2 = new Routines(new Reseau(), village);
+    const r2 = new Routines(new Reseau(), village, b);
     for (const t of [1319, 0, 700, 333])
       mobiles.forEach((h) => {
         const k = b.find((x) => x.id === h.id)!;
@@ -96,6 +109,22 @@ describe('habitants', () => {
     expect(dansMur / n).toBeLessThan(0.01);
   });
 
+  it('à l’arrêt, deux habitants ne se tiennent jamais au même endroit', () => {
+    for (let t = 0; t < 1320; t += 15) {
+      const ps = mobiles
+        .map((h) => ({ id: h.id, e: routines.a(h, t) }))
+        .filter((x) => x.e.vitesse === 0 && x.e.lieu !== 'ascenseur');
+      for (let i = 0; i < ps.length; i++)
+        for (let k = i + 1; k < ps.length; k++) {
+          const [a, b] = [ps[i]!.e.p, ps[k]!.e.p];
+          expect(
+            Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]),
+            `${ps[i]!.id} et ${ps[k]!.id} (${ps[i]!.e.lieu}) à ${t} s`,
+          ).toBeGreaterThan(0.6);
+        }
+    }
+  });
+
   it('chaque nommé de Claie passe par son lieu et y reste au moins une minute', () => {
     const lieux = poserLieux(u, monde);
     for (const h of mobiles.filter((x) => x.nomme)) {
@@ -115,10 +144,19 @@ describe('habitants', () => {
     const donne = u.personnages.find((p) => p.id === 'clisse')!.donne;
     const su = new Set<string>();
     const dire = (peut: boolean, n: number) =>
-      repondre(h, donne, (id) => su.has(id), (id) => `« ${id} »`, peut, n, 100);
+      repondre(
+        h,
+        donne,
+        (id) => su.has(id),
+        (id) => `« ${id} »`,
+        peut,
+        n,
+        100,
+      );
     expect(dire(false, 0).apprend).toBeNull();
     donne.forEach((d, n) => {
       const r = dire(true, n);
+      expect(r.texte).toBe(h.paroles[d]);
       expect(r.apprend).toBe(d);
       su.add(d);
     });

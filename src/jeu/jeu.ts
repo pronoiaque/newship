@@ -719,7 +719,7 @@ export class Jeu {
     const couleur = couleurVeilleuse(t / this.horloge.duree);
     this.vue.lumiere.diffuse = couleur;
     this.lumiereProche.soleil.diffuse = couleur;
-    this.ciel.mettreAJour({
+    const jour = this.ciel.mettreAJour({
       haut: normalize(sub(oeil, pCorps)),
       soleil: scale(versEtoile, 1 / dEtoile),
       demiAngle: Math.atan(m.rails.rayon('veilleuse', t) / dEtoile),
@@ -727,6 +727,7 @@ export class Jeu {
       densite: atm ? Math.min(1, Math.max(0, 1 - alt / epaisseur)) : 0,
       couleurSoleil: couleur,
     });
+    this.habitants?.eclairer(jour);
     this.interfaceFrame(oeil, q);
   }
 

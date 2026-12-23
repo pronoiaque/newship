@@ -78,6 +78,7 @@ const CLIP_DE: Record<Acte, string> = {
  */
 export class VueHabitants {
   readonly avatars: Avatar[] = [];
+  private readonly habitants: Habitant[];
   readonly routines: Routines;
   readonly reseau = new Reseau();
   private readonly materiau: StandardMaterial;
@@ -99,7 +100,8 @@ export class VueHabitants {
     private readonly preReglages: PreReglages,
   ) {
     const village = monde.formes.village!;
-    this.routines = new Routines(this.reseau, village);
+    this.habitants = peupler((a, b) => this.reseau.trajet(a, b).longueur);
+    this.routines = new Routines(this.reseau, village, this.habitants);
     const m = new StandardMaterial('habitants', scene);
     m.specularColor = new Color3(0.06, 0.055, 0.05);
     m.specularPower = 24;
@@ -109,7 +111,7 @@ export class VueHabitants {
   }
 
   private async charger(lieux: readonly { id: string; corps: string; p: Vec3 }[]): Promise<void> {
-    const habitants = peupler((a, b) => this.reseau.trajet(a, b).longueur);
+    const habitants = this.habitants;
     try {
       const anims = await chargerAsset(this.scene, 'personnages/vannier/vannier_anims.glb');
       for (const g of anims.animationGroups) this.sources.set(g.name.replace(/^.*[|.]/, ''), g);
@@ -259,6 +261,12 @@ export class VueHabitants {
       g.goToFrame(g.from + (g.to - g.from) * a.h.phase);
     }
     g.speedRatio = vitesse;
+  }
+
+  /** Lumière renvoyée par le sol et l'herbe, selon le jour (0 à 1). */
+  eclairer(jour: number): void {
+    const k = PNJ.appointNuit + (PNJ.appointJour - PNJ.appointNuit) * jour;
+    this.materiau.emissiveColor.set(k, k * 0.98, k * 0.9);
   }
 
   /** Place tout le monde pour l'image ; `t` = horloge de la boucle. */

@@ -60,7 +60,7 @@ interface Segment {
 }
 
 /** Scènes de banc reconnues par `?banc=`. */
-export const SCENES_BANC = ['claie', 'temoin', 'orbite'] as const;
+export const SCENES_BANC = ['claie', 'foule', 'temoin', 'orbite'] as const;
 
 /**
  * Banc de performance (EVO-06 S0) : trajet de caméra fixe et reproductible, mesure des temps de
@@ -107,6 +107,13 @@ export class Banc {
         j.cap = normalize(qRot(qAxeAngle(j.haut, (2 * Math.PI * dt) / BANC.tourHorizon_s), j.cap));
       };
     switch (nom) {
+      case 'foule':
+        // Le village au complet, deux minutes après le réveil : tout le monde est dehors.
+        this.ctx.jeu.horloge.t = 125;
+        return [
+          { nom: 'foule-tour', duree_s: BANC.tourHorizon_s, animer: tour(0) },
+          { nom: 'foule-sol', duree_s: BANC.tourHorizon_s, animer: tour(-0.15) },
+        ];
       case 'claie':
       case 'temoin':
         return [

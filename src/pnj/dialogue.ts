@@ -23,12 +23,14 @@ export function repondre(
   t: number,
 ): Replique {
   const neuve = peutLivrer ? rumeurs.find((r) => !connait(r)) : undefined;
-  if (neuve) return { texte: texte(neuve), apprend: neuve };
+  // De vive voix (première personne) si c'est écrit, sinon le texte du journal.
+  const dire = (r: string): string => h.paroles[r] ?? texte(r);
+  if (neuve) return { texte: dire(neuve), apprend: neuve };
   const soir = donneesPnj().villageois.repliquesSoir;
   if (!h.nomme && t > PNJ.retour_s)
     return { texte: soir[(h.id.length + n) % soir.length]!, apprend: null };
   const l = h.repliques;
   // Une rumeur déjà connue revient de temps en temps : on peut la réentendre.
   const k = (Math.floor(h.phase * l.length) + n) % (l.length + (peutLivrer ? rumeurs.length : 0));
-  return { texte: k < l.length ? l[k]! : texte(rumeurs[k - l.length]!), apprend: null };
+  return { texte: k < l.length ? l[k]! : dire(rumeurs[k - l.length]!), apprend: null };
 }

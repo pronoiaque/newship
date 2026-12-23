@@ -1,8 +1,7 @@
 import { PNJ } from '../config/valeurs';
 import type { Village } from '../monde/village/village';
-import { add, scale } from '../physics/vec3';
 import { type Acte, type Habitant, donneesPnj, vitesseMarche } from './habitants';
-import { type PointSentier, type Reseau, surTrajet } from './reseau';
+import { type PointSentier, type Reseau, surTrajet, versPoint } from './reseau';
 
 export interface EtatHabitant {
   p: PointSentier;
@@ -25,36 +24,48 @@ export class Routines {
   constructor(
     readonly reseau: Reseau,
     private readonly village: Village,
-  ) {}
-
-  /** Place de chacun autour d'un point partagé (sur un sol dégagé), sinon le point lui-même. */
-  private place(h: Habitant, id: string): PointSentier {
-    const cle = `${h.id}@${id}`;
-    let p = this.places.get(cle);
-    if (p) return p;
-    const c = this.reseau.point(id);
-    p = c;
-    const def = donneesPnj().points[id];
-    if (!h.nomme && def && 'x' in def) {
-      const v = this.village;
-      for (let k = 0; k < 8 && p === c; k++) {
-        const a = (h.phase + k * 0.21) * 2 * Math.PI;
-        const r = PNJ.rayonPlace_m * (0.45 + 0.55 * ((h.phase * 7 + k * 0.3) % 1));
-        const x: number = c[0] + r * Math.cos(a);
-        const z: number = c[1] + r * Math.sin(a);
-        const s = v.sol(x, z);
-        const n = v.repere.dir(x, z);
-        const corps = add(scale(n, v.rayon + s), scale(n, 0.6));
-        if (
-          Math.abs(s - c[2]) < 0.6 &&
-          v.composite.sdf(corps) > 0.5 &&
-          v.combe.surRiviere(x, z).d > 5
-        )
-          p = [x, z, s];
+    habitants: readonly Habitant[],
+  ) {
+    // Les places se donnent dans l'ordre de la liste : les nommés d'abord, au plus près du point.
+    const prises = new Map<string, Set<number>>();
+    for (const h of habitants) {
+      if (h.fixe) continue;
+      for (const [, id] of h.routine) {
+        if (this.places.has(`${h.id}@${id}`)) continue;
+        let deja = prises.get(id);
+        if (!deja) prises.set(id, (deja = new Set()));
+        this.places.set(`${h.id}@${id}`, this.attribuer(id, deja));
       }
     }
-    this.places.set(cle, p);
-    return p;
+  }
+
+  /** Première place libre et praticable d'une spirale autour du point : jamais deux au même endroit. */
+  private attribuer(id: string, deja: Set<number>): PointSentier {
+    const c = this.reseau.point(id);
+    const def = donneesPnj().points[id];
+    const terrain = !!def && 'x' in def;
+    const v = this.village;
+    for (let k = 0; k < PNJ.placesMax; k++) {
+      if (deja.has(k)) continue;
+      deja.add(k);
+      if (k === 0) return c;
+      const r = PNJ.ecartPlaces_m * Math.sqrt(k);
+      const x: number = c[0] + r * Math.cos(k * 2.39996);
+      const z: number = c[1] + r * Math.sin(k * 2.39996);
+      // Sur le terrain, on suit le sol ; sur un plancher, on garde sa hauteur.
+      const s: number = terrain ? v.sol(x, z) : c[2];
+      // Le composite ne contient que le bâti : il dit si le corps passe, et s'il y a un plancher.
+      const bati = (h: number): number => v.composite.sdf(versPoint(v, [x, z, s + h]));
+      if (bati(0.6) < 0.35) continue;
+      if (terrain ? Math.abs(s - c[2]) > 1 || v.combe.surRiviere(x, z).d < 5 : bati(0) > 0.15)
+        continue;
+      return [x, z, s];
+    }
+    return c;
+  }
+
+  private place(h: Habitant, id: string): PointSentier {
+    return this.places.get(`${h.id}@${id}`) ?? this.reseau.point(id);
   }
 
   a(h: Habitant, t: number): EtatHabitant {
