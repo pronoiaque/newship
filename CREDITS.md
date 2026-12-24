@@ -22,6 +22,7 @@
 | Bobines de fil | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Bougeoir à trois branches | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Bouquet de résine figée | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
+| Boussole de pesanteur | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
 | Brouette | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Buisson à baies | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Cage à insectes-lanternes | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
@@ -101,6 +102,7 @@
 | Habitant de Claie : villageois 14 | NewShip (sculpté par code) ; ossature d'après Quaternius | NewShip, tools/pnj/sculpter-habitants.ts | CC0-1.0 | corps, tête et tenue sculptés par code ; seule l'ossature vient de l'Universal Base Characters (CC0), recalée |
 | Habitant de Claie : villageois 15 | NewShip (sculpté par code) ; ossature d'après Quaternius | NewShip, tools/pnj/sculpter-habitants.ts | CC0-1.0 | corps, tête et tenue sculptés par code ; seule l'ossature vient de l'Universal Base Characters (CC0), recalée |
 | Habitant de Claie : villageois 16 | NewShip (sculpté par code) ; ossature d'après Quaternius | NewShip, tools/pnj/sculpter-habitants.ts | CC0-1.0 | corps, tête et tenue sculptés par code ; seule l'ossature vient de l'Universal Base Characters (CC0), recalée |
+| Horloge du point d’équilibre | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
 | Hotte tressée | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Hublot sur chevalet | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Jeu de quilles | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
@@ -119,6 +121,7 @@
 | Mobile | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Moulin à aubes en osier | NewShip (pcob) | création originale pcob (tools/blender/s2/structures.py) | CC0-1.0 | aucune (création) : tressage Geometry Nodes appliqué, texture de vannerie générée, LOD0/1/2, COL_*, ANC_* |
 | Moulin à brises | NewShip (pcob) | création originale pcob (tools/blender/s2/structures.py) | CC0-1.0 | aucune (création) : tressage Geometry Nodes appliqué, texture de vannerie générée, LOD0/1/2, COL_*, ANC_* |
+| Moulin à vent d’étoile | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
 | Nacelle de canopée suspendue | NewShip (pcob) | création originale pcob (tools/blender/s2/structures.py) | CC0-1.0 | aucune (création) : tressage Geometry Nodes appliqué, texture de vannerie générée, LOD0/1/2, COL_*, ANC_* |
 | Nasse à poissons | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Natte de couchage | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
@@ -150,6 +153,7 @@
 | Râtelier d'outils (serpettes, poinçons, maillets) | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Râtelier de quenouilles | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Réchaud | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
+| Recycleur de débris | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
 | Rocher au lichen argenté | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Rocher moussu | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Roseaux | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
@@ -159,13 +163,17 @@
 | Rouleaux de toile cirée | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Ruche tressée | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Sablier de vingt-deux minutes | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
+| Sas à étirer | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
 | Saute-mouton à bascule | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Seau de bois | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Séchoir à gerbes | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Siège de pilote en exil | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
+| Sismographe à étoiles | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
 | Souche | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Souche creuse | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Soufflet de forge | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
+| Souffleur de nébuleuse | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
+| Sphère du silence | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
 | Table de jeu à pions | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Table ronde | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Tableau de cadrans muet | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
@@ -175,9 +183,12 @@
 | Tapis rond | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Tas de gerbes d'osier | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Tas de rondins | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
+| Tasse à cardans | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
+| Télégraphe d’ombres | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
 | Théière et ses tasses | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Tonneau cerclé | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Touffe de fleurs étoilées | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
+| Toupie de Lissajous | NewShip (actob) | création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts) | CC0-1.0 | aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds |
 | Toupies tressées | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Tour aux lanternes | NewShip (pcob) | création originale pcob (tools/blender/s2/structures.py) | CC0-1.0 | aucune (création) : tressage Geometry Nodes appliqué, texture de vannerie générée, LOD0/1/2, COL_*, ANC_* |
 | Tour de potier | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |

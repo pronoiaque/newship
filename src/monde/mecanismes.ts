@@ -28,8 +28,8 @@ export const SITES = {
   nebuleuse: ['so2', 'so14'],
   /** Astres qui tournent sur eux-mêmes. */
   toupie: ['fu6', 'ro2'],
-  /** Ombres qui passent : lentille de Maille et cadran de Pelote. */
-  telegraphe: ['ma5', 'pe3'],
+  /** Ombres qui passent : l'anneau d'Ourlet et le cadran de Pelote. */
+  telegraphe: ['ou9', 'pe3'],
   /** Débris à broyer. */
   recycleur: ['re10', 'de2'],
   /** Une tasse pour l'école d'apesanteur, une autre près du hamac. */

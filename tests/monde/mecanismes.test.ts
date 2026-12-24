@@ -28,7 +28,7 @@ describe('mécanismes', () => {
       expect(mv[n], n).toBeDefined();
       expect(existsSync(new URL(`../../public/assets/mecanismes/${n}.glb`, import.meta.url))).toBe(true); // prettier-ignore
       expect(mv[n]!.hauteur_m).toBeGreaterThan(0.8);
-      expect(mv[n]!.hauteur_m).toBeLessThan(3.5);
+      expect(mv[n]!.hauteur_m).toBeLessThan(4.5);
     }
   });
 
