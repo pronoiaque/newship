@@ -4,10 +4,11 @@ import { GRAINE } from '../../src/config/valeurs';
 import type { Universe } from '../../src/content/schema';
 import { GAMME, type GesteCornet } from '../../src/jeu/cornet';
 import { poserLieux } from '../../src/jeu/lieux';
+import { Savoir } from '../../src/jeu/savoir';
 import { SeuilGraine } from '../../src/jeu/seuil';
 import { Monde } from '../../src/monde/monde';
 import { place } from '../../src/monde/mondes/ouvragesGraine';
-import { type Vec3, dot, length, normalize, scale, sub } from '../../src/physics/vec3';
+import { type Vec3, add, dot, length, normalize, scale, sub } from '../../src/physics/vec3';
 import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
 
 const monde = new Monde(universe as unknown as Universe);
@@ -132,3 +133,69 @@ describe('Le Seuil de la Graine (gr1)', () => {
     expect(s.ecoute.ouvert).toBe(false);
   });
 });
+
+describe('La Graine, de l’entrée au choix', () => {
+  beforeEach(() => o.reinitialiser());
+
+  it('rejeu complet : entré à 19:30, accords, Seuil, Métier, choix, avant 21:30', () => {
+    const savoir = new Savoir(monde.univers, stockage());
+    // Ce qu'il a appris ailleurs, avant de venir.
+    const seuil = monde.univers.lieux.find((l) => l.id === 'gr1')!;
+    const metier = monde.univers.lieux.find((l) => l.id === 'gr2')!;
+    const dehors = [...seuil.requis, ...metier.requis.filter((x) => x !== 'V-CHANT')];
+    savoir.apprendre(dehors, 0, null);
+    expect(savoir.connait('V-CHOIX')).toBe(false);
+
+    // 19:30, posé sur le dos du cocon, à neuf mètres du Seuil.
+    const a = new Temoin(place(PAROI + 1.5, 9 / PAROI, 0), 1170);
+    expect(a.suivre([place(PAROI, 5.5 / PAROI, Math.PI)])).toBe(true);
+    a.pendant(1.5, {});
+    expect(dot(a.j.haut, normalize(a.j.etat.p))).toBeLessThan(-0.99);
+
+    a.accords();
+    expect(a.ouvertA).not.toBeNull();
+    expect(savoir.visiter('gr1', a.t).appris).toContain('V-CHANT');
+    a.pendant(GRAINE.voile.leve_s, {});
+
+    // Du Seuil au Métier, par une passerelle de fil.
+    const chemin = o.chemins[0]!;
+    // On l'aborde par le pied, deux mètres en arrière.
+    const recul = normalize(sub(chemin[0]!, chemin[1]!));
+    const abord = scale(normalize(add(chemin[0]!, scale(recul, 2))), PAROI);
+    expect(a.suivre([abord])).toBe(true);
+    expect(a.suivre(chemin.slice(1))).toBe(true);
+    const gr2 = lieu.get('gr2')!;
+    expect(a.suivre([gr2])).toBe(true);
+    expect(length(sub(a.j.etat.p, gr2))).toBeLessThan(2.5);
+
+    expect(savoir.visiter('gr2', a.t).appris).toContain('V-CHOIX');
+    expect(savoir.finsDisponibles().length).toBeGreaterThanOrEqual(2);
+    expect(a.j.mort).toBeNull();
+    expect(a.j.blessure).toBe(0);
+    expect(a.t).toBeLessThan(1290);
+  });
+
+  it('les trois passerelles mènent au balcon, dans les deux sens, sans tomber', () => {
+    for (const c of o.chemins) {
+      const a = new Temoin(c[1]!, 1175);
+      o.leverVoile(1100);
+      expect(a.suivre(c.slice(2))).toBe(true);
+      expect(Math.abs(length(a.j.etat.p) - GRAINE.metier.balcon_m)).toBeLessThan(0.5);
+      // Arrivé en courant, on ne s'envole pas : une demi-seconde plus tard, on est debout.
+      a.pendant(0.5, {});
+      expect(a.j.auSol).toBe(true);
+      expect(a.suivre([...c].reverse().slice(1, -1))).toBe(true);
+      expect(length(a.j.etat.p)).toBeGreaterThan(PAROI - 1.6);
+      expect(a.j.blessure).toBe(0);
+    }
+  });
+});
+
+function stockage(): ConstructorParameters<typeof Savoir>[1] {
+  const m = new Map<string, string>();
+  return {
+    getItem: (k: string) => m.get(k) ?? null,
+    setItem: (k: string, v: string) => void m.set(k, v),
+    removeItem: (k: string) => void m.delete(k),
+  } as ConstructorParameters<typeof Savoir>[1];
+}

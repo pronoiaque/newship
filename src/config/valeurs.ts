@@ -1225,8 +1225,8 @@ export const GRAINE = {
   voile: { anneaux: 10, rayon_m: 12, haut_m: 8, epaisseur_m: 0.3, leve_m: 3.2, leve_s: 6 },
   /** Le Métier : rayon du cadre, demi-hauteur, balcon, avance du tissu. */
   metier: { rayon_m: 20, demi_m: 6.9, balcon_m: 24, avance_ms: 0.01, pas_s: 3, fil_m: 0.05 },
-  /** Passerelles : départ (° depuis le Seuil), pente, demi-largeur, garde-fil. */
-  passerelle: { depart_deg: 17.5, pente_deg: 28, large_m: 1.1, garde_m: 0.75 },
+  /** Passerelles : départ (° depuis le Seuil), pente, rayon du sommet, demi-largeur, garde-fil. */
+  passerelle: { depart_deg: 17.5, pente_deg: 28, sommet_m: 24, large_m: 1.1, garde_m: 0.75 },
   /** Le Seuil entend le cornet jusque-là (m). */
   ouie_m: 16,
 } as const;

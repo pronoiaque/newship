@@ -983,6 +983,8 @@ export class Jeu {
       this.seuil.entend(corps, p, t),
     );
     vibrer(r.secousse);
+    // Le témoin est dans l'étoffe : une place par seconde.
+    this.monde.formes.get('graine')!.graine!.tissu.noter(t, this.positionMonde());
     if (r.reussis.length) this.audio.carillon();
     if (r.ouvre) this.decouvrir(this.lieux.find((l) => l.id === 'gr1')!);
   }

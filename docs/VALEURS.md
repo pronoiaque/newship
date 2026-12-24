@@ -1094,6 +1094,7 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `GRAINE.metier.fil_m` | 0.05 | rayon d’un fil |
 | `GRAINE.passerelle.depart_deg` | 17.5 | depuis l’axe du Seuil |
 | `GRAINE.passerelle.pente_deg` | 28 | constante |
+| `GRAINE.passerelle.sommet_m` | 24 |  |
 | `GRAINE.passerelle.large_m` | 1.1 | demi-largeur |
 | `GRAINE.passerelle.garde_m` | 0.75 | garde-fil |
 | `GRAINE.ouie_m` | 16 | le Seuil entend le cornet |

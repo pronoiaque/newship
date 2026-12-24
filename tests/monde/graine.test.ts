@@ -210,4 +210,38 @@ describe('Graine : le Métier', () => {
       }
     }
   });
+
+  it('le tissu avance avec l’heure : rien de l’avenir ne se montre ni ne se touche', () => {
+    const { tissu } = o;
+    expect(tissu.tisses(0)).toBe(0);
+    for (const t of [30, 612, 1215]) {
+      const n = tissu.tisses(t);
+      expect(tissu.brins[n - 1]!.t).toBeLessThanOrEqual(t);
+      expect(tissu.brins[n]!.t).toBeGreaterThan(t);
+    }
+    // Un brin tissé se touche ; le même, une minute avant, n'existe pas.
+    const b = tissu.brins.find((x) => x.id === 'derive' && x.t === 1200)!;
+    const p = scale(add(b.a, b.b), 0.5);
+    expect(tissu.sdf(p, 1201)).toBeLessThan(0);
+    expect(tissu.sdf(p, 1100)).toBeGreaterThan(0);
+  });
+
+  it('Cendre s’arrête à 15:00 dans l’étoffe', () => {
+    const fil = o.tissu.brins.filter((b) => b.id === 'cendre');
+    expect(Math.max(...fil.map((b) => b.t))).toBeLessThanOrEqual(900);
+    expect(o.tissu.perles(1000).some((x) => x.id === 'cendre')).toBe(false);
+  });
+
+  it('le joueur y laisse son fil, une place par seconde, effacé au réveil', () => {
+    const { tissu } = o;
+    tissu.effacer();
+    for (let t = 0; t < 60; t += 1 / 60) tissu.noter(t, rails.position('osier', t));
+    expect(tissu.trace.length).toBeGreaterThanOrEqual(59);
+    expect(tissu.trace.length).toBeLessThanOrEqual(60);
+    const { p, t } = tissu.trace[30]!;
+    const q = tissu.place('osier', t);
+    expect(length(sub(p, q))).toBeLessThan(1e-6);
+    o.reinitialiser();
+    expect(tissu.trace).toHaveLength(0);
+  });
 });

@@ -119,27 +119,41 @@ export class OuvragesGraine {
   }
 
   /**
-   * Spirale qui monte de la paroi au balcon. Le « haut » regarde partout le centre : une pente régulière
-   * y dessine une spirale logarithmique. Rend l'azimut d'arrivée.
+   * Spirale qui monte de la paroi au balcon : pente régulière, puis un sommet arrondi, sans quoi l'on
+   * s'envolerait en y arrivant en courant (la pesanteur n'y est que de 0,8 m/s²). Rend l'azimut d'arrivée.
    */
   private passerelle(az0: number): number {
     const th0 = P.depart_deg * RAD;
     const th1 = Math.PI / 2 - (DEMI_BALCON - 0.15) / M.balcon_m;
-    const pente = Math.tan(P.pente_deg * RAD);
-    const r0 = PAROI + 0.2;
-    const fin = Math.log(r0 / M.balcon_m) / pente;
-    const cb = (th1 - th0) / fin;
+    const pente = P.pente_deg * RAD;
+    const h = PAROI + 0.2 - M.balcon_m;
+    // Depuis le balcon, à la distance `s` le long de la passerelle : pente, puis hauteur rendue.
+    const arrondi = P.sommet_m * pente;
+    const creux = P.sommet_m * (1 - Math.cos(pente));
+    const L = arrondi + (h - creux) / Math.sin(pente);
+    const alpha = (s: number): number => Math.min(pente, s / P.sommet_m);
+    const rayon = (s: number): number =>
+      M.balcon_m +
+      (s < arrondi
+        ? P.sommet_m * (1 - Math.cos(alpha(s)))
+        : creux + (s - arrondi) * Math.sin(pente));
+    // Angle parcouru autour du centre, du balcon à la paroi.
+    const fin = 720;
+    const tour = [0];
+    for (let i = 0; i < fin; i++) {
+      const s = ((i + 0.5) * L) / fin;
+      tour.push(tour[i]! + ((L / fin) * Math.cos(alpha(s))) / rayon(s));
+    }
+    // Cap constant : juste ce qu'il faut pour arriver au bord du balcon.
+    const cb = (th1 - th0) / tour[fin]!;
     const tb = Math.sqrt(1 - cb * cb) / cb;
     const lt = (x: number): number => Math.log(Math.tan(x / 2));
     const az = (th: number): number => az0 + tb * (lt(th) - lt(th0));
-    const n = 36;
-    // Pas égaux au sol : la spirale se resserre vers le Métier.
-    const L = r0 - M.balcon_m;
+    const n = 40;
     const pts = Array.from({ length: n + 1 }, (_, i) => {
-      const r = r0 - (L * i) / n;
-      const u = Math.log(r0 / r) / pente;
-      const th = th0 + u * cb;
-      return place(r, th, az(th));
+      const k = ((n - i) * fin) / n;
+      const th = th1 - tour[k]! * cb;
+      return place(rayon((k * L) / fin), th, az(th));
     });
     this.chemins.push(pts);
     const bords: Vec3[][] = [[], []];
@@ -199,7 +213,8 @@ export class OuvragesGraine {
     return new Map([
       // Derrière le voile, hors de portée de main tant qu'il est baissé.
       ['gr1', place(PAROI, 21 / PAROI, 0.6)],
-      ['gr2', place(M.balcon_m, Math.PI / 2, a + 0.3)],
+      // Au bord : le nœud, posé à 1,4 m de là, tombe au milieu du balcon.
+      ['gr2', place(M.balcon_m, Math.PI / 2 + 1.2 / M.balcon_m, a + 0.3)],
       ['gr3', place(PAROI, 100 * RAD, b)],
       ['gr4', place(PAROI, 172 * RAD, c)],
       ['gr5', place(PAROI, 60 * RAD, a + 0.9)],
