@@ -33,6 +33,7 @@ import { VueCavites } from './cavites';
 import { VueLueursChant } from './lueursChant';
 import { VueSoufflet } from './soufflet';
 import { PluginOurlet } from './materiaux/ourlet';
+import { VueOurlet } from './ourlet';
 import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
@@ -86,6 +87,7 @@ export class VueCorps {
   private cendre: VueCendre | null = null;
   /** Étoffe d'Ourlet (EVO-11). */
   private readonly etoffe: PluginOurlet | null = null;
+  private readonly anneau: VueOurlet | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
@@ -132,6 +134,7 @@ export class VueCorps {
       this.dedans.racine.parent = this.racine;
       this.coeur = new VueCoeur(scene, forme.croute, this.racine);
     }
+    if (forme.ouvragesOurlet) this.anneau = new VueOurlet(scene, forme.ouvragesOurlet, this.racine);
     if (forme.respirant) this.poumon = new VueSoufflet(scene, forme.respirant, this.racine);
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
     if (forme.type === 'volume') {
@@ -188,6 +191,7 @@ export class VueCorps {
     if (f.croute) this.chanter(f.croute, camLocal, t, pxParRad);
     if (this.aube && f.givre) this.aube.ciel = f.givre.ciel(t);
     if (this.etoffe) this.etoffe.t = t;
+    this.anneau?.mettreAJour(t);
     if (this.feuillets && f.epluche) {
       this.feuillets.ciel = f.epluche.ciel(t);
       const pres = dist < 5 * f.rayon;

@@ -73,12 +73,6 @@ export class Evenements {
     return Math.min(1, Math.max(0, t / num(this.m('devidoir').jonction_rouet_s, 840)));
   }
 
-  /** Nombre de pans de l'anneau d'Ourlet déjà tombés. */
-  chutesOurlet(t: number): number {
-    const c = this.m('ourlet').chutes_s;
-    return Array.isArray(c) ? c.filter((x) => t >= Number(x)).length : 0;
-  }
-
   /** Les îles de Frimas : 1 à flot, 0 coulées (descente sur 20 s). */
   ilesFrimas(t: number): number {
     const t0 = num(this.m('frimas').iles_coulent_s, 1080);
