@@ -35,6 +35,7 @@ import { VueSoufflet } from './soufflet';
 import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
+import { VuePetit } from './petitsCorps';
 import { NUIT, VueReflux } from './reflux';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
@@ -77,6 +78,8 @@ export class VueCorps {
   /** Ruines qui remontent, et rougeoiement du sol (Reflux). */
   private ruines: VueReflux | null = null;
   private readonly souvenir: PluginReflux | null = null;
+  /** Cordes, lanternes et anneaux de Bobine, Pelote et Fanal (EVO-12). */
+  private petit: VuePetit | null = null;
   private readonly lampes = new Float32Array(LAMPES_MAX * 4);
   /** Sol daté de Lisière (EVO-07). */
   private readonly aube: PluginLisiere | null = null;
@@ -123,6 +126,7 @@ export class VueCorps {
       new PluginLampes(this.materiau, this.lampes);
       this.materiau.emissiveColor = NUIT.clone();
     }
+    if (forme.petit) new PluginLampes(this.materiau, this.lampes);
     if (forme.croute && interne) {
       this.dedans = new VueCorps(scene, interne, palette, mobile);
       this.dedans.racine.parent = this.racine;
@@ -161,13 +165,15 @@ export class VueCorps {
     this.camLocal = camLocal;
     const dist = length(camLocal);
     const f = this.forme;
+    if (f.petit && dist < 20 * f.rayon)
+      (this.petit ??= new VuePetit(this.scene, f.petit, this.racine, this.lampes)).mettreAJour(camLocal, t); // prettier-ignore
     if (f.type === 'volume') {
       // Un volume se maille quand il couvre assez de pixels pour en valoir la peine.
       const px = (f.rayonEnglobant / Math.max(dist, 1)) * pxParRad;
       const version = f.version?.(t) ?? '';
       if (px > 40 && (!this.volume || version !== this.versionVolume) && budget.restantMs > 0) {
         const t0 = performance.now();
-        const m = surfaceNets(f, f.cellules ?? RELIEF.cellulesVolume, t);
+        const m = surfaceNets(f.coque ?? f, f.cellules ?? RELIEF.cellulesVolume, t);
         this.volume?.dispose();
         this.volume = versMesh(`vol-${f.id}`, m, this.scene);
         this.volume.material = this.materiau;
@@ -199,8 +205,10 @@ export class VueCorps {
     }
     if (f.structures) {
       const pres = dist < 5 * f.rayon;
-      if (pres && !this.ouvrages)
+      if (pres && !this.ouvrages) {
         this.ouvrages = dessinerOuvrages(this.scene, f.structures.ouvrages, this.racine);
+        if (f.petit) new PluginLampes(this.ouvrages[0]!.material as StandardMaterial, this.lampes);
+      }
       for (const m of this.ouvrages ?? []) m.setEnabled(pres);
       if (pres && f.jets && !this.jets) this.jets = new VueJets(this.scene, f.jets, this.racine);
       this.jets?.mettreAJour(t, pres);
