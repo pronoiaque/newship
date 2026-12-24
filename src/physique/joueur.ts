@@ -70,6 +70,8 @@ export class Joueur {
   poids: ((corps: string, p: Vec3) => number) | null = null;
   /** Dans le cristal devenu fluide (Diapason) : vers le Cœur (−1) ou vers le ciel (1). */
   traversee: { sens: -1 | 1; vitesse: number } | null = null;
+  /** Vient de franchir un anneau d'eau : remis à faux par qui le lit. */
+  anneauFranchi = false;
   /** Croûte déjà traversée pendant ce Chant : jusqu'à sa fin, le sol est dur sous les pieds. */
   private passee = false;
   /** À l'abri (dans la Nasse) : air respirable partout. */
@@ -312,6 +314,17 @@ export class Joueur {
     } else {
       this.auSol = false;
       this.glisse = false;
+    }
+    // Rivière d'Osier : l'anneau d'aval et celui d'amont sont les deux faces du même.
+    const demi = scale(this.haut, JOUEUR.hauteur / 2);
+    const saut = forme?.anneauxEau?.franchir(add(e.p, demi), add(p, demi));
+    if (saut) {
+      this.haut = normalize(saut.tourner(this.haut));
+      this.cap = normalize(plan(saut.tourner(this.cap), this.haut));
+      this.anneauFranchi = true;
+      e.p = add(sub(saut.p, scale(this.haut, JOUEUR.hauteur / 2)), scale(this.haut, 0.2));
+      e.v = saut.tourner(v);
+      return;
     }
     e.p = p;
     e.v = v;
