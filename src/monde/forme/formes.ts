@@ -35,7 +35,7 @@ import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
 import { habillerBobine } from '../mondes/bobine';
 import { habillerPelote } from '../mondes/pelote';
-import type { Ecole } from '../mondes/fanal';
+import { type Ecole, FormeFanal } from '../mondes/fanal';
 import type { PetitCorps } from '../mondes/petitsCorps';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
@@ -779,22 +779,7 @@ export class Formes {
           60,
         );
       case 'fanal':
-        return new Volume(
-          d.id,
-          R,
-          R * 1.2,
-          (p) => {
-            const cage = coque(sdCylindre(p, R * 0.8, R * 0.9), 3);
-            const anneaux = Math.min(
-              sdTore({ x: p.x, y: p.y - R * 0.5, z: p.z }, R * 0.85, 2),
-              sdTore({ x: p.x, y: p.y + R * 0.5, z: p.z }, R * 0.85, 2),
-            );
-            const ouverture = sdBoite(p, { x: R * 2, y: R * 0.35, z: R * 0.3 });
-            return union(soustraction(cage, ouverture), anneaux);
-          },
-          d.palette,
-          56,
-        );
+        return new FormeFanal(R, d.palette, lieux);
       case 'balise': {
         const v = new Volume(
           d.id,

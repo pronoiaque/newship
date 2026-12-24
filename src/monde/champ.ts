@@ -36,6 +36,8 @@ export class Champ {
   en(p: Vec3, t: number): Vec3 {
     let acc = v3();
     let apesanteur = 1;
+    /** Ce que ressent le Fanal sur son orbite : on tombe avec lui. */
+    let chute = v3();
     for (const id of this.rails.ids) {
       const d = this.rails.def(id);
       if (!this.rails.visible(id, t)) continue;
@@ -48,6 +50,7 @@ export class Champ {
           apesanteur,
           lisse((r - CHAMPS.fanalRayonApesanteur * 0.5) / (CHAMPS.fanalRayonApesanteur * 0.5)),
         );
+        if (apesanteur < 1) chute = scale(this.rails.acceleration(id, t), 1 - apesanteur);
         continue;
       }
       if (d.loi === '1/r2' && d.mu > 0) {
@@ -72,7 +75,7 @@ export class Champ {
       if (d.loi === 'aucune' || mu <= 0) continue;
       acc = add(acc, scale(rel, (-mu / (r * r)) * f));
     }
-    return scale(acc, apesanteur);
+    return add(scale(acc, apesanteur), chute);
   }
 
   /**
