@@ -14,7 +14,8 @@ import {
   joystickDefaut,
   profilsDefaut,
 } from '../entrees/joystick';
-import { animerMiniature, dessinerMiniature } from './miniatureJoystick';
+import { Joystick3d, VUE } from './joystick3d';
+import { animerMiniature, dessinerMiniature, suivreVolume } from './miniatureJoystick';
 
 /** Où se trouve chaque bouton sur le T.16000M. */
 const PLACES = ['gâchette', 'pouce, bas', 'pouce, gauche', 'pouce, droite'];
@@ -36,6 +37,8 @@ export class MenuJoystick {
   /** Rang du bouton attendu par « Écouter », ou null. */
   private ecoute = false;
   private avant: boolean[] = [];
+  private vise = -1;
+  private volume: { v: Joystick3d; toile: HTMLCanvasElement } | null = null;
 
   constructor(
     private readonly entrees: Entrees,
@@ -111,7 +114,7 @@ export class MenuJoystick {
           `<button role="tab" data-mode="${m}" aria-selected="${m === this.mode}">${NOMS_MODES[m]}</button>`,
       ).join('')}</div>
       <div class="ns-cadre-mini"></div>
-      <p class="ns-aide">Clique un bouton du dessin pour le changer. En orange : ce que tu as modifié.</p>
+      <p class="ns-aide">Clique un bouton du joystick pour le changer. Fais-le glisser pour le tourner, double-clic pour le remettre droit. En orange : ce que tu as modifié.</p>
       <div class="ns-colonnes">
         <section>
           <h3>Boutons</h3>
@@ -177,7 +180,8 @@ export class MenuJoystick {
     if (!cadre) return;
     const j = this.entrees.reglages.joystick;
     const nom = (b: Bouton): string => (b ? this.noms[b] : '—');
-    cadre.innerHTML = dessinerMiniature(this.profil, profilsDefaut()[this.mode], j, nom);
+    cadre.innerHTML = `<div class="ns-scene-mini">${dessinerMiniature(this.profil, profilsDefaut()[this.mode], j, nom)}</div>`;
+    this.placerVolume(cadre.firstElementChild as HTMLElement);
     cadre.querySelectorAll<SVGElement>('[data-mini]').forEach((g) => {
       const i = Number(g.dataset.mini);
       g.addEventListener('click', () => this.montrer(i));
@@ -189,8 +193,28 @@ export class MenuJoystick {
     });
   }
 
+  /** Glisse le joystick en volume sous les étiquettes. Sans lui, le dessin à plat reste. */
+  private placerVolume(scene: HTMLElement): void {
+    if (!this.volume) {
+      const toile = document.createElement('canvas');
+      const v = new Joystick3d(toile);
+      this.volume = { v, toile };
+      void v.charger(`${import.meta.env.BASE_URL}assets/ui/t16000m.glb`);
+    }
+    const { v, toile } = this.volume;
+    scene.prepend(toile);
+    v.oublier();
+    scene.addEventListener('pointermove', (e) => {
+      if (!(e.buttons & 1) || !v.pret) return;
+      v.tour -= e.movementX * 0.008;
+      v.haut = Math.max(0.1, Math.min(1.5, v.haut + e.movementY * 0.006));
+    });
+    scene.addEventListener('dblclick', () => Object.assign(v, VUE));
+  }
+
   /** Relie le dessin et la liste : le bouton survolé s'éclaire des deux côtés. */
   private survoler(i: number, oui: boolean): void {
+    this.vise = oui ? i : -1;
     this.el
       ?.querySelectorAll(`[data-mini="${i}"], [data-bouton="${i}"]`)
       .forEach((x) => x.classList.toggle('vise', oui));
@@ -306,7 +330,11 @@ export class MenuJoystick {
         j.style.left = `${50 + (pad.axes[Number(j.dataset.jauge)] ?? 0) * 50}%`;
       });
     const mini = el.querySelector('.ns-mini');
-    if (mini) animerMiniature(mini, boutons, manche ? pad.axes : [], this.entrees.chapeau);
+    const axes = manche ? pad.axes : [];
+    if (mini) {
+      animerMiniature(mini, boutons, axes, this.entrees.chapeau);
+      this.animerVolume(mini, boutons, axes);
+    }
     const neuf = boutons.findIndex((b, i) => b && !this.avant[i]);
     this.avant = boutons;
     if (this.ecoute && neuf >= 0 && neuf < NB_BOUTONS) {
@@ -315,5 +343,17 @@ export class MenuJoystick {
       if (b) b.textContent = `C’est le bouton B${neuf + 1}`;
       this.montrer(neuf);
     }
+  }
+
+  private animerVolume(mini: Element, boutons: readonly boolean[], axes: readonly number[]): void {
+    const v = this.volume?.v;
+    if (!v) return;
+    mini.parentElement?.classList.toggle('volume', v.pret);
+    const d = profilsDefaut()[this.mode].boutons;
+    const change = this.profil.boutons.map((b, i) => b !== d[i]);
+    const { baseEchangee } = this.entrees.reglages.joystick;
+    const pose = { axes, chapeau: this.entrees.chapeau, boutons };
+    const points = v.dessiner(pose, change, this.vise, baseEchangee);
+    if (points) suivreVolume(mini, points);
   }
 }

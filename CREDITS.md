@@ -105,6 +105,7 @@
 | Hublot sur chevalet | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Jeu de quilles | NewShip | création originale (src/modeles/objets, tools/objets/fabriquer.ts) | CC0-1.0 | aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2 |
 | Jeune saule | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
+| Joystick T.16000M du menu | NewShip | création originale (Claude 3D Builds, tools/objets/joystick.ts) | CC0-1.0 | aucune (création) : 21 pièces séparées, animées par la manette |
 | La Hune, observatoire en nasse renversée | NewShip (pcob) | création originale pcob (tools/blender/s2/structures.py) | CC0-1.0 | aucune (création) : tressage Geometry Nodes appliqué, texture de vannerie générée, LOD0/1/2, COL_*, ANC_* |
 | Lanterne de mousse posée | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |
 | Lanterne de mousse sur mât | NewShip (pcob) | création originale pcob (tools/blender/s3/props.py) | CC0-1.0 | aucune (création) : primitives procédurales, couleurs de la palette de Claie en COLOR_0, LOD0/1/2, COL_*, ANC_* |

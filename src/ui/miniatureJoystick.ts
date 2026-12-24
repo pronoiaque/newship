@@ -114,15 +114,15 @@ export function etiquettes(echange: boolean): Etiquette[] {
   const [a, b] = echange ? [10, 4] : [4, 10];
   // Dans un groupe : 5, 6, 7 en haut, puis 10, 9, 8 en dessous.
   const ordre = [0, 1, 2, 5, 4, 3];
-  const colonne = (base: number, x: number, fin: boolean): Etiquette[] =>
-    ordre.map((k, i) => ({ bouton: base + k, x, y: 128 + i * 38, fin }));
+  const colonne = (base: number, x: number, y: number, fin: boolean): Etiquette[] =>
+    ordre.map((k, i) => ({ bouton: base + k, x, y: y + i * 38, fin }));
   return [
     { bouton: 0, x: 196, y: 40, fin: true },
     { bouton: 2, x: 196, y: 84, fin: true },
+    { bouton: 1, x: 196, y: 128, fin: true },
     { bouton: 3, x: 564, y: 84, fin: false },
-    ...colonne(a, 196, true),
-    ...colonne(b, 564, false),
-    { bouton: 1, x: 196, y: 372, fin: true },
+    ...colonne(a, 196, 172, true),
+    ...colonne(b, 564, 128, false),
   ];
 }
 
@@ -137,7 +137,7 @@ export function dessinerMiniature(
   const change = (i: number): string => (p.boutons[i] !== defaut.boutons[i] ? ' change' : '');
   const touche = (i: number): string => {
     const [x, y] = milieu(c[i]!);
-    return `<g class="t${change(i)}" data-mini="${i}" tabindex="0" role="button" aria-label="Bouton ${i + 1} : ${nom(p.boutons[i]!)}"><polygon points="${pts(c[i]!)}"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}">${i + 1}</text></g>`;
+    return `<g class="t${change(i)}" data-mini="${i}" tabindex="0" role="button" aria-label="Bouton ${i + 1} : ${nom(p.boutons[i]!)}"><circle class="cible" r="15"/><polygon points="${pts(c[i]!)}"/><text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}">${i + 1}</text></g>`;
   };
   const rang = (i: number): string => {
     const e = etiquettes(r.baseEchangee).find((q) => q.bouton === i)!;
@@ -190,4 +190,18 @@ export function animerMiniature(
   );
   poser('gaz', `translate(0 ${(a(3) * 26).toFixed(1)})`);
   poser('chapeau', `translate(${chapeau.x * 9} ${-chapeau.y * 9})`);
+}
+
+/** Le modèle en volume est sous le dessin : numéros et traits suivent ses vrais boutons. */
+export function suivreVolume(svg: Element, points: readonly (readonly [number, number])[]): void {
+  points.forEach(([px, py], i) => {
+    const [x, y] = [(px * 760).toFixed(1), (py * 440).toFixed(1)];
+    const t = svg.querySelector(`.t[data-mini="${i}"]`);
+    t?.querySelector('circle')?.setAttribute('transform', `translate(${x} ${y})`);
+    t?.querySelector('text')?.setAttribute('x', x);
+    t?.querySelector('text')?.setAttribute('y', (py * 440 + 4).toFixed(1));
+    const l = svg.querySelector(`.l[data-mini="${i}"] polyline`);
+    const debut = l?.getAttribute('points')?.split(' ').slice(0, 2).join(' ');
+    if (debut) l?.setAttribute('points', `${debut} ${x},${y}`);
+  });
 }
