@@ -24,6 +24,7 @@ import {
 } from '../mondes/cendreOuvrages';
 import { passagesANu, planEscarbille, planLisiere } from '../mondes/creux';
 import { ouvragesLisiere } from '../mondes/ouvragesLisiere';
+import { AnneauxEau } from '../village/anneauxEau';
 import { Gouffre } from '../mondes/gouffre';
 import { OuvragesDiapason } from '../mondes/ouvragesDiapason';
 import { Structures } from '../mondes/structures';
@@ -89,6 +90,8 @@ export interface Forme {
   /** Ouvrages qui répondent au Chant (Diapason). */
   chantants?: OuvragesDiapason | undefined;
   gouffre?: Gouffre | undefined;
+  /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
+  anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
   jets?: Jets | undefined;
   /** Lieux portés par un ouvrage, hors du sol. */
@@ -204,6 +207,7 @@ export class Ecorce implements Forme {
   jets?: Jets;
   ancres?: Map<string, Vec3>;
   gouffre?: Gouffre;
+  anneauxEau?: AnneauxEau;
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
   creusements?: Creusements;
@@ -894,7 +898,11 @@ export class Formes {
           e.modeleur = (dir, h) => v.combe.hauteur(dir, h);
           e.facteur = VILLAGE.facteurSdfOsier;
           e.exclureVegetation = (p) => v.sansVegetation(p);
-          e.ajouter((p) => v.composite.sdf(p), Math.max(e.rayonEnglobant, v.composite.rayonMax));
+          const anneaux = new AnneauxEau(v);
+          e.anneauxEau = anneaux;
+          e.structures = anneaux.pierres;
+          const bati = (p: Vec3): number => Math.min(v.composite.sdf(p), anneaux.pierres.sdf(p));
+          e.ajouter(bati, Math.max(e.rayonEnglobant, v.composite.rayonMax));
           this.village = v;
           // Montagne, canyon et grottes (S5) : posés sur le relief déjà modelé.
           const c = new Creusements(
@@ -905,7 +913,7 @@ export class Formes {
           e.creusements = c;
           const itineraires = couloirs('osier');
           e.exclureVegetation = (p) => v.sansVegetation(p) || c.sansVegetation(p) || itineraires(p);
-          e.ajouter((p) => v.composite.sdf(p), R + c.altitudeMax);
+          e.ajouter(bati, R + c.altitudeMax);
         }
         if (d.id === 'lisiere') {
           const cite = lieux.get('li2');

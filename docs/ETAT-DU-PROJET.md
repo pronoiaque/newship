@@ -2,7 +2,24 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : Diapason, sprint 2 (2026-12-24)
+## Dernier jalon : l'eau d'Osier, la comète et la rivière qui coule en rond (2026-12-24)
+
+- **Rivière** (`src/rendu/eau.ts`, `src/rendu/materiaux/eau.ts`) : vagues sur deux couches, écume
+  déchirée dans les chutes, transparence selon la vraie profondeur, reflet de la vraie couleur du ciel.
+- **Lit** (`src/rendu/litRiviere.ts`, `src/monde/village/galets.ts`) : gravier et galets, ni flottants
+  ni perdus dans l'herbe. L'eau suit désormais la berge la plus basse et ne descend jamais à
+  plus de 35 % : plus raide, l'aval entaillait les deux berges et l'eau flottait jusqu'à 3 m au-dessus
+  du sol. Le lit de la source est creusé de 5 m. Sentiers et itinéraires de Claie recalculés.
+- **Secret** (`src/monde/village/anneauxEau.ts`) : un anneau de pierre à chaque bout ; qui traverse
+  l'un ressort par l'autre et apprend K-os11. Trois lanternes flottantes font la boucle sans fin.
+- **Errante** (`src/rendu/comete.ts`) : neuf fils ondulants, voile bleu, traîne de poussière courbée.
+- **Son** : cahier de réalisation de toutes les ambiances hors voix, `docs/AMBIANCES-SONORES.md`, et
+  tables musicales d'Olivier, `docs/MUSIQUE-TABLES.md`. Rien n'est encore codé.
+- Vu en WebGL2 et en WebGPU logiciel. Pas mesuré sur la GTX 960 ni sur téléphone.
+- À venir : un secret par cours d'eau (torrent de Reflux, fonte de Lisière, brume de Soufflet, courant
+  de Frimas, fibre d'Ourlet), et le même soin pour les autres éléments naturels.
+
+## Jalon précédent : Diapason, sprint 2 (2026-12-24)
 
 - **Orgues de quartz** (60 tubes), **Salle des diapasons** (12 fourches, une couleur par figure),
   **gouffre et Pont de prismes** : solide 12 s, un Chant sur trois. Tests avec le vrai joueur : on

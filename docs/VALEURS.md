@@ -704,7 +704,8 @@ Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabil
 | `VILLAGE.litDemiLargeur_m` | 4 | demi-largeur du lit de la rivière |
 | `VILLAGE.litProfondeur_m` | 1.1 | profondeur du lit au milieu |
 | `VILLAGE.pente_berge` | 0.5 | pente des berges |
-| `VILLAGE.eauSousSol_m` | 0.35 | l'eau affleure sous le sol le plus bas depuis la source |
+| `VILLAGE.eauSousSol_m` | 0.15 | l'eau affleure sous le sol le plus bas depuis la source |
+| `VILLAGE.penteEau` | 0.35 | pente la plus forte de la rivière : au-delà, l'aval entaille les berges |
 | `VILLAGE.facteurSdfOsier` | 0.85 | facteur de Lipschitz de l'écorce d'Osier (pente ≤ 0,62) |
 | `VILLAGE.celluleComposite_m` | 8 | cellule de la grille de hachage des collisions |
 | `VILLAGE.margeComposite_m` | 8 | borne du champ composite hors des primitives (> rayon de coque) |
@@ -721,8 +722,8 @@ Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabil
 | `VILLAGE.visibleJusqua_m` | 3000 | au-delà, le village n'est plus tenu à jour |
 | `VILLAGE.budgetDrawCalls` | 120 | budget de draw calls du village (hors ombres) |
 | `VILLAGE.eauVitesse_ms` | 0.35 | vitesse du courant |
-| `VILLAGE.eauEchelleNormales_m` | 6 | échelle des normales de l'eau |
-| `VILLAGE.eauEcume_m` | 0.9 | largeur de l'écume le long des berges |
+| `VILLAGE.galets.gros_m` | 0.36 | demi-axe du plus gros galet de la rivière |
+| `VILLAGE.galets.bord_m` | 4.6 | demi-largeur du lit de gravier |
 
 Claie, la vie (EVO-06 S3) : props, lanternes, faune légère, brises porteuses, ambiances sonores.
 

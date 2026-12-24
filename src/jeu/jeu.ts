@@ -950,6 +950,14 @@ export class Jeu {
           t,
           porte ? { ...commandesJoueurNeutres(), lacet: c.lacet, site: c.site } : c,
         );
+        if (this.joueur.anneauFranchi) {
+          // On l'a vécu : inutile d'aller lire l'inscription du Gué.
+          this.joueur.anneauFranchi = false;
+          for (const k of this.savoir.apprendre(['K-os11'], t, 'os11')) {
+            this.ui.annoncer(this.savoir.texte(k), 'savoir');
+            this.audio.carillon();
+          }
+        }
         // Porte franchie à pied : le mode intérieur s'installe seul.
         this.passager.guetter(this.joueur, this.vaisseau);
       }
