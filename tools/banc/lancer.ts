@@ -100,7 +100,15 @@ const etat = (await page.evaluate(() =>
     resolution: string;
     ipsCible: number;
     atteint: boolean;
-    segments: { nom: string; ips: number; p95Ms: number; p99Ms: number; drawCallsMoyen: number }[];
+    segments: {
+      nom: string;
+      ips: number;
+      p95Ms: number;
+      p99Ms: number;
+      drawCallsMoyen: number;
+      drawCallsParFamille?: Record<string, { moyenne: number; max: number }>;
+      maillagesNonClasses?: string[];
+    }[];
   };
 };
 await navigateur.close();
@@ -120,6 +128,17 @@ console.table(
     'draw calls': s.drawCallsMoyen,
   })),
 );
+for (const s of r.segments) {
+  if (!s.drawCallsParFamille) continue;
+  const top = Object.entries(s.drawCallsParFamille)
+    .slice(0, 8)
+    .map(([nom, st]) => `${nom} ${st.moyenne}`)
+    .join(' · ');
+  if (top) console.log(`  [${s.nom}] ${top}`);
+  if (s.maillagesNonClasses?.length) {
+    console.log(`  [${s.nom}] non classés : ${s.maillagesNonClasses.join(', ')}`);
+  }
+}
 console.log(r.atteint ? '✓ cible atteinte' : '✗ cible manquée');
 if (r.logiciel && !args.includes('--accepter-logiciel')) {
   console.error(
