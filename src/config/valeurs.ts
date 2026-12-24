@@ -918,10 +918,9 @@ export const VILLAGE = {
   /** Marchabilité : pas de la grille (m), hauteur de sondage du dégagement (m). */
   grilleMarche_m: 0.5,
   degagement_m: 0.6,
-  /** Rendu : distances de bascule LOD0→LOD1→LOD2→imposteur (m), rafraîchissement (images). */
+  /** Rendu : distances de bascule LOD0→LOD1→LOD2 (m), rafraîchissement (images). */
   lod1_m: 30,
   lod2_m: 100,
-  imposteur_m: 170,
   majLod_images: 12,
   /** Au-delà, le village n'est plus tenu à jour (on le voit depuis l'orbite comme le relief). */
   visibleJusqua_m: 3000,
