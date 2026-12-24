@@ -1,4 +1,10 @@
-import type { Action, Entrees, Peripherique, Reglages } from '../entrees/entrees';
+import {
+  type Action,
+  type Entrees,
+  LIAISONS_DEFAUT,
+  type Peripherique,
+  type Reglages,
+} from '../entrees/entrees';
 import {
   MODES_MANCHE,
   type Profil,
@@ -7,6 +13,7 @@ import {
   boutonsPour,
   profilsDefaut,
 } from '../entrees/joystick';
+import { permise } from '../entrees/niveaux';
 
 /**
  * Noms des commandes, tels qu'on les lit sur les étiquettes du monde (EVO-06, tout diégétique).
@@ -93,6 +100,16 @@ const NOMS_CODES: Record<string, string> = {
   ArrowDown: '↓',
   ArrowLeft: '←',
   ArrowRight: '→',
+  CapsLock: 'Verr. maj',
+  MetaLeft: 'Sys',
+  ContextMenu: 'Menu',
+  Mouse0: 'Clic gauche',
+  Mouse1: 'Clic molette',
+  Mouse2: 'Clic droit',
+  Mouse3: 'Souris arrière',
+  Mouse4: 'Souris avant',
+  WheelUp: 'Molette ↑',
+  WheelDown: 'Molette ↓',
 };
 /** Touches de lettres qui changent de place sur un clavier AZERTY. */
 const AZERTY: Record<string, string> = {
@@ -102,6 +119,17 @@ const AZERTY: Record<string, string> = {
   KeyZ: 'W',
   Semicolon: 'M',
   KeyM: ',',
+  Comma: ';',
+  Period: ':',
+  Slash: '!',
+  Quote: 'ù',
+  Backslash: '*',
+  BracketLeft: '^',
+  BracketRight: '$',
+  Minus: ')',
+  Equal: '=',
+  Backquote: '²',
+  IntlBackslash: '<',
 };
 
 export type Disposition = ReadonlyMap<string, string> | null;
@@ -118,7 +146,7 @@ export function nomTouche(code: string, disposition: Disposition, azerty: boolea
 
 /** Ce qu'il faut savoir des entrées pour écrire une étiquette. */
 export type SourceTouches = Pick<Entrees, 'peripherique'> & {
-  reglages: Pick<Reglages, 'liaisons'> & Partial<Pick<Reglages, 'joystick'>>;
+  reglages: Pick<Reglages, 'liaisons'> & Partial<Pick<Reglages, 'joystick' | 'niveau'>>;
 } & Partial<Pick<Entrees, 'modeManche' | 'revision'>>;
 
 /** Rôles d'axe qui font un geste : le joystick peut les porter n'importe où. */
@@ -154,11 +182,23 @@ export class Legendes {
       .catch(() => undefined);
   }
 
+  /** Nom d'une touche telle qu'elle est gravée sur ce clavier. */
+  nom(code: string): string {
+    return nomTouche(code, this.disposition, this.azerty);
+  }
+
+  /** Ce geste existe au niveau de commandes choisi. */
+  actif(g: Geste): boolean {
+    const n = this.entrees.reglages.niveau;
+    const a = g === 'roulis' ? 'roulisG' : g;
+    return !n || !(a in LIAISONS_DEFAUT) || permise(n, a as Action);
+  }
+
   /** Change dès qu'une étiquette doit être refaite. */
   get signature(): string {
     const e = this.entrees;
     const manche = e.peripherique === 'joystick' ? `${e.modeManche}${e.revision}` : '';
-    return `${e.peripherique}${manche}|${this.disposition ? 1 : 0}|${JSON.stringify(this.entrees.reglages.liaisons)}`;
+    return `${e.peripherique}${manche}|${e.reglages.niveau ?? ''}|${this.disposition ? 1 : 0}|${JSON.stringify(this.entrees.reglages.liaisons)}`;
   }
 
   get peripherique(): Peripherique {
@@ -166,9 +206,7 @@ export class Legendes {
   }
 
   private clavier(a: Action): string {
-    const noms = this.entrees.reglages.liaisons[a].map((c) =>
-      nomTouche(c, this.disposition, this.azerty),
-    );
+    const noms = this.entrees.reglages.liaisons[a].map((c) => this.nom(c));
     // Entre deux touches, on grave celle qui porte une lettre.
     return noms.find((n) => /^\p{Lu}$/u.test(n)) ?? noms[0] ?? '—';
   }

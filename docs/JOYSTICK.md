@@ -3,6 +3,22 @@
 Tout se règle dans le jeu : **Échap**, onglet **Joystick T.16000M**. Les réglages sont gardés d'une partie
 à l'autre. Le clavier et la souris restent actifs en même temps.
 
+## Ouvrir les réglages : F1
+
+- **F1** ouvre la page du périphérique en main (joystick si un T.16000M est branché, sinon clavier et
+  souris). F1 encore : l'autre page. F1 une troisième fois, ou Échap : retour au jeu.
+- **Clavier + Souris** : clavier et souris dessinés, touches allumées quand on les presse, en orange ce
+  qui a changé. Deux touches par action ; on presse la nouvelle, ou on la clique sur le dessin. Retour
+  arrière libère, Échap annule.
+- Par défaut, la souris sert aussi : clic gauche interagir, clic droit bracelet, clic molette vue de
+  poursuite, molette cible suivante ou précédente. Elle n'agit qu'une fois captée par le jeu.
+- **Trois niveaux**, communs à tous les périphériques : Basique (marcher, agir, piloter), Simple (carte,
+  carnet, cornet, repères, roulis, pose aidée, vue du dehors), Complet (Quêteur, Peigne, réglages fins).
+  Ce qui est au-dessus du niveau disparaît du menu, des pancartes et des étiquettes, et ne se déclenche
+  pas ; l'appui le dit. Une nouvelle partie commence en Basique ; une partie d'avant reste en Complet.
+  Table : `src/entrees/niveaux.ts`.
+- Code : `src/ui/menuClavier.ts`, `src/ui/clavierSouris.ts`, `src/entrees/entrees.ts` (`lier`).
+
 ## Quatre modes
 
 | Mode | Quand |

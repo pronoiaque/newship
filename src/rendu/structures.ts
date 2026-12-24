@@ -17,6 +17,8 @@ const COULEURS: Record<Matiere, string> = {
   mat: '#8a6a4a',
   pierre: '#6b5a62',
   lueur: '#ffc47a',
+  quartz: '#ded8ee',
+  prisme: '#ffffff',
 };
 
 /** Dessin des ouvrages tisserands (EVO-07) : un maillage par ouvrage, un autre pour ses lueurs. */
@@ -30,16 +32,24 @@ export function dessinerOuvrages(
   const lueur = new StandardMaterial(`mat-ouvrages-lueur-${parent.name}`, scene);
   lueur.disableLighting = true;
   lueur.emissiveColor = Color3.White();
+  const quartz = new StandardMaterial(`mat-ouvrages-quartz-${parent.name}`, scene);
+  quartz.specularColor = new Color3(0.55, 0.55, 0.65);
+  quartz.specularPower = 48;
+  // Le cristal garde un peu de clarté en lui : lisible même du côté nuit.
+  quartz.emissiveColor = new Color3(0.13, 0.13, 0.2);
+  const genre = (s: Segment): 'lueur' | 'quartz' | 'mat' =>
+    s.matiere === 'lueur' || s.matiere === 'quartz' ? s.matiere : 'mat';
   const out: Mesh[] = [];
   for (const o of ouvrages)
-    for (const brille of [false, true]) {
-      const segs = o.segments.filter((s) => (s.matiere === 'lueur') === brille);
+    for (const g of ['mat', 'quartz', 'lueur'] as const) {
+      const segs = o.segments.filter((s) => genre(s) === g);
       if (!segs.length) continue;
+      const brille = g === 'lueur';
       // « balises- » : ce qui luit ne porte pas d'ombre (lumiere.ts).
-      const m = new Mesh(`${brille ? 'balises-' : ''}ouvrage-${o.nom}`, scene);
+      const m = new Mesh(`${brille ? 'balises-' : ''}ouvrage-${o.nom}-${g}`, scene);
       tubes(segs, o.centre).applyToMesh(m);
       m.position.set(o.centre.x, o.centre.y, o.centre.z);
-      m.material = brille ? lueur : mat;
+      m.material = { mat, quartz, lueur }[g];
       m.parent = parent;
       m.isPickable = false;
       out.push(m);
@@ -128,7 +138,7 @@ export class VueJets {
 
 const COTES = 6;
 
-function tubes(segs: readonly Segment[], centre: Vec3): VertexData {
+export function tubes(segs: readonly Segment[], centre: Vec3): VertexData {
   const pos: number[] = [];
   const nor: number[] = [];
   const col: number[] = [];
@@ -156,6 +166,30 @@ function tubes(segs: readonly Segment[], centre: Vec3): VertexData {
         sommet(add(p, scale(n, r)), n);
       }
     // Bouts en pointe : le contact y est une demi-sphère.
+    if (s.matiere === 'quartz' || s.matiere === 'prisme') {
+      // Un cristal a des faces planes : chacune ses sommets.
+      pos.length = nor.length = b0 * 3;
+      col.length = b0 * 4;
+      const rond = (p: Vec3, r: number, i: number): Vec3 => {
+        const a = (i / COTES) * 2 * Math.PI;
+        return add(p, scale(add(scale(u, Math.cos(a)), scale(v, Math.sin(a))), r));
+      };
+      const face = (...ps: Vec3[]): void => {
+        const n = normalize(cross(sub(ps[2]!, ps[0]!), sub(ps[1]!, ps[0]!)));
+        const b = pos.length / 3;
+        for (const p of ps) sommet(p, n);
+        for (let k = 1; k + 1 < ps.length; k++) idx.push(b, b + k, b + k + 1);
+      };
+      const [bas, haut] = [sub(s.a, scale(axe, s.ra * 0.8)), add(s.b, scale(axe, s.rb * 0.8))];
+      for (let i = 0; i < COTES; i++) {
+        const [p, q] = [rond(s.a, s.ra, i), rond(s.a, s.ra, i + 1)];
+        const [r, w] = [rond(s.b, s.rb, i), rond(s.b, s.rb, i + 1)];
+        face(p, r, w, q);
+        face(bas, p, q);
+        face(haut, w, r);
+      }
+      continue;
+    }
     sommet(sub(s.a, scale(axe, s.ra * 0.8)), scale(axe, -1));
     sommet(add(s.b, scale(axe, s.rb * 0.8)), axe);
     for (let i = 0; i < COTES; i++) {

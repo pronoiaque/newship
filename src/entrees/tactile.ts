@@ -80,6 +80,13 @@ export function installerTactile(parent: HTMLElement, e: Entrees): void {
   };
   window.addEventListener('touchend', fin);
   window.addEventListener('touchcancel', fin);
+  /** Seuls les boutons du niveau choisi sont là. */
+  const trier = (): void =>
+    zone.querySelectorAll<HTMLButtonElement>('button[data-a]').forEach((b) => {
+      b.hidden = !e.permise(b.dataset.a as Action);
+    });
+  trier();
+  e.surReglage = trier;
   zone.querySelectorAll<HTMLButtonElement>('button[data-a]').forEach((b) => {
     b.addEventListener('touchstart', (ev) => {
       ev.preventDefault();

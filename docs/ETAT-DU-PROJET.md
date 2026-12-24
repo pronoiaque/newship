@@ -2,7 +2,54 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : joystick réglable et pilotage assisté (2026-12-24)
+## Dernier jalon : Diapason, sprint 2 (2026-12-24)
+
+- **Orgues de quartz** (60 tubes), **Salle des diapasons** (12 fourches, une couleur par figure),
+  **gouffre et Pont de prismes** : solide 12 s, un Chant sur trois. Tests avec le vrai joueur : on
+  traverse en courant dès le début du Chant, on tombe en dehors.
+- Le fond du gouffre s'ouvre pendant ce même Chant : tomber mène à la cavité.
+- Reste (sprint 3) : Brèche, Prisonnier, géodes, objets de la cavité, Harmonique, Navette.
+
+## Jalon précédent : sol varié et brume de distance (2026-12-24)
+
+- **Sol** (`src/rendu/materiaux/sol.ts`) : de près, un bruit lent choisit par plages le sens et le
+  décalage du carreau. Répétition mesurée à 9 m : 0,064 → 0,041, à coût égal.
+- **Brume** (`src/rendu/brume.ts`, réglages `BRUME`) : l'air voile le relief lointain, de la couleur du
+  ciel à l'horizon, plus ou moins épais selon l'astre ; nulle dans le vide et sous terre. Le brouillard
+  de Babylon est corrigé pour épargner les lunes et traiter arbres et sol de la même façon.
+- Vu en WebGL2 et, pour la première fois, en WebGPU (rendu logiciel :
+  `--enable-unsafe-webgpu --use-webgpu-adapter=swiftshader`).
+- **Saules** : le même feuillage de près et de loin, éclairé comme une boule (les rameaux verticaux
+  étaient presque noirs). À-coup le plus fort en approchant de Claie : 2,5 → 0,4 (niveaux de gris).
+- Fondu entre tuiles de relief : essayé, mesuré, abandonné. Une fois les tuiles chargées, l'à-coup est
+  dix fois plus petit que le mouvement de l'image ; le fondu coûtait 15 à 20 % par tuile sans rien changer.
+- Les trois images `*_imposteur.png` (3,7 Mo) ne servent plus au jeu : à retirer si on n'y revient pas.
+
+## Jalon précédent : le corps du joueur (2026-12-24)
+
+- `src/jeu/corps.ts` suit la physique sans l'influencer : foulée réglée sur la distance et la gravité,
+  flexion à la réception, détente du saut, corps qui penche et tremble sous le jetpack.
+- **Main droite** (`src/modeles/brasDroit.ts`, `src/rendu/diegese/brasDroit.ts`) : elle va à la
+  commande quand on presse F, s'y tient tant que F est enfoncée, touche les objets à lire, salue.
+- Case « Balancement de la vue à pied » au menu ; coupée d'office si le système demande moins de
+  mouvement. Réglages : `CORPS` dans `src/config/valeurs.ts`.
+- Reste : jambes et ombre du joueur, bruits de pas.
+
+## Jalon précédent : onze mécanismes et onze monuments (2026-12-24)
+
+- **Mécanismes** (`docs/MECANISMES.md`) : onze machines à taille d'homme, à 22 endroits.
+- **Monuments** (`docs/MONUMENTS.md`) : onze constructions de 14 à 52 m, une terrasse plane chacune, 38
+  commandes à la main, collisions, planchers mobiles, et un sas où l'on règle son poids.
+- Reste : des sons (diapason, orgue, gong), la Nasse qui bute sur les monuments, un rôle dans le récit.
+
+## Jalon précédent : apprentissage et commandes en trois niveaux (2026-12-24)
+
+- **Apprentissage** au menu (`docs/APPRENTISSAGE.md`) : seize leçons hors boucle, sur une ardoise à la
+  ceinture, jusqu'à la pose sur la Bille, une lune faite pour cela. La partie n'est pas touchée.
+- **F1** : réglages du joystick, puis du clavier et de la souris. **Basique, Simple, Complet** : ce qui
+  est au-dessus du niveau disparaît du menu et du monde (`docs/JOYSTICK.md`).
+
+## Jalon précédent : joystick réglable et pilotage assisté (2026-12-24)
 
 - **T.16000M entièrement réglable** (`docs/JOYSTICK.md`) : menu Échap, onglet « Joystick ». 16 boutons
   avec leur miniature, quatre axes et le chapeau, pour quatre modes : à pied, astronaute, vaisseau sous

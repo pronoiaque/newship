@@ -2136,6 +2136,248 @@
         "triangles": 16000,
         "raison": "Affiché seul et en gros dans le menu, hors de la scène du jeu."
       }
+    },
+    {
+      "id": "mecanisme_moulin",
+      "chemin": "mecanismes/moulin.glb",
+      "categorie": "batiment",
+      "titre": "Moulin à vent d’étoile",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_boussole",
+      "chemin": "mecanismes/boussole.glb",
+      "categorie": "batiment",
+      "titre": "Boussole de pesanteur",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_sismographe",
+      "chemin": "mecanismes/sismographe.glb",
+      "categorie": "batiment",
+      "titre": "Sismographe à étoiles",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_lagrange",
+      "chemin": "mecanismes/lagrange.glb",
+      "categorie": "batiment",
+      "titre": "Horloge du point d’équilibre",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_silence",
+      "chemin": "mecanismes/silence.glb",
+      "categorie": "batiment",
+      "titre": "Sphère du silence",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_spaghetti",
+      "chemin": "mecanismes/spaghetti.glb",
+      "categorie": "batiment",
+      "titre": "Sas à étirer",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_nebuleuse",
+      "chemin": "mecanismes/nebuleuse.glb",
+      "categorie": "batiment",
+      "titre": "Souffleur de nébuleuse",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_toupie",
+      "chemin": "mecanismes/toupie.glb",
+      "categorie": "batiment",
+      "titre": "Toupie de Lissajous",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_telegraphe",
+      "chemin": "mecanismes/telegraphe.glb",
+      "categorie": "batiment",
+      "titre": "Télégraphe d’ombres",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_recycleur",
+      "chemin": "mecanismes/recycleur.glb",
+      "categorie": "batiment",
+      "titre": "Recycleur de débris",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "mecanisme_cafe",
+      "chemin": "mecanismes/cafe.glb",
+      "categorie": "batiment",
+      "titre": "Tasse à cardans",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_diapason_geant",
+      "chemin": "monuments/diapason_geant.glb",
+      "categorie": "batiment",
+      "titre": "Le Grand Diapason",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_girouette",
+      "chemin": "monuments/girouette.glb",
+      "categorie": "batiment",
+      "titre": "La Girouette solaire",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_cadran",
+      "chemin": "monuments/cadran.glb",
+      "categorie": "batiment",
+      "titre": "Le Cadran à volets",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_entonnoir",
+      "chemin": "monuments/entonnoir.glb",
+      "categorie": "batiment",
+      "titre": "L’Entonnoir de cendre",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_pendule",
+      "chemin": "monuments/pendule.glb",
+      "categorie": "batiment",
+      "titre": "Le Pendule habité",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_orgue",
+      "chemin": "monuments/orgue.glb",
+      "categorie": "batiment",
+      "titre": "L’Orgue des vents",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_compas",
+      "chemin": "monuments/compas.glb",
+      "categorie": "batiment",
+      "titre": "Le Compas-pont",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_toupie_phare",
+      "chemin": "monuments/toupie_phare.glb",
+      "categorie": "batiment",
+      "titre": "La Toupie-phare",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_chapelet",
+      "chemin": "monuments/chapelet.glb",
+      "categorie": "batiment",
+      "titre": "Le Chapelet de basalte",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_sas_gravite",
+      "chemin": "monuments/sas_gravite.glb",
+      "categorie": "batiment",
+      "titre": "Le Sas de pesanteur",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
+    },
+    {
+      "id": "monument_balise_eclipse",
+      "chemin": "monuments/balise_eclipse.glb",
+      "categorie": "batiment",
+      "titre": "La Balise d’éclipse",
+      "source": "création originale, modelée dans Claude 3D Builds (tools/objets/mecanismes.ts)",
+      "auteur": "NewShip (actob)",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : pièces réunies par groupe mobile, couleurs en COLOR_0, pivots en nœuds",
+      "produitPar": "actob"
     }
   ]
 }

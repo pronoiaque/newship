@@ -21,6 +21,9 @@ export class Croute {
   /** Racines de lumière : on y marche tout autour, comme sur un fil de Bobine. */
   racines: Structures | null = null;
 
+  /** Là où la surface est creusée, la face interne descend d'autant. */
+  renflement: (d: Vec3) => number = () => 0;
+
   constructor(
     readonly R: number,
     readonly chant: Chant,
@@ -30,7 +33,7 @@ export class Croute {
 
   /** Hauteur de la face interne, comptée depuis le rayon nominal (négative). */
   interne(d: Vec3): number {
-    return -DIAPASON.croute_m - this.bosses.hauteur(scale(d, this.R));
+    return -DIAPASON.croute_m - this.bosses.hauteur(scale(d, this.R)) - this.renflement(d);
   }
 
   /** Rayons des deux faces dans une direction. */
@@ -65,8 +68,10 @@ export class Croute {
   creuser(s: number, r: number, d: Vec3): number {
     // Loin sous la surface, la borne grossière suffit : les bosses ne sont pas calculées.
     if (r > this.R + 2) return s;
-    const fond = this.R - DIAPASON.croute_m - DIAPASON.bosses_m - 3;
-    const vide = r < fond - 6 ? fond - r : (this.R + this.interne(d) - r) * 0.8;
+    const plus = this.renflement(d);
+    const fond = this.R - DIAPASON.croute_m - DIAPASON.bosses_m - 3 - plus;
+    const raide = plus > 0 ? 0.45 : 0.8;
+    const vide = (r < fond - 6 ? fond - r : this.R + this.interne(d) - r) * raide;
     return Math.min(Math.max(s, vide), r - DIAPASON.coeur_m);
   }
 

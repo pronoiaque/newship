@@ -74,7 +74,7 @@ export const PANCARTES: readonly Pancarte[] = [
       { texte: 'Noter un repère', gestes: ['enregistreur'] },
       { texte: 'Peigne', gestes: ['peigne'] },
       { texte: 'Suivre la Nasse', gestes: ['vue'] },
-      { texte: 'Pause, réglages', gestes: ['menu'] },
+      { texte: 'Pause · commandes', gestes: ['menu', 'commandes'] },
     ],
   },
 ];
@@ -118,13 +118,15 @@ export function dessinerEtiquette(
   ctx: Ctx,
   e: Etiquette,
   c: Case,
-  leg: Pick<Legendes, 'touches'>,
+  leg: Pick<Legendes, 'touches' | 'actif'>,
   echelle: number,
 ): void {
   toile(ctx, c.x, c.y, c.l, c.h, e.voyant ? '#3a1c10' : TEINTES.lin);
   ctx.strokeStyle = '#a3472c';
   ctx.lineWidth = 3;
   ctx.strokeRect(c.x + 4, c.y + 4, c.l - 8, c.h - 8);
+  // Commande d'un niveau plus haut : le lin reste nu.
+  if (e.gestes.length && !e.gestes.some((g) => leg.actif(g))) return;
   const t = e.gestes.flatMap((g) => leg.touches(g));
   const h = Math.min(46, 38 * echelle);
   const fin = t.length ? touches(ctx, t, c.x + c.l - 12, c.y + c.h / 2, h) : c.x + c.l - 6;
@@ -144,7 +146,7 @@ export function dessinerPancarte(
   ctx: Ctx,
   p: Pancarte,
   c: Case,
-  leg: Pick<Legendes, 'touches'>,
+  leg: Pick<Legendes, 'touches' | 'actif'>,
   echelle: number,
 ): void {
   toile(ctx, c.x, c.y, c.l, c.h, TEINTES.lin);
@@ -156,8 +158,9 @@ export function dessinerPancarte(
   ctx.fillStyle = TEINTES.rouge;
   const ti = ajuster(ctx, p.titre, 48 * Math.min(1.2, echelle), c.l - 60, 70, 'bold');
   ctx.fillText(ti.lignes[0] ?? '', c.x + c.l / 2, c.y + 50);
-  const pas = (c.h - 100) / p.lignes.length;
-  p.lignes.forEach((e, i) => {
+  const lignes = p.lignes.filter((e) => e.gestes.some((g) => leg.actif(g)));
+  const pas = (c.h - 100) / Math.max(3, lignes.length);
+  lignes.forEach((e, i) => {
     const y = c.y + 88 + pas * (i + 0.5);
     const t = e.gestes.flatMap((g) => leg.touches(g));
     const fin = touches(ctx, t, c.x + c.l - 26, y, Math.min(pas * 0.86, 46 * echelle));
@@ -172,7 +175,11 @@ export function dessinerPancarte(
 }
 
 /** Tout l'atlas. */
-export function dessinerAtlas(ctx: Ctx, leg: Pick<Legendes, 'touches'>, echelle: number): void {
+export function dessinerAtlas(
+  ctx: Ctx,
+  leg: Pick<Legendes, 'touches' | 'actif'>,
+  echelle: number,
+): void {
   ctx.clearRect(0, 0, ATLAS_PX, ATLAS_PX);
   PANCARTES.forEach((p, i) => dessinerPancarte(ctx, p, casePancarte(i), leg, echelle));
   for (const n of Object.keys(ETIQUETTES) as NomEtiquette[])

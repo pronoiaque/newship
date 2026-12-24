@@ -89,7 +89,9 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `G_SURFACE_PAR_TAILLE.minuscule` | 1.5 |
 | `RAYON_SPECIFIQUE.cendre` | 180 |
 | `RAYON_SPECIFIQUE.graine` | 60 |
+| `RAYON_SPECIFIQUE.bille` | 130 | Lune d'école |
 | `G_SPECIFIQUE.graine` | 6 |
+| `G_SPECIFIQUE.bille` | 2.5 | Lune d'école |
 
 ## [rails]
 
@@ -195,6 +197,11 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.graine.e` | 0.6 |
 | `RAILS.graine.omega_deg` | 250 |
 | `RAILS.graine.incl_deg` | 6 |
+| `RAILS.bille.type` | cercle_cine | Apprentissage seulement |
+| `RAILS.bille.r` | 1700 |
+| `RAILS.bille.periode_s` | 40000 | Presque immobile |
+| `RAILS.bille.phase_deg` | 0 |
+| `RAILS.bille.incl_deg` | 0 |
 | `ORIENTATION_DEG.osier` | -133 |
 | `ROTATION_PROPRE_S.pelote` | 120 |
 | `ROTATION_PROPRE_S.fuseau` | 20 |
@@ -533,6 +540,8 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | Clé | Valeur |
 |---|---|
 | `SOL.echelle_m` | 2.5 |
+| `SOL.plage_m` | 7 | plages où le carreau garde le même sens |
+| `SOL.poses` | 8 | poses différentes du carreau |
 | `SOL.distanceFondu_m` | 260 |
 | `SOL.intensite` | 0.65 |
 
@@ -548,6 +557,41 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | `VEGETATION.altitudeRoseaux` | -1 |
 | `VEGETATION.budgetMs` | 2.5 |
 | `VEGETATION.vent` | 0.12 |
+
+## [mecanismes]
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `MECANISMES.recul_m` | 2.2 | Recul minimal au lieu, en plus du rayon |
+| `MECANISMES.portee_m` | 8.5 | Distance maximale au lieu |
+| `MECANISMES.chute_m` | 3 | Hauteur d'où l'on cherche le sol |
+| `MECANISMES.denivele_m` | 0.35 | Dénivelé toléré sous le socle |
+| `MECANISMES.vue_m` | 140 | Distance de chargement et d'animation |
+| `MECANISMES.solide` | 0.75 | Part du rayon qui arrête le joueur |
+
+## [monuments]
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `MONUMENTS.recul_m` | 30 | Du lieu au bord du monument, au plus près |
+| `MONUMENTS.loin_m` | 95 | Au plus loin |
+| `MONUMENTS.voisin_m` | 24 | Vide gardé jusqu'aux autres lieux |
+| `MONUMENTS.main_m` | 2.6 | Allonge pour saisir une commande |
+| `MONUMENTS.vue_m` | 1500 | Distance de vue |
+| `MONUMENTS.anime_m` | 500 | Distance d'animation |
+| `MONUMENTS.poidsMin` | 0.06 | Poids gardé dans le sas, manivelles à fond |
+
+## [ecole]
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `ECOLE.debut_s` | 30 | Heure à laquelle le ciel d'école revient |
+| `ECOLE.fin_s` | 1080 | Fin de la journée d'école |
+| `ECOLE.arret_s` | 1 | Arrêt à tenir pour savoir stabiliser |
+| `ECOLE.espace_m` | 350 | Hauteur où Osier devient rond |
+| `ECOLE.visee_rad` | 0.12 | Écart toléré vers la Bille |
+| `ECOLE.visee_s` | 1.5 | Temps de visée |
+| `ECOLE.souffle_s` | 1.6 | Silence entre deux leçons |
 
 ## [decor]
 
@@ -673,7 +717,6 @@ Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabil
 | `VILLAGE.degagement_m` | 0.6 | hauteur de sondage du dégagement |
 | `VILLAGE.lod1_m` | 40 | bascule LOD0 → LOD1 (distance d'un secteur) |
 | `VILLAGE.lod2_m` | 100 | bascule LOD1 → LOD2 |
-| `VILLAGE.imposteur_m` | 170 | bascule vers les imposteurs des saules |
 | `VILLAGE.majLod_images` | 12 | rafraîchissement des niveaux (images) |
 | `VILLAGE.visibleJusqua_m` | 3000 | au-delà, le village n'est plus tenu à jour |
 | `VILLAGE.budgetDrawCalls` | 120 | budget de draw calls du village (hors ombres) |
@@ -736,6 +779,35 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `DIEGESE.verriereRetrait_m` | 0.2 | retrait des traits sous la vitre |
 | `DIEGESE.viseur_rad` | 0.024 | rayon apparent des traits |
 | `DIEGESE.plaque_rad` | 0.42 | largeur apparente de la plaque de cible |
+
+### Brume (`BRUME`)
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `BRUME.portee_R` | 0.6 | distance où 63 % du relief est voilé, en rayons |
+| `BRUME.fin_R` | 3 | au-delà, plus de voile (lunes, planètes) |
+| `BRUME.nuit` | 0.35 | part gardée la nuit |
+
+### Corps du joueur (`CORPS`)
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `CORPS.pas_m` | 0.45 | longueur d'un pas à l'arrêt |
+| `CORPS.pasVitesse_s` | 0.2 | allongement par m/s |
+| `CORPS.pasGravite_ms2` | 8 | gravité où le pas garde sa longueur |
+| `CORPS.hauteur_m` | 0.034 | haut-bas de l'œil à pleine course |
+| `CORPS.cote_m` | 0.018 | balancement de côté |
+| `CORPS.roulis_deg` | 0.45 | roulis de la foulée |
+| `CORPS.jambes_rads` | 13 | ressort des jambes |
+| `CORPS.jambesAmorti` | 0.62 | amorti des jambes |
+| `CORPS.reception` | 0.42 | part de la chute encaissée |
+| `CORPS.detente_ms` | 0.9 | détente du saut |
+| `CORPS.flexionMax_m` | 0.26 | flexion la plus basse |
+| `CORPS.jet_deg` | 2.6 | inclinaison sous le jetpack |
+| `CORPS.jet_m` | 0.0022 | tremblement du jetpack |
+| `CORPS.geste_s` | 0.24 | aller ou retour de la main droite |
+| `CORPS.tenue_s` | 0.4 | tenue minimale du geste |
+| `CORPS.allonge_m` | 0.5 | allonge depuis l'œil |
 
 ## [origin]
 
@@ -883,6 +955,10 @@ Le Chant, la croûte à deux faces, la cavité. Figures et seuils : `docs/mondes
 | `DIAPASON.graviteCoeur` | 3 |
 | `DIAPASON.racine_m` | 1 |
 | `DIAPASON.souleve_m` | 0.3 |
+| `DIAPASON.ouvrages.fourches` | 12 |
+| `DIAPASON.ouvrages.salle_m` | 31 |
+| `DIAPASON.gouffre.large_m` | 48 |
+| `DIAPASON.gouffre.profond_m` | 28 |
 
 ## Registre des patchs
 

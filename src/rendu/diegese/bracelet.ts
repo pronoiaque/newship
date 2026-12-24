@@ -22,6 +22,7 @@ import {
   dessinerCouronne,
   lireBracelet,
 } from '../../ui/cadran';
+import type { Vec3 } from '../../physics/vec3';
 import { caseEtiquette } from '../../ui/etiquettes';
 import { GROUPE_MAINS, Toile, adoucir, batir, coudre, glisser } from './support';
 
@@ -168,7 +169,7 @@ export class Bracelet {
   mettreAJour(
     dt: number,
     i: InfosBracelet,
-    e: { visible: boolean; baisse: boolean; neuf: boolean; echelle: number },
+    e: { visible: boolean; baisse: boolean; neuf: boolean; echelle: number; elan: Vec3 },
   ): void {
     this.racine.setEnabled(e.visible && !e.baisse);
     if (e.baisse) this.tenu = false;
@@ -187,7 +188,13 @@ export class Bracelet {
     // Au repos, le bras suit un peu la respiration.
     const souffle = Math.sin(performance.now() * 0.0016) * 0.006 * (1 - k);
     Vector3.LerpToRef(POSES.repos.p, POSES.leve.p, k, this.racine.position);
-    this.racine.position.y += souffle;
+    // La foulée, le saut et le jetpack l'entraînent ; levé pour lire, il se cale.
+    const suit = (1 - 0.92 * k) * ECHELLE;
+    this.racine.position.addInPlaceFromFloats(
+      e.elan.x * suit,
+      e.elan.y * suit + souffle,
+      e.elan.z * suit,
+    );
     const r = Vector3.Lerp(POSES.repos.r, POSES.leve.r, k);
     Quaternion.RotationYawPitchRollToRef(r.y, r.x, r.z, this.racine.rotationQuaternion!);
 

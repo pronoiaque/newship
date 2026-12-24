@@ -47,11 +47,13 @@ export const G_SURFACE_PAR_TAILLE = {
 export const RAYON_SPECIFIQUE: Record<string, number> = {
   cendre: 180,
   graine: 60,
+  bille: 130,
 };
 
 /** Gravité de surface particulière (m/s²). */
 export const G_SPECIFIQUE: Record<string, number> = {
   graine: 6,
+  bille: 2.5,
 };
 
 // [rails] — EVO-04 §3.4 et §5 : corps sur rails analytiques, réglés sur les rendez-vous du lore.
@@ -105,6 +107,8 @@ export const RAILS: Record<string, Rail> = {
   carene: { type: 'fixe', r: 45000, angle_deg: 300, y: -2000 },
   derive: { type: 'fixe', r: 1500, angle_deg: 0, y: 200 },
   graine: { type: 'kepler', e: 0.6, omega_deg: 250, incl_deg: 6 },
+  // Apprentissage seulement (absente d'universe.json) : presque immobile au-dessus du Hamac.
+  bille: { type: 'cercle_cine', r: 1700, periode_s: 40000, phase_deg: 0, incl_deg: 0 },
 };
 
 /**
@@ -394,6 +398,18 @@ export const ATMOSPHERES: Record<string, Atmosphere> = {
   },
 };
 
+// [brume] — l'air voile le lointain, de la couleur du ciel à l'horizon.
+export const BRUME = {
+  /** Distance où 63 % du relief est voilé, en rayons de l'astre. */
+  portee_R: 0.6,
+  /** Au-delà (en rayons), ce n'est plus l'air du monde : lunes et planètes restent nettes. */
+  fin_R: 3,
+  /** Épaisseur propre à chaque air (1 : comme Osier). */
+  air: { osier: 1, lisiere: 1.1, diapason: 0.8, soufflet: 1.6, reflux: 1.35, ourlet: 0.85, frimas: 1.45 } as Record<string, number>, // prettier-ignore
+  /** Part gardée la nuit. */
+  nuit: 0.35,
+} as const;
+
 // [relief] — EVO-05 : formes procédurales.
 export const RELIEF = {
   /** Tuiles demandées aux Web Workers et pas encore revenues, au plus (EVO-06 S1). */
@@ -471,6 +487,36 @@ export const DIAPASON = {
   racinePortee_m: 9,
   /** Soulèvement des ventres pendant le Chant (m) : au-delà, les objets posés flotteraient. */
   souleve_m: 0.3,
+  /** Ouvrages de la surface. */
+  ouvrages: {
+    /** Orgues : rangs (rayon m, tubes), ouverture (rad), hauteurs (m). */
+    orguesRangs: [
+      [17, 14],
+      [23, 20],
+      [29, 26],
+    ],
+    orguesArc_rad: 3.9,
+    orguesHaut_m: [8, 45],
+    /** Salle des diapasons : fourches, rayon du cercle (m), hauteurs (m). */
+    fourches: 12,
+    salle_m: 31,
+    fourchesHaut_m: [30, 60],
+    /** Pont : rang de sa figure, clignotement avant de disparaître (s). */
+    pontFigure: 1,
+    pontAlerte_s: 3,
+  },
+  /** Gouffre du Pont : largeur, demi-longueur, profondeur, largeur des parois et des raccords (m). */
+  gouffre: {
+    large_m: 48,
+    long_m: 85,
+    profond_m: 28,
+    paroi_m: 14,
+    fondu_m: 24,
+    renflement_m: 28,
+    /** Les rives dépassent le ventre d'autant (m). */
+    marge_m: 4,
+    facteur: 0.3,
+  },
 } as const;
 
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)
@@ -656,6 +702,52 @@ export const VEGETATION = {
   vent: 0.12,
 } as const;
 
+// [mecanismes] — machines d'instrument et de jeu près des lieux (src/monde/mecanismes.ts).
+export const MECANISMES = {
+  /** Distance au lieu (m) : au moins le rayon de la machine + `recul_m`, au plus `portee_m`. */
+  recul_m: 2.2,
+  portee_m: 8.5,
+  /** Hauteur (m) d'où l'on cherche le sol, au-dessus du lieu. */
+  chute_m: 3,
+  /** Dénivelé toléré sous le socle (m). */
+  denivele_m: 0.35,
+  /** Distance à laquelle la machine est chargée et animée (m). */
+  vue_m: 140,
+  /** Part du rayon qui arrête le joueur. */
+  solide: 0.75,
+} as const;
+
+// [monuments] — constructions géantes à commandes (src/monde/monuments.ts).
+export const MONUMENTS = {
+  /** Du lieu au bord du monument (m), au plus près et au plus loin ; vide jusqu'aux autres lieux. */
+  recul_m: 30,
+  loin_m: 95,
+  voisin_m: 24,
+  /** Allonge pour saisir une commande, depuis l'œil (m). */
+  main_m: 2.6,
+  /** Distances de vue et d'animation (m). */
+  vue_m: 1500,
+  anime_m: 500,
+  /** Part du poids gardée dans le sas, manivelles à fond. */
+  poidsMin: 0.06,
+} as const;
+
+// [ecole] — apprentissage hors boucle (src/jeu/ecole.ts).
+export const ECOLE = {
+  /** Le jour d'école : à `fin_s`, le ciel revient à `debut_s`, bien avant la supernova. */
+  debut_s: 30,
+  fin_s: 1080,
+  /** Arrêt à tenir pour savoir stabiliser (s). */
+  arret_s: 1,
+  /** Hauteur (m) à partir de laquelle Osier devient rond. */
+  espace_m: 350,
+  /** Écart toléré (rad) et temps à tenir (s) pour viser la Bille. */
+  visee_rad: 0.12,
+  visee_s: 1.5,
+  /** Silence entre deux leçons (s). */
+  souffle_s: 1.6,
+} as const;
+
 // [decor] — objets des autres astres, posés par cellules déterministes.
 export const DECOR = {
   /** Tirages différents de chaque recette. */
@@ -688,6 +780,9 @@ export const DECOR = {
 export const SOL = {
   /** Taille d'une répétition de la texture de détail, au plus près (m). */
   echelle_m: 2.5,
+  /** Contre la répétition : taille des plages (m) et nombre de poses différentes du carreau. */
+  plage_m: 7,
+  poses: 8,
   /** Au-delà, le détail s'efface (fondu de 60 % à 100 % de cette distance). */
   distanceFondu_m: 260,
   /** Force du détail (0 : couleur du monde seule). */
@@ -763,6 +858,31 @@ export const CAMERA = {
   sensibiliteSouris: 0.0022,
 } as const;
 
+// [corps] — ce que le corps du joueur ajoute à sa vue et à ses bras. La physique n'en dépend pas.
+export const CORPS = {
+  /** Longueur d'un pas (m) : fixe + part de la vitesse ; il s'allonge quand la gravité faiblit. */
+  pas_m: 0.45,
+  pasVitesse_s: 0.2,
+  pasGravite_ms2: 8,
+  /** Balancement de l'œil à pleine course : haut-bas, côté (m), roulis (deg). */
+  hauteur_m: 0.034,
+  cote_m: 0.018,
+  roulis_deg: 0.45,
+  /** Jambes : ressort (rad/s) et amorti ; part de la vitesse de chute qu'elles encaissent. */
+  jambes_rads: 13,
+  jambesAmorti: 0.62,
+  reception: 0.42,
+  detente_ms: 0.9,
+  flexionMax_m: 0.26,
+  /** Jetpack : inclinaison du corps (deg), tremblement (m). */
+  jet_deg: 2.6,
+  jet_m: 0.0022,
+  /** Main droite : aller et retour (s), tenue minimale (s), allonge depuis l'œil (m). */
+  geste_s: 0.24,
+  tenue_s: 0.4,
+  allonge_m: 0.5,
+} as const;
+
 // [input-joystick] — prompt §10.1.
 export const ENTREES = {
   zoneMorte: 0.08,
@@ -828,10 +948,9 @@ export const VILLAGE = {
   /** Marchabilité : pas de la grille (m), hauteur de sondage du dégagement (m). */
   grilleMarche_m: 0.5,
   degagement_m: 0.6,
-  /** Rendu : distances de bascule LOD0→LOD1→LOD2→imposteur (m), rafraîchissement (images). */
+  /** Rendu : distances de bascule LOD0→LOD1→LOD2 (m), rafraîchissement (images). */
   lod1_m: 30,
   lod2_m: 100,
-  imposteur_m: 170,
   majLod_images: 12,
   /** Au-delà, le village n'est plus tenu à jour (on le voit depuis l'orbite comme le relief). */
   visibleJusqua_m: 3000,

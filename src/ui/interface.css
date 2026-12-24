@@ -525,3 +525,142 @@ body:not(.ns-au-siege) .ns-siege {
     11px ui-monospace,
     monospace;
 }
+
+.ns-raccourci {
+  align-self: center;
+  margin-left: auto;
+  opacity: 0.75;
+}
+
+.ns-cadre-clavier {
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.ns-clavier {
+  display: block;
+  width: 100%;
+  min-width: 760px;
+  text-shadow: none;
+  user-select: none;
+}
+
+.ns-clavier .corps {
+  fill: #241a11;
+  stroke: #6b5a40;
+}
+
+.ns-clavier .k {
+  cursor: pointer;
+}
+
+.ns-clavier .k rect {
+  fill: #2a2118;
+  stroke: #4d3f2c;
+}
+
+.ns-clavier .k.prise rect {
+  fill: #5a4936;
+  stroke: #1b130c;
+}
+
+.ns-clavier .k.change rect {
+  fill: #a85a1c;
+}
+
+.ns-clavier .k:is(.vise, :hover, :focus) rect {
+  stroke: #ffe2ad;
+  stroke-width: 2.5;
+}
+
+.ns-clavier text {
+  fill: var(--ns-encre);
+  pointer-events: none;
+}
+
+.ns-clavier .c {
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.ns-clavier .a {
+  font-size: 8.6px;
+  text-anchor: middle;
+}
+
+.ns-clavier .regard {
+  font-size: 10.5px;
+  text-anchor: middle;
+  fill: var(--ns-laiton);
+}
+
+.ns-clavier .k.presse rect {
+  fill: #ffe2ad;
+}
+
+.ns-clavier .k.presse text {
+  fill: #1b130c;
+}
+
+.attente .ns-consigne {
+  color: #ffb76b;
+  font-weight: bold;
+}
+
+.ns-familles {
+  columns: 300px;
+  column-gap: 32px;
+}
+
+.ns-familles section {
+  break-inside: avoid;
+}
+
+.ns-menu .ns-touches button {
+  min-width: 5.5em;
+  margin: 1px 0;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+.ns-touches tr.vise td {
+  background: #4a3826;
+}
+
+.ns-touches tr.change td {
+  color: #ffb76b;
+}
+
+.ns-niveaux {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  align-items: center;
+  margin: 0 0 8px;
+  padding: 4px 12px 6px;
+  border: 1px solid #6b5a40;
+  border-radius: 6px;
+}
+
+.ns-niveaux legend {
+  color: var(--ns-laiton);
+}
+
+.ns-niveaux span {
+  opacity: 0.85;
+}
+
+/* Réglages fins : au niveau complet seulement. */
+.ns-page:is([data-niveau='basique'], [data-niveau='simple']) .fin,
+[data-niveau='basique'] .ns-axes-j :is(th, td):nth-child(n + 4):nth-child(-n + 5) {
+  display: none;
+}
+
+.ns-mini .l.eteint {
+  display: none;
+}
+
+.ns-mini .t.eteint {
+  opacity: 0.4;
+}
