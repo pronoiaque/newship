@@ -18,6 +18,8 @@ import {
 } from '../../src/entrees/joystick';
 import { Legendes } from '../../src/ui/touches';
 import { copierProfil } from '../../src/ui/menuJoystick';
+import { lireGlb } from '../../tools/assets/inspection';
+import { piece, poser, projeter } from '../../src/ui/joystick3d';
 import { contours, dessinerMiniature, etiquettes, milieu } from '../../src/ui/miniatureJoystick';
 
 /** Le vrai T.16000M sous Chrome : dix axes (chapeau sur le dernier, repos hors plage), 16 boutons. */
@@ -229,5 +231,40 @@ describe('joystick : miniature', () => {
     expect(dessin().match(/ change" data-mini="6"/g)).toHaveLength(2);
     expect(dessin().match(/ change"/g)).toHaveLength(2);
     expect(dessin()).toContain('<tspan class="n">7</tspan> <lampe>');
+  });
+});
+
+describe('joystick : modèle en volume', () => {
+  const repos = { axes: [], chapeau: { x: 0, y: 0 }, boutons: [] };
+  const tete = [0, 0.22, 0] as const;
+  const ou = (axes: number[]): readonly number[] =>
+    projeter(poser({ ...repos, axes }, false).get('manche')!, tete);
+
+  it('le manche suit la main : poussé il s’éloigne, à droite il part à droite', () => {
+    expect(ou([])).toEqual([...tete]);
+    expect(ou([0, -1])[2]).toBeLessThan(-0.04);
+    expect(ou([1, 0])[0]).toBeGreaterThan(0.04);
+    // En diagonale, l'inclinaison ne dépasse pas celle d'un seul axe.
+    const [x, y, z] = ou([1, 1]) as [number, number, number];
+    expect(Math.hypot(x, z)).toBeCloseTo(ou([1, 0])[0]!, 4);
+    expect(y).toBeLessThan(0.22);
+  });
+
+  it('l’interrupteur du socle échange les deux groupes, pas la tête', () => {
+    expect([0, 3, 4, 9, 10, 15].map((i) => piece(i, true))).toEqual([0, 3, 10, 15, 4, 9]);
+    expect([4, 15].map((i) => piece(i, false))).toEqual([4, 15]);
+  });
+
+  it('un bouton pressé s’enfonce, les autres non', () => {
+    const boutons = Array.from({ length: 16 }, (_, i) => i === 6);
+    const m = poser({ ...repos, boutons }, false);
+    expect(projeter(m.get('b7')!, [0, 0, 0])[1]).toBeCloseTo(-0.0014, 6);
+    expect(projeter(m.get('b8')!, [0, 0, 0])[1]).toBe(0);
+  });
+
+  it('le fichier contient les 21 pièces', async () => {
+    const doc = await lireGlb('public/assets/ui/t16000m.glb');
+    const noms = doc.getRoot().listNodes().map((n) => n.getName()); // prettier-ignore
+    expect(noms.sort()).toEqual([...poser(repos, false).keys()].sort());
   });
 });

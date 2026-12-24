@@ -2121,6 +2121,21 @@
       "licence": "CC0-1.0",
       "modifications": "aucune (création) : modelé par code, palette de Claie en COLOR_0, LOD0/1/2",
       "produitPar": "NewShip"
+    },
+    {
+      "id": "ui_t16000m",
+      "chemin": "ui/t16000m.glb",
+      "categorie": "prop",
+      "titre": "Joystick T.16000M du menu",
+      "source": "création originale (Claude 3D Builds, tools/objets/joystick.ts)",
+      "auteur": "NewShip",
+      "licence": "CC0-1.0",
+      "modifications": "aucune (création) : 21 pièces séparées, animées par la manette",
+      "produitPar": "NewShip",
+      "derogation": {
+        "triangles": 16000,
+        "raison": "Affiché seul et en gros dans le menu, hors de la scène du jeu."
+      }
     }
   ]
 }
