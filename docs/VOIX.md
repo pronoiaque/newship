@@ -84,13 +84,20 @@ licence de chaque modèle ne sont pas renseignés dans `casting.json` (liste bla
 ## État (2026-12-24)
 
 658 répliques inventoriées, ≈ 35 min de parole : habitants de Claie, villageois (4 voix partagées),
-noms de lieux, connaissances et fins. **Aucune voix n'est encore générée.** Ne sont pas couverts : les
+noms de lieux, connaissances et fins. **Aucune voix n'est encore générée pour le jeu** : l'essai avec le
+vrai Piper (1.9.2) fonctionne, le casting attend une écoute.
+
+Modèles retenus, d'après leur `MODEL_CARD` : `fr_FR-siwis-medium` et `fr_FR-mls-medium` (125 locuteurs),
+tous deux CC-BY 4.0. Écartés : `tom` (AGPLv3), `upmc` (CC-BY-SA 4.0, hors liste blanche), `gilles`
+(perd les voyelles nasales). Les locuteurs ont été choisis sur mesures (hauteur, débit, timbre), pas à
+l'oreille. Le débit de `mls` est irrégulier d'une phrase à l'autre : à surveiller à l'écoute.
+
+ Ne sont pas couverts : les
 annonces à l'écran, les indices de lieux, les notes de Vime. Le chargement se fait réplique par
 réplique et non par arc : à ce volume, l'arc n'apporte rien. Pas encore de ducking.
 
 ## Points à vérifier
 
-- Les licences des voix Piper retenues (usage dans un jeu, crédits exigés).
 - La qualité de la prononciation des noms inventés : le lexique peut ne pas suffire pour certaines voix.
 - La durée totale réelle une fois les textes générés en M5 (l'estimation ci-dessus est grossière).
 - Le stockage hors ligne : la limite de cache des navigateurs mobiles devrait laisser passer
