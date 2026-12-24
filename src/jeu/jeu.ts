@@ -27,6 +27,7 @@ import { GESTES, type Support, placerSupports, supportAPortee } from '../monde/s
 import { ascenseursDe } from '../monde/chemins/passages';
 import { Epingles } from './epingles';
 import { Nacelle } from './nacelle';
+import { VoyageFil, filDepuis } from './voyageFil';
 import { COULEURS_EPINGLE } from '../modeles/reperes';
 import { VueReperes } from '../rendu/reperes';
 import type { Itineraire } from '../monde/chemins/itineraires';
@@ -97,6 +98,8 @@ import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
 import { NUAGES_OSIER, NuagesOsier, nuagesActifs, ombreNuageAuSol } from '../rendu/nuages';
 
 type Mode = 'vaisseau' | 'combinaison';
+/** À côté du fil, pas dedans : il fait 1,2 m d'épaisseur. */
+const ECART_FIL_M = 2.5;
 
 const DEG = 180 / Math.PI;
 /** En deçà de cette altitude (en rayons du corps), le corps est « proche » : ombres et étalonnage. */
@@ -195,6 +198,9 @@ export class Jeu {
   readonly supports: Support[];
   private readonly vueSupports: VueSupports;
   private readonly nacelles: Nacelle[];
+  private readonly fil = new VoyageFil();
+  /** Écart entre le voyageur et le fil (m, repère du monde). */
+  private coteFil: Vec3 = v3();
   private readonly epingles: Epingles;
   /** Apprentissage (`?ecole`) : leçons, pas de boucle, rien d'enregistré. */
   readonly ecole: Ecole | null;
@@ -374,6 +380,7 @@ export class Jeu {
     this.verrou.liberer();
     this.passager.debarquer();
     for (const x of this.nacelles) x.reinitialiser();
+    this.fil.annuler();
     for (const m of this.monuments.tous) m.reinitialiser();
     this.camVaisseau.reinitialiser();
     this.corps.reinitialiser();
@@ -721,26 +728,39 @@ export class Jeu {
       this.ui.annoncer('Il faut être à pied, le Peigne à la main.');
       return;
     }
-    const corps = this.joueur.etat.corps;
-    const vers = corps === 'devidoir' ? 'rouet' : corps === 'rouet' ? 'devidoir' : null;
-    if (!vers) {
+    if (this.fil.actif) return;
+    const j = this.joueur;
+    const { t } = this.horloge;
+    // Seul ce fil-là se voit dans le ciel : on ne monte pas à un fil invisible.
+    if (filDepuis(this.monde, j.etat.corps, t)?.fil.id !== 'devidoir-rouet') {
       this.ui.annoncer('Aucun fil à portée.');
       return;
     }
-    if (this.monde.ev.filDevidoir(this.horloge.t) < 1) {
+    const r = this.fil.demarrer(this.monde, j.etat.corps, t);
+    if (!r.ok) {
       this.ui.annoncer('Le fil n’est pas encore tendu.');
       return;
     }
-    const d = normalize(
-      sub(
-        this.monde.rails.position(corps, this.horloge.t),
-        this.monde.rails.position(vers, this.horloge.t),
-      ),
-    );
-    const local = qRot(qConj(this.monde.rails.rotation(vers, this.horloge.t)), d);
-    const p = this.monde.formes.poser(vers, local, this.horloge.t);
-    this.joueur.poserSur(vers, add(p, scale(normalize(p), 0.2)));
-    this.ui.annoncer(`Tiré par le fil jusqu’à ${this.monde.rails.def(vers).nom}.`, 'grande');
+    // On glisse à côté du fil, qui reste devant les yeux.
+    const cote = qRot(this.monde.rails.rotation(j.etat.corps, t), scale(j.cap, -ECART_FIL_M));
+    const d = this.fil.directionMonde;
+    this.coteFil = sub(cote, scale(d, dot(cote, d)));
+    this.ui.annoncer(`Tiré par le fil vers ${this.monde.rails.def(r.destination).nom}.`, 'grande');
+  }
+
+  /** Une avancée le long du fil : il décide de la place, le voyageur garde son regard. */
+  private glisserSurLeFil(h: number, t: number): void {
+    const j = this.joueur;
+    const e = this.fil.pas(this.monde, h, t);
+    if (e.arrivee) {
+      const { corps, pLocal } = e.arrivee;
+      j.poserSur(corps, pLocal);
+      return;
+    }
+    const k = Math.min(1, 20 * e.progression, 20 * (1 - e.progression));
+    j.etat.p = versLocal(this.monde, j.etat.corps, add(e.positionMonde, scale(this.coteFil, k)), t);
+    j.etat.v = v3();
+    j.auSol = false;
   }
 
   private interagir(): void {
@@ -951,7 +971,7 @@ export class Jeu {
         this.passager.pas(h, t, this.joueur, this.vaisseau, c);
         if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
       } else {
-        const porte = this.nacelles.some((n) => n.occupee);
+        const porte = this.fil.actif || this.nacelles.some((n) => n.occupee);
         this.joueur.pas(
           h,
           t,
@@ -992,6 +1012,7 @@ export class Jeu {
       this.joueur.etat.v = v3();
       this.joueur.auSol = true;
     }
+    if (this.fil.actif) this.glisserSurLeFil(h, t);
     // Mort par l'étoile : on s'en approche trop (ou elle nous rattrape).
     const pos = this.positionMonde();
     if (
@@ -1633,6 +1654,7 @@ export class Jeu {
 
   /** Accès de test : téléporte le vaisseau au-dessus d'un lieu (sondes visuelles). */
   allerA(corps: string, lat: number, lon: number, alt: number, aBord = true): void {
+    this.fil.annuler();
     const d = dirLatLon(lat, lon);
     const sol = this.monde.formes.poser(corps, d, this.horloge.t);
     const n = normalize(sol);
