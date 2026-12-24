@@ -10,7 +10,8 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![WebGPU](https://img.shields.io/badge/WebGPU-repli%20WebGL2-005a9c)
 ![Hors ligne](https://img.shields.io/badge/narration-100%25%20hors%20ligne-6b8e23)
-![Jalon](https://img.shields.io/badge/jalon-M1%20livr%C3%A9-ff9a5a)
+![Jalon](https://img.shields.io/badge/jalons-M0%20%C3%A0%20M6%20livr%C3%A9s-ff9a5a)
+![Voix](https://img.shields.io/badge/voix-658%20r%C3%A9pliques-8c3b32)
 
 🌌 **30 corps célestes** · 📍 **262 lieux** · 🧠 **301 connaissances** · 🧵 **10 arcs** · ⏳ **boucle de 22 min** · 🎬 **3 fins** (dont une secrète)
 
@@ -32,61 +33,43 @@ de compétences : **seulement du savoir**.
 
 ## 🎮 À quoi ça ressemble
 
-> 📸 *Captures réelles du jeu (M2–M6), en Chrome sans GPU : le panneau de debug est visible en haut à gauche.*
+> 📸 *Captures du jeu du 24 décembre 2026, en qualité « Moyen » et sans carte graphique (rendu
+> logiciel). Aucune surimpression : l'heure, l'air et le cap se lisent sur le bracelet.*
 
-| 🛸 Le cockpit de la Nasse, posée près du Hamac | 🧶 Le tore de Rouet, dans la ceinture |
+![Le réveil au Hamac](docs/img/hamac.jpg)
+<div align="center"><sub>🌅 Le réveil au Hamac. La Nasse attend, et les pancartes rappellent les gestes.</sub></div>
+
+### 🏘️ Claie, le village des Vanniers
+
+49 habitants y vivent leur journée, la même à chaque boucle. Les neuf personnages nommés ont leur
+voix, et leurs rumeurs à confier.
+
+| 🧺 Claie, sous les saules géants | 💬 Liane, sur la place |
 |---|---|
-| ![Cockpit](docs/img/m2_cockpit.png) | ![Rouet](docs/img/m2_rouet.png) |
+| ![Claie vue du ciel](docs/img/claie.jpg) | ![Liane](docs/img/liane.jpg) |
 
-| 🗺️ La carte et les rendez-vous de la boucle | 📖 Le journal, après la visite de La Hune |
+### 🛸 La Nasse
+
+On y monte à pied et on s'assoit aux commandes. Tous les instruments sont des objets de la cabine.
+
+| 🧭 Le cockpit | 💎 En vue de poursuite, devant Diapason |
 |---|---|
-| ![Carte](docs/img/m2_carte.png) | ![Journal](docs/img/m2_journal.png) |
+| ![Cockpit](docs/img/cockpit.jpg) | ![La Nasse près de Diapason](docs/img/nasse-diapason.jpg) |
 
-> 📸 *Captures du jalon M1 : le système orbital en mouvement, rendu par Babylon.js.*
+### 🪐 Des mondes à lire
 
-| 🪐 Osier, côté jour, avec ses lunes et le satellite Fanal | 🌑 Bobine en orbite autour d'Osier |
+| 🌇 Lisière : la Cité givrée sort de la glace à l'aube | 🌬️ Lisière : la Girouette solaire, 52 m |
 |---|---|
-| ![Osier côté jour](docs/img/m1_osier_cote-jour.png) | ![Bobine](docs/img/m1_bobine.png) |
+| ![Cité givrée](docs/img/lisiere-cite.jpg) | ![Girouette solaire](docs/img/lisiere-girouette.jpg) |
 
-### 🛸 Le cockpit de la Nasse *(maquette, M2)*
+![Le Compas-pont d'Ourlet](docs/img/ourlet-compas.jpg)
+<div align="center"><sub>🌉 Ourlet : le Compas-pont. Une roue ferme ses bras, et l'on passe dessus.</sub></div>
 
-Les instruments sont **dans la cabine, en 3D**. La surimpression se limite au strict nécessaire.
+### 📖 Ce que tu gardes en main
 
-```
-╔══════════════════════════════════════════════════════════════╗
-║   ·        ✦            HUBLOT D'OSIER           ·      ✧    ║
-║        ·        ◯ Osier          ·                           ║
-║   ✧          ↗ vecteur vitesse         ◇ cible : Bobine      ║
-║                    ·        ✦                    ·           ║
-╠════════════╦══════════════════════════════╦══════════════════╣
-║ ⛽ ▰▰▰▰▱▱  ║  🧭 ALT  1 240 m   ⬇ -12 m/s ║  🕯️ lanterne     ║
-║ 🛡️ coque ok ║  ⟳ V rel. Osier   86 m/s     ║  🗺️ carte prédite ║
-║ 📻 radio ✓  ║  ⚠️ approche : 18 s           ║  📖 journal       ║
-╚════════════╩══════════════════════════════╩══════════════════╝
-```
-
-### 👨‍🚀 Le casque du scaphandre *(maquette, M3)*
-
-```
-   N ─────── NE ─────── E ──▲ Nasse 320 m ─── SE ─────── S
-                                                    ◐ mini-globe
-   O₂ ▰▰▰▰▰▰▰▱▱     jetpack ▰▰▰▱▱▱▱
-                           ✛
-                 « Fil tisserand détecté »
-```
-
-### 📖 Le journal de bord *(maquette, M4)*
-
-Le journal se lit comme un graphe : chaque rumeur mène à des faits, et les faits à une révélation.
-
-```
-  ❓ « Trois chants ouvrent la porte du ciel »            (rumeur, Doyenne Clisse)
-     ├──► ✅ Diapason : la croûte s'ouvre 12 s toutes les 90 s   (fait)
-     ├──► ✅ Reflux : le Pont n'est entier que de 15:00 à 19:00  (fait)
-     └──► ❔ ……………………………………                                (à découvrir)
-                         ▼
-                 🌱 LA GRAINE : cocon ouvert de 19:00 à 21:30
-```
+| 🗺️ La carte et les rendez-vous de la boucle | 📖 Le carnet, seule chose qui survit au réveil |
+|---|---|
+| ![Carte](docs/img/carte.jpg) | ![Carnet](docs/img/carnet.jpg) |
 
 ## 🌌 L'univers en chiffres
 
@@ -113,7 +96,8 @@ Le journal se lit comme un graphe : chaque rumeur mène à des faits, et les fai
 | ⛰️ Relief | **une forme procédurale (SDF) par corps** : rendu, collisions et marche à partir de la même source (EVO-05) |
 | 📱 Performance | scaling adaptatif de 1,5 à 2 · PC modeste **60 i/s**, tablette **30 i/s** |
 | 🕹️ Entrées | clavier, souris, tactile, et **joystick Thrustmaster T.16000M** complet |
-| 🗣️ Voix | **tout le texte est lu** (Piper en local), **babil procédural** pour les Tisserands |
+| 🗣️ Voix | **658 répliques enregistrées** (30 min, 3,75 Mo) : habitants et carnet, générées hors ligne avec Piper ; babil procédural en repli |
+| 🔊 Sons | **synthétisés** en Web Audio, sans fichier : réacteurs, vent, ambiances, Chant de Diapason |
 | 📴 Hors ligne | narration pré-générée, PWA : **aucun appel réseau en jeu** |
 
 ## 🚀 Lancer
@@ -121,7 +105,7 @@ Le journal se lit comme un graphe : chaque rumeur mène à des faits, et les fai
 ```bash
 npm install
 npm run dev     # 🌌 réveil au Hamac, sur Osier
-npm run ci      # ✅ types, lint, univers, assets, 220 tests, build
+npm run ci      # ✅ types, lint, univers, assets, 833 tests, build
 npm run banc    # 📈 banc de performance (après npm run build && npx vite preview)
 ```
 
@@ -131,9 +115,10 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 |---|---|
 | 🖱️ | **clic** : capturer la souris et viser |
 | ⌨️ | **ZQSD** (ou WASD selon le clavier) : marcher / poussée · **Espace / Ctrl** : monter / descendre · **A / E** : roulis · **C** : vue de poursuite (en vaisseau) · **Maj** : courir / boost |
-| ✋ | **F** : interagir (s'asseoir aux commandes, lire, écouter, tisser) · **T** : lampe · **V** : assistance à l'atterrissage |
-| 🗺️ | **M** : carte et rendez-vous · **J** : journal · **G** : signalscope · **L** : enregistreur · **R** : Peigne |
-| ⚙️ | **Échap** : menu (qualité graphique, vitesse, accessibilité, remappage, joystick) · **F3** ou `?debug` : debug |
+| ✋ | **F** : interagir (s'asseoir aux commandes, lire, écouter, tisser) · **T** : lampe · **B** : bracelet · **V** : pose aidée |
+| 🗺️ | **M** : carte et rendez-vous · **J** : carnet · **G** : cornet d'écoute · **L** : planter un repère · **R** : Peigne |
+| 🧭 | **H** : accrocher une cible · **Y** : la rejoindre · **U** : caler la vitesse · **P / N** : changer de cible |
+| ⚙️ | **Échap** : menu (apprentissage, qualité graphique, vitesse, accessibilité) · **F1** : réglage des commandes, en trois niveaux · **F3** ou `?debug` : debug |
 | 📈 | `?preset=bas\|moyen\|haut\|ultra` : qualité graphique · `?banc=claie\|temoin\|orbite` : banc de performance |
 | 🕹️ | Thrustmaster **T.16000M** reconnu tout seul ; manette standard et écran tactile aussi |
 
@@ -146,9 +131,14 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 | 🛸 | **M2** Rails orbitaux, vaisseau, cockpit, relief SDF, T.16000M | ✅ livré |
 | 👨‍🚀 | **M3** Scaphandre, marche sur relief, grottes | ✅ livré |
 | ⏳ | **M4** Boucle, supernova, journal | ✅ livré |
-| 📜 | **M5** Contenu narratif et voix | ✅ livré (voix Piper enregistrées) |
-| 📱 | **M6** Mobile, audio adaptatif, PWA | ✅ livré |
-| 🏘️ | **EVO-06** Monde vivant (village de la Claie, PNJ, itinéraires) | 🔧 S0 outillage livré |
+| 📜 | **M5** Contenu narratif et voix | ✅ livré, voix enregistrées |
+| 📱 | **M6** Mobile, audio, PWA | ✅ livré |
+| 🏘️ | **EVO-06** Monde vivant : Claie, 49 habitants, itinéraires, Nasse habitable | ✅ livré, finitions en cours |
+| 🌇 | **EVO-07** Lisière, l'aube que l'on suit à pied, et Escarbille | ✅ livré |
+| ⚙️ | Onze mécanismes, onze monuments, apprentissage, pilotage assisté | ✅ livré |
+| 💎 | **EVO-08** Diapason | 🔧 sprint 2 sur 3 livré |
+| 🪐 | **EVO-09 à 16** Les autres mondes | 📝 conçus |
+| 🎵 | Musique adaptative (un thème par monde) | ⏳ à faire |
 
 ## 📚 Documentation
 
@@ -160,8 +150,12 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 | [`MOTEUR-UX.md`](docs/MOTEUR-UX.md) | ⚙️ moteur et UX : leçons d'Echo Solaris, audit du lore |
 | [`PILOTAGE.md`](docs/PILOTAGE.md) | 🧭 pilote d'appoint et Quêteur : conflits, calculs, scénarios, calibration |
 | [`JOYSTICK.md`](docs/JOYSTICK.md) | 🕹️ T.16000M : quatre modes, boutons et axes par défaut |
+| [`APPRENTISSAGE.md`](docs/APPRENTISSAGE.md) | 🎓 seize leçons, jusqu'à la première pose |
+| [`MONDE-VIVANT.md`](docs/MONDE-VIVANT.md) · [`OBJETS.md`](docs/OBJETS.md) | 🏘️ Claie, ses habitants et ses objets |
+| [`MECANISMES.md`](docs/MECANISMES.md) · [`MONUMENTS.md`](docs/MONUMENTS.md) | ⚙️ machines à taille d'homme et constructions géantes |
+| [`PLAN-EVO-07-MONDES.md`](docs/PLAN-EVO-07-MONDES.md) | 🪐 plan des mondes suivants |
 | [`RELIEF.md`](docs/RELIEF.md) | ⛰️ corps modelés, transitions de l'espace au sol, marche |
-| [`VOIX.md`](docs/VOIX.md) | 🗣️ synthèse vocale |
+| [`VOIX.md`](docs/VOIX.md) | 🗣️ voix enregistrées : casting, prononciation, génération |
 | [`VALEURS.md`](docs/VALEURS.md) | 🔢 toutes les constantes, synchronisées au code par un test |
 | [`EVOLUTIONS.md`](docs/EVOLUTIONS.md) · [`GUIDE-PATCHS.md`](docs/GUIDE-PATCHS.md) | 🔧 refontes et méthode de patch |
 | [`ETAT-DU-PROJET.md`](docs/ETAT-DU-PROJET.md) | 🧭 où en est le projet |
@@ -170,5 +164,5 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 
 <div align="center">
 <sub>🌱 Successeur d'<i>Echo Solaris</i>. Inspiré d'Outer Wilds (Mobius Digital / Annapurna Interactive) ;
-aucun contenu d'Outer Wilds n'est utilisé. Tous droits réservés.</sub>
+aucun contenu d'Outer Wilds n'est utilisé. Crédits des assets et des voix : <a href="CREDITS.md">CREDITS.md</a>. Tous droits réservés.</sub>
 </div>
