@@ -62,7 +62,8 @@ export type Rail =
   /** Orbite circulaire autour du parent (période déduite de la loi du parent). */
   | { type: 'cercle'; a: number; phase_deg: number; incl_deg?: number }
   /** Lune : rayon en multiples du rayon du parent (6 à 9 R, période 4 à 7 min). */
-  | { type: 'lune'; aR: number; phase_deg: number; incl_deg?: number }
+  /** `axe_deg` : azimut vers lequel penche l'axe d'une orbite inclinée (90° sinon). */
+  | { type: 'lune'; aR: number; phase_deg: number; incl_deg?: number; axe_deg?: number }
   /** Ellipse képlérienne autour de l'étoile, périastre daté par le lore. */
   | { type: 'kepler'; e: number; omega_deg: number; incl_deg: number; altitudePeriastre?: number }
   | { type: 'fixe'; r: number; angle_deg: number; y?: number }
@@ -98,7 +99,8 @@ export const RAILS: Record<string, Rail> = {
   remous: { type: 'lune', aR: 6, phase_deg: 0 },
   ourlet: { type: 'cercle', a: 32500, phase_deg: 330 },
   maille: { type: 'maille', aR: 7.2, demiAngle_deg: 24 },
-  ganse: { type: 'lune', aR: 9, phase_deg: 225 },
+  // Dans le plan de l'anneau d'Ourlet, qu'elle entraîne (`OURLET.anneau`).
+  ganse: { type: 'lune', aR: 9, phase_deg: 300, incl_deg: 16, axe_deg: 26.1 },
   frimas: { type: 'cercle', a: 38000, phase_deg: 190 },
   gresil: { type: 'gresil', aR: 8, ecart_deg: 60, rampe_s: 25 },
   balise: { type: 'balise', r: 42000, y: 1500 },
@@ -182,6 +184,41 @@ export const CENDRE = {
   tranchee: { profond_m: 14, voute_m: 33, large_m: 2.6, pente: 0.42 },
   /** Puits de lumière : place, rayon, profondeur de la salle (m), hauteur du Thermomètre (m). */
   puits: { lat: 0, lon: 132, rayon_m: 3, profond_m: 34, thermometre_m: 20 },
+} as const;
+
+/** [ourlet] — EVO-11 : l'anneau suspendu, ses trois chutes, l'étoffe plissée et ses puits. */
+export const OURLET = {
+  anneau: {
+    /** Rayons du ruban et de l'axe des lests (m) ; à 875 m, la chute dure 15 s. */
+    dedans_m: 600,
+    dehors_m: 1172,
+    lest_m: 875,
+    /** L'axe penche de tant, vers cet azimut (°) : le même plan que l'orbite de Ganse. */
+    inclinaison_deg: 16,
+    axe_deg: 26.1,
+    /** Douze pans ; milieu de l'un d'eux, compté depuis Ganse (°). */
+    pan_deg: 30,
+    calage_deg: 20,
+    /** Un pan lâché s'effiloche en ce temps : le jour passe peu à peu (s). */
+    dechire_s: 8,
+  },
+  /** Rayon du lest (m), et enfoncement de son centre sous le fond du puits. */
+  lest: { rayon_m: 20, enfoui_m: 13 },
+  /** Les rubans se couchent après le lest : le dernier brin, tant de secondes plus tard. */
+  rubans_s: 9,
+  plis: {
+    /** Grand train de plis, petit train en travers : hauteur et écart de deux creux (m). */
+    grand_m: 11,
+    grandPas_m: 56,
+    petit_m: 2.6,
+    petitPas_m: 27,
+    /** Arrondi du fond des creux : 0, un pli coupant. */
+    pince: 0.16,
+    /** Champ du relief : sûr jusqu'à cette pente, onde comprise. */
+    facteur: 0.66,
+  },
+  onde: { vitesse_ms: 25, duree_s: 50, hauteur_m: 5, large_m: 18, depart_m: 34 },
+  puits: { rayon_m: 22.5, profond_m: 60, plat_m: 31, fondu_m: 34 },
 } as const;
 
 // [escarbille] — EVO-07 : jets de gaz réguliers et Aiguille amarrée.

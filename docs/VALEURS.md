@@ -166,7 +166,9 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.maille.demiAngle_deg` | 24 |
 | `RAILS.ganse.type` | lune |
 | `RAILS.ganse.aR` | 9 |
-| `RAILS.ganse.phase_deg` | 225 |
+| `RAILS.ganse.phase_deg` | 300 |
+| `RAILS.ganse.incl_deg` | 16 |
+| `RAILS.ganse.axe_deg` | 26.1 |
 | `RAILS.frimas.type` | cercle |
 | `RAILS.frimas.a` | 38000 |
 | `RAILS.frimas.phase_deg` | 190 |
