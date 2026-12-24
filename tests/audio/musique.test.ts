@@ -9,17 +9,24 @@ const claie: Scene = {
   village_m: 20,
   fin: -1,
   sousTerre: 0,
+  jour: 0.5,
   finie: false,
 };
 
 describe('Quelle musique, et quand', () => {
   it('Osier au sol, l’espace en l’air, rien sur un monde sans thème', () => {
-    expect(choisirMusique(claie, null)).toEqual({ theme: 'osier', presence: 1, tension: 0 });
+    expect(choisirMusique(claie, null)).toEqual({
+      theme: 'osier',
+      presence: 1,
+      tension: 0,
+      jour: 0.5,
+    });
     expect(choisirMusique({ ...claie, altitudeR: 2 }, 'osier').theme).toBe('espace');
-    expect(choisirMusique({ ...claie, corps: 'lisiere', village_m: Infinity }, null)).toEqual({
+    expect(choisirMusique({ ...claie, corps: 'reflux', village_m: Infinity }, null)).toEqual({
       theme: null,
       presence: 0,
       tension: 0,
+      jour: 0.5,
     });
   });
 
@@ -40,9 +47,11 @@ describe('Quelle musique, et quand', () => {
 describe('Partitions', () => {
   for (const [nom, theme] of Object.entries(THEMES))
     it(`${nom} : notes jouables, reproductibles, plus sombres sous tension`, () => {
-      for (let m = 0; m < 2 * theme.mesures; m++) {
-        const calme = theme.jouer(m, { presence: 1, tension: 0 });
-        expect(theme.jouer(m, { presence: 1, tension: 0 })).toEqual(calme);
+      for (let i = 0; i < 6 * theme.mesures; i++) {
+        const m = Math.floor(i / 3);
+        const jour = (i % 3) / 2;
+        const calme = theme.jouer(m, { presence: 1, tension: 0, jour });
+        expect(theme.jouer(m, { presence: 1, tension: 0, jour })).toEqual(calme);
         for (const n of calme) {
           expect(n.t).toBeGreaterThanOrEqual(0);
           expect(n.t).toBeLessThan(theme.temps);
@@ -52,11 +61,31 @@ describe('Partitions', () => {
           expect(n.midi).toBeGreaterThanOrEqual(28);
           expect(n.midi).toBeLessThanOrEqual(100);
         }
-        const tendu = theme.jouer(m, { presence: 1, tension: 1 });
+        const tendu = theme.jouer(m, { presence: 1, tension: 1, jour });
         expect(tendu.length).toBeGreaterThan(calme.length);
         for (const n of tendu) expect(assombrir(n.midi)).toBe(n.midi);
       }
     });
+
+  it('Lisière : nuit, aube et jour ne sonnent pas pareil', () => {
+    const jeu = (jour: number): string[] =>
+      [
+        ...new Set(
+          [...Array(16).keys()].flatMap((m) =>
+            THEMES.lisiere.jouer(m, { presence: 0, tension: 0, jour }).map((n) => n.instrument),
+          ),
+        ),
+      ].sort();
+    expect(jeu(0)).toEqual(['cloche', 'nappe', 'verre']);
+    expect(jeu(0.5)).toEqual(['basse', 'cloche', 'corde', 'flute', 'nappe']);
+    expect(jeu(1)).toEqual(['basse', 'flute', 'nappe', 'verre']);
+  });
+
+  it('Diapason ne frotte jamais avec l’accord du Chant (do, sol, mi)', () => {
+    for (let m = 0; m < 16; m++)
+      for (const n of THEMES.diapason.jouer(m, { presence: 0, tension: 0, jour: 0.5 }))
+        if (n.instrument !== 'basse') expect([0, 2, 4, 7, 9]).toContain(n.midi % 12);
+  });
 
   it('la corde pincée est juste et ne sature pas', () => {
     const sr = 44100;

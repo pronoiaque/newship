@@ -202,6 +202,31 @@ export function creerInstruments(ctx: BaseAudioContext): Record<Instrument, Joue
       g.connect(sortie);
     },
 
+    verre(t, d, midi, v, sortie) {
+      // Verre frotté : l'attaque est lente, le son presque pur, et il tremble un peu.
+      const hz = hertz(midi);
+      const fin = t + d + 1.4;
+      const g = enveloppe(t, Math.min(0.35, d * 0.4), d * 0.9, 1.3, v * 0.16);
+      const tremble = ctx.createGain();
+      tremble.gain.value = 0.88;
+      const lfo = oscillateur('sine', 5.3, t, fin);
+      const profondeur = ctx.createGain();
+      profondeur.gain.value = 0.12;
+      lfo.connect(profondeur).connect(tremble.gain);
+      for (const [k, force, cents] of [
+        [1, 0.75, -3],
+        [1, 0.75, 3],
+        [3, 0.05, 0],
+      ] as const) {
+        const f = ctx.createGain();
+        f.gain.value = force;
+        oscillateur('sine', hz * k, t, fin, cents)
+          .connect(f)
+          .connect(tremble);
+      }
+      tremble.connect(g).connect(sortie);
+    },
+
     bois(t, _d, midi, v, sortie) {
       const g = ctx.createGain();
       g.gain.setValueAtTime(v * 0.6, t);

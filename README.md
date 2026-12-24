@@ -105,7 +105,7 @@ On y monte à pied et on s'assoit aux commandes. Tous les instruments sont des o
 ```bash
 npm install
 npm run dev     # 🌌 réveil au Hamac, sur Osier
-npm run ci      # ✅ types, lint, univers, assets, 846 tests, build
+npm run ci      # ✅ types, lint, univers, assets, 1082 tests, build
 npm run banc    # 📈 banc de performance (après npm run build && npx vite preview)
 ```
 
@@ -138,7 +138,7 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 | ⚙️ | Onze mécanismes, onze monuments, apprentissage, pilotage assisté | ✅ livré |
 | 💎 | **EVO-08** Diapason | 🔧 sprint 2 sur 3 livré |
 | 🪐 | **EVO-09 à 16** Les autres mondes | 📝 conçus |
-| 🎵 | Musique adaptative | 🔧 Osier et l'espace livrés, un thème par monde à venir |
+| 🎵 | Musique adaptative | 🔧 Osier, l'espace, Lisière et Diapason livrés, les autres mondes à venir |
 
 ## 📚 Documentation
 

@@ -13,6 +13,8 @@ export interface Scene {
   fin: number;
   /** De 0 à 1 : sous la roche. */
   sousTerre: number;
+  /** Heure locale, sur les mondes dont le jour compte : 0 nuit, 0,5 aube, 1 jour. */
+  jour: number;
   /** Mort ou supernova : la musique se tait jusqu'au réveil. */
   finie: boolean;
 }
@@ -20,7 +22,11 @@ export interface Scene {
 const borne = (x: number): number => Math.max(0, Math.min(1, x));
 
 /** Un thème par monde ; un monde sans thème garde ses seuls bruits. */
-const DU_MONDE: Readonly<Record<string, NomTheme>> = { osier: 'osier' };
+const DU_MONDE: Readonly<Record<string, NomTheme>> = {
+  osier: 'osier',
+  lisiere: 'lisiere',
+  diapason: 'diapason',
+};
 
 /** `avant` : thème en cours. Il tient un peu au-delà de sa frontière, pour ne pas osciller. */
 export function choisirMusique(s: Scene, avant: NomTheme | null): EtatMusique {
@@ -33,6 +39,7 @@ export function choisirMusique(s: Scene, avant: NomTheme | null): EtatMusique {
       theme === 'espace'
         ? 0
         : borne(1 - (s.village_m - MUSIQUE.village_m) / MUSIQUE.villageFondu_m),
+    jour: s.jour,
     tension: s.fin < 0 ? 0 : borne(0.55 + 0.45 * s.fin),
   };
 }

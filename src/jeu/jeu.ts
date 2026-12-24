@@ -1550,6 +1550,7 @@ export class Jeu {
     // La combe de Claie est centrée sur le Hamac.
     const place = this.lieux.find((l) => l.id === this.univers.boucle.reveil.lieu)!;
     const alerte = this.horloge.avertissement;
+    const phase = m.formes.get(mobile.corps)?.givre?.moment(normalize(mobile.p), t).phase;
     this.audio.jouerMusique(
       {
         corps: mobile.corps,
@@ -1557,6 +1558,7 @@ export class Jeu {
         village_m: mobile.corps === place.corps ? length(sub(mobile.p, place.p)) : Infinity,
         fin: this.ecole ? -1 : (t - alerte) / (this.horloge.duree - alerte),
         sousTerre: this.sousTerre(),
+        jour: phase ? { nuit: 0, bande: 0.5, jour: 1 }[phase] : 0.5,
         finie: this.finEnCours,
       },
       chant,

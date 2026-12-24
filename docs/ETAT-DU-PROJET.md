@@ -352,10 +352,10 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 
 - **Voix Piper** : 658 répliques enregistrées (30 min, 3,75 Mo, `docs/VOIX.md`). Restent sans voix :
   annonces à l'écran, indices de lieux, notes de Vime.
-- **Musique adaptative** (`src/audio/musique/`, réglages `MUSIQUE`) : thèmes d'Osier et de l'espace,
-  synthétisés. Elle s'efface sous les voix et le Chant, s'assombrit après 20:00, se tait sous terre et
-  à la supernova. Restent : un thème pour chaque autre monde, un motif de supernova, un thème de
-  réveil. Coût processeur à mesurer sur mobile.
+- **Musique adaptative** (`src/audio/musique/`, réglages `MUSIQUE`) : thèmes d'Osier, de l'espace,
+  de Lisière (nuit, aube et jour) et de Diapason, synthétisés. Elle s'efface sous les voix et le
+  Chant, s'assombrit après 20:00, se tait sous terre et à la supernova. Restent : un thème pour
+  chaque autre monde, un motif de supernova, un thème de réveil. Coût processeur à mesurer sur mobile.
 - **Dialogues longs** : `tools/generate-content.ts` est un squelette (EVO-03) ; le jeu utilise
   les indices et textes de `universe.json`.
 - Le bundle reste lourd (Babylon par chemins profonds) : passe d'allègement à faire.
