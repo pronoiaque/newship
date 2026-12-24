@@ -120,19 +120,19 @@ function flancs(): VertexData {
   return donnees(pos, nor, idx);
 }
 
-/** Fil de longueur 1 et de rayon 1, à quatre pans, le long de x. */
-function filUnite(): VertexData {
+/** Fil de longueur 1 et de rayon 1, à `cotes` pans, le long de x. */
+function filUnite(cotes = 4): VertexData {
   const s: Segment = { a: v3(-0.5), b: v3(0.5), ra: 1, rb: 1, matiere: 'fil' };
   const pos: number[] = [];
   const nor: number[] = [];
   const idx: number[] = [];
-  for (let i = 0; i < 4; i++) {
-    const a = (i * Math.PI) / 2;
+  for (let i = 0; i < cotes; i++) {
+    const a = (i * 2 * Math.PI) / cotes;
     for (const p of [s.a, s.b]) {
       pos.push(p.x, Math.cos(a), Math.sin(a));
       nor.push(0, Math.cos(a), Math.sin(a));
     }
-    const [q, r] = [2 * i, 2 * ((i + 1) % 4)];
+    const [q, r] = [2 * i, 2 * ((i + 1) % cotes)];
     idx.push(q, q + 1, r, r, q + 1, r + 1);
   }
   return donnees(pos, nor, idx);
@@ -160,6 +160,17 @@ function donnees(
   if (col) d.colors = col;
   if (uvs) d.uvs = uvs;
   return d;
+}
+
+/** La lumière vient du Métier : ce qui regarde le centre est clair, le revers sombre. */
+function modeler(d: VertexData): void {
+  const [p, n] = [d.positions!, d.normals!];
+  const couleurs: number[] = [];
+  for (let i = 0; i < p.length; i += 3) {
+    const l = 0.95 - 0.55 * dot(normalize(v3(p[i], p[i + 1], p[i + 2])), v3(n[i], n[i + 1], n[i + 2])); // prettier-ignore
+    couleurs.push(l, l * 0.97, l * 0.9, 1);
+  }
+  d.colors = couleurs;
 }
 
 /** Laine tordue : des fibres en biais, un brin par tour de texture. */
@@ -250,6 +261,8 @@ export class VueGraine {
   private readonly pointes: Mesh;
   private readonly perles: Mesh;
   private readonly fil: Mesh;
+  private readonly motifs: { mesh: Mesh; couleurs: Float32Array };
+  private readonly brins: { mesh: Mesh; couleurs: Float32Array };
   /** Tronçons de chaque sangle : leur nombre ne change jamais. */
   private readonly nb: number[];
   private readonly nbVoile: number[];
@@ -331,11 +344,9 @@ export class VueGraine {
     );
     this.creer('planches', troncon(BRINS), ouvrage, fixes);
     this.creer('planches-bords', flancs(), ouvrage, fixes);
-    this.creer(
-      'fils',
-      tubes([...o.fils, ...o.cercles.flatMap((c) => enSegments(c))], v3()),
-      ouvrage,
-    );
+    const tendus = tubes([...o.fils, ...o.chambres.fils, ...o.cercles.flatMap((c) => enSegments(c))], v3()); // prettier-ignore
+    modeler(tendus);
+    this.creer('fils', tendus, ouvrage);
 
     const anneau = CreateTorus('t', { diameter: 2 * o.peigne(0).rayon_m, thickness: 2 * o.peigne(0).r, tessellation: 96 }, scene); // prettier-ignore
     const laiton = new StandardMaterial('mat-graine-peigne', scene);
@@ -344,6 +355,17 @@ export class VueGraine {
     laiton.emissiveColor = new Color3(0.2, 0.13, 0.05);
     this.peigne = this.creer('peigne', VertexData.ExtractFromMesh(anneau), laiton);
     anneau.dispose();
+
+    // Chambre des témoins et Cocon intérieur : ce qui y luit change de couleur, jamais de place.
+    const lumineux = (nom: string, listes: Segment[][]): { mesh: Mesh; couleurs: Float32Array } => {
+      const segments = listes.flat();
+      const m = new Float32Array(segments.length * 16);
+      segments.forEach((x, i) => ecrireFil(m, i, x.a, x.b, x.ra));
+      const couleurs = new Float32Array(segments.length * 4).fill(1);
+      return { mesh: this.creer(nom, filUnite(8), luit, m, couleurs, true), couleurs };
+    };
+    this.motifs = lumineux('motifs', o.chambres.motifs);
+    this.brins = lumineux('brins', o.chambres.brins);
 
     // Le tissu : tous les brins de la boucle, rangés par heure. On n'en montre que le début.
     const { brins } = o.tissu;
@@ -467,6 +489,34 @@ export class VueGraine {
       }
     });
     this.voile.thinInstanceBufferUpdated('color');
+    // Une rosace dorée par boucle vécue ; les autres attendent.
+    i = 0;
+    this.o.chambres.motifs.forEach((m, k) => {
+      const c = k < this.o.boucles ? OR : IVOIRE;
+      const l = k < this.o.boucles ? 0.85 + 0.15 * SIN(t * 0.8 + k) : 0.22;
+      for (let j = 0; j < m.length; j++)
+        this.motifs.couleurs.set([c.r * l, c.g * l, c.b * l, 1], 4 * i++);
+    });
+    this.motifs.mesh.thinInstanceBufferUpdated('color');
+    // Ceux qui dorment respirent : une lueur parcourt chaque brin en vingt secondes.
+    i = 0;
+    this.o.chambres.brins.forEach((b, k) =>
+      b.forEach((_, j) => {
+        const u = (((t / 20 + k * 0.37 - j / b.length) % 1) + 1) % 1;
+        const l = Math.exp(-((u - 0.5) ** 2) / 0.012);
+        const [f, g] = [0.24 * (0.9 + 0.1 * SIN(j * 2.3)), 0.9 * l];
+        this.brins.couleurs.set(
+          [
+            IVOIRE.r * f + VIOLET.r * g,
+            0.8 * IVOIRE.g * f + VIOLET.g * g,
+            1.4 * IVOIRE.b * f + VIOLET.b * g,
+            1,
+          ],
+          4 * i++,
+        );
+      }),
+    );
+    this.brins.mesh.thinInstanceBufferUpdated('color');
   }
 
   private tisser(t: number): void {

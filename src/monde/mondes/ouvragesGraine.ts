@@ -21,6 +21,7 @@ import {
   sanglesCocon,
   sdSangle,
 } from './graine';
+import { type Chambres, chambresGraine } from './chambresGraine';
 import type { Segment } from './structures';
 import { Tissu } from './tissu';
 
@@ -68,6 +69,9 @@ export class OuvragesGraine {
   readonly cercles: Cercle[];
   readonly balcon: Sangle;
   readonly lieux: ReadonlyMap<string, Vec3>;
+  readonly chambres: Chambres;
+  /** Boucles vécues : autant de rosaces éclairées dans la Chambre des témoins. */
+  boucles = 0;
   /** Lueur des trois bandes du voile, réglée par ceux qui jouent. */
   readonly bandes = [0, 1, 2].map(() => ({ or: 0, tremble: 0 }));
   /** Heure où les trois accords ont levé le voile, ou null. */
@@ -106,16 +110,27 @@ export class OuvragesGraine {
     const arrivees = [0, 1, 2].map((i) => this.passerelle((i * 2 * Math.PI) / 3));
     this.cadre(arrivees[0]!);
     this.lieux = this.poserLieux(arrivees);
-    // Du plus court au plus long : un fil de 400 m ne gonfle que sa propre boule.
-    const tries = [...this.fils].sort((a, b) => length(sub(a.b, a.a)) - length(sub(b.b, b.a)));
-    const parBoule = (g: Segment): number => (length(sub(g.b, g.a)) > 4 ? 1 : 4);
-    for (let i = 0; i < tries.length;) {
-      const segments = tries.slice(i, i + parBoule(tries[i]!));
-      i += segments.length;
+    this.chambres = chambresGraine(this.lieux);
+    const { fils, motifs, brins } = this.chambres;
+    this.regrouper([...this.fils, ...fils, ...motifs.flat(), ...brins.flat()]);
+  }
+
+  /** Une boule autour de quelques fils voisins : loin d'elle, on ne les mesure pas. */
+  private regrouper(tous: readonly Segment[]): void {
+    let segments: Segment[] = [];
+    const fermer = (): void => {
+      if (!segments.length) return;
       const pts = segments.flatMap((g) => [g.a, g.b]);
       const c = scale(pts.reduce(add, v3()), 1 / pts.length);
       this.groupes.push({ c, r: Math.max(...pts.map((q) => length(sub(q, c)))) + 0.7, segments });
+      segments = [];
+    };
+    for (const g of tous) {
+      const premier = segments[0];
+      if (premier && (segments.length > 7 || length(sub(g.b, premier.a)) > 4)) fermer();
+      segments.push(g);
     }
+    fermer();
   }
 
   /**
@@ -395,6 +410,10 @@ export function habillerGraine(v: Forme, rails: Rails, ev: Evenements): void {
   const [ouvre, ferme] = creneauCocon(rails);
   v.sec = Object.create(v) as Forme;
   Object.defineProperty(v.sec, 'sdf', { value: (p: Vec3) => o.sdf(p, (ouvre + ferme) / 2) });
-  // Rien de posé au hasard sous le voile, ni au départ des passerelles.
-  v.exclureVegetation = (p) => p.y > 40 || o.passerelles.some((b) => length(sub(p, b.c)) < 4);
+  // Rien de posé au hasard sous le voile, dans les lieux, ni au départ des passerelles.
+  const lieux = [...o.lieux.values()];
+  v.exclureVegetation = (p) =>
+    p.y > 40 ||
+    lieux.some((l) => length(sub(p, l)) < 9) ||
+    o.passerelles.some((b) => length(sub(p, b.c)) < 4);
 }

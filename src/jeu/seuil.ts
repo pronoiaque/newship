@@ -86,7 +86,8 @@ export class SeuilGraine {
   }
 
   /** Nouvelle boucle. */
-  reinitialiser(): void {
+  reinitialiser(boucles = 0): void {
+    this.graine.boucles = boucles;
     this.cornet.poser();
     this.cornet.h = CORNET.repos;
     this.ecoute.recommencer();

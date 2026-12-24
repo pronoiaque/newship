@@ -245,3 +245,42 @@ describe('Graine : le Métier', () => {
     expect(tissu.trace).toHaveLength(0);
   });
 });
+
+describe('Graine : les lieux de la paroi', () => {
+  const lieu = o.lieux;
+
+  it('on arrive à pied dans chaque lieu, depuis l’équateur, et l’on y tient debout', () => {
+    for (const id of ['gr3', 'gr4', 'gr5', 'gr6']) {
+      const but = lieu.get(id)!;
+      const az = Math.atan2(but.z, but.x);
+      const th = Math.acos(but.y / PAROI);
+      const de = id === 'gr5' ? th + 0.2 : th - 0.25;
+      const pas = Array.from({ length: 5 }, (_, i) => place(PAROI, de + ((th - de) * (i + 1)) / 5, az)); // prettier-ignore
+      const j = dedans(place(PAROI, de, az));
+      expect(suivre(j, pas, 1175), id).not.toBeNull();
+      expect(length(sub(j.etat.p, but)), id).toBeLessThan(2);
+      expect(j.blessure).toBe(0);
+    }
+  });
+
+  it('dans le Cocon intérieur, on circule entre les brins, d’un bout à l’autre', () => {
+    const { brins } = o.chambres;
+    // L'allée entre deux brins épais, au ras de la paroi.
+    const allee = brins[1]!.map((b, i) => {
+      const c = brins[2]![i]!;
+      return scale(normalize(add(b.a, c.a)), PAROI);
+    });
+    const j = dedans(allee[0]!);
+    expect(suivre(j, allee.slice(1), 1175)).not.toBeNull();
+    expect(j.blessure).toBe(0);
+  });
+
+  it('tout ce qui est dessiné se touche', () => {
+    const { fils, motifs, brins } = o.chambres;
+    for (const s of [...o.fils, ...fils, ...motifs.flat(), ...brins.flat()]) {
+      const m = scale(add(s.a, s.b), 0.5);
+      if (length(m) < 60) expect(o.sdf(m, 1215)).toBeLessThan(0);
+    }
+    for (const b of o.passerelles) expect(o.sdf(b.c, 1215)).toBeLessThan(0);
+  });
+});

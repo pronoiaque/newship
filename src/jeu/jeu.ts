@@ -386,7 +386,7 @@ export class Jeu {
     for (const x of this.nacelles) x.reinitialiser();
     this.fil.annuler();
     for (const m of this.monuments.tous) m.reinitialiser();
-    this.seuil.reinitialiser();
+    this.seuil.reinitialiser(this.savoir.boucles);
     this.camVaisseau.reinitialiser();
     this.corps.reinitialiser();
     this.equiper(this.joueur);
