@@ -2,7 +2,17 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : Reflux, les ruines qui remontent (2026-12-24)
+## Dernier jalon : le ciel vit (2026-12-24)
+
+- **Veilleuse** (`src/rendu/materiaux/veilleuse.ts`) : grains, taches et couleur par température ; elle
+  rougit et s'agite jusqu'à la fin. Son intensité reste proche de 1 : au-delà, le halo efface tout.
+- **Nuages d'Osier** (`src/rendu/nuages.ts`) : couche à 88 m, juste au-dessus du plus haut sommet, vue
+  du sol comme de l'espace. Le soleil faiblit quand un nuage passe devant ; pas encore d'ombre
+  dessinée sur les collines. Coupés en préréglage bas. Coût non mesuré.
+- **Briques prêtes, pas encore branchées** : `monde/ombres.ts`, `rendu/reflets.ts`,
+  `monde/forme/blocs.ts`, `jeu/{voyageFil,accords,peigne}.ts`, `monde/mondes/{graine,derive,ourlet}.ts`.
+
+## Jalon précédent : Reflux, les ruines qui remontent (2026-12-24)
 
 - **Sol mobile** (`src/monde/mobiles.ts`, `src/physique/joueur.ts`) : on marche sur une dalle qui
   bouge, on part avec elle, et une pierre lancée blesse. Les astres sans pièce mobile ne changent pas.

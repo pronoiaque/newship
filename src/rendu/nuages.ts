@@ -16,7 +16,8 @@ import { type Vec3, dot, normalize } from '../physics/vec3';
 
 export const NUAGES_OSIER = {
   rayonOsier_m: 400,
-  altitude_m: 155,
+  /** Juste au-dessus du plus haut sommet (77 m) : plus haut, la couche a l'air d'une bulle de verre. */
+  altitude_m: 88,
   vitesseDerive_rads: 0.0045,
   couvertureDefaut: 0.48,
   ombreMax: 0.35,
@@ -31,9 +32,12 @@ export const NUAGES_UNIFORMES = [
   'vitesseDerive',
   'couverture',
   'densiteAir',
+  'oeil',
 ] as const;
 
 export interface EtatNuages {
+  /** Place de l'œil dans le repère d'Osier, en rayons de la couche. */
+  oeil: Vec3;
   soleil: Vec3;
   couleurSoleil: Color3;
   temps_s: number;
@@ -115,7 +119,7 @@ export function densiteNuage(
   const s = Math.sin(angle);
   const rx = d.x * c + d.z * s;
   const rz = -d.x * s + d.z * c;
-  const n = fbmNuageCpu(rx * 3.4, d.y * 2.4, rz * 3.4);
+  const n = fbmNuageCpu(rx * 5.6, d.y * 4.2, rz * 5.6);
   const seuil = 1 - clamp01(couverture);
   return smoothstep(seuil - 0.14, seuil + 0.18, n);
 }
@@ -171,6 +175,7 @@ uniform float temps;
 uniform float vitesseDerive;
 uniform float couverture;
 uniform float densiteAir;
+uniform vec3 oeil;
 
 float h3(vec3 p) {
   p = fract(p * 0.3183099 + vec3(0.1, 0.2, 0.3));
@@ -214,7 +219,7 @@ void main(void) {
   float c = cos(angle);
   float s = sin(angle);
   vec3 r = vec3(d.x * c + d.z * s, d.y, -d.x * s + d.z * c);
-  float n = fbmNuage(vec3(r.x * 3.4, r.y * 2.4, r.z * 3.4));
+  float n = fbmNuage(vec3(r.x * 5.6, r.y * 4.2, r.z * 5.6));
   float seuil = 1.0 - clamp(couverture, 0.0, 1.0);
   float densite = smoothstep(seuil - 0.14, seuil + 0.18, n);
   float hs = dot(d, normalize(soleil));
@@ -223,7 +228,9 @@ void main(void) {
   vec3 ombre = vec3(0.28, 0.34, 0.46);
   vec3 eclaire = mix(vec3(0.95, 0.93, 0.88), couleurSoleil * vec3(1.1, 0.65, 0.45), crep * 0.65);
   vec3 col = mix(ombre, eclaire, smoothstep(0.0, 0.7, hs + 0.15) * (0.45 + 0.55 * n));
-  float alpha = densite * jour * densiteAir * 0.78;
+  // Vue par la tranche, la couche s'efface : pas de cerne autour du monde.
+  float bord = smoothstep(0.05, 0.5, abs(dot(d, normalize(oeil - d))));
+  float alpha = densite * jour * densiteAir * bord * 0.85;
   gl_FragColor = vec4(col, alpha);
 }`;
 
@@ -244,6 +251,7 @@ uniform temps: f32;
 uniform vitesseDerive: f32;
 uniform couverture: f32;
 uniform densiteAir: f32;
+uniform oeil: vec3f;
 
 fn h3(p0: vec3f) -> f32 {
   var p = fract(p0 * 0.3183099 + vec3f(0.1, 0.2, 0.3));
@@ -289,7 +297,7 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
   let c = cos(angle);
   let s = sin(angle);
   let r = vec3f(d.x * c + d.z * s, d.y, -d.x * s + d.z * c);
-  let n = fbmNuage(vec3f(r.x * 3.4, r.y * 2.4, r.z * 3.4));
+  let n = fbmNuage(vec3f(r.x * 5.6, r.y * 4.2, r.z * 5.6));
   let seuil = 1.0 - clamp(uniforms.couverture, 0.0, 1.0);
   let densite = smoothstep(seuil - 0.14, seuil + 0.18, n);
   let hs = dot(d, normalize(uniforms.soleil));
@@ -298,7 +306,8 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
   let ombre = vec3f(0.28, 0.34, 0.46);
   let eclaire = mix(vec3f(0.95, 0.93, 0.88), uniforms.couleurSoleil * vec3f(1.1, 0.65, 0.45), crep * 0.65);
   let col = mix(ombre, eclaire, smoothstep(0.0, 0.7, hs + 0.15) * (0.45 + 0.55 * n));
-  let alpha = densite * jour * uniforms.densiteAir * 0.78;
+  let bord = smoothstep(0.05, 0.5, abs(dot(d, normalize(uniforms.oeil - d))));
+  let alpha = densite * jour * uniforms.densiteAir * bord * 0.85;
   fragmentOutputs.color = vec4f(col, alpha);
 }`;
 
@@ -337,8 +346,12 @@ export class NuagesOsier {
     const actif = nuagesActifs(e.niveau) && e.densiteAir > 0.01;
     this.mesh.setEnabled(actif);
     if (!actif) return;
+    // Vus d'en haut, ils couvrent tout ce qui est transparent (feuillages lointains) ; d'en bas, ils
+    // passent juste après le ciel. Le rang par défaut de Babylon est Number.MAX_VALUE.
+    this.mesh.alphaIndex = Math.hypot(e.oeil.x, e.oeil.y, e.oeil.z) > 1 ? Infinity : 1;
     const m = this.material;
     m.setVector3('soleil', new Vector3(e.soleil.x, e.soleil.y, e.soleil.z));
+    m.setVector3('oeil', new Vector3(e.oeil.x, e.oeil.y, e.oeil.z));
     m.setColor3('couleurSoleil', e.couleurSoleil);
     m.setFloat('temps', e.temps_s);
     m.setFloat('vitesseDerive', NUAGES_OSIER.vitesseDerive_rads);

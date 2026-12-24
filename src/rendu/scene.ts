@@ -17,6 +17,7 @@ import { CreateTube } from '@babylonjs/core/Meshes/Builders/tubeBuilder';
 import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder';
 import type { Camera } from '@babylonjs/core/Cameras/camera';
 import { ATMOSPHERES } from '../config/valeurs';
+import { MateriauVeilleuse } from './materiaux/veilleuse';
 import type { Monde } from '../monde/monde';
 import { type Vec3, add, length, normalize, scale, sub } from '../physics/vec3';
 import { type Quat, qConj, qRot } from '../physics/quat';
@@ -48,6 +49,7 @@ function segment(m: Mesh, a: Vec3, b: Vec3, rayon: number): void {
 export class VueSysteme {
   readonly corps = new Map<string, VueCorps>();
   private readonly etoile: Mesh;
+  private readonly surface: MateriauVeilleuse;
   private readonly halo: Mesh;
   readonly lumiere: PointLight;
   readonly ambiant: HemisphericLight;
@@ -93,10 +95,8 @@ export class VueSysteme {
     // --- Étoile et halo ---
     const R0 = monde.rails.def('veilleuse').rayon;
     this.etoile = CreateSphere('veilleuse', { diameter: 2 * R0, segments: 48 }, scene);
-    const me = new StandardMaterial('mat-etoile', scene);
-    me.disableLighting = true;
-    me.emissiveColor = Color3.FromHexString('#ffd2a0');
-    this.etoile.material = me;
+    this.surface = new MateriauVeilleuse(scene);
+    this.etoile.material = this.surface.material;
     this.etoile.isPickable = false;
     this.halo = CreatePlane('halo', { size: R0 * 6 }, scene);
     const tex = new DynamicTexture('tex-halo', { width: 256, height: 256 }, scene, false);
@@ -263,6 +263,7 @@ export class VueSysteme {
     const relE = sub(pE, cam);
     this.etoile.position.set(relE.x, relE.y, relE.z);
     this.etoile.scaling.setAll(rE / m.rails.def('veilleuse').rayon);
+    this.surface.mettreAJour(t, undefined, camera.globalPosition);
     this.halo.position.copyFrom(this.etoile.position);
     this.halo.scaling.setAll(rE / m.rails.def('veilleuse').rayon);
     this.lumiere.position.copyFrom(this.etoile.position);

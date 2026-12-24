@@ -59,9 +59,10 @@ export function parametresVeilleuse(t: number, duree = 1320): EtatVeilleuse {
   const agitation = clamp01(0.15 + 0.3 * avancement + 0.25 * p17 + 0.3 * p20);
   const rougissement = avancement * avancement;
 
-  const couleurCoeur = lerpRgb([1.0, 0.94, 0.78], [1.0, 0.48, 0.22], rougissement);
-  const couleurBord = lerpRgb([1.0, 0.62, 0.26], [0.85, 0.16, 0.08], rougissement);
-  const intensite = 1.6 + 1.4 * rougissement + 0.8 * p20;
+  const couleurCoeur = lerpRgb([1.0, 0.8, 0.42], [1.0, 0.5, 0.2], rougissement);
+  const couleurBord = lerpRgb([1.0, 0.36, 0.07], [0.8, 0.1, 0.03], rougissement);
+  // Au-delà de 1, l'étalonnage et le halo brûlent la surface : ses grains disparaissent.
+  const intensite = 1.05 + 0.2 * rougissement + 0.2 * p20;
 
   return {
     avancement,
@@ -140,8 +141,8 @@ void main(void) {
   vec3 dir = normalize(vLocal);
   float vitesse = 0.03 + 0.08 * agitation;
   vec3 flux = vec3(temps * vitesse, -temps * vitesse * 0.6, temps * vitesse * 0.4);
-  float gran = fbm3(dir * 9.0 + flux);
-  float fin = bruit3(dir * 24.0 - flux * 1.6);
+  float gran = fbm3(dir * 17.0 + flux);
+  float fin = bruit3(dir * 52.0 - flux * 1.6);
   float grains = mix(gran, fin, 0.35);
 
   // Taches sombres et facules brillantes qui s'élargissent en vieillissant.
@@ -158,10 +159,11 @@ void main(void) {
   float assombri = pow(max(mu, 0.0), 0.45);
   float arches = pow(max(limbe, 0.0), 3.0) * smoothstep(0.45, 0.88, fbm3(dir * 6.0 + flux * 2.0));
 
-  vec3 base = mix(couleurBord, couleurCoeur, assombri);
-  vec3 surface = base * (0.72 + 0.58 * grains);
+  // La matière qui monte est claire, celle qui redescend rougeoie : jamais de gris.
+  float chaleur = smoothstep(0.24, 0.66, grains) * (0.35 + 0.65 * assombri);
+  vec3 surface = mix(couleurBord * 0.62, couleurCoeur * 1.12, chaleur);
   surface = mix(surface, couleurBord * 0.28, tache * 0.8);
-  surface += couleurCoeur * (facule * 0.55 + arches * (0.4 + 0.9 * agitation));
+  surface += couleurCoeur * (facule * 0.35 + arches * (0.4 + 0.9 * agitation));
   gl_FragColor = vec4(surface * intensite, 1.0);
 }`;
 
@@ -233,8 +235,8 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
   let dir = normalize(input.vLocal);
   let vitesse = 0.03 + 0.08 * uniforms.agitation;
   let flux = vec3f(uniforms.temps * vitesse, -uniforms.temps * vitesse * 0.6, uniforms.temps * vitesse * 0.4);
-  let gran = fbm3(dir * 9.0 + flux);
-  let fin = bruit3(dir * 24.0 - flux * 1.6);
+  let gran = fbm3(dir * 17.0 + flux);
+  let fin = bruit3(dir * 52.0 - flux * 1.6);
   let grains = mix(gran, fin, 0.35);
 
   let tacheChamp = fbm3(dir * 3.8 + vec3f(uniforms.temps * 0.008, 0.0, -uniforms.temps * 0.006));
@@ -249,10 +251,10 @@ fn main(input: FragmentInputs) -> FragmentOutputs {
   let assombri = pow(max(mu, 0.0), 0.45);
   let arches = pow(max(limbe, 0.0), 3.0) * smoothstep(0.45, 0.88, fbm3(dir * 6.0 + flux * 2.0));
 
-  let base = mix(uniforms.couleurBord, uniforms.couleurCoeur, assombri);
-  var surface = base * (0.72 + 0.58 * grains);
+  let chaleur = smoothstep(0.24, 0.66, grains) * (0.35 + 0.65 * assombri);
+  var surface = mix(uniforms.couleurBord * 0.62, uniforms.couleurCoeur * 1.12, chaleur);
   surface = mix(surface, uniforms.couleurBord * 0.28, tache * 0.8);
-  surface = surface + uniforms.couleurCoeur * (facule * 0.55 + arches * (0.4 + 0.9 * uniforms.agitation));
+  surface = surface + uniforms.couleurCoeur * (facule * 0.35 + arches * (0.4 + 0.9 * uniforms.agitation));
   fragmentOutputs.color = vec4f(surface * uniforms.intensite, 1.0);
 }`;
 

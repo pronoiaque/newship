@@ -49,7 +49,7 @@ leur mécanisme complet. **21 lieux critiques sur 43 sont habillés ou jouables 
 - [x] **I-3** — **Soufflet** : intégré ; gorge et nappe vues en WebGPU.
 - [x] **I-4** — **Reflux** : intégré ; Pont et Archive vus en WebGPU, sol mobile relu.
 - [x] **I-5** — Monuments replacés après les trois astres.
-- [ ] **I-6** · P2 · S · _moi_ — Copier les décodeurs (`tools/assets/copier-decodeurs.ts`)
+- [x] **I-6** · P2 · S · _moi_ — Copier les décodeurs (`tools/assets/copier-decodeurs.ts`)
       automatiquement : sans eux, le sol n'est pas dessiné, sans message clair.
 - [ ] **I-7** · P3 · S · _moi_ — Retirer les trois copies de travail et leurs branches.
 
@@ -57,7 +57,7 @@ leur mécanisme complet. **21 lieux critiques sur 43 sont habillés ou jouables 
 
 ## 3. Technique et fluidité
 
-- [ ] **T-1** · P1 · L · _moi_ — **Alléger les images.** On relève 300 à 440 dessins par image au sol, là
+- [ ] **T-1** _(la mesure par famille est faite, `?banc`)_ · P1 · L · _moi_ — **Alléger les images.** On relève 300 à 440 dessins par image au sol, là
       où les fiches en visent 70 à 130. Pistes, dans l'ordre : compter par famille (`?banc`), fusionner les
       objets lointains, regrouper les matériaux, couper plus tôt ce qui est caché.
       _Fini quand_ : moins de 150 au sol en réglage Moyen sur les six astres faits.
@@ -74,7 +74,7 @@ leur mécanisme complet. **21 lieux critiques sur 43 sont habillés ou jouables 
 - [ ] **T-6** · P2 · S · _moi_ — **Coût de la rivière** : eau, galets et lanternes n'ont pas été mesurés.
 - [ ] **T-7** · P2 · S · _moi_ — **Réveil inexpliqué** : sur une capture à 2 ou 3 images/s, le joueur est
       passé en « boucle 2 ». À reproduire avec un frein artificiel.
-- [ ] **T-8** · P3 · S · _moi_ — Seize leçons d'affilée : jamais jouées d'une traite.
+- [x] **T-8** · P3 · S · _moi_ — Seize leçons d'affilée : jamais jouées d'une traite.
 - [ ] **T-9** · P3 · S · _moi_ — Trois images `*_imposteur.png` inutilisées (3,7 Mo) dans
       `public/assets/osier/`.
 - [ ] **T-10** · P3 · S · _moi_ — Silhouettes d'objets en 64 pixels : visibles de près, à affiner.
@@ -84,15 +84,15 @@ leur mécanisme complet. **21 lieux critiques sur 43 sont habillés ou jouables 
 
 Le but : qu'un joueur puisse **finir l'histoire** en ne faisant que des gestes du monde.
 
-- [ ] **J-1** · P1 · M · _moi_ — **Jouer les trois accords au cornet.** Aujourd'hui, ils sont seulement
+- [ ] **J-1** _(brique prête : `src/jeu/accords.ts`, à brancher)_ · P1 · M · _moi_ — **Jouer les trois accords au cornet.** Aujourd'hui, ils sont seulement
       « connus ». Le Lore demande de les **jouer** au Seuil de la Graine. À concevoir : une note tenue
       (Diapason), un rythme (Soufflet), une mélodie à retourner (Reflux).
       _Fini quand_ : on peut se tromper, l'entendre, et recommencer.
 - [ ] **J-2** · P1 · S · _moi_ — **Porte de so3** (Soufflet) : l'ouvrir quand on bat le bon rythme. C'est
       la première utilisation de J-1.
-- [ ] **J-3** · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
+- [ ] **J-3** _(brique prête : `src/jeu/peigne.ts`, à brancher)_ · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
       l'envers, le Peigne doit offrir l'autre sens une fois `F-REFLUX-SENS` connu.
-- [ ] **J-4** · P2 · M · _moi_ — **Voyage par fil** : il ne relie que Dévidoir et Rouet, et le passage est
+- [ ] **J-4** _(brique prête : `src/jeu/voyageFil.ts`, à brancher)_ · P2 · M · _moi_ — **Voyage par fil** : il ne relie que Dévidoir et Rouet, et le passage est
       instantané. La fiche demande un trajet continu, le long du fil, sur tout le réseau.
 - [ ] **J-5** · P2 · M · _moi_ — **Rejeu complet automatique** : un test qui suit le chemin critique de
       bout en bout, dans les horaires de la boucle, avec le vrai joueur et le vrai vaisseau.
@@ -109,7 +109,7 @@ Demande d'Olivier : le même soin que la rivière d'Osier, « au propre comme au
 
 Le code ne contient aucune réflexion de l'environnement : l'eau ne prend que la couleur du ciel.
 
-- [ ] **N-1** · P2 · M · _moi_ — **Sonde de reflets** commune : le ciel et le relief proche, en basse
+- [ ] **N-1** _(brique prête : `src/rendu/reflets.ts`, à brancher)_ · P2 · M · _moi_ — **Sonde de reflets** commune : le ciel et le relief proche, en basse
       définition, rafraîchis rarement. Coupée en réglage Bas.
 - [ ] **N-2** · P2 · S · _moi_ — **Eau** : reflet des rives et du soleil, et **lisible la nuit** (elle est
       presque noire).
@@ -121,9 +121,9 @@ Le code ne contient aucune réflexion de l'environnement : l'eau ne prend que la
 
 ### 5.2 Ce qui manque au ciel et à l'air
 
-- [ ] **N-7** · P2 · M — **Nuages d'Osier** : il n'y en a aucun. Leur ombre doit glisser sur les collines.
+- [ ] **N-7** _(ciel fait ; reste l'ombre dessinée au sol)_ · P2 · M — **Nuages d'Osier** : il n'y en a aucun. Leur ombre doit glisser sur les collines.
 - [ ] **N-8** · P2 · M — **Aurores de Frimas** : elles portent le mécanisme de l'astre (§6.5).
-- [ ] **N-9** · P2 · M — **La Veilleuse** : granulation, taches, arches ; la voir gonfler et vieillir.
+- [x] **N-9** · P2 · M — **La Veilleuse** : granulation, taches, arches ; la voir gonfler et vieillir.
 - [ ] **N-10** · P3 · S — **Neige et givre** qui tombent (Lisière la nuit, Frimas).
 - [ ] **N-11** · P3 · S — **Poussière** : sable qui file sur Ourlet, craie sur Reflux.
 - [ ] **N-12** · P3 · S — **Vent visible** : herbes et saules qui plient ensemble au passage d'une rafale.
@@ -202,8 +202,8 @@ Fiche : `docs/mondes/ourlet.md`. Débloque la Bourre et la Graine.
 
 - [ ] **A-26** · S — **Corriger les positions** : ou4 en (3,6 ; −76,6), ou6 en (−6,9 ; −39), ou7 en
       (−10 ; −33), ou12 en (24 ; 150). Ganse dans le plan de l'anneau, phase 300°.
-- [ ] **A-27** · M — **Le sol** : grands plis de 14 m, matière d'étoffe blanche.
-- [ ] **A-28** · L — **L'anneau** et son **ombre** sur la planète. Aucun astre n'en projette encore sur un
+- [ ] **A-27** _(brique prête : `src/monde/mondes/ourlet.ts`, à brancher)_ · M — **Le sol** : grands plis de 14 m, matière d'étoffe blanche.
+- [ ] **A-28** _(brique prête : `src/monde/ombres.ts`, à brancher)_ · L — **L'anneau** et son **ombre** sur la planète. Aucun astre n'en projette encore sur un
       autre : c'est une brique neuve (`src/monde/ombres.ts`), utile aussi à l'Ombrelle et à Grésil.
 - [ ] **A-29** · L — **Les trois chutes** (6:30, 12:00, 17:30) : câble qui claque, 15 s de chute, puits de
       45 × 60 m, onde de plis à 25 m/s. Creusement **daté**, brique neuve elle aussi.
@@ -236,12 +236,12 @@ Fiche : `docs/mondes/carene.md`.
 - [ ] **A-39** · S — **Accorder le roulis** : le code fait un demi-tour brusque toutes les 3 min, la fiche
       veut un roulis continu, où l'on marche sur chaque face à son tour.
 - [ ] **A-40** · L — **Carène** : coque par blocs, six sections, Coque (ca1) et Puits de gravité (ca14).
-- [ ] **A-41** · L — **Dérive** : une explosion à l'arrêt. Fragment (de1), Ville d'origine (de2), Premier
+- [ ] **A-41** _(brique prête : `src/monde/mondes/derive.ts`, à brancher)_ · L — **Dérive** : une explosion à l'arrêt. Fragment (de1), Ville d'origine (de2), Premier
       métier (de5), Cratère (de7), mur de lumière.
 
 ### 6.5 La Graine, Frimas, Ombrelle
 
-- [ ] **A-42** · P1 · L — **La Graine** (EVO-14, `graine.md`) : cocon qui se desserre à 19:00 et se referme à
+- [ ] **A-42** _(brique prête : `src/monde/mondes/graine.ts`, à brancher)_ · P1 · L — **La Graine** (EVO-14, `graine.md`) : cocon qui se desserre à 19:00 et se referme à
       21:30 ; Seuil (gr1) ouvert par les accords (J-1) ; Métier (gr2), où chaque astre passe à son heure.
 - [ ] **A-43** · P3 · L — **Frimas** (EVO-16, `frimas.md`) : trois rideaux d'aurore qui dressent des murs
       de givre toutes les 4 min ; Île de cristal qui sombre à 18:00 ; Station de glace portée par un mur.
