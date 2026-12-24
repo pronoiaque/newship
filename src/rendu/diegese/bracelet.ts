@@ -34,7 +34,12 @@ const ROUGE: Rvb = [1, 0.2, 0.08];
 const REPERES: Record<string, Rvb> = {
   vaisseau: [1, 1, 0.92],
   visite: [0.35, 0.75, 1],
-  inconnu: [1, 0.72, 0.25],
+  epingle: [1, 0.72, 0.25],
+};
+
+const rvb = (hex: string): Rvb => {
+  const c = Color3.FromHexString(hex);
+  return [c.r, c.g, c.b];
 };
 
 /** Deux poses du bras : au repos dans le coin de l'œil, levé pour lire. */
@@ -204,7 +209,7 @@ export class Bracelet {
       const a = rep ? (rep.azimut_deg * Math.PI) / 180 - cap : 0;
       const taille = rep ? (rep.genre === 'vaisseau' ? 0.0052 : 0.0033) : 0;
       this.poser(q, a, CADRAN.repere + (rep?.niveau ?? 0) * 0.0052, taille, -0.003);
-      this.teindre(q, REPERES[rep?.genre ?? 'inconnu']!);
+      this.teindre(q, rep?.couleur ? rvb(rep.couleur) : REPERES[rep?.genre ?? 'visite']!);
     }
     const c = this.n - 1;
     this.poser(c, Math.PI, CADRAN.jauge, e.neuf ? 0.0062 : 0.0045);

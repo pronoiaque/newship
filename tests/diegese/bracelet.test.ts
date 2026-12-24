@@ -14,7 +14,7 @@ const infos = (o: Partial<InfosBracelet> = {}): InfosBracelet => ({
   t: 200,
   avertissement: false,
   boucle: null,
-  globe: { lat: 12, lon: -98, lieux: [{ lat: 14, lon: -96, visite: true }] },
+  globe: { lat: 12, lon: -98, lieux: [{ lat: 14, lon: -96 }] },
   message: null,
   ...o,
 });

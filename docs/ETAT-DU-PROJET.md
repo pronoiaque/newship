@@ -17,8 +17,10 @@
 - **Secrets ancrés** (S5) : 254 supports à lire avec F, à la place des losanges flottants.
 - **Itinéraires d'Osier** (S5) : 14, tous parcourus à pied par les tests (`content/itineraires.json`).
   À relancer si le relief ou le village change : `npx tsx tools/itineraires/generer.ts` (environ 5 min).
-- Reste de S5 : épingles du joueur sans touche ni affichage ; nacelle de la Hune sans animation ;
-  « ? » encore visibles au bracelet pour les lieux inconnus (contraire à Q-ART-08).
+- **Repères** (S5) : L plante une épingle tressée, visible au bracelet ; L à côté d'elle la reprend.
+  Un lieu jamais visité ne se signale plus au bracelet (Q-ART-08).
+- **Nacelle de la Hune** (S5) : trajet réel de 9 s, on l'appelle de l'autre bout (`src/jeu/nacelle.ts`).
+- Reste de S5 : planter une épingle depuis la carte ; carte locale de Claie (« carte de Rotin »).
 - **Mondes suivants conçus** : EVO-07 à EVO-16, `docs/PLAN-EVO-07-MONDES.md`. Feu vert requis.
 - Mesuré sur actob seulement (Intel HD 520) ; ni GTX 960 ni S25 Ultra.
 

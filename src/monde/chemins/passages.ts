@@ -1,4 +1,5 @@
-import { type Vec3, length, sub } from '../../physics/vec3';
+import { qRot } from '../../physics/quat';
+import { type Vec3, add, dot, length, scale, sub, v3 } from '../../physics/vec3';
 import type { Monde } from '../monde';
 
 /**
@@ -74,32 +75,24 @@ export function passagesDe(monde: Monde, corps: string): Passage[] {
 
 export interface Ascenseur {
   corps: string;
+  /** Où l'on se tient pour y monter. */
   bas: Vec3;
   haut: Vec3;
+  /** Plancher de la nacelle, dans l'axe du puits, à chaque bout. */
+  axe: readonly [Vec3, Vec3];
 }
 
 /** Ascenseurs à contrepoids du monde (liaisons du plan de Claie). */
 export function ascenseursDe(monde: Monde): Ascenseur[] {
-  return passagesDe(monde, 'osier')
-    .filter((p) => p.type === 'ascenseur')
-    .map((p) => {
-      const [a, b] = [p.points[0]!, p.points[1]!];
-      return length(a) < length(b)
-        ? { corps: 'osier', bas: a, haut: b }
-        : { corps: 'osier', bas: b, haut: a };
-    });
-}
-
-/** Bout d'ascenseur à moins de 2,5 m du joueur : où il mène, et dans quel sens. */
-export function ascenseurAPortee(
-  ascenseurs: readonly Ascenseur[],
-  corps: string,
-  p: Vec3,
-): { vers: Vec3; monte: boolean } | null {
-  for (const a of ascenseurs) {
-    if (a.corps !== corps) continue;
-    if (length(sub(a.bas, p)) < 2.5) return { vers: a.haut, monte: true };
-    if (length(sub(a.haut, p)) < 2.5) return { vers: a.bas, monte: false };
-  }
-  return null;
+  const v = monde.formes.village;
+  if (!v) return [];
+  return v.plan.liaisons.map((l) => {
+    const [a, b] = [v.ancre(l.de), v.ancre(l.vers)];
+    const [bas, haut] = length(a.p) < length(b.p) ? [a, b] : [b, a];
+    // Le puits est l'axe vertical du bâtiment, qui passe par son origine.
+    const y = qRot(bas.pose.q, v3(0, 1, 0));
+    const o = bas.pose.origine;
+    const sur = (p: Vec3): Vec3 => add(o, scale(y, dot(sub(p, o), y)));
+    return { corps: 'osier', bas: bas.p, haut: haut.p, axe: [sur(bas.p), sur(haut.p)] };
+  });
 }

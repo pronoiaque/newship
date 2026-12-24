@@ -332,9 +332,18 @@ export const CREUSEMENTS = {
   decoupeEspacement_m: 2,
   /** Jour dans une grotte : décroissance (m) et minimum. */
   jourPortee_m: 8,
-  jourMin: 0.02,
+  jourMin: 0.14,
   /** Les grottes sont dessinées à moins de cette distance (m). */
   visible_m: 700,
+} as const;
+
+// [nacelle] — ascenseur à contrepoids de la Hune
+export const NACELLE = {
+  /** Distance à un bout pour l'appeler ou y monter (m). */
+  portee_m: 2.5,
+  /** Durée du trajet, puis du pas pour entrer ou sortir (s). Aller et retour : 20 s au plus. */
+  trajet_s: 9,
+  seuil_s: 0.8,
 } as const;
 
 // [supports] — objets qui portent les secrets (EVO-06 S5)
@@ -447,6 +456,8 @@ export const CIEL = {
   demiAngleMin: 0.012,
   ambiantNuit: 0.1,
   ambiantJour: 0.55,
+  /** Au fond d'une grotte : lumière d'ambiance au moins égale à ceci, renvoyée par la roche. */
+  ambiantGrotte: 0.4,
   veilleuseDebut: '#fff0d8',
   veilleuseFin: '#ff8a50',
 } as const;

@@ -390,8 +390,16 @@ Montagnes, canyons et grottes d'Osier (EVO-06 S5, `src/monde/forme/creusements.t
 | `CREUSEMENTS.decoupe_m` | 0.35 |
 | `CREUSEMENTS.decoupeEspacement_m` | 2 |
 | `CREUSEMENTS.jourPortee_m` | 8 |
-| `CREUSEMENTS.jourMin` | 0.02 |
+| `CREUSEMENTS.jourMin` | 0.14 |
 | `CREUSEMENTS.visible_m` | 700 |
+
+## [nacelle]
+
+| Clé | Valeur |
+|---|---|
+| `NACELLE.portee_m` | 2.5 |
+| `NACELLE.trajet_s` | 9 |
+| `NACELLE.seuil_s` | 0.8 |
 
 ## [supports]
 
@@ -491,6 +499,7 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | `CIEL.intensite` | 1.4 |
 | `CIEL.demiAngleMin` | 0.012 |
 | `CIEL.ambiantNuit` | 0.1 |
+| `CIEL.ambiantGrotte` | 0.4 |
 | `CIEL.ambiantJour` | 0.55 |
 | `CIEL.veilleuseDebut` | #fff0d8 |
 | `CIEL.veilleuseFin` | #ff8a50 |
