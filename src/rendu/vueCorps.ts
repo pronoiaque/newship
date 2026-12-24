@@ -28,6 +28,7 @@ import { PluginLisiere } from './materiaux/lisiere';
 import { PluginCendre } from './materiaux/cendre';
 import { VueCarene } from './carene';
 import { VueCendre } from './cendre';
+import { VueDerive } from './derive';
 import { PluginBois } from './materiaux/bois';
 import { VueBlocs } from './blocs';
 import { attributSol } from '../monde/forme/tuileAtelier';
@@ -90,6 +91,7 @@ export class VueCorps {
   private cendre: VueCendre | null = null;
   /** Meubles et outres de la Carène (EVO-13). */
   private carene: VueCarene | null = null;
+  private derive: VueDerive | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
@@ -134,6 +136,7 @@ export class VueCorps {
       new PluginBois(this.materiau, false);
       new PluginLampes(this.materiau, this.lampes);
     }
+    if (forme.derive) new PluginLampes(this.materiau, this.lampes);
     if (forme.croute && interne) {
       this.dedans = new VueCorps(scene, interne, palette, mobile);
       this.dedans.racine.parent = this.racine;
@@ -203,6 +206,9 @@ export class VueCorps {
       return;
     }
     if (f.type !== 'ecorce') return;
+    if (f.derive && dist < 5000)
+      this.derive ??= new VueDerive(this.scene, f.derive, this.racine, this.lampes);
+    this.derive?.mettreAJour(camLocal, t);
     if (f.croute) this.chanter(f.croute, camLocal, t, pxParRad);
     if (this.aube && f.givre) this.aube.ciel = f.givre.ciel(t);
     if (this.feuillets && f.epluche) {

@@ -1,5 +1,6 @@
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { Comete } from './comete';
+import { FilExode } from './filExode';
 import { VueNasse } from './nasse';
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
@@ -87,6 +88,8 @@ export class VueSysteme {
   private readonly fil: Mesh;
   private readonly brins: DynamicTexture;
   private readonly comete: Comete;
+  /** Fil de la Carène à la Dérive (EVO-13). */
+  private readonly filExode: FilExode;
   private readonly fond: Mesh;
   readonly vaisseau: TransformNode;
   readonly nasse: VueNasse;
@@ -211,6 +214,7 @@ export class VueSysteme {
     this.brins = torsade(scene);
     mf.emissiveTexture = this.brins;
     this.fil.isPickable = false;
+    this.filExode = new FilExode(scene);
     this.comete = new Comete(scene, monde.rails.def('errante').rayon);
 
     // --- Fond d'étoiles (points sur une grande sphère, suit la caméra) ---
@@ -338,6 +342,8 @@ export class VueSysteme {
     const ecart = length(add(bas, scale(d, u)));
     segment(this.fil, bas, haut, Math.min(1.2, 0.3 + ecart * 0.004));
     this.brins.vScale = long / PAS_TORSADE_M;
+
+    this.filExode.mettreAJour(m, cam, t);
 
     // Queue de l'Errante : à l'opposé de l'étoile, plus longue près du périhélie.
     const pEr = m.rails.position('errante', t);

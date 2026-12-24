@@ -31,6 +31,10 @@ export interface FilReseau {
   a: string;
   b: string;
   disponible(monde: Monde, t: number): boolean;
+  /** Dessiné : on ne monte qu'à un fil que l'on voit. */
+  visible?: boolean;
+  /** Depuis `a`, on ne l'attrape qu'à cette distance de son pied (m) : la coque tourne dessous. */
+  portee_m?: number;
 }
 
 /** Réseau des fils tendus entre astres (extensible). */
@@ -40,12 +44,15 @@ export const FILS_RESEAU: readonly FilReseau[] = [
     a: 'devidoir',
     b: 'rouet',
     disponible: (monde, t) => monde.ev.filDevidoir(t) >= 1,
+    visible: true,
   },
   {
     id: 'carene-derive',
     a: 'carene',
     b: 'derive',
     disponible: () => true,
+    visible: true,
+    portee_m: 16,
   },
   {
     id: 'frimas-gresil',
@@ -116,6 +123,18 @@ export function ancresFil(
     hautArriveeLocal,
     longueur_m: length(sub(arriveeMonde, departMonde)),
   };
+}
+
+/** Distance (m) de `p`, sur l'astre `origine`, au pied de son fil ; nulle là où le fil attend. */
+export function ecartAuPied(monde: Monde, origine: string, p: Vec3, t: number): number {
+  const info = filDepuis(monde, origine, t);
+  if (!info || info.fil.a !== origine) return 0;
+  const { departMonde } = ancresFil(monde, origine, info.destination, t);
+  const pied = qRot(
+    qConj(monde.rails.rotation(origine, t)),
+    sub(departMonde, monde.rails.position(origine, t)),
+  );
+  return length(sub(p, pied));
 }
 
 /** Profil trapézoïdal normalisé : position ∈ [0, 1] à l'instant `tau ∈ [0, duree]`. */

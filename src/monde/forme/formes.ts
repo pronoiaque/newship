@@ -33,6 +33,7 @@ import { SolReflux, terrasses } from '../mondes/solReflux';
 import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { Epave, habillerCarene, tourCarene } from '../mondes/carene';
+import { OuvragesDerive } from '../mondes/ouvragesDerive';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
 import { planOsier } from './reliefOsier';
@@ -112,6 +113,10 @@ export interface Forme {
   sec?: Forme | undefined;
   /** Salles, meubles et pesanteur de la Carène. */
   epave?: Epave | undefined;
+  /** Maisons, mur et lumière de la Dérive. */
+  derive?: OuvragesDerive | undefined;
+  /** Lumière propre au lieu, à la place de la Veilleuse : sens des rayons (repère du corps), couleur. */
+  lumiereFixe?: { dir: Vec3; couleur: RGB } | undefined;
   /** Endroits où l'on respire sans atmosphère (outres d'air de la Carène). */
   air?(p: Vec3, t: number): boolean;
   /** Croûte à deux faces, sa cavité et son Chant (Diapason). */
@@ -227,6 +232,8 @@ export class Ecorce implements Forme {
   solReflux?: SolReflux;
   respirant?: OuvragesSoufflet;
   anneauxEau?: AnneauxEau;
+  derive?: OuvragesDerive;
+  lumiereFixe?: { dir: Vec3; couleur: RGB };
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
   creusements?: Creusements;
@@ -485,6 +492,7 @@ export class Ecorce implements Forme {
     const d = scale(p, 1 / Math.max(r, 1e-6));
     const h = (r - this.rayon) / Math.max(this.amp, 1);
     const pente = 1 - sat(dot(n, d));
+    if (this.derive) return this.derive.couleur(p, pente);
     const [c0, c1, c2] = this.pal as [RGB, RGB, RGB];
     let c = h < 0 ? mix(c0, c1, sat(h + 1) * 0.5) : mix(mix(c0, c1, 0.5), c2, sat(h));
     if (this.p.style === 'glace' && this.id === 'frimas' && Math.abs(d.y) > 0.86)
@@ -1006,6 +1014,15 @@ export class Formes {
           );
           e.exclureVegetation = (p) => o.occupe(p);
           e.evider(c);
+        }
+        if (d.id === 'derive') {
+          const o = new OuvragesDerive(lieux);
+          e.derive = o;
+          e.lumiereFixe = o.lumiere;
+          e.ancres = o.ancres;
+          e.modeleur = (dir, h) => o.modeler(dir, h);
+          e.ajouter((p, t) => o.sdf(p, t), Math.max(e.rayonEnglobant, o.portee + 1));
+          e.exclureVegetation = (p) => o.occupe(p);
         }
         if (d.id === 'bobine') {
           // Fils enroulés autour du noyau : matière (rendu + contact) et gravité filaire.

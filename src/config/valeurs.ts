@@ -517,6 +517,30 @@ export const CARENE = {
   bordes: 96,
 } as const;
 
+// [derive] — la Dérive, une explosion arrêtée (EVO-13), mètres : la place y donne l'instant
+export const DERIVE = {
+  /** Mur de lumière : rayon moyen du disque. */
+  murRayon_m: 100,
+  /** Part gardée du relief ; bande plate le long du chemin, puis raccord. */
+  relief: 0.35,
+  plat_m: 17,
+  raccord_m: 14,
+  /** Vasque de la Graine : rayon et fond. */
+  vasque_m: 12.5,
+  vasqueFond_m: 3,
+  /** Maisons : nombre, rayon, écart au chemin ; leurs lanternes brûlent en deçà de cette abscisse. */
+  maisons: 14,
+  maison_m: 4,
+  ecart_m: 10,
+  lanternes_m: 0,
+  /** Éclats à grimper : nombre, hauteur d'un pas (un saut en franchit 2,5). */
+  marches: 9,
+  marche_m: 1.5,
+  metier_m: 12,
+  /** Touffes d'herbe tressée. */
+  herbes: 1100,
+} as const;
+
 // [facettes] — relief taillé de Diapason et d'Harmonique (EVO-08), en parts du rayon
 export const FACETTES = {
   echelles: [
