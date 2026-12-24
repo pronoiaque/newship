@@ -8,13 +8,16 @@ export interface Repere {
   /** 1 au-dessus, −1 au-dessous, 0 à niveau. */
   niveau: -1 | 0 | 1;
   distance: number;
-  genre: 'vaisseau' | 'visite' | 'inconnu';
+  genre: 'vaisseau' | 'visite' | 'epingle';
+  /** Couleur de la perle (épingles teintes). */
+  couleur?: string;
 }
 
 export interface Globe {
   lat: number;
   lon: number;
-  lieux: readonly { lat: number; lon: number; visite: boolean }[];
+  /** Lieux déjà visités : un lieu inconnu ne se signale jamais (Q-ART-08). */
+  lieux: readonly { lat: number; lon: number }[];
 }
 
 /** Ce que le jeu mesure. */
@@ -82,9 +85,7 @@ const cran = (x: number): number => Math.round(x / 2) * 2;
 
 /** Clé de redessin : même clé, même image. */
 export function cleBracelet(l: LectureBracelet, g: Globe | null, echelle: number): string {
-  const globe = g
-    ? `${cran(g.lat)},${cran(g.lon)},${g.lieux.length},${g.lieux.filter((x) => x.visite).length}`
-    : '';
+  const globe = g ? `${cran(g.lat)},${cran(g.lon)},${g.lieux.length}` : '';
   return [l.corps, l.heure, l.gravite, l.air, l.boucle, l.bas, l.alerte, globe, echelle].join('|');
 }
 
@@ -165,7 +166,7 @@ function dessinerGlobe(ctx: Ctx, g: Globe, cx: number, cy: number, R: number): v
   for (const l of g.lieux) {
     const p = proj(l.lat, l.lon);
     if (!p.vis) continue;
-    ctx.fillStyle = l.visite ? TEINTES.bleu : TEINTES.ambre;
+    ctx.fillStyle = TEINTES.bleu;
     ctx.fillRect(p.x - 4, p.y - 4, 8, 8);
   }
   ctx.fillStyle = TEINTES.rouge;

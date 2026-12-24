@@ -22,13 +22,17 @@ import { VueHabitants } from '../rendu/habitants';
 import { repondre } from '../pnj/dialogue';
 import type { Habitant } from '../pnj/habitants';
 import { GESTES, type Support, placerSupports, supportAPortee } from '../monde/supports';
-import { type Ascenseur, ascenseurAPortee, ascenseursDe } from '../monde/chemins/passages';
+import { ascenseursDe } from '../monde/chemins/passages';
+import { Epingles } from './epingles';
+import { Nacelle } from './nacelle';
+import { COULEURS_EPINGLE } from '../modeles/reperes';
+import { VueReperes } from '../rendu/reperes';
 import type { Itineraire } from '../monde/chemins/itineraires';
 import { Suiveur } from './itineraires';
 import { VueSupports } from '../rendu/supports';
 import { type LieuPose, lieuAPortee, lieuObserve, poserLieux } from './lieux';
 import { Vaisseau, commandesNeutres, type CommandesVaisseau } from '../physique/vaisseau';
-import { Joueur, type CommandesJoueur } from '../physique/joueur';
+import { Joueur, type CommandesJoueur, commandesJoueurNeutres } from '../physique/joueur';
 import { sdNasse } from '../physique/coqueNasse';
 import { Passager } from '../physique/passager';
 import { CameraVaisseau, type Pose } from './camera';
@@ -150,7 +154,9 @@ export class Jeu {
   /** Objets qui portent les secrets (EVO-06 S5), et ascenseurs à contrepoids. */
   readonly supports: Support[];
   private readonly vueSupports: VueSupports;
-  private readonly ascenseurs: Ascenseur[];
+  private readonly nacelles: Nacelle[];
+  private readonly epingles = new Epingles(stockageNavigateur());
+  private readonly vueReperes: VueReperes;
   private suiveur: Suiveur | null = null;
   private finEnCours = false;
   private avertiCetteBoucle = false;
@@ -188,7 +194,8 @@ export class Jeu {
     this.vueSupports = new VueSupports(scene, this.vue.corps, this.supports, (l) =>
       this.savoir.aVisite(l),
     );
-    this.ascenseurs = ascenseursDe(this.monde);
+    this.nacelles = ascenseursDe(this.monde).map((a) => new Nacelle(a));
+    this.vueReperes = new VueReperes(scene, this.vue.corps);
     // Village de Claie (EVO-06 S2), sous la racine d'Osier : éclairé et porteur d'ombres.
     const osier = this.vue.corps.get('osier');
     if (osier && this.monde.formes.village)
@@ -240,6 +247,7 @@ export class Jeu {
       nouvellePartie: () => {
         this.savoir.effacer();
         this.vueSupports.toutActualiser();
+        this.epingles.effacer();
         this.reveil(false);
       },
       appliquer: () => this.appliquerOptions(),
@@ -290,6 +298,7 @@ export class Jeu {
     this.vaisseau.vol = 'POSE';
     this.vueExterne = false;
     this.passager.debarquer();
+    for (const x of this.nacelles) x.reinitialiser();
     this.camVaisseau.reinitialiser();
     this.equiper(this.joueur);
     this.echanges.clear();
@@ -430,16 +439,36 @@ export class Jeu {
     if (this.entrees.vient('interagir')) this.journal.valider();
   }
 
-  /** Enregistreur (L) : marque datée à la position actuelle, relue dans le journal. */
+  /**
+   * Noter un repère (L) : marque datée, relue dans le carnet. À pied, plante aussi une épingle
+   * tressée ; le même geste, à côté d'elle, la reprend.
+   */
   private enregistrer(): void {
     const m = this.mode === 'vaisseau' ? this.vaisseau.etat : this.joueur.etat;
+    let quoi = 'Noté';
+    if (this.mode === 'combinaison' && !this.placeABord() && this.joueur.auSol) {
+      const { geste, epingle } = this.epingles.basculer(m.corps, this.devantSoi());
+      if (geste === 'reprise') {
+        this.ui.annoncer('Épingle reprise.');
+        return;
+      }
+      quoi = `Épingle ${epingle.teinte}`;
+    }
     const d = normalize(m.p);
     const lat = Math.asin(d.y) * DEG;
     const lon = Math.atan2(d.z, d.x) * DEG;
     this.savoir.marquer({ corps: m.corps, lat, lon, t: this.horloge.t });
     this.ui.annoncer(
-      `Enregistré : ${this.monde.rails.def(m.corps).nom} ${lat.toFixed(1)}°, ${lon.toFixed(1)}° à ${this.horloge.heure()}`,
+      `${quoi} : ${this.monde.rails.def(m.corps).nom} ${lat.toFixed(1)}°, ${lon.toFixed(1)}° à ${this.horloge.heure()}`,
     );
+  }
+
+  /** Point du sol à un pas devant le joueur. */
+  private devantSoi(): Vec3 {
+    const j = this.joueur;
+    const q = add(j.etat.p, scale(j.cap, 0.9));
+    const d = this.monde.formes.get(j.etat.corps)?.sdf(q, this.horloge.t) ?? 0;
+    return Math.abs(d) < 0.6 ? sub(q, scale(j.haut, d)) : { ...j.etat.p };
   }
 
   /** Voyage par fil (Peigne) : Dévidoir ↔ Rouet une fois le fil tendu (840 s). */
@@ -483,12 +512,9 @@ export class Jeu {
         this.ui.annoncer('Aux commandes.');
         return;
       }
-      const a = this.accesPortee();
-      if (a) {
-        this.joueur.poserSur(this.joueur.etat.corps, a.vers);
-        this.ui.sousTitrer(a.monte ? 'La nacelle monte.' : 'La nacelle descend.');
-        return;
-      }
+      const { corps, p } = this.joueur.etat;
+      if (this.nacelles.some((n) => n.occupee)) return;
+      if (this.nacelles.some((n) => n.agir(corps, p))) return;
       const s = this.supportEnMain();
       const h = this.interlocuteur();
       if (h && !(s && this.regarde(s.p))) this.parler(h);
@@ -533,23 +559,18 @@ export class Jeu {
     return dot(d, this.joueur.cap) > 0.6 * length(d);
   }
 
-  /** Ascenseur à contrepoids dont un des bouts est à portée. */
-  private accesPortee(): { vers: Vec3; monte: boolean } | null {
-    const j = this.joueur.etat;
-    return ascenseurAPortee(this.ascenseurs, j.corps, j.p);
-  }
-
   /** Ce que propose la touche d'action, dans le même ordre que `interagir`. */
   private inviteProche(
     h: Habitant | null,
     noeud: TransformNode | null | undefined,
   ): { nom: string; texte: string; noeud: TransformNode } | null {
-    const a = this.accesPortee();
     const { corps, p } = this.joueur.etat;
-    if (a)
+    if (this.nacelles.some((n) => n.occupee)) return null;
+    const nacelle = this.nacelles.find((n) => n.offre(corps, p));
+    if (nacelle)
       return {
         nom: 'La nacelle',
-        texte: a.monte ? 'monter' : 'descendre',
+        texte: nacelle.offre(corps, p)!,
         noeud: this.ancrer(corps, add(p, scale(this.joueur.cap, 1.5))),
       };
     const s = this.supportEnMain();
@@ -653,7 +674,12 @@ export class Jeu {
         this.passager.pas(h, t, this.joueur, this.vaisseau, c);
         if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
       } else {
-        this.joueur.pas(h, t, c);
+        const porte = this.nacelles.some((n) => n.occupee);
+        this.joueur.pas(
+          h,
+          t,
+          porte ? { ...commandesJoueurNeutres(), lacet: c.lacet, site: c.site } : c,
+        );
         // Porte franchie à pied : le mode intérieur s'installe seul.
         this.passager.guetter(this.joueur, this.vaisseau);
       }
@@ -665,6 +691,14 @@ export class Jeu {
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }
+    }
+    for (const n of this.nacelles) {
+      const r = n.pas(h);
+      if (!r) continue;
+      // Porté par la nacelle : elle décide de la position, le passager garde son regard.
+      this.joueur.etat.p = r.p;
+      this.joueur.etat.v = v3();
+      this.joueur.auSol = true;
     }
     // Mort par l'étoile : on s'en approche trop (ou elle nous rattrape).
     const pos = this.positionMonde();
@@ -830,6 +864,7 @@ export class Jeu {
     this.camera.rotationQuaternion!.set(q.x, q.y, q.z, q.w);
     const pxParRad = this.engine.getRenderHeight() / this.camera.fov;
     this.vue.mettreAJour(t, oeil, this.camera, pxParRad, vaisseau);
+    this.vueReperes.mettreAJour(this.epingles.toutes(), this.nacelles);
     this.vueSupports.mettreAJour(this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps);
     const jv = this.joueur;
     this.habitants?.mettreAJour(
@@ -919,9 +954,19 @@ export class Jeu {
       couleurAtm: atm?.couleur ?? null,
       densite: atm ? Math.min(1, Math.max(0, 1 - alt / epaisseur)) : 0,
       couleurSoleil: couleur,
+      grotte: this.sousTerre(),
     });
     this.habitants?.eclairer(jour);
     this.interfaceFrame(oeil, q);
+  }
+
+  /** 0 dehors, 1 à 1,5 m ou plus à l'intérieur du vide d'une grotte. */
+  private sousTerre(): number {
+    if (this.mode !== 'combinaison') return 0;
+    const j = this.joueur;
+    const oeil = add(j.etat.p, scale(j.haut, 1));
+    const s = this.monde.formes.get(j.etat.corps)?.creusements?.percee(oeil) ?? 1;
+    return Math.max(0, Math.min(1, -s / 1.5));
   }
 
   private interfaceFrame(oeil: Vec3, q: Quat): void {
@@ -976,18 +1021,21 @@ export class Jeu {
     const cap = azimut(j.cap);
     const reperes: Repere[] = [];
     if (this.mode === 'combinaison') {
-      const reperer = (nom: string, d: Vec3, genre: Repere['genre']): void => {
+      const reperer = (nom: string, d: Vec3, genre: Repere['genre'], couleur?: string): void => {
         const h = dot(d, j.haut);
         const niveau = h > 2 ? 1 : h < -2 ? -1 : 0;
-        reperes.push({ nom, azimut_deg: azimut(d), niveau, distance: length(d), genre });
+        reperes.push({ nom, azimut_deg: azimut(d), niveau, distance: length(d), genre, couleur });
       };
       for (const l of this.lieux) {
         if (l.corps !== j.etat.corps || l.observe) continue;
         const dl = sub(l.p, j.etat.p);
         if (length(dl) > DIEGESE.porteeReperes_m) continue;
-        const vu = this.savoir.aVisite(l.id);
-        reperer(vu ? l.nom : 'Lieu inconnu', dl, vu ? 'visite' : 'inconnu');
+        // Un lieu jamais visité ne se signale pas : on le trouve à l'œil, à l'oreille, à la carte.
+        if (this.savoir.aVisite(l.id)) reperer(l.nom, dl, 'visite');
       }
+      for (const e of this.epingles.toutes())
+        if (e.corps === j.etat.corps)
+          reperer(`Épingle ${e.teinte}`, sub(e.p, j.etat.p), 'epingle', COULEURS_EPINGLE[e.teinte]);
       reperes.sort((a, b) => a.distance - b.distance);
       const pv = versLocal(m, j.etat.corps, versMonde(m, v.etat.corps, v.etat.p, t), t);
       reperer('La Nasse', sub(pv, j.etat.p), 'vaisseau');
@@ -995,13 +1043,12 @@ export class Jeu {
     }
     const pj = normalize(j.etat.p);
     const lieuxGlobe = this.lieux
-      .filter((l) => l.corps === j.etat.corps && !l.observe)
+      .filter((l) => l.corps === j.etat.corps && !l.observe && this.savoir.aVisite(l.id))
       .map((l) => {
         const d = normalize(l.p);
         return {
           lat: Math.asin(d.y) * DEG,
           lon: Math.atan2(d.z, d.x) * DEG,
-          visite: this.savoir.aVisite(l.id),
         };
       });
     const qv = orientationMonde(m, v.etat, t);

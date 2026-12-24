@@ -122,7 +122,13 @@ export interface EtatCiel {
   densite: number;
   /** Couleur de la Veilleuse (linéaire). */
   couleurSoleil: Color3;
+  /** 1 au cœur d'une grotte, 0 dehors. */
+  grotte: number;
 }
+
+/** Lumière renvoyée par le sol : dehors, et sous terre où les parois la renvoient partout. */
+const SOL_DEHORS = new Color3(0.2, 0.17, 0.22);
+const SOL_GROTTE = new Color3(0.75, 0.6, 0.48);
 
 /** Couleur de la Veilleuse selon l'avancement de la boucle (0 → 1) : elle rougit en enflant. */
 export function couleurVeilleuse(avancement: number): Color3 {
@@ -192,6 +198,9 @@ export class Ciel {
     const atm = e.couleurAtm ? Color3.FromHexString(e.couleurAtm) : new Color3(0.55, 0.6, 0.8);
     this.ambiant.diffuse = Color3.Lerp(new Color3(0.55, 0.6, 0.8), atm, e.couleurAtm ? 0.8 : 0);
     this.ambiant.intensity = CIEL.ambiantNuit + (CIEL.ambiantJour - CIEL.ambiantNuit) * jour;
+    // Les yeux s'habituent : la roche se devine sans lampe, plafond compris.
+    Color3.LerpToRef(SOL_DEHORS, SOL_GROTTE, e.grotte, this.ambiant.groundColor);
+    this.ambiant.intensity = Math.max(this.ambiant.intensity, CIEL.ambiantGrotte * e.grotte);
     if (!e.couleurAtm || e.densite <= 0) {
       this.dome.setEnabled(false);
       return 0;
