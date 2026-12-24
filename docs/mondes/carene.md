@@ -147,4 +147,6 @@ sections, avec portes et occultation. CPU : 3 ms sur la Carène, 1,5 sur la Dér
   et de11. De8 n'a que les maisons types.
 - Objets qui roulent d'une face à l'autre, craquements, sons de la Dérive.
 - Le danger du mur (il est solide, sans effet) et son bourdonnement.
+- Chargement : en arrivant d'un coup au milieu des salles (téléportation), la charpente fine met de dix à
+  quarante secondes à se mailler, et l'on voit flotter les meubles en attendant.
 - Occultation entre sections : seule la distance écarte les meubles.

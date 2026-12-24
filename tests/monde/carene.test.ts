@@ -80,10 +80,10 @@ describe('Carène : la coque roule, pas la pesanteur', () => {
       const p = surFace(k as 0 | 1 | 2 | 3, 2, 0, -200);
       const j = new Joueur(monde, 'carene', p);
       j.haut = scale(basCarene(t0, TOUR), -1);
-      let t = attendre(j, t0, t0 + 2);
+      const t = attendre(j, t0, t0 + 2);
       expect(j.auSol && !j.glisse).toBe(true);
       const z = j.etat.p.z;
-      t = aller(j, surFace(k as 0 | 1 | 2 | 3, 4, 0, -170), t, t0 + 12);
+      aller(j, surFace(k as 0 | 1 | 2 | 3, 4, 0, -170), t, t0 + 12);
       expect(j.etat.p.z - z).toBeGreaterThan(25);
       // Les pieds sont bien sur cette face-là.
       expect(dot(j.etat.p, surFace(k as 0 | 1 | 2 | 3, 1, 0, 0))).toBeCloseTo(4, 0);

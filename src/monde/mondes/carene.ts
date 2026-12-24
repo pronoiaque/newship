@@ -439,7 +439,7 @@ export function habillerCarene(v: Volume, e: Epave): Volume {
   v.couleur = (p, n) => e.couleur(p, n);
   v.graviteLocale = (p, t) => e.gravite(p, t);
   v.blocs = {
-    cellules: 32,
+    cellules: 48,
     pas_m: 0.6,
     epaisseur_m: 1,
     tolerance: 2.4,

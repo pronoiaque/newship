@@ -13,7 +13,7 @@ import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
 const TRANCHE_M = 40;
 const VUE_M = 150;
 /** Le bois noir boit la lumière : les outres y brûlent plus fort que les lampes du Reflux. */
-const FORCE = 3.2;
+const FORCE = 1.6;
 
 /** Meubles cloués et outres lumineuses de la Carène (EVO-13). Le bois lui-même est dessiné par blocs. */
 export class VueCarene {
