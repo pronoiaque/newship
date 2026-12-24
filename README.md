@@ -146,7 +146,7 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 | 🛸 | **M2** Rails orbitaux, vaisseau, cockpit, relief SDF, T.16000M | ✅ livré |
 | 👨‍🚀 | **M3** Scaphandre, marche sur relief, grottes | ✅ livré |
 | ⏳ | **M4** Boucle, supernova, journal | ✅ livré |
-| 📜 | **M5** Contenu narratif et voix | ✅ livré (voix Piper : outil prêt, fichiers à générer) |
+| 📜 | **M5** Contenu narratif et voix | ✅ livré (voix Piper enregistrées) |
 | 📱 | **M6** Mobile, audio adaptatif, PWA | ✅ livré |
 | 🏘️ | **EVO-06** Monde vivant (village de la Claie, PNJ, itinéraires) | 🔧 S0 outillage livré |
 

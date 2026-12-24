@@ -83,9 +83,8 @@ licence de chaque modèle ne sont pas renseignés dans `casting.json` (liste bla
 
 ## État (2026-12-24)
 
-658 répliques inventoriées, ≈ 35 min de parole : habitants de Claie, villageois (4 voix partagées),
-noms de lieux, connaissances et fins. **Aucune voix n'est encore générée pour le jeu** : l'essai avec le
-vrai Piper (1.9.2) fonctionne, le casting attend une écoute.
+658 répliques générées (30 min, 3,75 Mo) et acceptées par l'auteur : habitants de Claie,
+villageois (4 voix partagées), noms de lieux, connaissances et fins.
 
 Modèle retenu : `fr_FR-siwis-medium` (CC-BY 4.0) pour toutes les voix, avec hauteur et débit propres à
 chacune. Écartés : `mls` (inaudible à l'écoute), `tom` (AGPLv3), `upmc` (CC-BY-SA 4.0, hors liste
