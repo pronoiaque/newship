@@ -10,7 +10,7 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)
 ![WebGPU](https://img.shields.io/badge/WebGPU-repli%20WebGL2-005a9c)
 ![Hors ligne](https://img.shields.io/badge/narration-100%25%20hors%20ligne-6b8e23)
-![Jalon](https://img.shields.io/badge/jalon-M1%20livr%C3%A9-ff9a5a)
+![Jalon](https://img.shields.io/badge/jalon-M6%20livr%C3%A9%20%C2%B7%20mondes%20en%20cours-ff9a5a)
 
 🌌 **30 corps célestes** · 📍 **262 lieux** · 🧠 **301 connaissances** · 🧵 **10 arcs** · ⏳ **boucle de 22 min** · 🎬 **3 fins** (dont une secrète)
 
@@ -32,61 +32,44 @@ de compétences : **seulement du savoir**.
 
 ## 🎮 À quoi ça ressemble
 
-> 📸 *Captures réelles du jeu (M2–M6), en Chrome sans GPU : le panneau de debug est visible en haut à gauche.*
+> 📸 *Captures du jeu, prises le 24/12/2026 en WebGL2 (`npm run captures`). Rien n'est affiché
+> par-dessus l'image : chaque information est portée par un objet du monde.*
 
-| 🛸 Le cockpit de la Nasse, posée près du Hamac | 🧶 Le tore de Rouet, dans la ceinture |
+![La Claie, sur Osier : l'amphithéâtre, la Balise d'éclipse et les nuages](docs/img/claie.jpg)
+
+| 🌅 Le réveil au Hamac, la Nasse en face | 🛸 Le cockpit de la Nasse |
 |---|---|
-| ![Cockpit](docs/img/m2_cockpit.png) | ![Rouet](docs/img/m2_rouet.png) |
+| ![Réveil](docs/img/reveil.jpg) | ![Cockpit](docs/img/cockpit.jpg) |
 
-| 🗺️ La carte et les rendez-vous de la boucle | 📖 Le journal, après la visite de La Hune |
+| 🗺️ La carte et les rendez-vous de la boucle | 📖 Le carnet |
 |---|---|
-| ![Carte](docs/img/m2_carte.png) | ![Journal](docs/img/m2_journal.png) |
+| ![Carte](docs/img/carte.jpg) | ![Carnet](docs/img/journal.jpg) |
 
-> 📸 *Captures du jalon M1 : le système orbital en mouvement, rendu par Babylon.js.*
+### 🪐 Les mondes
 
-| 🪐 Osier, côté jour, avec ses lunes et le satellite Fanal | 🌑 Bobine en orbite autour d'Osier |
+| 🌿 **Osier** et ses nuages | 💧 La rivière, et un anneau qui mène ailleurs |
 |---|---|
-| ![Osier côté jour](docs/img/m1_osier_cote-jour.png) | ![Bobine](docs/img/m1_bobine.png) |
+| ![Osier vu de l'espace](docs/img/osier.jpg) | ![Rivière](docs/img/riviere.jpg) |
 
-### 🛸 Le cockpit de la Nasse *(maquette, M2)*
+| 🎼 **Diapason** : les Orgues de quartz | 🌬️ **Soufflet** : la Valve du nord |
+|---|---|
+| ![Orgues de quartz](docs/img/orgues.jpg) | ![Valve du nord](docs/img/valve.jpg) |
 
-Les instruments sont **dans la cabine, en 3D**. La surimpression se limite au strict nécessaire.
+| ⏪ **Reflux** : le Pont qui se remonte seul | 🏮 **Reflux** : l'Archive inversée |
+|---|---|
+| ![Pont à rebours](docs/img/pont.jpg) | ![Archive](docs/img/archive.jpg) |
 
-```
-╔══════════════════════════════════════════════════════════════╗
-║   ·        ✦            HUBLOT D'OSIER           ·      ✧    ║
-║        ·        ◯ Osier          ·                           ║
-║   ✧          ↗ vecteur vitesse         ◇ cible : Bobine      ║
-║                    ·        ✦                    ·           ║
-╠════════════╦══════════════════════════════╦══════════════════╣
-║ ⛽ ▰▰▰▰▱▱  ║  🧭 ALT  1 240 m   ⬇ -12 m/s ║  🕯️ lanterne     ║
-║ 🛡️ coque ok ║  ⟳ V rel. Osier   86 m/s     ║  🗺️ carte prédite ║
-║ 📻 radio ✓  ║  ⚠️ approche : 18 s           ║  📖 journal       ║
-╚════════════╩══════════════════════════════╩══════════════════╝
-```
+| 🔥 **Cendre** : rester dans la nuit, ou brûler | 🕳️ **Cendre** : la Tranchée d'ombre |
+|---|---|
+| ![Cendre](docs/img/cendre.jpg) | ![Tranchée d'ombre](docs/img/tranchee.jpg) |
 
-### 👨‍🚀 Le casque du scaphandre *(maquette, M3)*
+| ❄️ **Lisière** : la Girouette solaire | 🧵 Voyager le long d'un fil tisserand |
+|---|---|
+| ![Lisière](docs/img/lisiere.jpg) | ![Voyage par fil](docs/img/fil.jpg) |
 
-```
-   N ─────── NE ─────── E ──▲ Nasse 320 m ─── SE ─────── S
-                                                    ◐ mini-globe
-   O₂ ▰▰▰▰▰▰▰▱▱     jetpack ▰▰▰▱▱▱▱
-                           ✛
-                 « Fil tisserand détecté »
-```
-
-### 📖 Le journal de bord *(maquette, M4)*
-
-Le journal se lit comme un graphe : chaque rumeur mène à des faits, et les faits à une révélation.
-
-```
-  ❓ « Trois chants ouvrent la porte du ciel »            (rumeur, Doyenne Clisse)
-     ├──► ✅ Diapason : la croûte s'ouvre 12 s toutes les 90 s   (fait)
-     ├──► ✅ Reflux : le Pont n'est entier que de 15:00 à 19:00  (fait)
-     └──► ❔ ……………………………………                                (à découvrir)
-                         ▼
-                 🌱 LA GRAINE : cocon ouvert de 19:00 à 21:30
-```
+| ☀️ **La Veilleuse**, deux minutes avant la fin | ⌨️ Toutes les commandes se règlent (**F1**) |
+|---|---|
+| ![Veilleuse](docs/img/veilleuse.jpg) | ![Commandes](docs/img/commandes.jpg) |
 
 ## 🌌 L'univers en chiffres
 
@@ -110,30 +93,35 @@ Le journal se lit comme un graphe : chaque rumeur mène à des faits, et les fai
 | 🎨 Rendu | Babylon.js · **WebGPU**, avec repli automatique sur **WebGL2** (au démarrage et en cours de partie) |
 | 🌍 Échelle | **origine flottante** : physique en double précision, aucune gigue à 45 km du soleil |
 | 🪐 Orbites | Verlet à 60 Hz, gravités mixtes 1/r et 1/r² · ensuite, **rails calés sur le lore** (EVO-04) |
-| ⛰️ Relief | **une forme procédurale (SDF) par corps** : rendu, collisions et marche à partir de la même source (EVO-05) |
+| ⛰️ Relief | **une forme procédurale (SDF) par corps** : rendu, collisions et marche à partir de la même source ; elle change avec l'heure (givre, brume, pierres qui remontent) |
 | 📱 Performance | scaling adaptatif de 1,5 à 2 · PC modeste **60 i/s**, tablette **30 i/s** |
-| 🕹️ Entrées | clavier, souris, tactile, et **joystick Thrustmaster T.16000M** complet |
-| 🗣️ Voix | **tout le texte est lu** (Piper en local), **babil procédural** pour les Tisserands |
+| 🕹️ Entrées | clavier, souris, tactile, et **joystick Thrustmaster T.16000M** entièrement réglable, en trois niveaux : basique, simple, complet |
+| 🗣️ Voix | **babil procédural** pour les Tisserands ; lecture de tous les textes (Piper en local) en préparation |
 | 📴 Hors ligne | narration pré-générée, PWA : **aucun appel réseau en jeu** |
 
 ## 🚀 Lancer
 
 ```bash
 npm install
-npm run dev     # 🌌 réveil au Hamac, sur Osier
-npm run ci      # ✅ types, lint, univers, assets, 220 tests, build
-npm run banc    # 📈 banc de performance (après npm run build && npx vite preview)
+npm run dev       # 🌌 réveil au Hamac, sur Osier
+npm run ci        # ✅ types, lint, univers, assets, 1050 tests, build
+npm run banc      # 📈 banc de performance (après npm run build && npx vite preview)
+npm run captures  # 📸 refait les images de cette page (npm run dev dans un autre terminal)
 ```
 
 > Les modèles 3D sont en **Git LFS** : `git lfs install` une fois, avant de cloner.
 
+Le jeu commence au niveau **Basique** : peu de gestes. Les niveaux **Simple** puis **Complet**, au
+menu **F1**, ajoutent les autres.
+
 | 🎮 | Commande |
 |---|---|
-| 🖱️ | **clic** : capturer la souris et viser |
-| ⌨️ | **ZQSD** (ou WASD selon le clavier) : marcher / poussée · **Espace / Ctrl** : monter / descendre · **A / E** : roulis · **C** : vue de poursuite (en vaisseau) · **Maj** : courir / boost |
-| ✋ | **F** : interagir (s'asseoir aux commandes, lire, écouter, tisser) · **T** : lampe · **V** : assistance à l'atterrissage |
-| 🗺️ | **M** : carte et rendez-vous · **J** : journal · **G** : signalscope · **L** : enregistreur · **R** : Peigne |
-| ⚙️ | **Échap** : menu (qualité graphique, vitesse, accessibilité, remappage, joystick) · **F3** ou `?debug` : debug |
+| 🖱️ | **clic** : capturer la souris, puis interagir · **clic droit** : bracelet |
+| ⌨️ | **ZQSD** (ou WASD selon le clavier) : marcher / poussée · **Espace / Ctrl** : monter / descendre · **A / E** : roulis · **X** : stabiliser · **Maj** : courir / boost · **C** : vue de poursuite (en vaisseau) |
+| ✋ | **F** : interagir (parler, s'asseoir aux commandes, lire) · **T** : lampe · **B** : bracelet |
+| 🗺️ | **M** : carte et rendez-vous · **J** : carnet · **G** : cornet d'écoute · **L** : noter un repère · **R** : Peigne (voyager par fil) |
+| 🧭 | en vol : **H** : accrocher une cible · **N / P** ou molette : cible suivante / précédente · **Y** : la rejoindre · **U** : caler sa vitesse · **V** : atterrissage assisté |
+| ⚙️ | **Échap** : menu · **F1** : réglage du joystick, du clavier et de la souris · **K** : mode du joystick · **F3** ou `?debug` : debug |
 | 📈 | `?preset=bas\|moyen\|haut\|ultra` : qualité graphique · `?banc=claie\|temoin\|orbite` : banc de performance |
 | 🕹️ | Thrustmaster **T.16000M** reconnu tout seul ; manette standard et écran tactile aussi |
 
@@ -146,9 +134,19 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 | 🛸 | **M2** Rails orbitaux, vaisseau, cockpit, relief SDF, T.16000M | ✅ livré |
 | 👨‍🚀 | **M3** Scaphandre, marche sur relief, grottes | ✅ livré |
 | ⏳ | **M4** Boucle, supernova, journal | ✅ livré |
-| 📜 | **M5** Contenu narratif et voix | ✅ livré (voix Piper : outil en squelette) |
+| 📜 | **M5** Contenu narratif | ✅ livré (voix en préparation) |
 | 📱 | **M6** Mobile, audio adaptatif, PWA | ✅ livré |
-| 🏘️ | **EVO-06** Monde vivant (village de la Claie, PNJ, itinéraires) | 🔧 S0 outillage livré |
+| 🏘️ | **EVO-06** Monde vivant : la Claie, ses habitants, ses sentiers, ses objets | ✅ livré |
+| 🌅 | **EVO-07** Lisière et Escarbille : une aube que l'on suit à pied | ✅ livré |
+| 🎼 | **EVO-08** Diapason : la poussière dessine les passages | 🔧 jouable, le Cœur à habiller |
+| 🌬️ | **EVO-09** Soufflet : une marée de brume qui respire | 🔧 jouable, une porte à ouvrir |
+| ⏪ | **EVO-10** Reflux : des ruines qui remontent | 🔧 jouable, finitions |
+| 🔥 | **EVO-15** Cendre : une nuit à suivre en courant | 🔧 jouable, finitions |
+| 🧵 | **EVO-11 à 14** Ourlet, la Bourre, Carène et Dérive, la Graine | ⏳ à faire |
+| 🌌 | **EVO-15 et 16** L'Ombrelle, Frimas et les Confins | ⏳ à faire |
+
+**21 des 43 lieux du chemin critique** ont déjà leur vraie forme. Le détail est dans
+[`TACHES-RESTANTES.md`](docs/TACHES-RESTANTES.md).
 
 ## 📚 Documentation
 
@@ -164,7 +162,10 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 | [`VOIX.md`](docs/VOIX.md) | 🗣️ synthèse vocale |
 | [`VALEURS.md`](docs/VALEURS.md) | 🔢 toutes les constantes, synchronisées au code par un test |
 | [`EVOLUTIONS.md`](docs/EVOLUTIONS.md) · [`GUIDE-PATCHS.md`](docs/GUIDE-PATCHS.md) | 🔧 refontes et méthode de patch |
-| [`ETAT-DU-PROJET.md`](docs/ETAT-DU-PROJET.md) | 🧭 où en est le projet |
+| [`PLAN-EVO-07-MONDES.md`](docs/PLAN-EVO-07-MONDES.md) · [`mondes/`](docs/mondes) | 🪐 plan des autres mondes, une fiche par astre |
+| [`MONUMENTS.md`](docs/MONUMENTS.md) · [`MECANISMES.md`](docs/MECANISMES.md) · [`OBJETS.md`](docs/OBJETS.md) | 🏛️ monuments, mécanismes et objets |
+| [`AMBIANCES-SONORES.md`](docs/AMBIANCES-SONORES.md) · [`MUSIQUE-TABLES.md`](docs/MUSIQUE-TABLES.md) | 🎶 cahier des ambiances et tables musicales |
+| [`ETAT-DU-PROJET.md`](docs/ETAT-DU-PROJET.md) · [`TACHES-RESTANTES.md`](docs/TACHES-RESTANTES.md) | 🧭 où en est le projet, ce qu'il reste à faire |
 
 ---
 
