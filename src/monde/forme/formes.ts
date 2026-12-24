@@ -14,6 +14,7 @@ import { planClaie } from '../village/plan';
 import { Creusements } from './creusements';
 import { couloirs } from '../chemins/degagement';
 import { SolLisiere } from '../mondes/lisiere';
+import type { Aplat } from '../monuments';
 import { passagesANu, planEscarbille, planLisiere } from '../mondes/creux';
 import { ouvragesLisiere } from '../mondes/ouvragesLisiere';
 import type { Structures } from '../mondes/structures';
@@ -165,6 +166,8 @@ export class Ecorce implements Forme {
   private readonly bruit: Bruit;
   private readonly amp: number;
   private readonly spots: Spot[] = [];
+  /** Terrasses vraiment planes des monuments. */
+  private readonly aplats: Aplat[] = [];
   private readonly pal: RGB[];
   fluide?: Forme['fluide'];
   atmosphere?: Atmosphere;
@@ -224,6 +227,11 @@ export class Ecorce implements Forme {
   ajouter(sdf: (p: Vec3, t: number) => number, englobant: number): void {
     this.extraSdf = sdf;
     (this as { rayonEnglobant: number }).rayonEnglobant = Math.max(this.rayonEnglobant, englobant);
+  }
+
+  /** Taille une terrasse plane (avant tout maillage). */
+  aplanir(a: Aplat): void {
+    this.aplats.push(a);
   }
 
   /** Relief brut, sans les terrasses. */
@@ -305,8 +313,16 @@ export class Ecorce implements Forme {
 
   /** Relief modelé, sans le manteau de givre. */
   hauteurSeche(d: Vec3, t: number): number {
-    const h = this.hauteurAvantModelage(d, t);
-    return this.modeleur ? this.modeleur(d, h) : h;
+    let h = this.hauteurAvantModelage(d, t);
+    if (this.modeleur) h = this.modeleur(d, h);
+    for (const a of this.aplats) {
+      const c = dot(d, a.dir);
+      if (c < 0.8) continue;
+      const ang = Math.acos(Math.min(1, c));
+      if (ang < a.dehors)
+        h += (a.r / c - this.rayon - h) * lisse((a.dehors - ang) / (a.dehors - a.dedans));
+    }
+    return h;
   }
 
   /** Pose le manteau de givre, et prépare le sol sec pour ce qui y est posé. */
@@ -339,10 +355,24 @@ export class Ecorce implements Forme {
     const d = r > 1e-6 ? scale(p, 1 / r) : v3(0, 1, 0);
     const h = this.hauteurSansCreusements(d, t);
     let s = r - (this.rayon + h);
-    s *= this.facettes ? this.pente(d, t, h, s) : this.facteur;
+    s *= this.facettes ? this.pente(d, t, h, s) : this.facteur * this.raccord(d);
     if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
     if (this.croute) s = this.fondre(this.croute.creuser(s, r, d), d, t);
     return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
+  }
+
+  /** Raccord d'une terrasse au relief : plus raide, le champ y est divisé d'autant. */
+  private raccord(d: Vec3): number {
+    for (const a of this.aplats) {
+      const c = dot(d, a.dir);
+      if (c < 0.8) continue;
+      const ang = Math.acos(Math.min(1, c));
+      const bord = Math.min(ang - a.dedans, a.dehors - ang) / (a.dehors - a.dedans);
+      if (bord <= 0) continue;
+      const voulu = Math.min(1, 1 / Math.hypot(1, a.raide) / this.facteur);
+      return 1 - (1 - voulu) * lisse(bord / 0.12);
+    }
+    return 1;
   }
 
   haut(p: Vec3): Vec3 {

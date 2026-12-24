@@ -675,6 +675,21 @@ export const MECANISMES = {
   solide: 0.75,
 } as const;
 
+// [monuments] — constructions géantes à commandes (src/monde/monuments.ts).
+export const MONUMENTS = {
+  /** Du lieu au bord du monument (m), au plus près et au plus loin ; vide jusqu'aux autres lieux. */
+  recul_m: 30,
+  loin_m: 95,
+  voisin_m: 24,
+  /** Allonge pour saisir une commande, depuis l'œil (m). */
+  main_m: 2.6,
+  /** Distances de vue et d'animation (m). */
+  vue_m: 1500,
+  anime_m: 500,
+  /** Part du poids gardée dans le sas, manivelles à fond. */
+  poidsMin: 0.06,
+} as const;
+
 // [ecole] — apprentissage hors boucle (src/jeu/ecole.ts).
 export const ECOLE = {
   /** Le jour d'école : à `fin_s`, le ciel revient à `debut_s`, bien avant la supernova. */
