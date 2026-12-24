@@ -364,10 +364,9 @@ export class Entrees {
 
     // Si le chapeau arrive en boutons (12 à 15), ces quatre-là sont à lui.
     const n = Math.min(pad.buttons.length, fmt === 'boutons' ? 12 : p.boutons.length);
-    const maj = p.boutons.some((b, i) => b === 'maj' && i < n && appui(i));
     for (let i = 0; i < n; i++) {
-      const b = (maj && p.maj[i]) || p.boutons[i];
-      if (!b || b === 'maj') continue;
+      const b = p.boutons[i];
+      if (!b) continue;
       if (appui(i)) this.actionsManette.add(b);
       if (vient(i)) this.appuisFrame.add(b);
     }

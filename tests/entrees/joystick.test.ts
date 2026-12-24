@@ -18,6 +18,7 @@ import {
 } from '../../src/entrees/joystick';
 import { Legendes } from '../../src/ui/touches';
 import { copierProfil } from '../../src/ui/menuJoystick';
+import { contours, dessinerMiniature, etiquettes, milieu } from '../../src/ui/miniatureJoystick';
 
 /** Le vrai T.16000M sous Chrome : dix axes (chapeau sur le dernier, repos hors plage), 16 boutons. */
 function manche(): {
@@ -50,26 +51,25 @@ function manche(): {
 }
 
 describe('joystick : profils', () => {
-  it('les 16 boutons, seuls et avec Maj, font ce que dit le profil, dans les quatre modes', () => {
+  it('les 16 boutons font ce que dit le profil, dans les quatre modes', () => {
     for (const mode of MODES_MANCHE) {
       const { e, presser } = manche();
       e.situation = mode;
-      const p = e.profilManche;
-      const iMaj = p.boutons.indexOf('maj') + 1;
-      for (let i = 1; i <= NB_BOUTONS; i++) {
-        const seul = p.boutons[i - 1]!;
-        if (seul && seul !== 'maj') {
-          presser(i);
-          expect(e.vient(seul) && e.enfoncee(seul), `${mode} B${i} → ${seul}`).toBe(true);
-        }
-        const avec = p.maj[i - 1]!;
-        if (avec) {
-          presser(iMaj, i);
-          expect(e.vient(avec as never), `${mode} Maj+B${i} → ${avec}`).toBe(true);
-          if (seul && seul !== avec) expect(e.vient(seul as never)).toBe(false);
-        }
-      }
+      e.profilManche.boutons.forEach((b, i) => {
+        if (!b) return;
+        presser(i + 1);
+        expect(e.vient(b) && e.enfoncee(b), `${mode} B${i + 1} → ${b}`).toBe(true);
+      });
     }
+  });
+
+  it('les réglages d’avant, avec leur couche Maj, se relisent sans elle', () => {
+    const r = relireJoystick(
+      { profils: { vide: { boutons: ['lampe', 'frein', 'verrou', 'maj'], maj: ['carte'] } } },
+      (a) => a in LIAISONS_DEFAUT,
+    );
+    expect(r.profils.vide.boutons.slice(0, 4)).toEqual(['lampe', 'frein', 'verrou', 'rejoindre']);
+    expect(r.profils.vide).not.toHaveProperty('maj');
   });
 
   it('tout bouton se change, dans un seul mode, et survit à la sauvegarde', () => {
@@ -149,10 +149,9 @@ describe('joystick : profils', () => {
     expect(r.impose).toBeNull();
   });
 
-  it('chaque mode garde Maj, le menu et la touche séquentielle', () => {
+  it('chaque mode garde le menu et la touche séquentielle', () => {
     for (const p of Object.values(profilsDefaut()))
-      for (const a of ['maj', 'menu', 'modeManche'] as const)
-        expect(boutonsPour(p, a)).toHaveLength(1);
+      for (const a of ['menu', 'modeManche'] as const) expect(boutonsPour(p, a)).toHaveLength(1);
     const p = profilsDefaut().pied;
     const c = copierProfil(p);
     c.axes[0]!.inverse = true;
@@ -192,7 +191,7 @@ describe('joystick : modes', () => {
     e.situation = 'pesanteur';
     const l = new Legendes(e, 'fr');
     expect(l.touches('interagir')).toEqual(['B2']);
-    expect(l.touches('frein')).toEqual(['B8']);
+    expect(l.touches('frein')).toEqual(['B4']);
     expect(l.touches('monter')).toEqual(['Chapeau ↕']);
     expect(l.touches('piloter')).toEqual(['Manche ↕', 'Torsion']);
     const avant = l.signature;
@@ -202,5 +201,33 @@ describe('joystick : modes', () => {
     expect(l.touches('lampe')).toEqual(['B2']);
     e.situation = 'pied';
     expect(l.touches('deplacer')).toEqual(['Manche']);
+  });
+});
+
+describe('joystick : miniature', () => {
+  const nom = (b: string): string => `<${b}>`;
+  it('seize boutons distincts, sans chevauchement de numéros, dans les deux positions du socle', () => {
+    for (const echange of [false, true]) {
+      const c = contours(echange).map(milieu);
+      expect(c).toHaveLength(NB_BOUTONS);
+      for (let i = 0; i < c.length; i++)
+        for (let j = 0; j < i; j++)
+          expect(Math.hypot(c[i]![0] - c[j]![0], c[i]![1] - c[j]![1])).toBeGreaterThan(15);
+      expect(new Set(etiquettes(echange).map((e) => e.bouton)).size).toBe(NB_BOUTONS);
+      // Manuel : 5 est à gauche, 11 à droite ; l'interrupteur du socle les échange.
+      expect(c[4]![0] < 380).toBe(!echange);
+      expect(c[10]![0] < 380).toBe(echange);
+    }
+  });
+  it('dit l’action de chaque bouton et marque seulement ce qui a changé', () => {
+    const d = profilsDefaut().vide;
+    const p = copierProfil(d);
+    const dessin = (): string => dessinerMiniature(p, d, { baseEchangee: false }, nom);
+    expect(dessin()).not.toContain('change"');
+    p.boutons[6] = 'lampe';
+    // Le bouton et son étiquette.
+    expect(dessin().match(/ change" data-mini="6"/g)).toHaveLength(2);
+    expect(dessin().match(/ change"/g)).toHaveLength(2);
+    expect(dessin()).toContain('<tspan class="n">7</tspan> <lampe>');
   });
 });

@@ -76,8 +76,8 @@ On peut se lever pendant que le pilote tient la route ; sortir du vaisseau le co
 | Geste | Clavier | Manette | T.16000M, sous gravité | T.16000M, dans le vide |
 |---|---|---|---|---|
 | Accrocher, lâcher | H | A | B11 | B3 |
-| Rejoindre, arrêter | Y | LB + RB + A | B12 | B5 |
-| Caler la vitesse | U | LB + RB + B | B13 | B6 |
+| Rejoindre, arrêter | Y | LB + RB + A | B12 | B4 |
+| Caler la vitesse | U | LB + RB + B | B13 | B5 |
 | Cible précédente, suivante | P, N | LB + RB + ← → | B14, B15 | B7, B8 |
 
 Au joystick, tout se change dans le menu (`docs/JOYSTICK.md`).
