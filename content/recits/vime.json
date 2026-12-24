@@ -17,6 +17,408 @@
           "fragment": "Mes doigts gèlent, j’écris court. Cité givrée : dehors de la huitième à la treizième minute, pas une de plus. L’étoile, elle, s’arrête à la vingt-deuxième. J’ai la date, j’ai le matin. J’ai vérifié avec un autre crayon, comme si ça changeait quelque chose."
         }
       ]
+    },
+    {
+      "id": "li2",
+      "voix": "tisserand",
+      "description": "Des tours de fil sortent de la glace, dégoulinantes. L’eau court dans les rues et emporte des plaques de givre grandes comme des portes. Contre un mur, une étagère de fil tendu. Une tablette y pend, à portée de main.",
+      "titre": "La tablette du carrefour",
+      "fragment": "À qui arrive en ville et s’y perd : c’est normal. Prends la rue que tu veux, elles se rejoignent toutes en bas, devant la même salle. Tu ne peux pas te tromper de porte. Ton ombre l’aura passée avant toi, et l’aiguille du milieu fait pareil : d’abord son ombre, ensuite la pierre.",
+      "porte": [
+        "K-li2"
+      ],
+      "variantes": [
+        {
+          "description": "Neuf tours, et pas un angle. La glace fond si vite que ça claque de tous les côtés. Je tourne trois fois dans des rues différentes, et trois fois je repasse devant la même étagère, avec sa tablette de fil gris.",
+          "fragment": "Tu cherches la salle ? Alors marche. On a tracé les rues en étoile pour qu’aucune ne mène ailleurs. Les visiteurs s’arrêtent souvent sur le seuil : au sol, une ombre s’allonge, et rien encore pour la faire. Attends un peu. L’objet vient après."
+        }
+      ]
+    },
+    {
+      "id": "li3",
+      "voix": "vime",
+      "description": "La salle est ronde, le toit percé. Une ombre fine barre le sol, bien nette. Je cherche l’aiguille qui la porte. Elle n’est pas encore debout. Au mur pendent des nœuds, et une page tenue par une boulette de résine.",
+      "titre": "La page collée au mur",
+      "fragment": "L’ombre d’abord, l’aiguille ensuite. Ici la suite arrive avant le début. J’ai donc repris les nœuds du mur par la fin, et le charabia est devenu une phrase. Certains fils se lisent dans ce sens-là. Celui-ci dit : nous avons noué une Graine. Elle prend un système entier, étoile et mondes, et le refait depuis le début, encore et encore, jusqu’à le savoir par cœur.",
+      "porte": [
+        "F-REFLUX-SENS",
+        "F-GRAINE-NATURE"
+      ],
+      "variantes": [
+        {
+          "description": "Mon ombre traverse la pièce et s’assied contre le mur. J’ai encore un pied dehors. Une feuille est épinglée là, couverte d’une petite écriture penchée, avec des flèches qui vont toutes de droite à gauche.",
+          "fragment": "Deux heures perdues à peigner ce fil dans le bon sens. C’était le mauvais. Dans cette salle, l’effet passe devant la cause, et certains nœuds suivent : on commence par le dernier. Lu ainsi, il parle d’une Graine, nouée par les Tisserands. Pour apprendre un système, elle le rejoue. Tout entier. Comme on répète un air qu’on ne tient pas encore."
+        }
+      ]
+    },
+    {
+      "id": "li4",
+      "voix": "carnet",
+      "description": "Le sol est noir, luisant, et colle aux semelles. Des vagues de verre se sont figées en pleine course. Au milieu, des fils ont coulé puis durci. Ils dessinent de grosses boucles, larges comme des barques.",
+      "titre": "Les fils fondus",
+      "fragment": "Vus d’en haut, les fils fondus font deux nœuds, un grand et un petit. Ça ressemble à un mot écrit pour être lu de loin. Une main vannière a mis la traduction dessous, à la craie, avec un trait sous chaque nœud. Sous le grand : trop. Sous le petit : tôt. Le jour a brûlé tout ce qui venait ensuite.",
+      "porte": [
+        "K-li4"
+      ],
+      "variantes": [
+        {
+          "description": "Mon reflet marche sous moi dans le verre noir. Il fait une chaleur de four, et la toile de mes manches sent le roussi. Plus loin, des fils épais ont fondu sur place sans perdre leur dessin.",
+          "fragment": "Je recopie le dessin des fils : une boucle énorme, puis une toute petite, serrée. À côté, de la craie presque effacée, une écriture penchée de chez nous. « Lu au peigne : trop tôt. Trop tôt pour quoi ? » La question est restée là. Autour, il n’y a que du verre, et aucun autre nœud entier."
+        }
+      ]
+    },
+    {
+      "id": "li5",
+      "voix": "vime",
+      "description": "L’air est doux, enfin. D’un côté le verre craque, de l’autre le givre goutte. L’argile rose garde mes empreintes. Un piquet d’osier se dresse au milieu, gravé au couteau, et d’autres le suivent en ligne vers le froid.",
+      "titre": "Le piquet gravé",
+      "fragment": "Un piquet par minute, planté au bord du tiède. J’ai mesuré l’écart au rapporteur : un degré de la planète, à peu près, à chaque fois. Toujours du même côté, vers la glace. Ne t’installe pas. L’endroit où tu respires s’en va, et il va vers le froid. Suis les piquets.",
+      "porte": [
+        "F-LISIERE-BANDE"
+      ],
+      "variantes": [
+        {
+          "description": "Une étroite bague de boue tiède, entre la fournaise et la neige. Des ruisseaux y naissent sous mes yeux. Le vent sent l’argile mouillée. Je m’appuie sur un piquet taillé en pointe, couvert de petites encoches régulières.",
+          "fragment": "Pour qui lira. Le bon air n’est pas un lieu, c’est une bande, et elle marche. Une encoche par minute, un degré par encoche, environ. Elle grignote la face gelée et abandonne derrière elle ce qui va brûler. J’ai posé mon sac au mauvais endroit, il y a perdu une sangle. Neuve."
+        }
+      ]
+    },
+    {
+      "id": "li6",
+      "voix": "vime",
+      "description": "Le toit de l’abri a cédé sous la neige. Je me glisse à plat ventre. Il reste une lampe sèche, un bonnet raide de gel, et une longue corde à nœuds clouée au poteau, avec des étiquettes de toile.",
+      "titre": "La corde à calcul",
+      "fragment": "Premier nœud : ce que Lisière devrait mettre à basculer, si on la laissait tranquille. Des milliers d’années. Dernier nœud, tout contre : ce qu’elle met. J’ai refait le compte, puis j’ai refait la corde. Une planète ne penche pas à cette allure sans qu’on la pousse. Quelqu’un l’a réglée. J’aimerais bien voir la main. Demain, les harpes.",
+      "porte": [
+        "K-li6"
+      ],
+      "variantes": [
+        {
+          "description": "Ce camp-ci n’a pas été plié. Une chaussette pend encore à la ficelle, dure comme du bois. Le vent siffle par un trou de la toile. Autour du poteau, une corde fait onze tours, nouée et renouée.",
+          "fragment": "J’ai noué la course de l’ombre, jour après jour, bout à bout. Il devrait falloir toute la corde du village pour voir l’axe de Lisière bouger d’un doigt. Il en faut une brassée. Trop vite. Le hasard ne travaille pas si vite, ni si droit. Cette planète a été montée comme une pendule. Je dors mal ici."
+        }
+      ]
+    },
+    {
+      "id": "li7",
+      "voix": "tisserand",
+      "description": "Cinq harpes plus hautes que les saules de chez moi. Le bord du jour les touche, et les cordes gémissent l’une après l’autre. Le son me passe dans les dents. Au pied de la plus grande, un registre de fil plat.",
+      "titre": "Le registre des harpes",
+      "fragment": "Moi, Lisse, je relève les cordes. Elles sont tendues sur la chaleur de la Veilleuse. Quand il lui restait beaucoup à vivre, elles donnaient une note si basse qu’on la prenait pour le vent. Elles montent à mesure que ce reste diminue. Le jour où la note sera trop haute pour ta gorge, ne commence pas un long ouvrage.",
+      "porte": [
+        "K-li7"
+      ],
+      "variantes": [
+        {
+          "description": "Le givre saute sur les pierres à chaque note. Une corde aussi grosse que mon bras vibre sans que rien la touche. Quand je pose la main dessus, elle se tait, puis reprend plus haut. Un registre est noué au socle.",
+          "fragment": "Relevé des harpes, tenu par Lisse. On me demande à quoi elles servent, puisqu’on ne danse pas dessus. À savoir combien il reste. Corde grave : l’étoile a du temps devant elle. Corde aiguë : elle en a peu. J’ai noté la hauteur ce matin. J’ai noté aussi celle d’hier. Je préférais celle d’hier."
+        }
+      ]
+    },
+    {
+      "id": "li8",
+      "voix": "vime",
+      "description": "La caverne est sèche et sent la résine. Une niche a été creusée au couteau, juste à la taille d’un rouleau. La toile cirée craque quand je la déplie. Des colonnes de comptes, tracées au crayon, de plus en plus petites.",
+      "titre": "Le rouleau de toile cirée",
+      "fragment": "Méthode, pour qui voudra me corriger. J’ai relevé la note des harpes quarante jours de suite. J’ai tracé la courbe, j’ai prolongé le trait. Il coupe le bord un matin précis, à la vingt-deuxième minute. Là, l’étoile éclate. Je n’ai rien vu, rien rêvé, rien vécu d’avance. J’ai un crayon et des engelures. Corrige-moi, si tu peux.",
+      "porte": [
+        "F-VIME-CARNET"
+      ],
+      "variantes": [
+        {
+          "description": "Dix ans que personne n’est entré. Mes pas sont les seuls dans la poussière, avec une autre file, plus vieille, qui va jusqu’au fond et en revient. Dans une niche, un carnet roulé serré, ficelé d’un nœud de chez nous.",
+          "fragment": "Ce que chantent les tours, je l’ai mis en chiffres. Quarante relevés, une division, deux ratures. La Veilleuse explosera à la vingt-deuxième minute d’un matin que je peux nommer. Pas à peu près. À la minute. Il n’y a pas de magie là-dedans, je n’y étais pas, je n’en reviens pas. C’est de l’arithmétique. J’ai cherché la faute longtemps."
+        }
+      ]
+    },
+    {
+      "id": "li9",
+      "voix": "tisserand",
+      "description": "La coupole a un pied dans la lumière et l’autre dans la nuit. Elle repose sur un rail rond, usé par les passages. Par la fente, je vois la frontière d’ombre glisser sur la plaine, de borne en borne.",
+      "titre": "Le rail gradué",
+      "fragment": "Consigne du quart. N’apporte pas de sablier, on te rirait au nez. Ouvre la fente et regarde la plaine. Le bord de la nuit passe sur les bornes, l’une après l’autre, sans jamais traîner. Une borne, une heure de notre journée. Le cadran, tu marches dessus depuis ce matin.",
+      "porte": [
+        "K-li9"
+      ],
+      "variantes": [
+        {
+          "description": "Un côté de la porte est givré, l’autre me brûle les doigts. Dedans, il fait bon et ça sent la pierre chaude. Des encoches courent sur tout le tour du rail, avec un signe noué devant chacune.",
+          "fragment": "On nous a demandé une horloge pour la ville. Nous avons répondu qu’elle était déjà posée. Il suffisait de graver les heures par terre. La planète fait le cadran, et la limite entre jour et nuit fait l’aiguille. Si tu la vois sur la troisième borne, tu es en retard au travail."
+        }
+      ]
+    },
+    {
+      "id": "li10",
+      "voix": "vime",
+      "description": "La fissure me souffle au visage un air de cave chauffée. Le verre a fondu sur les bords, tout lisse. En bas, un boyau s’enfonce vers la nuit. Un feuillet roussi est coincé sous une pierre plate.",
+      "titre": "Une page roussie",
+      "fragment": "De l’air chaud qui sent la glace fondue. Donc, ça communique. Je suis descendue du côté brûlé, j’ai marché neuf cents pas dans le noir, une main au mur. Au bout, un escalier, et j’étais sous la Cité. Au-dessus, la glace était fermée partout. Par ici, on n’attend pas que le jour l’ouvre.",
+      "porte": [
+        "F-LISIERE-RACCOURCI"
+      ],
+      "variantes": [
+        {
+          "description": "Un souffle régulier monte de la crevasse et fait claquer ma toile. Je me penche. Les parois rougeoient encore un peu, puis tout devient noir. À l’entrée, un feuillet noirci pend au bout d’une ficelle.",
+          "fragment": "J’ai raté l’heure de la Cité, là-haut. La glace avait tout repris. J’ai donc boudé, puis j’ai suivi le courant d’air. Le boyau part de la face brûlée et passe sous le gel. Il débouche dans les caves de la ville. À toute heure, donc. J’aurais pu le trouver avant de perdre deux orteils."
+        }
+      ]
+    },
+    {
+      "id": "li11",
+      "voix": "tisserand",
+      "description": "Sous la ville, encore une ville. Les étages s’enfoncent dans la glace bleue, et mes pas résonnent en retard. Un fil descend le long de la rampe. Il a été dénoué puis renoué si souvent qu’il peluche.",
+      "titre": "Le fil de l’escalier",
+      "fragment": "Trame, à qui passera derrière moi. Au conseil, on a parlé du témoin toute la soirée. Sa place, son heure, ce qu’il verra. On en parlait comme d’une poutre à poser. J’ai levé la main. J’ai demandé qui irait lui poser la question. Et s’il secoue la tête, on fait quoi ? On est passé au point suivant.",
+      "porte": [
+        "K-li11"
+      ],
+      "variantes": [
+        {
+          "description": "Il fait noir et bleu, ici. Des salles vides, des bancs, un gobelet de fil pris dans la glace. Dans l’escalier, un seul nœud pend à la hauteur des yeux. Difficile de passer sans le frôler.",
+          "fragment": "J’ai noué ceci là où tout le monde se cogne. Ils veulent un témoin. Bien. Moi, Trame, j’imagine quelqu’un qui a une soupe sur le feu, un ami à voir. On lui tend la charge. Quelqu’un a-t-il prévu qu’il puisse la rendre ? Je cherche ce passage dans les plans. Je ne le trouve pas."
+        }
+      ]
+    },
+    {
+      "id": "li12",
+      "voix": "tisserand",
+      "description": "Des silhouettes de fil, hautes et minces, debout dans une plaque de verre clair. La lumière rouge les traverse. Certaines se tiennent par la main. Un registre est posé à leurs pieds, face au jour.",
+      "titre": "Le registre de ceux du verre",
+      "fragment": "Lisse, qui note sans juger. Une place était gardée pour chacun d’eux dans la Graine. Ils ont remercié et l’ont laissée vide. Ils finiront ici, sur Lisière, avec le soir devant eux. La première voix contre la Graine, ce fut Trame. C’était non au premier conseil, et non au deuxième. Pour la suite, je laisse une ligne blanche.",
+      "porte": [
+        "K-li12",
+        "F-TRAME-REFUS"
+      ],
+      "variantes": [
+        {
+          "description": "Je compte les silhouettes, je me trompe, je recommence. Elles ne tiennent aucun fil, et c’est étrange, parce que partout ailleurs elles en tiennent un. Le verre est tiède sous ma paume. Un registre pend à la corniche.",
+          "fragment": "Noms de ceux qui n’entreront pas dans la Graine. Ils ont choisi le verre de Lisière, et ils ont choisi l’endroit : on y voit bien le couchant. Je leur ai demandé d’où leur venait l’idée. Ils m’ont montré Trame. Dès le début, Trame avait dit non, debout, devant tout le monde. Moi, Lisse, je l’ai noté ce jour-là."
+        }
+      ]
+    },
+    {
+      "id": "li13",
+      "voix": "vime",
+      "description": "Une balise de chez nous, en cuivre et en osier, plantée de travers. La lampe est morte, la pile a coulé. Dans le compartiment, à la place des pièces de rechange, un carnet mince.",
+      "titre": "Le carnet de la borne",
+      "fragment": "Dernière borne. La pile ne passera pas la nuit, moi si. J’ai fini les comptes, il ne me reste rien à mesurer ici. Alors je pars pour Cendre. C’est la plus proche du feu. Des mois que je calcule cette étoile, et je ne l’ai jamais regardée en face. Dites à Rotin que sa carte était juste. Presque.",
+      "porte": [
+        "F-VIME-DESTIN"
+      ],
+      "variantes": [
+        {
+          "description": "La neige a enterré la borne jusqu’au col. Je dégage la petite porte avec les doigts. Dedans, un crayon réduit à un bout de bois, et un carnet dont il ne reste qu’une page écrite.",
+          "fragment": "Je suis fatiguée du froid. Prochaine étape, Cendre, tout contre la Veilleuse. Ce n’est pas utile. Je veux la voir de près, c’est tout. Si quelqu’un relève cette borne : la Mésange a de quoi faire l’aller. Pour le reste, je verrai là-bas. Changez la pile."
+        }
+      ]
+    },
+    {
+      "id": "es1",
+      "voix": "vime",
+      "description": "Le sol se bombe sous mes bottes, puis retombe. Ça sent le soufre et la pierre chaude. La bouche siffle, crache une colonne de gaz, et se tait. Très haut, quelque chose brille et ne bouge pas.",
+      "titre": "Le carnet sous la pierre",
+      "fragment": "Bouche numéro un. J’ai compté douze éruptions, assise à bonne distance. Entre deux, trois minutes. Toujours trois. Cette lune est plus ponctuelle que Jonc. Le sol gonfle juste avant : c’est le moment de se décider. Mon chapeau est parti à la quatrième. Il montait encore quand je l’ai perdu de vue.",
+      "porte": [
+        "F-ESCARBILLE-RYTHME"
+      ],
+      "variantes": [
+        {
+          "description": "Un grondement, un silence, puis la lune entière se racle la gorge. Des gravillons retombent en pluie autour de moi. Au bord de la bouche, une pierre plate tient un carnet fermé, avec une ficelle brûlée.",
+          "fragment": "Relevé d’Escarbille. Souffle au lever. Souffle à la troisième minute, à la sixième, à la neuvième. J’ai arrêté de noter, on a compris. Entre deux, on peut s’approcher et même s’asseoir au bord. Prévoir de ne plus y être quand ça repart. Ou d’y être exprès. Je n’ai pas encore choisi."
+        }
+      ]
+    },
+    {
+      "id": "es2",
+      "voix": "tisserand",
+      "description": "L’Aiguille vibre à peine, amarrée au-dessus du vide. Dedans, tout est étroit et clair. Par une fente, je vois Ourlet et son anneau, et une lune percée qui en fait le tour. Une étagère de fil, pleine de consignes.",
+      "titre": "Le casier des consignes",
+      "fragment": "Pour les livraisons vers Maille. Ne frappe pas au sas en plein jour, il ne t’entendra pas. Il craint la Veilleuse et reste fermé tant qu’elle l’éclaire. Attends qu’Ourlet passe entre les deux. Quand son ombre couvre Maille, le sas s’ouvre. Prévois un casse-croûte, et ne traîne pas sur le seuil.",
+      "porte": [
+        "F-MAILLE-OMBRE"
+      ],
+      "variantes": [
+        {
+          "description": "Je reprends mon souffle contre une cloison qui sonne creux. Des casiers montent jusqu’à la pointe, presque tous vides. La fenêtre donne sur Ourlet, tout là-bas, avec sa petite lune trouée de trous réguliers.",
+          "fragment": "Réclamation reçue ce matin. Une équipe a tourné longtemps devant le sas de Maille, en pleine lumière, et elle est rentrée avec sa cargaison. Rappel à tous, donc. Ce sas n’obéit qu’à l’ombre d’Ourlet. Maille éclairée, porte close. Maille dans le noir, porte ouverte. Inutile de cogner."
+        }
+      ]
+    },
+    {
+      "id": "es3",
+      "voix": "carnet",
+      "description": "Six bouches se suivent, bien rondes, au cordeau. Le basalte a été taillé tout autour en marches à six pans. Des rainures descendent vers chaque trou, polies par le passage de quelque chose de lourd.",
+      "titre": "Mes relevés de visée",
+      "fragment": "Je m’allonge et je vise le long des six bouches, un œil fermé. La ligne quitte la lune, traverse le ciel et tombe droit sur Maille. Je bouge un peu, je revise : Maille encore. Dans les rainures, il reste des cales de fil, à la taille d’une caisse. On poussait la caisse sur le trou, on attendait que la lune souffle. Bon voyage.",
+      "porte": [
+        "K-es3"
+      ],
+      "variantes": [
+        {
+          "description": "Le vent n’existe pas ici, et pourtant six trous me sifflent l’un après l’autre. Leur alignement est trop beau. Une caisse éventrée gît près du dernier, vide, en fil tressé très serré.",
+          "fragment": "Sur la caisse, une étiquette nouée en forme de lune percée de trous. J’en connais une seule comme ça : Maille, du côté d’Ourlet. Je tends une ficelle d’une bouche à l’autre, et la ficelle montre Maille. Ils chargeaient les trous comme on charge une sarbacane. L’éruption faisait le reste, sans une goutte de carburant."
+        }
+      ]
+    },
+    {
+      "id": "es4",
+      "voix": "tisserand",
+      "description": "Une vague de lave se dresse plus haut que moi, noire, avec son écume. Des gouttes pendent dans le vide, sans tomber. J’en touche une du doigt. Elle ne bouge pas, et elle me brûle le gant.",
+      "titre": "La gravure au bord de la vague",
+      "fragment": "Tu crois qu’elle a refroidi. Approche la main. Elle est aussi chaude que ce jour-là, elle n’a pas eu le temps de perdre un degré. Ce jour-là, nous avons serré le dernier tour de la Graine. Le nœud a tiré sur tout, jusqu’ici. La vague tombait. Elle n’a pas fini.",
+      "porte": [
+        "K-es4"
+      ],
+      "variantes": [
+        {
+          "description": "Rien ne coule, rien ne craque. La coulée s’arrête au milieu d’une éclaboussure, et chaque goutte garde sa place en l’air. Ma lampe y accroche des reflets rouges, tout au fond. Des signes sont gravés dans la roche voisine.",
+          "fragment": "Ici travaillait une équipe de sept. Nous regardions la coulée descendre. Au loin, les autres ont noué la Graine, et la coulée s’est arrêtée avec son bruit. Nous avons attendu qu’elle reparte. Nous avons mangé, dormi, attendu encore. Pour elle, c’est toujours le même instant. Ne passe pas dessous, on ne sait jamais."
+        }
+      ]
+    },
+    {
+      "id": "es5",
+      "voix": "tisserand",
+      "description": "Il n’y a plus rien au-dessus de moi. Sous mes pieds, l’Aiguille, puis la lune, puis Lisière coupée en deux. Des traits de lumière traversent tout le noir, d’un monde à l’autre. Un nœud ferme la pointe.",
+      "titre": "Le nœud de la pointe",
+      "fragment": "Ourdisse, pour les apprentis qui ont le vertige. Tiens-toi au nœud et choisis un fil dans le ciel, celui que tu veux. Suis-le du doigt. Prends-en un autre, à l’opposé. Tu arrives au même point noir, près de l’étoile. J’ai fait l’essai avec tous. C’est la Graine qui les tient, et c’est de l’ouvrage bien tendu.",
+      "porte": [
+        "K-es5"
+      ],
+      "variantes": [
+        {
+          "description": "Je m’accroche des deux mains. D’ici, les mondes ressemblent à des perles, et les fils pâles entre eux à un ouvrage laissé sur le métier. Le dernier nœud de l’Aiguille me rentre dans la paume.",
+          "fragment": "Tu es au meilleur endroit pour vérifier mon travail. Fil d’Osier, fil de Reflux, fil d’Ourlet : regarde où ils finissent. Pas l’un chez l’autre, non, plus loin. Ils plongent ensemble vers la Graine, cette petite tache noire que l’étoile cache presque. Moi, Ourdisse, j’ai arrimé chaque bout. Si l’un d’eux fait un détour, préviens-moi."
+        }
+      ]
+    },
+    {
+      "id": "es6",
+      "voix": "carnet",
+      "description": "Le grondement passe au-dessus de la grotte sans y entrer. Le plafond est noirci par une petite flambée. Une paire de moufles vannières sèche sur une saillie, raide de poussière. Le mur du fond est couvert de charbon.",
+      "titre": "Le mur au charbon",
+      "fragment": "Dans les moufles, un nom cousu au fil rouge : Vime. Au mur, on a dessiné un bonhomme debout sur une bouche, puis le même en l’air, bras tendus, puis une longue flèche au-dessus de lui, avec une fenêtre. Des semelles à chevrons partent du foyer. Elles vont droit à la bouche la plus proche de l’Aiguille. Aucune n’en revient.",
+      "porte": [
+        "K-es6"
+      ],
+      "variantes": [
+        {
+          "description": "Un bon abri : sec, tourné du bon côté, avec un coin pour les pieds. Il y a des miettes de galette sur une pierre. On a dormi là, et on a tué le temps en dessinant, à la mode de chez nous.",
+          "fragment": "Le dessin est signé d’un V et d’un petit oiseau. C’est la marque de Vime, elle est aussi sur les vieux casiers de la Hune. Elle a tracé la grotte, la bouche, et loin au-dessus une flèche entourée deux fois. Dans la poussière, ses pas font pareil : la couche, le seuil, puis tout droit sous l’Aiguille."
+        }
+      ]
+    },
+    {
+      "id": "ce1",
+      "voix": "carnet",
+      "description": "L’étoile prend un tiers du ciel. Le sol gris fume, et des écailles d’ardoise se décollent en claquant. Je garde mon ombre devant moi. Ici, il n’y a pas de mer, seulement une plage qui part par feuilles.",
+      "titre": "Mes mesures au rivage",
+      "fragment": "Je mesure l’étoile avec mon pouce, bras tendu. Je compte, je recommence : il faut chaque fois plus de pouces. Elle gonfle, et Cendre descend vers elle. Je reporte les points sur la page et je tire un trait. Les deux bords se touchent à la quinzième minute. À ce moment-là, il n’y aura plus de rivage, ni de Cendre. Je serai loin avant.",
+      "porte": [
+        "F-CENDRE-AVALEE"
+      ],
+      "variantes": [
+        {
+          "description": "Mes bottes laissent des trous où la braise respire. Le gris s’envole vers la Veilleuse, toujours vers elle, en longues traînées. J’attache mon carnet à ma ceinture, parce que les pages voudraient suivre.",
+          "fragment": "Note à moi-même, en gros. Ne pas traîner ici. La cendre tombe vers l’étoile, et le sol prend le même chemin. J’ai suivi l’horizon d’encoche en encoche : autour de la quinzième minute, la Veilleuse aura avalé cette petite planète, avec tout ce qui sera posé dessus. Repartir avant. Garder de la marge pour retrouver la Nasse."
+        }
+      ]
+    },
+    {
+      "id": "ce2",
+      "voix": "carnet",
+      "description": "Une coque d’osier noircie, couchée sur le flanc, à demi prise dans l’ardoise. Sur le nez, une mésange peinte, bleue et jaune, qui cloque. La toile cirée a fondu en larmes le long des membrures.",
+      "titre": "La coque peinte",
+      "fragment": "Sous l’oiseau, une rangée de petits dessins. À chaque monde, deux traits : une flèche qui descend, une flèche qui monte. Osier, Pelote, Lisière, Escarbille, toujours les deux. Le dernier dessin est un rond gris qui fume. Une seule flèche, vers le bas. Il reste de la place à côté, et le pot de peinture est posé dessous, plein.",
+      "porte": [
+        "F-VIME-MESANGE"
+      ],
+      "variantes": [
+        {
+          "description": "L’écoutille pend sur une charnière. Dedans, le hamac est défait, le réacteur froid, les cadrans blancs de poussière. Je connais ce modèle de siège, Jonc en garde un pareil. Dehors, la peinture du flanc tient encore par endroits.",
+          "fragment": "La mésange a un carnet de vol peint sous l’aile. Atterrissage, décollage, atterrissage, décollage. La colonne s’arrête sur Cendre, à l’atterrissage. L’amarre est toujours nouée à son piquet, et la croûte grise a poussé par-dessus le nœud. Vime a serré celui-là elle-même. Rien n’a tiré dessus depuis dix ans."
+        }
+      ]
+    },
+    {
+      "id": "ce3",
+      "voix": "vime",
+      "description": "Les pages s’émiettent sur les bords. Je les tourne avec la pointe du crayon. L’écriture penchée est devenue grande, un peu molle, avec des lignes qui tombent. Une tache ronde : un bol a été posé là.",
+      "titre": "Le journal de la Mésange",
+      "fragment": "Voilà le bout du calcul. Ce matin-là sera rejoué. Il recommencera, et personne n’en saura rien, sauf une personne. Il en faut une, qui se souvienne. Un témoin. Je sais à peu près où me mettre pour que ce soit moi. Je me suis mise ici. J’ai assez compté. Pardon à qui prendra la place. Il fait chaud, ça me change.",
+      "porte": [
+        "V-VIME"
+      ],
+      "variantes": [
+        {
+          "description": "Le journal est resté ouvert sur la couchette, face contre la toile. La couverture a cuit. Vers la fin, il n’y a plus de colonnes ni de chiffres, seulement quelques lignes, et beaucoup de papier blanc.",
+          "fragment": "Le même matin, en boucle. Je ne l’ai pas vécu, je l’ai trouvé au bout d’une soustraction. Ça ne tourne que si quelqu’un garde la mémoire d’un tour à l’autre. J’ai compris que ça pouvait être moi. J’ai dit non. Tout haut, dans la cabine, ça m’a fait rire. Quelqu’un d’autre, donc. Bon courage. Je pose le crayon."
+        }
+      ]
+    },
+    {
+      "id": "ce4",
+      "voix": "tisserand",
+      "description": "Le puits tombe tout droit, plus lisse qu’un tuyau d’orgue. Une goutte de lumière tremble au fond. Je lâche un caillou et je n’entends rien, puis un son creux, immense, qui remonte longtemps. Un nœud garde le bord.",
+      "titre": "Le nœud de la margelle",
+      "fragment": "Attention à la marche, il n’y a rien derrière. Nous avons vidé Cendre comme on vide une courge, et la peau suffit à tenir. Il fallait de la place pour l’instrument. Il fallait aussi le poser au plus près de la Veilleuse, pour lui prendre le pouls et savoir combien d’âge il lui reste. Descends par la galerie, c’est plus poli.",
+      "porte": [
+        "K-ce4"
+      ],
+      "variantes": [
+        {
+          "description": "Je tape du talon. Ça sonne comme un tonneau. Le trou est si droit qu’on dirait une paille plantée dans la planète, et une clarté rouge en monte par moments. Au bord, un nœud usé par beaucoup de mains.",
+          "fragment": "Lisse, note d’inventaire. Contenu de Cendre : du vide, une salle, un appareil. Le vide a donné du mal. L’appareil ne sert qu’à une chose : dire où la Veilleuse en est de sa vie. On l’a mis là parce qu’un guérisseur ne travaille pas depuis la pièce voisine. Prière de ne pas jeter de cailloux."
+        }
+      ]
+    },
+    {
+      "id": "ce5",
+      "voix": "tisserand",
+      "description": "Une colonne de fil monte au milieu de la salle, haute comme quatre maisons. Le bas est ivoire, le haut rougit. Des graduations en font le tour. Au pied, des casiers étroits, un relevé roulé dans chacun.",
+      "titre": "Le casier des relevés",
+      "fragment": "Relevé de la colonne, fait par Lisse et refait par deux autres. À la Veilleuse, il reste mille ans, et l’appareil est juste. Relevé suivant, même colonne, même lumière : le rouge a sauté des siècles. J’ai cru à une faute. J’ai changé le fil, j’ai changé de lecteur. Elle avait mille ans devant elle. Elle ne les aura pas.",
+      "porte": [
+        "F-ETOILE-AGE"
+      ],
+      "variantes": [
+        {
+          "description": "La salle bourdonne doucement. Le pilier de fil a la couleur d’un fer qu’on sort du feu, mais seulement par le haut. Je tourne autour. Au mur, des étagères de rouleaux, et l’un d’eux dépasse des autres.",
+          "fragment": "Pour l’archive. Première mesure : une étoile vieille, en bonne santé, mille ans de vie devant elle. J’avais écrit « tranquille » dans la marge. Le rouge aurait dû descendre d’un cheveu par génération. Il descend à vue d’œil. L’instrument va bien, nous l’avons vérifié trois fois. J’ai rayé « tranquille ». Lisse."
+        }
+      ]
+    },
+    {
+      "id": "ce6",
+      "voix": "carnet",
+      "description": "Je dévale la rampe et l’ombre me tombe dessus comme un seau d’eau. Les parois feuilletées se rejoignent presque au-dessus de moi. Il reste un fil de ciel blanc. La roche est gravée à hauteur d’épaule.",
+      "titre": "La paroi aux douze traits",
+      "fragment": "Douze traits, un par minute depuis le lever. Au-dessus des onze premiers, le sillon est dessiné noir, avec une petite silhouette à l’abri. Au douzième, le noir a disparu et la silhouette aussi. Entre les deux, on la voit courir vers une dalle dressée, la lire, et c’est tout. J’ai donc jusqu’à la douzième minute, et une seule dalle à lire.",
+      "porte": [
+        "K-ce6"
+      ],
+      "variantes": [
+        {
+          "description": "Ici, je peux enfin poser les mains sur le sol. Il est noir, à peine chaud. L’étoile gronde de l’autre côté de la voûte. La paroi est couverte d’un long dessin, gravé d’un trait pressé.",
+          "fragment": "Le dessin se suit en marchant. Un soleil énorme passe et repasse au-dessus du sillon, douze fois. Onze fois, l’ombre tient. À la douzième minute, le feu entre et remplit tout. Tout au bout, une silhouette lit une pierre debout, la dernière de la rangée. Le graveur a compté large : le temps d’y aller et de lire, pas celui de flâner."
+        }
+      ]
+    },
+    {
+      "id": "ce7",
+      "voix": "tisserand",
+      "description": "La dalle fait face au feu. Son dos est froid, son visage brûle. Il faut lire de biais, une main devant la visière. Les nœuds ont été gravés profond, pour durer plus longtemps que la pierre autour.",
+      "titre": "La dernière stèle",
+      "fragment": "Lisse, dernière note sur Cendre. J’écris ceci devant elle, c’est la moindre des choses. Ce que la Veilleuse perd, la Graine l’avale, gorgée après gorgée. Ce n’est pas un accident du nouage. C’était dans les plans. On a demandé qui était pour, et j’ai compté les mains. J’ai compté la mienne.",
+      "porte": [
+        "K-ce7"
+      ],
+      "variantes": [
+        {
+          "description": "Toutes les autres stèles sont tombées. Celle-ci tient, tournée vers l’étoile, et la lumière la ronge par devant. Je me glisse dans son ombre, juste assez large pour moi. Les signes font le tour de la tranche.",
+          "fragment": "À la Veilleuse. Je tiens le compte de tout, je te dois donc celui-ci. Nous avons noué la Graine, et la Graine a soif, et c’est toi qu’elle boit. Nous le savions en la nouant. J’ai cherché une tournure plus douce. Je signe : Lisse."
+        }
+      ]
     }
   ]
 }
