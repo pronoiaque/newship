@@ -163,6 +163,7 @@ export class Jeu {
     balancement: !matchMedia('(prefers-reduced-motion: reduce)').matches,
     voix: false,
     volume: 0.7,
+    musique: 0.7,
   };
   private readonly pas = new FixedStepper(1 / PHYSIQUE.hz, PHYSIQUE.pasMaxParFrame);
   enPause = false;
@@ -337,7 +338,7 @@ export class Jeu {
       this.verrou.liberer();
     }
     this.vaisseau.assistance = this.options.assistance;
-    this.audio.regler(this.options.volume, this.options.voix);
+    this.audio.regler(this.options.volume, this.options.voix, this.options.musique);
   }
 
   /** Réveil au Hamac d'Osier (début de partie ou de boucle). */
@@ -1499,6 +1500,20 @@ export class Jeu {
       chant,
       dansAtm ? 0.5 : 0,
       etat ? (etat.actif ? etat.figure : etat.suivante).note : 1,
+    );
+    // La combe de Claie est centrée sur le Hamac.
+    const place = this.lieux.find((l) => l.id === this.univers.boucle.reveil.lieu)!;
+    const alerte = this.horloge.avertissement;
+    this.audio.jouerMusique(
+      {
+        corps: mobile.corps,
+        altitudeR: alt / m.rails.def(mobile.corps).rayon,
+        village_m: mobile.corps === place.corps ? length(sub(mobile.p, place.p)) : Infinity,
+        fin: this.ecole ? -1 : (t - alerte) / (this.horloge.duree - alerte),
+        sousTerre: this.sousTerre(),
+        finie: this.finEnCours,
+      },
+      chant,
     );
     this.sonMondes.mettreAJour(this.audio.graphe, alt < 400 ? this.melangeMonde(mobile, t) : null);
   }

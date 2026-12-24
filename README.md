@@ -97,7 +97,7 @@ On y monte à pied et on s'assoit aux commandes. Tous les instruments sont des o
 | 📱 Performance | scaling adaptatif de 1,5 à 2 · PC modeste **60 i/s**, tablette **30 i/s** |
 | 🕹️ Entrées | clavier, souris, tactile, et **joystick Thrustmaster T.16000M** complet |
 | 🗣️ Voix | **658 répliques enregistrées** (30 min, 3,75 Mo) : habitants et carnet, générées hors ligne avec Piper ; babil procédural en repli |
-| 🔊 Sons | **synthétisés** en Web Audio, sans fichier : réacteurs, vent, ambiances, Chant de Diapason |
+| 🔊 Sons | **synthétisés** en Web Audio, sans fichier : réacteurs, vent, ambiances, Chant de Diapason, musique adaptative |
 | 📴 Hors ligne | narration pré-générée, PWA : **aucun appel réseau en jeu** |
 
 ## 🚀 Lancer
@@ -105,7 +105,7 @@ On y monte à pied et on s'assoit aux commandes. Tous les instruments sont des o
 ```bash
 npm install
 npm run dev     # 🌌 réveil au Hamac, sur Osier
-npm run ci      # ✅ types, lint, univers, assets, 833 tests, build
+npm run ci      # ✅ types, lint, univers, assets, 846 tests, build
 npm run banc    # 📈 banc de performance (après npm run build && npx vite preview)
 ```
 
@@ -138,7 +138,7 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 | ⚙️ | Onze mécanismes, onze monuments, apprentissage, pilotage assisté | ✅ livré |
 | 💎 | **EVO-08** Diapason | 🔧 sprint 2 sur 3 livré |
 | 🪐 | **EVO-09 à 16** Les autres mondes | 📝 conçus |
-| 🎵 | Musique adaptative (un thème par monde) | ⏳ à faire |
+| 🎵 | Musique adaptative | 🔧 Osier et l'espace livrés, un thème par monde à venir |
 
 ## 📚 Documentation
 

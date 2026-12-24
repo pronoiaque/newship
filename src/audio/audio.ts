@@ -1,6 +1,8 @@
-import { BORD } from '../config/valeurs';
+import { BORD, MUSIQUE } from '../config/valeurs';
 import { SonCabine } from './cabine';
 import { LecteurVoix } from './lecteurVoix';
+import { type Scene, choisirMusique } from './musique/choix';
+import { Musique } from './musique/musique';
 import { VOIX_JOURNAL } from './repliques';
 
 /** Accord de cloches du Chant, à la note la plus grave. */
@@ -22,7 +24,11 @@ export class Audio {
   private dehors: { entree: GainNode; filtre: BiquadFilterNode } | null = null;
   private cabine: SonCabine | null = null;
   private readonly lecteur = new LecteurVoix(`${import.meta.env.BASE_URL}voix/`);
+  private musique: Musique | null = null;
+  /** Fin du babil en cours (heure du contexte). */
+  private babilJusqua = 0;
   volume = 0.7;
+  volumeMusique = 0.7;
   voix = false;
 
   /** À appeler sur un geste utilisateur. */
@@ -42,6 +48,8 @@ export class Audio {
       entree.connect(mur).connect(maitre);
       this.dehors = { entree, filtre: mur };
       this.cabine = new SonCabine(ctx, maitre);
+      // La musique n'est pas dans le monde : ni la coque ni la distance ne l'étouffent.
+      this.musique = new Musique(ctx, maitre);
       void this.lecteur.charger();
       // Drone : trois sinus désaccordés, filtrés.
       const filtre = ctx.createBiquadFilter();
@@ -110,8 +118,9 @@ export class Audio {
     this.cabine?.mettreAJour(k);
   }
 
-  regler(volume: number, voix: boolean): void {
+  regler(volume: number, voix: boolean, volumeMusique: number): void {
     this.volume = volume;
+    this.volumeMusique = volumeMusique;
     this.voix = voix;
     if (this.maitre && this.ctx)
       this.maitre.gain.setTargetAtTime(volume, this.ctx.currentTime, 0.1);
@@ -128,7 +137,8 @@ export class Audio {
     const t = ctx.currentTime;
     if (this.drone) {
       this.drone.filtre.frequency.setTargetAtTime(600 - fin * 380, t, 0.5);
-      this.drone.gain.gain.setTargetAtTime(0.04 + fin * fin * 0.08, t, 0.5);
+      const place = this.musique?.theme && this.volumeMusique > 0 ? MUSIQUE.bourdon : 1;
+      this.drone.gain.gain.setTargetAtTime((0.04 + fin * fin * 0.08) * place, t, 0.5);
       this.drone.osc[2]!.detune.setTargetAtTime(fin * -60, t, 1);
     }
     if (this.souffle) {
@@ -139,6 +149,25 @@ export class Audio {
       this.chant.gain.gain.setTargetAtTime(chant * 0.06, t, 0.3);
       this.chant.osc.forEach((o, i) => o.frequency.setTargetAtTime(CHANT_HZ[i]! * note, t, 0.08));
     }
+  }
+
+  /**
+   * Musique, à chaque image : elle s'efface sous les voix, et devant le Chant de Diapason
+   * (`chant` ∈ [0, 1]), qui est un indice.
+   */
+  jouerMusique(scene: Scene, chant: number): void {
+    const { ctx, musique } = this;
+    if (!ctx || !musique) return;
+    const etat = choisirMusique(scene, musique.theme);
+    // Musique coupée : on n'écrit plus de notes.
+    if (this.volumeMusique === 0) etat.theme = null;
+    const parle =
+      this.lecteur.parle ||
+      ctx.currentTime < this.babilJusqua ||
+      (this.voix && typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking);
+    const place = (parle ? MUSIQUE.parole : 1) * (1 - (1 - MUSIQUE.chant) * Math.min(1, chant * 3));
+    musique.regler(MUSIQUE.niveau * this.volumeMusique * place, parle ? 0.3 : 1.2);
+    musique.avancer(ctx.currentTime, etat);
   }
 
   /**
@@ -202,6 +231,7 @@ export class Audio {
         o.stop(t + 0.14);
         t += 0.13 + ((h >> i) & 3) * 0.015;
       }
+      this.babilJusqua = t;
     }
     this.synthese(texte);
   }

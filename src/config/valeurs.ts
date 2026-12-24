@@ -1057,3 +1057,22 @@ export const VOIX = {
   /** Le sous-titre reste affiché ce temps après la fin de la voix (s). */
   marge_s: 0.8,
 } as const;
+
+// [musique] — musique adaptative, synthétisée (src/audio/musique/).
+export const MUSIQUE = {
+  /** Niveau général, puis part gardée sous une voix (−8 dB) et sous le Chant de Diapason. */
+  niveau: 0.9,
+  parole: 0.4,
+  chant: 0.2,
+  /** Part gardée du bourdon d’ambiance quand un thème joue. */
+  bourdon: 0.25,
+  /** Fondu entre deux thèmes, avance d’écriture des mesures (s). */
+  fondu_s: 4,
+  avance_s: 0.6,
+  /** On quitte un monde au-dessus de `espaceR`, on y revient sous `solR` (rayons du corps). */
+  espaceR: 0.6,
+  solR: 0.4,
+  /** Claie : présence entière jusqu’à cette distance du Hamac, puis fondu (m). */
+  village_m: 90,
+  villageFondu_m: 150,
+} as const;

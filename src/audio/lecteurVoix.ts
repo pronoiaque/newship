@@ -64,6 +64,11 @@ export class LecteurVoix {
     return true;
   }
 
+  /** Une réplique est en cours. */
+  get parle(): boolean {
+    return this.source !== null;
+  }
+
   taire(): void {
     this.tour++;
     this.source?.stop();

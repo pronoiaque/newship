@@ -22,6 +22,7 @@ export interface OptionsJeu {
   balancement: boolean;
   voix: boolean;
   volume: number;
+  musique: number;
 }
 
 export const NOMS_ACTIONS: Record<Action, string> = {
@@ -210,6 +211,7 @@ export class Menu {
           <label><input type="checkbox" data-opt="soustitres" ${this.ui.sousTitresEcran ? 'checked' : ''}/> Sous-titres à l'écran</label>
           <label><input type="checkbox" data-opt="voix" ${o.voix ? 'checked' : ''}/> Voix synthétique de secours (Web Speech)</label>
           <label>Volume <input type="range" min="0" max="1" step="0.05" value="${o.volume}" data-opt="volume"/></label>
+          <label>Musique <input type="range" min="0" max="1" step="0.05" value="${o.musique}" data-opt="musique"/></label>
         </section>
         <section>
           <h3>Manette</h3>
@@ -239,6 +241,7 @@ export class Menu {
     on('soustitres', (e) => (this.ui.sousTitresEcran = e.checked));
     on('voix', (e) => (o.voix = e.checked));
     on('volume', (e) => (o.volume = Number(e.value)));
+    on('musique', (e) => (o.musique = Number(e.value)));
     this.el
       .querySelector('[data-act="reprendre"]')
       ?.addEventListener('click', () => this.basculer());

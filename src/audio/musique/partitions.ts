@@ -29,6 +29,8 @@ export interface Theme {
   tempo: number;
   temps: number;
   mesures: number;
+  /** Silence après deux tours (s) ; sous tension, on enchaîne. */
+  repos_s: number;
   /** Part de réverbération. */
   espace: number;
   jouer(mesure: number, h: Humeur): Note[];
@@ -167,6 +169,7 @@ export const OSIER: Theme = {
   tempo: 88,
   temps: 3,
   mesures: 32,
+  repos_s: 40,
   espace: 0.22,
   jouer(mesure, h) {
     const m = mesure % 32;
@@ -244,19 +247,20 @@ export const ESPACE: Theme = {
   tempo: 50,
   temps: 4,
   mesures: 16,
+  repos_s: 25,
   espace: 0.55,
   jouer(mesure, h) {
     const m = mesure % 16;
     const a = ESPACE_ACCORDS[m >> 1]!;
     const notes: Note[] = [];
     if (m % 2 === 0) {
-      notes.push({ t: 0, d: 8, midi: a[0]!, v: 0.5, instrument: 'basse' });
+      notes.push({ t: 0, d: 8, midi: a[0]!, v: 0.32, instrument: 'basse' });
       a.slice(1).forEach((midi, i) =>
-        notes.push({ t: i * 0.35, d: 8 - i * 0.35, midi, v: 0.3, instrument: 'nappe' }),
+        notes.push({ t: i * 0.35, d: 8 - i * 0.35, midi, v: 0.22, instrument: 'nappe' }),
       );
     }
     for (const [t, d, midi] of ESPACE_CHANT[m] ?? []) {
-      notes.push({ t, d, midi, v: 0.42, instrument: 'flute' });
+      notes.push({ t, d, midi, v: 0.34, instrument: 'flute' });
       // Un écho de cloche, une octave plus haut, un temps plus tard.
       if (d >= 2) notes.push({ t: t + 1, d: 4, midi: midi + 12, v: 0.13, instrument: 'cloche' });
     }

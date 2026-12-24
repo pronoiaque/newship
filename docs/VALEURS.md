@@ -873,6 +873,21 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `VOIX.plafond_mo` | 60 |
 | `VOIX.marge_s` | 0.8 |
 
+## [musique]
+
+| Clé | Valeur |
+|---|---|
+| `MUSIQUE.niveau` | 0.9 |
+| `MUSIQUE.parole` | 0.4 |
+| `MUSIQUE.chant` | 0.2 |
+| `MUSIQUE.bourdon` | 0.25 |
+| `MUSIQUE.fondu_s` | 4 |
+| `MUSIQUE.avance_s` | 0.6 |
+| `MUSIQUE.espaceR` | 0.6 |
+| `MUSIQUE.solR` | 0.4 |
+| `MUSIQUE.village_m` | 90 |
+| `MUSIQUE.villageFondu_m` | 150 |
+
 ## Pilotage assisté (`PILOTAGE`)
 
 Calcul et réglage : `docs/PILOTAGE.md`.
