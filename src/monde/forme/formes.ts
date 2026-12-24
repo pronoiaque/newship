@@ -33,6 +33,7 @@ import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
+import { type OuvragesGraine, habillerGraine } from '../mondes/ouvragesGraine';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
 import {
@@ -98,6 +99,8 @@ export interface Forme {
   reflux?: OuvragesReflux | undefined;
   /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
   respirant?: OuvragesSoufflet | undefined;
+  /** Cocon, voile du Seuil et Métier de la Graine. */
+  graine?: OuvragesGraine | undefined;
   /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
   anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
@@ -535,6 +538,10 @@ export class Volume implements Forme {
   graviteLocale?: Forme['graviteLocale'];
   version?: Forme['version'];
   emission?: RGB;
+  graine?: Forme['graine'];
+  ancres?: Forme['ancres'];
+  sec?: Forme['sec'];
+  exclureVegetation?: Forme['exclureVegetation'];
 
   constructor(
     readonly id: string,
@@ -875,28 +882,9 @@ export class Formes {
         return v;
       }
       case 'graine': {
-        const v = new Volume(
-          d.id,
-          R,
-          R * 1.1,
-          (p, t) => {
-            let s = coque(sdSphere(p, R * 0.92), 7);
-            if (ev.coconOuvert(t))
-              s = soustraction(s, sdCylindre(rotX(p, Math.PI / 2), R * 0.3, R * 1.2));
-            const B = Math.sin(p.x * 0.3) * Math.sin(p.y * 0.3) * Math.sin(p.z * 0.3) * 2;
-            const coeur = sdSphere(p, 7);
-            const sol = sdBoite(
-              { x: p.x, y: p.y + R * 0.55, z: p.z },
-              { x: R * 0.5, y: 3, z: R * 0.5 },
-              1,
-            );
-            return union(union(s + B, coeur), sol);
-          },
-          ['#140c24', '#5b3c9a'],
-          64,
-        );
-        v.version = (t) => (ev.coconOuvert(t) ? 'ouvert' : 'ferme');
-        v.emission = [0.12, 0.06, 0.22];
+        const v = new Volume(d.id, R, R * 1.05, () => 0, ['#efe6cf', '#cbb894']);
+        v.emission = [0.06, 0.045, 0.09];
+        habillerGraine(v, this.rails, ev);
         return v;
       }
       default: {
