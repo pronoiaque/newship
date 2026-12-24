@@ -46,6 +46,16 @@ export class Structures {
     }
     return s;
   }
+
+  /** Vraie distance à la matière si elle est à moins de `portee` (Infinity au-delà). */
+  aPortee(p: Vec3, portee: number): number {
+    let s = Infinity;
+    for (const o of this.ouvrages) {
+      if (length(sub(p, o.centre)) - o.rayon > portee) continue;
+      for (const g of o.segments) s = Math.min(s, distance(p, g));
+    }
+    return s < portee ? s : Infinity;
+  }
 }
 
 function distance(p: Vec3, g: Segment): number {

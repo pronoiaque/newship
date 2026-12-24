@@ -6,8 +6,10 @@ import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
+import type { PointLight } from '@babylonjs/core/Lights/pointLight';
 import { RELIEF } from '../config/valeurs';
 import type { Forme } from '../monde/forme/formes';
+import type { Croute } from '../monde/mondes/croute';
 import {
   type CleTuile,
   type Maillage,
@@ -20,6 +22,8 @@ import { type Vec3, dot, length, normalize, scale, sub } from '../physics/vec3';
 import type { Quat } from '../physics/quat';
 import { versMesh } from './maillageBabylon';
 import { PluginSol } from './materiaux/sol';
+import { PluginCavite, PluginDiapason } from './materiaux/diapason';
+import { VueCoeur } from './cavite';
 import { PluginLisiere } from './materiaux/lisiere';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
@@ -64,6 +68,12 @@ export class VueCorps {
   private jets: VueJets | null = null;
   /** Sol daté de Lisière (EVO-07). */
   private readonly aube: PluginLisiere | null = null;
+  /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
+  private readonly cristal: PluginDiapason | null = null;
+  private readonly dedans: VueCorps | null = null;
+  private readonly coeur: VueCoeur | null = null;
+  /** Tuiles cachées : la caméra est de l'autre côté de la croûte. */
+  private masquee = false;
   /** Nombre de tuiles affichées (debug). */
   affichees = 0;
   /** Grottes de l'écorce (EVO-06 S5). */
@@ -74,6 +84,8 @@ export class VueCorps {
     readonly forme: Forme,
     palette: string[],
     private readonly mobile: boolean,
+    /** Face interne (Diapason) : un second relief, sous le même nœud. */
+    interne: Forme | null = null,
   ) {
     this.racine = new TransformNode(`corps-${forme.id}`, scene);
     this.racine.rotationQuaternion = Quaternion.Identity();
@@ -83,7 +95,16 @@ export class VueCorps {
     if (forme.emission) this.materiau.emissiveColor = new Color3(...forme.emission);
     // Écorce : sol triplanaire à quatre matières (EVO-06 S1).
     if (forme.givre) this.aube = new PluginLisiere(this.materiau);
+    else if (forme.croute || forme.interne)
+      this.cristal = forme.interne
+        ? new PluginCavite(this.materiau)
+        : new PluginDiapason(this.materiau);
     else if (forme.type === 'ecorce') new PluginSol(this.materiau, forme.id !== 'osier');
+    if (forme.croute && interne) {
+      this.dedans = new VueCorps(scene, interne, palette, mobile);
+      this.dedans.racine.parent = this.racine;
+      this.coeur = new VueCoeur(scene, forme.croute, this.racine);
+    }
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(
@@ -136,6 +157,7 @@ export class VueCorps {
       return;
     }
     if (f.type !== 'ecorce') return;
+    if (f.croute) this.chanter(f.croute, camLocal, t, pxParRad);
     if (this.aube && f.givre) this.aube.ciel = f.givre.ciel(t);
     if (f.structures) {
       const pres = dist < 5 * f.rayon;
@@ -146,6 +168,11 @@ export class VueCorps {
       this.jets?.mettreAJour(t, pres);
     }
     this.cavites?.mettreAJour(camLocal, t, VueCorps.atelier);
+    if (this.masquee) {
+      for (const tu of this.tuiles.values()) tu.mesh.setEnabled(false);
+      this.affichees = 0;
+      return;
+    }
     const tol = this.mobile ? RELIEF.tolerancePxMobile : RELIEF.tolerancePxPC;
     const resol = this.mobile ? RELIEF.resolutionMobile : RELIEF.resolutionPC;
     const plafond = this.mobile ? RELIEF.tuilesMaxMobile : RELIEF.tuilesMaxPC;
@@ -154,9 +181,11 @@ export class VueCorps {
     // Horizon : au-delà, les tuiles sont cachées par la courbure. Dans un creux (caméra sous le
     // rayon nominal), il reste les collines voisines.
     const horizon = dist > f.rayon ? Math.acos(f.rayon / dist) + 0.15 : RELIEF.horizonCreux_rad;
+    // Dans la cavité, aucun horizon : le sol remonte jusqu'au-dessus de la tête.
     const visible = (dirT: Vec3, demiAngle: number): boolean =>
+      f.interne ||
       Math.acos(Math.max(-1, Math.min(1, dot(dirT, camDir)))) <=
-      horizon + demiAngle + (f.creusements?.margeHorizon(dirT, demiAngle) ?? 0);
+        horizon + demiAngle + (f.creusements?.margeHorizon(dirT, demiAngle) ?? 0);
     const choisies: CleTuile[] = [];
     // Raffinement par ordre d'erreur à l'écran : quand le plafond est atteint, ce sont les tuiles
     // lointaines qui restent grossières, jamais le sol sous les pieds.
@@ -248,6 +277,31 @@ export class VueCorps {
         }
       }
     }
+  }
+
+  /**
+   * Diapason : une seule face en détail à la fois. Dehors, la face interne n'apparaît que par les
+   * ventres ouverts ; dans la cavité, la face externe disparaît (sauf pendant le Chant : le ciel se
+   * voit au travers).
+   */
+  private chanter(croute: Croute, cam: Vec3, t: number, pxParRad: number): void {
+    const e = croute.chant.etat(t);
+    if (this.cristal) {
+      this.cristal.chanter(e, t);
+      const c = this.racine.position;
+      const s = (this.scene.getLightByName('veilleuse-lumiere') as PointLight | null)?.position;
+      this.cristal.centre = { x: c.x, y: c.y, z: c.z };
+      if (s) this.cristal.soleil = normalize({ x: s.x - c.x, y: s.y - c.y, z: s.z - c.z });
+    }
+    if (!this.dedans) return;
+    const cavite = croute.dansCavite(cam);
+    const pres = length(cam) < 3 * croute.R;
+    const montrer = cavite || (pres && (e.actif || croute.altitude(cam) < 0));
+    this.dedans.setEnabled(montrer);
+    this.dedans.cristal?.chanter(e, t);
+    if (montrer) this.dedans.mettreAJour(cam, t, pxParRad);
+    this.coeur?.mettreAJour(t, montrer);
+    this.masquee = cavite;
   }
 
   private construire(enfants: CleTuile[], t: number): boolean {

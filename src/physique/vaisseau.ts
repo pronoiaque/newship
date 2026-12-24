@@ -76,7 +76,9 @@ export class Vaisseau {
     const e = this.etat;
     if (this.vol === 'IMPACT') return;
     if (this.vol !== 'POSE') changerDominant(m, e, t);
-    const forme = m.formes.get(e.corps);
+    // La coque flotte sur le cristal : pour elle, la croûte de Diapason est toujours dure.
+    const nue = m.formes.get(e.corps);
+    const forme = nue?.dure ?? nue;
     const g = graviteLocale(m, e, t);
     this.derniereGravite = g;
     const haut = hautLocal(g, e.p);
@@ -195,7 +197,8 @@ export class Vaisseau {
    * la coque « touchait » un demi-mètre trop haut : pieds en l'air, et décollage impossible.
    */
   private echelle(p: Vec3, t: number): number {
-    const f = this.monde.formes.get(this.etat.corps);
+    const nue = this.monde.formes.get(this.etat.corps);
+    const f = nue?.dure ?? nue;
     if (!f || f.sdf(p, t) > VAISSEAU.rayonCoque * 4) return 1;
     const h = 0.1;
     const s = (q: Vec3): number => f.sdf(q, t);
@@ -243,7 +246,8 @@ export class Vaisseau {
     e.v = add(scale(vt, 0.85), scale(n, Math.max(0, -vn) * 0.25));
     // La glissade avance vraiment : sinon la Nasse resterait accrochée à une pente trop raide.
     const p = add(point, scale(e.v, dt));
-    const f = this.monde.formes.get(e.corps)!;
+    const nue = this.monde.formes.get(e.corps)!;
+    const f = nue.dure ?? nue;
     const d = f.sdf(p, t) / this.echelle(p, t) - VAISSEAU.rayonCoque;
     e.p = d < 0 ? add(p, scale(n, -d)) : p;
     this.vol = 'APPROCHE';

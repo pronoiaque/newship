@@ -117,7 +117,7 @@ export function placerSupport(forme: Forme, l: LieuAPlacer, t = 0): Support {
   const planete = forme.type === 'ecorce';
   // Verticale : radiale sur un astre ; sur une structure, la normale de la surface d'appui.
   const pied = planete ? l.p : surSurface(f, l.p);
-  const haut = planete ? normalize(l.p) : gradient(f, pied, 0.1);
+  const haut = planete ? (forme.haut?.(l.p) ?? normalize(l.p)) : gradient(f, pied, 0.1);
   const ref = Math.abs(haut.y) < 0.9 ? { x: 0, y: 1, z: 0 } : { x: 1, y: 0, z: 0 };
   const e1 = normalize(cross(haut, ref));
   const e2 = cross(e1, haut);

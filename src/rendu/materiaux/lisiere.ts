@@ -260,7 +260,7 @@ export class PluginLisiere extends MaterialPluginBase {
   }
 }
 
-function creerDetail(scene: Scene): RawTexture {
+export function creerDetail(scene: Scene): RawTexture {
   const t = RawTexture.CreateRGBATexture(
     dessinerDetail(),
     N,

@@ -122,7 +122,10 @@ export class VueSysteme {
     for (const d of monde.defs) {
       if (d.type === 'etoile') continue;
       const f = monde.formes.get(d.id)!;
-      this.corps.set(d.id, new VueCorps(scene, f, d.palette, mobile));
+      this.corps.set(
+        d.id,
+        new VueCorps(scene, f, d.palette, mobile, f.croute ? monde.formes.interne : null),
+      );
       const atm = ATMOSPHERES[d.id];
       if (atm) {
         const s = CreateSphere(
