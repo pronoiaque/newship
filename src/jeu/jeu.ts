@@ -959,6 +959,7 @@ export class Jeu {
           asphyxie: 'Plus d’oxygène.',
           givre: 'Pris par le givre.',
           cristal: 'Pris dans le cristal.',
+          pierre: 'Heurté par une pierre.',
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }

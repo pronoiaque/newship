@@ -30,6 +30,8 @@ import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
 import { VueLueursChant } from './lueursChant';
 import { VueJets, dessinerOuvrages } from './structures';
+import { PluginReflux } from './materiaux/reflux';
+import { VueReflux } from './reflux';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
 const RACINE = /^\d\/0\//;
@@ -68,6 +70,9 @@ export class VueCorps {
   private horloge = 0;
   private ouvrages: Mesh[] | null = null;
   private jets: VueJets | null = null;
+  /** Ruines qui remontent, et rougeoiement du sol (Reflux). */
+  private ruines: VueReflux | null = null;
+  private readonly souvenir: PluginReflux | null = null;
   /** Sol daté de Lisière (EVO-07). */
   private readonly aube: PluginLisiere | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
@@ -102,6 +107,7 @@ export class VueCorps {
         ? new PluginCavite(this.materiau)
         : new PluginDiapason(this.materiau);
     else if (forme.type === 'ecorce') new PluginSol(this.materiau, forme.id !== 'osier');
+    if (forme.reflux) this.souvenir = new PluginReflux(this.materiau, forme.reflux.versSoleil);
     if (forme.croute && interne) {
       this.dedans = new VueCorps(scene, interne, palette, mobile);
       this.dedans.racine.parent = this.racine;
@@ -177,6 +183,12 @@ export class VueCorps {
         t,
         pres && !this.masquee,
       );
+    }
+    if (f.reflux) {
+      this.souvenir!.t = t;
+      const pres = dist < 5 * f.rayon;
+      if (pres) this.ruines ??= new VueReflux(this.scene, f.reflux, this.racine);
+      this.ruines?.mettreAJour(t, pres);
     }
     this.cavites?.mettreAJour(camLocal, t, VueCorps.atelier);
     if (this.masquee) {

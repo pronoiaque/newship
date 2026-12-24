@@ -19,6 +19,7 @@ const COULEURS: Record<Matiere, string> = {
   lueur: '#ffc47a',
   quartz: '#ded8ee',
   prisme: '#ffffff',
+  craie: '#cfd0cc',
 };
 
 /** Dessin des ouvrages tisserands (EVO-07) : un maillage par ouvrage, un autre pour ses lueurs. */
