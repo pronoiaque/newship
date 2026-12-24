@@ -793,6 +793,14 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `PNJ.appointNuit` | 0.05 |
 | `PNJ.appointJour` | 0.3 |
 
+## [voix]
+
+| Clé | Valeur |
+|---|---|
+| `VOIX.debit_kbits` | 16 |
+| `VOIX.plafond_mo` | 60 |
+| `VOIX.marge_s` | 0.8 |
+
 ## Pilotage assisté (`PILOTAGE`)
 
 Calcul et réglage : `docs/PILOTAGE.md`.

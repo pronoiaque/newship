@@ -182,7 +182,7 @@ et planifiée (`docs/PLAN-EVO-06.md`). Le sprint S0 apporte :
 | M2 Rails, vaisseau, cockpit, relief SDF, entrées et T.16000M | **livré** (PR « jeu complet ») |
 | M3 Scaphandre, marche sur relief, lieux intérieurs | **livré** |
 | M4 Boucle de 22 min, supernova, savoir persistant, journal, fins | **livré** |
-| M5 Contenu narratif hors ligne, voix | **livré** côté jeu (texte, babil, Web Speech) ; voix Piper : outil en squelette |
+| M5 Contenu narratif hors ligne, voix | **livré** côté jeu (texte, babil, Web Speech) ; voix Piper : outil prêt, fichiers à générer |
 | M6 Tactile, audio, PWA hors ligne, accessibilité | **livré** |
 
 Les deux évolutions EVO-04 (moteur et UX) et EVO-05 (relief SDF) sont **intégrées**.
@@ -249,8 +249,9 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 
 ## Écarts et dettes connus
 
-- **Voix Piper** : `tools/generate-voices.ts` compte et liste les 314 répliques (≈ 26 min, ≈ 3 Mo
-  en Opus) mais ne lance pas encore Piper. En attendant : babil procédural et Web Speech (option).
+- **Voix Piper** : génération et lecture en jeu écrites (`docs/VOIX.md`), 658 répliques (≈ 35 min).
+  Restent à faire : choisir les modèles à l'écoute, vérifier leurs licences, lancer la génération.
+  En attendant : babil procédural et Web Speech (option).
 - **Dialogues longs** : `tools/generate-content.ts` est un squelette (EVO-03) ; le jeu utilise
   les indices et textes de `universe.json`.
 - Le bundle reste lourd (Babylon par chemins profonds) : passe d'allègement à faire.

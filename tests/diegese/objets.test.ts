@@ -102,7 +102,7 @@ describe('carnet', () => {
     const s = new Savoir(u, null);
     const lus: string[] = [];
     const l = new Legendes(new Entrees(null, () => []), 'fr-FR');
-    return { j: new Journal(u, s, l, (t) => lus.push(t)), s, lus };
+    return { j: new Journal(u, s, l, (t) => lus.push(...t)), s, lus };
   };
   const textes = (j: Journal, encre = 1, apercu = false): string => {
     const f = fauxCtx();

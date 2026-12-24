@@ -15,6 +15,7 @@ import {
   type Registre,
   RegistreSchema,
 } from '../../src/content/assetsSchema';
+import { CastingSchema, type Casting } from '../voix/casting';
 
 export interface Mesure {
   trianglesLod0: number;
@@ -237,8 +238,13 @@ export async function verifierTout(racine: string): Promise<string[]> {
   return err;
 }
 
+/** Modèles de voix déclarés dans `content/voices/casting.json`. */
+export const lireModelesVoix = (racine: string): Casting['modeles'] =>
+  CastingSchema.parse(JSON.parse(readFileSync(join(racine, 'content/voices/casting.json'), 'utf8')))
+    .modeles;
+
 /** Texte de CREDITS.md, généré depuis le registre (trié par licence puis par titre). */
-export function genererCredits(reg: Registre): string {
+export function genererCredits(reg: Registre, voix: Casting['modeles'] = {}): string {
   const tri = [...reg.assets].sort(
     (a, b) => a.licence.localeCompare(b.licence) || a.titre.localeCompare(b.titre, 'fr'),
   );
@@ -246,6 +252,12 @@ export function genererCredits(reg: Registre): string {
     (e) =>
       `| ${e.titre} | ${e.auteur} | ${e.url ? `[${e.source}](${e.url})` : e.source} | ${e.licence} | ${e.modifications} |`,
   );
+  // Modèles Piper des voix enregistrées, une fois leur licence vérifiée.
+  for (const [id, m] of Object.entries(voix))
+    if (m.licence && m.auteur && m.url)
+      lignes.push(
+        `| Voix ${id} | ${m.auteur} | [Piper](${m.url}) | ${m.licence} | Synthèse, hauteur et débit réglés |`,
+      );
   return [
     '# Crédits des assets',
     '',

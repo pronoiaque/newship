@@ -13,6 +13,7 @@ import {
   PNJ,
   SUPPORTS,
   VAISSEAU,
+  VOIX,
 } from '../config/valeurs';
 import { Monde } from '../monde/monde';
 import { Horloge } from '../temps/horloge';
@@ -299,6 +300,7 @@ export class Jeu {
 
   /** Réveil au Hamac d'Osier (début de partie ou de boucle). */
   reveil(premier: boolean): void {
+    this.audio.taire();
     const u = this.univers;
     const lieu = this.lieux.find((l) => l.id === u.boucle.reveil.lieu)!;
     const corps = u.boucle.reveil.corps;
@@ -709,8 +711,9 @@ export class Jeu {
     );
     this.habitants?.parlerA(h);
     this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
-    this.ui.sousTitrer(`${h.nom} : ${r.texte}`, PNJ.replique_s * 1000);
-    this.audio.babil(h.id, r.texte);
+    const dit = this.audio.parler(h.id, h.voix, [r.texte]);
+    const duree = Math.max(PNJ.replique_s, dit + VOIX.marge_s);
+    this.ui.sousTitrer(`${h.nom} : ${r.texte}`, duree * 1000);
     if (r.apprend) {
       this.savoir.apprendre([r.apprend], t, lieu?.id ?? null);
       this.ui.annoncer(this.savoir.texte(r.apprend), 'savoir');
@@ -852,9 +855,10 @@ export class Jeu {
     const pnj = this.univers.personnages.find((p) => p.lieu === lieu.id);
     const nouveaux = v.appris.filter((x) => !x.startsWith('K-'));
     if (pnj && !this.habitants?.pret && v.manque.length === 0) {
-      const texte = pnj.donne.map((d) => this.savoir.texte(d)).join(' ');
-      this.ui.sousTitrer(`${pnj.nom} : ${texte}`, 9000);
-      this.audio.babil(pnj.id, texte);
+      const textes = pnj.donne.map((d) => this.savoir.texte(d));
+      const dit = this.audio.parler(pnj.id, pnj.id, textes);
+      const duree = Math.max(9, dit + VOIX.marge_s);
+      this.ui.sousTitrer(`${pnj.nom} : ${textes.join(' ')}`, duree * 1000);
     }
     for (const id of nouveaux) this.ui.annoncer(this.savoir.texte(id), 'savoir');
     if (nouveaux.length) this.audio.carillon();
@@ -892,7 +896,7 @@ export class Jeu {
           return;
         }
         this.savoir.conclure(fin.id);
-        this.audio.dire(fin.resume);
+        this.audio.dire([fin.resume]);
         this.journal.proposer(
           fin.nom,
           `${fin.resume} — Fins vues : ${this.savoir.fins().length} sur ${this.univers.fins.length}.`,

@@ -55,14 +55,38 @@ donnerait de la variété. Les modèles exacts, leur qualité et surtout **leur 
 **à vérifier au moment de M5** : je ne les ai pas contrôlés en ligne. Une voix dont la
 licence n'est pas compatible est écartée par le script.
 
-## Fichiers (à créer en M5)
+## Fichiers
 
-- `content/voices/casting.json` : personnage → modèle Piper, locuteur, débit, hauteur, traitement.
-- `content/voices/lexique.json` : prononciation des noms propres.
-- `content/voices/manifest.json` : généré (id, empreinte, voix, durée, fichier, arc).
-- `assets/voices/<arc>/*.opus` : généré, sous Git LFS.
-- `tools/generate-voices.ts` : génération incrémentale, contrôle du budget, contrôle des licences.
-- `VALEURS.md §[voix]` : débit Opus, plafond, ducking, débit de lecture par défaut, seuils de préchargement.
+- `content/voices/casting.json` : modèles Piper (auteur, URL, licence) et, par voix, modèle, locuteur,
+  débit, hauteur, filtre ffmpeg. **Proposition** : à régler à l'écoute.
+- `content/voices/lexique.json` : mot → prononciation (mots entiers), vide pour l'instant.
+- `tools/generate-voices.ts` et `tools/voix/` : inventaire, génération incrémentale, licences, budget.
+- `public/voix/<clé>.opus` (Git LFS) et `public/voix/index.json` : générés. La clé vient de la voix et
+  du texte exact : un texte retouché revient au babil jusqu'à la génération suivante.
+- `src/audio/lecteurVoix.ts` : lecture en jeu. Sans enregistrement : babil (personnages) ou Web Speech
+  (journal, en option).
+
+## Générer
+
+Il faut Piper, ffmpeg (libopus) et les modèles `<nom>.onnx` avec leur `.onnx.json` dans un dossier.
+
+```sh
+npx tsx tools/generate-voices.ts                                            # inventaire
+npx tsx tools/generate-voices.ts --piper piper --modeles ~/piper --essai    # 3 répliques par voix
+npx tsx tools/generate-voices.ts --piper piper --modeles ~/piper            # tout, pour le jeu
+npx tsx tools/assets/credits.ts --ecrire                                    # crédits des modèles
+```
+
+`--voix clisse,jonc` limite aux voix nommées. L'essai écrit dans `assets-sources/voix-essai/` (ignoré
+par git) sans contrôle de licence. La génération pour le jeu s'arrête tant que l'auteur, l'URL et la
+licence de chaque modèle ne sont pas renseignés dans `casting.json` (liste blanche des assets).
+
+## État (2026-12-24)
+
+658 répliques inventoriées, ≈ 35 min de parole : habitants de Claie, villageois (4 voix partagées),
+noms de lieux, connaissances et fins. **Aucune voix n'est encore générée.** Ne sont pas couverts : les
+annonces à l'écran, les indices de lieux, les notes de Vime. Le chargement se fait réplique par
+réplique et non par arc : à ce volume, l'arc n'apporte rien. Pas encore de ducking.
 
 ## Points à vérifier
 

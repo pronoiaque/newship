@@ -929,3 +929,12 @@ export const DIEGESE = {
   viseur_rad: 0.024,
   plaque_rad: 0.42,
 } as const;
+
+// [voix] — voix enregistrées (docs/VOIX.md).
+export const VOIX = {
+  /** Encodage Opus mono (kbit/s) et plafond de l'ensemble des fichiers (Mo). */
+  debit_kbits: 16,
+  plafond_mo: 60,
+  /** Le sous-titre reste affiché ce temps après la fin de la voix (s). */
+  marge_s: 0.8,
+} as const;

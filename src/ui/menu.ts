@@ -130,7 +130,7 @@ export class Menu {
           <label><input type="checkbox" data-opt="flash" ${this.ui.reduireFlash ? 'checked' : ''}/> Réduire les flashs</label>
           <label><input type="checkbox" data-opt="compteur" ${this.ui.montrerCompteur ? 'checked' : ''}/> Compteur de boucle sur le bracelet</label>
           <label><input type="checkbox" data-opt="soustitres" ${this.ui.sousTitresEcran ? 'checked' : ''}/> Sous-titres à l'écran</label>
-          <label><input type="checkbox" data-opt="voix" ${o.voix ? 'checked' : ''}/> Voix synthétique (Web Speech)</label>
+          <label><input type="checkbox" data-opt="voix" ${o.voix ? 'checked' : ''}/> Voix synthétique de secours (Web Speech)</label>
           <label>Volume <input type="range" min="0" max="1" step="0.05" value="${o.volume}" data-opt="volume"/></label>
           <label><input type="checkbox" data-opt="inverser" ${r.inverserY ? 'checked' : ''}/> Inverser l'axe vertical</label>
           <label>Sensibilité <input type="range" min="0.3" max="3" step="0.1" value="${r.sensibilite}" data-opt="sensibilite"/></label>

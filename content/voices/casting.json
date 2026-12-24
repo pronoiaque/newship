@@ -1,0 +1,124 @@
+{
+  "modeles": {
+    "fr_FR-siwis-medium": {
+      "auteur": null,
+      "url": null,
+      "licence": null
+    },
+    "fr_FR-tom-medium": {
+      "auteur": null,
+      "url": null,
+      "licence": null
+    },
+    "fr_FR-gilles-low": {
+      "auteur": null,
+      "url": null,
+      "licence": null
+    },
+    "fr_FR-upmc-medium": {
+      "auteur": null,
+      "url": null,
+      "licence": null
+    }
+  },
+  "voix": {
+    "journal": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.95,
+      "hauteur": 0.96,
+      "filtre": null
+    },
+    "clisse": {
+      "modele": "fr_FR-upmc-medium",
+      "locuteur": 0,
+      "debit": 0.8,
+      "hauteur": 0.9,
+      "filtre": null
+    },
+    "jonc": {
+      "modele": "fr_FR-tom-medium",
+      "locuteur": null,
+      "debit": 1.12,
+      "hauteur": 0.94,
+      "filtre": null
+    },
+    "liane": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.08,
+      "hauteur": 1.2,
+      "filtre": null
+    },
+    "rotin": {
+      "modele": "fr_FR-gilles-low",
+      "locuteur": null,
+      "debit": 0.9,
+      "hauteur": 0.88,
+      "filtre": null
+    },
+    "sisal": {
+      "modele": "fr_FR-upmc-medium",
+      "locuteur": 1,
+      "debit": 0.85,
+      "hauteur": 1,
+      "filtre": "aecho=0.8:0.7:35|60:0.18|0.1"
+    },
+    "raphia": {
+      "modele": "fr_FR-upmc-medium",
+      "locuteur": 0,
+      "debit": 1,
+      "hauteur": 1,
+      "filtre": null
+    },
+    "chanvre": {
+      "modele": "fr_FR-tom-medium",
+      "locuteur": null,
+      "debit": 0.95,
+      "hauteur": 1.04,
+      "filtre": null
+    },
+    "jute": {
+      "modele": "fr_FR-upmc-medium",
+      "locuteur": 0,
+      "debit": 1.15,
+      "hauteur": 1.1,
+      "filtre": null
+    },
+    "alfa": {
+      "modele": "fr_FR-gilles-low",
+      "locuteur": null,
+      "debit": 0.92,
+      "hauteur": 1.02,
+      "filtre": null
+    },
+    "village-a": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.02,
+      "hauteur": 1.04,
+      "filtre": null
+    },
+    "village-b": {
+      "modele": "fr_FR-upmc-medium",
+      "locuteur": 1,
+      "debit": 1.05,
+      "hauteur": 0.98,
+      "filtre": null
+    },
+    "village-enfant": {
+      "modele": "fr_FR-upmc-medium",
+      "locuteur": 0,
+      "debit": 1.1,
+      "hauteur": 1.25,
+      "filtre": null
+    },
+    "village-ancien": {
+      "modele": "fr_FR-tom-medium",
+      "locuteur": null,
+      "debit": 0.82,
+      "hauteur": 0.88,
+      "filtre": null
+    }
+  }
+}

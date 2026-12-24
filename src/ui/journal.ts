@@ -77,7 +77,7 @@ export class Journal {
     private readonly u: Universe,
     private readonly savoir: Savoir,
     private readonly legendes: Pick<Legendes, 'touches' | 'signature'>,
-    private readonly lire: (texte: string) => void,
+    private readonly lire: (textes: string[]) => void,
   ) {
     // Ce que les boucles passées ont laissé.
     for (const e of savoir
@@ -156,7 +156,7 @@ export class Journal {
     const l = this.lieuxDeLaPage();
     if (dy && l.length) this.rang = (this.rang + dy + l.length) % l.length;
     const s = l[this.rang];
-    if (s && (dx || dy)) this.lire([this.nomDe(s), ...this.textesDe(s)].join('. '));
+    if (s && (dx || dy)) this.lire([this.nomDe(s), ...this.textesDe(s)]);
   }
 
   /** Même clé, même image. */
