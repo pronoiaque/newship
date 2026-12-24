@@ -56,7 +56,13 @@ async function demarrer(): Promise<void> {
     scaling.actif = scalingAuto;
     engine.setHardwareScalingLevel(scaling.level);
   });
-  configurerChargeur();
+  configurerChargeur(undefined, (msg) => {
+    const el = document.getElementById('erreur');
+    if (el && (el.hidden || !el.textContent?.trim())) {
+      el.textContent = msg;
+      el.hidden = false;
+    }
+  });
 
   const scene = new Scene(engine);
   scene.skipPointerMovePicking = true;
