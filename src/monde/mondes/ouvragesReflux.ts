@@ -54,6 +54,9 @@ export interface Dalle {
   haut: number;
 }
 
+/** Lampes du fond de la gorge : écart au milieu du Pont (m). */
+const FEUX_GORGE = [-7, 7];
+
 export class OuvragesReflux {
   readonly mobiles: Mobiles;
   readonly fixes: Structures;
@@ -132,6 +135,13 @@ export class OuvragesReflux {
     if (t <= r.debut_s) return 0;
     const loin = Math.acos(Math.max(-1, Math.min(1, dot(d, this.soleil)))) / Math.PI;
     return Math.min(1, Math.max(0, (t - r.debut_s - loin * r.front_s) / r.montee_s));
+  }
+
+  /** Où brillent les lampes, dehors (rues et Pont) ou dessous (galerie et Archive). */
+  lampes(dessous: boolean): Vec3[] {
+    return this.fixes.ouvrages
+      .filter((o) => (dessous ? ['galerie', 'archive'] : ['cite', 'pont']).includes(o.nom))
+      .flatMap((o) => o.segments.filter((s) => s.matiere === 'lueur').map((s) => scale(add(s.a, s.b), 0.5))); // prettier-ignore
   }
 
   get versSoleil(): Vec3 {
@@ -325,6 +335,8 @@ export class OuvragesReflux {
 
     const piles = [-1, 1].map((k) => this.tour(s, k * P.piles_m, 0, 4.8, hc, couches, fond, 0));
     for (const t of piles) this.prises.get(s)!.push({ x: t.x, z: 0, r: 3.6 });
+    // Deux lampes au fond de la gorge éclairent les piles et l'arche par-dessous.
+    for (const z of FEUX_GORGE) this.prises.get(s)!.push({ x: 0, z, r: 1.2 });
     const deja = 4;
     const n = piles[0]!.blocs.length - deja;
     for (let k = 0; k < piles[0]!.blocs.length; k++)
@@ -516,6 +528,11 @@ export class OuvragesReflux {
       tete.fil(bas, add(bas, scale(n, h)), 0.5, 'craie', 0.3);
       tete.fil(add(bas, scale(n, h + 0.4)), add(bas, scale(n, h + 0.9)), 0.3, 'lueur', 0.2);
     };
+    for (const z of FEUX_GORGE) {
+      const b = -REFLUX.gorge.profond_m;
+      tete.fil(pont.pt(0, z, b - 0.5), pont.pt(0, z, b + 1.6), 0.4, 'craie', 0.25);
+      tete.fil(pont.pt(0, z, b + 1.9), pont.pt(0, z, b + 2.4), 0.36, 'lueur', 0.2);
+    }
     borne(-36, -3.6, 5);
     borne(-36, 3.6, 5);
     // La porte de l'Archive : deux jambages et un linteau, visibles de l'autre rive.
