@@ -26,18 +26,18 @@
       "voix": "tisserand",
       "description": "Un métier rond, plus haut qu’un saule. Il tisse tout seul, et je reconnais l’étoffe : Osier, la Navette, l’anneau d’Ourlet. Un fil vert zigzague de l’un à l’autre. C’est mon chemin. Au centre, un nœud attend.",
       "titre": "Le nœud du Métier",
-      "fragment": "Lisse, pour le témoin. Semer : tu noues ton journal ici. La Graine germe, une étoile neuve s’allume, et nous y renaissons. Les tiens meurent, leurs noms restent dans sa lumière. Dénouer : tu tranches le fil. La Graine se fane, le matin ne revient plus. Les tiens meurent aussi, libres, au soir d’une journée qu’ils n’auront vécue qu’une fois. J’ai relu trois fois, pour ne pencher d’aucun côté.",
+      "fragment": "Lisse, pour le témoin. Semer : tu noues ton journal ici. La Graine germe, une étoile neuve s’allume, et nous y renaissons. Les tiens meurent, leurs noms restent dans sa lumière. Dénouer : tu défais ce nœud. La Graine se fane, le matin ne revient plus. Les tiens meurent aussi, libres, au soir d’une journée qu’ils n’auront vécue qu’une fois. J’ai relu trois fois, pour ne pencher d’aucun côté.",
       "porte": [
         "V-CHOIX"
       ],
       "variantes": [
         {
           "description": "Le peigne du Métier va et vient sans personne. À chaque passage, un peu de ma journée entre dans la toile. Je vois le village, gros comme un ongle, et un fil vert qui en part. Il finit ici, sur un nœud.",
-          "fragment": "Deux gestes, témoin. Si tu donnes ton journal au Métier, tu sèmes : de l’étoile morte en naît une autre, avec nous dedans, et l’histoire de ton peuple tissée dans son ciel. Ton peuple, lui, n’y sera plus. Si tu prends les ciseaux, tu dénoues : plus de Graine, plus de matin recommencé. La Veilleuse meurt une seule fois, sur des gens libres. Nous en avons débattu des siècles. Prends ton temps."
+          "fragment": "Deux gestes, témoin. Si tu donnes ton journal au Métier, tu sèmes : de l’étoile morte en naît une autre, avec nous dedans, et l’histoire de ton peuple tissée dans son ciel. Ton peuple, lui, n’y sera plus. Si tu tires le bout court, tu dénoues : plus de Graine, plus de matin recommencé. La Veilleuse meurt une fois, sur des gens libres. Nous en avons débattu des siècles. Prends ton temps."
         },
         {
-          "description": "Ça sent la laine chauffée. Toute ma journée est tendue là, sur un cadre, et mon fil vert la parcourt en biais. Au bout pendent un nœud lâche et une paire de ciseaux. Ils sont à égale distance de ma main.",
-          "fragment": "À gauche, Ourdisse a noué : « Sème. Offre ce que tu as appris, et de cette mort sortira une étoile, où nous vivrons, où l’on se souviendra des tiens. » À droite, Trame : « Dénoue. Coupe, et plus personne ne rejouera leur journée. Elle sera la dernière, et à eux. » Entre les deux, Lisse : « Aucun des deux gestes ne sauve ton monde. Nous te devions cette phrase. »"
+          "description": "Ça sent la laine chauffée. Toute ma journée est tendue là, sur un cadre, et mon fil vert la parcourt en biais. Au bout, un gros nœud, et à côté une page vide, tendue entre deux fils. Ils sont à égale distance de ma main.",
+          "fragment": "À gauche, Ourdisse a noué : « Sème. Offre ce que tu as appris, et de cette mort sortira une étoile, où nous vivrons, où l’on se souviendra des tiens. » À droite, Trame : « Dénoue. Tire le bout, et plus personne ne rejouera leur journée. Elle sera la dernière, et à eux. » Entre les deux, Lisse : « Aucun des deux gestes ne sauve ton monde. Nous te devions cette phrase. »"
         }
       ]
     },
