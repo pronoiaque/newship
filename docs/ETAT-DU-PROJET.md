@@ -2,7 +2,15 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : sol varié et brume de distance (2026-12-24)
+## Dernier jalon : Diapason, sprint 2 (2026-12-24)
+
+- **Orgues de quartz** (60 tubes), **Salle des diapasons** (12 fourches, une couleur par figure),
+  **gouffre et Pont de prismes** : solide 12 s, un Chant sur trois. Tests avec le vrai joueur : on
+  traverse en courant dès le début du Chant, on tombe en dehors.
+- Le fond du gouffre s'ouvre pendant ce même Chant : tomber mène à la cavité.
+- Reste (sprint 3) : Brèche, Prisonnier, géodes, objets de la cavité, Harmonique, Navette.
+
+## Jalon précédent : sol varié et brume de distance (2026-12-24)
 
 - **Sol** (`src/rendu/materiaux/sol.ts`) : de près, un bruit lent choisit par plages le sens et le
   décalage du carreau. Répétition mesurée à 9 m : 0,064 → 0,041, à coût égal.

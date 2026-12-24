@@ -28,6 +28,7 @@ import { PluginLisiere } from './materiaux/lisiere';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
+import { VueLueursChant } from './lueursChant';
 import { VueJets, dessinerOuvrages } from './structures';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
@@ -63,6 +64,7 @@ export class VueCorps {
   private volume: Mesh | null = null;
   private versionVolume = '';
   private imposteur: Mesh | null = null;
+  private lueurs: VueLueursChant | null = null;
   private horloge = 0;
   private ouvrages: Mesh[] | null = null;
   private jets: VueJets | null = null;
@@ -166,6 +168,15 @@ export class VueCorps {
       for (const m of this.ouvrages ?? []) m.setEnabled(pres);
       if (pres && f.jets && !this.jets) this.jets = new VueJets(this.scene, f.jets, this.racine);
       this.jets?.mettreAJour(t, pres);
+      if (pres && f.chantants && f.croute)
+        this.lueurs ??= new VueLueursChant(this.scene, f.chantants, this.racine);
+      this.lueurs?.mettreAJour(
+        f.croute!.chant.etat(t),
+        f.croute!.chant.reste(t),
+        f.chantants!.porte(t),
+        t,
+        pres && !this.masquee,
+      );
     }
     this.cavites?.mettreAJour(camLocal, t, VueCorps.atelier);
     if (this.masquee) {
