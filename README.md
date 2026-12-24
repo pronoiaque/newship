@@ -41,7 +41,7 @@ de compétences : **seulement du savoir**.
 
 ### 🏘️ Claie, le village des Vanniers
 
-49 habitants y vivent leur journée, la même à chaque boucle. Les neuf personnages nommés ont leur
+Les Vanniers y vivent leur journée, la même à chaque boucle. Les neuf personnages nommés ont leur
 voix, et leurs rumeurs à confier.
 
 | 🧺 Claie, sous les saules géants | 💬 Liane, sur la place |
