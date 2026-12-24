@@ -197,7 +197,8 @@ export class OuvragesGraine {
   private poserLieux(arrivees: number[]): ReadonlyMap<string, Vec3> {
     const [a, b, c] = arrivees as [number, number, number];
     return new Map([
-      ['gr1', place(PAROI, 7.5 / PAROI, 0.6)],
+      // Derrière le voile, hors de portée de main tant qu'il est baissé.
+      ['gr1', place(PAROI, 21 / PAROI, 0.6)],
       ['gr2', place(M.balcon_m, Math.PI / 2, a + 0.3)],
       ['gr3', place(PAROI, 100 * RAD, b)],
       ['gr4', place(PAROI, 172 * RAD, c)],

@@ -1235,8 +1235,17 @@ export const GRAINE = {
 export const CORNET = {
   /** Le cornet reste aux lèvres après le dernier son (s) : on règle la note suivante en silence. */
   levres_s: 1.6,
+  /** Hauteur de départ, entre deux notes : on accorde d'abord. */
+  repos: 2.4,
   /** Regard (rad) pour monter d'une note. */
   regardParNote_rad: 0.12,
+  /** Main immobile ce temps (s), la note se cale sur la plus proche, à cette vitesse (notes/s). */
+  calage_s: 0.25,
+  calage_parS: 1.5,
+  /** Vitesse du glissé après une poussée (notes/s). */
+  glisse_parS: 8,
+  /** Écart admis (centièmes de demi-ton). */
+  justesse_cents: 45,
   /** Une note tenue ce temps compte, même liée à la suivante (s) ; plus brève, c'est un passage. */
   note_s: 0.3,
   breve_s: 0.06,

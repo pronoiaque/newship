@@ -1103,7 +1103,12 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | Clé | Valeur | Sens |
 |---|---|---|
 | `CORNET.levres_s` | 1.6 | le cornet reste aux lèvres après un son |
+| `CORNET.repos` | 2.4 |  |
 | `CORNET.regardParNote_rad` | 0.12 | regard pour une note |
+| `CORNET.calage_s` | 0.25 |  |
+| `CORNET.calage_parS` | 1.5 |  |
+| `CORNET.glisse_parS` | 8 |  |
+| `CORNET.justesse_cents` | 45 |  |
 | `CORNET.note_s` | 0.3 | plus brève, c’est un passage |
 | `CORNET.breve_s` | 0.06 | plus bref, ce n’est rien |
 | `CORNET.oubliRythme_s` | 2.5 | silence qui remet le rythme à zéro |

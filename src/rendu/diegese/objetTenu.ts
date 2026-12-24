@@ -11,6 +11,8 @@ import {
 } from '../../modeles/portes';
 import { CARNET_PX } from '../../ui/journal';
 import type { Ctx } from '../../ui/dessin';
+import type { CornetJoue } from '../../jeu/seuil';
+import { GesteDuCornet } from './cornetJoue';
 import { GROUPE_MAINS, Toile, adoucir, batir, glisser } from './support';
 
 export type GenreObjet = 'carnet' | 'apercu' | 'carte' | 'cornet';
@@ -37,6 +39,7 @@ export class ObjetTenu {
   private monte = 0;
   private readonly p = POSES.carnet.p.clone();
   private readonly r = POSES.carnet.r.clone();
+  private readonly geste: GesteDuCornet;
 
   constructor(scene: Scene, parent: TransformNode, materiau: (m: MatiereObjet) => Material) {
     this.racine = new TransformNode('v-objet-tenu', scene);
@@ -57,6 +60,7 @@ export class ObjetTenu {
       carte: objet('carte', construireCarte()),
       cornet: objet('cornet', construireCornet()),
     };
+    this.geste = new GesteDuCornet(scene, this.objets.cornet);
   }
 
   /** Objet visible en ce moment. */
@@ -68,6 +72,7 @@ export class ObjetTenu {
     dt: number,
     voulu: GenreObjet | null,
     dessin: { cle: string; f: (ctx: Ctx) => void } | null,
+    joue: CornetJoue | null = null,
   ): void {
     const change = voulu !== null && this.genre !== null && maison(voulu) !== maison(this.genre);
     if (voulu && (!this.genre || (change && this.monte === 0))) {
@@ -85,11 +90,13 @@ export class ObjetTenu {
     Vector3.LerpToRef(this.p, POSES[g].p, k, this.p);
     Vector3.LerpToRef(this.r, POSES[g].r, k, this.r);
     const bas = 1 - adoucir(this.monte);
-    this.racine.position.set(this.p.x, this.p.y - bas * this.p.z * 1.1, this.p.z);
+    const [p, r] = [this.p.clone(), this.r.clone()];
+    if (g === 'cornet') this.geste.poser(dt, joue, p, r);
+    this.racine.position.set(p.x, p.y - bas * p.z * 1.1, p.z);
     Quaternion.RotationYawPitchRollToRef(
-      this.r.y,
-      this.r.x + bas * 0.7,
-      this.r.z,
+      r.y,
+      r.x + bas * 0.7,
+      r.z,
       this.racine.rotationQuaternion!,
     );
     if (dessin && voulu && !change) this.toile.peindre(`${voulu}|${dessin.cle}`, dessin.f);
