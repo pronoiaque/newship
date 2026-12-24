@@ -47,6 +47,8 @@ de compétences : **seulement du savoir**.
 
 ### 🪐 Les mondes
 
+![Liane, sur la place de Claie : les habitants ont leur voix](docs/img/liane.jpg)
+
 | 🌿 **Osier** et ses nuages | 💧 La rivière, et un anneau qui mène ailleurs |
 |---|---|
 | ![Osier vu de l'espace](docs/img/osier.jpg) | ![Rivière](docs/img/riviere.jpg) |
@@ -96,7 +98,8 @@ de compétences : **seulement du savoir**.
 | ⛰️ Relief | **une forme procédurale (SDF) par corps** : rendu, collisions et marche à partir de la même source ; elle change avec l'heure (givre, brume, pierres qui remontent) |
 | 📱 Performance | scaling adaptatif de 1,5 à 2 · PC modeste **60 i/s**, tablette **30 i/s** |
 | 🕹️ Entrées | clavier, souris, tactile, et **joystick Thrustmaster T.16000M** entièrement réglable, en trois niveaux : basique, simple, complet |
-| 🗣️ Voix | **babil procédural** pour les Tisserands ; lecture de tous les textes (Piper en local) en préparation |
+| 🗣️ Voix | **658 répliques enregistrées** (30 min, 3,75 Mo) : habitants et carnet, générées hors ligne avec Piper ; babil procédural en repli |
+| 🎵 Musique | **synthétisée** en Web Audio, sans fichier : un thème pour Osier, l'espace, Lisière, Diapason, Soufflet et Reflux, qui suit l'heure et la scène |
 | 📴 Hors ligne | narration pré-générée, PWA : **aucun appel réseau en jeu** |
 
 ## 🚀 Lancer
@@ -134,7 +137,7 @@ menu **F1**, ajoutent les autres.
 | 🛸 | **M2** Rails orbitaux, vaisseau, cockpit, relief SDF, T.16000M | ✅ livré |
 | 👨‍🚀 | **M3** Scaphandre, marche sur relief, grottes | ✅ livré |
 | ⏳ | **M4** Boucle, supernova, journal | ✅ livré |
-| 📜 | **M5** Contenu narratif | ✅ livré (voix en préparation) |
+| 📜 | **M5** Contenu narratif | ✅ livré, voix enregistrées |
 | 📱 | **M6** Mobile, audio adaptatif, PWA | ✅ livré |
 | 🏘️ | **EVO-06** Monde vivant : la Claie, ses habitants, ses sentiers, ses objets | ✅ livré |
 | 🌅 | **EVO-07** Lisière et Escarbille : une aube que l'on suit à pied | ✅ livré |
@@ -159,7 +162,7 @@ menu **F1**, ajoutent les autres.
 | [`PILOTAGE.md`](docs/PILOTAGE.md) | 🧭 pilote d'appoint et Quêteur : conflits, calculs, scénarios, calibration |
 | [`JOYSTICK.md`](docs/JOYSTICK.md) | 🕹️ T.16000M : quatre modes, boutons et axes par défaut |
 | [`RELIEF.md`](docs/RELIEF.md) | ⛰️ corps modelés, transitions de l'espace au sol, marche |
-| [`VOIX.md`](docs/VOIX.md) | 🗣️ synthèse vocale |
+| [`VOIX.md`](docs/VOIX.md) | 🗣️ voix enregistrées : casting, prononciation, génération |
 | [`VALEURS.md`](docs/VALEURS.md) | 🔢 toutes les constantes, synchronisées au code par un test |
 | [`EVOLUTIONS.md`](docs/EVOLUTIONS.md) · [`GUIDE-PATCHS.md`](docs/GUIDE-PATCHS.md) | 🔧 refontes et méthode de patch |
 | [`PLAN-EVO-07-MONDES.md`](docs/PLAN-EVO-07-MONDES.md) · [`mondes/`](docs/mondes) | 🪐 plan des autres mondes, une fiche par astre |
@@ -171,5 +174,5 @@ menu **F1**, ajoutent les autres.
 
 <div align="center">
 <sub>🌱 Successeur d'<i>Echo Solaris</i>. Inspiré d'Outer Wilds (Mobius Digital / Annapurna Interactive) ;
-aucun contenu d'Outer Wilds n'est utilisé. Tous droits réservés.</sub>
+aucun contenu d'Outer Wilds n'est utilisé. Crédits des assets et des voix : <a href="CREDITS.md">CREDITS.md</a>. Tous droits réservés.</sub>
 </div>

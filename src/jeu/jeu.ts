@@ -15,6 +15,7 @@ import {
   PNJ,
   SUPPORTS,
   VAISSEAU,
+  VOIX,
 } from '../config/valeurs';
 import { Monde } from '../monde/monde';
 import { Horloge } from '../temps/horloge';
@@ -170,6 +171,7 @@ export class Jeu {
     balancement: !matchMedia('(prefers-reduced-motion: reduce)').matches,
     voix: false,
     volume: 0.7,
+    musique: 0.7,
   };
   private readonly pas = new FixedStepper(1 / PHYSIQUE.hz, PHYSIQUE.pasMaxParFrame);
   enPause = false;
@@ -347,11 +349,12 @@ export class Jeu {
       this.verrou.liberer();
     }
     this.vaisseau.assistance = this.options.assistance;
-    this.audio.regler(this.options.volume, this.options.voix);
+    this.audio.regler(this.options.volume, this.options.voix, this.options.musique);
   }
 
   /** Réveil au Hamac d'Osier (début de partie ou de boucle). */
   reveil(premier: boolean): void {
+    this.audio.taire();
     const u = this.univers;
     const lieu = this.lieux.find((l) => l.id === u.boucle.reveil.lieu)!;
     const corps = u.boucle.reveil.corps;
@@ -913,8 +916,9 @@ export class Jeu {
     );
     this.habitants?.parlerA(h);
     this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
-    this.ui.sousTitrer(`${h.nom} : ${r.texte}`, PNJ.replique_s * 1000);
-    this.audio.babil(h.id, r.texte);
+    const dit = this.audio.parler(h.id, h.voix, [r.texte]);
+    const duree = Math.max(PNJ.replique_s, dit + VOIX.marge_s);
+    this.ui.sousTitrer(`${h.nom} : ${r.texte}`, duree * 1000);
     if (r.apprend) {
       this.savoir.apprendre([r.apprend], t, lieu?.id ?? null);
       this.ui.annoncer(this.savoir.texte(r.apprend), 'savoir');
@@ -1076,9 +1080,10 @@ export class Jeu {
     const pnj = this.univers.personnages.find((p) => p.lieu === lieu.id);
     const nouveaux = v.appris.filter((x) => !x.startsWith('K-'));
     if (pnj && !this.habitants?.pret && v.manque.length === 0) {
-      const texte = pnj.donne.map((d) => this.savoir.texte(d)).join(' ');
-      this.ui.sousTitrer(`${pnj.nom} : ${texte}`, 9000);
-      this.audio.babil(pnj.id, texte);
+      const textes = pnj.donne.map((d) => this.savoir.texte(d));
+      const dit = this.audio.parler(pnj.id, pnj.id, textes);
+      const duree = Math.max(9, dit + VOIX.marge_s);
+      this.ui.sousTitrer(`${pnj.nom} : ${textes.join(' ')}`, duree * 1000);
     }
     for (const id of nouveaux) this.ui.annoncer(this.savoir.texte(id), 'savoir');
     if (nouveaux.length) this.audio.carillon();
@@ -1116,7 +1121,7 @@ export class Jeu {
           return;
         }
         this.savoir.conclure(fin.id);
-        this.audio.dire(fin.resume);
+        this.audio.dire([fin.resume]);
         this.journal.proposer(
           fin.nom,
           `${fin.resume} — Fins vues : ${this.savoir.fins().length} sur ${this.univers.fins.length}.`,
@@ -1566,6 +1571,30 @@ export class Jeu {
       chant,
       dansAtm ? 0.5 : 0,
       etat ? (etat.actif ? etat.figure : etat.suivante).note : 1,
+    );
+    // La combe de Claie est centrée sur le Hamac.
+    const place = this.lieux.find((l) => l.id === this.univers.boucle.reveil.lieu)!;
+    const alerte = this.horloge.avertissement;
+    const forme = m.formes.get(mobile.corps);
+    const phase = forme?.givre?.moment(normalize(mobile.p), t).phase;
+    const respiration = forme?.respirant?.respiration;
+    const sousBrume = (respiration?.profondeur(mobile.p, t) ?? 0) > 0;
+    const harpes = this.lieux.find((l) => l.id === 'li7');
+    this.audio.jouerMusique(
+      {
+        corps: mobile.corps,
+        altitudeR: alt / m.rails.def(mobile.corps).rayon,
+        village_m: mobile.corps === place.corps ? length(sub(mobile.p, place.p)) : Infinity,
+        fin: this.ecole ? -1 : (t - alerte) / (this.horloge.duree - alerte),
+        sousTerre: sousBrume ? 1 : this.sousTerre(),
+        jour: phase ? { nuit: 0, bande: 0.5, jour: 1 }[phase] : 0.5,
+        souffle: respiration?.souffle(t) ?? 0,
+        harpes_m:
+          harpes && harpes.corps === mobile.corps ? length(sub(mobile.p, harpes.p)) : Infinity,
+        reste_s: this.ecole ? Infinity : this.horloge.restant(),
+        finie: this.finEnCours,
+      },
+      chant,
     );
     this.sonMondes.mettreAJour(this.audio.graphe, alt < 400 ? this.melangeMonde(mobile, t) : null);
   }

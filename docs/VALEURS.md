@@ -866,6 +866,33 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `PNJ.appointNuit` | 0.05 |
 | `PNJ.appointJour` | 0.3 |
 
+## [voix]
+
+| Clé | Valeur |
+|---|---|
+| `VOIX.debit_kbits` | 16 |
+| `VOIX.plafond_mo` | 60 |
+| `VOIX.marge_s` | 0.8 |
+
+## [musique]
+
+| Clé | Valeur |
+|---|---|
+| `MUSIQUE.niveau` | 0.9 |
+| `MUSIQUE.parole` | 0.4 |
+| `MUSIQUE.chant` | 0.2 |
+| `MUSIQUE.bourdon` | 0.35 |
+| `MUSIQUE.fondu_s` | 4 |
+| `MUSIQUE.avance_s` | 0.6 |
+| `MUSIQUE.espaceR` | 0.6 |
+| `MUSIQUE.solR` | 0.4 |
+| `MUSIQUE.village_m` | 90 |
+| `MUSIQUE.villageFondu_m` | 150 |
+| `MUSIQUE.repos_s` | 95 |
+| `MUSIQUE.silenceFin_s` | 10 |
+| `MUSIQUE.harpes_m` | 160 |
+| `MUSIQUE.presHarpes` | 0.25 |
+
 ## Pilotage assisté (`PILOTAGE`)
 
 Calcul et réglage : `docs/PILOTAGE.md`.

@@ -1,0 +1,109 @@
+{
+  "modeles": {
+    "fr_FR-siwis-medium": {
+      "auteur": "SIWIS (Honnet et al.), base Hi-Fi TTS",
+      "url": "https://datashare.is.ed.ac.uk/handle/10283/2353",
+      "licence": "CC-BY-4.0"
+    }
+  },
+  "voix": {
+    "journal": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.95,
+      "hauteur": 0.9,
+      "filtre": null
+    },
+    "clisse": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.85,
+      "hauteur": 0.85,
+      "filtre": null
+    },
+    "jonc": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.12,
+      "hauteur": 0.78,
+      "filtre": null
+    },
+    "liane": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.05,
+      "hauteur": 1.2,
+      "filtre": null
+    },
+    "rotin": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.92,
+      "hauteur": 0.74,
+      "filtre": null
+    },
+    "sisal": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.85,
+      "hauteur": 0.95,
+      "filtre": "aecho=0.9:0.6:40:0.12"
+    },
+    "raphia": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.98,
+      "hauteur": 1.02,
+      "filtre": null
+    },
+    "chanvre": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1,
+      "hauteur": 0.82,
+      "filtre": null
+    },
+    "jute": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.12,
+      "hauteur": 1.08,
+      "filtre": null
+    },
+    "alfa": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.9,
+      "hauteur": 0.88,
+      "filtre": null
+    },
+    "village-a": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.05,
+      "hauteur": 1.04,
+      "filtre": null
+    },
+    "village-b": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.05,
+      "hauteur": 0.8,
+      "filtre": null
+    },
+    "village-enfant": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.08,
+      "hauteur": 1.28,
+      "filtre": null
+    },
+    "village-ancien": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.85,
+      "hauteur": 0.76,
+      "filtre": null
+    }
+  }
+}

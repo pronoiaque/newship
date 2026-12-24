@@ -55,18 +55,51 @@ donnerait de la variété. Les modèles exacts, leur qualité et surtout **leur 
 **à vérifier au moment de M5** : je ne les ai pas contrôlés en ligne. Une voix dont la
 licence n'est pas compatible est écartée par le script.
 
-## Fichiers (à créer en M5)
+## Fichiers
 
-- `content/voices/casting.json` : personnage → modèle Piper, locuteur, débit, hauteur, traitement.
-- `content/voices/lexique.json` : prononciation des noms propres.
-- `content/voices/manifest.json` : généré (id, empreinte, voix, durée, fichier, arc).
-- `assets/voices/<arc>/*.opus` : généré, sous Git LFS.
-- `tools/generate-voices.ts` : génération incrémentale, contrôle du budget, contrôle des licences.
-- `VALEURS.md §[voix]` : débit Opus, plafond, ducking, débit de lecture par défaut, seuils de préchargement.
+- `content/voices/casting.json` : modèles Piper (auteur, URL, licence) et, par voix, modèle, locuteur,
+  débit, hauteur, filtre ffmpeg. **Proposition** : à régler à l'écoute.
+- `content/voices/lexique.json` : mot → prononciation (mots entiers).
+- `tools/generate-voices.ts` et `tools/voix/` : inventaire, génération incrémentale, licences, budget.
+- `public/voix/<clé>.opus` (Git LFS) et `public/voix/index.json` : générés. La clé vient de la voix et
+  du texte exact : un texte retouché revient au babil jusqu'à la génération suivante.
+- `src/audio/lecteurVoix.ts` : lecture en jeu. Sans enregistrement : babil (personnages) ou Web Speech
+  (journal, en option).
+
+## Générer
+
+Il faut Piper, ffmpeg (libopus) et les modèles `<nom>.onnx` avec leur `.onnx.json` dans un dossier.
+
+```sh
+npx tsx tools/generate-voices.ts                                            # inventaire
+npx tsx tools/generate-voices.ts --piper piper --modeles ~/piper --essai    # 3 répliques par voix
+npx tsx tools/generate-voices.ts --piper piper --modeles ~/piper            # tout, pour le jeu
+npx tsx tools/assets/credits.ts --ecrire                                    # crédits des modèles
+```
+
+`--voix clisse,jonc` limite aux voix nommées. L'essai écrit dans `assets-sources/voix-essai/` (ignoré
+par git) sans contrôle de licence. La génération pour le jeu s'arrête tant que l'auteur, l'URL et la
+licence de chaque modèle ne sont pas renseignés dans `casting.json` (liste blanche des assets).
+
+## État (2026-12-24)
+
+658 répliques générées (30 min, 3,75 Mo) et acceptées par l'auteur : habitants de Claie,
+villageois (4 voix partagées), noms de lieux, connaissances et fins.
+
+Modèle retenu : `fr_FR-siwis-medium` (CC-BY 4.0) pour toutes les voix, avec hauteur et débit propres à
+chacune. Écartés : `mls` (inaudible à l'écoute), `tom` (AGPLv3), `upmc` (CC-BY-SA 4.0, hors liste
+blanche), `gilles` (perd les voyelles nasales).
+
+Piper lit mal certains textes : « Mm » devenait « millimètre », « 40 s » « quarante esse », « 12:00 »
+« douze heures zéro zéro ». `prononcer` (`tools/voix/casting.ts`) écrit heures et unités en toutes
+lettres, le lexique corrige les mots ; les sous-titres ne changent pas.
+
+Ne sont pas couverts : les
+annonces à l'écran, les indices de lieux, les notes de Vime. Le chargement se fait réplique par
+réplique et non par arc : à ce volume, l'arc n'apporte rien. Pas encore de ducking.
 
 ## Points à vérifier
 
-- Les licences des voix Piper retenues (usage dans un jeu, crédits exigés).
 - La qualité de la prononciation des noms inventés : le lexique peut ne pas suffire pour certaines voix.
 - La durée totale réelle une fois les textes générés en M5 (l'estimation ci-dessus est grossière).
 - Le stockage hors ligne : la limite de cache des navigateurs mobiles devrait laisser passer

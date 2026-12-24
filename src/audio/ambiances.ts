@@ -148,7 +148,7 @@ export class Ambiances {
       }
       v.prochain = ctx.currentTime + 0.35 + Math.random() * (Math.random() < 0.2 ? 3 : 0.8);
     } else if (v.type === 'carillons') {
-      const notes = [1046.5, 1174.7, 1318.5, 1568, 1760];
+      const notes = [1174.7, 1318.5, 1480, 1760, 1975.5];
       const n = 1 + Math.floor(Math.random() * 3);
       for (let k = 0; k < n; k++) {
         const o = ctx.createOscillator();

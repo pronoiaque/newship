@@ -1,11 +1,15 @@
-import { BORD } from '../config/valeurs';
+import { BORD, MUSIQUE } from '../config/valeurs';
 import { SonCabine } from './cabine';
+import { LecteurVoix } from './lecteurVoix';
+import { type Scene, choisirMusique } from './musique/choix';
+import { Musique } from './musique/musique';
+import { VOIX_JOURNAL } from './repliques';
 
-/** Accord de cloches du Chant, à la note la plus grave. */
-const CHANT_HZ = [261.6, 392, 523.2, 659.3];
+/** Accord de cloches du Chant, à la note la plus grave : ré, la, ré, fa dièse. */
+const CHANT_HZ = [293.66, 440, 587.33, 739.99];
 
 /**
- * Audio procédural (Web Audio, aucun fichier) : drone d'ambiance qui s'assombrit avec la boucle,
+ * Audio procédural (Web Audio ; seuls fichiers : les voix enregistrées, si elles existent) : drone d'ambiance qui s'assombrit avec la boucle,
  * souffle des réacteurs, Chant de Diapason, babil des personnages (formants aléatoires mais
  * déterministes par personnage), repli Web Speech pour les textes, grondement de supernova.
  * Le contexte ne démarre qu'au premier geste du joueur (règle des navigateurs).
@@ -19,7 +23,12 @@ export class Audio {
   /** Tout ce qui sonne dehors (vent, drone, chant, ambiances) : la coque l'étouffe. */
   private dehors: { entree: GainNode; filtre: BiquadFilterNode } | null = null;
   private cabine: SonCabine | null = null;
+  private readonly lecteur = new LecteurVoix(`${import.meta.env.BASE_URL}voix/`);
+  private musique: Musique | null = null;
+  /** Fin du babil en cours (heure du contexte). */
+  private babilJusqua = 0;
   volume = 0.7;
+  volumeMusique = 0.7;
   voix = false;
 
   /** À appeler sur un geste utilisateur. */
@@ -39,6 +48,9 @@ export class Audio {
       entree.connect(mur).connect(maitre);
       this.dehors = { entree, filtre: mur };
       this.cabine = new SonCabine(ctx, maitre);
+      // La musique n'est pas dans le monde : ni la coque ni la distance ne l'étouffent.
+      this.musique = new Musique(ctx, maitre);
+      void this.lecteur.charger();
       // Drone : trois sinus désaccordés, filtrés.
       const filtre = ctx.createBiquadFilter();
       filtre.type = 'lowpass';
@@ -106,8 +118,9 @@ export class Audio {
     this.cabine?.mettreAJour(k);
   }
 
-  regler(volume: number, voix: boolean): void {
+  regler(volume: number, voix: boolean, volumeMusique: number): void {
     this.volume = volume;
+    this.volumeMusique = volumeMusique;
     this.voix = voix;
     if (this.maitre && this.ctx)
       this.maitre.gain.setTargetAtTime(volume, this.ctx.currentTime, 0.1);
@@ -124,7 +137,8 @@ export class Audio {
     const t = ctx.currentTime;
     if (this.drone) {
       this.drone.filtre.frequency.setTargetAtTime(600 - fin * 380, t, 0.5);
-      this.drone.gain.gain.setTargetAtTime(0.04 + fin * fin * 0.08, t, 0.5);
+      const place = this.musique?.theme && this.volumeMusique > 0 ? MUSIQUE.bourdon : 1;
+      this.drone.gain.gain.setTargetAtTime((0.04 + fin * fin * 0.08) * place, t, 0.5);
       this.drone.osc[2]!.detune.setTargetAtTime(fin * -60, t, 1);
     }
     if (this.souffle) {
@@ -137,8 +151,63 @@ export class Audio {
     }
   }
 
+  /**
+   * Musique, à chaque image : elle s'efface sous les voix, et devant le Chant de Diapason
+   * (`chant` ∈ [0, 1]), qui est un indice.
+   */
+  jouerMusique(scene: Scene, chant: number): void {
+    const { ctx, musique } = this;
+    if (!ctx || !musique) return;
+    const etat = choisirMusique(scene, musique.theme);
+    // Musique coupée : on n'écrit plus de notes.
+    if (this.volumeMusique === 0) etat.theme = null;
+    const parle =
+      this.lecteur.parle ||
+      ctx.currentTime < this.babilJusqua ||
+      (this.voix && typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking);
+    const place =
+      etat.place *
+      (parle ? MUSIQUE.parole : 1) *
+      (1 - (1 - MUSIQUE.chant) * Math.min(1, chant * 3));
+    musique.regler(MUSIQUE.niveau * this.volumeMusique * place, parle ? 0.3 : 1.2);
+    musique.avancer(ctx.currentTime, etat);
+  }
+
+  /**
+   * Un personnage parle : sa voix enregistrée si elle existe, sinon le babil. Renvoie la durée (s)
+   * de l'enregistrement, 0 sans lui.
+   */
+  parler(graine: string, voix: string, textes: readonly string[]): number {
+    const secours = (): void => this.babil(graine, textes.join(' '));
+    if (this.enregistre(voix, textes, secours)) return this.lecteur.duree(voix, textes);
+    this.taire();
+    secours();
+    return 0;
+  }
+
+  /** La voix du journal lit : enregistrement, sinon Web Speech (option). */
+  dire(textes: readonly string[]): void {
+    const secours = (): void => this.synthese(textes.join('. '));
+    if (this.enregistre(VOIX_JOURNAL, textes, secours)) return;
+    this.taire();
+    secours();
+  }
+
+  /** Coupe la parole en cours. */
+  taire(): void {
+    this.lecteur.taire();
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+  }
+
+  private enregistre(voix: string, textes: readonly string[], secours: () => void): boolean {
+    if (!this.ctx || !this.maitre) return false;
+    if (!this.lecteur.jouer(this.ctx, this.maitre, voix, textes, secours)) return false;
+    if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+    return true;
+  }
+
   /** Babil procédural d'un personnage (syllabes formantées, hauteur propre à la graine). */
-  babil(graine: string, texte: string): void {
+  private babil(graine: string, texte: string): void {
     const ctx = this.ctx;
     if (ctx && this.maitre) {
       let h = 0;
@@ -165,12 +234,13 @@ export class Audio {
         o.stop(t + 0.14);
         t += 0.13 + ((h >> i) & 3) * 0.015;
       }
+      this.babilJusqua = t;
     }
-    this.dire(texte);
+    this.synthese(texte);
   }
 
   /** Repli Web Speech (option « voix synthétique »). */
-  dire(texte: string): void {
+  private synthese(texte: string): void {
     if (!this.voix || typeof speechSynthesis === 'undefined') return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(texte);

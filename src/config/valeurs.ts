@@ -1195,3 +1195,38 @@ export const DIEGESE = {
   viseur_rad: 0.024,
   plaque_rad: 0.42,
 } as const;
+
+// [voix] — voix enregistrées (docs/VOIX.md).
+export const VOIX = {
+  /** Encodage Opus mono (kbit/s) et plafond de l'ensemble des fichiers (Mo). */
+  debit_kbits: 16,
+  plafond_mo: 60,
+  /** Le sous-titre reste affiché ce temps après la fin de la voix (s). */
+  marge_s: 0.8,
+} as const;
+
+// [musique] — musique adaptative, synthétisée (src/audio/musique/).
+export const MUSIQUE = {
+  /** Niveau général, puis part gardée sous une voix (−8 dB) et sous le Chant de Diapason. */
+  niveau: 0.9,
+  parole: 0.4,
+  chant: 0.2,
+  /** Part gardée du bourdon d’ambiance quand un thème joue (−9 dB). */
+  bourdon: 0.35,
+  /** Fondu entre deux thèmes, avance d’écriture des mesures (s). */
+  fondu_s: 4,
+  avance_s: 0.6,
+  /** On quitte un monde au-dessus de `espaceR`, on y revient sous `solR` (rayons du corps). */
+  espaceR: 0.6,
+  solR: 0.4,
+  /** Claie : présence entière jusqu’à cette distance du Hamac, puis fondu (m). */
+  village_m: 90,
+  villageFondu_m: 150,
+  /** Silence après deux tours (s) : la musique vient par moments. */
+  repos_s: 95,
+  /** Elle se tait avant la supernova (s). */
+  silenceFin_s: 10,
+  /** Près des Tours de fil de Lisière (m), part gardée (−12 dB). */
+  harpes_m: 160,
+  presHarpes: 0.25,
+} as const;

@@ -5,12 +5,18 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fichiersAssets, genererCredits, lireRegistre, verifierTout } from './inspection';
+import {
+  fichiersAssets,
+  genererCredits,
+  lireModelesVoix,
+  lireRegistre,
+  verifierTout,
+} from './inspection';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const erreurs = await verifierTout(racine);
 const credits = join(racine, 'CREDITS.md');
-const attendu = genererCredits(lireRegistre(racine));
+const attendu = genererCredits(lireRegistre(racine), lireModelesVoix(racine));
 if (!existsSync(credits) || readFileSync(credits, 'utf8') !== attendu) {
   erreurs.push('CREDITS.md pas à jour : lancer npx tsx tools/assets/credits.ts --ecrire');
 }

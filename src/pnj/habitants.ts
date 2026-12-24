@@ -62,6 +62,8 @@ export interface Habitant {
   id: string;
   nom: string;
   nomme: boolean;
+  /** Voix du casting (`content/voices/casting.json`). */
+  voix: string;
   /** Fichier du modèle (`personnages/habitants/<modele>.glb`). */
   modele: string;
   echelle: number;
@@ -73,6 +75,13 @@ export interface Habitant {
   /** Décalage de phase (0 à 1) : animations et place autour d'un point partagé. */
   phase: number;
 }
+
+/** Voix partagées par les villageois anonymes. */
+export const VOIX_VILLAGE = {
+  enfant: 'village-enfant',
+  ancien: 'village-ancien',
+  adultes: ['village-a', 'village-b'],
+} as const;
 
 export const donneesPnj = (): DonneesPnj => pnjJson as unknown as DonneesPnj;
 
@@ -89,6 +98,7 @@ export function peupler(longueur: (de: string, vers: string) => number): Habitan
   const out: Habitant[] = d.nommes.map((n, i) => ({
     ...n,
     nomme: true,
+    voix: n.id,
     modele: n.id,
     fixe: n.fixe?.lieu,
     phase: (i * 0.37) % 1,
@@ -105,6 +115,11 @@ export function peupler(longueur: (de: string, vers: string) => number): Habitan
       id: `villageois_${i + 1}`,
       nom: enfant ? 'Enfant de Claie' : ancien ? 'Ancien de Claie' : 'Habitant de Claie',
       nomme: false,
+      voix: enfant
+        ? VOIX_VILLAGE.enfant
+        : ancien
+          ? VOIX_VILLAGE.ancien
+          : VOIX_VILLAGE.adultes[i % 2]!,
       modele: `villageois_${String(type + 1).padStart(2, '0')}`,
       echelle: enfant ? 0.66 + r() * 0.12 : 0.9 + r() * 0.16,
       profil: {
