@@ -15,6 +15,8 @@ import type { Interface, Relais } from '../../ui/interface';
 import { type Journal, heureNote } from '../../ui/journal';
 import type { Legendes } from '../../ui/touches';
 import type { VueNasse } from '../nasse';
+import type { TexteLecon } from '../../ui/ardoiseEcole';
+import { Ardoise } from './ardoise';
 import { Bracelet } from './bracelet';
 import { Etiquettes, type Hamac } from './etiquettes';
 import { type GenreObjet, ObjetTenu } from './objetTenu';
@@ -43,6 +45,8 @@ export interface EtatDiegese {
   connu: (id: string) => boolean;
   /** Habitant, objet à lire ou nacelle à portée : ce que fait la touche d'action. */
   invite: { nom: string; texte: string; noeud: TransformNode } | null;
+  /** Leçon d'apprentissage en cours, ou null hors de l'école. */
+  lecon: TexteLecon | null;
 }
 
 interface Pieces {
@@ -70,6 +74,9 @@ export class Diegese implements Relais {
   readonly verriere: Verriere;
   readonly etiquettes: Etiquettes;
   private readonly visiere: Visiere;
+  /** Leçon d'apprentissage, à la ceinture ; créée à la première leçon. */
+  private ardoise: Ardoise | null = null;
+  private readonly materiau: (m: MatiereObjet) => Material;
   readonly sons: Sons;
   /** Pivot de celui qui parle (posé par le jeu avant `sousTitrer`). */
   locuteur: TransformNode | null = null;
@@ -80,6 +87,8 @@ export class Diegese implements Relais {
   private alerte = 0;
   private pilote = false;
   private heure = 0;
+
+  private readonly scene: Scene;
 
   constructor(
     scene: Scene,
@@ -93,10 +102,12 @@ export class Diegese implements Relais {
     peau.roughness = 0.8;
     peau.metallic = 0;
     const materiau = (m: MatiereObjet): Material => (m === 'peau' ? peau : p.nasse.matiere(m));
+    this.materiau = materiau;
     this.etiquettes = new Etiquettes(scene, p.nasse.tableau, p.nasse.racine, p.legendes);
     if (p.hamac) this.etiquettes.planter(p.hamac, materiau);
     this.bracelet = new Bracelet(scene, this.mains, materiau, this.etiquettes.toile.mat);
     this.objet = new ObjetTenu(scene, this.mains, materiau);
+    this.scene = scene;
     this.ruban = new Ruban(scene, this.mains, materiau);
     this.visiere = new Visiere(scene, this.mains);
     this.verriere = new Verriere(scene, p.nasse.tableau);
@@ -231,7 +242,10 @@ export class Diegese implements Relais {
     this.ruban.inviter(i && !deuxMains ? { ...i, touches: legendes.touches('interagir') } : null);
     const v = Math.tan(this.camera.fov / 2);
     const engine = this.camera.getEngine();
-    this.ruban.mettreAJour(dt, { v, h: v * engine.getAspectRatio(this.camera) }, echelle);
+    const champ = { v, h: v * engine.getAspectRatio(this.camera) };
+    this.ruban.mettreAJour(dt, champ, echelle);
+    if (e.lecon) this.ardoise ??= new Ardoise(this.scene, this.mains, this.materiau);
+    this.ardoise?.mettreAJour(dt, deuxMains || e.dehors ? null : e.lecon, champ, echelle);
 
     // --- Vaisseau ---
     this.verriere.mettreAJour((e.pilote && !e.dehors) || e.aBord, e.vol, echelle);

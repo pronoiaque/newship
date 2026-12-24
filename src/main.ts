@@ -7,6 +7,7 @@ import { AdaptiveScaling, scalingConfigPour } from './engine/adaptiveScaling';
 import { distance } from './physics/vec3';
 import { DebugOverlay } from './ui/debugOverlay';
 import { Jeu } from './jeu/jeu';
+import { universEcole } from './jeu/ecole';
 import type { Itineraire } from './monde/chemins/itineraires';
 import { PreReglages } from './config/preReglages';
 import { configurerChargeur } from './rendu/assets/chargeur';
@@ -14,7 +15,11 @@ import { Banc } from './outils/banc';
 import './style.css';
 import './ui/interface.css';
 
-const universe = universeJson as unknown as Universe;
+/** `?ecole` : l'apprentissage, une partie à part avec sa lune et sans sauvegarde. */
+const ecole = new URLSearchParams(location.search).has('ecole');
+const universe = ecole
+  ? universEcole(universeJson as unknown as Universe)
+  : (universeJson as unknown as Universe);
 
 async function demarrer(): Promise<void> {
   const params = new URLSearchParams(location.search);

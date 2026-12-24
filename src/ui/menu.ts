@@ -78,7 +78,14 @@ export class Menu {
     private readonly ui: Interface,
     private readonly options: OptionsJeu,
     private readonly preReglages: PreReglages,
-    private readonly actions: { nouvellePartie: () => void; appliquer: () => void },
+    private readonly actions: {
+      nouvellePartie: () => void;
+      appliquer: () => void;
+      /** Entrer dans l'apprentissage, ou revenir à la partie. */
+      apprentissage: (oui: boolean) => void;
+      /** Leçon suivante (1) ou précédente (−1) ; null hors de l'apprentissage. */
+      lecon: ((sens: 1 | -1) => void) | null;
+    },
   ) {
     this.manche = new MenuJoystick(entrees, NOMS_ACTIONS);
     this.clavier = new MenuClavier(entrees, NOMS_ACTIONS, legendes);
@@ -178,6 +185,13 @@ export class Menu {
         <section>
           <h3>Partie</h3>
           <button data-act="reprendre">Reprendre</button>
+          ${
+            this.actions.lecon
+              ? `<button data-act="quitter">Revenir à ma partie</button>
+          <button data-act="precedente">Leçon précédente</button><button data-act="suivante">Passer la leçon</button>`
+              : `<button data-act="apprendre">Apprentissage</button>
+          <p class="ns-aide">Marcher, voler, se poser : 16 leçons courtes, sans la boucle. Ta partie n’est pas touchée.</p>`
+          }
           <label>Vitesse du jeu
             <select data-opt="vitesse">${GAME_SPEED_PRESETS.map((p, i) => `<option value="${i}" ${i === o.vitesseIdx ? 'selected' : ''}>${p.nom} ×${p.valeur}</option>`).join('')}</select>
           </label>
@@ -197,7 +211,7 @@ export class Menu {
         <section>
           <h3>Manette</h3>
           <div class="ns-calib"></div>
-          <button data-act="nouvelle" class="danger">Nouvelle partie (efface le journal)</button>
+          ${this.actions.lecon ? '' : '<button data-act="nouvelle" class="danger">Nouvelle partie (efface le journal)</button>'}
         </section>
       </div>`;
     this.calib = this.el.querySelector('.ns-calib');
@@ -224,6 +238,12 @@ export class Menu {
     this.el
       .querySelector('[data-act="reprendre"]')
       ?.addEventListener('click', () => this.basculer());
+    const clic = (act: string, f: () => void): void =>
+      this.el.querySelector(`[data-act="${act}"]`)?.addEventListener('click', f);
+    clic('apprendre', () => this.actions.apprentissage(true));
+    clic('quitter', () => this.actions.apprentissage(false));
+    clic('precedente', () => (this.actions.lecon?.(-1), this.basculer()));
+    clic('suivante', () => (this.actions.lecon?.(1), this.basculer()));
     this.el.querySelector('[data-act="nouvelle"]')?.addEventListener('click', () => {
       if (confirm('Effacer tout le journal et recommencer ?')) {
         this.actions.nouvellePartie();

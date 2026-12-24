@@ -2,7 +2,14 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : joystick réglable et pilotage assisté (2026-12-24)
+## Jalon courant : apprentissage et commandes en trois niveaux (2026-12-24)
+
+- **Apprentissage** au menu (`docs/APPRENTISSAGE.md`) : seize leçons hors boucle, sur une ardoise à la
+  ceinture, jusqu'à la pose sur la Bille, une lune faite pour cela. La partie n'est pas touchée.
+- **F1** : réglages du joystick, puis du clavier et de la souris. **Basique, Simple, Complet** : ce qui
+  est au-dessus du niveau disparaît du menu et du monde (`docs/JOYSTICK.md`).
+
+## Jalon précédent : joystick réglable et pilotage assisté (2026-12-24)
 
 - **T.16000M entièrement réglable** (`docs/JOYSTICK.md`) : menu Échap, onglet « Joystick ». 16 boutons
   avec leur miniature, quatre axes et le chapeau, pour quatre modes : à pied, astronaute, vaisseau sous
