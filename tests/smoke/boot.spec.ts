@@ -56,6 +56,10 @@ test('se réveille au Hamac, tourne 60 s sans erreur, carte et journal s’ouvre
   });
   page.on('pageerror', (e) => erreurs.push(e.message));
 
+  // Toutes les commandes : une nouvelle partie commence au niveau Basique, sans carte ni carnet.
+  await page.addInitScript(() =>
+    localStorage.setItem('newship.entrees.v1', JSON.stringify({ niveau: 'complet' })),
+  );
   // Préréglage Bas : la CI rend sans GPU (SwiftShader) ; ombres et post-traitement de S1 y
   // coûtent plusieurs secondes par image et font expirer les captures.
   await page.goto('/?nosw&preset=bas');

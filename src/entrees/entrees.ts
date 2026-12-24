@@ -1,4 +1,5 @@
 import { CAMERA, ENTREES } from '../config/valeurs';
+import { type NiveauCommandes, estNiveauCommandes, permise } from './niveaux';
 import { type Chapeau, decoderChapeau, estT16000M, filtrerAxe, slider } from './filtres';
 import {
   type ModeManche,
@@ -38,6 +39,7 @@ export type Action =
   | 'rejoindre'
   | 'caler'
   | 'menu'
+  | 'commandes'
   | 'debug'
   | 'lampe'
   | 'vue'
@@ -49,7 +51,10 @@ export type Peripherique = 'clavier' | 'manette' | 'joystick' | 'tactile';
 
 export type Contexte = 'vaisseau' | 'combinaison' | 'menu';
 
-/** Liaisons clavier par `KeyboardEvent.code` : position physique (ZQSD sur AZERTY = WASD). */
+/**
+ * Liaisons clavier par `KeyboardEvent.code` : position physique (ZQSD sur AZERTY = WASD). Souris :
+ * `Mouse0` à `Mouse4` (numéro du navigateur), `WheelUp` et `WheelDown` pour la molette.
+ */
 export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   avant: ['KeyW', 'ArrowUp'],
   arriere: ['KeyS', 'ArrowDown'],
@@ -63,7 +68,7 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   frein: ['KeyX'],
   sauter: ['Space'],
   courir: ['ShiftLeft'],
-  interagir: ['KeyF'],
+  interagir: ['KeyF', 'Mouse0'],
   // « M » n'est pas à la même place sur AZERTY (Semicolon) et sur QWERTY (KeyM).
   carte: ['KeyM', 'Semicolon'],
   journal: ['KeyJ', 'Tab'],
@@ -73,21 +78,29 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   assistance: ['KeyV'],
   // Pilote d'appoint (docs/PILOTAGE.md) : au siège seulement.
   verrou: ['KeyH'],
-  cibleSuiv: ['KeyN'],
-  ciblePrec: ['KeyP'],
+  cibleSuiv: ['KeyN', 'WheelDown'],
+  ciblePrec: ['KeyP', 'WheelUp'],
   rejoindre: ['KeyY'],
   caler: ['KeyU'],
   menu: ['Escape'],
+  /** Ouvre tout droit les réglages du joystick, puis du clavier et de la souris. */
+  commandes: ['F1'],
   debug: ['F3'],
   lampe: ['KeyT'],
-  vue: ['KeyC'],
-  bracelet: ['KeyB'],
+  vue: ['KeyC', 'Mouse1'],
+  bracelet: ['KeyB', 'Mouse2'],
   modeManche: ['KeyK'],
 };
+
+export const estSouris = (code: string): boolean => /^(Mouse|Wheel)/.test(code);
+/** Un cran de molette compte pour un appui ; un pavé tactile en envoie des dizaines (ms). */
+const CRAN_MS = 140;
 
 const CLE_STOCKAGE = 'newship.entrees.v1';
 
 export interface Reglages {
+  /** Combien de commandes sont en service (basique, simple, complet). */
+  niveau: NiveauCommandes;
   liaisons: Record<Action, string[]>;
   inverserY: boolean;
   sensibilite: number;
@@ -98,6 +111,7 @@ export interface Reglages {
 
 export function reglagesDefaut(): Reglages {
   return {
+    niveau: 'basique',
     liaisons: structuredClone(LIAISONS_DEFAUT),
     inverserY: false,
     sensibilite: 1,
@@ -130,11 +144,19 @@ export function fusionnerReglages(sauves: Partial<Reglages>): Reglages {
       'rejoindre',
       'caler',
       'modeManche',
+      'commandes',
     ] as const)
       if (!sauves.liaisons[a]) liaisons[a] = liaisons[a].filter((c) => !prises.has(c));
   }
+  // Réglages d'avant les boutons de souris : ils s'ajoutent aux touches choisies.
+  if (sauves.liaisons && !sauves.liaisons.commandes)
+    for (const [a, codes] of Object.entries(LIAISONS_DEFAUT) as [Action, string[]][])
+      for (const c of codes)
+        if (estSouris(c) && !liaisons[a].includes(c)) liaisons[a] = [...liaisons[a], c];
   const joystick = relireJoystick(sauves.joystick, (a) => a in LIAISONS_DEFAUT);
-  return { ...d, ...sauves, liaisons, joystick };
+  // Qui jouait avant les niveaux connaît déjà tout.
+  const niveau = estNiveauCommandes(sauves.niveau) ? sauves.niveau : 'complet';
+  return { ...d, ...sauves, niveau, liaisons, joystick };
 }
 
 /** Axes continus d'une frame, déjà filtrés, dans [-1, 1]. */
@@ -191,12 +213,17 @@ export class Entrees {
   derniereManette: ManetteLue | null = null;
   /** Action en attente de remappage : la prochaine touche lui est liée. */
   enRemappage: Action | null = null;
+  /** Rang de la touche à remplacer pour cette action (0 : principale). */
+  rangRemappage = 0;
+  private dernierCran = 0;
   private lireManettes: () => readonly (ManetteLue | null)[];
   private boutonsPrec: boolean[] = [];
   /** Mode du joystick qui convient à la situation (posé par `jeu.ts`). */
   situation: ModeManche = 'pied';
   /** Change à chaque réglage enregistré : les étiquettes se refont. */
   revision = 0;
+  /** Prévenu à chaque réglage enregistré. */
+  surReglage: (() => void) | null = null;
   private derniereLecture = 0;
 
   /** Mode en vigueur : celui qu'impose le joueur, sinon celui de la situation. */
@@ -228,6 +255,20 @@ export class Entrees {
       this.sourisX += e.movementX;
       this.sourisY += e.movementY;
     });
+    window.addEventListener('mousedown', (e) => this.souris(`Mouse${e.button}`, e));
+    window.addEventListener('mouseup', (e) => this.touches.delete(`Mouse${e.button}`));
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (!e.deltaY || e.timeStamp - this.dernierCran < CRAN_MS) return;
+        this.dernierCran = e.timeStamp;
+        const code = e.deltaY < 0 ? 'WheelUp' : 'WheelDown';
+        this.souris(code, e);
+        this.touches.delete(code);
+      },
+      { passive: false },
+    );
+    this.cible?.addEventListener('contextmenu', (e) => e.preventDefault());
     this.cible?.addEventListener('click', () => {
       if (this.contexte !== 'menu' && document.pointerLockElement !== this.cible) {
         void this.cible?.requestPointerLock?.()?.catch?.(() => undefined);
@@ -239,6 +280,13 @@ export class Entrees {
     try {
       const brut = typeof localStorage !== 'undefined' ? localStorage.getItem(CLE_STOCKAGE) : null;
       if (brut) return fusionnerReglages(JSON.parse(brut) as Partial<Reglages>);
+      // Partie commencée avant les niveaux, sans aucun réglage : on ne retire rien au joueur.
+      if (typeof localStorage !== 'undefined') {
+        const r = reglagesDefaut();
+        if (localStorage.getItem('newship.savoir.v1')) r.niveau = 'complet';
+        localStorage.setItem(CLE_STOCKAGE, JSON.stringify(r));
+        return r;
+      }
     } catch {
       /* réglages corrompus : on repart des défauts */
     }
@@ -247,6 +295,7 @@ export class Entrees {
 
   sauver(): void {
     this.revision++;
+    this.surReglage?.();
     try {
       localStorage.setItem(CLE_STOCKAGE, JSON.stringify(this.reglages));
     } catch {
@@ -257,17 +306,49 @@ export class Entrees {
   private toucheBas(e: KeyboardEvent): void {
     if (this.enRemappage) {
       e.preventDefault();
-      if (e.code !== 'Escape') this.reglages.liaisons[this.enRemappage] = [e.code];
-      this.enRemappage = null;
-      this.sauver();
+      if (e.code === 'Escape') this.enRemappage = null;
+      else this.lier(['Backspace', 'Delete'].includes(e.code) ? null : e.code);
       return;
     }
-    if (['Tab', 'F3', 'Space'].includes(e.code)) e.preventDefault();
+    if (['Tab', 'F1', 'F3', 'Space'].includes(e.code)) e.preventDefault();
     if (e.repeat) return;
+    this.presser(e.code);
+  }
+
+  private presser(code: string): void {
     this.peripherique = 'clavier';
-    this.touches.add(e.code);
+    this.touches.add(code);
     for (const [a, codes] of Object.entries(this.reglages.liaisons) as [Action, string[]][])
-      if (codes.includes(e.code)) this.appuisFrame.add(a);
+      if (codes.includes(code)) this.appuisFrame.add(a);
+  }
+
+  /** Bouton ou molette. En jeu, seulement souris captée : le clic qui la capte ne fait rien d'autre. */
+  private souris(code: string, e: Event): void {
+    if (this.enRemappage) {
+      // Un clic sur une touche dessinée au menu désigne cette touche-là.
+      if ((e.target as Element | null)?.closest?.('[data-code]')) return;
+      e.preventDefault();
+      this.lier(code);
+    } else if (this.contexte !== 'menu' && document.pointerLockElement === this.cible)
+      this.presser(code);
+  }
+
+  /** Donne `code` à l'action en attente, au rang demandé ; null libère ce rang. */
+  lier(code: string | null): void {
+    const a = this.enRemappage;
+    if (!a) return;
+    const codes = this.reglages.liaisons[a].filter((c) => c !== code);
+    if (code) codes.splice(this.rangRemappage, 1, code);
+    else codes.splice(this.rangRemappage, 1);
+    this.reglages.liaisons[a] = codes;
+    this.enRemappage = null;
+    this.rangRemappage = 0;
+    this.sauver();
+  }
+
+  /** Touche ou bouton de souris tenu, pour l'allumer dans le menu. */
+  tenue(code: string): boolean {
+    return this.touches.has(code);
   }
 
   /** Simule une touche (tactile, tests). */
@@ -275,14 +356,26 @@ export class Entrees {
     this.appuisFrame.add(a);
   }
 
+  /** L'action fait partie du niveau de commandes choisi. */
+  permise(a: Action): boolean {
+    return permise(this.reglages.niveau, a);
+  }
+
+  /** Appui sur une commande d'un niveau plus haut, s'il n'a servi à rien d'autre. */
+  refusee(): Action | null {
+    const v = [...this.appuisFrame];
+    return v.some((a) => this.permise(a)) ? null : (v[0] ?? null);
+  }
+
   enfoncee(a: Action): boolean {
+    if (!this.permise(a)) return false;
     if (this.actionsManette.has(a)) return true;
     return this.reglages.liaisons[a].some((c) => this.touches.has(c));
   }
 
   /** Vrai une seule fois par appui (à lire une fois par frame, puis `finFrame`). */
   vient(a: Action): boolean {
-    return this.appuisFrame.has(a);
+    return this.appuisFrame.has(a) && this.permise(a);
   }
 
   finFrame(): void {
@@ -371,7 +464,7 @@ export class Entrees {
       if (vient(i)) this.appuisFrame.add(b);
     }
     // Les actions de déplacement posées sur un bouton valent un axe à fond.
-    const tenu = (a: Action): number => (this.actionsManette.has(a) ? 1 : 0);
+    const tenu = (a: Action): number => (this.actionsManette.has(a) && this.permise(a) ? 1 : 0);
     ax.avant += tenu('avant') - tenu('arriere');
     ax.lateral += tenu('droite') - tenu('gauche');
     ax.vertical += Math.max(tenu('monter'), tenu('sauter')) - tenu('descendre');

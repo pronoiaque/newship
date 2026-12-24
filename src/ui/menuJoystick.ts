@@ -74,17 +74,23 @@ export class MenuJoystick {
     const p = this.profil;
     const actions: [string, string][] = [
       ['', '—'],
-      ...(Object.entries(this.noms) as [string, string][]),
+      ...(Object.entries(this.noms) as [Action, string][]).filter(([a]) => this.entrees.permise(a)),
     ];
+    // Au-dessus du niveau choisi : le bouton garde son réglage, mais n'est pas dans la liste.
+    const montre = (i: number): boolean => {
+      const b = p.boutons[i]!;
+      return b ? this.entrees.permise(b) : r.niveau === 'complet';
+    };
     const roles = ROLES_AXE.map((x) => [x, NOMS_ROLES[x]] as const);
-    const lignes = Array.from(
-      { length: NB_BOUTONS },
-      (
-        _,
-        i,
-      ) => `<tr data-bouton="${i}"><td><b>B${i + 1}</b> <small>${place(i, r.joystick.baseEchangee)}</small></td>
+    const numeros = Array.from({ length: NB_BOUTONS }, (_, i) => i).filter(montre);
+    const lignes = numeros
+      .map(
+        (
+          i,
+        ) => `<tr data-bouton="${i}"><td><b>B${i + 1}</b> <small>${place(i, r.joystick.baseEchangee)}</small></td>
         <td><select data-i="${i}" aria-label="Bouton ${i + 1}">${options(actions, p.boutons[i]!)}</select></td></tr>`,
-    ).join('');
+      )
+      .join('');
     const axes = p.axes
       .map(
         (a, i) => `<tr><td><b>${NOMS_AXES[i]}</b></td>
@@ -99,9 +105,10 @@ export class MenuJoystick {
         <td><span class="ns-barre centre"><i data-jauge="${i}"></i></span></td></tr>`,
       )
       .join('');
+    el.dataset.niveau = r.niveau;
     el.innerHTML = `
       <p class="ns-etat-manche"></p>
-      <label>Mode en jeu
+      <label class="fin">Mode en jeu
         <select data-j="impose">${options(
           [
             ['', 'Automatique, selon la situation'],
@@ -126,7 +133,7 @@ export class MenuJoystick {
           <div class="ns-axes-j"><table><tr><th></th><th>Rôle</th><th>Inverser</th><th>Zone morte</th><th>Courbe</th><th></th></tr>${axes}
           <tr><td><b>Chapeau ↔</b></td><td><select data-j="chapeauX" aria-label="Chapeau horizontal">${options(roles, p.chapeauX)}</select></td></tr>
           <tr><td><b>Chapeau ↕</b></td><td><select data-j="chapeauY" aria-label="Chapeau vertical">${options(roles, p.chapeauY)}</select></td></tr></table></div>
-          <h3>Pour les quatre modes</h3>
+          <div class="fin"><h3>Pour les quatre modes</h3>
           <label>Curseur des gaz
             <select data-j="slider">${options(
               [
@@ -166,7 +173,7 @@ export class MenuJoystick {
               ],
               '',
             )}</select></label>
-          <button data-j="defaut">Remettre ce mode par défaut</button>
+          </div><button data-j="defaut">Remettre ce mode par défaut</button>
           <button data-j="defauts" class="danger">Remettre tout le joystick par défaut</button>
         </section>
       </div>`;
@@ -179,8 +186,12 @@ export class MenuJoystick {
     const cadre = this.el?.querySelector<HTMLElement>('.ns-cadre-mini');
     if (!cadre) return;
     const j = this.entrees.reglages.joystick;
-    const nom = (b: Bouton): string => (b ? this.noms[b] : '—');
+    const nom = (b: Bouton): string => (b && this.entrees.permise(b) ? this.noms[b] : '—');
     cadre.innerHTML = `<div class="ns-scene-mini">${dessinerMiniature(this.profil, profilsDefaut()[this.mode], j, nom)}</div>`;
+    this.profil.boutons.forEach((b, i) => {
+      if (b ? !this.entrees.permise(b) : this.entrees.reglages.niveau !== 'complet')
+        cadre.querySelectorAll(`[data-mini="${i}"]`).forEach((x) => x.classList.add('eteint'));
+    });
     this.placerVolume(cadre.firstElementChild as HTMLElement);
     cadre.querySelectorAll<SVGElement>('[data-mini]').forEach((g) => {
       const i = Number(g.dataset.mini);

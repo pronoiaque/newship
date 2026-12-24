@@ -26,5 +26,5 @@ describe('Tuiles d’écorce', () => {
       vue.mettreAJour(cam, 0, 300);
       if (vue.affichees !== stable) throw new Error(`image ${i} : ${vue.affichees} ≠ ${stable}`);
     }
-  }, 30_000);
+  }, 120_000); // 20 s seul ; bien plus quand la machine travaille à côté.
 });

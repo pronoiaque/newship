@@ -15,6 +15,7 @@ const PERMIS = [
   'src/ui/interface.ts',
   'src/ui/menu.ts',
   'src/ui/menuJoystick.ts',
+  'src/ui/menuClavier.ts',
   'src/ui/debugOverlay.ts',
   'src/entrees/tactile.ts',
   'src/outils/banc.ts',
