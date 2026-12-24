@@ -8,6 +8,7 @@ import { CENDRE, DIAPASON, FACETTES, LISIERE, VILLAGE } from '../../config/valeu
 import { Chant } from '../chant';
 import { ancresCavite, racinesDeLumiere } from '../mondes/diapason';
 import { Croute } from '../mondes/croute';
+import { Cavite } from '../mondes/cavite';
 import { Facettes } from './facettes';
 import { Village } from '../village/village';
 import { planClaie } from '../village/plan';
@@ -52,6 +53,12 @@ import {
 } from './sdf';
 
 export type RGB = [number, number, number];
+
+/** Trous des tuiles : écart (m) au trou, négatif là où la tuile disparaît. */
+export interface Trous {
+  touche(d: Vec3, demiAngle: number): boolean;
+  percee(p: Vec3, interne: boolean): number;
+}
 
 /**
  * Forme d'un corps (EVO-05) : **source unique** du rendu, des collisions, de la pose des lieux
@@ -112,6 +119,8 @@ export interface Forme {
   dure?: Forme | undefined;
   /** Écorce vue du dedans : les normales regardent le centre. */
   interne?: boolean;
+  /** Ouvertures découpées dans les tuiles, habillées par leur propre maillage (Diapason). */
+  trous?: Trous | undefined;
   /** Verticale de repos en un point, quand elle n'est pas radiale (cavité de Diapason). */
   haut?(p: Vec3): Vec3;
   /** Hauteur du sol avant les creusements (écorces). */
@@ -226,6 +235,7 @@ export class Ecorce implements Forme {
   private readonly facettes: Facettes | null;
   croute?: Croute;
   dure?: Forme;
+  trous?: Trous;
 
   constructor(
     readonly id: string,
@@ -410,7 +420,9 @@ export class Ecorce implements Forme {
         : this.facteur * this.raccord(d);
     if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
     if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
-    if (this.croute) s = this.fondre(this.croute.creuser(s, r, d), d, t);
+    if (this.croute) s = this.croute.creuser(s, r, d);
+    // Seule la croûte fond : le Cœur reste dur sous les pieds.
+    if (this.croute && r > this.rayon / 2) s = this.fondre(s, d, t);
     return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
   }
 
@@ -513,6 +525,10 @@ export class FaceInterne implements Forme {
   ) {
     this.rayon = hote.rayon;
     this.rayonEnglobant = hote.rayon;
+  }
+
+  get trous(): Trous | undefined {
+    return this.hote.trous;
   }
 
   hauteur(d: Vec3): number {
@@ -1005,10 +1021,13 @@ export class Formes {
           const pont = DIAPASON.figures[DIAPASON.ouvrages.pontFigure];
           const g = new Gouffre(R, di6, di7, e.hauteurAvantModelage(di6, 0), pont);
           e.gouffre = g;
-          e.modeleur = (dir, h) => g.modeler(dir, h);
           c.renflement = (dir) => g.renflement(dir);
+          const di12 = normalize(lieux.get('di12')!);
+          const cavite = new Cavite(c, di12, e.hauteurAvantModelage(di12, 0));
+          const { breche } = cavite;
+          e.modeleur = (dir, h) => breche.aplanir(dir, g.modeler(dir, h), breche.dehors);
           c.racines = racinesDeLumiere(c);
-          e.ancres = ancresCavite(c);
+          e.ancres = cavite.ancres(ancresCavite(c));
           const o = new OuvragesDiapason(
             R,
             (dir) => e.hauteurSansCreusements(dir, 0),
@@ -1017,13 +1036,15 @@ export class Formes {
             g,
           );
           e.ancres.set('di6', o.quai);
-          e.structures = new Structures([...c.racines.ouvrages, ...o.fixes.ouvrages], R);
+          const dedans = new Structures(cavite.ouvrages(), R);
+          e.structures = new Structures([...c.racines.ouvrages, ...o.fixes.ouvrages, ...dedans.ouvrages], R); // prettier-ignore
           e.chantants = o;
           e.ajouter(
-            (p, t) => Math.min(c.racines!.sdf(p), o.sdf(p, t)),
+            (p, t) => Math.min(c.racines!.sdf(p), o.sdf(p, t), dedans.sdf(p)),
             Math.max(e.rayonEnglobant, R + o.fixes.altitudeMax + 1),
           );
-          e.exclureVegetation = (p) => o.occupe(p);
+          e.exclureVegetation = (p) => o.occupe(p) || breche.bord(normalize(p)) < 16;
+          e.trous = breche;
           e.evider(c);
         }
         if (d.id === 'bobine') {

@@ -357,7 +357,8 @@ export class VueCorps {
     if (!this.dedans) return;
     const cavite = croute.dansCavite(cam);
     const pres = length(cam) < 3 * croute.R;
-    const montrer = cavite || (pres && (e.actif || croute.altitude(cam) < 0));
+    const montrer =
+      cavite || (pres && (e.actif || croute.altitude(cam) < 0 || !!croute.breche?.proche(cam)));
     this.dedans.setEnabled(montrer);
     this.dedans.cristal?.chanter(e, t);
     if (montrer) this.dedans.mettreAJour(cam, t, pxParRad);

@@ -554,6 +554,33 @@ export const DIAPASON = {
     marge_m: 4,
     facteur: 0.3,
   },
+  /** Brèche du pôle : largeur, demi-longueur, arrondi des lèvres, quartz qui ne fond pas, sol plat (m). */
+  breche: {
+    large_m: 3,
+    long_m: 10,
+    levre_m: 4,
+    margelle_m: 12,
+    plat_m: 16,
+    fondu_m: 24,
+    vue_m: 60,
+  },
+  /** Cavité : Cœur à cannelures, Oculus (di9), Chambre d'écoute (di11), fond de la Brèche. */
+  cavite: {
+    cannelures: 16,
+    cannelure_m: 1,
+    facteurCoeur: 0.9,
+    perle_m: 3.4,
+    oculus_m: 7,
+    oculusHaut_m: 7.5,
+    gradins: 5,
+    gradin_m: 2.8,
+    scene_m: 5,
+    penteGradins: 0.3,
+    fondBreche_m: -20,
+    piedRacine_m: 3,
+    /** Densité de l'air vu de l'intérieur (1/m). */
+    brume: 0.0013,
+  },
 } as const;
 
 // [reflux] — les ruines qui remontent (EVO-10)

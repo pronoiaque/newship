@@ -247,6 +247,13 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
     cr.toucheCavite(directionTuile(k), demiAngle)
   )
     return decouper(m, (p) => cr.percee(p) - CREUSEMENTS.decoupe_m, V * V);
+  // Brèche et vitre de Diapason : la tuile s'arrête au bord de leur propre maillage.
+  if (
+    forme.trous?.touche(directionTuile(k), demiAngle) &&
+    espacementTuile(forme.rayon, k.niveau, segments) <= CREUSEMENTS.decoupeEspacement_m
+  )
+    // prettier-ignore
+    return decouper(m, (p) => forme.trous!.percee(p, sens < 0), V * V);
   return m;
 }
 

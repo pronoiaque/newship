@@ -7,7 +7,10 @@ import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder';
 import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTexture';
 import { DIAPASON } from '../config/valeurs';
+import { rayonCoeur } from '../monde/mondes/cavite';
 import type { Croute } from '../monde/mondes/croute';
+import type { Vec3 } from '../physics/vec3';
+import { dessinerBreche } from './breche';
 
 /** Le Cœur résonant (EVO-08) : sphère de quartz à cannelures, et le halo qui éclaire la cavité. */
 export class VueCoeur {
@@ -21,7 +24,7 @@ export class VueCoeur {
     parent: TransformNode,
   ) {
     this.coeur = new Mesh('balises-coeur', scene);
-    spherePlissee(DIAPASON.coeur_m).applyToMesh(this.coeur);
+    spherePlissee().applyToMesh(this.coeur);
     const m = new StandardMaterial('mat-coeur', scene);
     m.disableLighting = true;
     m.emissiveColor = Color3.White();
@@ -47,6 +50,7 @@ export class VueCoeur {
     this.lueur.disableDepthWrite = true;
     this.halo.material = this.lueur;
     this.halo.billboardMode = Mesh.BILLBOARDMODE_ALL;
+    if (croute.breche) dessinerBreche(scene, croute.breche, parent);
     for (const x of [this.coeur, this.halo]) {
       x.parent = parent;
       x.isPickable = false;
@@ -62,13 +66,19 @@ export class VueCoeur {
     const bat = 0.86 + 0.06 * Math.sin(t * 1.7) + (e.actif ? 0.14 : 0.1 * e.frisson);
     (this.coeur.material as StandardMaterial).emissiveColor.set(bat, bat, bat);
     this.lueur.alpha = Math.min(1, bat);
-    this.coeur.rotation.y = t * 0.02;
   }
 }
 
-/** Sphère à cannelures : le rayon ondule en longitude, la couleur creuse les plis. */
-function spherePlissee(R: number): VertexData {
-  const [M, P, plis] = [96, 40, 16];
+/** Dans la cavité, l'air est clair et sans soleil : d'une paroi, on voit le Cœur et la paroi d'en face. */
+export function airCavite(scene: Scene, croute: Croute, oeil: Vec3): void {
+  if (!croute.dansCavite(oeil) && !croute.breche?.dans(oeil)) return;
+  scene.fogDensity = DIAPASON.cavite.brume;
+  scene.fogColor.set(0.46, 0.44, 0.62);
+}
+
+/** Sphère à cannelures : le rayon est celui du contact, la couleur creuse les plis. */
+function spherePlissee(): VertexData {
+  const [M, P] = [192, 64];
   const pos: number[] = [];
   const col: number[] = [];
   const idx: number[] = [];
@@ -76,9 +86,10 @@ function spherePlissee(R: number): VertexData {
     for (let i = 0; i <= M; i++) {
       const a = (i / M) * 2 * Math.PI;
       const b = (j / P) * Math.PI;
-      const pli = Math.abs(Math.sin((a * plis) / 2 + 0.6 * Math.cos(b * 3)));
-      const r = R * (1 - 0.05 * (1 - pli) * Math.sin(b));
-      pos.push(r * Math.sin(b) * Math.cos(a), r * Math.cos(b), r * Math.sin(b) * Math.sin(a));
+      const d = { x: Math.sin(b) * Math.cos(a), y: Math.cos(b), z: Math.sin(b) * Math.sin(a) };
+      const r = rayonCoeur(d);
+      const pli = 1 - (DIAPASON.coeur_m - r) / DIAPASON.cavite.cannelure_m;
+      pos.push(r * d.x, r * d.y, r * d.z);
       const k = 0.5 + 0.5 * pli;
       col.push(1.0 * k, 0.94 * k, 0.86 * k + 0.1 * (1 - k), 1);
     }
