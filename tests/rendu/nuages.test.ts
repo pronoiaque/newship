@@ -31,11 +31,14 @@ describe('nuages d’Osier et ombre au sol (N-7)', () => {
     }
     expect(valeurs.size).toBeGreaterThan(5);
 
-    // Dérive dans le temps
+    // Dérive dans le temps : sur l'ensemble du ciel, un point seul peut rester dégagé.
     const p = v3(0.8, 0.3, 0.5);
-    const d0 = densiteNuage(p, 0);
-    const d1 = densiteNuage(p, 300);
-    expect(d0).not.toBeCloseTo(d1, 2);
+    let ecart = 0;
+    for (let i = 0; i < 60; i++) {
+      const d = v3(Math.cos(i), Math.sin(i * 0.7), Math.sin(i));
+      ecart += Math.abs(densiteNuage(d, 0) - densiteNuage(d, 300)) / 60;
+    }
+    expect(ecart).toBeGreaterThan(0.1);
 
     // Monotonie en couverture
     expect(densiteNuage(p, 0, 0.1)).toBeLessThanOrEqual(densiteNuage(p, 0, 0.5));
