@@ -7,6 +7,7 @@ import {
   LISIERE,
   REFLUX,
   SOUFFLET,
+  TORRENT,
 } from '../config/valeurs';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import type { Monde } from '../monde/monde';
@@ -15,6 +16,7 @@ import type { Croute } from '../monde/mondes/croute';
 import { type Piece, vitesseSol } from '../monde/mobiles';
 import { gradient } from '../monde/forme/sdf';
 import { PeauAuSoleil } from '../monde/mondes/cendre';
+import { Nageur } from '../monde/mondes/refluxTorrent';
 import { type EtatMobile, changerDominant, graviteLocale } from './repere';
 import { qConj, qIdentite, qRot } from '../physics/quat';
 
@@ -79,6 +81,7 @@ export class Joueur {
   /** Dose de plein soleil (Cendre) : 1 = mort. */
   brulure = 0;
   private readonly peau = new PeauAuSoleil();
+  private readonly nage = new Nageur();
   gravite: Vec3 = v3();
   /** Solide ajouté au relief (la Nasse posée) : distance signée, ou Infinity. */
   obstacle: ((corps: string, p: Vec3) => number) | null = null;
@@ -251,6 +254,14 @@ export class Joueur {
       this.auSol = false;
     }
 
+    // --- Torrent de Reflux : la nappe porte le corps, et son bassin défait ce qu'il a subi ---
+    const torrent = forme?.reflux?.sol.torrent;
+    const flot = torrent ? this.nage.pas(torrent, e.p, e.v, dt) : null;
+    if (flot) {
+      v = flot;
+      this.auSol = false;
+    }
+
     // --- Atmosphère et fluide (océan de Frimas : non portant, freine et givre) ---
     const atm = ATMOSPHERES[e.corps];
     const rp = length(e.p);
@@ -268,6 +279,7 @@ export class Joueur {
     this.o2 = respirable
       ? Math.min(JOUEUR.o2_s, this.o2 + dt * 30)
       : Math.max(0, this.o2 - dt * this.usureAir(forme, t));
+    if (torrent?.baigne(e.p, t)) this.rajeunir(dt);
     if (this.o2 <= 0) this.mort = 'asphyxie';
     if (this.givre >= 1) this.mort = 'givre';
     const noye = !this.abri && (forme?.respirant?.respiration.profondeur(this.oeil(), t) ?? 0) > 0;
@@ -422,6 +434,13 @@ export class Joueur {
       return false;
     }
     return true;
+  }
+
+  /** L'eau qui va à rebours rend l'air respiré, les jets brûlés, et referme les blessures. */
+  private rajeunir(dt: number): void {
+    this.o2 = Math.min(JOUEUR.o2_s, this.o2 + TORRENT.air * dt);
+    this.jetpack = Math.min(JOUEUR.jetpack_s, this.jetpack + dt * 2);
+    this.blessure = Math.max(0, this.blessure - TORRENT.soin * dt);
   }
 
   /** Choc à `v` m/s : dégâts au-delà de 12, mort au-delà de 20. */
