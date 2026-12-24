@@ -4,6 +4,7 @@
  */
 import { type Vec3, v3 } from '../../../physics/vec3';
 import type { Piece } from '../../mobiles';
+import type { Feu } from './quenouille';
 import type { Element } from './tournage';
 
 /** Rotation d'un groupe autour d'un axe parallèle à Y ; `fin` : l'instant où elle s'arrête (s). */
@@ -81,6 +82,9 @@ export class Outil {
       clos?: (p: Vec3) => boolean;
       /** Chemins à garder libres : ni décor ni plante. */
       passage?: (p: Vec3) => boolean;
+      /** Quenouille : ses fibres, et le feu qu'on y met. */
+      feu?: Feu;
+      semis_m?: number;
       /** Heure où la machine s'arrête de trembler (s). */
       arret?: number;
       /** Pesanteur (repère du corps), hors attraction de la Veilleuse. */
@@ -123,6 +127,11 @@ export class Outil {
     return s;
   }
 
+  /** Rayon où l'on cherche des places pour le décor (m). */
+  get semis(): number {
+    return this.options.semis_m ?? this.englobant * 1.2;
+  }
+
   clos(p: Vec3): boolean {
     return (this.options.clos ?? this.options.dedans)(p);
   }
@@ -130,6 +139,8 @@ export class Outil {
   /** Rien ne pousse ni ne traîne ici : pièces qui bougent, chemins. */
   occupe(p: Vec3): boolean {
     if (this.options.passage?.(p)) return true;
+    // Quenouille : seul le manteau change, et `passage` en tient déjà le décor à l'écart.
+    if (this.options.feu) return false;
     return this.suivis.some((x) => !fixe(x.g) && this.distance(x, p, 0, 2) < 2);
   }
 

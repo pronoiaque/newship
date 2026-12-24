@@ -4,9 +4,9 @@
 > (6 lieux, 3 critiques : dv1, dv2, dv4), **Rouet** (7 lieux, 3 critiques : ro1, ro2, ro3),
 > **Quenouille** (6 lieux, aucun critique). **Bobine** (5 lieux) est jointe à ce lot.
 
-**Aujourd'hui dans le code** : Fuseau est une coque creuse de 90 × 234 m, Rouet un tore à six rayons ;
-Dévidoir et Quenouille sont des cailloux ordinaires. Le fil de Dévidoir est un simple trait qui
-s'allonge. `voyagerParFil()` **téléporte** le joueur. Tout ce qui suit est proposé.
+**État (24/12/2026)** : Fuseau, Dévidoir, Rouet et Quenouille sont faits, en règles, en contact et en
+dessin ; voir « Fait », « Choix faits en codant » et « Reste » en bas de page. Bobine n'est pas touchée.
+Le texte qui suit est la proposition d'origine ; là où le code s'en écarte, la section des choix le dit.
 
 ## En deux secondes
 
@@ -112,3 +112,49 @@ deux de près. CPU : 2 ms.
 - On nomme les quatre outils à leur silhouette, en noir sur blanc.
 - Regarder le tambour cinq secondes suffit pour comprendre que le fil part.
 - L'arrivée par le fil sur Rouet est un moment dont on parle.
+
+## Fait
+
+| Outil | Ce que l'on y joue |
+|---|---|
+| **Fuseau** | culbute bout sur bout en 30 s ; on entre par six baies à la taille, on flotte, on tombe vers la Pointe du côté où l'on a franchi le milieu ; 14 anneaux et huit cordes ; la Carte des fils (13 clous, 9 fils) au-dessus d'un anneau large, au sud |
+| **Dévidoir** | six tours de fil ; un tour part toutes les 2:20 et découvre 40 gravures par tour ; la quatrième spire bouche la porte du Mécanisme jusqu'à 9:20 ; dedans, frein de 10 m et ses mâchoires, un mur percé, neuf poulies de 3 à 8 m qui tournent et portent, jusqu'à 14:00 |
+| **Rouet** | roue de 60 s ; trappe entre quatre fanaux, sept paliers dans un rayon creux, sas ; la porte du moyeu passe dessous à 0:30, puis chaque minute ; le nœud (ro2) et la rosace de douze leviers (ro3) |
+| **Quenouille** | manteau où l'on s'enfonce ; un moteur allumé à moins de 4 m des fibres y met le feu, à une date retenue ; front à 0,8 m/s ; l'entrée du Cœur (qu3) se découvre ; séchoir, hutte et peigne, fil d'allumage |
+
+Fichiers : `src/monde/mondes/bourre/` (règles et formes, sans moteur 3D), `src/rendu/bourre.ts`,
+`src/rendu/fibres.ts`, `src/rendu/materiaux/bois.ts` et `fibres.ts`. Valeurs : bloc `BOURRE`. Tests :
+`tests/monde/bourre.test.ts` (un vrai `Joueur` va aux neuf lieux critiques) et `bourreMaillage.test.ts`.
+
+## Choix faits en codant
+
+- **Pièces tournées, sans grille.** Un profil tourne autour d'un axe ; il donne la distance (contact) et
+  le maillage. Une porte de 1,4 m et un jeu de 0,3 m ne tiennent pas dans les cellules de 0,8 m des
+  volumes par blocs : `v.blocs` n'est donc posé sur aucun des quatre corps.
+- **Chute dans Fuseau.** Le joueur meurt à 20 m/s ; les 35 m/s de la fiche sont le seuil de la Nasse. Le
+  sol des Pointes est donc à 86 m du centre, et non à 117 : on y arrive blessé, pas mort. Seule compte la
+  part de la centrifuge le long du grand axe, sinon on serait plaqué à la paroi.
+- **Le fil.** 1 508 m s'enroulent pour environ 1 350 m à couvrir : le bout avance à 1,6 m/s quand le
+  tambour rend 1,8. Une poulie de renvoi, sur un chariot, garde un départ droit vers Rouet. Elle balaie la
+  goulotte, dont le décor est tenu à l'écart ; une Nasse posée là serait traversée par le chariot.
+- **La porte du Mécanisme** ne tient que sous la quatrième spire : 1,4 m de haut.
+- **Moyeu de Rouet.** Il ne tourne pas ; la roue tourne autour. La porte est donc un alignement, et l'on
+  attend dans un sas au lieu de sauter depuis une rampe. Dedans, le regard suit les murs, et les supports
+  de ro2 et ro3 sont sur l'axe. Pesanteur : 3 m/s² vers le centre partout dans la roue.
+- **Pas de force de Coriolis** : le moteur n'en a pas.
+- **Lumière.** Les faces du dedans ignorent l'étoile et reçoivent jusqu'à seize lampes. Le « phare » de la
+  Veilleuse dans les baies de Fuseau n'éclaire donc que les embrasures.
+- **Voyage par fil.** L'approche survole l'enveloppe de l'outil et ne descend qu'au pied du fil. On ne
+  part pas de l'intérieur : « Le fil passe dehors. »
+- **Quenouille.** Le feu vaut pour la boucle en cours. La pose aidée allume le moteur : pour garder le
+  manteau, on se laisse tomber des quatre derniers mètres, moteur coupé. Quatre brûlis, un au lieu qu2,
+  se prennent sans risque ; c'est aussi là que se tient le décor, que le feu laisserait en l'air ailleurs.
+  Attendre dans le front brûle ; le traverser en courant blesse.
+
+## Reste
+
+- **dv3** : on ne chevauche pas encore le Bout du fil ; le lieu est au pied de l'amarre.
+- Les sons d'atelier (`src/audio/` était hors du lot), et le ronflement du feu.
+- La vibration de Dévidoir ne se sent pas sous les pieds ; seules les mâchoires tremblent.
+- Le secret K-ro4 parle de la « pesanteur d'Osier » : Rouet donne 3 m/s². Texte non corrigé.
+- Bobine : matière des fils, Écheveau, Nœud premier.

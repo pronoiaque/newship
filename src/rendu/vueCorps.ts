@@ -37,6 +37,7 @@ import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
 import { VueOutil } from './bourre';
+import { VueFibres } from './fibres';
 import { NUIT, VueReflux } from './reflux';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
@@ -75,6 +76,7 @@ export class VueCorps {
   private readonly blocs: VueBlocs | null = null;
   /** Outil géant de la Bourre (EVO-12). */
   private readonly outil: VueOutil | null = null;
+  private readonly fibres: VueFibres | null = null;
   private imposteur: Mesh | null = null;
   private lueurs: VueLueursChant | null = null;
   private horloge = 0;
@@ -138,6 +140,8 @@ export class VueCorps {
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
     if (forme.blocs) this.blocs = new VueBlocs(scene, forme, this.racine, this.materiau, mobile);
     if (forme.outil) this.outil = new VueOutil(scene, forme.outil, this.racine);
+    const feu = forme.outil?.options.feu;
+    if (feu) this.fibres = new VueFibres(scene, feu, this.racine);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(
         `imp-${forme.id}`,
@@ -173,7 +177,9 @@ export class VueCorps {
       // Un volume se maille quand il couvre assez de pixels pour en valoir la peine.
       const px = (f.rayonEnglobant / Math.max(dist, 1)) * pxParRad;
       if (this.outil) {
-        this.imposteur?.setEnabled(!this.outil.mettreAJour(t, px > 8, budget.restantMs));
+        const montre = this.outil.mettreAJour(t, px > 8, budget.restantMs);
+        this.imposteur?.setEnabled(!montre);
+        this.fibres?.mettreAJour(t, montre);
         return;
       }
       if (this.blocs) {

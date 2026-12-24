@@ -1035,6 +1035,14 @@ Les outils géants de la ceinture, tournés comme du bois. Choix et mesures : `d
 | `BOURRE.rouet.moyeu_m` | 22 |
 | `BOURRE.rouet.noeud_m` | 8 |
 | `BOURRE.rouet.patin_m` | 1.8 |
+| `BOURRE.quenouille.masse_m` | 38 |
+| `BOURRE.quenouille.manteau_m` | 2 |
+| `BOURRE.quenouille.enfonce_m` | 0.9 |
+| `BOURRE.quenouille.feu_ms` | 0.8 |
+| `BOURRE.quenouille.arc_m` | 45 |
+| `BOURRE.quenouille.souffle_m` | 4 |
+| `BOURRE.quenouille.brulure` | 0.35 |
+| `BOURRE.quenouille.pesanteur_ms2` | 1.7 |
 
 ### [soufflet] — EVO-09
 

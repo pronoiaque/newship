@@ -663,6 +663,21 @@ export const BOURRE = {
     /** Le bout du fil glisse à cette hauteur au-dessus de la bande : on passe dessous (m). */
     patin_m: 1.8,
   },
+  /** Quenouille : la masse de bois, son manteau de fibres, le feu qu'un moteur y met. */
+  quenouille: {
+    masse_m: 38,
+    manteau_m: 2,
+    /** On s'enfonce d'autant dans les fibres : jusqu'à la taille. */
+    enfonce_m: 0.9,
+    /** Vitesse du front (m/s), et rayon qui sert à compter son chemin : trois minutes pour le tour. */
+    feu_ms: 0.8,
+    arc_m: 45,
+    /** Un moteur allumé met le feu à cette distance des fibres (m). */
+    souffle_m: 4,
+    /** Brûlure en plein front, par seconde (1 : mortelle). */
+    brulure: 0.35,
+    pesanteur_ms2: 1.7,
+  },
 } as const;
 
 // [soufflet] — la respiration, sa nappe de brume, les gorges et leurs lieux (EVO-09).

@@ -180,7 +180,6 @@ const STYLES: Record<string, ParamsEcorce> = {
   ganse: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
   gresil: { amp: 0.06, freq: 3, octaves: 6, style: 'glace' },
   errante: { amp: 0.15, freq: 2.5, octaves: 5, style: 'roche' },
-  quenouille: { amp: 0.2, freq: 2, octaves: 5, style: 'poussiere' },
   derive: { amp: 0.18, freq: 2.2, octaves: 5, style: 'roche' },
   // Lune d'école : de longues ondulations, aucun piège.
   bille: { amp: 0.012, freq: 1.6, octaves: 2, style: 'collines' },
@@ -664,8 +663,9 @@ export class Formes {
         return new FormeEtoile(d.id, R, this.rails);
       case 'fuseau':
       case 'devidoir':
-      case 'rouet': {
-        const outil = batirOutil(d.id, d.rotation_s);
+      case 'rouet':
+      case 'quenouille': {
+        const outil = batirOutil(d.id, d.rotation_s, lieux);
         const v = new Volume(d.id, R, outil.englobant, (p, t) => outil.sdf(p, t), d.palette);
         v.outil = outil;
         v.ancres = outil.ancres;

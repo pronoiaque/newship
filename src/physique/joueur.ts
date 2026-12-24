@@ -1,5 +1,6 @@
 import {
   ATMOSPHERES,
+  BOURRE,
   CENDRE,
   DIAPASON,
   ESCARBILLE,
@@ -276,6 +277,10 @@ export class Joueur {
     const noye = !this.abri && (forme?.respirant?.respiration.profondeur(this.oeil(), t) ?? 0) > 0;
     this.pression = Math.min(1, Math.max(0, this.pression + dt / (noye ? SOUFFLET.pression_s : -SOUFFLET.relache_s))); // prettier-ignore
     if (this.pression >= 1) this.mort = 'pression';
+    const ardeur = forme?.outil?.options.feu?.ardeur(e.p, t) ?? 0;
+    if (ardeur > 0)
+      this.blessure = Math.min(1, this.blessure + BOURRE.quenouille.brulure * ardeur * dt);
+    if (ardeur > 0 && this.blessure >= 1) this.mort = 'feu';
 
     // --- Collide-and-slide (sous-pas : jamais plus d'un demi-rayon par itération) ---
     const chair = this.passee && forme?.dure ? forme.dure : forme;

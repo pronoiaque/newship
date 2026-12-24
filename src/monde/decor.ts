@@ -118,7 +118,7 @@ export function* parcourirVolume(
 ): Generator<void, Objet[]> {
   if (!types.length || densite <= 0) return [];
   // Un outil de la Bourre est creux ou en anneau : on cherche aussi du dehors.
-  const R = forme.rayonEnglobant * (forme.outil ? 1.2 : 1);
+  const R = forme.outil?.semis ?? forme.rayonEnglobant;
   const cible = Math.round(DECOR.parVolume * densite);
   const out: Objet[] = [];
   for (let k = 0; out.length < cible && k < cible * 12; k++) {

@@ -1,14 +1,25 @@
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
-import { BOURRE, JOUEUR, LIEUX } from '../../src/config/valeurs';
+import { afterEach, describe, expect, it } from 'vitest';
+import { BOURRE, JOUEUR, LIEUX, VAISSEAU } from '../../src/config/valeurs';
 import type { Universe } from '../../src/content/schema';
 import { Monde } from '../../src/monde/monde';
 import { JONCTION_S, boutsDuFil, enRepere, filParti } from '../../src/monde/mondes/bourre/horloge';
 import { PORTE } from '../../src/monde/mondes/bourre/devidoir';
 import { PALIERS, azimutPorte } from '../../src/monde/mondes/bourre/rouet';
-import { qRot } from '../../src/physics/quat';
-import { type Vec3, cross, dot, length, normalize, scale, sub, v3 } from '../../src/physics/vec3';
+import { qRegard, qRot } from '../../src/physics/quat';
+import {
+  type Vec3,
+  add,
+  cross,
+  dot,
+  length,
+  normalize,
+  scale,
+  sub,
+  v3,
+} from '../../src/physics/vec3';
 import { type CommandesJoueur, Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
+import { Vaisseau, commandesNeutres } from '../../src/physique/vaisseau';
 
 const u = JSON.parse(readFileSync('content/universe.json', 'utf8')) as Universe;
 const monde = new Monde(u);
@@ -349,5 +360,121 @@ describe('Rouet', () => {
       expect(m.j.mort, `${dt}`).toBeNull();
       expect(m.j.blessure).toBe(0);
     }
+  });
+});
+
+describe('Quenouille', () => {
+  const f = formes.get('quenouille')!;
+  const feu = f.outil!.options.feu!;
+  const Q = BOURRE.quenouille;
+  const hz = (a: number, y = 0): Vec3 => normalize(pol(1, a, y));
+  afterEach(() => feu.eteindre());
+
+  /** Une Nasse au-dessus des fibres, tuyère vers le sol. */
+  const nasse = (d: Vec3, haut_m: number, v: number): Vaisseau => {
+    const sol = monde.formes.poser('quenouille', d, 0);
+    const ref = Math.abs(d.y) < 0.9 ? v3(0, 1, 0) : v3(1, 0, 0);
+    const n = new Vaisseau(monde, {
+      corps: 'quenouille',
+      p: add(sol, scale(d, VAISSEAU.rayonCoque + haut_m)),
+      v: scale(d, -v),
+      q: qRegard(normalize(plat(ref, d)), d),
+    });
+    n.vol = 'APPROCHE';
+    return n;
+  };
+  /** Vole comme `Jeu.volerPas` : le feu voit la poussée de chaque pas. */
+  const voler = (n: Vaisseau, t0: number, s: number): number | null => {
+    for (let i = 1; i <= s / DT; i++) {
+      const t = t0 + i * DT;
+      n.pas(DT, t, commandesNeutres());
+      if (feu.souffler(n.etat.p, VAISSEAU.rayonCoque, n.intensitePoussee, t)) return t;
+      if (n.vol === 'POSE') break;
+    }
+    return null;
+  };
+
+  it('sans contact moteur, aucun point ne brûle', () => {
+    for (let i = 0; i < 400; i++) {
+      const y = 1 - (2 * (i + 0.5)) / 400;
+      const d = normalize(pol(Math.sqrt(1 - y * y), i * 2.399963, y));
+      for (const t of [0, 300, 900, 1320]) {
+        expect(feu.brule(d, t)).toBe(0);
+        expect(feu.ardeur(scale(d, 40), t)).toBe(0);
+      }
+      expect(f.sdf(scale(d, 41), 1320)).toBe(f.sdf(scale(d, 41), 0));
+    }
+  });
+
+  it('se poser moteur coupé garde le manteau ; la pose aidée, moteur allumé, y met le feu', () => {
+    const doux = nasse(hz(2.6), 3.2, 0.4);
+    doux.assistance = false;
+    expect(voler(doux, 100, 20)).toBeNull();
+    expect(doux.vol).toBe('POSE');
+    expect(doux.degats).toBe(0);
+    expect(feu.depart).toBeNull();
+    const chaud = nasse(hz(2.6), 30, 3);
+    const t = voler(chaud, 200, 60);
+    expect(t).not.toBeNull();
+    expect(feu.depart!.t).toBe(t);
+    // La date ne change plus : un second passage n'y ajoute rien.
+    expect(feu.souffler(chaud.etat.p, VAISSEAU.rayonCoque, 1, t! + 50)).toBe(false);
+  });
+
+  it('se poser dans une clairière, même moteur allumé, ne brûle rien', () => {
+    const l = monde.formes.poser('quenouille', v3(0, Math.sin(0.119), Math.cos(0.119)), 0);
+    expect(voler(nasse(normalize(l), 20, 2), 100, 60)).toBeNull();
+  });
+
+  it('le front avance à 0,8 m/s et fait le tour en trois minutes', () => {
+    feu.depart = { t: 100, d: hz(1) };
+    for (const a of [0.5, 1.5, 3]) {
+      const arrive = 100 + (a * Q.arc_m) / Q.feu_ms;
+      expect(feu.brule(hz(1 + a), arrive - 0.1)).toBe(0);
+      expect(feu.brule(hz(1 + a), arrive + 5.1)).toBe(1);
+    }
+    expect(feu.brule(hz(1 + Math.PI), 100 + 183)).toBe(1);
+    expect(feu.brule(hz(1), 99)).toBe(0);
+  });
+
+  const seuil = -Math.PI / 6;
+
+  it('les fibres bouchent l’entrée ; on s’y enfonce jusqu’à la taille', () => {
+    const m = new Marcheur('quenouille', pol(45, seuil, 0), 100);
+    m.attendre(20);
+    expect(m.j.auSol).toBe(true);
+    // Un mètre au-dessus du bois, sous deux mètres de fibres.
+    expect(length(m.p)).toBeGreaterThan(38.5);
+    expect(length(m.p)).toBeLessThan(40);
+    expect(m.j.blessure).toBe(0);
+  });
+
+  it('après le feu, on tombe jusqu’au Cœur (qu3) et l’on en ressort au jetpack', () => {
+    feu.depart = { t: 100, d: hz(seuil + 0.6) };
+    const m = new Marcheur('quenouille', pol(43, seuil, 0.2), 300);
+    expect(m.attendre(30, () => m.j.auSol && m.loin('qu3') < 3)).toBe(true);
+    expect(m.j.mort).toBeNull();
+    expect(m.choc).toBeLessThan(JOUEUR.atterrissageDegats);
+    m.attendre(2);
+    // Un saut décolle les semelles, le jetpack fait le reste.
+    m.pas({ sauter: true });
+    expect(m.voler(pol(42, seuil, 0), () => length(m.p) > 40, 30, 6)).toBe(true);
+  });
+
+  it('le front brûle qui l’attend, pas qui le traverse en courant', () => {
+    const d = hz(2.6);
+    feu.depart = { t: 100, d: hz(2) };
+    const sol = monde.formes.poser('quenouille', d, 0);
+    const m = new Marcheur('quenouille', add(sol, scale(d, 0.05)), 125);
+    m.attendre(20);
+    expect(m.j.blessure).toBeGreaterThan(0.5);
+    const c = new Marcheur('quenouille', add(sol, scale(d, 0.05)), 130);
+    c.aller(
+      () => scale(hz(2), 40),
+      () => feu.brule(normalize(c.p), c.t) === 1,
+      20,
+    );
+    expect(c.j.mort).toBeNull();
+    expect(c.j.blessure).toBeLessThan(0.4);
   });
 });
