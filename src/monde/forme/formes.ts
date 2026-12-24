@@ -1,6 +1,6 @@
 import { ATMOSPHERES, CHAMPS, type Atmosphere } from '../../config/valeurs';
 import type { BodyDef } from '../../world/systemDef';
-import { type Vec3, dot, length, normalize, scale, v3 } from '../../physics/vec3';
+import { type Vec3, dot, length, normalize, scale, sub, v3 } from '../../physics/vec3';
 import type { Rails } from '../rails';
 import type { Evenements } from '../evenements';
 import { Bruit, hachage } from './bruit';
@@ -10,6 +10,7 @@ import { planClaie } from '../village/plan';
 import { Creusements } from './creusements';
 import { couloirs } from '../chemins/degagement';
 import { SolLisiere } from '../mondes/lisiere';
+import { passagesANu, planEscarbille, planLisiere } from '../mondes/creux';
 import { ouvragesLisiere } from '../mondes/ouvragesLisiere';
 import type { Structures } from '../mondes/structures';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
@@ -323,6 +324,15 @@ export class Ecorce implements Forme {
     let c = h < 0 ? mix(c0, c1, sat(h + 1) * 0.5) : mix(mix(c0, c1, 0.5), c2, sat(h));
     if (this.p.style === 'glace' && this.id === 'frimas' && Math.abs(d.y) > 0.86)
       c = mix(c, [0.93, 0.97, 1], 0.7);
+    if (this.jets) {
+      // Escarbille : basalte sombre, et du soufre déposé autour des bouches.
+      const B = this.bruit;
+      const taches = B.n3(p.x * 0.05, p.y * 0.05, p.z * 0.05) + 0.4 * B.n3(p.x * 0.2, p.y * 0.2, 3);
+      c = mix([0.13, 0.115, 0.125], [0.33, 0.285, 0.27], lisse(0.5 + 0.7 * taches));
+      const pres = Math.min(...this.jets.sources.map((s) => length(sub(p, s))));
+      const soufre = lisse(1 - pres / 11 + 0.6 * taches) * lisse(pres / 3);
+      c = mix(c, [0.62, 0.5, 0.17], 0.6 * soufre);
+    }
     if (this.p.style === 'lisiere') c = mix(c, c2, lisse((d.x + 0.2) / 0.4) * 0.5);
     const grain = this.bruit.n3(p.x * 0.08, p.y * 0.08, p.z * 0.08) * 0.08;
     c = mix(c, [c[0] * 0.55, c[1] * 0.5, c[2] * 0.5], sat(pente * 2.2));
@@ -722,17 +732,22 @@ export class Formes {
         }
         if (d.id === 'lisiere') {
           const cite = lieux.get('li2');
-          e.geler(
-            new SolLisiere(
-              this.rails,
-              R,
-              spots.filter((s) => !cite || dot(normalize(s), normalize(cite)) < 0.99999),
-            ),
+          const nus = spots.filter((s) => !cite || dot(normalize(s), normalize(cite)) < 0.99999);
+          e.geler(new SolLisiere(this.rails, R, nus));
+          e.creusements = new Creusements(
+            R,
+            (dir) => e.hauteurSeche(dir, 0),
+            (ctx) => {
+              const plan = planLisiere(ctx, lieux);
+              nus.push(...passagesANu(ctx, plan));
+              return plan;
+            },
           );
+          const c = e.creusements;
           const o = ouvragesLisiere(R, (dir) => e.hauteurSeche(dir, 0), lieux);
           e.structures = o;
           e.ajouter((p) => o.sdf(p), R + o.altitudeMax + 1);
-          e.exclureVegetation = (p) => o.sdf(p) < 1.5;
+          e.exclureVegetation = (p) => o.sdf(p) < 1.5 || c.sansVegetation(p);
         }
         if (d.id === 'escarbille') {
           const { periode_s, duree_s } = d.mecanique;
@@ -747,7 +762,13 @@ export class Formes {
           e.jets = o.jets;
           e.ancres = o.ancres;
           e.ajouter((p) => o.structures.sdf(p), R + o.structures.altitudeMax + 1);
-          e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5;
+          const c = new Creusements(
+            R,
+            (dir) => e.hauteurSansCreusements(dir, 0),
+            (ctx) => planEscarbille(ctx, lieux),
+          );
+          e.creusements = c;
+          e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5 || c.sansVegetation(p);
         }
         if (d.id === 'bobine') {
           // Fils enroulés autour du noyau : matière (rendu + contact) et gravité filaire.

@@ -10,7 +10,9 @@ import { gradient } from './sdf';
  * les tuiles découpées. Le canal alpha des couleurs porte le **jour** (1 à l'air libre, presque 0 au
  * fond) : le sol triplanaire s'en sert pour éteindre la Veilleuse et le ciel, jamais la lampe.
  */
-export function mailleCavite(forme: Forme, indice: number, t: number): Maillage {
+export function mailleCavite(forme0: Forme, indice: number, t: number): Maillage {
+  // Lisière : la grotte s'ouvre dans le sol sec, son maillage ne dépend pas de l'heure.
+  const forme = forme0.sec ?? forme0;
   const cr = forme.creusements;
   const zone = cr?.cavites[indice];
   if (!cr || !zone) throw new Error(`mailleCavite : cavité ${indice} inconnue sur ${forme.id}`);
@@ -61,10 +63,8 @@ export function mailleCavite(forme: Forme, indice: number, t: number): Maillage 
       solMin[k * NX + i] = m;
     }
   const complet = (p: Vec3): number => forme.sdf(p, t);
-  const seule = (p: Vec3): number => {
-    const r = length(p);
-    return -zone.videEn(r - R, scale(p, 1 / r));
-  };
+  // Toutes les cavités : deux tronçons de tunnel qui se suivent n'ont pas de cloison entre eux.
+  const seule = (p: Vec3): number => -cr.percee(p);
   const profond = (i: number, k: number, y: number): boolean => y < solMin[k * NX + i]! - 3;
   // Blocs de 4³ cellules : le champ d'une cavité ne varie pas plus vite que la distance, un bloc
   // dont le centre est loin du vide est sauté d'un coup.
@@ -99,7 +99,7 @@ export function mailleCavite(forme: Forme, indice: number, t: number): Maillage 
         if (v > seuil) continue;
         const q = I(i, j, k);
         const loin = profond(i, k, y);
-        const s = loin ? -v : complet(p);
+        const s = loin ? seule(p) : complet(p);
         champ[q] = s;
         if (s > 0)
           air[q] = !loin && y > cr.hauteur(d, forme.hauteurSansCreusements!(d, t)) - 0.2 ? 2 : 1;

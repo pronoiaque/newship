@@ -87,6 +87,8 @@ export interface PlanCreusements {
   sites: SiteCreuse[];
   /** Repères nommés pour les itinéraires (points au sol, repère du corps). */
   etapes: Record<string, Vec3>;
+  /** Couleurs sombre et claire des strates (par défaut : l'argile d'Osier). */
+  strates?: [readonly number[], readonly number[]];
 }
 
 abstract class Zone {
@@ -448,6 +450,7 @@ export class Creusements {
   readonly etapes: Record<string, Vec3>;
   /** Plus haute altitude créée (m au-dessus du rayon nominal). */
   readonly altitudeMax: number;
+  private readonly strates: [readonly number[], readonly number[]];
 
   constructor(
     readonly R: number,
@@ -460,6 +463,10 @@ export class Creusements {
     for (const e of plan.elements) this.ajouter(e);
     for (const s of plan.sites) this.sites.set(s.lieu, s.p);
     this.etapes = plan.etapes;
+    this.strates = plan.strates ?? [
+      [0.42, 0.27, 0.19],
+      [0.72, 0.54, 0.4],
+    ];
     this.altitudeMax = Math.max(0, ...this.sommets.map((s) => s.pied + s.def.hauteur + 4));
   }
 
@@ -567,7 +574,8 @@ export class Creusements {
     if (souterrain || (paroi && pente > 0.12)) {
       const onde = y + 0.8 * Math.sin(p.x * 0.11) + 0.6 * Math.sin(p.z * 0.13 + 1);
       const b = 0.5 + 0.5 * Math.sin(onde * 1.9) * Math.sin(onde * 0.83 + 0.6);
-      const q = [0.42 + 0.3 * b, 0.27 + 0.27 * b, 0.19 + 0.21 * b];
+      const [q0, q1] = this.strates;
+      const q = q0.map((x, i) => x + (q1[i]! - x) * b);
       vers(q, souterrain ? 0.92 : 0.9 * lisse((pente - 0.12) / 0.2));
     }
     return out;

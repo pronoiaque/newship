@@ -48,6 +48,15 @@ describe('savoir persistant', () => {
     expect(b.boucles).toBe(1);
   });
 
+  it('une sauvegarde d’avant le renommage garde ce qu’elle savait', () => {
+    const m = new Memoire();
+    const journal = [{ id: 'F-CODES', boucle: 1, t: 60, lieu: 'os2' }];
+    m.setItem('newship.savoir.v1', JSON.stringify({ version: 1, connu: ['F-CODES'], journal }));
+    const s = new Savoir(u, m);
+    expect(s.connait('F-NOEUD-ENVOL')).toBe(true);
+    expect(s.journal()[0]!.id).toBe('F-NOEUD-ENVOL');
+  });
+
   it('toutes les fins sont atteignables en suivant le graphe (parcours glouton)', () => {
     const s = new Savoir(u, new Memoire());
     for (let tour = 0; tour < 40; tour++) for (const l of u.lieux) s.visiter(l.id, 0);

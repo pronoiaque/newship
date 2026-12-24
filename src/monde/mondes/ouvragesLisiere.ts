@@ -55,6 +55,34 @@ export function ouvragesLisiere(
     li3,
   );
 
+  // Cité basse, vingt mètres sous les rues : les racines des tours, tressées en piliers.
+  chantier('li2', 'cite-basse', (c) => {
+    for (let k = 0; k < 7; k++) {
+      const a = (k / 7) * 2 * Math.PI + 0.3;
+      const [x, z] = [8.5 * Math.cos(a), 7.5 * Math.sin(a)];
+      for (let i = 0; i < 6; i++) {
+        const b = (i / 6) * 2 * Math.PI;
+        const q = (an: number, h: number): Vec3 =>
+          c.pt(x + 0.9 * Math.cos(an), z + 0.9 * Math.sin(an), h);
+        c.fil(q(b, -27), q(b + 2.6, -9), 0.11);
+      }
+      c.fil(c.pt(x, z, -16.6), c.pt(x, z, -16), 0.22, 'lueur');
+    }
+  });
+
+  // Crevasse chaude : deux mâts montrent où descendre.
+  chantier(
+    'li10',
+    'crevasse-mats',
+    (c) => {
+      for (const z of [-4.5, 4.5]) {
+        c.fil(c.pt(-52, z, -0.4), c.pt(-52, z, 3.4), 0.12, 'mat', 0.07);
+        c.fil(c.pt(-52, z, 3.3), c.pt(-52, z, 3.7), 0.2, 'lueur');
+      }
+    },
+    lieux.get('li2'),
+  );
+
   // Chambre des plis : quatorze mètres, douze pierres, une aiguille décalée pour laisser le centre.
   chantier('li3', 'chambre-des-plis', (c) => {
     const tete = (i: number): Vec3 => {

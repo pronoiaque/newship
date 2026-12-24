@@ -35,6 +35,10 @@ export interface Stockage {
 
 const CLE = 'newship.savoir.v1';
 
+/** Connaissances renommées depuis : une vieille sauvegarde garde ce qu'elle savait. */
+const RENOMMEES: Readonly<Record<string, string>> = { 'F-CODES': 'F-NOEUD-ENVOL' };
+const actuel = (id: string): string => RENOMMEES[id] ?? id;
+
 const vide = (): Sauvegarde => ({
   version: 1,
   connu: [],
@@ -73,7 +77,12 @@ export class Savoir {
       const brut = this.stockage?.getItem(CLE);
       if (brut) {
         const s = JSON.parse(brut) as Sauvegarde;
-        if (s.version === 1) return { ...vide(), ...s };
+        if (s.version === 1) {
+          const r = { ...vide(), ...s };
+          r.connu = r.connu.map(actuel);
+          r.journal = r.journal.map((e) => ({ ...e, id: actuel(e.id) }));
+          return r;
+        }
       }
     } catch {
       /* sauvegarde illisible : nouvelle partie */

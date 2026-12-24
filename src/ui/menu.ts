@@ -26,7 +26,7 @@ const NOMS: Record<Action, string> = {
   interagir: 'Interagir / embarquer',
   carte: 'Carte',
   journal: 'Carnet',
-  signalscope: 'Cornet d’écoute',
+  cornet: 'Cornet d’écoute',
   enregistreur: 'Enregistreur',
   peigne: 'Peigne (voyage par fil)',
   assistance: 'Atterrissage assisté',

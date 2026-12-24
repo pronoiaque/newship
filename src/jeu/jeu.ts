@@ -59,6 +59,7 @@ import { Cabine } from '../rendu/cabine';
 import { Interface } from '../ui/interface';
 import type { Repere } from '../ui/cadran';
 import type { Signal } from '../ui/cornet';
+import { type Melange, SonMondes, melangeJets, melangeLisiere } from '../audio/mondes';
 import { Legendes } from '../ui/touches';
 import { Diegese } from '../rendu/diegese/diegese';
 import { degagerPancartes, piedsPancartes } from './hamac';
@@ -66,7 +67,7 @@ import { Carte } from '../ui/carte';
 import { Journal } from '../ui/journal';
 import { Menu, type OptionsJeu } from '../ui/menu';
 import { Audio } from '../audio/audio';
-import { ATMOSPHERES } from '../config/valeurs';
+import { ATMOSPHERES, ESCARBILLE } from '../config/valeurs';
 import { PreReglages } from '../config/preReglages';
 import { LumiereProche } from '../rendu/lumiere';
 import { PostTraitement } from '../rendu/post';
@@ -144,7 +145,10 @@ export class Jeu {
   private readonly pas = new FixedStepper(1 / PHYSIQUE.hz, PHYSIQUE.pasMaxParFrame);
   enPause = false;
   vueExterne = false;
-  private signalscope = false;
+  private cornet = false;
+  private readonly sonMondes = new SonMondes();
+  /** Froid et chaleur ressentis dans la combinaison, de 0 à 1 (Lisière, Frimas). */
+  private climat = { froid: 0, chaud: 0 };
   private lampe = false;
   private cible: string | null = null;
   private trajectoire: Vec3[] = [];
@@ -408,7 +412,7 @@ export class Jeu {
     const partage = this.mode === 'vaisseau' && e.vient('vue');
     if (e.vient('bracelet') && !partage) this.diegese.bracelet.basculer();
     if (e.vient('carte')) this.carte.basculer();
-    if (e.vient('signalscope')) this.signalscope = !this.signalscope;
+    if (e.vient('cornet')) this.cornet = !this.cornet;
     if (e.vient('lampe')) {
       this.lampe = !this.lampe;
       this.vue.lampe.intensity = this.lampe ? 1.4 : 0;
@@ -1057,7 +1061,9 @@ export class Jeu {
     const h = this.mode === 'combinaison' && !aBordAPied ? this.interlocuteur() : null;
     const noeud = h ? this.habitants?.noeud(h) : null;
     this.ui.mettreAJour();
-    this.diegese.mettreAJour(Math.min(0.1, this.engine.getDeltaTime() / 1000), {
+    const dtVue = Math.min(0.1, this.engine.getDeltaTime() / 1000);
+    this.diegese.mettreAJour(dtVue, {
+      climat: this.ressentir(this.enPause ? 0 : dtVue, t),
       pilote: this.mode === 'vaisseau',
       aBord: aBordAPied,
       pose: v.vol === 'POSE',
@@ -1093,7 +1099,7 @@ export class Jeu {
         approche,
         essence: v.carburant < VAISSEAU.carburant_s * DIEGESE.essenceBasse,
       },
-      signaux: this.signalscope ? this.ecouter(oeil, q) : null,
+      signaux: this.cornet ? this.ecouter(oeil, q) : null,
       joueur: this.positionMonde(),
       trajectoire: this.trajectoire,
       connu: (id) =>
@@ -1135,6 +1141,42 @@ export class Jeu {
       chant,
       dansAtm ? 0.5 : 0,
     );
+    this.sonMondes.mettreAJour(this.audio.graphe, alt < 400 ? this.melangeMonde(mobile, t) : null);
+  }
+
+  /** Ce que l'on entend du monde où l'on est. */
+  private melangeMonde(e: { corps: string; p: Vec3 }, t: number): Melange | null {
+    const f = this.monde.formes.get(e.corps);
+    const pres = (pts: readonly Vec3[]): number =>
+      Math.min(Infinity, ...pts.map((p) => length(sub(p, e.p))));
+    if (f?.givre) {
+      const harpes = this.lieux.filter((l) => l.id === 'li7').map((l) => l.p);
+      return melangeLisiere(f.givre.moment(normalize(e.p), t), this.sousTerre(), pres(harpes));
+    }
+    if (f?.jets)
+      return melangeJets(
+        f.jets.depuis(t),
+        f.jets.periode,
+        f.jets.duree,
+        ESCARBILLE.annonce_s,
+        pres(f.jets.sources),
+      );
+    return null;
+  }
+
+  /** Le froid gagne et s'en va lentement : une demi-minute pour givrer la visière. */
+  private ressentir(dt: number, t: number): { froid: number; chaud: number } {
+    const j = this.joueur;
+    const f = this.monde.formes.get(j.etat.corps);
+    const dehors = this.mode === 'combinaison' && !j.abri && this.sousTerre() < 0.5;
+    const phase = dehors ? f?.givre?.moment(normalize(j.etat.p), t).phase : undefined;
+    const vers = (x: number, but: number): number =>
+      x + Math.max(-dt / 8, Math.min(dt / 30, but - x));
+    this.climat = {
+      froid: Math.max(j.givre, vers(this.climat.froid, phase === 'nuit' ? 1 : 0)),
+      chaud: vers(this.climat.chaud, phase === 'jour' ? 1 : 0),
+    };
+    return this.climat;
   }
 
   /** Cornet d'écoute : personnages et lieux critiques non visités, à moins de 20 km. */

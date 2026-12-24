@@ -38,7 +38,7 @@ export interface Support {
 /** Objets choisis pour Osier, d'après l'indice du lieu ; ailleurs, tirage par l'identifiant. */
 const CHOIX: Record<string, TypeSupport> = {
   os1: 'etagere',
-  os2: 'carnet',
+  os2: 'noeud',
   os3: 'noeud',
   os4: 'inscription',
   os5: 'noeud',

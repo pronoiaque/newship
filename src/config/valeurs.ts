@@ -137,6 +137,8 @@ export const LISIERE = {
   nu_m: 13,
   /** Hors de la bande, l'air s'use plus vite. */
   usureAir: 2,
+  /** Vitesse de marche sur le verre brûlant du jour. */
+  semelles: 0.8,
   /** Cuvette de la Cité givrée (li2). */
   cite: { lat: 13.8, lon: -119.5, fond_m: 28, bord_m: 95, profondeur_m: 26, glace_m: 24 },
 } as const;

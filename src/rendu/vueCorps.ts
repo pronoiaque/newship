@@ -83,7 +83,7 @@ export class VueCorps {
     if (forme.emission) this.materiau.emissiveColor = new Color3(...forme.emission);
     // Écorce : sol triplanaire à quatre matières (EVO-06 S1).
     if (forme.givre) this.aube = new PluginLisiere(this.materiau);
-    else if (forme.type === 'ecorce') new PluginSol(this.materiau);
+    else if (forme.type === 'ecorce') new PluginSol(this.materiau, forme.id !== 'osier');
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(

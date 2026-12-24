@@ -166,7 +166,7 @@ Planète de **cristal creuse**, résonante, dont la surface réfracte la Veilleu
 *Mécanique* : **le Chant**. Toutes les **90 s**, la croûte **entre en résonance** pendant
 **12 s** et devient **traversable**. On tombe alors dans la cavité intérieure, où se
 trouve le **Cœur résonant**. Rater la fenêtre peut piéger le joueur dans le cristal
-(mort et fin de boucle). Au signalscope, Diapason émet le **premier accord**.
+(mort et fin de boucle). Au cornet d'écoute, Diapason émet le **premier accord**.
 
 ### 4.6 Soufflet — le monde qui respire
 Planète à l'atmosphère épaisse et ocre, qui **gonfle et se vide** sur un cycle de
@@ -210,7 +210,7 @@ Un point noir entouré d'un **cocon de fils ivoire** qui palpite, sur une **orbi
 elliptique** (e ≈ 0,6). Gravité **réelle (1/r²)**, intense et de courte portée.
 *Accès* : le cocon ne **s'ouvre qu'au périastre**, quand la chaleur de la Veilleuse
 **détend les fils**, entre **19:00 et 21:30**. Il faut **arriver à temps** (savoir quand
-partir et d'où), **connaître les trois accords** et les jouer au signalscope à l'entrée.
+partir et d'où), **connaître les trois accords** et les jouer au cornet d'écoute à l'entrée.
 Intérieur : le **Seuil** puis le **Métier**, où l'on accorde le Chant et où l'on choisit.
 
 
@@ -256,9 +256,9 @@ indispensable pour atteindre la Graine à temps : il fait partie du chemin criti
 
 | # | Arc | Corps | Lieux | Ce qu'on y comprend | Sur le chemin critique |
 |---|---|---|---|---|---|
-| 1 | **L'Envol** | Osier, Pelote, Fanal, Bobine | 26 | Le village, la Navette d'ivoire, lire les fils, voler | codes de vol, le Peigne |
+| 1 | **L'Envol** | Osier, Pelote, Fanal, Bobine | 26 | Le village, la Navette d'ivoire, lire les fils, voler | nœud d'envol, le Peigne |
 | 2 | **Vime** | Lisière, Escarbille, Cendre | 26 | Ce que Vime avait compris par le calcul ; Cendre avalée à 15:00 | Chambre des plis (lecture à rebours, nature de la Graine), l'Aiguille (règle de Maille) |
-| 3 | **Le Chant** | Diapason, Harmonique, Navette | 26 | Le Chant, l'accordage du signalscope | **accord de cristal** |
+| 3 | **Le Chant** | Diapason, Harmonique, Navette | 26 | Le Chant, l'accordage du cornet | **accord de cristal** |
 | 4 | **Le Souffle** | Soufflet, Bulle | 26 | La respiration, Lisse et les enfants tisserands | **accord de souffle** |
 | 5 | **Le Rebours** | Reflux, Remous | 26 | Le temps inversé, les essais de la Graine | **accord à rebours**, le témoin |
 | 6 | **L'Anneau** | Ourlet, Maille, Ganse | 26 | Comment la Graine fut tissée ; quand y entrer | le cocon, le créneau du périastre |
@@ -280,7 +280,7 @@ Ils donnent la profondeur (journal, personnages, Vanniers, Tisserands) et des ra
 
 ## 6. La quête des trois accords
 
-Pour entrer dans la Graine, il faut jouer au signalscope **le Chant** : trois accords
+Pour entrer dans la Graine, il faut jouer au cornet d'écoute **le Chant** : trois accords
 appris sur trois mondes.
 
 1. **Accord de cristal** (Diapason, di3) : une **note** (fréquence).
@@ -309,7 +309,7 @@ quel ordre : seules les dépendances de savoir comptent.
 | Nom | Où | Rôle |
 |---|---|---|
 | **Doyenne Clisse** | La Hune (Osier) | Conservatrice du musée ; c'est elle qui montre la Navette d'ivoire. |
-| **Jonc** | Rampe d'envol | Mécanicien de la Nasse, bourru et tendre ; il donne les codes de vol. |
+| **Jonc** | Rampe d'envol | Mécanicien de la Nasse, bourru et tendre ; il enseigne le nœud d'envol. |
 | **Liane** | Claie | Enfant du village qui collectionne les « chansons du puits ». Elle fournit la rumeur R-PUITS. |
 | **Rotin** | Claie | Ancien pilote, cartographe ; il donne la rumeur sur Vime (R-VIME). |
 | **Vime** | (absente) | Exploratrice partie il y a dix ans. Son camp gelé sur Lisière (li1) et ses notes jalonnent la partie. Elle avait compris la boucle, *sans boucle* : par le calcul. |

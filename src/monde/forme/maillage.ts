@@ -250,6 +250,7 @@ function decouper(m: Maillage, garde: (p: Vec3) => number, debutJupes: number): 
   const pos = Array.from(m.positions);
   const nor = Array.from(m.normales);
   const col = Array.from(m.couleurs);
+  const man = m.manteau ? Array.from(m.manteau) : null;
   const idx: number[] = [];
   const aretes = new Map<number, number>();
   /** Sommet sur l'arête (a gardé, b enlevé), à l'annulation de `garde`. */
@@ -264,7 +265,8 @@ function decouper(m: Maillage, garde: (p: Vec3) => number, debutJupes: number): 
       pos.push(pos[a * 3 + c]! + (pos[b * 3 + c]! - pos[a * 3 + c]!) * t);
       nor.push(nor[a * 3 + c]! + (nor[b * 3 + c]! - nor[a * 3 + c]!) * t);
     }
-    for (let c = 0; c < 4; c++) col.push(col[a * 4 + c]! + (col[b * 4 + c]! - col[a * 4 + c]!) * t);
+    for (const q of man ? [col, man] : [col])
+      for (let c = 0; c < 4; c++) q.push(q[a * 4 + c]! + (q[b * 4 + c]! - q[a * 4 + c]!) * t);
     aretes.set(cle, v);
     return v;
   };
@@ -291,6 +293,7 @@ function decouper(m: Maillage, garde: (p: Vec3) => number, debutJupes: number): 
     couleurs: new Float32Array(col),
     indices: new Uint32Array(idx),
     centre: m.centre,
+    ...(man ? { manteau: new Float32Array(man) } : {}),
   };
 }
 

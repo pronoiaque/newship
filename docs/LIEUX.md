@@ -11,24 +11,24 @@
 | | id | Corps | Lieu | Indice | Requiert | Révèle |
 |---|---|---|---|---|---|---|
 | ★ | `os1` | Osier | La Hune | La Navette d'ivoire dort sous une cloche de verre. | — | F-PEIGNE, R-GRAINE |
-| ★ | `os2` | Osier | La Rampe d'envol | La Nasse attend, rapiécée, au bout de la rampe. | — | F-CODES |
+| ★ | `os2` | Osier | La Rampe d'envol | La Nasse attend, rapiécée, au bout de la rampe. | — | F-NOEUD-ENVOL |
 |  | `os3` | Osier | Le Puits aux échos | Au fond du vieux puits, un fil chante tout bas. | F-PEIGNE | F-NAVETTE-IVOIRE |
 |  | `os4` | Osier | Claie, la place aux lanternes | Le cœur du village, où l'on raconte les voyages. | — | K-os4 |
 |  | `os5` | Osier | La Combe des saules géants | Les plus vieux saules poussent autour d'un fil tombé. | K-os4 | K-os5 |
-|  | `os6` | Osier | L'Atelier de Jonc | Établi, cuivre, résine. | F-CODES | K-os6 |
+|  | `os6` | Osier | L'Atelier de Jonc | Établi, cuivre, résine. | F-NOEUD-ENVOL | K-os6 |
 |  | `os7` | Osier | La Colline aux brises | Le pollen doré monte en colonnes. | — | F-BRISES |
 |  | `os8` | Osier | La Cabane de Rotin | Des cartes punaisées, une absente marquée en rouge. | — | K-os8 |
 |  | `os9` | Osier | Le Musée bas | Des fragments de fil sous verre, mal étiquetés. | F-PEIGNE | K-os9, R-FRESQUES |
 |  | `os10` | Osier | La Falaise d'argile | Des nœuds pétrifiés dans l'argile. | F-PEIGNE | K-os10 |
 |  | `os11` | Osier | Le Gué de la rivière lente | On dit que l'eau y coule en rond. | K-os10 | K-os11 |
 |  | `os12` | Osier | Le Hamac | Votre hamac, sous le grand saule. Tout recommence ici. | F-BOUCLE | K-os12 |
-|  | `pe1` | Pelote | L'Avant-poste de Pelote | Trois cabanes d'osier ancrées au roc. | F-CODES | K-pe1 |
+|  | `pe1` | Pelote | L'Avant-poste de Pelote | Trois cabanes d'osier ancrées au roc. | F-NOEUD-ENVOL | K-pe1 |
 |  | `pe2` | Pelote | La Mine de cuivre | Les Vanniers y extraient des débris tisserands. | K-pe1 | K-pe2 |
 |  | `pe3` | Pelote | Le Cadran solaire | Une journée dure deux minutes ici. | — | F-PELOTE-JOUR |
 |  | `pe4` | Pelote | La Lunette de Sisal | Un registre rempli de croix. | K-pe1 | K-pe4 |
 |  | `pe5` | Pelote | La Crevasse aux lanternes | Des lanternes descendent dans le noir. | F-PELOTE-JOUR | K-pe5 |
 |  | `pe6` | Pelote | Le Puits de la pièce | La cavité d'où vient le réacteur de la Nasse. | K-pe2, K-os6 | K-pe6 |
-|  | `fa1` | Fanal | Le Fanal | La première lanterne des Vanniers dans le vide. | F-CODES | F-EVA |
+|  | `fa1` | Fanal | Le Fanal | La première lanterne des Vanniers dans le vide. | F-NOEUD-ENVOL | F-EVA |
 |  | `fa2` | Fanal | La Nacelle du Fanal | Les noms des premiers pilotes, gravés dans le bois. | F-EVA | K-fa2 |
 |  | `fa3` | Fanal | L'Antenne du Fanal | Elle capte un bruit régulier venu d'au-delà d'Ourlet. | F-EVA | K-fa3 |
 |  | `bo1` | Bobine | L'Écheveau | Des fils se croisent en tous sens ; le sol change de côté. | — | F-GRAV-FIL |
@@ -43,7 +43,7 @@
 
 | | id | Corps | Lieu | Indice | Requiert | Révèle |
 |---|---|---|---|---|---|---|
-| ★ | `li1` | Lisière | Camp de Vime | Le campement de l'exploratrice disparue, figé dans le givre. | F-CODES | F-LISIERE-FENETRE, F-VIME-CALCUL |
+| ★ | `li1` | Lisière | Camp de Vime | Le campement de l'exploratrice disparue, figé dans le givre. | F-NOEUD-ENVOL | F-LISIERE-FENETRE, F-VIME-CALCUL |
 | ★ | `li2` | Lisière | La Cité givrée | Des tours de fil sortent de la glace quand le crépuscule passe. | F-LISIERE-FENETRE | K-li2 |
 | ★ | `li3` | Lisière | La Chambre des plis | Une salle où l'ombre arrive avant l'objet. | K-li2 | F-REFLUX-SENS, F-GRAINE-NATURE |
 |  | `li4` | Lisière | La Face brûlée | Du verre noir à perte de vue. | — | K-li4 |
@@ -56,7 +56,7 @@
 |  | `li11` | Lisière | La Cité basse | Les étages enfouis de la Cité givrée. | F-LISIERE-RACCOURCI | K-li11 |
 |  | `li12` | Lisière | Le Mausolée de verre | Des silhouettes de fil, debout dans le verre. | K-li11 | K-li12, F-TRAME-REFUS |
 |  | `li13` | Lisière | La Dernière borne de Vime | Une balise vannière, pile vide. | F-VIME-CARNET | F-VIME-DESTIN |
-| ★ | `es1` | Escarbille | La Bouche-catapulte | La lune tousse ; quelque chose brille très haut au-dessus. | F-CODES | F-ESCARBILLE-RYTHME |
+| ★ | `es1` | Escarbille | La Bouche-catapulte | La lune tousse ; quelque chose brille très haut au-dessus. | F-NOEUD-ENVOL | F-ESCARBILLE-RYTHME |
 | ★ | `es2` | Escarbille | L'Aiguille | Une flèche tisserande en orbite basse, hors de portée… sauf d'un bond. | F-ESCARBILLE-RYTHME | F-MAILLE-OMBRE |
 |  | `es3` | Escarbille | Les Cheminées alignées | Six bouches en ligne droite. | — | K-es3 |
 |  | `es4` | Escarbille | La Coulée froide | Une lave noire figée en vagues. | — | K-es4 |
@@ -76,7 +76,7 @@
 
 | | id | Corps | Lieu | Indice | Requiert | Révèle |
 |---|---|---|---|---|---|---|
-| ★ | `di1` | Diapason | Les Orgues de quartz | Le vent fait chanter des colonnes creuses. | F-CODES | F-DIAPASON-CHANT |
+| ★ | `di1` | Diapason | Les Orgues de quartz | Le vent fait chanter des colonnes creuses. | F-NOEUD-ENVOL | F-DIAPASON-CHANT |
 | ★ | `di2` | Diapason | La Faille du Chant | Toutes les 90 secondes, la croûte devient eau. | F-DIAPASON-CHANT | K-di2 |
 | ★ | `di3` | Diapason | Le Cœur résonant | Au centre, une note tenue depuis des éons. | K-di2, F-ACCORDAGE | A-CRISTAL |
 |  | `di4` | Diapason | Le Champ d'arcs-en-ciel | La lumière se brise en mille couleurs. | — | K-di4 |
@@ -109,7 +109,7 @@
 
 | | id | Corps | Lieu | Indice | Requiert | Révèle |
 |---|---|---|---|---|---|---|
-| ★ | `so1` | Soufflet | La Corniche-abri | Un surplomb où les Tisserands attendaient la fin de la tempête. | F-CODES | F-SOUFFLET-CYCLE |
+| ★ | `so1` | Soufflet | La Corniche-abri | Un surplomb où les Tisserands attendaient la fin de la tempête. | F-NOEUD-ENVOL | F-SOUFFLET-CYCLE |
 |  | `so2` | Soufflet | Les Grands Soufflets | Des poumons de fil grands comme des montagnes. | F-SOUFFLET-CYCLE | F-NAVETTE-HORAIRE |
 | ★ | `so3` | Soufflet | Le Canyon des souffles | On n'en voit le fond qu'à l'expiration. | F-SOUFFLET-CYCLE, F-RYTHME | A-SOUFFLE |
 |  | `so4` | Soufflet | La Mer de brume | Un océan de brouillard ocre. | — | K-so4 |
@@ -142,7 +142,7 @@
 
 | | id | Corps | Lieu | Indice | Requiert | Révèle |
 |---|---|---|---|---|---|---|
-| ★ | `re1` | Reflux | Le Champ de débris montants | Les pierres y tombent vers le haut. | F-CODES | F-REFLUX-PONT |
+| ★ | `re1` | Reflux | Le Champ de débris montants | Les pierres y tombent vers le haut. | F-NOEUD-ENVOL | F-REFLUX-PONT |
 | ★ | `re2` | Reflux | Le Pont à rebours | Il se construit tout seul ; il sera entier plus tard. | F-REFLUX-PONT | K-re2 |
 | ★ | `re3` | Reflux | L'Archive inversée | Les nœuds y sont noués à l'envers. | K-re2, F-REFLUX-SENS, F-REFLUX-HORLOGE | A-REBOURS, V-TEMOIN |
 | ★ | `re4` | Reflux | La Cité qui se relève | Les murs remontent de minute en minute. | — | K-re4 |
@@ -175,7 +175,7 @@
 
 | | id | Corps | Lieu | Indice | Requiert | Révèle |
 |---|---|---|---|---|---|---|
-| ★ | `ou1` | Ourlet | Les Dunes d'étoffe | Du sable blanc tissé de fibres. | F-CODES | F-OURLET-CHUTES |
+| ★ | `ou1` | Ourlet | Les Dunes d'étoffe | Du sable blanc tissé de fibres. | F-NOEUD-ENVOL | F-OURLET-CHUTES |
 | ★ | `ou2` | Ourlet | Le Puits de 12:00 | Le ciel s'ouvre à midi. | F-OURLET-CHUTES | K-ou2 |
 | ★ | `ou3` | Ourlet | La Galerie des métiers | Sous les dunes, les métiers où l'anneau fut tissé. | K-ou2 | F-COCON |
 |  | `ou4` | Ourlet | Le Puits de 06:30 | Le premier pan tombe tôt. | F-OURLET-CHUTES | K-ou4 |
@@ -387,7 +387,7 @@
 | `R-SAULES` | rumeur | Alfa : les saules géants poussent toujours en ligne droite. | pnj:alfa |
 | `F-PEIGNE` | fait | Le Peigne traduit les glyphes-nœuds en parcourant un fil. | lieu:os1 |
 | `R-GRAINE` | rumeur | Au télescope de la Hune : un point noir frôle parfois la Veilleuse. | lieu:os1 |
-| `F-CODES` | fait | Jonc a confié les codes de vol : la Nasse est à vous. | lieu:os2 |
+| `F-NOEUD-ENVOL` | fait | Jonc m'a appris le nœud d'envol : deux boucles, un tour mort, et l'amarre lâche. La Nasse est à moi. | lieu:os2 |
 | `F-NAVETTE-IVOIRE` | fait | Un fil du puits dit : « Qui touchera la navette se souviendra. » | lieu:os3 |
 | `K-os4` | fait | Les Vanniers sont arrivés à Claie il y a trois siècles en suivant une « corde du ciel » tombée. | lieu:os4 |
 | `K-os5` | fait | Les saules géants poussent le long d'un fil tisserand enfoui qui nourrit la forêt. | lieu:os5 |
@@ -448,7 +448,7 @@
 | `K-di4` | fait | Chaque couleur correspond à une note : Diapason écrit en lumière. | lieu:di4 |
 | `K-di5` | fait | Les géodes ont enregistré des Tisserands en train de chanter le Chant. | lieu:di5 |
 | `K-di6` | fait | Le pont de prismes ne tient que pendant le Chant. | lieu:di6 |
-| `F-ACCORDAGE` | fait | Le signalscope s'accorde sur une note tenue si l'on règle sa fréquence en suivant l'écho. | lieu:di7 |
+| `F-ACCORDAGE` | fait | Le cornet d'écoute s'accorde sur une note tenue si l'on règle sa fréquence en suivant l'écho. | lieu:di7 |
 | `K-di8` | fait | Un Tisserand est piégé dans le cristal depuis qu'il a raté la fenêtre. | lieu:di8 |
 | `K-di9` | fait | Le soleil de quartz est une copie miniature de la Veilleuse. | lieu:di9 |
 | `K-di10` | fait | Les filaments portent le Chant jusqu'à la Navette. | lieu:di10 |

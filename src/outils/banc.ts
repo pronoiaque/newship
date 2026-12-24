@@ -60,7 +60,7 @@ interface Segment {
 }
 
 /** Scènes de banc reconnues par `?banc=`. */
-export const SCENES_BANC = ['claie', 'foule', 'temoin', 'orbite'] as const;
+export const SCENES_BANC = ['claie', 'foule', 'temoin', 'orbite', 'lisiere'] as const;
 
 /**
  * Banc de performance (EVO-06 S0) : trajet de caméra fixe et reproductible, mesure des temps de
@@ -98,14 +98,17 @@ export class Banc {
     ctx.scene.onAfterRenderObservable.add(() => this.tick());
   }
 
+  /** Un tour d'horizon, le regard à `site` radians ; le joueur est relu (il change de monde). */
+  private tourner(site: number): (dt: number) => void {
+    return (dt) => {
+      const j = this.ctx.jeu.joueur;
+      j.site = site;
+      j.cap = normalize(qRot(qAxeAngle(j.haut, (2 * Math.PI * dt) / BANC.tourHorizon_s), j.cap));
+    };
+  }
+
   private definirSegments(nom: string): Segment[] {
-    const j = this.ctx.jeu.joueur;
-    const tour =
-      (site: number) =>
-      (dt: number): void => {
-        j.site = site;
-        j.cap = normalize(qRot(qAxeAngle(j.haut, (2 * Math.PI * dt) / BANC.tourHorizon_s), j.cap));
-      };
+    const tour = (site: number) => this.tourner(site);
     switch (nom) {
       case 'foule':
         // Le village au complet, deux minutes après le réveil : tout le monde est dehors.
@@ -119,6 +122,14 @@ export class Banc {
         return [
           { nom: 'tour-horizon', duree_s: BANC.tourHorizon_s, animer: tour(0) },
           { nom: 'tour-ciel', duree_s: BANC.tourHorizon_s, animer: tour(0.6) },
+        ];
+      case 'lisiere':
+        // L'aube sur la Cité givrée : fonte, ombres des tours, givre à l'horizon.
+        this.ctx.jeu.horloge.t = 640;
+        this.ctx.jeu.allerA('lisiere', 13.8, -119.5, 0.2, false);
+        return [
+          { nom: 'cite-tour', duree_s: BANC.tourHorizon_s, animer: this.tourner(0.1) },
+          { nom: 'cite-sol', duree_s: BANC.tourHorizon_s, animer: this.tourner(-0.2) },
         ];
       case 'orbite':
         return [{ nom: 'orbite-2500m', duree_s: BANC.segment_s }];

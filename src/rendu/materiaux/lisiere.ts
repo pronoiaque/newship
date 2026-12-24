@@ -8,6 +8,7 @@ import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { Constants } from '@babylonjs/core/Engines/constants';
 import { LISIERE } from '../../config/valeurs';
 import type { Ciel } from '../../monde/mondes/lisiere';
+import { codeJour, jourVersPixels } from './sol';
 
 /**
  * Sol de Lisière (EVO-07) : givre en plumes la nuit, argile rose à l'aube, verre noir le jour,
@@ -105,7 +106,7 @@ positionUpdated = positionUpdated + normalize(vertexInputs.solLocal.xyz) * verte
       CUSTOM_VERTEX_UPDATE_NORMAL: `normalUpdated = normalize(mix(normalUpdated, vertexInputs.manteau.xyz, momL.x));`,
       CUSTOM_VERTEX_MAIN_END: `vertexOutputs.vSolLocal = vertexInputs.solLocal;
 vertexOutputs.vSolNormale = normalize(mix(vertexInputs.normal, vertexInputs.manteau.xyz, momL.x));
-vertexOutputs.vManteau = vertexInputs.manteau.w * momL.x;`,
+vertexOutputs.vManteau = vertexInputs.manteau.w * momL.x;${jourVersPixels(true)}`,
     };
   return {
     CUSTOM_VERTEX_DEFINITIONS: `attribute vec4 solLocal;
@@ -119,7 +120,7 @@ positionUpdated += normalize(solLocal.xyz) * manteau.w * momL.x;`,
     CUSTOM_VERTEX_UPDATE_NORMAL: `normalUpdated = normalize(mix(normalUpdated, manteau.xyz, momL.x));`,
     CUSTOM_VERTEX_MAIN_END: `vSolLocal = solLocal;
 vSolNormale = normalize(mix(normal, manteau.xyz, momL.x));
-vManteau = manteau.w * momL.x;`,
+vManteau = manteau.w * momL.x;${jourVersPixels(false)}`,
   };
 }
 
@@ -189,6 +190,10 @@ varying float vManteau;
   ${f1}eau = (1.0 - mL.x) * mL.x * 4.0 * smoothstep(0.52, 0.62, large.b);
   solL = solL * (1.0 - 0.6 * eau);
   solL = mix(solL, givreL, reste);
+  // Sous terre : de la roche rose, tiède, aux fentes rouges ; ni givre ni verre.
+  ${f1}fondL = 1.0 - smoothstep(0.2, 0.8, ${wgsl ? 'fragmentInputs.' : ''}vColor.a);
+  solL = mix(solL, argile * ${V3}(0.62, 0.52, 0.52), fondL);
+  reste = reste * (1.0 - fondL);
   baseColor = ${wgsl ? 'vec4f' : 'vec4'}(solL, baseColor.a);
   // Le disque, large de 33° et plus, éclaire de biais tant qu'il en reste un bout à l'horizon.
   ${f1}vuL = clamp((mL.z + ${ciel}.y) / (2.0 * ${ciel}.y), 0.0, 1.0);
@@ -202,6 +207,7 @@ varying float vManteau;
     ${f1}chaud = 1.0 - smoothstep(0.0, ${f(LISIERE.braise_s)}, -1.0 - mL.y);
     braiseL = braiseL + ${V3}(1.0, 0.26, 0.06) * chaud * (1.0 - reste) * (0.10 + 0.9 * fente);
   }
+  braiseL = mix(braiseL, ${V3}(1.0, 0.30, 0.08) * (0.55 * max(pres.r * pres.r * finL, large.r * large.r * 0.6)) + argile * ${V3}(0.05, 0.022, 0.016), fondL);
 }`,
     CUSTOM_FRAGMENT_BEFORE_FOG: wgsl
       ? 'color = vec4f(color.rgb + braiseL, color.a);'
@@ -214,9 +220,8 @@ export class PluginLisiere extends MaterialPluginBase {
   ciel: Ciel = { lon: 0, sinus: 0.3, omega: 0.002 };
 
   constructor(materiau: StandardMaterial) {
-    super(materiau, 'Lisiere', 200, undefined, true, false, true);
+    super(materiau, 'Lisiere', 200, {}, true, true, true);
     this.tex = creerDetail(materiau.getScene());
-    this._enable(true);
   }
 
   override getClassName(): string {
@@ -236,11 +241,7 @@ export class PluginLisiere extends MaterialPluginBase {
   }
 
   override getUniforms(): ReturnType<MaterialPluginBase['getUniforms']> {
-    return {
-      ubo: [{ name: 'cielLisiere', size: 4, type: 'vec4' }],
-      vertex: 'uniform vec4 cielLisiere;',
-      fragment: 'uniform vec4 cielLisiere;',
-    };
+    return { ubo: [{ name: 'cielLisiere', size: 4, type: 'vec4' }] };
   }
 
   override bindForSubMesh(ubo: UniformBuffer): void {
@@ -254,7 +255,7 @@ export class PluginLisiere extends MaterialPluginBase {
   ): Record<string, string> | null {
     const wgsl = langage === ShaderLanguage.WGSL;
     if (type === 'vertex') return sommets(wgsl);
-    if (type === 'fragment') return pixels(wgsl);
+    if (type === 'fragment') return { ...pixels(wgsl), ...codeJour(wgsl) };
     return null;
   }
 }
