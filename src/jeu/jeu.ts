@@ -959,6 +959,7 @@ export class Jeu {
           asphyxie: 'Plus d’oxygène.',
           givre: 'Pris par le givre.',
           cristal: 'Pris dans le cristal.',
+          soleil: 'Brûlé par la Veilleuse.',
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }
@@ -1520,7 +1521,7 @@ export class Jeu {
   }
 
   /** Le froid gagne et s'en va lentement : une demi-minute pour givrer la visière. */
-  private ressentir(dt: number, t: number): { froid: number; chaud: number } {
+  private ressentir(dt: number, t: number): { froid: number; chaud: number; soleil: number } {
     const j = this.joueur;
     const f = this.monde.formes.get(j.etat.corps);
     const dehors = this.mode === 'combinaison' && !j.abri && this.sousTerre() < 0.5;
@@ -1531,7 +1532,7 @@ export class Jeu {
       froid: Math.max(j.givre, vers(this.climat.froid, phase === 'nuit' ? 1 : 0)),
       chaud: vers(this.climat.chaud, phase === 'jour' ? 1 : 0),
     };
-    return this.climat;
+    return { ...this.climat, soleil: j.brulure };
   }
 
   /** Cornet d'écoute : personnages et lieux critiques non visités, à moins de 20 km. */

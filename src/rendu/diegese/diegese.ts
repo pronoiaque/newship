@@ -35,8 +35,8 @@ export interface EtatDiegese {
   pose: boolean;
   /** Vue de poursuite : rien n'est tenu en main. */
   dehors: boolean;
-  /** Froid et chaleur ressentis, de 0 à 1 : givre ou roussi au bord de la visière. */
-  climat: { froid: number; chaud: number };
+  /** Froid, chaleur et plein soleil, de 0 à 1 : givre, roussi ou blanc au bord de la visière. */
+  climat: { froid: number; chaud: number; soleil: number };
   /** Ce que fait le corps : élan des bras, main tendue. */
   allure: Allure;
   bracelet: Omit<InfosBracelet, 'message' | 'boucle'>;

@@ -440,7 +440,7 @@
 | `V-VIME` | revelation | Vime a compris qu'il existait une boucle et qu'il fallait un témoin ; elle a choisi de ne pas l'être. | lieu:ce3 |
 | `K-ce4` | fait | Cendre est creuse : les Tisserands y gardaient de quoi mesurer la vie de l'étoile. | lieu:ce4 |
 | `F-ETOILE-AGE` | fait | Mesure tisserande : la Veilleuse aurait dû vivre encore mille ans. | lieu:ce5 |
-| `K-ce6` | fait | Dans la tranchée, on tient jusqu'à 15:30 : juste le temps de lire la dernière stèle. | lieu:ce6 |
+| `K-ce6` | fait | Dans la tranchée, on tient jusqu'à 12:00 : juste le temps de lire la dernière stèle. | lieu:ce6 |
 | `K-ce7` | fait | Fil de Lisse : « La Graine boit l'étoile. Nous l'avons voulu. » | lieu:ce7 |
 | `F-DIAPASON-CHANT` | fait | Toutes les 90 s, la croûte de Diapason devient traversable pendant 12 s. | lieu:di1 |
 | `K-di2` | fait | Sous la croûte s'ouvre une cavité immense, pleine de lumière. | lieu:di2 |

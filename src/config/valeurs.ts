@@ -147,6 +147,43 @@ export const LISIERE = {
   cite: { lat: 13.8, lon: -119.5, fond_m: 28, bord_m: 95, profondeur_m: 26, glace_m: 24 },
 } as const;
 
+/** [cendre] — EVO-15 : la nuit qui accélère, les feuillets qu'elle perd, le plein soleil mortel. */
+export const CENDRE = {
+  /** Épaisseur d'un feuillet, part de la montée entre deux, bord retroussé (m). */
+  feuillet_m: 1.8,
+  marche: 0.34,
+  levre_m: 0.18,
+  /** Champ du relief : sûr jusqu'à une pente de 2 (63°) ; au ras du sol, il suit la pente. */
+  facteur: 0.45,
+  /** Les deux couches qui partent : celle du dessus, celle du dessous (m). */
+  haut_m: 2.3,
+  bas_m: 2,
+  /** Longitude (°, sans retour) où commence l'aube qui arrache chacune : premier tour, puis troisième. */
+  coutureHaut_deg: -40,
+  coutureBas_deg: 620,
+  /** Amincissement de part et d'autre de ce méridien, et largeur de l'effritement après l'aube (°). */
+  couture_deg: 14,
+  chute_deg: 10,
+  /** Fondu autour des lieux protégés (m) et rayon protégé autour d'un lieu (m). */
+  fondu_m: 18,
+  nu_m: 9,
+  /**
+   * Plein soleil : temps mortel, apaisement complet à l'ombre (s). Sous `seuil`, la part visible du
+   * disque ne fait rien ; dès la moitié du disque (large de 60° au moins), c'est le plein soleil.
+   */
+  mortel_s: 6,
+  apaisement_s: 10,
+  seuil: 0.15,
+  plein: 0.5,
+  /** Creux et sommets extrêmes du relief (m) : bornes des rayons lancés vers la Veilleuse. */
+  creuxMax_m: 12,
+  sommetMax_m: 20,
+  /** Tranchée d'ombre : profondeur, demi-longueur de la voûte, demi-largeur (m), pente des rampes. */
+  tranchee: { profond_m: 14, voute_m: 33, large_m: 2.6, pente: 0.42 },
+  /** Puits de lumière : place, rayon, profondeur de la salle (m), hauteur du Thermomètre (m). */
+  puits: { lat: 0, lon: 132, rayon_m: 3, profond_m: 34, thermometre_m: 20 },
+} as const;
+
 // [escarbille] — EVO-07 : jets de gaz réguliers et Aiguille amarrée.
 export const ESCARBILLE = {
   rayonBouche_m: 3.4,

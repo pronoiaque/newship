@@ -147,8 +147,8 @@ export class Vaisseau {
         this.recapture = true;
         e.v = scale(haut, 0.5);
       } else {
-        // Sol daté (Lisière) : la Nasse posée monte et descend avec le manteau de givre.
-        if (forme?.givre && forme.hauteur) {
+        // Sol daté (Lisière, Cendre) : la Nasse posée suit le manteau.
+        if ((forme?.givre || forme?.epluche) && forme.hauteur) {
           const d = normalize(e.p);
           e.p = add(e.p, scale(d, forme.hauteur(d, t) - forme.hauteur(d, t - dt)));
         }
