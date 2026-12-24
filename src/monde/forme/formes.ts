@@ -33,6 +33,7 @@ import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
+import { Maille } from '../mondes/maille';
 import { type SolOurlet, plisOurlet } from '../mondes/ourlet';
 import { type OuvragesOurlet, batirOurlet } from '../mondes/ouvragesOurlet';
 import { planOsier } from './reliefOsier';
@@ -104,6 +105,8 @@ export interface Forme {
   etoffe?: SolOurlet | undefined;
   /** Ses puits, sa galerie, ses métiers. */
   ouvragesOurlet?: OuvragesOurlet | undefined;
+  /** Maille : son sas, sa passerelle. */
+  maille?: Maille;
   /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
   anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
@@ -550,6 +553,10 @@ export class Volume implements Forme {
   graviteLocale?: Forme['graviteLocale'];
   version?: Forme['version'];
   emission?: RGB;
+  sec?: Forme;
+  structures?: Structures;
+  ancres?: ReadonlyMap<string, Vec3>;
+  maille?: Maille;
 
   constructor(
     readonly id: string,
@@ -722,26 +729,13 @@ export class Formes {
           64,
         );
       case 'maille': {
-        const B = new Bruit(hachage('maille'));
-        const v = new Volume(
-          d.id,
-          R,
-          R * 1.05,
-          (p, t) => {
-            const r = length(p);
-            const dir = scale(p, 1 / Math.max(r, 1e-6));
-            let s = coque(r - R * 0.9, 7);
-            const w = B.worley(dir.x * 4.5, dir.y * 4.5, dir.z * 4.5);
-            s = soustraction(s, (0.28 - w.d) * R * 0.15);
-            // Le sas (grande porte) ne s'ouvre que dans l'ombre de l'anneau.
-            if (ev.mailleEclipsee(t))
-              s = soustraction(s, sdCylindre(rotX(p, Math.PI / 2), R * 0.2, R * 1.2));
-            return s;
-          },
-          d.palette,
-          60,
-        );
-        v.version = (t) => (ev.mailleEclipsee(t) ? 'ouvert' : 'ferme');
+        const m = new Maille(this.rails);
+        const v = new Volume(d.id, R, R * 1.05, (p, t) => m.sdf(p, t), d.palette, 72);
+        // On ne maille que la coque et le noyau : le sas est fait de pièces mobiles.
+        v.sec = new Volume(d.id, R, R * 1.05, (p) => m.coque(p), d.palette, 72);
+        v.structures = m.structures;
+        v.ancres = m.ancres;
+        v.maille = m;
         v.emission = [0.05, 0.07, 0.09];
         return v;
       }

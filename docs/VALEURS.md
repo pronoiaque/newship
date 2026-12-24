@@ -163,7 +163,6 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.ourlet.phase_deg` | 330 |
 | `RAILS.maille.type` | maille |
 | `RAILS.maille.aR` | 7.2 |
-| `RAILS.maille.demiAngle_deg` | 24 |
 | `RAILS.ganse.type` | lune |
 | `RAILS.ganse.aR` | 9 |
 | `RAILS.ganse.phase_deg` | 300 |
@@ -1061,6 +1060,54 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `CENDRE.puits.rayon_m` | 3 |  |
 | `CENDRE.puits.profond_m` | 34 |  |
 | `CENDRE.puits.thermometre_m` | 20 |  |
+
+### [ourlet] et [maille] — EVO-11
+
+L'anneau, ses trois chutes, les puits ; la coque de Maille et son sas : `docs/mondes/ourlet.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `OURLET.anneau.dedans_m` | 600 | bord intérieur du ruban |
+| `OURLET.anneau.dehors_m` | 1172 | bord extérieur |
+| `OURLET.anneau.lest_m` | 875 | axe des lests : 15 s de chute |
+| `OURLET.anneau.inclinaison_deg` | 16 | même plan que l'orbite de Ganse |
+| `OURLET.anneau.axe_deg` | 26.1 | azimut vers lequel l'axe penche |
+| `OURLET.anneau.pan_deg` | 30 | douze pans |
+| `OURLET.anneau.calage_deg` | 20 | milieu d'un pan, depuis Ganse |
+| `OURLET.anneau.dechire_s` | 8 | effilochage d'un pan lâché |
+| `OURLET.anneau.filtre` | 0.12 | jour qui passe à travers la toile |
+| `OURLET.lest.rayon_m` | 20 |  |
+| `OURLET.lest.enfoui_m` | 13 | son centre, sous le fond du puits |
+| `OURLET.rubans_s` | 9 | les rubans finissent de se coucher |
+| `OURLET.plis.grand_m` | 11 | grand train de plis |
+| `OURLET.plis.petit_m` | 2.2 | petit train, en travers |
+| `OURLET.plis.pince` | 0.16 | arrondi du fond des creux |
+| `OURLET.plis.facteur` | 0.6 | champ sûr, onde comprise |
+| `OURLET.onde.vitesse_ms` | 25 |  |
+| `OURLET.onde.duree_s` | 50 |  |
+| `OURLET.onde.hauteur_m` | 5 |  |
+| `OURLET.onde.large_m` | 18 |  |
+| `OURLET.onde.depart_m` | 34 | distance au puits où elle naît |
+| `OURLET.puits.rayon_m` | 22.5 |  |
+| `OURLET.puits.profond_m` | 60 |  |
+| `OURLET.puits.plat_m` | 31 | replat autour de la bouche |
+| `OURLET.puits.fondu_m` | 34 | raccord du replat |
+| `OURLET.puits.bouchon_m` | 30 | étoffe qui couvre le puits avant l'heure |
+| `OURLET.puits.rampe_m` | 25 | axe de la rampe taillée dans la paroi |
+| `OURLET.galerie.rayon_m` | 5.6 |  |
+| `OURLET.galerie.meandre_m` | 13 |  |
+| `OURLET.nef.rayon_m` | 16 |  |
+| `OURLET.nef.demi_m` | 52 |  |
+| `OURLET.nef.metiers` | 12 |  |
+| `MAILLE.coque_m` | 108 | milieu de la coque |
+| `MAILLE.noyau_m` | 40 |  |
+| `MAILLE.palier_m` | 97 | palier sous le sas |
+| `MAILLE.sas.rayon_m` | 12 |  |
+| `MAILLE.sas.lames` | 12 |  |
+| `MAILLE.sas.course_s` | 3 | ouvrir ou refermer |
+| `MAILLE.sas.delai_s` | 5 | soleil continu avant de refermer |
+| `MAILLE.sas.seuil` | 0.5 | part du soleil sous laquelle il fait ombre |
+| `MAILLE.passerelle.pente` | 0.44 |  |
 
 ## Registre des patchs
 

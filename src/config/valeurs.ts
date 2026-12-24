@@ -70,7 +70,7 @@ export type Rail =
   | { type: 'cercle_cine'; r: number; periode_s: number; phase_deg: number; incl_deg?: number }
   /** Corps scénarisés (Navette, Maille, Grésil, Cendre, Bulle, Balise, Rouet). */
   | { type: 'navette'; marge: number }
-  | { type: 'maille'; aR: number; demiAngle_deg: number }
+  | { type: 'maille'; aR: number }
   | { type: 'gresil'; aR: number; ecart_deg: number; rampe_s: number }
   | { type: 'cendre'; a0: number; phase_deg: number }
   | { type: 'bulle'; altitudeR: number; amplitudeR: number; periode_s: number }
@@ -98,7 +98,7 @@ export const RAILS: Record<string, Rail> = {
   reflux: { type: 'cercle', a: 28000, phase_deg: 120 },
   remous: { type: 'lune', aR: 6, phase_deg: 0 },
   ourlet: { type: 'cercle', a: 32500, phase_deg: 330 },
-  maille: { type: 'maille', aR: 7.2, demiAngle_deg: 24 },
+  maille: { type: 'maille', aR: 7.2 },
   // Dans le plan de l'anneau d'Ourlet, qu'elle entraîne (`OURLET.anneau`).
   ganse: { type: 'lune', aR: 9, phase_deg: 300, incl_deg: 16, axe_deg: 26.1 },
   frimas: { type: 'cercle', a: 38000, phase_deg: 190 },
@@ -237,6 +237,28 @@ export const OURLET = {
   /** Galerie de ou2 à ou3 : rayon de la voûte, écart des méandres (m) ; puis la nef des métiers. */
   galerie: { rayon_m: 5.6, meandre_m: 13 },
   nef: { rayon_m: 16, demi_m: 52, metiers: 12, metierHaut_m: 15 },
+} as const;
+
+/** [maille] — EVO-11 : la coque, son sas à l'ombre, la passerelle et le noyau. */
+export const MAILLE = {
+  /** Rayon moyen de la coque et son épaisseur ; noyau ; palier sous le sas (m du centre). */
+  coque_m: 108,
+  coqueEpais_m: 14,
+  noyau_m: 40,
+  palier_m: 97,
+  sas: {
+    rayon_m: 12,
+    altitude_m: 108,
+    lames: 12,
+    lame_m: 13,
+    epais_m: 1,
+    /** Temps d'ouverture ou de fermeture (s) ; soleil continu avant de refermer (s). */
+    course_s: 3,
+    delai_s: 5,
+    /** Part du soleil sous laquelle on est à l'ombre. */
+    seuil: 0.5,
+  },
+  passerelle: { rayon_m: 14, large_m: 2.4, pente: 0.44 },
 } as const;
 
 // [escarbille] — EVO-07 : jets de gaz réguliers et Aiguille amarrée.

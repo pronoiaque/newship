@@ -34,6 +34,7 @@ import { VueLueursChant } from './lueursChant';
 import { VueSoufflet } from './soufflet';
 import { PluginOurlet } from './materiaux/ourlet';
 import { VueOurlet } from './ourlet';
+import { VueMaille } from './maille';
 import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
@@ -88,6 +89,8 @@ export class VueCorps {
   /** Étoffe d'Ourlet (EVO-11). */
   private readonly etoffe: PluginOurlet | null = null;
   private readonly anneau: VueOurlet | null = null;
+  /** Sas de Maille : douze lames mobiles. */
+  private sas: VueMaille | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
@@ -177,7 +180,7 @@ export class VueCorps {
       const version = f.version?.(t) ?? '';
       if (px > 40 && (!this.volume || version !== this.versionVolume) && budget.restantMs > 0) {
         const t0 = performance.now();
-        const m = surfaceNets(f, f.cellules ?? RELIEF.cellulesVolume, t);
+        const m = surfaceNets(f.sec ?? f, f.cellules ?? RELIEF.cellulesVolume, t);
         this.volume?.dispose();
         this.volume = versMesh(`vol-${f.id}`, m, this.scene);
         this.volume.material = this.materiau;
@@ -185,6 +188,9 @@ export class VueCorps {
         this.versionVolume = version;
         budget.restantMs -= performance.now() - t0;
       }
+      if (f.maille && dist < 6 * f.rayon)
+        this.sas ??= new VueMaille(this.scene, f.maille, this.racine);
+      this.sas?.mettreAJour(t, dist < 6 * f.rayon);
       const proche = !!this.volume && px > 25;
       this.volume?.setEnabled(proche);
       this.imposteur?.setEnabled(!proche);

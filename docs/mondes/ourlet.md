@@ -3,9 +3,44 @@
 > Planète, R = 400 m, g = 9 m/s², à 32 500 m de la Veilleuse. 13 lieux, 3 critiques (ou1, ou2, ou3).
 > Avec **Maille**, 7 lieux dont 2 critiques (ma1, ma2), et **Ganse**, 6 lieux.
 
-**Aujourd'hui dans le code** : relief `dunes` de ±10 m. L'anneau est un décor : quatre tubes dans
-`src/rendu/scene.ts`, que l'on éteint à chaque chute. Il n'a ni collision ni ombre, et **aucun puits ne
-s'ouvre**. Tout ce qui suit est proposé.
+**Dans le code** : positions, sol d'étoffe, anneau en douze pans et son ombre, trois chutes, trois puits,
+onde de plis, galerie de ou2 à ou3, nef des métiers, tapisserie de ou1 ; Maille avec son sas mobile, sa
+passerelle et l'Observatoire. Valeurs : `OURLET` et `MAILLE` dans `src/config/valeurs.ts`.
+
+**Reste** :
+
+- ou12, la fente permanente et ses 970 m de tunnel. Attention : reliée à ou3, elle contournerait la règle
+  « pas avant 12:00 » ; il faudra trancher ce que l'on veut.
+- Les intérieurs de ou4 (Salle des plans) et de ou6 (Cité enfouie) : les puits s'ouvrent, leur fond est nu.
+- ou11 (lac de fibres), et la fente qui s'entrouvre sous la tache de lumière.
+- Maille : ma3 à ma7 ne sont que des points sur le noyau. Ganse n'a pas été touchée.
+- Les sons (corde, claquement, impact, sas).
+- `K-ma2` annonce un sas ouvert 40 s : il l'est de 32 à 46 s. Le texte est à assouplir.
+
+### Choix faits en codant
+
+- **Une seule règle pour l'anneau** (`mondes/anneauOurlet.ts`) : le dessin, l'ombre au sol, le soleil du
+  joueur, la chute et le sas de Maille y lisent les mêmes douze pans.
+- L'axe des lests est à 875 m : la chute dure alors 15,01 s et finit à 76,5 m/s, à 0,34 m du puits.
+- La toile laisse passer 12 % du jour : à l'ombre, on devine encore les plis.
+- **Taches de lumière** recalculées, elles durent 31 à 32 s. Sur ou1 : 10:49, 13:30, 17:16, 19:57. Sur
+  ou9 : 10:33, 13:13, 16:57, 19:36, 21:11. Sur ou12 : 10:41, 13:21, 17:06, 19:46, 21:22. Dès 21:33,
+  l'étoile gonflée éclaire ou1 en continu. Les heures données plus bas sont celles de la proposition.
+- **Pas de vrais retournements en crête** : le sol est une hauteur, il ne peut pas se replier. La crête
+  est ronde et le creux pincé. Relief de −8,9 à +6,8 m, pente médiane 0,30 ; 3,8 % du sol dépasse 35°.
+- **Les puits sont creusés d'avance**, sous un bouchon d'étoffe qui disparaît à l'impact, sous les
+  rubans et la poussière. Rien n'est maillé à l'heure de la chute.
+- **On descend par une rampe** taillée dans la paroi (un tour, environ 20 s), et non par les fils pendants.
+  De ou2 à ou3, il faut environ 80 s en courant.
+- L'onde lève le joueur et la Nasse posée. Un pan tue ; une Nasse posée à moins de 30 m du puits est
+  perdue. En l'air, l'anneau ne se touche pas : on passe au travers des rubans.
+- À midi, ou2 est au crépuscule : la lueur du puits vient de ses strates, pas du soleil.
+- Le câble de Ganse passe à plus de 400 m du centre de Maille au plus près, et non à 156 m.
+- **Maille** n'est plus une passoire : des alvéoles en creux, une seule entrée. La coque est maillée une
+  fois ; l'iris est fait de douze lames, instances d'une même pièce, que le contact suit au centimètre.
+- **Sas ouvert à 2:17, 7:14, 12:11 et 17:10**, pendant 32, 38, 39 et 46 s, délai de 5 s compris.
+- L'Observatoire est posé sur le noyau, au bout de la passerelle, et non au centre : on y marche.
+- On peut rester enfermé dans Maille : la fenêtre suivante est 5 min plus tard, on ressort au jetpack.
 
 ## En deux secondes
 

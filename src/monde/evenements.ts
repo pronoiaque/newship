@@ -48,16 +48,6 @@ export class Evenements {
     return souffle(t, num(this.m('soufflet').periode_s, 240));
   }
 
-  /** Maille dans l'ombre de l'anneau d'Ourlet (sas ouvert). */
-  mailleEclipsee(t: number): boolean {
-    const r = this.rails.def('maille').rail;
-    if (r.type !== 'maille') return false;
-    const po = this.rails.position('ourlet', t);
-    const rel = sub(this.rails.position('maille', t), po);
-    const anti = sub(po, this.rails.position('veilleuse', t));
-    return R.angle(rel, anti) < (r.demiAngle_deg * Math.PI) / 180;
-  }
-
   /** Grésil hors de l'ombre de Frimas (son seul « jour »). */
   gresilEclaire(t: number): boolean {
     const pf = this.rails.position('frimas', t);
