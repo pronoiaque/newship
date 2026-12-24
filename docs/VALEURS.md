@@ -1007,6 +1007,7 @@ Pièces mobiles, gorge et Pont, Cité, Archive, rougeoiement. Raisons : `docs/mo
 | `REFLUX.gorge.fondu_m` | 40 |
 | `REFLUX.gorge.tour_deg` | 128 |
 | `REFLUX.gorge.facteur` | 0.19 |
+| `REFLUX.gorge.clarte` | 1.75 |
 | `REFLUX.pont.rangs` | 24 |
 | `REFLUX.pont.rang_m` | 2.56 |
 | `REFLUX.pont.depart_m` | -34 |
@@ -1056,6 +1057,31 @@ L'eau qui remonte la paroi de la gorge de Reflux. Raisons : `docs/mondes/reflux.
 | `TORRENT.porte_ms` | 4 | vitesse de l'eau qui porte |
 | `TORRENT.air` | 40 | air rendu, en secondes par seconde |
 | `TORRENT.soin` | 0.12 | blessure effacée par seconde |
+
+### [chantiers] — EVO-10
+
+Échafaudages de 19:00 et dalle gravée de Reflux. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `ECHAFAUD.etages` | 6 | étages, du fond de la gorge au tablier |
+| `ECHAFAUD.bois_m` | 0.2 | côté des poteaux et des traverses |
+| `ECHAFAUD.planche_m` | 0.1 | épaisseur d'un plancher |
+| `ECHAFAUD.large_m` | 4.8 | largeur |
+| `ECHAFAUD.profond_m` | 1.6 | d'un rang de poteaux à l'autre |
+| `ECHAFAUD.recul_m` | 3 | premier rang, depuis l'axe du Pont |
+| `ECHAFAUD.pied_m` | 0.4 | les premiers poteaux s'enfoncent d'autant |
+| `ECHAFAUD.plancher_m` | 2.4 | longueur d'un plancher |
+| `ECHAFAUD.depot_z_m` | -19 | premier rang du dépôt, au fond de la gorge |
+| `ECHAFAUD.pas_s` | 0.25 | un départ tous les |
+| `ECHAFAUD.trajet_s` | 9 | trajet d'un bois |
+| `ECHAFAUD.fin_s` | 1200 | ils repartent (20:00) |
+| `GRAVURE.z_m` | 5 | la dalle passe à cette distance de re1 |
+| `GRAVURE.course_m` | 13 | de part et d'autre |
+| `GRAVURE.leve_m` | 0.8 | levée |
+| `GRAVURE.premiere_s` | 10 | premier passage |
+| `GRAVURE.pas_s` | 60 | un passage tous les |
+| `GRAVURE.passage_s` | 26 | durée d'un passage |
 
 ### [soufflet] — EVO-09
 

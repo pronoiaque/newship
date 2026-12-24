@@ -12,6 +12,7 @@ import type { Ecorce } from '../forme/formes';
 import { type Piece, type Pose, Mobiles, chute, hisse } from '../mobiles';
 import type { Rails } from '../rails';
 import { type Archive, creuserArchive, rayonnages } from './archiveReflux';
+import { dalleGravee, echafaudages } from './refluxChantiers';
 import { type Site, SolReflux } from './solReflux';
 import { Chantier, Structures } from './structures';
 
@@ -103,12 +104,13 @@ export class OuvragesReflux {
     this.cite();
     this.pont();
     this.horloge();
+    this.pieces.push(...echafaudages(sol.pont, hauteur, entier[1]), dalleGravee(sol.cirque, hauteur)); // prettier-ignore
     this.mobiles = new Mobiles(this.pieces, R);
     this.fixes = new Structures(this.decors(), R);
     this.ancres.set('re2', sol.pont.pt(-40, 0));
     // Les empreintes en dernier : les pierres ont été posées sur le sol plein.
     for (const x of this.pieces) {
-      if (!x.trajets.length || x.trajets[0]!.genre === 'bascule') continue;
+      if (!x.trajets.length || ['bascule', 'porte'].includes(x.trajets[0]!.genre)) continue; // prettier-ignore
       sol.marquer({ p: x.depart.p, r: Math.max(x.demi.x, x.demi.z) * 1.05 + 0.4 });
     }
   }

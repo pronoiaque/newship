@@ -149,8 +149,8 @@ describe('Reflux : les pièces mobiles', () => {
       const { p, q } = j.a;
       let tenue = false;
       // Un point juste hors de la pièce, sur n'importe quelle face, est dans un appui ou dans le roc.
-      for (let a = -1; a <= 1 && !tenue; a += 0.25)
-        for (let b = -1; b <= 1 && !tenue; b += 0.25)
+      for (let a = -1; a <= 1 && !tenue; a += 0.125)
+        for (let b = -1; b <= 1 && !tenue; b += 0.125)
           for (const [k, s] of [
             [0, 1],
             [0, -1],

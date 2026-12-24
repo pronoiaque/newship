@@ -27,7 +27,7 @@ export type Trajet = { t0: number; t1: number; de: Pose; a: Pose } & (
   | { genre: 'bascule'; pied: Vec3 }
 );
 
-export type MatierePiece = 'craie' | 'dalle' | 'sombre';
+export type MatierePiece = 'craie' | 'dalle' | 'sombre' | 'bois' | 'gravee';
 
 export interface Piece {
   /** Groupe de dessin (un par chantier). */

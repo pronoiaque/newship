@@ -590,6 +590,8 @@ export const REFLUX = {
     /** Angle entre la direction de la Cité et l'axe du Pont. */
     tour_deg: 128,
     facteur: 0.19,
+    /** Clarté des parois, rapportée à celle des autres marches. */
+    clarte: 1.75,
   },
   /** Pont : rangs de deux dalles, longueur d'un rang, épaisseur, piles à ± (m). */
   pont: {
@@ -618,6 +620,35 @@ export const REFLUX = {
 } as const;
 
 // [torrent] — Reflux, l'eau qui remonte la paroi et son bassin (EVO-10) ; plan du Pont, en mètres.
+export const ECHAFAUD = {
+  /** Étages, bois de charpente et planche (m), largeur et profondeur (m), écart à l'axe du Pont (m). */
+  etages: 6,
+  bois_m: 0.2,
+  planche_m: 0.1,
+  large_m: 4.8,
+  profond_m: 1.6,
+  recul_m: 3,
+  /** Les premiers poteaux s'enfoncent d'autant (m). */
+  pied_m: 0.4,
+  plancher_m: 2.4,
+  /** Dépôt au fond de la gorge : premier rang. */
+  depot_z_m: -19,
+  /** Un bois tous les `pas_s`, porté en `trajet_s` ; ils repartent à `fin_s`. */
+  pas_s: 0.25,
+  trajet_s: 9,
+  fin_s: 1200,
+} as const;
+export const GRAVURE = {
+  /** Dalle dressée : demi-côtés, passage devant re1, demi-course, levée (m). */
+  demi_m: [1.7, 1.15, 0.22] as readonly [number, number, number],
+  z_m: 5,
+  course_m: 13,
+  leve_m: 0.8,
+  /** Premier passage, intervalle et durée (s). */
+  premiere_s: 10,
+  pas_s: 60,
+  passage_s: 26,
+} as const;
 export const TORRENT = {
   /** Axe du lit, de la source au pied de la paroi ; profondeur de la gorge. */
   lit: [[-14, 21], [-7, 26], [2, 25.5], [11, 31], [21.5, 34]] as readonly (readonly [number, number])[], // prettier-ignore

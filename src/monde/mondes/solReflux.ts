@@ -227,7 +227,8 @@ export class SolReflux {
     const tache = 0.5 + 0.5 * Math.sin(p.x * 0.031 + 2 * Math.sin(p.y * 0.023)) * Math.sin(p.z * 0.027 + p.y * 0.019); // prettier-ignore
     const plat = 0.56 + 0.1 * tache;
     const mur = lisse((pente - 0.06) / 0.25);
-    const m = 0.42 + 0.26 * lit;
+    // Au fond de la gorge, aucune étoile : la craie de ses parois y est plus claire.
+    const m = (0.42 + 0.26 * lit) * (this.dansGorge(normalize(p)) ? G.clarte : 1);
     return [
       entre(plat * 1.0, m * 0.86, mur),
       entre(plat * 0.985, m * 0.93, mur),
