@@ -61,6 +61,28 @@ describe('réglages des voix', () => {
     );
   });
 
+  it('heures, unités et points de suspension en toutes lettres', () => {
+    const dit = (t: string): string => prononcer(t, {});
+    expect(dit('Le Puits de 12:00, puis 06:30.')).toBe('Le Puits de 12 heures, puis 6 heures 30.');
+    expect(dit('À 00:00, rien.')).toBe('À zéro heure, rien.');
+    expect(dit('Toutes les 90 s, 2 min d’expiration, 1 s')).toBe(
+      'Toutes les 90 secondes, 2 minutes d’expiration, 1 seconde',
+    );
+    expect(dit('Un fragment : « …transmettre… ».')).toBe('Un fragment : « transmettre ».');
+    expect(dit('Le musée… Je sais… un peu…')).toBe('Le musée. Je sais, un peu.');
+  });
+
+  it('aucune réplique ne garde un mot que Piper épellerait (« Mm » lu « millimètre »)', () => {
+    const lexique = LexiqueSchema.parse(json('content/voices/lexique.json'));
+    const suspects = repliques.flatMap((r) =>
+      (prononcer(r.texte, lexique).match(/[\p{L}\p{N}]+/gu) ?? []).filter(
+        (m) =>
+          m.length > 1 && !/^\d+$/.test(m) && !/[aeiouyàâäéèêëîïôöùûüœæ]/i.test(m.normalize('NFC')),
+      ),
+    );
+    expect(suspects).toEqual([]);
+  });
+
   it('l’empreinte suit les réglages et la prononciation', () => {
     const e = empreinte(v, 'a', 16);
     expect(empreinte({ ...v }, 'a', 16)).toBe(e);

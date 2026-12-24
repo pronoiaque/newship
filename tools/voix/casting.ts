@@ -32,8 +32,26 @@ export type Voix = Casting['voix'][string];
 
 export const LexiqueSchema = z.record(z.string().min(1), z.string().min(1));
 
-/** Remplace les mots entiers du lexique par leur prononciation (les plus longs d'abord). */
-export function prononcer(texte: string, lexique: Record<string, string>): string {
+/** Heures, unités et points de suspension, que Piper lit mal (« douze heures zéro zéro », « esse »). */
+const enToutesLettres = (texte: string): string =>
+  texte
+    .replace(/\b(\d{1,2}):(\d{2})\b/g, (_, h: string, m: string) => {
+      const n = Number(h);
+      return `${n || 'zéro'} heure${n > 1 ? 's' : ''}${m === '00' ? '' : ` ${Number(m)}`}`;
+    })
+    .replace(/(\d+)\s(s|min)(?![\p{L}\p{N}'’])/gu, (_, n: string, u: string) => {
+      const mot = u === 's' ? 'seconde' : 'minute';
+      return `${n} ${mot}${Number(n) > 1 ? 's' : ''}`;
+    })
+    // Texte coupé (« …transmettre… ») : rien à lire.
+    .replace(/(^|«\s*)…\s*|…(?=\s*»)/gu, '$1')
+    // Une vraie pause : point avant une majuscule ou en fin de texte, virgule sinon.
+    .replace(/…(?=\s*(?:\p{Lu}|$))/gu, '.')
+    .replace(/…/g, ',');
+
+/** Ce que Piper doit lire : règles ci-dessus, puis mots entiers du lexique (les plus longs d'abord). */
+export function prononcer(brut: string, lexique: Record<string, string>): string {
+  const texte = enToutesLettres(brut);
   const mots = Object.keys(lexique).sort((a, b) => b.length - a.length);
   if (!mots.length) return texte;
   const alt = mots.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');

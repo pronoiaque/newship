@@ -4,11 +4,6 @@
       "auteur": "SIWIS (Honnet et al.), base Hi-Fi TTS",
       "url": "https://datashare.is.ed.ac.uk/handle/10283/2353",
       "licence": "CC-BY-4.0"
-    },
-    "fr_FR-mls-medium": {
-      "auteur": "Multilingual LibriSpeech (Pratap et al.)",
-      "url": "http://openslr.org/94/",
-      "licence": "CC-BY-4.0"
     }
   },
   "voix": {
@@ -20,17 +15,17 @@
       "filtre": null
     },
     "clisse": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 115,
-      "debit": 1.6,
-      "hauteur": 0.96,
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.85,
+      "hauteur": 0.85,
       "filtre": null
     },
     "jonc": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 45,
-      "debit": 1.5,
-      "hauteur": 1,
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.12,
+      "hauteur": 0.78,
       "filtre": null
     },
     "liane": {
@@ -41,31 +36,31 @@
       "filtre": null
     },
     "rotin": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 63,
-      "debit": 1.25,
-      "hauteur": 0.93,
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.92,
+      "hauteur": 0.74,
       "filtre": null
     },
     "sisal": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 0,
-      "debit": 1.2,
-      "hauteur": 1,
-      "filtre": "aecho=0.8:0.7:35|60:0.18|0.1"
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.85,
+      "hauteur": 0.95,
+      "filtre": "aecho=0.9:0.6:40:0.12"
     },
     "raphia": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 4,
-      "debit": 1.6,
-      "hauteur": 1,
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.98,
+      "hauteur": 1.02,
       "filtre": null
     },
     "chanvre": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 97,
-      "debit": 1.45,
-      "hauteur": 1,
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1,
+      "hauteur": 0.82,
       "filtre": null
     },
     "jute": {
@@ -76,24 +71,24 @@
       "filtre": null
     },
     "alfa": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 8,
-      "debit": 1.4,
-      "hauteur": 1,
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.9,
+      "hauteur": 0.88,
       "filtre": null
     },
     "village-a": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 26,
-      "debit": 1.6,
-      "hauteur": 1,
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.05,
+      "hauteur": 1.04,
       "filtre": null
     },
     "village-b": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 13,
-      "debit": 1.35,
-      "hauteur": 1,
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 1.05,
+      "hauteur": 0.8,
       "filtre": null
     },
     "village-enfant": {
@@ -104,10 +99,10 @@
       "filtre": null
     },
     "village-ancien": {
-      "modele": "fr_FR-mls-medium",
-      "locuteur": 103,
-      "debit": 1.4,
-      "hauteur": 0.94,
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.85,
+      "hauteur": 0.76,
       "filtre": null
     }
   }

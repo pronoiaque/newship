@@ -250,7 +250,7 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 ## Écarts et dettes connus
 
 - **Voix Piper** : génération et lecture en jeu écrites (`docs/VOIX.md`), 658 répliques (≈ 35 min).
-  Modèles choisis (CC-BY 4.0). Restent à faire : valider le casting à l'écoute, lancer la génération.
+  Modèle choisi (siwis, CC-BY 4.0). Restent à faire : valider le casting à l'écoute, lancer la génération.
   En attendant : babil procédural et Web Speech (option).
 - **Dialogues longs** : `tools/generate-content.ts` est un squelette (EVO-03) ; le jeu utilise
   les indices et textes de `universe.json`.

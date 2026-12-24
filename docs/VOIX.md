@@ -59,7 +59,7 @@ licence n'est pas compatible est écartée par le script.
 
 - `content/voices/casting.json` : modèles Piper (auteur, URL, licence) et, par voix, modèle, locuteur,
   débit, hauteur, filtre ffmpeg. **Proposition** : à régler à l'écoute.
-- `content/voices/lexique.json` : mot → prononciation (mots entiers), vide pour l'instant.
+- `content/voices/lexique.json` : mot → prononciation (mots entiers).
 - `tools/generate-voices.ts` et `tools/voix/` : inventaire, génération incrémentale, licences, budget.
 - `public/voix/<clé>.opus` (Git LFS) et `public/voix/index.json` : générés. La clé vient de la voix et
   du texte exact : un texte retouché revient au babil jusqu'à la génération suivante.
@@ -87,12 +87,15 @@ licence de chaque modèle ne sont pas renseignés dans `casting.json` (liste bla
 noms de lieux, connaissances et fins. **Aucune voix n'est encore générée pour le jeu** : l'essai avec le
 vrai Piper (1.9.2) fonctionne, le casting attend une écoute.
 
-Modèles retenus, d'après leur `MODEL_CARD` : `fr_FR-siwis-medium` et `fr_FR-mls-medium` (125 locuteurs),
-tous deux CC-BY 4.0. Écartés : `tom` (AGPLv3), `upmc` (CC-BY-SA 4.0, hors liste blanche), `gilles`
-(perd les voyelles nasales). Les locuteurs ont été choisis sur mesures (hauteur, débit, timbre), pas à
-l'oreille. Le débit de `mls` est irrégulier d'une phrase à l'autre : à surveiller à l'écoute.
+Modèle retenu : `fr_FR-siwis-medium` (CC-BY 4.0) pour toutes les voix, avec hauteur et débit propres à
+chacune. Écartés : `mls` (inaudible à l'écoute), `tom` (AGPLv3), `upmc` (CC-BY-SA 4.0, hors liste
+blanche), `gilles` (perd les voyelles nasales).
 
- Ne sont pas couverts : les
+Piper lit mal certains textes : « Mm » devenait « millimètre », « 40 s » « quarante esse », « 12:00 »
+« douze heures zéro zéro ». `prononcer` (`tools/voix/casting.ts`) écrit heures et unités en toutes
+lettres, le lexique corrige les mots ; les sous-titres ne changent pas.
+
+Ne sont pas couverts : les
 annonces à l'écran, les indices de lieux, les notes de Vime. Le chargement se fait réplique par
 réplique et non par arc : à ce volume, l'arc n'apporte rien. Pas encore de ducking.
 
