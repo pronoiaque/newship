@@ -53,6 +53,7 @@ const GESTES: readonly [string, Geste][] = [
   ['Quêteur : accrocher', 'verrou'],
   ['Quêteur : rejoindre', 'rejoindre'],
   ['Quêteur : caler', 'caler'],
+  ['Joystick : mode suivant', 'modeManche'],
   ['Pause, réglages', 'menu'],
 ];
 

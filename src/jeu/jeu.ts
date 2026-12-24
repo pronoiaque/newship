@@ -52,6 +52,7 @@ import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '.
 import { type Quat, qConj, qRegard, qRot, qMul, qAxeAngle } from '../physics/quat';
 import { dirLatLon } from '../monde/forme/formes';
 import { Entrees } from '../entrees/entrees';
+import { NOMS_MODES, modeDeSituation, modeSuivant } from '../entrees/joystick';
 import { installerTactile } from '../entrees/tactile';
 import { VueSysteme } from '../rendu/scene';
 import { Cockpit } from '../rendu/cockpit';
@@ -150,6 +151,8 @@ export class Jeu {
   };
   private readonly pas = new FixedStepper(1 / PHYSIQUE.hz, PHYSIQUE.pasMaxParFrame);
   enPause = false;
+  /** Temps passé sans toucher le sol (s). */
+  private enLair_s = 0;
   /** Quêteur : cible accrochée et pilote d'appoint (docs/PILOTAGE.md). */
   readonly verrou: TargetLockController;
   readonly pilote: ShipAutopilotService;
@@ -387,9 +390,26 @@ export class Jeu {
     };
   }
 
+  /** Mode du joystick selon ce que l'on fait : à pied, au jet, sous gravité ou dans le vide. */
+  private suivreSituation(): void {
+    const dt = this.engine.getDeltaTime() / 1000;
+    this.enLair_s = this.joueur.auSol ? 0 : this.enLair_s + dt;
+    this.entrees.situation = modeDeSituation(
+      {
+        auxCommandes: this.mode === 'vaisseau',
+        aBord: this.passager.aBord,
+        auSol: this.joueur.auSol,
+        enLair_s: this.enLair_s,
+        pesanteur: length(graviteLocale(this.monde, this.vaisseau.etat, this.horloge.t)),
+      },
+      this.entrees.situation,
+    );
+  }
+
   /** Une frame complète. */
   frame(): void {
     const e = this.entrees;
+    this.suivreSituation();
     e.lire();
     this.actionsGlobales();
     const bloque =
@@ -413,7 +433,7 @@ export class Jeu {
 
   private actionsGlobales(): void {
     const e = this.entrees;
-    if (e.vient('menu')) {
+    if (e.vient('menu') && !this.menu.occupe) {
       if (this.journal.visible) this.journal.basculer();
       else if (this.carte.visible) this.carte.basculer();
       else this.menu.basculer();
@@ -421,6 +441,14 @@ export class Jeu {
     if (this.menu.visible) {
       this.menu.mettreAJour();
       return;
+    }
+    if (e.vient('modeManche')) {
+      const j = e.reglages.joystick;
+      j.impose = modeSuivant(j.impose);
+      e.sauver();
+      this.ui.annoncer(
+        `Joystick : ${j.impose ? NOMS_MODES[j.impose].toLowerCase() : 'automatique'}`,
+      );
     }
     if (e.vient('journal')) this.journal.basculer();
     if (this.journal.visible) {

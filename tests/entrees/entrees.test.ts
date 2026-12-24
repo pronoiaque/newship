@@ -63,6 +63,7 @@ describe('couche d’entrées avec FakeGamepad', () => {
   it('T.16000M : axes, torsion, slider, chapeau, couche Maj sur B4', () => {
     const pad = new FakeGamepad('T.16000M (Vendor: 044f Product: b10a)', '', 10, 16);
     const e = new Entrees(null, () => [pad]);
+    e.situation = 'pesanteur';
     e.reglages.sliderMode = 'absolu';
     pad.axes[0] = 1;
     pad.axes[1] = -1;

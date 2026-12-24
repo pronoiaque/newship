@@ -1,5 +1,15 @@
 import { CAMERA, ENTREES } from '../config/valeurs';
 import { type Chapeau, decoderChapeau, estT16000M, filtrerAxe, slider } from './filtres';
+import {
+  type ModeManche,
+  type Profil,
+  type ReglagesJoystick,
+  type RoleAxe,
+  joystickDefaut,
+  relireJoystick,
+  sensNaturel,
+  valeurAxe,
+} from './joystick';
 
 /** Actions du jeu, indépendantes du périphérique (prompt §10.1). */
 export type Action =
@@ -31,7 +41,8 @@ export type Action =
   | 'debug'
   | 'lampe'
   | 'vue'
-  | 'bracelet';
+  | 'bracelet'
+  | 'modeManche';
 
 /** Dernier périphérique touché : les étiquettes du monde montrent ses commandes. */
 export type Peripherique = 'clavier' | 'manette' | 'joystick' | 'tactile';
@@ -71,6 +82,7 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   lampe: ['KeyT'],
   vue: ['KeyC'],
   bracelet: ['KeyB'],
+  modeManche: ['KeyK'],
 };
 
 const CLE_STOCKAGE = 'newship.entrees.v1';
@@ -81,6 +93,7 @@ export interface Reglages {
   sensibilite: number;
   sliderMode: 'absolu' | 'centre';
   chapeauFormat: 'auto' | 'axe' | 'boutons' | 'deux-axes';
+  joystick: ReglagesJoystick;
 }
 
 export function reglagesDefaut(): Reglages {
@@ -90,6 +103,7 @@ export function reglagesDefaut(): Reglages {
     sensibilite: 1,
     sliderMode: 'centre',
     chapeauFormat: 'auto',
+    joystick: joystickDefaut(),
   };
 }
 
@@ -109,10 +123,18 @@ export function fusionnerReglages(sauves: Partial<Reglages>): Reglages {
   // Une action nouvelle ne prend pas une touche que le joueur a déjà donnée à une autre.
   if (sauves.liaisons) {
     const prises = new Set(Object.values(sauves.liaisons).flat());
-    for (const a of ['verrou', 'cibleSuiv', 'ciblePrec', 'rejoindre', 'caler'] as const)
+    for (const a of [
+      'verrou',
+      'cibleSuiv',
+      'ciblePrec',
+      'rejoindre',
+      'caler',
+      'modeManche',
+    ] as const)
       if (!sauves.liaisons[a]) liaisons[a] = liaisons[a].filter((c) => !prises.has(c));
   }
-  return { ...d, ...sauves, liaisons };
+  const joystick = relireJoystick(sauves.joystick, (a) => a in LIAISONS_DEFAUT);
+  return { ...d, ...sauves, liaisons, joystick };
 }
 
 /** Axes continus d'une frame, déjà filtrés, dans [-1, 1]. */
@@ -171,6 +193,20 @@ export class Entrees {
   enRemappage: Action | null = null;
   private lireManettes: () => readonly (ManetteLue | null)[];
   private boutonsPrec: boolean[] = [];
+  /** Mode du joystick qui convient à la situation (posé par `jeu.ts`). */
+  situation: ModeManche = 'pied';
+  /** Change à chaque réglage enregistré : les étiquettes se refont. */
+  revision = 0;
+  private derniereLecture = 0;
+
+  /** Mode en vigueur : celui qu'impose le joueur, sinon celui de la situation. */
+  get modeManche(): ModeManche {
+    return this.reglages.joystick.impose ?? this.situation;
+  }
+
+  get profilManche(): Profil {
+    return this.reglages.joystick.profils[this.modeManche];
+  }
 
   constructor(
     private readonly cible: HTMLElement | null,
@@ -210,6 +246,7 @@ export class Entrees {
   }
 
   sauver(): void {
+    this.revision++;
     try {
       localStorage.setItem(CLE_STOCKAGE, JSON.stringify(this.reglages));
     } catch {
@@ -279,6 +316,69 @@ export class Entrees {
       ax[c] = Math.max(-1, Math.min(1, ax[c]));
   }
 
+  /** T.16000M : chaque commande suit le profil du mode en vigueur (`joystick.ts`). */
+  private lireJoystick(
+    pad: ManetteLue,
+    appui: (i: number) => boolean,
+    vient: (i: number) => boolean,
+  ): void {
+    const ax = this.axes;
+    const p = this.profilManche;
+    const now = performance.now();
+    const dt = Math.min(0.1, Math.max(0, (now - this.derniereLecture) / 1000));
+    this.derniereLecture = now;
+    const verser = (role: RoleAxe, v: number): void => {
+      if (role === 'aucun' || !v) return;
+      if (role === 'regardX' || role === 'regardY') v *= ENTREES.regardJoystick_rads * dt;
+      ax[role] += v;
+    };
+    const inv = this.reglages.inverserY ? -1 : 1;
+    p.axes.forEach((a, i) => {
+      const brut = pad.axes[i] ?? 0;
+      if (i === 3) {
+        // Curseur des gaz : son cran remplace la zone morte.
+        ax.gaz = slider(brut, this.reglages.sliderMode);
+        verser(a.role, a.inverse ? -ax.gaz : ax.gaz);
+      } else
+        verser(
+          a.role,
+          valeurAxe(brut, a) * sensNaturel(i, a.role) * (a.role === 'tangage' ? inv : 1),
+        );
+    });
+    const fmt =
+      this.reglages.chapeauFormat === 'auto'
+        ? pad.axes.length > 9
+          ? 'axe'
+          : pad.mapping === 'standard'
+            ? 'boutons'
+            : 'deux-axes'
+        : this.reglages.chapeauFormat;
+    this.chapeau = decoderChapeau(fmt, {
+      axe: pad.axes[9],
+      boutons: [appui(12), appui(13), appui(14), appui(15)],
+      x: pad.axes[4],
+      y: pad.axes[5],
+    });
+    verser(p.chapeauX, this.chapeau.x);
+    verser(p.chapeauY, this.chapeau.y * (p.chapeauY === 'regardY' ? -1 : 1));
+
+    // Si le chapeau arrive en boutons (12 à 15), ces quatre-là sont à lui.
+    const n = Math.min(pad.buttons.length, fmt === 'boutons' ? 12 : p.boutons.length);
+    const maj = p.boutons.some((b, i) => b === 'maj' && i < n && appui(i));
+    for (let i = 0; i < n; i++) {
+      const b = (maj && p.maj[i]) || p.boutons[i];
+      if (!b || b === 'maj') continue;
+      if (appui(i)) this.actionsManette.add(b);
+      if (vient(i)) this.appuisFrame.add(b);
+    }
+    // Les actions de déplacement posées sur un bouton valent un axe à fond.
+    const tenu = (a: Action): number => (this.actionsManette.has(a) ? 1 : 0);
+    ax.avant += tenu('avant') - tenu('arriere');
+    ax.lateral += tenu('droite') - tenu('gauche');
+    ax.vertical += Math.max(tenu('monter'), tenu('sauter')) - tenu('descendre');
+    ax.roulis += tenu('roulisD') - tenu('roulisG');
+  }
+
   private lireManette(): void {
     const pads = this.lireManettes();
     const pad = pads.find((p): p is ManetteLue => !!p && p.axes.length > 0);
@@ -291,50 +391,7 @@ export class Entrees {
     const appui = (i: number) => !!pad.buttons[i]?.pressed;
     const vient = (i: number) => appui(i) && !this.boutonsPrec[i];
     if (estT16000M(pad.id)) {
-      // T.16000M : X = roulis, Y = tangage, torsion = lacet, slider = gaz ; B4 = couche Maj.
-      const maj = appui(3);
-      ax.roulis += filtrerAxe(pad.axes[0] ?? 0);
-      ax.tangage += filtrerAxe(pad.axes[1] ?? 0) * (this.reglages.inverserY ? -1 : 1);
-      ax.lacet += filtrerAxe(pad.axes[2] ?? 0, ENTREES.zoneMorteTorsion);
-      const g = slider(pad.axes[3] ?? 0, this.reglages.sliderMode);
-      ax.gaz = g;
-      ax.avant += g;
-      const fmt =
-        this.reglages.chapeauFormat === 'auto'
-          ? pad.axes.length > 9
-            ? 'axe'
-            : pad.mapping === 'standard'
-              ? 'boutons'
-              : 'deux-axes'
-          : this.reglages.chapeauFormat;
-      this.chapeau = decoderChapeau(fmt, {
-        axe: pad.axes[9],
-        boutons: [appui(12), appui(13), appui(14), appui(15)],
-        x: pad.axes[4],
-        y: pad.axes[5],
-      });
-      ax.lateral += this.chapeau.x;
-      ax.vertical += this.chapeau.y;
-      if (appui(0)) this.actionsManette.add('boost');
-      if (appui(1)) this.actionsManette.add(maj ? 'frein' : 'interagir');
-      if (vient(1)) this.appuisFrame.add(maj ? 'frein' : 'interagir');
-      if (vient(2)) this.appuisFrame.add(maj ? 'journal' : 'carte');
-      if (vient(4)) this.appuisFrame.add('cornet');
-      if (vient(5)) this.appuisFrame.add('assistance');
-      if (vient(6)) this.appuisFrame.add('enregistreur');
-      if (vient(7)) this.appuisFrame.add('peigne');
-      if (vient(8)) this.appuisFrame.add('menu');
-      // Même bouton : la vue de poursuite au siège, le bracelet à pied (jeu.ts).
-      if (vient(9)) this.appuisFrame.add('vue');
-      if (vient(9)) this.appuisFrame.add('bracelet');
-      // Base droite : le pilote d'appoint. Si le chapeau arrive en boutons (12 à 15), il les garde.
-      if (vient(10)) this.appuisFrame.add('verrou');
-      if (vient(11)) this.appuisFrame.add('rejoindre');
-      if (fmt !== 'boutons') {
-        if (vient(12)) this.appuisFrame.add('caler');
-        if (vient(13)) this.appuisFrame.add('ciblePrec');
-        if (vient(14)) this.appuisFrame.add('cibleSuiv');
-      }
+      this.lireJoystick(pad, appui, vient);
     } else {
       // Manette standard (Xbox / DualSense).
       ax.lateral += filtrerAxe(pad.axes[0] ?? 0);

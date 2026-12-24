@@ -73,12 +73,14 @@ l'adresse. Les commandes et le choix de cible redeviennent exactement ceux d'ava
 
 On peut se lever pendant que le pilote tient la route ; sortir du vaisseau le coupe.
 
-| Geste | Clavier | Manette | T.16000M |
-|---|---|---|---|
-| Accrocher, lâcher | H | A | B11 |
-| Rejoindre, arrêter | Y | LB + RB + A | B12 |
-| Caler la vitesse | U | LB + RB + B | B13 |
-| Cible précédente, suivante | P, N | LB + RB + ← → | B14, B15 |
+| Geste | Clavier | Manette | T.16000M, sous gravité | T.16000M, dans le vide |
+|---|---|---|---|---|
+| Accrocher, lâcher | H | A | B11 | B3 |
+| Rejoindre, arrêter | Y | LB + RB + A | B12 | B5 |
+| Caler la vitesse | U | LB + RB + B | B13 | B6 |
+| Cible précédente, suivante | P, N | LB + RB + ← → | B14, B15 | B7, B8 |
+
+Au joystick, tout se change dans le menu (`docs/JOYSTICK.md`).
 
 Toute poussée, tout coup de manche ou « Stabiliser » rend la main **dans le même pas de calcul**. En
 vitesse calée, le manche reste libre pour regarder autour de soi ; seule une poussée rend la main.
