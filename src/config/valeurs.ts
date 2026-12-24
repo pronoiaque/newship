@@ -925,7 +925,12 @@ export const VILLAGE = {
   litProfondeur_m: 1.1,
   pente_berge: 0.5,
   /** L'eau affleure sous le sol le plus bas rencontré depuis la source (m). */
-  eauSousSol_m: 0.35,
+  eauSousSol_m: 0.15,
+  penteEau: 0.35,
+  /** Demi-largeur où l'on cherche la berge la plus basse (m). */
+  berges_m: 7,
+  /** Ce que les flancs de la vallée regagnent en s'éloignant du lit (m). */
+  rattrape_m: 2,
   /** Facteur de Lipschitz du champ d'écorce d'Osier (pente ≤ 0,62 dans la combe, comme ailleurs). */
   facteurSdfOsier: 0.85,
   /**
@@ -956,10 +961,17 @@ export const VILLAGE = {
   visibleJusqua_m: 3000,
   /** Budget de draw calls du village (prefabs + eau), hors ombres. */
   budgetDrawCalls: 120,
-  /** Eau : vitesse du courant (m/s), échelle des normales (m), largeur de l'écume (m). */
+  /** Eau : vitesse du courant (m/s). */
   eauVitesse_ms: 0.35,
-  eauEchelleNormales_m: 6,
-  eauEcume_m: 0.9,
+  /** Anneaux d'eau : distance aux bouts de la rivière, rayon, hauteur du centre (m), lanternes. */
+  anneaux: { bout_m: 4, rayon_m: 2.7, centre_m: 1.1, lanternes: 3, derive_ms: 0.9 },
+  /** Galets : nombre par niveau, demi-axes extrêmes (m), demi-largeur du lit de gravier (m). */
+  galets: {
+    nombre: { bas: 350, moyen: 900, haut: 1800, ultra: 2600 },
+    petit_m: 0.05,
+    gros_m: 0.36,
+    bord_m: 4.6,
+  },
   // ---- S3 : la vie (props, lanternes, faune, brises, ambiances) ----
   /** Les props d'emprise plus petite (m) ne sont plus affichés au-delà du LOD1. */
   propPetit_m: 1,
