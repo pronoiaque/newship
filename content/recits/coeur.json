@@ -1,0 +1,358 @@
+{
+  "arc": "coeur",
+  "lieux": [
+    {
+      "id": "om1",
+      "voix": "tisserand",
+      "description": "Un pétale noir barre l’étoile, bordé d’un trait blanc qui fait mal aux yeux. Je passe derrière et le monde se calme. Le mât est tiède. À deux pas, là où finit l’ombre, la peinture a cloqué.",
+      "titre": "L’avis au pied du mât",
+      "fragment": "Avis à qui sort. L’ombre de la voile est ta maison. Un bras dehors, c’est une manche de moins. Le corps dehors, nous n’avons pas de mot poli. Et l’ombre n’est pas fidèle : dix-sept minutes après le lever, l’étoile grossit, et le bord noir se met à reculer vers le mât. Recule avec lui. Ne va pas chercher ton outil.",
+      "porte": [
+        "F-OMBRELLE-OMBRE"
+      ],
+      "variantes": [
+        {
+          "description": "L’étoile prend tout le ciel, sauf ce rond d’ombre où je tiens à peine. Sur le plancher, une ligne de lumière sépare le noir du blanc. J’y pousse un copeau du bout du pied. Il s’enflamme.",
+          "fragment": "Craie blanche : le bord de l’ombre au matin. Reste à l’intérieur, la voile prend tout le feu pour toi. Craie rouge : le bord à la dix-septième minute, encore le même. Craies suivantes : de plus en plus près du mât, parce que l’étoile gonfle et que la voile, elle, garde sa taille. Nous n’avons pas tracé la dernière. Il n’y avait plus où s’asseoir."
+        }
+      ]
+    },
+    {
+      "id": "om2",
+      "voix": "tisserand",
+      "description": "Le quai s’avance dans le noir, à l’opposé de l’étoile. Une rangée d’anneaux d’amarrage, intacts. Au bout, un seul a fondu, avec un morceau de coque encore pris dedans. Des mots sont peints en grand sur le plancher.",
+      "titre": "La consigne du quai",
+      "fragment": "Pilote, fais le tour. Oui, c’est plus long. Mets la voile entre l’étoile et toi, puis approche tout droit, dans le noir, par l’arrière. Tu verras nos lampes : si tu les vois, tu es du bon côté. L’anneau du bout appartient à un ami pressé qui est arrivé par le côté clair. Nous l’avons gardé, il fait réfléchir.",
+      "porte": [
+        "K-om2"
+      ],
+      "variantes": [
+        {
+          "description": "Il fait presque frais. L’ombre de la station s’étire très loin dans mon dos, comme un couloir sans murs. Des lanternes pâles en marquent les bords. Sous mes bottes, une flèche peinte et trois lignes d’écriture.",
+          "fragment": "Règle d’abordage. On n’arrive pas de face, on n’arrive pas de côté. On va d’abord très loin derrière, là où la voile cache tout le soleil, et on remonte le couloir noir jusqu’aux lampes. Si ta vitre blanchit, tu en es sorti : reviens au milieu. L’équipe du quai t’attend avec de l’eau. Elle déteste attendre avec un seau."
+        }
+      ]
+    },
+    {
+      "id": "om3",
+      "voix": "tisserand",
+      "description": "Des fuseaux de fil pendent au plafond, pointe en bas, par dizaines. Le premier rang manque. Sous les crochets vides, une trappe, et la chaleur qui monte par les fentes. Je touche le nœud d’un fuseau.",
+      "titre": "Le nœud d’une sonde",
+      "fragment": "Sonde soixante-douze. Elle descendra droit dans la Veilleuse, par le bout pointu. Tant qu’elle tient, elle tire sur son fil : un coup pour la chaleur, un coup pour la profondeur, un coup pour ce qui reste à brûler. Puis elle fond. Avec tous ces coups mis bout à bout, on sait combien de temps il reste à l’étoile. La soixante et onze a tenu neuf secondes. Bravo à elle.",
+      "porte": [
+        "K-om3"
+      ],
+      "variantes": [
+        {
+          "description": "Ça sent le métal chaud. Les sondes sont suspendues en grappes, luisantes, chacune longue comme ma jambe. On leur a peint des yeux. Près de la trappe, une bobine énorme, et un crochet encore balancé par le courant d’air.",
+          "fragment": "Je suis une sonde, dit le nœud, et ce n’est pas une vie. On me lâche dans l’étoile, je plonge, je goûte. Je dis par mon fil combien de feu elle a encore dans le ventre, et pour combien d’années. Ensuite on tire, et il ne remonte que du fil. L’équipe rit en me nouant ces mots. C’est son tour de lâcher, ce matin, et elle n’aime pas ça."
+        }
+      ]
+    },
+    {
+      "id": "om4",
+      "voix": "tisserand",
+      "description": "Une étagère de bobines, chacune avec sa date. Je déroule la première et la dernière côte à côte. Sur l’une, les nœuds sont espacés comme des bornes. Sur l’autre, ils se touchent presque.",
+      "titre": "Le fil des mesures",
+      "fragment": "Notre étoile devait durer encore mille ans, et maigrir d’un grain par jour. Voilà ce que disait la première sonde. La dixième compte deux grains. La cinquantième, quarante. J’ai cru à une sonde ivre. J’ai refait les nœuds. Aucun feu ne brûle à cette allure, et la cendre manque aussi. Ça ne se consume pas, ça s’en va. On la vide, par un trou que je ne vois pas.",
+      "porte": [
+        "F-VEILLEUSE-ACCEL"
+      ],
+      "variantes": [
+        {
+          "description": "Le fil court d’un bout à l’autre de l’étagère, noué de mesures. Quelqu’un a repassé la fin entre ses doigts jusqu’à la rendre grise. Une tasse a laissé un rond, puis un second, puis beaucoup d’autres.",
+          "fragment": "Je compare. Ce que l’étoile brûle : toujours pareil. Ce qu’elle perd : cent fois plus qu’au début. Cherchez l’erreur, m’a dit l’équipe. J’ai cherché huit jours. Il n’y a pas d’erreur. C’est un tonneau : on en boit un verre à table, et chaque matin il en manque un seau. À ce train, elle n’ira pas au bout de ses mille ans, loin de là. Qui tient le seau ?"
+        }
+      ]
+    },
+    {
+      "id": "om5",
+      "voix": "carnet",
+      "description": "Par le hublot, un filament rouge sombre sort de l’étoile. Il est gros comme une rivière et ne retombe pas. Il s’éloigne en courbe douce, passe au-dessus de nous, et continue. Le cadre du hublot est gravé.",
+      "titre": "L’inscription du hublot",
+      "fragment": "Deux dessins, un à chaque bout du cadre. En bas, un rond avec des flammes : la Veilleuse. En haut, un point noir serré dans son cocon, avec son nom, la Graine. Entre les deux, un trait creux, et de petites flèches. Toutes montent. Je suis le vrai filament aussi loin que je peux. Il rapetisse, il pâlit, et il finit sur une tache noire qui bouge.",
+      "porte": [
+        "K-om5"
+      ],
+      "variantes": [
+        {
+          "description": "La vitre tremble un peu, sans bruit. Dehors, un câble de feu monte de l’étoile, épais, régulier. Des bosses claires y glissent, l’une derrière l’autre, comme des gorgées dans un cou. Une main a gravé des repères sur la vitre.",
+          "fragment": "Les repères servent à viser. Je mets l’œil au premier, j’aligne le deuxième, et je vois où le câble commence : dans la Veilleuse, sous la surface. Je change de côté. L’autre visée est plus longue. Le câble file, s’amincit, et entre dans une petite boule pâle, au cœur noir. À côté du repère, un seul mot gravé : Graine. Les bosses vont de l’une à l’autre, jamais en retour."
+        }
+      ]
+    },
+    {
+      "id": "om6",
+      "voix": "carnet",
+      "description": "Trois leviers sortent du mur, plus grands que moi. Le vernis est usé à l’endroit des mains. Au-dessous, sur une étagère, des gants, une burette d’huile et une plaque de consignes. Tout est propre. Rien ne bouge.",
+      "titre": "L’étagère des leviers",
+      "fragment": "La plaque dit : « Les trois en bas, le canal est clos. L’étoile garde ce qui lui reste. » Je me pends au premier. Rien. Je graisse, je recommence. Rien. Alors je regarde derrière. Une barre de cuivre traverse les trois tiges, et une corde la serre, avec un nœud double, bien fait. La rouille ne fait pas de nœuds. On a voulu que personne n’y touche plus.",
+      "porte": [
+        "K-om6"
+      ],
+      "variantes": [
+        {
+          "description": "La salle est petite, avec un mur entier de leviers et un voyant rouge qui bat. Je pose la main sur le plus gros. Il devrait descendre, le mur est usé tout du long. Il s’arrête au bout d’un doigt.",
+          "fragment": "Sur l’étagère, le manuel est ouvert à « Fermeture du canal ». Trois gestes, même un enfant y arriverait. L’équipe l’a fait à l’exercice, sept fois, les dates sont dans la marge. Après la septième, plus de dates. Je passe la main derrière les leviers et je trouve la cale : une barre, enfoncée au marteau, attachée par-dessus. Elle est posée de ce côté-ci, par une main de la maison."
+        }
+      ]
+    },
+    {
+      "id": "om7",
+      "voix": "tisserand",
+      "description": "Un gros carnet est ouvert sur la table, au milieu de huit chaises. Sept sont repoussées n’importe comment. La huitième est bien droite. Les dernières pages sont écrites par des mains différentes.",
+      "titre": "Le journal de l’équipe",
+      "fragment": "Dernière réunion. On l’écrit une fois, en entier. La Graine ne peut germer que d’une étoile qui meurt. La Veilleuse prenait son temps, alors la Graine la vide. Avec elle, la fin est pour bientôt. Sans elle, il restait mille ans. On a demandé qui vivrait ici, pendant ces mille ans. Des gens des saules, peut-être, a dit le cuisinier. Personne n’a repris de soupe.",
+      "porte": [
+        "V-COEUR"
+      ],
+      "variantes": [
+        {
+          "description": "Les pages sentent la fumée. Au début du journal, on parle de repas et de tours de vaisselle. Puis les phrases raccourcissent. Un signet de fil rouge marque la dernière feuille écrite.",
+          "fragment": "Nous disions : la Graine attend la mort de l’étoile. C’est faux, et nous le savons depuis la dernière sonde. Elle n’attend pas, elle la hâte, parce qu’il lui faut cette mort pour pousser. Mille ans, bus en une gorgée. Un peuple tiendrait à l’aise dans mille ans. Si la planète aux saules en porte un, un jour, qu’il lise cette page. Nous lui devons le compte."
+        }
+      ]
+    },
+    {
+      "id": "om8",
+      "voix": "tisserand",
+      "description": "Huit couches, toutes tournées vers le côté sombre. Un fil a été tendu au milieu de la chambre, quatre d’un bord, quatre de l’autre. Il porte un nœud, là où chacun devait se baisser pour passer.",
+      "titre": "Le nœud des deux dortoirs",
+      "fragment": "Règlement du dortoir. Côté gauche, ceux qui veulent continuer. Côté droit, ceux qui veulent arrêter. On ne s’en parle plus après l’extinction, la nuit dernière a suffi. Sur l’arche, au conseil, c’était pareil : les mêmes phrases, les mêmes portes qui claquent. On s’était dit qu’en petit comité, tout irait mieux. On partage encore le savon.",
+      "porte": [
+        "K-om8"
+      ],
+      "variantes": [
+        {
+          "description": "Le dortoir est dans l’ombre, bas de plafond. D’un côté, les couvertures sont pliées en trois, de l’autre en quatre. Une ligne de fil les sépare. Je l’enjambe, puis je reviens lire son nœud.",
+          "fragment": "Ma mère siégeait au conseil de l’arche. Elle rentrait le soir sans voix, à force. Oui, non, et le troisième qui comptait les oui et les non. J’ai pris un poste ici pour ne plus entendre ça. Nous sommes huit. Quatre disent oui, quatre disent non, et le chat dort au milieu. J’ai écrit à ma mère. Elle a répondu : « Bienvenue. »"
+        }
+      ]
+    },
+    {
+      "id": "om9",
+      "voix": "tisserand",
+      "description": "Le bord de la voile s’effiloche. Par la déchirure, un rai de feu coupe le plancher en deux. Un brin se détache pendant que je regarde, flotte un instant et disparaît en étincelle. Une étagère de couture est fixée au mât.",
+      "titre": "La boîte aux fils tombés",
+      "fragment": "Pour l’équipe de couture. Quand la journée se mettra à tourner en rond, ne sors pas tes aiguilles. La voile perdra un fil avant le soir, un seul, celui du coin. Au matin suivant, qui sera le même matin, il sera revenu à sa place. J’ai compté : on peut tenir ainsi autant de tours qu’on veut. J’ai quand même laissé une bobine. Je dors mieux.",
+      "porte": [
+        "K-om9"
+      ],
+      "variantes": [
+        {
+          "description": "Je longe la toile, dos au mât. Elle est grise, brûlante, et elle s’en va par le bord, un brin à la fois. Une petite boîte est posée là, avec une étiquette. Elle est vide.",
+          "fragment": "Boîte à fils tombés. Contenance : un. Ça suffit. Chaque tour de la journée en coûte un à la voile, et au réveil la voile est entière et la boîte est vide. Je l’ai vu dans les calculs avant que ça commence. J’ai proposé d’y mettre plutôt des biscuits. Avec ce système, on n’en manquerait jamais. Refusé."
+        }
+      ]
+    },
+    {
+      "id": "om10",
+      "voix": "tisserand",
+      "description": "Une pièce ronde, sans meuble. Un seul trou dans le mur laisse passer un rayon, fin comme une aiguille, qui tombe sur une dalle creusée par des fronts. Je parle bas sans l’avoir décidé.",
+      "titre": "La prière gravée",
+      "fragment": "Lumière, nous t’avons dit merci à chaque réveil. Nous t’avons tenue dans nos fils, nous t’avons donnée à nos enfants comme premier mot. Demain, nous ouvrirons le canal, et nous te boirons. Le vote est clos. Je ne viens pas demander la permission, tu ne la donnerais pas. Je viens m’agenouiller ce soir, pendant que j’ose encore. J’ai voté oui.",
+      "porte": [
+        "K-om10"
+      ],
+      "variantes": [
+        {
+          "description": "Le rayon a fait le tour de la chapelle pendant des siècles, et il a laissé sa trace, un cercle roussi sur la pierre. Au centre, des coussins usés. Au mur, une ligne gravée très profond et une autre, à peine.",
+          "fragment": "Gravé profond : « Rien n’est plus haut que la lumière. Qui la gaspille nous blesse. » Au-dessous, d’une main plus légère : « Nous avons soif d’elle et nous avons percé un trou dans l’étoile. J’ai continué de venir. Je m’assois au fond. Le rayon passe sur moi comme sur les autres, il ne fait pas la différence. J’aurais préféré. »"
+        }
+      ]
+    },
+    {
+      "id": "om11",
+      "voix": "tisserand",
+      "description": "Trois métiers énormes, et sur le dernier, un pan de voile à moitié tissé. La navette est encore engagée. Il y a des rouleaux de toile noire jusqu’au plafond. Près de la porte, une pièce est déjà coupée.",
+      "titre": "Le tableau de l’atelier",
+      "fragment": "Réparer la voile : prendre la pièce coupée, monter au mât, poser à l’envers, coudre à grands points. Pas besoin que ce soit beau. Chaque trou bouché, c’est de l’ombre en plus, et chaque largeur d’ombre, des minutes de plus à côté de l’étoile. L’équipe de midi a gagné de quoi finir son repas. Rapporte les ciseaux.",
+      "porte": [
+        "K-om11"
+      ],
+      "variantes": [
+        {
+          "description": "Ça sent la toile neuve et l’huile de métier. Des chutes noires craquent sous mes pas. Au mur, un grand patron de la voile, avec des croix aux endroits usés, et une aiguille longue comme mon bras.",
+          "fragment": "Question de l’apprentie : pourquoi recoudre, puisque l’ombre finit par rétrécir ? Réponse : parce que l’ombre d’une voile entière dure plus longtemps. J’ai mis ma pièce sur la croix du haut, et on a pu rester au quai bien après l’heure. La toile est là, l’aiguille aussi. Double le fil. Si tu sais refaire un fond de panier, tu sais faire ça."
+        }
+      ]
+    },
+    {
+      "id": "om12",
+      "voix": "tisserand",
+      "description": "Une porte épaisse, tiède, sans poignée de mon côté. Un hublot gros comme un œuf laisse passer un trait orange. Le plancher vibre. À côté, un registre est attaché par une chaîne, avec un stylet.",
+      "titre": "Le registre du sas",
+      "fragment": "Sorties par ce sas : une. Retours : aucun. Nom : Navelle, de l’équipe des sondes, malade et de bonne humeur. A demandé qu’on laisse le cornet ouvert. A dit que ça bouge, là-dessous, comme du grain qui bout. Que chaque grain est plus large qu’un monde. Que c’est tout près, tout près, et plus rouge au creux qu’au bord. Puis le fil a fondu. La porte s’ouvre en poussant.",
+      "porte": [
+        "K-om12"
+      ],
+      "variantes": [
+        {
+          "description": "Le sas est nu, blanchi par la chaleur. Rien n’y a été oublié, ou rien n’y a tenu. De l’autre côté de la porte, l’étoile. Je sens son poids dans mes oreilles. Un registre pend au mur.",
+          "fragment": "À lire avant d’ouvrir. Tu vivras le temps d’un battement, deux si tu fermes les yeux, et ce serait dommage. Il n’y a pas d’ombre derrière cette porte. Il y a la peau de la Veilleuse, à la toucher, avec ses rides, ses puits et ses vagues lentes. Aucune fenêtre ne la montre ainsi. Si tu sais que tu te réveilleras, c’est ton affaire. Nous, nous n’ouvrons plus."
+        }
+      ]
+    },
+    {
+      "id": "om13",
+      "voix": "tisserand",
+      "description": "Sur l’étagère du fond, un seul fil, à l’écart des autres. Il a été tranché net, puis renoué. Le nœud est double, trop serré, de ceux qu’on fait avec les mains qui tremblent. J’en ai déjà vu un pareil, derrière les leviers.",
+      "titre": "Le fil renoué de Trame",
+      "fragment": "Trame. J’ai dit non au conseil. J’étais là pour fermer le canal, et j’avais déjà coupé ce fil. Puis j’ai passé une nuit ici, à écouter ceux qui attendent que ça germe. Au matin, j’ai renoué. J’ai mis la barre dans les leviers et serré la corde. Contre qui ? Contre moi. Je me connais, j’aurais dit non une troisième fois.",
+      "porte": [
+        "K-om13"
+      ],
+      "variantes": [
+        {
+          "description": "Une petite boîte garde deux bouts de fil rattachés l’un à l’autre. La coupure est propre, le nœud ne l’est pas. À côté, un marteau, et de la limaille de cuivre qu’on n’a pas balayée.",
+          "fragment": "Vous cherchez qui a calé les leviers. Ne cherchez pas du côté d’Ourdisse. Le marteau, c’était moi, Trame, qui disais non à tout le monde. Voter contre, c’était facile, d’autres décidaient. Ici, je n’avais qu’à baisser la main, et tous les nôtres s’éteignaient avec leur espoir. Je n’ai pas pu. J’ai changé d’avis, et j’ai bloqué la porte derrière moi."
+        }
+      ]
+    },
+    {
+      "id": "om14",
+      "voix": "tisserand",
+      "description": "La salle ronde est au cœur de la station, là où l’ombre tient le plus longtemps. Un pendule bat au-dessus d’une colonne gravée. Les lignes descendent jusqu’au sol, de plus en plus fines. Je finis à genoux.",
+      "titre": "La colonne au centre",
+      "fragment": "Calcul refait en retirant la Graine. Dans cent ans, la Veilleuse baisse d’un ton. Dans cinq cents, on la regarde sans plisser les yeux. Dans mille, elle rougeoie comme une braise qu’on oublie, et un soir on ne la rallume pas. À aucune ligne elle n’éclate. J’ai cherché l’explosion partout dans la colonne. Elle n’apparaît que si je remets la Graine.",
+      "porte": [
+        "K-om14"
+      ],
+      "variantes": [
+        {
+          "description": "Le pendule va, vient, et son ombre balaie deux colonnes de nombres, côte à côte. Elles partent du même point. L’une s’arrête à hauteur de mon genou. L’autre continue jusqu’au plancher et finit en pointe.",
+          "fragment": "Colonne courte, avec la Graine : le trait monte, monte, et la pierre est éclatée au bout. Le graveur a frappé fort. Colonne longue, sans elle : la lumière descend d’une marche tous les dix ans, sans un sursaut, et le trait s’amincit jusqu’à ne plus se voir. Au bas de celle-là, il a écrit : « Elle se serait couchée. » J’ai vérifié ses comptes. Ils sont bons."
+        }
+      ]
+    },
+    {
+      "id": "ve1",
+      "voix": "carnet",
+      "description": "La couronne remplit la vitre, blanche, avec des mèches qui ondulent. La Nasse sent l’osier chaud. J’ai baissé la toile cirée et découpé un trou au milieu, juste assez pour un œil.",
+      "titre": "Le bord de l’étoile, par la vitre",
+      "fragment": "De loin, je croyais à des flammes. Une flamme danse et s’efface. Ça, non. Ce sont des fils, rouges, gros comme des troncs. Ils sortent de l’étoile et ils montent, bien rangés, chargés de quelque chose qui brille et qui avance. Je n’ai ni lunette ni Peigne. Il suffit de venir assez près et de plisser les yeux. Je recule, la résine coule.",
+      "porte": [
+        "K-ve1"
+      ],
+      "variantes": [
+        {
+          "description": "Tout est blanc. La coque claque, le manche me brûle les gants. Entre deux clignements, le bord de l’étoile cesse d’être flou et je commence à distinguer des lignes. J’essaie de les dessiner sans regarder mon crayon.",
+          "fragment": "Dessin raté, je décris. Des brins de feu partent du bord, côte à côte, comme la chaîne d’un métier. Il y coule de la matière d’étoile, par grumeaux. J’en suis un, de l’œil, depuis la surface jusqu’en haut de la vitre. Depuis Osier, on ne voit qu’une lueur. D’ici, je pourrais les compter. J’arrive à vingt et mes larmes brouillent tout."
+        }
+      ]
+    },
+    {
+      "id": "ve2",
+      "voix": "carnet",
+      "description": "Une arche de feu se lève devant moi, assez haute pour y faire passer une planète. Elle reste debout, elle ne retombe pas. La lumière rouge glisse sur mes mains et sur le tableau de bord.",
+      "titre": "Les arches de feu, vues d’en haut",
+      "fragment": "J’attends que l’arche s’écroule. Elle ne s’écroule pas. Elle suit un brin, d’un pied à l’autre, comme un liseron sur sa ficelle. La suivante aussi, et elles se croisent : une dessus, une dessous, une dessus. Je connais ce point. C’est celui de mon plancher, à la maison. Il court sur toute la surface, à perte de vue. La Veilleuse a été tressée, elle aussi.",
+      "porte": [
+        "K-ve2"
+      ],
+      "variantes": [
+        {
+          "description": "Je passe entre deux arches, le ventre serré. Le feu y coule, sage, d’un bout à l’autre. D’ici, l’étoile ressemble à une corbeille en train de brûler. Je garde le cap et je dessine de la main gauche.",
+          "fragment": "Notes en vol. Première arche : elle tourne autour d’un fil. Deuxième : pareil, et ce fil est le même, il replonge et ressort plus loin. Je mets mon croquis à côté de mon panier à crayons. Même dessin, à l’échelle près. Alors l’étoile n’a pas poussé comme ça toute seule, ou bien des mains l’ont reprise après coup. Jonc ne va pas me croire."
+        }
+      ]
+    },
+    {
+      "id": "ve3",
+      "voix": "carnet",
+      "description": "Une tache sombre, grande comme un pays, sur le feu de l’étoile. Autour, les flammes se couchent toutes dans la même direction. J’en ai mal aux yeux de chercher un fond.",
+      "titre": "Le trou dans la lumière",
+      "fragment": "Tout ce qui brille glisse vers la tache et disparaît dedans, en tournant, comme l’eau d’un baquet par la bonde. Du milieu sort un gros fil rouge. Je le suis avec la Nasse, à bonne distance. Il finit dans un cocon pâle avec un cœur noir. La Graine. Elle tète, là, par ce trou. Pendant que je notais, la tache a pris une largeur de doigt.",
+      "porte": [
+        "K-ve3"
+      ],
+      "variantes": [
+        {
+          "description": "Au milieu du feu, une ombre qui ne bouge pas avec le reste. Je crois d’abord à une saleté sur la vitre et je frotte. La manche de ma combinaison en ressort noire, la tache reste. Elle s’élargit.",
+          "fragment": "Je note la tache à chaque passage. Elle grandit. La surface se creuse autour, le feu y descend par nappes, et il ne ressort pas, sauf au centre, en un seul fil bien droit. J’ai cherché le bout de ce fil. Une petite chose noire, dans son cocon ivoire, qui bat. À chaque battement, la tache avale. C’est la Graine qui boit, et j’ai trouvé la paille."
+        }
+      ]
+    },
+    {
+      "id": "ve4",
+      "voix": "carnet",
+      "description": "La Nasse file au ras de l’étoile. Dessous, un océan de braises défile sans un bruit. Mes gestes me paraissent normaux. C’est l’horloge de bord qui a un drôle d’air : je la tapote.",
+      "titre": "L’aiguille de bord, au ras du feu",
+      "fragment": "J’ai une chanson de tressage qui dure une minute, juste une minute. Je la chante à Claie, l’aiguille fait un tour. Je la chante ici, l’aiguille en est à la moitié. Je recommence, plus lentement. Même résultat. Je remonte loin de l’étoile, et tout se remet d’accord. Donc, au ras du feu, le temps traîne. Le même jour y contient plus de chansons.",
+      "porte": [
+        "K-ve4"
+      ],
+      "variantes": [
+        {
+          "description": "Je tiens la Nasse à une largeur de lune du feu. Tout vibre. Dehors, les mondes ont l’air collés au ciel. Je compte mes respirations pour me calmer, et le compte ne tombe pas juste.",
+          "fragment": "En orbite haute : vingt respirations par minute de l’horloge. Au ras du feu : trente-cinq. J’ai pensé que j’avais peur. J’ai peur, mais ce n’est pas ça. Le sablier de Jonc dit la même chose que moi : ici, une minute met plus longtemps à passer. J’ai eu le temps de tout noter, de manger une noix, et de relire. L’étoile n’avait presque pas bougé."
+        }
+      ]
+    },
+    {
+      "id": "ve5",
+      "voix": "carnet",
+      "description": "Moteur coupé, et pourtant ça pousse. La toile de la coque se gonfle d’un côté et les cordages chantonnent. Des poussières dorées me dépassent, toutes dans le même sens, en venant de l’étoile.",
+      "titre": "La dérive de la Nasse",
+      "fragment": "Je n’ai pas touché au réacteur depuis six minutes. L’aiguille de vitesse continue de monter. J’ai mis le flanc de la Nasse au souffle, comme une voile, et je laisse faire. Le nez se cale de lui-même. Au bout, un petit point clair avec un trait en travers. Je sors la lunette : c’est une planète et son anneau. Je vais droit sur Ourlet, et ça ne me coûte rien.",
+      "porte": [
+        "K-ve5"
+      ],
+      "variantes": [
+        {
+          "description": "Un souffle vient de l’étoile, régulier, chaud, avec des grains de lumière dedans. La Nasse penche et prend de la vitesse, l’osier grince de plaisir. Je lâche les commandes, une main d’abord, puis l’autre.",
+          "fragment": "Rotin met des flèches sur ses cartes pour les courants des rivières. Je fais pareil. Première flèche : la Veilleuse, qui souffle. Dernière flèche : l’anneau d’Ourlet, qui grossit dans ma vitre. Entre les deux, moteur éteint, bras croisés. Il faut se mettre dans le courant et présenter le côté de la coque. Garder un peu de carburant pour freiner. J’ai failli oublier."
+        }
+      ]
+    },
+    {
+      "id": "ve6",
+      "voix": "carnet",
+      "description": "Rien ne bouge. Des morceaux de mât, des lambeaux de toile noire et une chaise flottent autour de la Nasse, chacun à sa place. Ici, l’étoile et le vide tirent aussi fort l’un que l’autre.",
+      "titre": "Les débris immobiles",
+      "fragment": "Je passe entre les morceaux au ralenti. Une nervure de voile, pliée par la chaleur. Un anneau de quai, à demi coulé. Un pan de coque avec des lettres : « Ombrelle », et dessous un petit trait, tout seul, pour dire un. Il y en a eu une première, alors. Celle-ci était plus près du feu. La chaise est noire d’un seul côté.",
+      "porte": [
+        "K-ve6",
+        "R-OMBRELLE-1"
+      ],
+      "variantes": [
+        {
+          "description": "Je coupe tout et la Nasse s’arrête vraiment. Des débris roussis m’entourent, sans tourner, sans tomber. On dirait un grenier dont on a retiré la maison. Quelque chose de gravé passe devant ma vitre.",
+          "fragment": "Je reconstitue. Un pétale de toile, brûlé au bord. Un second qui s’y ajuste. Ça faisait une voile, une grande, devant une station. Le feu est passé à travers. Sur une plaque tordue, le Peigne n’accroche rien, mais je lis à l’œil, par la vitre : « Ombrelle, la première. » Il a donc fallu en refaire une, un peu plus loin de l’étoile, et y remettre des gens."
+        }
+      ]
+    },
+    {
+      "id": "ve7",
+      "voix": "carnet",
+      "description": "Une bille noire mord le bord de l’étoile et avance. C’est Cendre, avec sa fumée derrière elle. Je place la Nasse juste dans son ombre. La lumière baisse, et je peux enfin ouvrir les deux yeux.",
+      "titre": "Cendre devant le soleil",
+      "fragment": "Cendre bouche l’étoile comme un pouce sur une lampe. Autour, il reste un cercle de lumière. Et sur ce cercle, une ligne noire, épaisse, que je n’avais jamais vue d’ici. Elle part de l’étoile et s’en va. Sans éclipse, elle est rouge sur rouge, on passe devant sans rien voir. Là, elle se découpe comme un lapin de doigts sur un drap. C’est un fil, et ça coule dedans.",
+      "porte": [
+        "K-ve7"
+      ],
+      "variantes": [
+        {
+          "description": "L’ombre de Cendre me passe dessus et la coque refroidit d’un coup. Je connais l’heure où cette planète disparaît, alors je ne traîne pas. Une couronne de lumière tremble autour du disque noir.",
+          "fragment": "Croquis de l’éclipse. Un rond noir : Cendre. Un anneau clair autour : ce qui dépasse de la Veilleuse. En travers de l’anneau, un trait d’encre, net, qui grossit et maigrit par endroits. Je croyais à une fêlure dans ma vitre. Je bouge la tête, il reste avec l’étoile. De la matière monte là-dedans, en paquets. Cendre s’écarte, tout redevient rouge, et le trait s’efface."
+        }
+      ]
+    },
+    {
+      "id": "ve8",
+      "voix": "carnet",
+      "description": "La lumière change. Le rouge pâlit, l’étoile enfle à vue d’œil et le bruit du réacteur se perd dans un grondement. Il s’est écoulé vingt minutes depuis le lever. Je reste encore un peu.",
+      "titre": "La bosse de l’étoile",
+      "fragment": "Si elle mourait de vieillesse, elle gonflerait en rond, de partout. Je mesure avec mon pouce. Elle fait une bosse, d’un seul côté, toujours le même. Je cherche ce qu’il y a en face. La Graine, au bout de son fil, tendu à craquer. À la vingtième minute, elle s’est mise à tirer pour de bon. L’étoile suit comme une pâte qu’on étire. Elle avait encore de quoi vivre.",
+      "porte": [
+        "K-ve8"
+      ],
+      "variantes": [
+        {
+          "description": "Vingtième minute. La Veilleuse se boursoufle, pâle, trop grande pour ma vitre. J’ai vu des vieux s’éteindre, à Claie, ils devenaient tout petits. Elle, elle grossit. Je tourne la Nasse pour voir où ça tire.",
+          "fragment": "Je vise le long de la bosse, comme Rotin le long d’une corde. Au bout, je trouve la Graine. Son fil était souple tout à l’heure, il est raide maintenant, et l’étoile vient avec. Chaque secousse du fil, une boursouflure de plus. Je sais ce qu’il lui restait d’années. On les lui prend par poignées, à cette minute-ci. J’éteins la lampe de bord, on y voit bien assez."
+        }
+      ]
+    }
+  ]
+}

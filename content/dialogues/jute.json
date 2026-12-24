@@ -1,0 +1,24 @@
+{
+  "id": "jute",
+  "repliques": [
+    { "texte": "On a tiré ta place à la courte paille. Regarde la mienne. Elle est même pas si courte !", "quand": "matin" },
+    { "texte": "Trois noix que tu cales au décollage. Cinq que tu cries. Dix que tu dis que c’était la Nasse.", "quand": "matin" },
+    { "texte": "J’ai couru toute la crête en faisant le bruit du réacteur. Aucun témoin. Enfin, si, toi, maintenant.", "quand": "apres-midi" },
+    { "texte": "Au sol, à cette heure-ci ? La Nasse s’ennuie. Je dis ça pour elle.", "quand": "apres-midi" },
+    { "texte": "Je parie que ça passe avant le dîner. Toutes mes noix. Allez, dis « tenu ». Dis-le.", "quand": "rouge" },
+    { "texte": "J’ai pas peur, j’ai chaud. C’est toi qui trembles. Bon, on tremble un peu à deux.", "quand": "rouge" },
+    { "texte": "Prends la Nasse et file voir là-haut. Après, tu reviens me dire que c’est rien, et je me moque de toi.", "quand": "rouge" },
+    { "texte": "Huit paris, huit noix perdues. Tu savais même de quel côté la coquille tomberait ! Tu triches comment ?", "sait": ["F-BOUCLE"] },
+    { "texte": "C’est ton premier vol et tu bâilles ? Moi, j’en ai pas dormi, et c’est même pas le mien !", "quand": "matin", "sait": ["F-BOUCLE"] },
+    { "texte": "Mon rocher ! Tu l’as vu aussi ! Va le dire à Rotin, il me doit douze noix et des excuses.", "sait": ["F-REMOUS-BOUCLE"] },
+    { "texte": "Tu as sauté sur Harmonique au mauvais moment, toi. Ça se voit. J’ai fait pareil. J’ai mâché du caillou.", "sait": ["F-HARMONIQUE-POULS"] },
+    { "texte": "Sans moteur ? Tu te pends à une corde avec un peigne, et tu appelles ça piloter ? Tu m’apprends ?", "sait": ["V-VOYAGE-FIL"] },
+    { "texte": "Sauter d’une lune en marche ? D’accord. J’avais un record à te raconter, je le garde pour moi.", "sait": ["F-NAVETTE-SAUT"] },
+    { "texte": "Je t’insulte depuis tout à l’heure et tu réponds pas. C’est pas du jeu. Qu’est-ce que t’as vu ?", "sait": ["V-COEUR"] },
+    { "texte": "Tu veux ta revanche ? On n’avait pas commencé, mais je compte quand même un point.", "fois": 2 },
+    { "texte": "À force, je vais finir par t’apprécier. Va-t’en, c’est dangereux.", "fois": 4 },
+    { "texte": "Je le dis une seule fois. La courte paille, je l’avais vue, et je l’ai prise quand même. Répète ça et je nie.", "fois": 6 },
+    { "texte": "Chanvre marche le nez en l’air. J’ai mis beaucoup de noix sur la fontaine." },
+    { "texte": "Un jour, je volerai plus loin que Rotin. Il dit que c’est facile, il suffit de rater Osier au retour." }
+  ]
+}

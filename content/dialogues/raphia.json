@@ -1,0 +1,24 @@
+{
+  "id": "raphia",
+  "repliques": [
+    { "texte": "« Au matin du grand vol, notre pilote partit le ventre vide. » Ah non ! Mange. Je ne raconte pas les évanouissements.", "quand": "matin" },
+    { "texte": "Il me faut un début pour la veillée. « Il était une fois », c’est pratique, mais ça a beaucoup servi.", "quand": "matin" },
+    { "texte": "À cette heure, mon public a quatre ans ou quatre-vingts. Tout le monde s’endort, mais les vieux ronflent.", "quand": "apres-midi" },
+    { "texte": "Ce matin, j’ai fait mourir un roi. Les enfants ont protesté. Il va beaucoup mieux.", "quand": "apres-midi" },
+    { "texte": "Voilà un ciel que je n’aurais pas osé. On m’aurait dit : trop de rouge, Raphia, on n’y croit plus.", "quand": "rouge" },
+    { "texte": "Assieds-toi avec nous. Je vais en raconter une longue, avec de la neige dedans.", "quand": "rouge" },
+    { "texte": "D’habitude, je sens venir la fin d’une histoire. Là, je bafouille, et ils me regardent tous.", "quand": "rouge" },
+    { "texte": "Tu as ri avant la chute ! Jamais avant la chute ! Qui t’a vendu mon histoire ?", "sait": ["F-BOUCLE"] },
+    { "texte": "Tes lèvres bougent en même temps que les miennes. Au mot près ! Ce conte, je l’ai inventé tout à l’heure.", "quand": "apres-midi", "sait": ["F-BOUCLE"] },
+    { "texte": "Mon épave, tu la racontes avec le mal de mer. C’est bon, ça, le mal de mer. Je te le prends.", "sait": ["F-CARENE-ROULIS"] },
+    { "texte": "Tu donnes des noms à mes trois anciens ? Redis celui qui refuse. Il me manquait quelqu’un pour dire non.", "sait": ["V-DEBAT"] },
+    { "texte": "Une histoire par la fin ? J’ai essayé. On m’applaudissait à l’arrivée, et on repartait sans me connaître.", "sait": ["F-REFLUX-SENS"] },
+    { "texte": "Tu as lu la margelle ! Dans ma version, la chèvre de Mère Vergette parle. Pas un mot à la Doyenne.", "sait": ["K-os4"] },
+    { "texte": "Comment je choisis mes fins ? Je regarde qui est assis devant moi. Ça me complique beaucoup la vie.", "sait": ["V-CHOIX"] },
+    { "texte": "Te revoilà ! Un personnage qui revient, méfie-toi, c’est qu’il va lui arriver quelque chose.", "fois": 2 },
+    { "texte": "Je vais te mettre dans un conte. Tu préfères épouser un moulin ou te changer en brouette ?", "fois": 4 },
+    { "texte": "Mon sac est vide. À toi. Raconte, je garderai tout, sauf les passages où il ne se passe rien.", "fois": 6 },
+    { "texte": "Jonc dit que je mens. J’arrange ! Il fait pareil avec ses rustines, et personne ne crie." },
+    { "texte": "Un conte pour une noix, deux contes pour trois noix. Je compte mal, mais je mange bien." }
+  ]
+}

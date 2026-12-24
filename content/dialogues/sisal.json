@@ -1,0 +1,24 @@
+{
+  "id": "sisal",
+  "repliques": [
+    { "texte": "L’horloge dit : matin. Dehors, la nuit est déjà passée deux fois. Je crois l’horloge.", "quand": "matin" },
+    { "texte": "Début de veille. Vent : aucun. Visites : une. Bois ton thé, il refroidit vite, ici.", "quand": "matin" },
+    { "texte": "Milieu de veille. J’ai resserré les haubans. Il y en a un qui grinçait. Il me manque un peu.", "quand": "apres-midi" },
+    { "texte": "Par la lunette, on voit la fumée de Claie. Noire. La soupe a brûlé, chez vous.", "quand": "apres-midi" },
+    { "texte": "La Veilleuse déborde de ma lunette. J’ai reculé la chaise. Elle déborde encore.", "quand": "rouge" },
+    { "texte": "Je note. Couleur : rouge. Ligne suivante : plus rouge. Je n’ai pas emporté assez de mots.", "quand": "rouge" },
+    { "texte": "Le roc craque. La théière chante sans feu. Reste à l’intérieur, tu veux bien ?", "quand": "rouge" },
+    { "texte": "Tu t’assieds et tu dis « comme d’habitude ». Visites avant toi, cette année : zéro. J’ai vérifié.", "sait": ["F-BOUCLE"] },
+    { "texte": "Tu as tourné toutes les pages. Les autres rient à la troisième. Reste, je refais du thé.", "sait": ["K-pe4"] },
+    { "texte": "Tu lèves les yeux au bon endroit. À la bonne heure. Il m’a fallu quatorze cahiers. Et toi ?", "sait": ["F-GRAINE-PERIASTRE"] },
+    { "texte": "Tu marches au pas de la lumière, maintenant. C’est bien. Mon premier jour, j’ai couru. Mes premiers jours.", "sait": ["F-PELOTE-JOUR"] },
+    { "texte": "Cendre. Tu as dit « la pauvre » avant même de regarder dans la lunette. Pourtant, elle ne fait que fumer.", "sait": ["F-CENDRE-AVALEE"] },
+    { "texte": "Une messagère, ma comète ? J’avais écrit : glace, probablement. Prête-moi la gomme.", "sait": ["K-er3"] },
+    { "texte": "J’écris tout ce que je vois, et personne ne lit. Toi, on dirait qu’on lit par-dessus ton épaule. C’est lourd ?", "sait": ["V-TEMOIN"] },
+    { "texte": "Une autre conversation. Le même jour. Il va me falloir une colonne de plus.", "fois": 2 },
+    { "texte": "Ma voix s’enroue. Manque d’usage. Continue, toi. J’écoute très bien.", "fois": 4 },
+    { "texte": "J’ai une deuxième tasse. Je l’avais cachée. Je ne voulais pas avoir l’air d’attendre.", "fois": 6 },
+    { "texte": "Garance chante, au fond de la mine. Faux. Je laisse ma porte ouverte." },
+    { "texte": "Plus bas. Ici, un mot fait le tour de la lune et te revient dans le dos." }
+  ]
+}

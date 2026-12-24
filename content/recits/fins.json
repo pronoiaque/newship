@@ -1,0 +1,112 @@
+{
+  "fins": [
+    {
+      "id": "semer",
+      "titre": "Les pages blanches",
+      "temps": [
+        {
+          "objet": "Le peigne du Métier",
+          "indication": "Le joueur est sur la passerelle, face au cadre de quarante mètres. Le peigne du Métier descend en trois secondes, s’arrête à hauteur de poitrine et pince le carnet ouvert. Un fil vert sort de la page et rejoint l’étoffe. Lumière violette constante. Son : un claquement sourd à chaque rang, au tempo de l’accord de souffle.",
+          "texte": "Je pose mon carnet sur le Métier. Le peigne descend, prend la première page par le coin et la tire en fil. Il faut lire à voix haute, alors je lis. La rampe, Jonc, le nœud à linge. À chaque phrase, l’étoffe avance d’un doigt. Je reviens en arrière pour vérifier un mot. La page est blanche."
+        },
+        {
+          "objet": "Le Nœud des noms",
+          "indication": "Au centre du cadre, les fils des Vanniers s’allument un à un en vert lanterne, un toutes les deux secondes, et passent dans l’étoffe. Celui de Liane tremble : trois notes fredonnées, une coupure nette, silence d’une seconde. À mesure que les noms entrent, le vert du trajet du joueur pâlit vers l’ivoire.",
+          "texte": "Les noms entrent dans l’étoffe. Clisse, Rotin, Raphia, Jute. Le fil de Liane tremble sur son petit air et s’arrête au même endroit que tous les matins. Je veux noter la couleur de sa porte avant qu’elle parte aussi. Je l’avais sous les yeux au réveil. J’écris « verte ». Je n’en jurerais pas."
+        },
+        {
+          "objet": "Les brins du cocon",
+          "indication": "Sur la paroi, les lueurs lentes des brins accélèrent, puis quelques brins s’écartent et dessinent des silhouettes hautes, sans visage, couronnées de filaments. Elles se redressent à demi, en huit secondes, sans quitter la paroi. Trois voix proches, de trois côtés. Le Métier se tait pendant la question de Trame.",
+          "texte": "Dans le cocon, des brins se redressent et prennent des épaules. Lisse me demande combien nous sommes, au village. Je réponds : une cinquantaine. Ourdisse passe la main sur l’étoffe et trouve que les noms tiennent bien. « Et eux, demande Trame, tu leur en as parlé ? » Non. J’ai eu tous ces matins pour le faire, et je disais bonjour en courant."
+        },
+        {
+          "objet": "Le fil d’Osier sur le Métier",
+          "indication": "Vingt-deuxième minute. Le cocon est fermé, seul le Métier éclaire. Le fil de la Veilleuse blanchit, puis le blanc gagne ses voisins jusqu’au fil d’Osier, qui casse net au bout de six secondes. Aucun bruit d’explosion. Les deux bouts flottent. Dix secondes de silence, sans fondu au blanc : le joueur attend le réveil avec le carnet.",
+          "texte": "Vingt-deuxième minute. Clisse est à son télescope. Jonc est monté sur la rampe pour voir si je rentre. Sur le Métier, leur fil blanchit d’un bout à l’autre, puis il casse, et cela ne fait aucun bruit. C’est ici que je me réveille, normalement. Je ferme les yeux. J’attends le hamac, la corde qui grince, l’odeur de soupe. J’attends longtemps."
+        },
+        {
+          "objet": "Le brin d’osier dans le carnet",
+          "indication": "Les anneaux se desserrent. Des rais bleu pâle remplacent les rouges et balaient la paroi en douze secondes. Les silhouettes se lèvent, gauches, et l’une ramasse le carnet pour le rendre au joueur. Pages vides, un brin d’osier dans la pliure. L’une d’elles tâte son flanc et s’arrête, la main ouverte. Son : des pas mal assurés, aucune musique.",
+          "texte": "La lumière revient par les fentes, et elle est bleue. Autour de moi, de grands corps essaient leurs genoux. L’un d’eux bute sur mon carnet et me le rend. Rien dedans, sauf un brin d’osier coincé dans la pliure. Il est fendu. Je demande s’il reste de la résine. Ourdisse fouille une poche de tablier, par vieille habitude. Il n’y a plus de tablier, ni de poche."
+        },
+        {
+          "objet": "Un panier",
+          "indication": "Fondu au noir de deux secondes, puis plan serré et fixe : de longs doigts de fil sur un panier d’osier presque fini, lumière bleue de fin de jour, eau et vent au son. Les doigts font le nœud d’envol sur l’anse. L’air de Liane, fredonné, se coupe à l’endroit connu. La caméra monte vers les premières étoiles. Vingt secondes en tout.",
+          "texte": "Des millénaires plus tard, au bord d’une rivière, un enfant à la couronne emmêlée termine son panier. Pour l’anse, ses doigts font une boucle, une deuxième par-dessus, un tour mort. Personne ne lui a montré. Le soir, on lui apprend les étoiles : Clisse, Rotin, Liane, Jonc. De vieux noms de plantes, à ce qu’on croit. Il fredonne en rentrant, et s’arrête toujours au même endroit."
+        }
+      ]
+    },
+    {
+      "id": "denouer",
+      "titre": "Le bout court",
+      "temps": [
+        {
+          "objet": "Le nœud du Métier",
+          "indication": "Au bas du cadre, les trente fils se rejoignent dans un nœud gros comme une tête. Premier geste : le nœud se serre et le Métier grince. Second geste : la lanterne éclaire par-dessous un bout court, usé. Le joueur tire, le nœud glisse et s’ouvre d’un seul mouvement en deux secondes. Le claquement des rangs s’arrête.",
+          "texte": "Tous les fils du Métier passent par un seul nœud, gros comme ma tête. Je tire, il serre. Jonc dirait que je m’y prends comme pour du linge. Alors je m’accroupis et je cherche le bout court. Il est dessous, usé, presque lisse. Je le pince entre deux doigts. Je repense à l’étiquette de la rampe : si tu dois forcer, recommence. Je n’ai pas besoin de forcer."
+        },
+        {
+          "objet": "Les fils des Tisserands",
+          "indication": "Les fils du cadre se détendent un par un, un toutes les trois secondes, et pendent vers la paroi. À chacun, une note des trois accords manque au Métier. Dans le cocon, les lueurs des brins ralentissent puis s’éteignent dans le même ordre. Les voix passent très près de l’oreille, sans écho.",
+          "texte": "Les fils mollissent l’un après l’autre, et dans chacun on parle encore. Lisse compte les siens à voix basse, se trompe, reprend. Ourdisse me dit que l’ouvrage était bon et qu’il ne manquait presque rien. Je le sais. J’attendais que Trame me donne raison. Trame me demande si ça fait mal, après. Je dis que je l’ignore. Le fil refroidit dans ma main."
+        },
+        {
+          "objet": "Le fil d’Osier et le cornet d’écoute",
+          "indication": "Un seul fil reste tendu, celui d’Osier. Le joueur y pose le cornet. Sons lointains de Claie : volets, bols, pas sur un pont de corde. L’air de Liane, la coupure connue, deux secondes de vide, puis quatre notes neuves, hésitantes. Cette mélodie ne doit s’entendre nulle part ailleurs dans le jeu. Le fil retombe sur la dernière.",
+          "texte": "Il reste le fil d’Osier. J’y pose mon cornet. Des volets qu’on tire, des bols, un pas sur le pont de corde. Et Liane, qui fredonne. L’air s’arrête où il s’arrête tous les matins. J’allais retirer le cornet. Quatre notes de plus, un peu fausses. Puis les mêmes, mieux. Liane vient de trouver la suite. J’essaie de la retenir, et le fil retombe sur mes genoux."
+        },
+        {
+          "objet": "Le Seuil",
+          "indication": "Le fil vert du trajet tient encore. Le joueur le scie avec le Peigne : une dent de cuivre saute, le fil lâche. Vingt et unième minute et demie : les anneaux tressaillent une fois, puis s’affaissent au lieu de se fermer. L’iris reste ouvert, de travers. La lueur violette baisse jusqu’au noir en dix secondes, la lumière rouge entre seule.",
+          "texte": "Mon propre fil, le vert, tient toujours. Je le scie avec le Peigne. Une dent de cuivre saute, et lui aussi. Je marche vers la sortie en comptant. À vingt et une minutes et demie, la Graine se referme : je l’ai écrit partout, souligné. Elle frémit. Elle essaie. Les anneaux retombent de travers, comme un filet qu’on a oublié de rentrer. Je les enjambe."
+        },
+        {
+          "objet": "La rustine de la Nasse",
+          "indication": "Dehors, contre la coque de la Nasse. En montant, le joueur accroche la vieille rustine, qui se décolle d’un coin. Plan serré sur ses trois doigts, un pot de résine presque vide, la toile lissée à plat, le pouce maintenu cinq secondes. Le réacteur tousse, démarre, sans aucun grésillement. Lumière rouge et rasante.",
+          "texte": "En montant à bord, j’accroche la vieille rustine, celle que Jonc refuse de changer. Elle bâille. Les autres matins, je laissais faire, tout était recollé au réveil. Je gratte le fond du pot de résine, je la remets à plat et je garde le pouce dessus le temps qu’elle prenne. C’est du travail propre. J’aurais aimé le lui montrer. Le réacteur part sans grésiller."
+        },
+        {
+          "objet": "La lanterne de la Nasse",
+          "indication": "Dernière minute, en temps réel, moteur coupé. La Nasse dérive, Osier est un point vert dans le hublot, la Veilleuse emplit l’autre côté. Le joueur peut allumer et éteindre la lanterne verte. Après le troisième signal, une lueur verte d’un quart de seconde près d’Osier, une seule fois. Ni musique, ni réveil : coupure au noir à vingt-deux minutes.",
+          "texte": "La Nasse dérive, moteur coupé. Osier est là-bas, un pois vert dans le hublot. Je mange le pain que je n’avais jamais le temps de finir. J’allume la lanterne trois fois pour Clisse, qui doit être à son télescope. Un point vert me répond, ou alors la vitre est sale. Personne ne lira cette page. Je m’applique quand même sur les lettres. Je rallume, au cas où."
+        }
+      ]
+    },
+    {
+      "id": "transmettre",
+      "titre": "Deux coudées de fil",
+      "temps": [
+        {
+          "objet": "Le Fil d’au-delà",
+          "indication": "Derrière le Métier, un fil unique traverse la coque. Le joueur y passe le Peigne : un glissement lisse de quatre secondes, sans un accroc. Puis ses doigts nouent, et chaque nœud part vers la coque avec une petite lueur cyan. Le Métier ralentit et baisse d’un ton pour laisser entendre le frottement du fil.",
+          "texte": "Derrière le Métier, un seul fil traverse la coque et s’en va. J’y passe le Peigne, il n’accroche rien. Pas un nœud, jamais. J’ouvre mon carnet au début. La première page est un mauvais dessin de l’atelier de Jonc, avec une tache de soupe. J’ai envie de la recopier au propre. Je la noue comme elle est, et je note que c’était de la soupe."
+        },
+        {
+          "objet": "Les brins du cocon",
+          "indication": "À chaque nœud envoyé, un brin du cocon s’éteint, du Seuil vers le Métier. Le joueur s’arrête : les extinctions s’arrêtent aussi, trois secondes. Quand il reprend, la lueur suivante glisse d’elle-même vers le Fil d’au-delà. Les trois voix viennent du fil, de plus en plus basses. La moitié de la paroi finit dans le noir.",
+          "texte": "À chaque nœud qui part, un brin du cocon s’éteint. J’arrête tout. « Continue, dit Ourdisse, il faut bien que ça pousse derrière. » Ce sont eux qui poussent. L’étoile qu’ils attendaient ne s’allumera pas, ils y dépensent ce qu’il leur restait. Lisse me souffle l’ordre des pages. Trame n’a qu’une correction : « Commence par demander si on veut bien. »"
+        },
+        {
+          "objet": "Le Peigne",
+          "indication": "Plan sur les mains du joueur, le Peigne posé en travers des genoux comme une règle. Il fait glisser le premier nœud de la question en tête du fil, hésite, le resserre. Lumière cyan venue du fil, par en dessous. Son : le fil qu’on tend, et l’accord de cristal joué une seule fois par le Métier, sans reprise.",
+          "texte": "Je noue la question tout en tête. Puis je vois le défaut : pour la lire, il faudra déjà tenir la navette. Moi aussi, j’ai touché d’abord. J’ajoute donc ce qui m’a manqué, les heures, les accords, les trois fins, les calculs de Vime. Et de se méfier de la rampe, qui glisse le matin. Ils n’ont sûrement pas de rampe, là-bas. Je laisse la phrase."
+        },
+        {
+          "objet": "Le Nœud des noms",
+          "indication": "Les fils des Vanniers s’allument en vert lanterne au centre du cadre. Le joueur en touche un, noue une phrase sur le Fil d’au-delà, passe au suivant : six fils, cinq secondes chacun. Pour celui de Liane, on entend l’air du puits jusqu’à sa coupure. Un fil resté sombre clignote une fois ; le joueur défait son dernier nœud et recommence.",
+          "texte": "Restent les gens. J’ai de quoi mettre une phrase chacun. Clisse a épousseté soixante ans des fils qu’elle ne savait pas lire. Rotin met toujours un bol de trop. Jute cherche quelqu’un à battre. Pour Liane, je noue l’air du puits, jusqu’où il va. Je mesure : deux coudées de fil pour tout Claie. J’ai oublié Alfa. Je défais, je resserre les autres, je lui fais une place."
+        },
+        {
+          "objet": "Le carnet",
+          "indication": "Le dernier nœud passe la coque et sa lueur s’éloigne huit secondes par la fente, vers les Confins. Le fil reste tendu et vibre. Le joueur écrit dans la marge, à la lanterne. À vingt-deux minutes, du blanc entre par toutes les fentes en quatre secondes. La vibration du fil continue deux secondes après la coupure de l’image.",
+          "texte": "Le dernier nœud a passé la coque. J’ai encore les doigts en l’air. Cette ligne-ci ne partira pas, je l’écris dans la marge, pour finir la page. À Claie, ils ne sauront pas qu’on a parlé d’eux. Jonc est sur la rampe, il guette le bruit de la Nasse. La lumière entre par les fentes, toute blanche. Je garde une main sur le fil. Il tire toujours."
+        },
+        {
+          "objet": "Une navette d’ivoire",
+          "indication": "Noir de trois secondes, eau qui goutte. Plan serré dans une vasque de pierre sombre, éclairée par une mousse très faible : une main palmée, à six doigts, trouve la navette d’ivoire à tâtons et ne la lâche plus. Une griffe suit le fil enroulé, un petit choc à chaque nœud. Une voix appelle au loin. La main se referme. Vingt secondes, sans musique.",
+          "texte": "Ailleurs, sous un ciel sans soleil, on vit près des sources et on se reconnaît au toucher. Au fond d’une vasque à sec, un enfant aux mains palmées ramasse une chose pointue des deux bouts. La pierre est glacée. La chose est tiède. Un fil est enroulé dessus, plein de petites bosses. Il y passe la griffe. « Est-ce que tu veux bien ? » On l’appelle pour manger. Il la met dans sa poche."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "arc": "finale",
+  "lieux": [
+    {
+      "id": "gr1",
+      "voix": "carnet",
+      "description": "Les fils du cocon craquent de chaleur et s’écartent à peine, de la largeur d’une main. Derrière, une lueur violette bat lentement. J’ai mon cornet contre la poitrine et mon carnet ouvert à la page des accords.",
+      "titre": "Ma page du Seuil",
+      "fragment": "Je joue la note de cristal, et un premier cercle de fils se relâche. Je joue le souffle de Soufflet, un deuxième cède. Puis la mélodie de l’Archive, de la fin vers le début. Silence. J’ai dû me tromper. Alors les trois accords me reviennent ensemble, justes, joués de l’intérieur. Le passage s’ouvre, exactement à ma taille. La Graine attendait un témoin, et elle me fait entrer.",
+      "porte": [
+        "V-CHANT"
+      ],
+      "variantes": [
+        {
+          "description": "Un iris de fils ivoire, serrés comme les brins d’un fond de panier. L’étoile me chauffe le dos, la Graine me souffle du froid au visage. Quelque part là-dedans, on fredonne la moitié d’un air que je connais.",
+          "fragment": "Cristal, souffle, rebours. J’ai noté l’ordre sur ma manche, de peur de l’oublier. Au premier accord, les fils frémissent. Au deuxième, ils se penchent. Au troisième, ils reprennent le Chant tout entier, sans une fausse note, et s’écartent. Un brin me touche la main, celle qui a pris la Navette d’ivoire. Il s’y attarde. On vérifie que je suis bien le témoin, puis on me laisse passer."
+        },
+        {
+          "description": "De près, le cocon bruisse comme une forêt. Chaque anneau de fil tourne un peu, hésite, revient. Je relis mes trois lignes d’accords. J’ai la bouche sèche, ce qui n’aide pas pour jouer du cornet.",
+          "fragment": "À recopier au propre. La note tenue : les fils répondent. La respiration de Soufflet, bien en mesure : ils répondent plus fort. L’air de l’Archive, retourné : le cocon entier se met au ton de mon cornet. Le Chant est juste. Les anneaux s’ouvrent l’un après l’autre, et deux mots courent le long du plus proche, tout frais noués : « Entre, témoin. »"
+        }
+      ]
+    },
+    {
+      "id": "gr2",
+      "voix": "tisserand",
+      "description": "Un métier rond, plus haut qu’un saule. Il tisse tout seul, et je reconnais l’étoffe : Osier, la Navette, l’anneau d’Ourlet. Un fil vert zigzague de l’un à l’autre. C’est mon chemin. Au centre, un nœud attend.",
+      "titre": "Le nœud du Métier",
+      "fragment": "Lisse, pour le témoin. Semer : tu noues ton journal ici. La Graine germe, une étoile neuve s’allume, et nous y renaissons. Les tiens meurent, leurs noms restent dans sa lumière. Dénouer : tu tranches le fil. La Graine se fane, le matin ne revient plus. Les tiens meurent aussi, libres, au soir d’une journée qu’ils n’auront vécue qu’une fois. J’ai relu trois fois, pour ne pencher d’aucun côté.",
+      "porte": [
+        "V-CHOIX"
+      ],
+      "variantes": [
+        {
+          "description": "Le peigne du Métier va et vient sans personne. À chaque passage, un peu de ma journée entre dans la toile. Je vois le village, gros comme un ongle, et un fil vert qui en part. Il finit ici, sur un nœud.",
+          "fragment": "Deux gestes, témoin. Si tu donnes ton journal au Métier, tu sèmes : de l’étoile morte en naît une autre, avec nous dedans, et l’histoire de ton peuple tissée dans son ciel. Ton peuple, lui, n’y sera plus. Si tu prends les ciseaux, tu dénoues : plus de Graine, plus de matin recommencé. La Veilleuse meurt une seule fois, sur des gens libres. Nous en avons débattu des siècles. Prends ton temps."
+        },
+        {
+          "description": "Ça sent la laine chauffée. Toute ma journée est tendue là, sur un cadre, et mon fil vert la parcourt en biais. Au bout pendent un nœud lâche et une paire de ciseaux. Ils sont à égale distance de ma main.",
+          "fragment": "À gauche, Ourdisse a noué : « Sème. Offre ce que tu as appris, et de cette mort sortira une étoile, où nous vivrons, où l’on se souviendra des tiens. » À droite, Trame : « Dénoue. Coupe, et plus personne ne rejouera leur journée. Elle sera la dernière, et à eux. » Entre les deux, Lisse : « Aucun des deux gestes ne sauve ton monde. Nous te devions cette phrase. »"
+        }
+      ]
+    },
+    {
+      "id": "gr3",
+      "voix": "tisserand",
+      "description": "Une alcôve ronde, tapissée de petites silhouettes. Certaines ont des ailes, une autre a trop de bras. Toutes ont la taille d’un enfant, et toutes tiennent un carnet, ou ce qui sert de carnet chez elles.",
+      "titre": "Le mur des silhouettes",
+      "fragment": "Témoins connus, Graine après Graine. Celle de l’étoile blanche, six doigts à chaque main : a choisi. Celle du monde d’eau, qui chantait faux : a choisi, après une longue bouderie. Celle aux plumes, venue avec son petit frère sur le dos : a choisi. Nous ne notons pas quoi. Tu irais comparer. Il reste une place sur le mur, un peu basse, à ta hauteur.",
+      "porte": [
+        "K-gr3"
+      ],
+      "variantes": [
+        {
+          "description": "Des enfants dessinés d’un seul fil, côte à côte. Pas un ne me ressemble. Je cherche des écailles, je trouve des écailles. Sous chaque paire de pieds, ou de nageoires, court une ligne nouée.",
+          "fragment": "Aucun de ces enfants n’a vu la Veilleuse. Chacun a eu sa Graine, sous un autre ciel, et son matin qui recommençait. Le plus rapide a choisi au bout de quatre journées. Le plus lent en a voulu neuf cents, il aimait bien son matin. Leurs fils sont arrivés jusqu’à nous, l’un après l’autre, avec un nœud au bout. Tous en ont un. Aucun n’est resté ouvert."
+        }
+      ]
+    },
+    {
+      "id": "gr4",
+      "voix": "tisserand",
+      "description": "Derrière le Métier, un fil perce la coque et s’en va vers le noir du dehors. Une étagère basse a été calée contre lui. Dessus, une paire de ciseaux émoussés et un bout de fil, enroulé dans un chiffon.",
+      "titre": "L’étagère du brin coupé",
+      "fragment": "Trame. Voici le troisième brin du Métier. C’est moi qui l’ai coupé, et je n’ai jamais pu le jeter. Renoue-le au fil qui sort, confie-lui ton journal, et tout ce que tu sais partira vers l’autre Graine. Ton étoile mourra quand même. Rien ne se rallumera ici. Là-bas, un témoin lira. Avais-je le droit de te cacher ce geste ? Et celui de te le montrer ?",
+      "porte": [
+        "V-TRANSMETTRE"
+      ],
+      "variantes": [
+        {
+          "description": "Un courant d’air froid suit le fil et me passe entre les doigts. Au bout, très loin, il y a les Confins. Sur l’étagère, un brin coupé net a gardé son étiquette, avec un mot barré, puis récrit au-dessus.",
+          "fragment": "Transmettre. On me dit que le mot se lit encore, alors je le récris. En plus de semer, en plus de dénouer, il y avait ceci : attacher ton journal au fil d’au-delà. Il ira jusqu’à la Graine qui attend chez les autres. Tu n’y gagnes ni étoile ni lendemain. Eux y gagnent tes erreurs, tes cartes et tes accords. Les ciseaux sont à moi. Le brin est à toi. Trame."
+        }
+      ]
+    },
+    {
+      "id": "gr5",
+      "voix": "tisserand",
+      "description": "Je marche sur la face intérieure du cocon. Les brins sont gros comme mes jambes. Dans chacun, une lueur passe, s’arrête, repart. Je cale mon pas sur elle sans m’en rendre compte. Une ligne est cousue au bord.",
+      "titre": "La couture du cocon",
+      "fragment": "Va doucement, nous avons le sommeil léger. Le brin sous ta main gauche ronflait déjà du temps où il avait un nez. Les trois suivants sont une mère et ses filles, qui ont voulu la même torsade. Tu cherches peut-être des lits, ou des tombes. Il n’y a que nous, côte à côte, enroulés autour de la Graine pour qu’elle n’ait pas froid.",
+      "porte": [
+        "K-gr5"
+      ],
+      "variantes": [
+        {
+          "description": "De l’intérieur, le cocon ressemble à une grande corbeille retournée. Il y fait bon. Je pose l’oreille contre un brin et j’entends quelque chose de lent, qui monte et qui redescend. Des mots sont cousus tout près.",
+          "fragment": "Qui a filé ce cocon ? Personne. Nous nous sommes allongés en rond, une nuit, et nous avons laissé nos mains devenir longues. Le plus bavard s’est tu en dernier. Depuis, nous dormons, et ce que tu prends pour une lumière dans le fil est l’un de nous qui se retourne. Si tu t’appuies, appuie-toi franchement. Les chatouilles réveillent."
+        }
+      ]
+    },
+    {
+      "id": "gr6",
+      "voix": "carnet",
+      "description": "Un gros nœud pend au milieu des fils, hérissé de brins minces, verts comme nos lanternes. Il y en a autant que d’habitants à Claie. Je le sais, je viens de les compter. Au bout de chacun, trois ou quatre petits nœuds.",
+      "titre": "Les noms sur le nœud",
+      "fragment": "Le Peigne accroche : Doyenne Clisse. Puis Jonc, et la toux du réacteur. Liane, et le puits. Je n’ai jamais dit ces noms ici. Je les ai seulement écrits, chaque jour, dans mon carnet. J’ouvre à la bonne page. J’avais écrit Rafia au lieu de Raphia, par distraction. Le nœud a fait la même faute.",
+      "porte": [
+        "K-gr6"
+      ],
+      "variantes": [
+        {
+          "description": "Des brins verts retombent en rideau autour d’un nœud. L’un d’eux me frôle la joue et je pense à la soupe de la place. Ce fil-là sent l’osier mouillé. Rien d’autre, ici, ne sent quelque chose.",
+          "fragment": "Tout Claie est là, brin par brin. Rotin, Sisal, Alfa, Chanvre. Au bout de la rangée, un nœud dit : « la dame aux bottes trouées ». C’est ainsi que je l’appelle dans mon journal, faute d’avoir demandé son nom. La Graine n’en sait pas plus que moi. Tout ce qu’elle connaît du village, elle l’a lu par-dessus mon épaule. Demain, je demanderai."
+        }
+      ]
+    }
+  ]
+}

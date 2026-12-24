@@ -1,0 +1,24 @@
+{
+  "id": "chanvre",
+  "repliques": [
+    { "texte": "J’ai noté l’heure exacte du lever. Ensuite, j’ai noté la perte de mon crayon. Je me demande avec quoi.", "quand": "matin" },
+    { "texte": "Dix-huit étoiles encore visibles. Rectification : dix-sept. La dernière était une miette.", "quand": "matin" },
+    { "texte": "J’ai mesuré la hauteur de la Veilleuse en marchant. J’ai aussi mesuré la profondeur de la fontaine.", "quand": "apres-midi" },
+    { "texte": "Je recopie mes chiffres au propre. Voici un sept. Ou un oiseau. Je ne me souviens pas d’un oiseau.", "quand": "apres-midi" },
+    { "texte": "Elle a pris un doigt de large, à bout de bras. Et ma main tremble : disons un doigt et demi.", "quand": "rouge" },
+    { "texte": "Les oiseaux se couchent, et ce n’est pas l’heure. L’une des deux mesures est fausse. J’espère que c’est la mienne.", "quand": "rouge" },
+    { "texte": "Ne la regarde pas à l’œil nu. Prends mon verre fumé. Si, prends. J’en ai assez vu.", "quand": "rouge" },
+    { "texte": "Tu as prédit la chute de mon crayon. Une fois, c’est un hasard. Recommençons, j’ai d’autres crayons.", "sait": ["F-BOUCLE"] },
+    { "texte": "Le phénomène est au-dessus de nous, et c’est moi que tu regardes. C’est une erreur de méthode.", "quand": "rouge", "sait": ["F-BOUCLE"] },
+    { "texte": "Mille ans, dis-tu ? Mes calculs donnent la même chose, à condition de ne pas ouvrir la fenêtre.", "sait": ["F-ETOILE-AGE"] },
+    { "texte": "Tu as dit « ça boit », en voyant ma tache. J’avais écrit « ça s’étend ». Je préférais mon verbe.", "sait": ["K-ve3"] },
+    { "texte": "À la minute près, et sans lunette ? Moi, je me trompe d’un jour sur mon propre anniversaire.", "sait": ["F-VIME-CARNET"] },
+    { "texte": "Quand j’ai parlé de la voile, tu as levé la main pour te faire de l’ombre. Donc elle existe. Merci.", "sait": ["F-OMBRELLE-OMBRE"] },
+    { "texte": "Elles montent vers quelque chose, mes aurores ? Non, ne dis rien ! Montre juste la direction. Un tout petit geste.", "sait": ["K-fr2"] },
+    { "texte": "Tu étais là tout à l’heure, non ? Ou bien c’était une autre personne, avec le même nez.", "fois": 2 },
+    { "texte": "Tu déranges mes relevés. Le plus vexant, c’est qu’ils sont meilleurs.", "fois": 4 },
+    { "texte": "Je peux te le dire, à toi : cette étoile pâle, là, je lui ai donné le nom de ma mère. Ce n’est pas scientifique.", "fois": 6 },
+    { "texte": "« Environ » est le mot le plus honnête de mes cahiers. Il y figure environ deux mille fois." },
+    { "texte": "Jute parie que je tomberai de la Hune avant l’hiver. Depuis, j’attache ma cheville à la rambarde. La gauche." }
+  ]
+}
