@@ -7,9 +7,9 @@ import { Chantier, type Ouvrage, type Segment, Structures } from './structures';
 const V = SOUFFLET.valve;
 const DEG = Math.PI / 180;
 /** Une lame : du pivot à la pointe, demi-largeur aux deux bouts, demi-épaisseur (m). */
-export const LAME = { de: -1, a: 14.4, large: 4.4, pointe: 0.5, epais: 0.28, ecart: 0.32 } as const;
-/** Les pivots sont un peu en dedans de l'anneau. */
-const PIVOT = V.rayon_m - 1;
+export const LAME = { de: -1, a: 13.2, large: 4.4, pointe: 0.5, epais: 0.28, ecart: 0.32 } as const;
+/** Les pivots sont sous la lèvre de l'anneau : ouvertes, les lames n'en dépassent pas. */
+const PIVOT = V.rayon_m - 2.2;
 const PENTE = (LAME.large - LAME.pointe) / (LAME.a - LAME.de);
 const NORME = 1 / Math.hypot(1, PENTE);
 
@@ -48,6 +48,18 @@ export class Valve {
   /** Angle (rad) dont chaque lame a pivoté : le souffle les écarte. */
   angle(t: number): number {
     return (V.repos_deg + (V.ouverture_deg - V.repos_deg) * this.souffle(t)) * DEG;
+  }
+
+  /** Repère de la lame `i` : son pivot, son axe vers la pointe, et le travers. */
+  lame(i: number, t: number): { pivot: Vec3; long: Vec3; travers: Vec3 } {
+    const f = (i / V.lames) * 2 * Math.PI;
+    const a = f + this.angle(t);
+    const [s, c] = [Math.sin(a), Math.cos(a)];
+    return {
+      pivot: this.pt(f, PIVOT, (i % 2 ? 1 : -1) * LAME.ecart),
+      long: add(scale(this.haut, -c), scale(this.cote, -s)),
+      travers: add(scale(this.haut, -s), scale(this.cote, c)),
+    };
   }
 
   /** Distance signée aux lames. */
@@ -198,7 +210,7 @@ export class OuvragesSoufflet {
     for (let k = 0; k < N; k++)
       c.fil(v.pt((k / N) * 2 * Math.PI, V.rayon_m), v.pt(((k + 1) / N) * 2 * Math.PI, V.rayon_m), 2.2, 'pierre'); // prettier-ignore
     // La part de l'anneau qui sort de terre porte le cycle entier, de gauche à droite.
-    const [de, a] = [128, -128];
+    const [de, a] = [118, -118];
     const angle = (x: number): number => (de + (a - de) * x) * DEG;
     const total = SOUFFLET.temps_s.reduce((x, y) => x + y, 0);
     let debut = 0;

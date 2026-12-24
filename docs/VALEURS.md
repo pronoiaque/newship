@@ -952,6 +952,29 @@ Le Chant, la croûte à deux faces, la cavité. Figures et seuils : `docs/mondes
 | `DIAPASON.gouffre.large_m` | 48 |
 | `DIAPASON.gouffre.profond_m` | 28 |
 
+### [soufflet] — EVO-09
+
+La respiration, les gorges, la Valve du nord. Choix et mesures : `docs/mondes/soufflet.md`.
+
+| Clé | Valeur |
+|---|---|
+| `SOUFFLET.plein_m` | 22 |
+| `SOUFFLET.vide_m` | -108 |
+| `SOUFFLET.pression_s` | 10 |
+| `SOUFFLET.relache_s` | 14 |
+| `SOUFFLET.vue_m` | 15 |
+| `SOUFFLET.plaine` | 0.65 |
+| `SOUFFLET.gorge.fond_m` | -108 |
+| `SOUFFLET.voie.pente` | 0.48 |
+| `SOUFFLET.voie.demi_m` | 2.2 |
+| `SOUFFLET.butte.corniche_m` | 34 |
+| `SOUFFLET.butte.abris_m` | 35 |
+| `SOUFFLET.butte.valve_m` | 34 |
+| `SOUFFLET.butte.refuge_m` | 36 |
+| `SOUFFLET.valve.lames` | 12 |
+| `SOUFFLET.valve.rayon_m` | 16 |
+| `SOUFFLET.valve.ouverture_deg` | 78 |
+
 ## Registre des patchs
 
 | Patch | Date | Changement | Raison |

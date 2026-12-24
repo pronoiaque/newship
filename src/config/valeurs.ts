@@ -553,7 +553,7 @@ export const SOUFFLET = {
   /** Buttes : altitude du sommet (m), au-dessus de toute marée ; pente de leurs flancs. */
   butte: { corniche_m: 34, abris_m: 35, valve_m: 34, refuge_m: 36, pente: 0.5 },
   /** Valve du nord : rayon de l'anneau, hauteur de l'axe, recul derrière le lieu (m). */
-  valve: { lames: 12, rayon_m: 16, axe_m: 10.8, recul_m: 13, ouverture_deg: 62, repos_deg: 2 },
+  valve: { lames: 12, rayon_m: 16, axe_m: 9.2, recul_m: 13, ouverture_deg: 78, repos_deg: 2 },
 } as const;
 
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)

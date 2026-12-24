@@ -33,7 +33,14 @@ const descente = [entree, ...voie.slice(2), so3];
 const montee = [...voie.slice(2).reverse(), entree, so1];
 
 /** Suit des points l'un après l'autre à partir de `t0` ; rend l'heure d'arrivée. */
-function suivre(j: Joueur, points: readonly Vec3[], t0: number, courir = true, max = 100, pres = 1): number {
+function suivre(
+  j: Joueur,
+  points: readonly Vec3[],
+  t0: number,
+  courir = true,
+  max = 100,
+  pres = 1,
+): number {
   let t = t0;
   for (const but of points)
     for (;;) {

@@ -90,6 +90,8 @@ import { DecorAstres } from '../rendu/decor';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
 import { VueCorps } from '../rendu/vueCorps';
 import { Brume } from '../rendu/brume';
+import { noyer } from '../rendu/soufflet';
+import type { Climat } from '../rendu/diegese/visiere';
 import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
 
 type Mode = 'vaisseau' | 'combinaison';
@@ -179,7 +181,7 @@ export class Jeu {
   private cornet = false;
   private readonly sonMondes = new SonMondes();
   /** Froid et chaleur ressentis dans la combinaison, de 0 à 1 (Lisière, Frimas). */
-  private climat = { froid: 0, chaud: 0 };
+  private climat = { froid: 0, chaud: 0, pression: 0 };
   private lampe = false;
   private cible: string | null = null;
   private trajectoire: Vec3[] = [];
@@ -959,6 +961,7 @@ export class Jeu {
           asphyxie: 'Plus d’oxygène.',
           givre: 'Pris par le givre.',
           cristal: 'Pris dans le cristal.',
+          pression: 'Écrasé sous la brume.',
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }
@@ -1251,6 +1254,8 @@ export class Jeu {
     };
     const jour = this.ciel.mettreAJour(etatCiel);
     this.brume.mettreAJour(corpsCourant, rayonCourant, etatCiel, qRot(q, v3(0, 0, 1)), jour);
+    const souffles = m.formes.get(corpsCourant)?.respirant;
+    if (souffles) noyer(this.scene, souffles.respiration.profondeur(qRot(qConj(m.rails.rotation(corpsCourant, t)), sub(oeil, pCorps)), t), jour); // prettier-ignore
     this.habitants?.eclairer(jour);
     this.interfaceFrame(oeil, q);
   }
@@ -1520,7 +1525,7 @@ export class Jeu {
   }
 
   /** Le froid gagne et s'en va lentement : une demi-minute pour givrer la visière. */
-  private ressentir(dt: number, t: number): { froid: number; chaud: number } {
+  private ressentir(dt: number, t: number): Climat {
     const j = this.joueur;
     const f = this.monde.formes.get(j.etat.corps);
     const dehors = this.mode === 'combinaison' && !j.abri && this.sousTerre() < 0.5;
@@ -1530,6 +1535,7 @@ export class Jeu {
     this.climat = {
       froid: Math.max(j.givre, vers(this.climat.froid, phase === 'nuit' ? 1 : 0)),
       chaud: vers(this.climat.chaud, phase === 'jour' ? 1 : 0),
+      pression: j.pression,
     };
     return this.climat;
   }

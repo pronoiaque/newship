@@ -71,11 +71,18 @@ export class GorgesSoufflet extends Creusements {
   // `Creusements` lit ces deux méthodes pendant sa construction, avant que les gorges soient là :
   // son relief de base les contient déjà.
   override hauteur(d: Vec3, h: number): number {
-    return super.hauteur(d, (this.gorges ?? []).reduce((k, g) => g.hauteur(d, k), h));
+    return super.hauteur(
+      d,
+      (this.gorges ?? []).reduce((k, g) => g.hauteur(d, k), h),
+    );
   }
 
   override sdf(s: number, y: number, d: Vec3): number {
-    return super.sdf(this.gorges.reduce((k, g) => g.sdf(k, y, d), s), y, d);
+    return super.sdf(
+      this.gorges.reduce((k, g) => g.sdf(k, y, d), s),
+      y,
+      d,
+    );
   }
 
   /** La nappe déborde de l'horizon du sol nu. */
@@ -88,11 +95,7 @@ export class GorgesSoufflet extends Creusements {
     return super.sansVegetation(p) || this.gorges.some((g) => g.auBord(d, this.terrain(d)) < 2);
   }
 
-  override teinte(
-    p: Vec3,
-    pente: number,
-    c: [number, number, number],
-  ): [number, number, number] {
+  override teinte(p: Vec3, pente: number, c: [number, number, number]): [number, number, number] {
     const r = length(p);
     const d = scale(p, 1 / r);
     const y = r - this.R;

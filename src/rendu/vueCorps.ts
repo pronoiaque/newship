@@ -29,6 +29,7 @@ import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
 import { VueLueursChant } from './lueursChant';
+import { VueSoufflet } from './soufflet';
 import { VueJets, dessinerOuvrages } from './structures';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
@@ -74,6 +75,8 @@ export class VueCorps {
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
   private readonly coeur: VueCoeur | null = null;
+  /** Nappe de brume et Valve de Soufflet (EVO-09). */
+  private readonly poumon: VueSoufflet | null = null;
   /** Tuiles cachées : la caméra est de l'autre côté de la croûte. */
   private masquee = false;
   /** Nombre de tuiles affichées (debug). */
@@ -107,6 +110,7 @@ export class VueCorps {
       this.dedans.racine.parent = this.racine;
       this.coeur = new VueCoeur(scene, forme.croute, this.racine);
     }
+    if (forme.respirant) this.poumon = new VueSoufflet(scene, forme.respirant, this.racine);
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(
@@ -279,6 +283,7 @@ export class VueCorps {
       if (on) tu.vu = this.horloge;
     }
     this.affichees = actives.size;
+    this.poumon?.mettreAJour(t, camLocal, dist < 5 * f.rayon);
     // Libération des tuiles inutilisées depuis longtemps (les racines restent).
     if (this.horloge % 120 === 0) {
       for (const [k, tu] of this.tuiles) {
@@ -356,6 +361,7 @@ export class VueCorps {
     mesh.material = this.materiau;
     mesh.parent = this.racine;
     mesh.setEnabled(false);
+    this.poumon?.napper(mesh, solLocal);
     this.tuiles.set(c, { mesh, vu: this.horloge });
   }
 

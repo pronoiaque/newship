@@ -91,8 +91,7 @@ export class Gorge {
       const [px, pz] = [x - a[0], z - a[1]];
       const u = Math.min(1, Math.max(0, (px * dx + pz * dz) / (l * l)));
       const d2 = (px - dx * u) ** 2 + (pz - dz * u) ** 2;
-      if (d2 < mieux.d2)
-        mieux = { d2, croix: (px * dz - pz * dx) / l, s: this.cumul[i]! + l * u };
+      if (d2 < mieux.d2) mieux = { d2, croix: (px * dz - pz * dx) / l, s: this.cumul[i]! + l * u };
     }
     const q = Math.sqrt(mieux.d2);
     const sinus = Math.min(1, Math.max(-1, mieux.croix / Math.max(q, 1e-6)));
@@ -161,7 +160,11 @@ export class Gorge {
       if (y >= h) {
         // Au jour : encore douze mètres à fleur de terrain, et un peu dessous au bout : aucune marche.
         out.push([x, h, z]);
-        for (const [e, sous] of [[4, 0], [8, 0.4], [12, 1.2]] as const) {
+        for (const [e, sous] of [
+          [4, 0],
+          [8, 0.4],
+          [12, 1.2],
+        ] as const) {
           const [a, b] = this.point(s + sens * e, q);
           out.push([a, sol(this.repere.dir(a, b)) - sous, b]);
         }

@@ -9,11 +9,20 @@ import { GROUPE_MAINS } from './support';
 /**
  * Buée de la visière quand l'air manque : un voile qui gagne depuis les bords, au rythme du
  * souffle. Pas un texte ni une jauge : ce que voit quelqu'un qui étouffe. Le froid y pose du givre
- * et la chaleur un roussi, toujours par les bords et sans jamais cacher le centre.
+ * et la chaleur un roussi, la brume de Soufflet y colle, toujours par les bords et sans jamais cacher le centre.
  */
 const BUEE = Color3.FromHexString('#c9d6d8');
 const GIVRE = Color3.FromHexString('#e6f2ff');
 const ROUSSI = Color3.FromHexString('#8a4a22');
+const BRUME = Color3.FromHexString('#7d8c66');
+
+/** Ce que le dehors fait à la visière, de 0 à 1. */
+export interface Climat {
+  froid: number;
+  chaud: number;
+  pression: number;
+}
+
 export class Visiere {
   private readonly voile: Mesh;
   private readonly mat: StandardMaterial;
@@ -58,12 +67,16 @@ export class Visiere {
   }
 
   /** `manque` ∈ [0, 1] : 0 à l'aise, 1 à bout de souffle. */
-  mettreAJour(dt: number, manque: number, climat = { froid: 0, chaud: 0 }): void {
-    const bord = Math.max(0.42 * climat.froid, 0.36 * climat.chaud);
+  mettreAJour(
+    dt: number,
+    manque: number,
+    climat: Climat = { froid: 0, chaud: 0, pression: 0 },
+  ): void {
+    const bord = Math.max(0.42 * climat.froid, 0.36 * climat.chaud, 0.6 * climat.pression);
     const voulu = Math.max(manque, bord);
     this.force += (voulu - this.force) * Math.min(1, dt * 2);
     this.mat.emissiveColor.copyFrom(
-      manque >= bord ? BUEE : climat.froid >= climat.chaud ? GIVRE : ROUSSI,
+      manque >= bord ? BUEE : climat.pression > 0 ? BRUME : climat.froid >= climat.chaud ? GIVRE : ROUSSI, // prettier-ignore
     );
     const actif = this.force > 0.01;
     this.voile.setEnabled(actif);
