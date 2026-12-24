@@ -147,6 +147,43 @@ export const LISIERE = {
   cite: { lat: 13.8, lon: -119.5, fond_m: 28, bord_m: 95, profondeur_m: 26, glace_m: 24 },
 } as const;
 
+/** [cendre] — EVO-15 : la nuit qui accélère, les feuillets qu'elle perd, le plein soleil mortel. */
+export const CENDRE = {
+  /** Épaisseur d'un feuillet, part de la montée entre deux, bord retroussé (m). */
+  feuillet_m: 1.8,
+  marche: 0.34,
+  levre_m: 0.18,
+  /** Champ du relief : sûr jusqu'à une pente de 2 (63°) ; au ras du sol, il suit la pente. */
+  facteur: 0.45,
+  /** Les deux couches qui partent : celle du dessus, celle du dessous (m). */
+  haut_m: 2.3,
+  bas_m: 2,
+  /** Longitude (°, sans retour) où commence l'aube qui arrache chacune : premier tour, puis troisième. */
+  coutureHaut_deg: -40,
+  coutureBas_deg: 620,
+  /** Amincissement de part et d'autre de ce méridien, et largeur de l'effritement après l'aube (°). */
+  couture_deg: 14,
+  chute_deg: 10,
+  /** Fondu autour des lieux protégés (m) et rayon protégé autour d'un lieu (m). */
+  fondu_m: 18,
+  nu_m: 9,
+  /**
+   * Plein soleil : temps mortel, apaisement complet à l'ombre (s). Sous `seuil`, la part visible du
+   * disque ne fait rien ; dès la moitié du disque (large de 60° au moins), c'est le plein soleil.
+   */
+  mortel_s: 6,
+  apaisement_s: 10,
+  seuil: 0.15,
+  plein: 0.5,
+  /** Creux et sommets extrêmes du relief (m) : bornes des rayons lancés vers la Veilleuse. */
+  creuxMax_m: 12,
+  sommetMax_m: 20,
+  /** Tranchée d'ombre : profondeur, demi-longueur de la voûte, demi-largeur (m), pente des rampes. */
+  tranchee: { profond_m: 14, voute_m: 33, large_m: 2.6, pente: 0.42 },
+  /** Puits de lumière : place, rayon, profondeur de la salle (m), hauteur du Thermomètre (m). */
+  puits: { lat: 0, lon: 132, rayon_m: 3, profond_m: 34, thermometre_m: 20 },
+} as const;
+
 // [escarbille] — EVO-07 : jets de gaz réguliers et Aiguille amarrée.
 export const ESCARBILLE = {
   rayonBouche_m: 3.4,
@@ -962,7 +999,12 @@ export const VILLAGE = {
   litProfondeur_m: 1.1,
   pente_berge: 0.5,
   /** L'eau affleure sous le sol le plus bas rencontré depuis la source (m). */
-  eauSousSol_m: 0.35,
+  eauSousSol_m: 0.15,
+  penteEau: 0.35,
+  /** Demi-largeur où l'on cherche la berge la plus basse (m). */
+  berges_m: 7,
+  /** Ce que les flancs de la vallée regagnent en s'éloignant du lit (m). */
+  rattrape_m: 2,
   /** Facteur de Lipschitz du champ d'écorce d'Osier (pente ≤ 0,62 dans la combe, comme ailleurs). */
   facteurSdfOsier: 0.85,
   /**
@@ -993,10 +1035,17 @@ export const VILLAGE = {
   visibleJusqua_m: 3000,
   /** Budget de draw calls du village (prefabs + eau), hors ombres. */
   budgetDrawCalls: 120,
-  /** Eau : vitesse du courant (m/s), échelle des normales (m), largeur de l'écume (m). */
+  /** Eau : vitesse du courant (m/s). */
   eauVitesse_ms: 0.35,
-  eauEchelleNormales_m: 6,
-  eauEcume_m: 0.9,
+  /** Anneaux d'eau : distance aux bouts de la rivière, rayon, hauteur du centre (m), lanternes. */
+  anneaux: { bout_m: 4, rayon_m: 2.7, centre_m: 1.1, lanternes: 3, derive_ms: 0.9 },
+  /** Galets : nombre par niveau, demi-axes extrêmes (m), demi-largeur du lit de gravier (m). */
+  galets: {
+    nombre: { bas: 350, moyen: 900, haut: 1800, ultra: 2600 },
+    petit_m: 0.05,
+    gros_m: 0.36,
+    bord_m: 4.6,
+  },
   // ---- S3 : la vie (props, lanternes, faune, brises, ambiances) ----
   /** Les props d'emprise plus petite (m) ne sont plus affichés au-delà du LOD1. */
   propPetit_m: 1,

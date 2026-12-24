@@ -1,9 +1,18 @@
-import { ATMOSPHERES, DIAPASON, ESCARBILLE, JOUEUR, LISIERE, SOUFFLET } from '../config/valeurs';
+import {
+  ATMOSPHERES,
+  CENDRE,
+  DIAPASON,
+  ESCARBILLE,
+  JOUEUR,
+  LISIERE,
+  SOUFFLET,
+} from '../config/valeurs';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import type { Monde } from '../monde/monde';
 import type { Forme } from '../monde/forme/formes';
 import type { Croute } from '../monde/mondes/croute';
 import { gradient } from '../monde/forme/sdf';
+import { PeauAuSoleil } from '../monde/mondes/cendre';
 import { type EtatMobile, changerDominant, graviteLocale } from './repere';
 import { qIdentite } from '../physics/quat';
 
@@ -65,6 +74,9 @@ export class Joueur {
   givre = 0;
   /** Écrasement sous la nappe de Soufflet : 0 à l'aise, 1 mort. */
   pression = 0;
+  /** Dose de plein soleil (Cendre) : 1 = mort. */
+  brulure = 0;
+  private readonly peau = new PeauAuSoleil();
   gravite: Vec3 = v3();
   /** Solide ajouté au relief (la Nasse posée) : distance signée, ou Infinity. */
   obstacle: ((corps: string, p: Vec3) => number) | null = null;
@@ -72,6 +84,8 @@ export class Joueur {
   poids: ((corps: string, p: Vec3) => number) | null = null;
   /** Dans le cristal devenu fluide (Diapason) : vers le Cœur (−1) ou vers le ciel (1). */
   traversee: { sens: -1 | 1; vitesse: number } | null = null;
+  /** Vient de franchir un anneau d'eau : remis à faux par qui le lit. */
+  anneauFranchi = false;
   /** Croûte déjà traversée pendant ce Chant : jusqu'à sa fin, le sol est dur sous les pieds. */
   private passee = false;
   /** À l'abri (dans la Nasse) : air respirable partout. */
@@ -318,8 +332,25 @@ export class Joueur {
       this.auSol = false;
       this.glisse = false;
     }
+    // Rivière d'Osier : l'anneau d'aval et celui d'amont sont les deux faces du même.
+    const demi = scale(this.haut, JOUEUR.hauteur / 2);
+    const saut = forme?.anneauxEau?.franchir(add(e.p, demi), add(p, demi));
+    if (saut) {
+      this.haut = normalize(saut.tourner(this.haut));
+      this.cap = normalize(plan(saut.tourner(this.cap), this.haut));
+      this.anneauFranchi = true;
+      e.p = add(sub(saut.p, scale(this.haut, JOUEUR.hauteur / 2)), scale(this.haut, 0.2));
+      e.v = saut.tourner(v);
+      return;
+    }
     e.p = p;
     e.v = v;
+    // --- Plein soleil (Cendre) : à l'ombre du relief, d'une voûte ou de la Nasse, on refroidit ---
+    if (forme?.epluche && !this.abri) {
+      const buste = add(p, scale(this.haut, JOUEUR.hauteur * 0.7));
+      this.brulure = this.peau.pas(dt, t, forme.epluche, solide, buste, this.brulure);
+      if (this.brulure >= 1) this.mort ??= 'soleil';
+    } else this.brulure = Math.max(0, this.brulure - dt / CENDRE.apaisement_s);
   }
 
   /**
@@ -389,6 +420,8 @@ export class Joueur {
     this.mort = null;
     this.givre = 0;
     this.pression = 0;
+    this.brulure = 0;
+    this.peau.reinitialiser();
     this.traversee = null;
     this.passee = false;
   }

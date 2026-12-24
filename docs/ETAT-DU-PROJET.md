@@ -2,7 +2,43 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : Diapason, sprint 2 (2026-12-24)
+## Dernier jalon : Soufflet, le poumon de brume (2026-12-24)
+
+- **Respiration en quatre temps** (240 s : deux longs, deux brefs), `src/monde/respiration.ts`. La nappe
+  de brume monte et descend dans les gorges ; dix secondes dessous tuent, et la visière craque d'abord.
+- **Lieux** : Canyon des souffles, Valve du nord et ses douze lames, buttes-refuges.
+- **Visière** : givre, roussi, brume et plein soleil passent par une seule règle, le plus fort l'emporte.
+- Reste : la porte de so3, qui doit s'ouvrir au bon rythme. Fiche : `docs/mondes/soufflet.md`.
+
+## Jalon précédent : Cendre, courir avec la nuit (2026-12-24)
+
+- **La nuit accélère** (3,3 à 7,8 m/s) et six secondes de plein soleil tuent. Relief, voûtes, stèle et
+  Nasse font de l'ombre. Chaque aube arrache un feuillet du sol, qui ne revient jamais.
+- **Lieux** : Tranchée d'ombre, Puits de lumière et son Thermomètre, Dernière stèle, la Mésange.
+- Le rail de Cendre avançait par à-coups de 0,5 s : corrigé, sa trajectoire change très peu.
+- **WebGPU** : Lisière (déjà en ligne) et Cendre donnaient un **écran noir**, avec 17 entrées par pixel
+  pour 16 permises. Corrigé et testé. À retenir : un essai en WebGL2 ne suffit pas.
+- Reste : `docs/TACHES-RESTANTES.md`, la liste complète des tâches du projet. Fiche :
+  `docs/mondes/cendre.md`.
+
+## Jalon précédent : l'eau d'Osier, la comète et la rivière qui coule en rond (2026-12-24)
+
+- **Rivière** (`src/rendu/eau.ts`, `src/rendu/materiaux/eau.ts`) : vagues sur deux couches, écume
+  déchirée dans les chutes, transparence selon la vraie profondeur, reflet de la vraie couleur du ciel.
+- **Lit** (`src/rendu/litRiviere.ts`, `src/monde/village/galets.ts`) : gravier et galets, ni flottants
+  ni perdus dans l'herbe. L'eau suit désormais la berge la plus basse et ne descend jamais à
+  plus de 35 % : plus raide, l'aval entaillait les deux berges et l'eau flottait jusqu'à 3 m au-dessus
+  du sol. Le lit de la source est creusé de 5 m. Sentiers et itinéraires de Claie recalculés.
+- **Secret** (`src/monde/village/anneauxEau.ts`) : un anneau de pierre à chaque bout ; qui traverse
+  l'un ressort par l'autre et apprend K-os11. Trois lanternes flottantes font la boucle sans fin.
+- **Errante** (`src/rendu/comete.ts`) : neuf fils ondulants, voile bleu, traîne de poussière courbée.
+- **Son** : cahier de réalisation de toutes les ambiances hors voix, `docs/AMBIANCES-SONORES.md`, et
+  tables musicales d'Olivier, `docs/MUSIQUE-TABLES.md`. Rien n'est encore codé.
+- Vu en WebGL2 et en WebGPU logiciel. Pas mesuré sur la GTX 960 ni sur téléphone.
+- À venir : un secret par cours d'eau (torrent de Reflux, fonte de Lisière, brume de Soufflet, courant
+  de Frimas, fibre d'Ourlet), et le même soin pour les autres éléments naturels.
+
+## Jalon précédent : Diapason, sprint 2 (2026-12-24)
 
 - **Orgues de quartz** (60 tubes), **Salle des diapasons** (12 fourches, une couleur par figure),
   **gouffre et Pont de prismes** : solide 12 s, un Chant sur trois. Tests avec le vrai joueur : on

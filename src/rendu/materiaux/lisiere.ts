@@ -98,29 +98,25 @@ function sommets(wgsl: boolean): Record<string, string> {
       CUSTOM_VERTEX_DEFINITIONS: `attribute solLocal: vec4f;
 attribute manteau: vec4f;
 varying vSolLocal: vec4f;
-varying vSolNormale: vec3f;
-varying vManteau: f32;
+varying vSolNormale: vec4f;
 ${momentShader(true)}`,
       CUSTOM_VERTEX_UPDATE_POSITION: `let momL = momentLisiere(vertexInputs.solLocal.xyz, uniforms.cielLisiere);
 positionUpdated = positionUpdated + normalize(vertexInputs.solLocal.xyz) * vertexInputs.manteau.w * momL.x;`,
       CUSTOM_VERTEX_UPDATE_NORMAL: `normalUpdated = normalize(mix(normalUpdated, vertexInputs.manteau.xyz, momL.x));`,
       CUSTOM_VERTEX_MAIN_END: `vertexOutputs.vSolLocal = vertexInputs.solLocal;
-vertexOutputs.vSolNormale = normalize(mix(vertexInputs.normal, vertexInputs.manteau.xyz, momL.x));
-vertexOutputs.vManteau = vertexInputs.manteau.w * momL.x;${jourVersPixels(true)}`,
+vertexOutputs.vSolNormale = vec4f(normalize(mix(vertexInputs.normal, vertexInputs.manteau.xyz, momL.x)), vertexInputs.manteau.w * momL.x);${jourVersPixels(true)}`,
     };
   return {
     CUSTOM_VERTEX_DEFINITIONS: `attribute vec4 solLocal;
 attribute vec4 manteau;
 varying vec4 vSolLocal;
-varying vec3 vSolNormale;
-varying float vManteau;
+varying vec4 vSolNormale;
 ${momentShader(false)}`,
     CUSTOM_VERTEX_UPDATE_POSITION: `vec3 momL = momentLisiere(solLocal.xyz, cielLisiere);
 positionUpdated += normalize(solLocal.xyz) * manteau.w * momL.x;`,
     CUSTOM_VERTEX_UPDATE_NORMAL: `normalUpdated = normalize(mix(normalUpdated, manteau.xyz, momL.x));`,
     CUSTOM_VERTEX_MAIN_END: `vSolLocal = solLocal;
-vSolNormale = normalize(mix(normal, manteau.xyz, momL.x));
-vManteau = manteau.w * momL.x;${jourVersPixels(false)}`,
+vSolNormale = vec4(normalize(mix(normal, manteau.xyz, momL.x)), manteau.w * momL.x);${jourVersPixels(false)}`,
   };
 }
 
@@ -148,18 +144,16 @@ ${signature} {
         ? `var detailLisiereSampler: sampler;
 var detailLisiere: texture_2d<f32>;
 varying vSolLocal: vec4f;
-varying vSolNormale: vec3f;
-varying vManteau: f32;
+varying vSolNormale: vec4f;
 `
         : `uniform sampler2D detailLisiere;
 varying vec4 vSolLocal;
-varying vec3 vSolNormale;
-varying float vManteau;
+varying vec4 vSolNormale;
 `) + fonctions,
     CUSTOM_FRAGMENT_MAIN_BEGIN: `${f3}braiseL = ${V3}(0.0, 0.0, 0.0);`,
     CUSTOM_FRAGMENT_UPDATE_DIFFUSE: `{
   ${f3}pL = ${e}vSolLocal.xyz;
-  ${f3}nL = normalize(${e}vSolNormale);
+  ${f3}nL = normalize(${e}vSolNormale.xyz);
   ${f3}wL = pow(abs(nL), ${V3}(4.0, 4.0, 4.0));
   wL = wL / (wL.x + wL.y + wL.z);
   ${f1}distL = length(${e}vPositionW - ${oeil}.xyz);
@@ -185,7 +179,7 @@ varying float vManteau;
   // Le givre : blanc bleuté, en plumes ; il subsiste en plaques quand il s'amincit.
   ${f1}plume = mix(0.6, pres.g, finL * 0.75);
   ${f3}givreL = mix(${V3}(0.62, 0.74, 0.88), ${V3}(0.97, 0.99, 1.0), plume * 0.7 + 0.3 * large.g);
-  ${f1}reste = smoothstep(0.05, 0.5, ${e}vManteau + 0.25 * (large.b - 0.5));
+  ${f1}reste = smoothstep(0.05, 0.5, ${e}vSolNormale.w + 0.25 * (large.b - 0.5));
   // Rigoles : l'eau de fonte noircit les creux pendant que le manteau s'en va.
   ${f1}eau = (1.0 - mL.x) * mL.x * 4.0 * smoothstep(0.52, 0.62, large.b);
   solL = solL * (1.0 - 0.6 * eau);

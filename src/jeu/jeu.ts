@@ -181,7 +181,7 @@ export class Jeu {
   private cornet = false;
   private readonly sonMondes = new SonMondes();
   /** Froid et chaleur ressentis dans la combinaison, de 0 à 1 (Lisière, Frimas). */
-  private climat = { froid: 0, chaud: 0, pression: 0 };
+  private climat: Climat = { froid: 0, chaud: 0, pression: 0, soleil: 0 };
   private lampe = false;
   private cible: string | null = null;
   private trajectoire: Vec3[] = [];
@@ -952,6 +952,14 @@ export class Jeu {
           t,
           porte ? { ...commandesJoueurNeutres(), lacet: c.lacet, site: c.site } : c,
         );
+        if (this.joueur.anneauFranchi) {
+          // On l'a vécu : inutile d'aller lire l'inscription du Gué.
+          this.joueur.anneauFranchi = false;
+          for (const k of this.savoir.apprendre(['K-os11'], t, 'os11')) {
+            this.ui.annoncer(this.savoir.texte(k), 'savoir');
+            this.audio.carillon();
+          }
+        }
         // Porte franchie à pied : le mode intérieur s'installe seul.
         this.passager.guetter(this.joueur, this.vaisseau);
       }
@@ -962,6 +970,7 @@ export class Jeu {
           givre: 'Pris par le givre.',
           cristal: 'Pris dans le cristal.',
           pression: 'Écrasé sous la brume.',
+          soleil: 'Brûlé par la Veilleuse.',
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }
@@ -1536,6 +1545,7 @@ export class Jeu {
       froid: Math.max(j.givre, vers(this.climat.froid, phase === 'nuit' ? 1 : 0)),
       chaud: vers(this.climat.chaud, phase === 'jour' ? 1 : 0),
       pression: j.pression,
+      soleil: j.brulure,
     };
     return this.climat;
   }

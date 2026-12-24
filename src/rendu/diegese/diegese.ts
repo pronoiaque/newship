@@ -36,7 +36,7 @@ export interface EtatDiegese {
   pose: boolean;
   /** Vue de poursuite : rien n'est tenu en main. */
   dehors: boolean;
-  /** Froid et chaleur ressentis, de 0 à 1 : givre ou roussi au bord de la visière. */
+  /** Froid, chaleur, pression et plein soleil, de 0 à 1 : ils se lisent au bord de la visière. */
   climat: Climat;
   /** Ce que fait le corps : élan des bras, main tendue. */
   allure: Allure;

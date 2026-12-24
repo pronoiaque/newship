@@ -704,7 +704,8 @@ Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabil
 | `VILLAGE.litDemiLargeur_m` | 4 | demi-largeur du lit de la rivière |
 | `VILLAGE.litProfondeur_m` | 1.1 | profondeur du lit au milieu |
 | `VILLAGE.pente_berge` | 0.5 | pente des berges |
-| `VILLAGE.eauSousSol_m` | 0.35 | l'eau affleure sous le sol le plus bas depuis la source |
+| `VILLAGE.eauSousSol_m` | 0.15 | l'eau affleure sous le sol le plus bas depuis la source |
+| `VILLAGE.penteEau` | 0.35 | pente la plus forte de la rivière : au-delà, l'aval entaille les berges |
 | `VILLAGE.facteurSdfOsier` | 0.85 | facteur de Lipschitz de l'écorce d'Osier (pente ≤ 0,62) |
 | `VILLAGE.celluleComposite_m` | 8 | cellule de la grille de hachage des collisions |
 | `VILLAGE.margeComposite_m` | 8 | borne du champ composite hors des primitives (> rayon de coque) |
@@ -721,8 +722,8 @@ Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabil
 | `VILLAGE.visibleJusqua_m` | 3000 | au-delà, le village n'est plus tenu à jour |
 | `VILLAGE.budgetDrawCalls` | 120 | budget de draw calls du village (hors ombres) |
 | `VILLAGE.eauVitesse_ms` | 0.35 | vitesse du courant |
-| `VILLAGE.eauEchelleNormales_m` | 6 | échelle des normales de l'eau |
-| `VILLAGE.eauEcume_m` | 0.9 | largeur de l'écume le long des berges |
+| `VILLAGE.galets.gros_m` | 0.36 | demi-axe du plus gros galet de la rivière |
+| `VILLAGE.galets.bord_m` | 4.6 | demi-largeur du lit de gravier |
 
 Claie, la vie (EVO-06 S3) : props, lanternes, faune légère, brises porteuses, ambiances sonores.
 
@@ -974,6 +975,37 @@ La respiration, les gorges, la Valve du nord. Choix et mesures : `docs/mondes/so
 | `SOUFFLET.valve.lames` | 12 |
 | `SOUFFLET.valve.rayon_m` | 16 |
 | `SOUFFLET.valve.ouverture_deg` | 78 |
+
+### [cendre] — EVO-15
+
+La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`. Coutures des deux couches :
+`coutureHaut_deg` = −40, `coutureBas_deg` = 620. Bornes du relief : `creuxMax_m` = 12, `sommetMax_m` = 20.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `CENDRE.mortel_s` | 6 | plein soleil : temps mortel |
+| `CENDRE.apaisement_s` | 10 | refroidir à l'ombre |
+| `CENDRE.seuil` | 0.15 | part du disque sans effet |
+| `CENDRE.plein` | 0.5 | part du disque qui vaut plein soleil |
+| `CENDRE.feuillet_m` | 1.8 | épaisseur d'un feuillet |
+| `CENDRE.marche` | 0.34 | part de la montée entre deux feuillets |
+| `CENDRE.levre_m` | 0.18 | bord retroussé |
+| `CENDRE.facteur` | 0.45 | champ sûr jusqu'à 63° de pente |
+| `CENDRE.haut_m` | 2.3 | couche du dessus, première aube |
+| `CENDRE.bas_m` | 2 | couche du dessous, troisième aube |
+| `CENDRE.couture_deg` | 14 | amincissement au méridien de couture |
+| `CENDRE.chute_deg` | 10 | largeur de l'effritement |
+| `CENDRE.fondu_m` | 18 | fondu autour des lieux |
+| `CENDRE.nu_m` | 9 | sol nu autour d'un lieu |
+| `CENDRE.tranchee.profond_m` | 14 |  |
+| `CENDRE.tranchee.voute_m` | 33 | demi-longueur de la voûte |
+| `CENDRE.tranchee.large_m` | 2.6 | demi-largeur |
+| `CENDRE.tranchee.pente` | 0.42 | rampes |
+| `CENDRE.puits.lat` | 0 | à l'équateur : l'étoile passe dans l'axe |
+| `CENDRE.puits.lon` | 132 |  |
+| `CENDRE.puits.rayon_m` | 3 |  |
+| `CENDRE.puits.profond_m` | 34 |  |
+| `CENDRE.puits.thermometre_m` | 20 |  |
 
 ## Registre des patchs
 
