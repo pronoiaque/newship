@@ -9,7 +9,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { BOURRE } from '../config/valeurs';
-import { alea, hachage } from '../monde/forme/bruit';
+import { Bruit, alea, hachage } from '../monde/forme/bruit';
 import { type Feu, surLaMasse } from '../monde/mondes/bourre/quenouille';
 import { type Vec3, add, cross, normalize, scale, v3 } from '../physics/vec3';
 import { PluginFibres } from './materiaux/fibres';
@@ -53,6 +53,7 @@ export class VueFibres {
     const loc: number[] = [];
     const idx: number[] = [];
     const h = alea(hachage('quenouille-fibres'));
+    const B = new Bruit(hachage('quenouille-nappe'));
     const sommet = (p: Vec3, n: Vec3, racine: Vec3, bout: number, clair: number): void => {
       pos.push(p.x, p.y, p.z);
       nor.push(n.x, n.y, n.z);
@@ -66,7 +67,7 @@ export class VueFibres {
         const b = (2 * Math.PI * j) / COLONNES;
         const d = v3(Math.sin(a) * Math.cos(b), -Math.cos(a), Math.sin(a) * Math.sin(b));
         const r = surLaMasse(d);
-        const bosse = 0.22 * Math.sin(b * 11 + i * 0.7) * Math.sin(i * 0.9 + 2 * Math.cos(b * 5));
+        const bosse = 0.3 * B.fbm(d.x * 7, d.y * 3.5, d.z * 7, 3);
         const e = (NAPPE_M + bosse) * this.feu.garni(d);
         sommet(scale(d, r + e - 0.12), d, scale(d, r), 0, 0.62 + bosse);
         if (i < RANGS && j < COLONNES) {
