@@ -4,7 +4,7 @@
  * profil lui-même, pas une hauteur divisée : exact sur les paliers, sûr sur des parois à 80°.
  */
 import { SOUFFLET } from '../../config/valeurs';
-import { type Vec3, length, scale } from '../../physics/vec3';
+import type { Vec3 } from '../../physics/vec3';
 import type { P2, P3 } from '../forme/creusements';
 import { lisserPolyligne } from '../village/combe';
 import { RepereCombe } from '../village/repere';
@@ -213,6 +213,3 @@ function altitudeProfil(q: number, k: number): number {
   const u = Math.min(1, Math.max(0, (q - a) / (b - a)));
   return VOIE.y[i]! + (VOIE.y[i + 1]! - VOIE.y[i]!) * u;
 }
-
-/** Le point `p` (repère du corps) ramené à une altitude. */
-export const aAltitude = (d: Vec3, R: number, y: number): Vec3 => scale(d, (R + y) / length(d));

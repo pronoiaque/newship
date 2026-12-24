@@ -130,7 +130,8 @@ transparente ; vue de l'orbite, elle devient opaque. CPU : 2,5 ms.
 - **La Valve est debout**, à demi enfouie, pour qu'on lise ses douze lames depuis la plaine. Quatre arcs
   s'allument l'un après l'autre sur l'anneau, et une perle y court : le rythme se lit sans texte. Les
   tuyaux de so3 luisent aux mêmes temps.
-- **so12** est posé au fond d'une gorge, à −108 m. Il reste sous 0 à 1 m de brume jusqu'aux derniers cycles.
+- **so12** est posé au fond d'une gorge, à −108 m. À marée basse, il garde
+  6 m puis 0,5 m de brume, et ne se découvre qu'au sixième souffle, vers 21:42.
 - **La nappe** réutilise les tuiles du sol, levées par le shader : l'épaisseur de brume est connue en
   chaque point, donc le bord contre la roche est doux. Sous quatorze mètres de brume, le sol vu d'en haut
   n'est pas dessiné.
