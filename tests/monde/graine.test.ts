@@ -10,12 +10,16 @@ import {
   sanglesCocon,
   sdSangle,
 } from '../../src/monde/mondes/graine';
-import { add, normalize, scale, v3 } from '../../src/physics/vec3';
+import { place } from '../../src/monde/mondes/ouvragesGraine';
+import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../../src/physics/vec3';
+import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
+import { graviteLocale } from '../../src/physique/repere';
 
 const monde = new Monde(universe as unknown as Universe);
 const { rails } = monde;
 const f = monde.formes.get('graine')!;
 const o = f.graine!;
+const DT = 1 / 120;
 const PAROI = GRAINE.paroi_m;
 
 /** Plus large jour (m) entre les sangles, à mi-épaisseur : au Seuil, et partout ailleurs. */
@@ -30,6 +34,50 @@ function jours(t: number): { seuil: number; ailleurs: number } {
     else ailleurs = Math.max(ailleurs, 2 * d);
   }
   return { seuil, ailleurs };
+}
+
+/** Suit des points à pied, vraie physique, et saute s'il cale ; rend l'heure d'arrivée, ou null. */
+function suivre(j: Joueur, points: readonly Vec3[], t0: number, allure = 1): number | null {
+  let [t, cale] = [t0, 0];
+  for (const but of points) {
+    let pres = Infinity;
+    const fin = t + 12;
+    for (;;) {
+      const d = sub(but, j.etat.p);
+      const plan = sub(d, scale(j.haut, dot(d, j.haut)));
+      if (length(plan) < 0.6) break;
+      if (t > fin || j.mort) return null;
+      const c = commandesJoueurNeutres();
+      j.cap = normalize(plan);
+      c.deplacement.y = allure;
+      cale = length(plan) > pres - 0.4 * allure * DT ? cale + DT : 0;
+      pres = length(plan);
+      c.sauter = cale > 0.4;
+      j.pas(DT, t, c);
+      t += DT;
+    }
+  }
+  return t;
+}
+
+/** Part du temps passée au sol, et plus haut décollement, une fois lancé. */
+function mesurer(j: Joueur): { auSol(): number; leve: number } {
+  let [n, sol] = [0, 0];
+  const m = { auSol: () => sol / Math.max(1, n - 60), leve: 0 };
+  const pas = j.pas.bind(j);
+  j.pas = (...a) => {
+    pas(...a);
+    if (++n <= 60) return;
+    if (j.auSol) sol++;
+    m.leve = Math.max(m.leve, PAROI - length(j.etat.p));
+  };
+  return m;
+}
+
+function dedans(p: Vec3): Joueur {
+  const j = new Joueur(monde, 'graine', p);
+  j.haut = scale(normalize(p), -1);
+  return j;
 }
 
 describe('Graine : le cocon', () => {
@@ -82,6 +130,71 @@ describe('Graine : le cocon', () => {
       // Si q est hors matière à sa distance annoncée, p ne peut être plus loin que d(q) + 0,3.
       const [a, b] = [o.sdf(p, 1200), o.sdf(q, 1200)];
       if (b < 0.05) expect(a, JSON.stringify(p)).toBeLessThan(0.36);
+    }
+  });
+});
+
+describe('Graine : la pesanteur', () => {
+  const g = (p: Vec3): Vec3 =>
+    graviteLocale(monde, { corps: 'graine', p, v: v3(), q: { x: 0, y: 0, z: 0, w: 1 } }, 1215);
+
+  it('nulle au centre, vers la paroi dedans, au plus 2,5 m/s²', () => {
+    expect(length(g(v3()))).toBeLessThan(0.05);
+    for (const d of [v3(1, 0, 0), v3(0, 1, 0), normalize(v3(1, -1, 1))])
+      for (const r of [10, 24, 40, 56.9]) {
+        const a = g(scale(d, r));
+        expect(dot(a, d)).toBeGreaterThan(0);
+        expect(length(a)).toBeLessThan(2.5);
+      }
+  });
+
+  it('dehors, elle attire toujours', () => {
+    const a = g(v3(0, 62, 0));
+    expect(a.y).toBeLessThan(-5);
+  });
+
+  it('on entre à pied par le Seuil, on se retourne, on se pose dedans sans blessure', () => {
+    const j = new Joueur(monde, 'graine', place(58.4, 9 / PAROI, 0));
+    let t = 1170;
+    for (; t < 1180; t += DT) {
+      const c = commandesJoueurNeutres();
+      const d = sub(v3(-6, 56.5, 0), j.etat.p);
+      const plan = sub(d, scale(j.haut, dot(d, j.haut)));
+      if (length(plan) > 0.5) {
+        j.cap = normalize(plan);
+        c.deplacement.y = 1;
+      }
+      j.pas(DT, t, c);
+    }
+    expect(j.mort).toBeNull();
+    expect(j.blessure).toBe(0);
+    expect(j.auSol).toBe(true);
+    expect(length(j.etat.p)).toBeLessThan(PAROI + 0.05);
+    expect(dot(j.haut, normalize(j.etat.p))).toBeLessThan(-0.99);
+  });
+
+  it('on marche sur la face interne et sur le dos du cocon sans rebondir, au pas et en courant', () => {
+    const tour = (r: number): Vec3[] =>
+      Array.from({ length: 13 }, (_, i) => place(r, 0.6 + i * 0.15, 1));
+    for (const r of [PAROI, 58.2])
+      for (const allure of [1, 0.4]) {
+        const [points, dans] = [tour(r), r === PAROI];
+        const j = dans ? dedans(points[0]!) : new Joueur(monde, 'graine', points[0]!);
+        const m = mesurer(j);
+        expect(suivre(j, points, 1175, allure), `r ${r}, allure ${allure}`).not.toBeNull();
+        expect(m.auSol(), `r ${r}, allure ${allure}`).toBeGreaterThan(dans ? 0.95 : 0.8);
+        if (dans) expect(m.leve).toBeLessThan(0.1);
+        expect(j.blessure).toBe(0);
+      }
+  });
+
+  it('resté dans le passage à 21:30, on est repoussé d’un côté, jamais broyé', () => {
+    for (const r of [56.6, 57.4, 58.4]) {
+      const j = new Joueur(monde, 'graine', v3(1.5, r, 0));
+      if (r < 57.2) j.haut = v3(0, -1, 0);
+      for (let t = 1284; t < 1293; t += DT) j.pas(DT, t, commandesJoueurNeutres());
+      expect(j.mort, `r ${r}`).toBeNull();
+      expect(o.sdf(j.etat.p, 1293), `r ${r}`).toBeGreaterThan(-0.05);
     }
   });
 });

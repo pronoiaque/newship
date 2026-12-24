@@ -50,6 +50,13 @@ export class Champ {
         );
         continue;
       }
+      // La Graine est creuse : dedans, elle tire vers sa paroi.
+      const creux = this.formes.get(id)?.graine;
+      if (creux && r < d.rayon) {
+        const q = this.rails.rotation(id, t);
+        acc = add(acc, qRot(q, creux.gravite(qRot(qConj(q), rel), d.mu)));
+        continue;
+      }
       if (d.loi === '1/r2' && d.mu > 0) {
         const Rmin = this.rails.rayon(id, t);
         const rr = Math.max(r, Rmin * 0.5);
