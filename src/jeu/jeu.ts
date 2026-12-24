@@ -82,6 +82,8 @@ import { PreReglages } from '../config/preReglages';
 import { LumiereProche } from '../rendu/lumiere';
 import { PostTraitement } from '../rendu/post';
 import { VegetationProche } from '../rendu/vegetation';
+import { type Commande, type Monument, versCorps } from '../monde/monuments';
+import { VueMonuments } from '../rendu/monuments';
 import { VueMecanismes } from '../rendu/mecanismes';
 import { DecorAstres } from '../rendu/decor';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
@@ -136,6 +138,7 @@ export class Jeu {
   private readonly vegetation: VegetationProche;
   readonly decor: DecorAstres;
   private readonly mecanismes: VueMecanismes;
+  private readonly monuments: VueMonuments;
   private readonly legendes: Legendes;
   private readonly post: PostTraitement;
   private readonly ciel: Ciel;
@@ -248,6 +251,7 @@ export class Jeu {
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);
+    this.monuments = new VueMonuments(scene, this.monde.monuments);
     this.mecanismes = new VueMecanismes(scene, this.monde, this.lieux);
     this.decor = new DecorAstres(scene, this.monde, preReglages, this.lieux);
     this.ancre = new TransformNode('ancre-invite', scene);
@@ -355,6 +359,7 @@ export class Jeu {
     this.verrou.liberer();
     this.passager.debarquer();
     for (const x of this.nacelles) x.reinitialiser();
+    for (const m of this.monuments.tous) m.reinitialiser();
     this.camVaisseau.reinitialiser();
     this.equiper(this.joueur);
     this.echanges.clear();
@@ -392,8 +397,10 @@ export class Jeu {
         nasse,
         this.decor?.sdf(corps, p) ?? Infinity,
         this.mecanismes?.sdf(corps, p) ?? Infinity,
+        this.monuments?.sdf(corps, p, this.horloge.t) ?? Infinity,
       );
     };
+    j.poids = (corps, p) => this.monuments?.poids(corps, p) ?? 1;
   }
 
   /** Position du joueur dans la Nasse, ou null s'il n'est pas à bord. */
@@ -733,6 +740,11 @@ export class Jeu {
       if (this.nacelles.some((n) => n.occupee)) return;
       this.agi = true;
       if (this.nacelles.some((n) => n.agir(corps, p))) return;
+      const levier = this.commandeEnMain();
+      if (levier) {
+        levier.m.agir(levier.c);
+        return;
+      }
       const s = this.supportEnMain();
       const h = this.interlocuteur();
       if (h && !(s && this.regarde(s.p))) this.parler(h);
@@ -778,6 +790,18 @@ export class Jeu {
     return dot(d, this.joueur.cap) > 0.6 * length(d);
   }
 
+  /** Commande d'un monument, à portée de main et sous le regard. */
+  private commandeEnMain(): { m: Monument; c: Commande } | null {
+    const j = this.joueur;
+    if (this.mode !== 'combinaison' || this.passager.aBord) return null;
+    const regard = add(scale(j.cap, Math.cos(j.site)), scale(j.haut, Math.sin(j.site)));
+    for (const m of this.monuments.sur(j.etat.corps)) {
+      const c = m.offre(j.oeil(), regard);
+      if (c) return { m, c };
+    }
+    return null;
+  }
+
   /** Ce que propose la touche d'action, dans le même ordre que `interagir`. */
   private inviteProche(
     h: Habitant | null,
@@ -791,6 +815,13 @@ export class Jeu {
         nom: 'La nacelle',
         texte: nacelle.offre(corps, p)!,
         noeud: this.ancrer(corps, add(p, scale(this.joueur.cap, 1.5))),
+      };
+    const levier = this.commandeEnMain();
+    if (levier)
+      return {
+        nom: levier.m.def.titre,
+        texte: levier.m.texte(levier.c),
+        noeud: this.ancrer(corps, versCorps(levier.m.pose, levier.c.poignee)),
       };
     const s = this.supportEnMain();
     if (h && noeud && !(s && this.regarde(s.p))) return { nom: h.nom, texte: 'parler', noeud };
@@ -914,6 +945,9 @@ export class Jeu {
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }
     }
+    const tenu = this.entrees.enfoncee('interagir') ? this.commandeEnMain() : null;
+    for (const m of this.monuments.sur(this.joueur.etat.corps))
+      m.avancer(h, tenu?.m === m ? tenu.c.nom : null);
     for (const n of this.nacelles) {
       const r = n.pas(h);
       if (!r) continue;
@@ -1170,6 +1204,7 @@ export class Jeu {
     const vueProche = proche ? (this.vue.corps.get(proche) ?? null) : null;
     this.decor.mettreAJour(vueProche, t);
     this.mecanismes.mettreAJour(vueProche, t);
+    this.monuments.mettreAJour(vueProche, t);
     this.vegetation.mettreAJour(
       proche ? (this.vue.corps.get(proche) ?? null) : null,
       t,

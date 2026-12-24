@@ -12,6 +12,13 @@ const CASE = 8;
 const cle = (x: number, y: number, z: number): string =>
   `${Math.floor(x / CASE)},${Math.floor(y / CASE)},${Math.floor(z / CASE)}`;
 
+/** Tous les points des sentiers d'un corps (repère du corps). */
+export function pointsDesSentiers(corps: string): Vec3[] {
+  return (fichier as unknown as FichierItineraires).itineraires
+    .filter((it) => it.corps === corps)
+    .flatMap((it) => it.troncons.flatMap((t) => t.pts.map(([x, y, z]) => ({ x, y, z }) as Vec3)));
+}
+
 export function couloirs(corps: string): (p: Vec3) => boolean {
   const d = CREUSEMENTS.degagement_m;
   const cases = new Map<string, [Vec3, Vec3][]>();

@@ -66,6 +66,8 @@ export class Joueur {
   gravite: Vec3 = v3();
   /** Solide ajouté au relief (la Nasse posée) : distance signée, ou Infinity. */
   obstacle: ((corps: string, p: Vec3) => number) | null = null;
+  /** Part du poids gardée à cet endroit (sas de pesanteur). */
+  poids: ((corps: string, p: Vec3) => number) | null = null;
   /** Dans le cristal devenu fluide (Diapason) : vers le Cœur (−1) ou vers le ciel (1). */
   traversee: { sens: -1 | 1; vitesse: number } | null = null;
   /** Croûte déjà traversée pendant ce Chant : jusqu'à sa fin, le sol est dur sous les pieds. */
@@ -130,7 +132,8 @@ export class Joueur {
       this.cap = normalize(plan(this.cap, this.haut));
     }
     const forme = m.formes.get(e.corps);
-    const g = graviteLocale(m, e, t);
+    const k = this.poids?.(e.corps, e.p) ?? 1;
+    const g = k === 1 ? graviteLocale(m, e, t) : scale(graviteLocale(m, e, t), k);
     this.gravite = g;
     const lg = length(g);
     const traverse = !!forme?.croute && this.traverser(forme, forme.croute, dt, t);

@@ -2,7 +2,14 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : apprentissage et commandes en trois niveaux (2026-12-24)
+## Jalon courant : onze mécanismes et onze monuments (2026-12-24)
+
+- **Mécanismes** (`docs/MECANISMES.md`) : onze machines à taille d'homme, à 22 endroits.
+- **Monuments** (`docs/MONUMENTS.md`) : onze constructions de 14 à 52 m, une terrasse plane chacune, 38
+  commandes à la main, collisions, planchers mobiles, et un sas où l'on règle son poids.
+- Reste : des sons (diapason, orgue, gong), la Nasse qui bute sur les monuments, un rôle dans le récit.
+
+## Jalon précédent : apprentissage et commandes en trois niveaux (2026-12-24)
 
 - **Apprentissage** au menu (`docs/APPRENTISSAGE.md`) : seize leçons hors boucle, sur une ardoise à la
   ceinture, jusqu'à la pose sur la Bille, une lune faite pour cela. La partie n'est pas touchée.

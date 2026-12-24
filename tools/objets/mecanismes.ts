@@ -3,7 +3,8 @@
  * Entrée : un dossier par machine, avec `<groupe>__<rrvvbb>.stl` (mètres, Y en haut, au repos) et
  * `mouvement.json`. Chaque groupe devient un nœud dont l'origine est son pivot ; les couleurs sont
  * dans COLOR_0 (valeurs d'écran, lues telles quelles par le jeu) ; ce qui brille est à part.
- *   npx tsx tools/objets/mecanismes.ts <dossier>
+ *   npx tsx tools/objets/mecanismes.ts <dossier> [mecanismes|monuments]
+ * Les monuments ont en plus des commandes et des collisions, recopiées dans leur JSON.
  */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,20 +15,51 @@ import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { type Groupe, NOMS_MECANISMES } from '../../src/monde/mecanismes';
 import { lireStl } from './stl';
 
-const [dossier] = process.argv.slice(2);
-if (!dossier) throw new Error('Usage : npx tsx tools/objets/mecanismes.ts <dossier>');
+const [dossier, famille = 'mecanismes'] = process.argv.slice(2);
+if (!dossier)
+  throw new Error('Usage : npx tsx tools/objets/mecanismes.ts <dossier> [mecanismes|monuments]');
 await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
+const TITRES: Record<string, string> = {
+  diapason_geant: 'Le Grand Diapason',
+  girouette: 'La Girouette solaire',
+  cadran: 'Le Cadran à volets',
+  entonnoir: 'L’Entonnoir de cendre',
+  pendule: 'Le Pendule habité',
+  orgue: 'L’Orgue des vents',
+  compas: 'Le Compas-pont',
+  toupie_phare: 'La Toupie-phare',
+  chapelet: 'Le Chapelet de basalte',
+  sas_gravite: 'Le Sas de pesanteur',
+  balise_eclipse: 'La Balise d’éclipse',
+};
+/** Invites courtes : le ruban écrit petit ce qui est long. */
+const GESTES: [RegExp, string][] = [
+  [/^manivelle/, 'tourner la manivelle'],
+  [/^volant|^vanne/, 'tourner le volant'],
+  [/^largage/, 'tirer le levier'],
+  [/^plateau/, 'peser sur le plateau'],
+  [/^pedale/, 'appuyer'],
+  [/^clapet/, 'tirer le clapet'],
+  [/^pousser/, 'pousser la barre'],
+  [/^cliquet/, 'basculer le cliquet'],
+  [/^corde/, 'tirer la corde'],
+  [/^roue/, 'marcher dans la roue'],
+  [/^chariot/, 'pousser le chariot'],
+  [/^frapper/, 'lâcher le maillet'],
+  [/^aiguillage_gong/, 'déplacer le gong'],
+  [/^aiguillage/, 'libérer une sphère'],
+];
 const io = new NodeIO()
   .registerExtensions(ALL_EXTENSIONS)
   .registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'meshopt.encoder': MeshoptEncoder });
-const SORTIE = 'content/mecanismes.json';
+const SORTIE = `content/${famille}.json`;
 const tous = (existsSync(SORTIE) ? JSON.parse(readFileSync(SORTIE, 'utf8')) : {}) as Record<
   string,
   unknown
 >;
-mkdirSync('public/assets/mecanismes', { recursive: true });
+mkdirSync(`public/assets/${famille}`, { recursive: true });
 
-for (const nom of NOMS_MECANISMES) {
+for (const nom of famille === 'monuments' ? Object.keys(TITRES) : NOMS_MECANISMES) {
   const d = join(dossier, nom);
   if (!existsSync(join(d, 'mouvement.json'))) continue;
   const mv = JSON.parse(readFileSync(join(d, 'mouvement.json'), 'utf8')) as {
@@ -35,6 +67,10 @@ for (const nom of NOMS_MECANISMES) {
     hauteur_m: number;
     rayon_m: number;
     lueurs?: string[];
+    commandes?: unknown[];
+    collisions?: unknown[];
+    collisions_par_etat?: unknown[];
+    nacelle?: unknown;
     groupes: Groupe[];
   };
   const lueurs = new Set((mv.lueurs ?? []).map((c) => c.replace('#', '').toLowerCase()));
@@ -98,9 +134,12 @@ for (const nom of NOMS_MECANISMES) {
   for (const f of fichiers)
     if (!noeuds.has(f.split('__')[0]!)) throw new Error(`${nom} : ${f} sans groupe`);
   await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium' }));
-  await io.write(`public/assets/mecanismes/${nom}.glb`, doc);
-  const { periode_s, hauteur_m, rayon_m } = mv;
-  tous[nom] = { periode_s, hauteur_m, rayon_m, groupes: groupes.filter((g) => g.nom !== 'socle') };
+  await io.write(`public/assets/${famille}/${nom}.glb`, doc);
+  const { periode_s, hauteur_m, rayon_m, commandes, collisions, collisions_par_etat, nacelle } = mv;
+  for (const c of (commandes ?? []) as { nom: string; geste: string }[])
+    c.geste = GESTES.find(([re]) => re.test(c.nom))?.[1] ?? c.geste;
+  const plus = commandes && { titre: TITRES[nom], commandes, collisions, collisions_par_etat, nacelle }; // prettier-ignore
+  tous[nom] = { periode_s, hauteur_m, rayon_m, ...plus, groupes: groupes.filter((g) => g.nom !== 'socle') }; // prettier-ignore
   console.log(`${nom} : ${groupes.length} groupes, ${triangles} triangles`);
 }
 writeFileSync(SORTIE, JSON.stringify(tous) + '\n');

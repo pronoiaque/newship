@@ -567,6 +567,18 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | `MECANISMES.vue_m` | 140 | Distance de chargement et d'animation |
 | `MECANISMES.solide` | 0.75 | Part du rayon qui arrête le joueur |
 
+## [monuments]
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `MONUMENTS.recul_m` | 30 | Du lieu au bord du monument, au plus près |
+| `MONUMENTS.loin_m` | 95 | Au plus loin |
+| `MONUMENTS.voisin_m` | 24 | Vide gardé jusqu'aux autres lieux |
+| `MONUMENTS.main_m` | 2.6 | Allonge pour saisir une commande |
+| `MONUMENTS.vue_m` | 1500 | Distance de vue |
+| `MONUMENTS.anime_m` | 500 | Distance d'animation |
+| `MONUMENTS.poidsMin` | 0.06 | Poids gardé dans le sas, manivelles à fond |
+
 ## [ecole]
 
 | Clé | Valeur | Rôle |

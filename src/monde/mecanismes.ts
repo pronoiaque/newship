@@ -55,14 +55,18 @@ export interface Mouvement {
   groupes: readonly Groupe[];
 }
 
-/** Valeur d'un groupe au temps `t` : ligne brisée entre ses clés. */
-export function valeur(g: Pick<Groupe, 'cles'>, periode_s: number, t: number): number {
-  const u = (((t / periode_s) % 1) + 1) % 1;
+/** Valeur d'un groupe à la part `u` (0 à 1) de son cycle : ligne brisée entre ses clés. */
+export function valeurEn(g: Pick<Groupe, 'cles'>, u: number): number {
   const c = g.cles;
   let i = 1;
   while (i < c.length - 1 && c[i]![0] < u) i++;
   const [a, b] = [c[i - 1]!, c[i]!];
   return a[1] + ((b[1] - a[1]) * (u - a[0])) / Math.max(1e-9, b[0] - a[0]);
+}
+
+/** Valeur d'un groupe au temps `t`, en boucle. */
+export function valeur(g: Pick<Groupe, 'cles'>, periode_s: number, t: number): number {
+  return valeurEn(g, (((t / periode_s) % 1) + 1) % 1);
 }
 
 export interface MecanismePose {
