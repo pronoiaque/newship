@@ -1,3 +1,4 @@
+import type { Color3 } from '@babylonjs/core/Maths/math.color';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
 import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine';
@@ -91,7 +92,10 @@ import { DecorAstres } from '../rendu/decor';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
 import { VueCorps } from '../rendu/vueCorps';
 import { Brume } from '../rendu/brume';
+import { noyer } from '../rendu/soufflet';
+import type { Climat } from '../rendu/diegese/visiere';
 import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
+import { NUAGES_OSIER, NuagesOsier, nuagesActifs, ombreNuageAuSol } from '../rendu/nuages';
 
 type Mode = 'vaisseau' | 'combinaison';
 
@@ -129,6 +133,7 @@ export class Jeu {
   readonly entrees: Entrees;
   readonly camera: FreeCamera;
   readonly vue: VueSysteme;
+  private readonly nuages: NuagesOsier;
   private readonly cockpit: Cockpit;
   /** Mains du pilote, périscope et carte de bord. */
   readonly cabine: Cabine;
@@ -181,7 +186,7 @@ export class Jeu {
   private cornet = false;
   private readonly sonMondes = new SonMondes();
   /** Froid et chaleur ressentis dans la combinaison, de 0 à 1 (Lisière, Frimas). */
-  private climat = { froid: 0, chaud: 0 };
+  private climat: Climat = { froid: 0, chaud: 0, pression: 0, soleil: 0 };
   private lampe = false;
   private cible: string | null = null;
   private trajectoire: Vec3[] = [];
@@ -237,6 +242,8 @@ export class Jeu {
     VueCorps.atelier ??= AtelierTuiles.creer(univers);
     this.brume = new Brume(scene);
     this.vue = new VueSysteme(scene, this.monde, mobile);
+    this.nuages = new NuagesOsier(scene);
+    this.nuages.mesh.parent = this.vue.corps.get('osier')!.racine;
     this.supports = placerSupports(this.lieux, (c) => this.monde.formes.get(c));
     this.vueSupports = new VueSupports(scene, this.vue.corps, this.supports, (l) =>
       this.savoir.aVisite(l),
@@ -954,6 +961,14 @@ export class Jeu {
           t,
           porte ? { ...commandesJoueurNeutres(), lacet: c.lacet, site: c.site } : c,
         );
+        if (this.joueur.anneauFranchi) {
+          // On l'a vécu : inutile d'aller lire l'inscription du Gué.
+          this.joueur.anneauFranchi = false;
+          for (const k of this.savoir.apprendre(['K-os11'], t, 'os11')) {
+            this.ui.annoncer(this.savoir.texte(k), 'savoir');
+            this.audio.carillon();
+          }
+        }
         // Porte franchie à pied : le mode intérieur s'installe seul.
         this.passager.guetter(this.joueur, this.vaisseau);
       }
@@ -963,6 +978,9 @@ export class Jeu {
           asphyxie: 'Plus d’oxygène.',
           givre: 'Pris par le givre.',
           cristal: 'Pris dans le cristal.',
+          pierre: 'Heurté par une pierre.',
+          pression: 'Écrasé sous la brume.',
+          soleil: 'Brûlé par la Veilleuse.',
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }
@@ -1244,7 +1262,9 @@ export class Jeu {
     const epaisseur = (atm?.epaisseurR ?? 0) * rayonCourant;
     const couleur = couleurVeilleuse(t / this.horloge.duree);
     this.vue.lumiere.diffuse = couleur;
-    this.lumiereProche.soleil.diffuse = couleur;
+    this.lumiereProche.soleil.diffuse = couleur.scale(
+      1 - this.ennuager(corpsCourant, oeil, t, couleur),
+    );
     const etatCiel: EtatCiel = {
       haut: normalize(sub(oeil, pCorps)),
       soleil: scale(versEtoile, 1 / dEtoile),
@@ -1256,8 +1276,34 @@ export class Jeu {
     };
     const jour = this.ciel.mettreAJour(etatCiel);
     this.brume.mettreAJour(corpsCourant, rayonCourant, etatCiel, qRot(q, v3(0, 0, 1)), jour);
+    const souffles = m.formes.get(corpsCourant)?.respirant;
+    if (souffles) noyer(this.scene, souffles.respiration.profondeur(qRot(qConj(m.rails.rotation(corpsCourant, t)), sub(oeil, pCorps)), t), jour); // prettier-ignore
     this.habitants?.eclairer(jour);
     this.interfaceFrame(oeil, q);
+  }
+
+  /** Nuages d'Osier, vus du sol comme de l'espace ; renvoie l'ombre du nuage qui passe sur l'œil. */
+  private ennuager(corps: string, oeil: Vec3, t: number, couleurSoleil: Color3): number {
+    const { rails } = this.monde;
+    const p = rails.position('osier', t);
+    const versLocal = qConj(rails.rotation('osier', t));
+    const o = qRot(versLocal, sub(oeil, p));
+    const soleil = qRot(versLocal, normalize(sub(rails.position('veilleuse', t), p)));
+    // Ils s'effacent avec la distance : 1 jusqu'à 12 rayons, 0 à 30.
+    const loin = length(o) / rails.def('osier').rayon;
+    const densiteAir = Math.min(1, Math.max(0, (30 - loin) / 18));
+    const { niveau } = this.preReglages;
+    const couche = rails.def('osier').rayon + NUAGES_OSIER.altitude_m;
+    this.nuages.mettreAJour({
+      oeil: scale(o, 1 / couche),
+      soleil,
+      couleurSoleil,
+      temps_s: t,
+      densiteAir,
+      niveau,
+    });
+    const dessous = length(o) < couche;
+    return corps === 'osier' && dessous && nuagesActifs(niveau) ? ombreNuageAuSol(o, soleil, t) : 0;
   }
 
   /** Le corps du joueur suit ce que fait la physique (repères de l'œil et du corps). */
@@ -1539,7 +1585,7 @@ export class Jeu {
   }
 
   /** Le froid gagne et s'en va lentement : une demi-minute pour givrer la visière. */
-  private ressentir(dt: number, t: number): { froid: number; chaud: number } {
+  private ressentir(dt: number, t: number): Climat {
     const j = this.joueur;
     const f = this.monde.formes.get(j.etat.corps);
     const dehors = this.mode === 'combinaison' && !j.abri && this.sousTerre() < 0.5;
@@ -1549,6 +1595,8 @@ export class Jeu {
     this.climat = {
       froid: Math.max(j.givre, vers(this.climat.froid, phase === 'nuit' ? 1 : 0)),
       chaud: vers(this.climat.chaud, phase === 'jour' ? 1 : 0),
+      pression: j.pression,
+      soleil: j.brulure,
     };
     return this.climat;
   }

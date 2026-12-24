@@ -14,7 +14,10 @@ import type { PrefabDef } from '../monde/village/prefabs';
 import { type Vec3, add, dot, length, normalize, scale, sub } from '../physics/vec3';
 import { chargerAsset } from './assets/chargeur';
 import type { VueCorps } from './vueCorps';
+import { SurfaceEau } from '../monde/village/surfaceEau';
+import { VueAnneauxEau } from './anneauxEau';
 import { Eau } from './eau';
+import { dessinerLit } from './litRiviere';
 import { emprise } from '../monde/village/disposition';
 import { Lanternes } from './lanternes';
 import { Faune } from './faune';
@@ -64,6 +67,8 @@ export class VueVillage {
   private readonly observateur: Observer<Scene>;
   private images = 0;
   readonly eau: Eau;
+  private readonly lit: Mesh[];
+  private readonly anneaux: VueAnneauxEau | null;
   readonly lanternes: Lanternes;
   readonly faune: Faune;
   readonly brises: Brises;
@@ -78,8 +83,13 @@ export class VueVillage {
     private readonly village: Village,
     private readonly options: OptionsVillage = {},
   ) {
-    this.eau = new Eau(scene, vue.racine, village);
     const niveau = options.preReglages?.niveau ?? 'haut';
+    const sol = (d: Vec3): number => vue.forme.hauteur!(d, 0);
+    const surface = new SurfaceEau(village, sol);
+    this.eau = new Eau(scene, vue.racine, village, surface, sol);
+    const an = vue.forme.anneauxEau;
+    this.anneaux = an ? new VueAnneauxEau(scene, vue.racine, village, an, this.eau) : null;
+    this.lit = dessinerLit(scene, vue.racine, village, surface, sol, VILLAGE.galets.nombre[niveau]);
     this.lanternes = new Lanternes(scene, vue.racine, village, VILLAGE.lanternes[niveau]);
     this.faune = new Faune(scene, vue.racine, village);
     this.brises = new Brises(scene, vue.racine, village);
@@ -283,6 +293,7 @@ export class VueVillage {
     const loin =
       length(cam) - this.village.rayon > VILLAGE.visibleJusqua_m || !this.vue.racine.isEnabled();
     if (!this.eau.mesh.isDisposed()) this.eau.mesh.setEnabled(!loin);
+    for (const m of this.lit) m.setEnabled(!loin);
     const dt = Math.min(0.1, this.scene.getEngine().getDeltaTime() / 1000);
     this.nuit = this.calculerNuit();
     const l = this.village.repere.local(normalize(cam));
@@ -293,6 +304,7 @@ export class VueVillage {
     if (!this.pret) return;
     this.lanternes.mettreAJour(cam, this.nuit, dansCombe);
     if (!loin) this.eau.animer(dt);
+    this.anneaux?.mettreAJour(dt, !loin);
     if (++this.images % VILLAGE.majLod_images !== 0 && !loin) return;
     for (const s of this.secteurs) {
       const d = Math.max(0, length(sub(s.centre, cam)) - s.rayon);

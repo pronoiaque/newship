@@ -23,9 +23,10 @@ import { BrasDroit } from './brasDroit';
 import { Etiquettes, type Hamac } from './etiquettes';
 import { type GenreObjet, ObjetTenu } from './objetTenu';
 import { Ruban } from './ruban';
+import { Contraintes } from './contraintes';
 import { Sons } from './sons';
 import { type InfosVol, Verriere } from './verriere';
-import { Visiere } from './visiere';
+import { type Climat, Visiere } from './visiere';
 
 /** Mesures d'une image, données par le jeu. */
 export interface EtatDiegese {
@@ -35,8 +36,8 @@ export interface EtatDiegese {
   pose: boolean;
   /** Vue de poursuite : rien n'est tenu en main. */
   dehors: boolean;
-  /** Froid et chaleur ressentis, de 0 à 1 : givre ou roussi au bord de la visière. */
-  climat: { froid: number; chaud: number };
+  /** Froid, chaleur, pression et plein soleil, de 0 à 1 : ils se lisent au bord de la visière. */
+  climat: Climat;
   /** Ce que fait le corps : élan des bras, main tendue. */
   allure: Allure;
   bracelet: Omit<InfosBracelet, 'message' | 'boucle'>;
@@ -79,6 +80,7 @@ export class Diegese implements Relais {
   readonly verriere: Verriere;
   readonly etiquettes: Etiquettes;
   private readonly visiere: Visiere;
+  private readonly contraintes: Contraintes;
   /** Leçon d'apprentissage, à la ceinture ; créée à la première leçon. */
   private ardoise: Ardoise | null = null;
   private readonly materiau: (m: MatiereObjet) => Material;
@@ -116,6 +118,7 @@ export class Diegese implements Relais {
     this.scene = scene;
     this.ruban = new Ruban(scene, this.mains, materiau);
     this.visiere = new Visiere(scene, this.mains);
+    this.contraintes = new Contraintes(scene, this.mains);
     this.verriere = new Verriere(scene, p.nasse.tableau);
     this.sons = new Sons(p.graphe);
     p.ui.relais = this;
@@ -250,6 +253,7 @@ export class Diegese implements Relais {
     this.sons.alerteAir(alerte as 0 | 1 | 2, now);
     const manque = alerte ? 1 - e.bracelet.o2_s / DIEGESE.o2Bas_s : 0;
     this.visiere.mettreAJour(dt, alerte ? 0.3 + 0.7 * manque : 0, e.climat);
+    if (this.contraintes.mettreAJour(e.climat.pression)) this.sons.verre(e.climat.pression);
 
     // --- Paroles ---
     const i = e.invite;

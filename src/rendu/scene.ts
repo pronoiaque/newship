@@ -1,3 +1,4 @@
+import { Comete } from './comete';
 import { VueNasse } from './nasse';
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
@@ -16,6 +17,7 @@ import { CreateTube } from '@babylonjs/core/Meshes/Builders/tubeBuilder';
 import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder';
 import type { Camera } from '@babylonjs/core/Cameras/camera';
 import { ATMOSPHERES } from '../config/valeurs';
+import { MateriauVeilleuse } from './materiaux/veilleuse';
 import type { Monde } from '../monde/monde';
 import { type Vec3, add, length, normalize, scale, sub } from '../physics/vec3';
 import { type Quat, qConj, qRot } from '../physics/quat';
@@ -47,6 +49,7 @@ function segment(m: Mesh, a: Vec3, b: Vec3, rayon: number): void {
 export class VueSysteme {
   readonly corps = new Map<string, VueCorps>();
   private readonly etoile: Mesh;
+  private readonly surface: MateriauVeilleuse;
   private readonly halo: Mesh;
   readonly lumiere: PointLight;
   readonly ambiant: HemisphericLight;
@@ -54,7 +57,7 @@ export class VueSysteme {
   private readonly atmos = new Map<string, Mesh>();
   private readonly anneau: Mesh[] = [];
   private readonly fil: Mesh;
-  private readonly queue: Mesh;
+  private readonly comete: Comete;
   private readonly fond: Mesh;
   readonly vaisseau: TransformNode;
   readonly nasse: VueNasse;
@@ -92,10 +95,8 @@ export class VueSysteme {
     // --- Étoile et halo ---
     const R0 = monde.rails.def('veilleuse').rayon;
     this.etoile = CreateSphere('veilleuse', { diameter: 2 * R0, segments: 48 }, scene);
-    const me = new StandardMaterial('mat-etoile', scene);
-    me.disableLighting = true;
-    me.emissiveColor = Color3.FromHexString('#ffd2a0');
-    this.etoile.material = me;
+    this.surface = new MateriauVeilleuse(scene);
+    this.etoile.material = this.surface.material;
     this.etoile.isPickable = false;
     this.halo = CreatePlane('halo', { size: R0 * 6 }, scene);
     const tex = new DynamicTexture('tex-halo', { width: 256, height: 256 }, scene, false);
@@ -178,17 +179,7 @@ export class VueSysteme {
     this.fil = CreateCylinder('fil', { height: 1, diameter: 2, tessellation: 6 }, scene);
     this.fil.material = mf;
     this.fil.isPickable = false;
-    const mq = new StandardMaterial('mat-queue', scene);
-    mq.disableLighting = true;
-    mq.emissiveColor = Color3.FromHexString('#9fd8ff');
-    mq.alpha = 0.35;
-    this.queue = CreateCylinder(
-      'queue',
-      { height: 1, diameterTop: 0, diameterBottom: 2, tessellation: 12 },
-      scene,
-    );
-    this.queue.material = mq;
-    this.queue.isPickable = false;
+    this.comete = new Comete(scene, monde.rails.def('errante').rayon);
 
     // --- Fond d'étoiles (points sur une grande sphère, suit la caméra) ---
     this.fond = this.creerFond();
@@ -272,6 +263,7 @@ export class VueSysteme {
     const relE = sub(pE, cam);
     this.etoile.position.set(relE.x, relE.y, relE.z);
     this.etoile.scaling.setAll(rE / m.rails.def('veilleuse').rayon);
+    this.surface.mettreAJour(t, undefined, camera.globalPosition);
     this.halo.position.copyFrom(this.etoile.position);
     this.halo.scaling.setAll(rE / m.rails.def('veilleuse').rayon);
     this.lumiere.position.copyFrom(this.etoile.position);
@@ -312,8 +304,8 @@ export class VueSysteme {
     const pEr = m.rails.position('errante', t);
     const dE = length(sub(pEr, pE));
     const Lq = Math.min(9000, 2.5e7 / Math.max(dE, 1500));
-    const bout = add(pEr, scale(normalize(sub(pEr, pE)), Lq));
-    segment(this.queue, sub(bout, cam), sub(pEr, cam), 90);
+    const marche = sub(m.rails.position('errante', t + 0.5), pEr);
+    this.comete.mettreAJour(sub(pEr, cam), sub(pE, cam), marche, Lq, 0.25 + 0.75 * (Lq / 9000), t);
 
     // Vaisseau.
     const rv = sub(vaisseau.p, cam);

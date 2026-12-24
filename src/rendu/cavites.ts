@@ -61,8 +61,8 @@ export class VueCavites {
     const nom = this.forme.creusements!.cavites[i]!.nom;
     const mesh = versMesh(`grotte-${nom}`, m, this.scene);
     mesh.setVerticesData('solLocal', solLocal, false, 4);
-    // Pas de givre sous terre ; sans cet attribut, le shader de Lisière lirait n'importe quoi.
-    if (this.forme.givre) {
+    // Rien de daté sous terre ; sans cet attribut, le shader (Lisière, Cendre) lirait n'importe quoi.
+    if (this.forme.givre || this.forme.epluche) {
       const nu = new Float32Array((m.positions.length / 3) * 4);
       for (let v = 0; v < nu.length / 4; v++) nu.set(m.normales.subarray(v * 3, v * 3 + 3), v * 4);
       mesh.setVerticesData('manteau', nu, false, 4);

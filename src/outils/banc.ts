@@ -9,6 +9,13 @@ import type { Jeu } from '../jeu/jeu';
 import { add, cross, normalize, scale } from '../physics/vec3';
 import { qAxeAngle, qEntre, qRot } from '../physics/quat';
 import { chargerAsset } from '../rendu/assets/chargeur';
+import {
+  type FamilleDrawCall,
+  type StatsFamille,
+  agregerFamilles,
+  classerMaillage,
+  formaterFamilles,
+} from './famillesDrawCalls';
 import { moyenneMax, type StatsFrames, statsFrames } from './statistiques';
 
 export interface ContexteBanc {
@@ -27,6 +34,8 @@ export interface ResultatSegment extends StatsFrames {
   drawCallsMax: number;
   trianglesMoyen: number;
   trianglesMax: number;
+  drawCallsParFamille?: Record<string, StatsFamille>;
+  maillagesNonClasses?: string[];
 }
 
 export interface ResultatBanc {
@@ -76,6 +85,8 @@ export class Banc {
   private durees: number[] = [];
   private drawCalls: number[] = [];
   private triangles: number[] = [];
+  private familles: Partial<Record<FamilleDrawCall, number>>[] = [];
+  private inconnus = new Set<string>();
   private readonly resultats: ResultatSegment[] = [];
 
   constructor(
@@ -183,20 +194,28 @@ export class Banc {
     }
     const seg = this.segments[this.index]!;
     seg.animer?.(dt / 1000, Math.min(1, this.ecoule / seg.duree_s));
+    const dcTotal = this.ctx.instrumentation.drawCallsCounter.current;
     this.durees.push(dt);
-    this.drawCalls.push(this.ctx.instrumentation.drawCallsCounter.current);
+    this.drawCalls.push(dcTotal);
     this.triangles.push(Math.round(this.ctx.scene.getActiveIndices() / 3));
+    this.familles.push(this.releverFamilles(dcTotal));
     if (this.ecoule >= seg.duree_s) {
       const dc = moyenneMax(this.drawCalls);
       const tr = moyenneMax(this.triangles);
-      this.resultats.push({
+      const drawCallsParFamille = agregerFamilles(this.familles);
+      const resultat: ResultatSegment = {
         nom: seg.nom,
         ...statsFrames(this.durees),
         drawCallsMoyen: dc.moyenne,
         drawCallsMax: dc.max,
         trianglesMoyen: tr.moyenne,
         trianglesMax: tr.max,
-      });
+        drawCallsParFamille,
+      };
+      if (this.inconnus.size > 0) {
+        resultat.maillagesNonClasses = [...this.inconnus].sort().slice(0, 10);
+      }
+      this.resultats.push(resultat);
       if (this.index + 1 < this.segments.length) this.passerAu(this.index + 1);
       else this.terminer();
     }
@@ -208,7 +227,82 @@ export class Banc {
     this.durees = [];
     this.drawCalls = [];
     this.triangles = [];
+    this.familles = [];
+    this.inconnus = new Set();
     this.etat = { phase: 'mesure', segment: this.segments[i]!.nom };
+  }
+
+  /** Estime la répartition des draw calls de la frame par famille (+ ombres et post/autres). */
+  private releverFamilles(totalDrawCalls: number): Partial<Record<FamilleDrawCall, number>> {
+    const parFamille: Partial<Record<FamilleDrawCall, number>> = {};
+    let sommePrincipal = 0;
+    const actifs = this.ctx.scene.getActiveMeshes();
+    for (let i = 0; i < actifs.length; i++) {
+      const m = actifs.data[i];
+      if (!m || !m.isVisible || !m.isEnabled()) continue;
+      if (m.hasThinInstances && (m as { thinInstanceCount?: number }).thinInstanceCount === 0) {
+        continue;
+      }
+      const n = m.subMeshes?.length ?? 0;
+      if (n <= 0) continue;
+      const famille = classerMaillage(m.name, m.material?.name);
+      parFamille[famille] = (parFamille[famille] ?? 0) + n;
+      sommePrincipal += n;
+      if (famille === 'autre' && this.inconnus.size < 32) this.inconnus.add(m.name);
+    }
+
+    let sommeOmbres = 0;
+    for (const light of this.ctx.scene.lights) {
+      if (!light.isEnabled()) continue;
+      const gen = light.getShadowGenerator() as {
+        numCascades?: number;
+        getShadowMap?: () => {
+          renderList?: ({
+            isVisible: boolean;
+            isEnabled: () => boolean;
+            subMeshes?: { length: number };
+          } | null)[];
+          getCustomRenderList?: (
+            passe: number,
+            liste: unknown,
+            n: number,
+          ) =>
+            | ({
+                isVisible: boolean;
+                isEnabled: () => boolean;
+                subMeshes?: { length: number };
+              } | null)[]
+            | null
+            | undefined;
+        } | null;
+      } | null;
+      const carte = gen?.getShadowMap?.();
+      if (!carte) continue;
+      if (typeof gen?.numCascades === 'number' && carte.getCustomRenderList) {
+        // Réutilise le cache par renderId créé par `LumiereProche` pour chaque cascade CSM.
+        for (let p = 0; p < gen.numCascades; p++) {
+          const liste = carte.getCustomRenderList(
+            p,
+            carte.renderList,
+            carte.renderList?.length ?? 0,
+          );
+          if (!liste) continue;
+          for (const m of liste) {
+            if (!m || !m.isVisible || !m.isEnabled()) continue;
+            sommeOmbres += m.subMeshes?.length ?? 0;
+          }
+        }
+      } else if (carte.renderList) {
+        for (const m of carte.renderList) {
+          if (!m || !m.isVisible || !m.isEnabled()) continue;
+          sommeOmbres += m.subMeshes?.length ?? 0;
+        }
+      }
+    }
+    if (sommeOmbres > 0) parFamille.ombres = sommeOmbres;
+    const postAutres = Math.max(0, totalDrawCalls - sommePrincipal - sommeOmbres);
+    if (postAutres > 0) parFamille.post_autres = postAutres;
+    return parFamille;
   }
 
   private terminer(): void {
@@ -241,10 +335,12 @@ export class Banc {
     const el = document.createElement('div');
     el.className = 'ns-banc';
     const lignes = r.segments
-      .map(
-        (s) =>
-          `<tr><td>${s.nom}</td><td>${s.ips}</td><td>${s.p95Ms}</td><td>${s.p99Ms}</td><td>${s.drawCallsMoyen} / ${s.drawCallsMax}</td><td>${s.trianglesMoyen.toLocaleString('fr-FR')}</td></tr>`,
-      )
+      .map((s) => {
+        const detail = s.drawCallsParFamille
+          ? `<br/><small>${formaterFamilles(s.drawCallsParFamille, 10)}</small>`
+          : '';
+        return `<tr><td>${s.nom}${detail}</td><td>${s.ips}</td><td>${s.p95Ms}</td><td>${s.p99Ms}</td><td>${s.drawCallsMoyen} / ${s.drawCallsMax}</td><td>${s.trianglesMoyen.toLocaleString('fr-FR')}</td></tr>`;
+      })
       .join('');
     el.innerHTML = `
       <h2>Banc « ${r.scene} » — ${r.atteint ? 'cible atteinte' : 'cible manquée'}</h2>

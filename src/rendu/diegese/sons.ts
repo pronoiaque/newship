@@ -58,6 +58,13 @@ export class Sons {
     this.souffle(900, 0.45, 0.16, 0.3);
   }
 
+  /** Le verre travaille sous la pression : un craquement sec, plus grave à mesure qu'il cède. */
+  verre(pression: number): void {
+    this.souffle(5200 - 2600 * pression, 0.05, 0.3);
+    this.souffle(2400 - 1500 * pression, 0.09, 0.25, 0.05);
+    this.note(150 - 70 * pression, 0.4, 0.12, 0.03);
+  }
+
   /** Le tambour du Quêteur tombe dans son cran. */
   cran(): void {
     this.souffle(1700, 0.035, 0.3);
