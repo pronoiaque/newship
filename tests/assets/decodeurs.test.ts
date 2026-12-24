@@ -75,18 +75,18 @@ describe('verifierDecodeurs', () => {
     expect(manquants).toEqual([...DECODEURS_REQUIS]);
   });
 
-  it('signale les rejets réseau et gère un 405 en repliant sur GET', async () => {
-    const appels: string[] = [];
+  it('signale un rejet du réseau, et ne demande que des GET (hors ligne, le cache répond)', async () => {
+    const methodes: (string | undefined)[] = [];
     const manquants = await verifierDecodeurs(
       base,
       async (url, init) => {
-        appels.push(`${init?.method}:${url}`);
+        methodes.push(init?.method);
         if (String(url).includes('meshopt')) throw new Error('réseau');
-        return init?.method === 'HEAD' ? fauxReponse(405) : fauxReponse(200);
+        return fauxReponse(200);
       },
       origine,
     );
     expect(manquants).toEqual(['decodeurs/meshopt_decoder.js']);
-    expect(appels.some((a) => a.startsWith('GET:') && a.includes('ktx2'))).toBe(true);
+    expect(methodes.every((m) => m === undefined || m === 'GET')).toBe(true);
   });
 });

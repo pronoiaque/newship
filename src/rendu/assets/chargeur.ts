@@ -25,8 +25,8 @@ export async function verifierDecodeurs(
   for (const chemin of DECODEURS_REQUIS) {
     const url = origine ? new URL(`${base}${chemin}`, origine).href : `${base}${chemin}`;
     try {
-      let res = await fetcher(url, { method: 'HEAD' });
-      if (res.status === 405) res = await fetcher(url, { method: 'GET' });
+      // GET, et pas HEAD : hors ligne, le service worker ne répond qu'aux GET.
+      const res = await fetcher(url);
       const type = res.headers.get('content-type') ?? '';
       if (!res.ok || type.toLowerCase().includes('text/html')) manquants.push(chemin);
     } catch {
