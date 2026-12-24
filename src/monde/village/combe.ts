@@ -139,11 +139,24 @@ export class Combe {
     this.longueur = L;
     let min = Infinity;
     for (let u = 0; u <= Math.ceil(L); u++) {
+      // L'eau se tient sous la berge la plus basse, pas sous l'axe : à flanc de colline, elle
+      // coulerait au-dessus du sol d'aval.
       const [x, z] = this.pointRiviere(u);
-      const h = this.profil(x, z, base(repere.dir(x, z)), true) - VILLAGE.eauSousSol_m;
-      min = Math.min(min, h);
+      const [xa, za] = this.pointRiviere(Math.max(0, u - 1));
+      const [xb, zb] = this.pointRiviere(u + 1);
+      const l = Math.hypot(xb - xa, zb - za) || 1;
+      let h = Infinity;
+      for (let s = -VILLAGE.berges_m; s <= VILLAGE.berges_m; s += 1) {
+        const [bx, bz] = [x - ((zb - za) / l) * s, z + ((xb - xa) / l) * s];
+        h = Math.min(h, this.profil(bx, bz, base(repere.dir(bx, bz)), true));
+      }
+      min = Math.min(min, h - VILLAGE.eauSousSol_m);
       this.niveaux.push(min);
     }
+    // Trop raide, le lit d'aval entaille les deux berges et l'eau fuit : l'érosion remonte le cours
+    // et adoucit la pente, en creusant l'amont.
+    for (let u = this.niveaux.length - 2; u >= 0; u--)
+      this.niveaux[u] = Math.min(this.niveaux[u]!, this.niveaux[u + 1]! + VILLAGE.penteEau);
   }
 
   /** Point de la rivière à l'abscisse u (m). */
@@ -238,9 +251,7 @@ export class Combe {
     )
       return h;
     const { x, z } = this.repere.local(d);
-    let out = this.profil(x, z, h, true);
-    out = Math.min(out, this.lit(x, z));
-    return out;
+    return Math.min(this.profil(x, z, h, true), this.lit(x, z));
   }
 
   /**
@@ -265,10 +276,12 @@ export class Combe {
       const t = sat(((x - ax) * dx + (z - az) * dz) / L2);
       const d = Math.hypot(x - ax - dx * t, z - az - dz * t);
       const eau = this.niveauEau(acc + t * L);
-      const v =
-        d < hw
-          ? eau - VILLAGE.litProfondeur_m * (1 - (d / hw) ** 2)
-          : eau + (d - hw) * VILLAGE.pente_berge;
+      let v = eau - VILLAGE.litProfondeur_m * (1 - (d / hw) ** 2);
+      if (d >= hw) {
+        // Le niveau suit la berge basse : on rattrape l'écart pour ne pas rogner les collines.
+        const e = d - hw;
+        v = eau + e * VILLAGE.pente_berge + VILLAGE.rattrape_m * lisse(e / 18);
+      }
       if (v < best) best = v;
       acc += L;
     }

@@ -147,6 +147,43 @@ export const LISIERE = {
   cite: { lat: 13.8, lon: -119.5, fond_m: 28, bord_m: 95, profondeur_m: 26, glace_m: 24 },
 } as const;
 
+/** [cendre] — EVO-15 : la nuit qui accélère, les feuillets qu'elle perd, le plein soleil mortel. */
+export const CENDRE = {
+  /** Épaisseur d'un feuillet, part de la montée entre deux, bord retroussé (m). */
+  feuillet_m: 1.8,
+  marche: 0.34,
+  levre_m: 0.18,
+  /** Champ du relief : sûr jusqu'à une pente de 2 (63°) ; au ras du sol, il suit la pente. */
+  facteur: 0.45,
+  /** Les deux couches qui partent : celle du dessus, celle du dessous (m). */
+  haut_m: 2.3,
+  bas_m: 2,
+  /** Longitude (°, sans retour) où commence l'aube qui arrache chacune : premier tour, puis troisième. */
+  coutureHaut_deg: -40,
+  coutureBas_deg: 620,
+  /** Amincissement de part et d'autre de ce méridien, et largeur de l'effritement après l'aube (°). */
+  couture_deg: 14,
+  chute_deg: 10,
+  /** Fondu autour des lieux protégés (m) et rayon protégé autour d'un lieu (m). */
+  fondu_m: 18,
+  nu_m: 9,
+  /**
+   * Plein soleil : temps mortel, apaisement complet à l'ombre (s). Sous `seuil`, la part visible du
+   * disque ne fait rien ; dès la moitié du disque (large de 60° au moins), c'est le plein soleil.
+   */
+  mortel_s: 6,
+  apaisement_s: 10,
+  seuil: 0.15,
+  plein: 0.5,
+  /** Creux et sommets extrêmes du relief (m) : bornes des rayons lancés vers la Veilleuse. */
+  creuxMax_m: 12,
+  sommetMax_m: 20,
+  /** Tranchée d'ombre : profondeur, demi-longueur de la voûte, demi-largeur (m), pente des rampes. */
+  tranchee: { profond_m: 14, voute_m: 33, large_m: 2.6, pente: 0.42 },
+  /** Puits de lumière : place, rayon, profondeur de la salle (m), hauteur du Thermomètre (m). */
+  puits: { lat: 0, lon: 132, rayon_m: 3, profond_m: 34, thermometre_m: 20 },
+} as const;
+
 // [escarbille] — EVO-07 : jets de gaz réguliers et Aiguille amarrée.
 export const ESCARBILLE = {
   rayonBouche_m: 3.4,
@@ -580,6 +617,43 @@ export const REFLUX = {
   usureAir: 3,
 } as const;
 
+// [soufflet] — la respiration, sa nappe de brume, les gorges et leurs lieux (EVO-09).
+export const SOUFFLET = {
+  /** Quatre temps, deux longs, deux brefs (s) : expiration, poumon vide, inspiration, plein. */
+  temps_s: [85, 35, 85, 35],
+  /** Altitude de la nappe, poumon plein et poumon vide (m). */
+  plein_m: 22,
+  vide_m: -108,
+  /** Bourrelet sous l'étoile et creux à l'opposé (m) : au réveil, puis quand elle a gonflé. */
+  bourrelet_m: [8, 20],
+  creux_m: [6, 8],
+  /** Sous la nappe, la pression tue en ce temps (s) ; la combinaison s'en remet en celui-ci. */
+  pression_s: 10,
+  relache_s: 14,
+  /** On voit à cette distance sous la nappe (m). */
+  vue_m: 15,
+  /** Part gardée du relief d'origine sur les plaines. */
+  plaine: 0.65,
+  /** Gorges : altitude du fond, demi-largeur du fond, paliers tous les 20 m (m). */
+  gorge: {
+    fond_m: -108,
+    demiFond_m: 9,
+    paliers_m: [-80, -60, -40, -20, 0],
+    /** Paroi du chemin, puis paroi d'en face : largeur des paliers (m) et pente. */
+    palier_m: [3, 1.2],
+    pente: [5, 8],
+    /** Tuyaux d'orgue : saillie et largeur d'une colonne (m). */
+    tuyau_m: 0.8,
+    tuyauLarge_m: 5.5,
+  },
+  /** Voie taillée dans la paroi : pente, demi-largeur (m), raideur du talus. */
+  voie: { pente: 0.48, demi_m: 2.2, talus: 5 },
+  /** Buttes : altitude du sommet (m), au-dessus de toute marée ; pente de leurs flancs. */
+  butte: { corniche_m: 34, abris_m: 35, valve_m: 34, refuge_m: 36, pente: 0.5 },
+  /** Valve du nord : rayon de l'anneau, hauteur de l'axe, recul derrière le lieu (m). */
+  valve: { lames: 12, rayon_m: 16, axe_m: 9.2, recul_m: 13, ouverture_deg: 78, repos_deg: 2 },
+} as const;
+
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)
 export const CREUSEMENTS = {
   /** Champ d'un sommet : sûr jusqu'à une pente de 1,6 (58°). */
@@ -986,7 +1060,12 @@ export const VILLAGE = {
   litProfondeur_m: 1.1,
   pente_berge: 0.5,
   /** L'eau affleure sous le sol le plus bas rencontré depuis la source (m). */
-  eauSousSol_m: 0.35,
+  eauSousSol_m: 0.15,
+  penteEau: 0.35,
+  /** Demi-largeur où l'on cherche la berge la plus basse (m). */
+  berges_m: 7,
+  /** Ce que les flancs de la vallée regagnent en s'éloignant du lit (m). */
+  rattrape_m: 2,
   /** Facteur de Lipschitz du champ d'écorce d'Osier (pente ≤ 0,62 dans la combe, comme ailleurs). */
   facteurSdfOsier: 0.85,
   /**
@@ -1017,10 +1096,17 @@ export const VILLAGE = {
   visibleJusqua_m: 3000,
   /** Budget de draw calls du village (prefabs + eau), hors ombres. */
   budgetDrawCalls: 120,
-  /** Eau : vitesse du courant (m/s), échelle des normales (m), largeur de l'écume (m). */
+  /** Eau : vitesse du courant (m/s). */
   eauVitesse_ms: 0.35,
-  eauEchelleNormales_m: 6,
-  eauEcume_m: 0.9,
+  /** Anneaux d'eau : distance aux bouts de la rivière, rayon, hauteur du centre (m), lanternes. */
+  anneaux: { bout_m: 4, rayon_m: 2.7, centre_m: 1.1, lanternes: 3, derive_ms: 0.9 },
+  /** Galets : nombre par niveau, demi-axes extrêmes (m), demi-largeur du lit de gravier (m). */
+  galets: {
+    nombre: { bas: 350, moyen: 900, haut: 1800, ultra: 2600 },
+    petit_m: 0.05,
+    gros_m: 0.36,
+    bord_m: 4.6,
+  },
   // ---- S3 : la vie (props, lanternes, faune, brises, ambiances) ----
   /** Les props d'emprise plus petite (m) ne sont plus affichés au-delà du LOD1. */
   propPetit_m: 1,

@@ -1,3 +1,4 @@
+import { Comete } from './comete';
 import { VueNasse } from './nasse';
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
@@ -54,7 +55,7 @@ export class VueSysteme {
   private readonly atmos = new Map<string, Mesh>();
   private readonly anneau: Mesh[] = [];
   private readonly fil: Mesh;
-  private readonly queue: Mesh;
+  private readonly comete: Comete;
   private readonly fond: Mesh;
   readonly vaisseau: TransformNode;
   readonly nasse: VueNasse;
@@ -178,17 +179,7 @@ export class VueSysteme {
     this.fil = CreateCylinder('fil', { height: 1, diameter: 2, tessellation: 6 }, scene);
     this.fil.material = mf;
     this.fil.isPickable = false;
-    const mq = new StandardMaterial('mat-queue', scene);
-    mq.disableLighting = true;
-    mq.emissiveColor = Color3.FromHexString('#9fd8ff');
-    mq.alpha = 0.35;
-    this.queue = CreateCylinder(
-      'queue',
-      { height: 1, diameterTop: 0, diameterBottom: 2, tessellation: 12 },
-      scene,
-    );
-    this.queue.material = mq;
-    this.queue.isPickable = false;
+    this.comete = new Comete(scene, monde.rails.def('errante').rayon);
 
     // --- Fond d'étoiles (points sur une grande sphère, suit la caméra) ---
     this.fond = this.creerFond();
@@ -312,8 +303,8 @@ export class VueSysteme {
     const pEr = m.rails.position('errante', t);
     const dE = length(sub(pEr, pE));
     const Lq = Math.min(9000, 2.5e7 / Math.max(dE, 1500));
-    const bout = add(pEr, scale(normalize(sub(pEr, pE)), Lq));
-    segment(this.queue, sub(bout, cam), sub(pEr, cam), 90);
+    const marche = sub(m.rails.position('errante', t + 0.5), pEr);
+    this.comete.mettreAJour(sub(pEr, cam), sub(pE, cam), marche, Lq, 0.25 + 0.75 * (Lq / 9000), t);
 
     // Vaisseau.
     const rv = sub(vaisseau.p, cam);

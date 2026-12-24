@@ -3,6 +3,7 @@ import { cross, length, normalize, scale, sub } from '../../physics/vec3';
 import type { Forme } from './formes';
 import { gradient } from './sdf';
 import { CREUSEMENTS } from '../../config/valeurs';
+import { manteauCendre } from '../mondes/cendreManteau';
 
 /** Données de maillage indépendantes du moteur (testables sous Node). */
 export interface Maillage {
@@ -12,7 +13,10 @@ export interface Maillage {
   indices: Uint32Array;
   /** Centre (repère du corps) : les positions lui sont relatives (précision float32). */
   centre: Vec3;
-  /** Manteau de givre (Lisière) : normale de l'état gelé (xyz) et épaisseur (w, m) par sommet. */
+  /**
+   * Manteau daté : normale de l'état entier (xyz) et, en w, l'épaisseur (Lisière, m) ou les deux
+   * couches codées (Cendre, `mondes/cendreManteau.ts`).
+   */
   manteau?: Float32Array;
 }
 
@@ -145,7 +149,17 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
   if (givre)
     for (let q = 0; q < S * S; q++)
       if (fleche[q]! > 1000) epais[q] = Math.max(0, epais[q]! - (fleche[q]! - 1000));
-  const gele = givre ? pts.map((p, q) => scale(p, 1 + epais[q]! / length(p))) : pts;
+  // Cendre : les couches que l'aube arrache.
+  const feuillets = forme0.epluche
+    ? manteauCendre(forme0.epluche, pts, S, (i, j) =>
+        directionCube(k.face, u0 + (i - 0.5) * du, v0 + (j - 0.5) * du),
+      )
+    : null;
+  const gele = feuillets
+    ? feuillets.plein
+    : givre
+      ? pts.map((p, q) => scale(p, 1 + epais[q]! / length(p)))
+      : pts;
   const centre = scale(directionTuile(k), forme.rayon + forme.hauteur(directionTuile(k), t));
   const V = segments + 1;
   const nb = V * V + 4 * segments;
@@ -154,11 +168,14 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
   const couleurs = new Float32Array(nb * 4);
   const P = (i: number, j: number) => pts[j * S + i]!;
   let w = 0;
-  const manteau = givre ? new Float32Array(nb * 4) : undefined;
+  const manteau = givre || feuillets ? new Float32Array(nb * 4) : undefined;
   const ecrire = (p: Vec3, nn: Vec3, i: number, j: number) => {
     if (manteau) {
       const g = normaleEn(i, j, gele);
-      manteau.set([g.x, g.y, g.z, epais[j * S + i]!], w * 4);
+      manteau.set(
+        [g.x, g.y, g.z, feuillets ? feuillets.codes[j * S + i]! : epais[j * S + i]!],
+        w * 4,
+      );
     }
     const c = forme.couleur(p, nn, t);
     positions[w * 3] = p.x - centre.x;

@@ -41,7 +41,9 @@ const places: Record<string, PlaceMonument> = {};
 
 for (const nom of NOMS_MONUMENTS) {
   const lieu = u.lieux.find((l) => l.id === SITES_MONUMENTS[nom])!;
-  const sol = monde.formes.get(lieu.corps) as Terrain;
+  // Cendre : la terrasse se taille dans le sol qui reste après toutes les aubes.
+  const astre = monde.formes.get(lieu.corps)!;
+  const sol = (astre.epluche ? astre.sec : astre) as Terrain;
   const R = sol.rayon;
   const { rayon_m } = DONNEES_MONUMENTS[nom];
   const c = dirLatLon(lieu.position!.lat, lieu.position!.lon);

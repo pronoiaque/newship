@@ -366,28 +366,32 @@ export class Rails {
     return seuil + ecart * Math.sin((Math.PI * (t - t0)) / (t1 - t0));
   }
 
-  /** Angle parcouru par Cendre sur sa spirale (intégré une fois, au pas de 0,5 s). */
+  /**
+   * Angle parcouru par Cendre sur sa spirale (intégré une fois, au pas de 0,5 s). Entre deux points, la
+   * vitesse angulaire varie sans saut : sinon le sol donnerait un à-coup deux fois par seconde.
+   */
   private angleCendre(t: number): number {
     const tA = this.tCendre();
     const pas = 0.5;
+    const r = this.def('cendre').rail;
+    if (r.type !== 'cendre') throw new Error('rail de Cendre');
+    const Rfin = rayonEtoile(this.R0, tA, this.duree);
+    const mu = this.mu('veilleuse');
+    const omega = (i: number): number => {
+      const rr = Rfin + (r.a0 - Rfin) * Math.max(0, 1 - (i * pas) / tA) ** 1.5;
+      return Math.sqrt(mu / (rr * rr * rr));
+    };
     if (!this.cendreTable) {
-      const r = this.def('cendre').rail;
-      if (r.type !== 'cendre') throw new Error('rail de Cendre');
-      const Rfin = rayonEtoile(this.R0, tA, this.duree);
-      const mu = this.mu('veilleuse');
-      const n = Math.ceil(tA / pas) + 2;
-      const tab = new Float64Array(n);
-      for (let i = 1; i < n; i++) {
-        const tm = (i - 0.5) * pas;
-        const rr = Rfin + (r.a0 - Rfin) * Math.max(0, 1 - tm / tA) ** 1.5;
-        tab[i] = tab[i - 1]! + Math.sqrt(mu / (rr * rr * rr)) * pas;
-      }
+      const tab = new Float64Array(Math.ceil(tA / pas) + 2);
+      for (let i = 1; i < tab.length; i++)
+        tab[i] = tab[i - 1]! + ((omega(i - 1) + omega(i)) / 2) * pas;
       this.cendreTable = tab;
     }
-    const x = Math.max(0, t) / pas;
-    const i = Math.min(Math.floor(x), this.cendreTable.length - 2);
-    const f = x - i;
-    return this.cendreTable[i]! * (1 - f) + this.cendreTable[i + 1]! * f;
+    // Avant t = 0, on prolonge : la vitesse au départ de la boucle est juste.
+    const i = Math.max(0, Math.min(Math.floor(t / pas), this.cendreTable.length - 2));
+    const u = t - i * pas;
+    const [a, b] = [omega(i), omega(i + 1)];
+    return this.cendreTable[i]! + a * u + ((b - a) * u * u) / (2 * pas);
   }
 
   /** Corps dont la position dépend de l'étoile seulement (pour la carte, la trajectoire). */

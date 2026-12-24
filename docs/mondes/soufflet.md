@@ -3,8 +3,8 @@
 > Planète, R = 600 m, g = 12 m/s², à 18 500 m de la Veilleuse. 17 lieux, 4 critiques (so1, so3, so5,
 > so6). Avec sa lune **Bulle**, 9 lieux.
 
-**Aujourd'hui dans le code** : relief `canyons` de −36 à +25 m, sans paroi raide. `souffle(t)` existe,
-mais rien ne le lit : ni brume, ni vent, ni pression. Tout ce qui suit est proposé.
+**Fait** : la respiration à quatre temps et sa nappe, trois gorges à gradins, la pression et ses signes,
+so1, so3, so5, so6. **Reste** : voir la dernière section. Le reste de la fiche est la proposition.
 
 ## En deux secondes
 
@@ -35,8 +35,8 @@ sortie qui se calcule, pas la course.
 | −80 m | 86 s | 1:00 → 2:25 |
 | −105 m | 50 s | 1:17 → 2:08 |
 
-La courbe actuelle (un sinus redressé) a un point anguleux : la brume y repartirait d'un coup sec. La
-courbe à quatre temps le supprime et garde les mêmes extrêmes, à 0:00 et vers 2:00.
+L'ancienne courbe (un sinus redressé) avait un point anguleux : la brume y serait repartie d'un coup sec.
+La courbe à quatre temps le supprime et garde les mêmes extrêmes, à 0:00 et vers 2:00.
 
 ### La part de l'étoile
 
@@ -92,8 +92,6 @@ sous le pas. L'attraction de Soufflet y domine (9 m/s²) : à l'intérieur, le b
   dizaine de `sdBoite` orientées selon `t` suffit.
 - La Grande Valve bloquée est une date enregistrée : après elle, `s(t)` est gelé.
 
-**Limite actuelle** : `Forme.fluide` décrit un liquide au rayon fixe. Il faut lui passer l'horloge.
-
 ## Budget
 
 650 000 triangles et 120 draw calls en Haut, 280 000 et 90 en Moyen. La nappe est une seule couche
@@ -111,3 +109,39 @@ transparente ; vue de l'orbite, elle devient opaque. CPU : 2,5 ms.
 - Deux captures à deux minutes d'écart semblent montrer deux planètes.
 - Du haut de la corniche, un testeur prédit le retour de la brume dès le deuxième cycle.
 - Le bord de la nappe contre la roche est doux : aucune ligne d'intersection nette.
+
+## Choix faits en codant
+
+- **Une seule courbe** : `src/monde/respiration.ts`. `evenements.souffle`, la pression, la Valve et le
+  shader la lisent. `souffle(t)` n'était lu par personne ; les textes (deux minutes, deux minutes ;
+  quatre temps, deux longs, deux brefs) disaient déjà la nouvelle courbe.
+- **La gorge s'ouvre en V** : 18 m au fond et environ 70 m entre les bords. Des paliers tous les vingt
+  mètres et des parois marchables par endroits ne tiennent pas dans 18 à 40 m de large. Les deux parois
+  diffèrent : larges paliers du côté du chemin, tuyaux d'orgue plus raides en face.
+- **Une voie taillée** descend chaque gorge : pente 0,48, 4,4 m de large, bornée de petites lueurs. Sans
+  elle, un marcheur glisse (limite de 35°).
+- **so1 → −80 m → so1**, mesuré avec le vrai `Joueur` : 38 s de descente et 40 s de remontée en courant,
+  65 s et 70 s en marchant. En courant, un départ réussit de 0:18 à 1:50 du cycle. À 1:55 et à 2:00, on
+  meurt en remontant.
+- **La voie critique est de nuit** : la nappe garde donc une clarté minimale, et les bornes luisent.
+- **Buttes** : so1, so5 et so6 ne dominaient pas la marée ; leurs sommets sont à +34 et +35 m. Deux
+  refuges à +36 m coupent la traversée de so5 à so6, qui prend environ 150 s d'une traite.
+- **Plaines adoucies** : on garde 65 % du relief d'origine, qui faisait glisser une fois sur dix.
+- **La Valve est debout**, à demi enfouie, pour qu'on lise ses douze lames depuis la plaine. Quatre arcs
+  s'allument l'un après l'autre sur l'anneau, et une perle y court : le rythme se lit sans texte. Les
+  tuyaux de so3 luisent aux mêmes temps.
+- **so12** est posé au fond d'une gorge, à −108 m. À marée basse, il garde
+  6 m puis 0,5 m de brume, et ne se découvre qu'au sixième souffle, vers 21:42.
+- **La nappe** réutilise les tuiles du sol, levées par le shader : l'épaisseur de brume est connue en
+  chaque point, donc le bord contre la roche est doux. Sous quatorze mètres de brume, le sol vu d'en haut
+  n'est pas dessiné.
+- **La visière** ne se fend pas pour de bon : des lignes de contrainte gagnent vers le centre avec un
+  craquement à chaque cran, puis se referment à l'air libre.
+
+## Reste
+
+- Soulèvement des plaines-membranes, cheminées, so7 (Lac de pression), so16 (Grande Valve et marée figée).
+- so10 et so15 sont sous la marée haute : leurs habitants vivraient noyés. À percher.
+- Son de la planète, étouffement du son sous la nappe.
+- La porte de so3 ne s'ouvre pas encore : l'accord de souffle reste à brancher.
+- **Bulle**. `src/monde/rails.ts` y garde une copie de l'ancienne courbe, à remplacer par `souffle()`.

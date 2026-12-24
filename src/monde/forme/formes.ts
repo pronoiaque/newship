@@ -4,7 +4,7 @@ import { type Vec3, dot, length, normalize, scale, sub, v3 } from '../../physics
 import type { Rails } from '../rails';
 import type { Evenements } from '../evenements';
 import { Bruit, hachage } from './bruit';
-import { DIAPASON, FACETTES, LISIERE, VILLAGE } from '../../config/valeurs';
+import { CENDRE, DIAPASON, FACETTES, LISIERE, VILLAGE } from '../../config/valeurs';
 import { Chant } from '../chant';
 import { ancresCavite, racinesDeLumiere } from '../mondes/diapason';
 import { Croute } from '../mondes/croute';
@@ -15,14 +15,24 @@ import { Creusements } from './creusements';
 import { couloirs } from '../chemins/degagement';
 import { SolLisiere } from '../mondes/lisiere';
 import type { Aplat } from '../monuments';
+import { SolCendre, reliefFeuillets } from '../mondes/cendre';
+import {
+  type OuvragesCendre,
+  dirPuits,
+  ouvragesCendre,
+  planCendre,
+} from '../mondes/cendreOuvrages';
 import { passagesANu, planEscarbille, planLisiere } from '../mondes/creux';
 import { ouvragesLisiere } from '../mondes/ouvragesLisiere';
+import { AnneauxEau } from '../village/anneauxEau';
 import { Gouffre } from '../mondes/gouffre';
 import { OuvragesDiapason } from '../mondes/ouvragesDiapason';
 import { Structures } from '../mondes/structures';
 import { SolReflux, terrasses } from '../mondes/solReflux';
 import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
+import { habillerSoufflet } from '../mondes/soufflet';
+import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
 import {
@@ -75,6 +85,10 @@ export interface Forme {
   creusements?: Creusements | undefined;
   /** Manteau de givre de Lisière (EVO-07) : le sol monte et descend avec l'aube. */
   givre?: SolLisiere | undefined;
+  /** Feuillets de Cendre (EVO-15) : le sol perd une couche à l'aube, et ne remonte jamais. */
+  epluche?: SolCendre | undefined;
+  /** Mésange, stèle et Thermomètre de Cendre. */
+  ouvragesCendre?: OuvragesCendre | undefined;
   /** Ouvrages tisserands posés sur l'écorce : dessin et contact. */
   structures?: Structures | undefined;
   /** Ouvrages qui répondent au Chant (Diapason). */
@@ -82,6 +96,10 @@ export interface Forme {
   gouffre?: Gouffre | undefined;
   /** Ruines qui remontent, et leur sol (Reflux). */
   reflux?: OuvragesReflux | undefined;
+  /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
+  respirant?: OuvragesSoufflet | undefined;
+  /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
+  anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
   jets?: Jets | undefined;
   /** Lieux portés par un ouvrage, hors du sol. */
@@ -129,6 +147,7 @@ type Style =
   | 'glace'
   | 'roche'
   | 'braise'
+  | 'feuillets'
   | 'poussiere';
 
 interface ParamsEcorce {
@@ -146,7 +165,7 @@ const STYLES: Record<string, ParamsEcorce> = {
   reflux: { amp: 0.06, freq: 2.2, octaves: 6, style: 'plateaux' },
   ourlet: { amp: 0.05, freq: 3, octaves: 6, style: 'dunes' },
   frimas: { amp: 0.1, freq: 2.5, octaves: 6, style: 'glace' },
-  cendre: { amp: 0.08, freq: 3, octaves: 6, style: 'braise' },
+  cendre: { amp: 0.06, freq: 3, octaves: 6, style: 'feuillets' },
   escarbille: { amp: 0.1, freq: 3, octaves: 6, style: 'braise' },
   bobine: { amp: 0.06, freq: 3, octaves: 5, style: 'crateres' },
   pelote: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
@@ -189,6 +208,8 @@ export class Ecorce implements Forme {
   facteur = 0.85;
   /** Manteau de givre (Lisière), ajouté au relief sec. */
   givre?: SolLisiere;
+  epluche?: SolCendre;
+  ouvragesCendre?: OuvragesCendre;
   structures?: Structures;
   chantants?: OuvragesDiapason;
   jets?: Jets;
@@ -196,6 +217,8 @@ export class Ecorce implements Forme {
   gouffre?: Gouffre;
   reflux?: OuvragesReflux;
   solReflux?: SolReflux;
+  respirant?: OuvragesSoufflet;
+  anneauxEau?: AnneauxEau;
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
   creusements?: Creusements;
@@ -245,12 +268,14 @@ export class Ecorce implements Forme {
   /** Taille une terrasse plane (avant tout maillage). */
   aplanir(a: Aplat): void {
     this.aplats.push(a);
+    this.epluche?.proteger(a.dir, a.dehors * this.rayon);
   }
 
   /** Relief brut, sans les terrasses. */
   brute(d: Vec3, t: number): number {
     if (this.facettes)
       return this.facettes.hauteur(scale(d, this.rayon)) - FACETTES.creux * this.amp;
+    if (this.p.style === 'feuillets') return reliefFeuillets(this.bruit, d);
     const B = this.bruit;
     const f = this.p.freq;
     const A = this.amp;
@@ -319,6 +344,7 @@ export class Ecorce implements Forme {
   /** Relief modelé (combe), avant les montagnes, les canyons et les grottes. */
   hauteurSansCreusements(d: Vec3, t: number): number {
     const h = this.hauteurSeche(d, t);
+    if (this.epluche) return h + this.epluche.epaisseur(d, t);
     return this.givre ? this.givre.hauteur(d, h, t) : h;
   }
 
@@ -348,6 +374,17 @@ export class Ecorce implements Forme {
     this.sec = sec;
   }
 
+  /** Cendre : pose les couches que l'aube arrache ; ce qui ne bouge pas se pose sur le sol d'après. */
+  eplucher(rails: Rails): SolCendre {
+    this.epluche = new SolCendre(rails, this.bruit, this.rayon);
+    this.facteur = CENDRE.facteur;
+    (this as { rayonEnglobant: number }).rayonEnglobant += CENDRE.haut_m + CENDRE.bas_m;
+    const sec = Object.create(this) as Ecorce;
+    Object.defineProperty(sec, 'epluche', { value: undefined });
+    this.sec = sec;
+    return this.epluche;
+  }
+
   /** Relief avec les terrasses des lieux, avant le modelage local (combe). */
   hauteurAvantModelage(d: Vec3, t: number): number {
     let h = this.brute(d, t);
@@ -367,7 +404,10 @@ export class Ecorce implements Forme {
     const d = r > 1e-6 ? scale(p, 1 / r) : v3(0, 1, 0);
     const h = this.hauteurSansCreusements(d, t);
     let s = r - (this.rayon + h);
-    s *= this.facettes || this.solReflux ? this.pente(d, t, h, s) : this.facteur * this.raccord(d);
+    s *=
+      this.facettes || this.solReflux || this.p.style === 'feuillets'
+        ? this.pente(d, t, h, s)
+        : this.facteur * this.raccord(d);
     if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
     if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
     if (this.croute) s = this.fondre(this.croute.creuser(s, r, d), d, t);
@@ -861,7 +901,8 @@ export class Formes {
       }
       default: {
         const st = STYLES[d.id] ?? { amp: 0.08, freq: 2.5, octaves: 6, style: 'roche' as Style };
-        const e = new Ecorce(d.id, R, st, d.palette, spots, ev);
+        const lisses = d.id === 'cendre' ? [...spots, dirPuits()] : spots;
+        const e = new Ecorce(d.id, R, st, d.palette, lisses, ev);
         if (d.id === 'osier') {
           // Combe de Claie : cuvette, terrasses, lit de la rivière ; prefabs et leurs collisions.
           const plan = planClaie();
@@ -870,7 +911,11 @@ export class Formes {
           e.modeleur = (dir, h) => v.combe.hauteur(dir, h);
           e.facteur = VILLAGE.facteurSdfOsier;
           e.exclureVegetation = (p) => v.sansVegetation(p);
-          e.ajouter((p) => v.composite.sdf(p), Math.max(e.rayonEnglobant, v.composite.rayonMax));
+          const anneaux = new AnneauxEau(v);
+          e.anneauxEau = anneaux;
+          e.structures = anneaux.pierres;
+          const bati = (p: Vec3): number => Math.min(v.composite.sdf(p), anneaux.pierres.sdf(p));
+          e.ajouter(bati, Math.max(e.rayonEnglobant, v.composite.rayonMax));
           this.village = v;
           // Montagne, canyon et grottes (S5) : posés sur le relief déjà modelé.
           const c = new Creusements(
@@ -881,7 +926,7 @@ export class Formes {
           e.creusements = c;
           const itineraires = couloirs('osier');
           e.exclureVegetation = (p) => v.sansVegetation(p) || c.sansVegetation(p) || itineraires(p);
-          e.ajouter((p) => v.composite.sdf(p), R + c.altitudeMax);
+          e.ajouter(bati, R + c.altitudeMax);
         }
         if (d.id === 'lisiere') {
           const cite = lieux.get('li2');
@@ -901,6 +946,23 @@ export class Formes {
           e.structures = o;
           e.ajouter((p) => o.sdf(p), R + o.altitudeMax + 1);
           e.exclureVegetation = (p) => o.sdf(p) < 1.5 || c.sansVegetation(p);
+        }
+        if (d.id === 'cendre') {
+          const sol = e.eplucher(this.rails);
+          for (const s of spots) sol.proteger(s, CENDRE.nu_m);
+          const c = new Creusements(
+            R,
+            (dir) => e.hauteurSeche(dir, 0),
+            (ctx) => planCendre(ctx, lieux, sol),
+          );
+          e.creusements = c;
+          const o = ouvragesCendre(R, (dir) => c.hauteur(dir, e.hauteurSeche(dir, 0)), lieux, c.etapes, sol.puits!); // prettier-ignore
+          e.structures = o.structures;
+          e.ouvragesCendre = o;
+          const sdf = (p: Vec3): number =>
+            Math.min(o.structures.sdf(p), ...o.sculptures.map((x) => x.distance(p)));
+          e.ajouter(sdf, e.rayonEnglobant);
+          e.exclureVegetation = (p) => sdf(p) < 1.5 || c.sansVegetation(p);
         }
         if (d.id === 'escarbille') {
           const { periode_s, duree_s } = d.mecanique;
@@ -924,6 +986,10 @@ export class Formes {
           e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5 || c.sansVegetation(p);
         }
         if (d.id === 'reflux') batirReflux(e, d.mecanique, lieux, this.rails);
+        if (d.id === 'soufflet') {
+          const { periode_s } = d.mecanique;
+          habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);
+        }
         if (d.id === 'diapason' || d.id === 'harmonique') e.facteur = FACETTES.facteur;
         if (d.id === 'diapason') {
           const { periode_s, fenetre_s } = d.mecanique;

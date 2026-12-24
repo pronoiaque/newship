@@ -9,11 +9,24 @@ import { GROUPE_MAINS } from './support';
 /**
  * Buée de la visière quand l'air manque : un voile qui gagne depuis les bords, au rythme du
  * souffle. Pas un texte ni une jauge : ce que voit quelqu'un qui étouffe. Le froid y pose du givre
- * et la chaleur un roussi, toujours par les bords et sans jamais cacher le centre.
+ * et la chaleur un roussi, la brume de Soufflet y colle, toujours par les bords et sans jamais cacher le centre.
  */
 const BUEE = Color3.FromHexString('#c9d6d8');
 const GIVRE = Color3.FromHexString('#e6f2ff');
 const ROUSSI = Color3.FromHexString('#8a4a22');
+const BRUME = Color3.FromHexString('#7d8c66');
+/** Plein soleil de Cendre : l'image se délave jusqu'au blanc. */
+const ARDENT = Color3.FromHexString('#fff1d6');
+
+/** Ce que le dehors fait à la visière, de 0 à 1. */
+export interface Climat {
+  froid: number;
+  chaud: number;
+  pression: number;
+  /** Plein soleil (Cendre). */
+  soleil: number;
+}
+
 export class Visiere {
   private readonly voile: Mesh;
   private readonly mat: StandardMaterial;
@@ -58,18 +71,28 @@ export class Visiere {
   }
 
   /** `manque` ∈ [0, 1] : 0 à l'aise, 1 à bout de souffle. */
-  mettreAJour(dt: number, manque: number, climat = { froid: 0, chaud: 0 }): void {
-    const bord = Math.max(0.42 * climat.froid, 0.36 * climat.chaud);
-    const voulu = Math.max(manque, bord);
+  mettreAJour(
+    dt: number,
+    manque: number,
+    climat: Climat = { froid: 0, chaud: 0, pression: 0, soleil: 0 },
+  ): void {
+    const bords: [number, Color3][] = [
+      [manque, BUEE],
+      [0.42 * climat.froid, GIVRE],
+      [0.36 * climat.chaud, ROUSSI],
+      [0.6 * climat.pression, BRUME],
+      [1.1 * climat.soleil, ARDENT],
+    ];
+    // Le plus fort l'emporte ; à égalité, le premier de la liste.
+    const [voulu, teinte] = bords.reduce((a, b) => (b[0] > a[0] ? b : a));
     this.force += (voulu - this.force) * Math.min(1, dt * 2);
-    this.mat.emissiveColor.copyFrom(
-      manque >= bord ? BUEE : climat.froid >= climat.chaud ? GIVRE : ROUSSI,
-    );
+    this.mat.emissiveColor.copyFrom(teinte);
     const actif = this.force > 0.01;
     this.voile.setEnabled(actif);
     if (!actif) return;
     // Le givre ne respire pas ; la buée, si.
-    const souffle = manque >= bord ? Math.sin(performance.now() * (0.002 + 0.003 * this.force)) : 0;
+    const souffle =
+      teinte === BUEE ? Math.sin(performance.now() * (0.002 + 0.003 * this.force)) : 0;
     this.voile.visibility = Math.min(0.92, this.force * (0.75 + 0.2 * souffle));
     const s = 1.15 - 0.3 * this.force - 0.03 * souffle;
     this.voile.scaling.set(s, s, 1);
