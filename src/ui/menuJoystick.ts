@@ -14,10 +14,12 @@ import {
   joystickDefaut,
   profilsDefaut,
 } from '../entrees/joystick';
+import { animerMiniature, dessinerMiniature } from './miniatureJoystick';
 
 /** Où se trouve chaque bouton sur le T.16000M. */
 const PLACES = ['gâchette', 'pouce, bas', 'pouce, gauche', 'pouce, droite'];
-const place = (i: number): string => PLACES[i] ?? (i < 10 ? 'base, gauche' : 'base, droite');
+const place = (i: number, echange: boolean): string =>
+  PLACES[i] ?? (i < 10 !== echange ? 'socle, gauche' : 'socle, droite');
 
 const options = (valeurs: readonly (readonly [string, string])[], choisi: string): string =>
   valeurs
@@ -69,18 +71,16 @@ export class MenuJoystick {
     const p = this.profil;
     const actions: [string, string][] = [
       ['', '—'],
-      ['maj', 'Maj (seconde couche)'],
       ...(Object.entries(this.noms) as [string, string][]),
     ];
     const roles = ROLES_AXE.map((x) => [x, NOMS_ROLES[x]] as const);
     const lignes = Array.from(
       { length: NB_BOUTONS },
-      (_, i) => `<tr data-bouton="${i}"><td><b>B${i + 1}</b> <small>${place(i)}</small></td>
-        <td><select data-couche="boutons" data-i="${i}" aria-label="Bouton ${i + 1}">${options(actions, p.boutons[i]!)}</select></td>
-        <td><select data-couche="maj" data-i="${i}" aria-label="Maj et bouton ${i + 1}">${options(
-          actions.filter(([v]) => v !== 'maj'),
-          p.maj[i]!,
-        )}</select></td></tr>`,
+      (
+        _,
+        i,
+      ) => `<tr data-bouton="${i}"><td><b>B${i + 1}</b> <small>${place(i, r.joystick.baseEchangee)}</small></td>
+        <td><select data-i="${i}" aria-label="Bouton ${i + 1}">${options(actions, p.boutons[i]!)}</select></td></tr>`,
     ).join('');
     const axes = p.axes
       .map(
@@ -110,11 +110,13 @@ export class MenuJoystick {
         (m) =>
           `<button role="tab" data-mode="${m}" aria-selected="${m === this.mode}">${NOMS_MODES[m]}</button>`,
       ).join('')}</div>
+      <div class="ns-cadre-mini"></div>
+      <p class="ns-aide">Clique un bouton du dessin pour le changer. En orange : ce que tu as modifié.</p>
       <div class="ns-colonnes">
         <section>
           <h3>Boutons</h3>
           <button data-j="ecouter">Trouver un bouton : appuyer dessus</button>
-          <table class="ns-boutons-j"><tr><th></th><th>Seul</th><th>Avec Maj</th></tr>${lignes}</table>
+          <table class="ns-boutons-j">${lignes}</table>
         </section>
         <section>
           <h3>Axes</h3>
@@ -130,6 +132,15 @@ export class MenuJoystick {
               ],
               r.sliderMode,
             )}</select></label>
+          <label>Boutons du socle
+            <select data-j="base">${options(
+              [
+                ['', '5 à 10 à gauche'],
+                ['1', '5 à 10 à droite'],
+              ],
+              r.joystick.baseEchangee ? '1' : '',
+            )}</select></label>
+          <p class="ns-aide">Cela dépend de l’interrupteur sous le socle.</p>
           <label>Lecture du chapeau
             <select data-j="format">${options(
               [
@@ -157,6 +168,39 @@ export class MenuJoystick {
         </section>
       </div>`;
     this.brancher(el, r);
+    this.redessiner();
+  }
+
+  /** Miniature à jour ; un clic sur un de ses boutons mène à son réglage. */
+  private redessiner(): void {
+    const cadre = this.el?.querySelector<HTMLElement>('.ns-cadre-mini');
+    if (!cadre) return;
+    const j = this.entrees.reglages.joystick;
+    const nom = (b: Bouton): string => (b ? this.noms[b] : '—');
+    cadre.innerHTML = dessinerMiniature(this.profil, profilsDefaut()[this.mode], j, nom);
+    cadre.querySelectorAll<SVGElement>('[data-mini]').forEach((g) => {
+      const i = Number(g.dataset.mini);
+      g.addEventListener('click', () => this.montrer(i));
+      g.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') this.montrer(i);
+      });
+      g.addEventListener('pointerenter', () => this.survoler(i, true));
+      g.addEventListener('pointerleave', () => this.survoler(i, false));
+    });
+  }
+
+  /** Relie le dessin et la liste : le bouton survolé s'éclaire des deux côtés. */
+  private survoler(i: number, oui: boolean): void {
+    this.el
+      ?.querySelectorAll(`[data-mini="${i}"], [data-bouton="${i}"]`)
+      .forEach((x) => x.classList.toggle('vise', oui));
+  }
+
+  /** Amène au réglage du bouton `i`. */
+  private montrer(i: number): void {
+    const s = this.el?.querySelector<HTMLElement>(`[data-i="${i}"]`);
+    s?.scrollIntoView({ block: 'center' });
+    s?.focus();
   }
 
   private brancher(el: HTMLElement, r: Reglages): void {
@@ -170,20 +214,25 @@ export class MenuJoystick {
       );
     const clic = (sel: string, f: (b: HTMLElement) => void): void =>
       el.querySelectorAll<HTMLElement>(sel).forEach((b) => b.addEventListener('click', () => f(b)));
-    change<HTMLSelectElement>('[data-couche]', (x) => {
-      const c = x.dataset.couche as 'boutons' | 'maj';
-      this.profil[c][Number(x.dataset.i)] = x.value as Bouton;
+    change<HTMLSelectElement>('[data-i]', (x) => {
+      this.profil.boutons[Number(x.dataset.i)] = x.value as Bouton;
+      this.redessiner();
     });
     change<HTMLInputElement>('[data-axe]', (x) => {
       const a = this.profil.axes[Number(x.dataset.axe)]!;
       const champ = x.dataset.champ;
-      if (champ === 'role') a.role = x.value as RoleAxe;
-      else if (champ === 'inverse') a.inverse = x.checked;
+      if (champ === 'role') {
+        a.role = x.value as RoleAxe;
+        this.redessiner();
+      } else if (champ === 'inverse') a.inverse = x.checked;
       else if (champ === 'zoneMorte') a.zoneMorte = Number(x.value);
       else a.courbe = Number(x.value);
     });
     for (const c of ['chapeauX', 'chapeauY'] as const)
-      change<HTMLSelectElement>(`[data-j="${c}"]`, (x) => (this.profil[c] = x.value as RoleAxe));
+      change<HTMLSelectElement>(`[data-j="${c}"]`, (x) => {
+        this.profil[c] = x.value as RoleAxe;
+        this.redessiner();
+      });
     change<HTMLSelectElement>(
       '[data-j="impose"]',
       (x) => (r.joystick.impose = (x.value || null) as ModeManche | null),
@@ -196,6 +245,15 @@ export class MenuJoystick {
       '[data-j="format"]',
       (x) => (r.chapeauFormat = x.value as Reglages['chapeauFormat']),
     );
+    change<HTMLSelectElement>('[data-j="base"]', (x) => {
+      r.joystick.baseEchangee = x.value === '1';
+      this.redessiner();
+    });
+    el.querySelectorAll<HTMLElement>('[data-bouton]').forEach((l) => {
+      const i = Number(l.dataset.bouton);
+      l.addEventListener('pointerenter', () => this.survoler(i, true));
+      l.addEventListener('pointerleave', () => this.survoler(i, false));
+    });
     change<HTMLSelectElement>('[data-j="copier"]', (x) => {
       for (const m of MODES_MANCHE)
         if (m !== this.mode && (x.value === 'tous' || x.value === m))
@@ -247,15 +305,15 @@ export class MenuJoystick {
       el.querySelectorAll<HTMLElement>('[data-jauge]').forEach((j) => {
         j.style.left = `${50 + (pad.axes[Number(j.dataset.jauge)] ?? 0) * 50}%`;
       });
+    const mini = el.querySelector('.ns-mini');
+    if (mini) animerMiniature(mini, boutons, manche ? pad.axes : [], this.entrees.chapeau);
     const neuf = boutons.findIndex((b, i) => b && !this.avant[i]);
     this.avant = boutons;
     if (this.ecoute && neuf >= 0 && neuf < NB_BOUTONS) {
       this.ecoute = false;
       const b = el.querySelector('[data-j="ecouter"]');
       if (b) b.textContent = `C’est le bouton B${neuf + 1}`;
-      const s = el.querySelector<HTMLElement>(`[data-couche="boutons"][data-i="${neuf}"]`);
-      s?.scrollIntoView({ block: 'center' });
-      s?.focus();
+      this.montrer(neuf);
     }
   }
 }

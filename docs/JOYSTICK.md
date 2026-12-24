@@ -22,7 +22,7 @@ Entre les deux seuils, le mode en cours reste : il n'hésite pas à la limite.
 
 ## Ce qui se règle, mode par mode
 
-- Les **16 boutons**, seuls et avec **Maj** : toutes les actions du jeu, ou rien. Maj aussi se déplace.
+- Les **16 boutons** : toutes les actions du jeu, ou rien. Un bouton, une action : pas de touche Maj.
 - Les **quatre axes** : rôle, inversion, zone morte, courbe.
 - Le **chapeau**, dans ses deux sens.
 - « Trouver un bouton » : appuie dessus, sa ligne s'ouvre. Un bouton pressé s'allume.
@@ -32,6 +32,19 @@ Pour les quatre modes : le curseur des gaz (centré ou absolu) et la lecture du 
 
 Les étiquettes du cockpit et les pancartes suivent ces réglages.
 
+## La miniature
+
+En haut de la page, un petit T.16000M vu de dessus porte l'action de chaque bouton.
+
+- **En orange** : ce que tu as changé par rapport au réglage de départ, dans le mode affiché.
+- Clique un bouton du dessin pour aller à son réglage ; survole une ligne pour voir où il est.
+- Avec le vrai joystick, le manche penche, la poignée tourne, les gaz glissent et les boutons pressés
+  s'allument.
+- L'interrupteur sous le socle échange les deux groupes de six boutons. « Boutons du socle » fait
+  pareil sur le dessin. Il ne change aucun réglage.
+
+Disposition des numéros : manuel du constructeur.
+
 ## Réglages de départ
 
 | | À pied | Astronaute | Vaisseau, sous gravité | Vaisseau, dans le vide |
@@ -39,22 +52,19 @@ Les étiquettes du cockpit et les pancartes suivent ces réglages.
 | B1 | Sauter | Monter / sauter | Boost / courir | Boost / courir |
 | B2 | Interagir / embarquer | Interagir / embarquer | Interagir / embarquer | Stabiliser |
 | B3 | Carte | Descendre | Carte | Quêteur : accrocher la cible |
-| B4 | **Maj** | **Maj** | **Maj** | **Maj** |
-| B5 | Cornet d’écoute | Cornet d’écoute | Cornet d’écoute | Quêteur : rejoindre la cible |
-| B6 | Lampe | Lampe | Atterrissage assisté | Quêteur : caler la vitesse |
+| B4 | Courir | Carte | Stabiliser | Quêteur : rejoindre la cible |
+| B5 | Cornet d’écoute | Cornet d’écoute | Cornet d’écoute | Quêteur : caler la vitesse |
+| B6 | Lampe | Lampe | Atterrissage assisté | Atterrissage assisté |
 | B7 | Enregistreur | Enregistreur | Enregistreur | Quêteur : cible précédente |
-| B8 | Peigne (voyage par fil) | Peigne (voyage par fil) | Stabiliser | Quêteur : cible suivante |
+| B8 | Peigne (voyage par fil) | Peigne (voyage par fil) | Carnet | Quêteur : cible suivante |
 | B9 | Menu | Menu | Menu | Menu |
 | B10 | Lever le bracelet | Lever le bracelet | Vue de poursuite | Vue de poursuite |
 | B11 | Carnet | Carnet | Quêteur : accrocher la cible | Carte |
-| B12 | Courir | Courir | Quêteur : rejoindre la cible | Cornet d’écoute |
+| B12 | — | — | Quêteur : rejoindre la cible | Cornet d’écoute |
 | B13 | — | — | Quêteur : caler la vitesse | Enregistreur |
 | B14 | — | — | Quêteur : cible précédente | Interagir / embarquer |
 | B15 | — | — | Quêteur : cible suivante | Carnet |
 | B16 | Joystick : mode suivant | Joystick : mode suivant | Joystick : mode suivant | Joystick : mode suivant |
-| B4 + B1 | Courir | — | — | — |
-| B4 + B2 | Carnet | Carnet | Stabiliser | Interagir / embarquer |
-| B4 + B3 | Carnet | Carte | Carnet | Carte |
 | Manche ↔ | Gauche, droite | Gauche, droite | Roulis | Roulis |
 | Manche ↕ | Avancer, reculer | Avancer, reculer | Tangage | Tangage |
 | Torsion | Regard ↔ | Regard ↔ | Lacet | Lacet |
@@ -65,5 +75,6 @@ Les étiquettes du cockpit et les pancartes suivent ces réglages.
 Si le navigateur donne le chapeau sous forme de boutons, B13 à B16 lui sont réservés : prendre alors K
 pour la touche séquentielle.
 
-Code : `src/entrees/joystick.ts` (données), `src/entrees/entrees.ts` (lecture), `src/ui/menuJoystick.ts`
+Code : `src/entrees/joystick.ts` (données), `src/entrees/entrees.ts` (lecture), `src/ui/menuJoystick.ts`,
+`src/ui/miniatureJoystick.ts`
 (menu), `tests/entrees/joystick.test.ts`.

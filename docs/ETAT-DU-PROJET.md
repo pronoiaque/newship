@@ -5,7 +5,7 @@
 ## Jalon courant : joystick réglable et pilotage assisté (2026-12-24)
 
 - **T.16000M entièrement réglable** (`docs/JOYSTICK.md`) : menu Échap, onglet « Joystick ». 16 boutons
-  sur deux couches, quatre axes et le chapeau, pour quatre modes : à pied, astronaute, vaisseau sous
+  avec leur miniature, quatre axes et le chapeau, pour quatre modes : à pied, astronaute, vaisseau sous
   gravité, vaisseau dans le vide. Le jeu change de mode tout seul ; **B16 ou K** l'impose à la suite.
 - À pied, le manche fait enfin marcher et la torsion tourne la tête (avant, on ne pouvait pas regarder).
 - Essayé avec un joystick simulé seulement : à confirmer avec le vrai.
@@ -195,7 +195,7 @@ Les deux évolutions EVO-04 (moteur et UX) et EVO-05 (relief SDF) sont **intégr
   Peigne (voyage par le fil Dévidoir ↔ Rouet), **carte** (M) et **journal** en graphe par arc (J),
   3 fins au lieu gr2. Le savoir persiste entre les boucles et les sessions (localStorage).
 - **Entrées** : clavier (par position de touche, AZERTY comme QWERTY), souris en pointer lock,
-  manette standard, **T.16000M** complet (torsion, slider, chapeau, couche Maj), tactile,
+  manette standard, **T.16000M** complet (torsion, slider, chapeau), tactile,
   remappage et calibration au menu (Échap).
 - **PWA** : manifest et service worker, jouable hors ligne après une première visite.
 

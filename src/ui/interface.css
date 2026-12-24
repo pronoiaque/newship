@@ -221,7 +221,7 @@
 }
 
 .ns-boutons-j select {
-  width: min(15em, 30vw);
+  width: min(18em, 48vw);
 }
 
 .ns-page td b {
@@ -235,6 +235,130 @@
 
 .ns-axes-j .ns-barre {
   width: 56px;
+}
+
+.ns-cadre-mini {
+  max-width: 860px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.ns-mini {
+  display: block;
+  width: 100%;
+  text-shadow: none;
+}
+
+.ns-mini text {
+  font-size: 12.5px;
+  fill: var(--ns-encre);
+  pointer-events: none;
+}
+
+.ns-mini .socle,
+.ns-mini .tete {
+  fill: #33291f;
+  stroke: #6b5a40;
+}
+
+.ns-mini .tete {
+  fill: #43362a;
+}
+
+.ns-mini .soufflet,
+.ns-mini .puits,
+.ns-mini .rail {
+  fill: #1b130c;
+}
+
+.ns-mini .chapeau,
+.ns-mini .gaz {
+  fill: var(--ns-laiton);
+}
+
+.ns-mini .t,
+.ns-mini .l {
+  cursor: pointer;
+}
+
+.ns-mini .t polygon {
+  fill: #5a4936;
+  stroke: #1b130c;
+  stroke-width: 1.5;
+}
+
+.ns-mini .t text {
+  text-anchor: middle;
+  font-weight: bold;
+}
+
+.ns-mini .l polyline {
+  fill: none;
+  stroke: var(--ns-laiton);
+  stroke-opacity: 0.35;
+  pointer-events: none;
+}
+
+.ns-mini .l text {
+  pointer-events: auto;
+}
+
+.ns-mini .n,
+.ns-mini .axe {
+  fill: var(--ns-laiton);
+}
+
+.ns-mini .t.change polygon {
+  fill: #a85a1c;
+}
+
+.ns-mini .l.change text,
+.ns-mini .l.change .n {
+  fill: #ffb76b;
+  font-weight: bold;
+}
+
+.ns-mini .l.change polyline,
+.ns-mini .l.vise polyline {
+  stroke: #ffb76b;
+  stroke-opacity: 0.9;
+}
+
+.ns-mini .t.vise polygon,
+.ns-mini .t:focus polygon {
+  stroke: #ffe2ad;
+  stroke-width: 3;
+}
+
+.ns-mini .t.presse polygon {
+  fill: #ffe2ad;
+}
+
+.ns-mini .t.presse text {
+  fill: #1b130c;
+}
+
+.ns-aide {
+  margin: 4px 0;
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+/* Téléphone : le joystick seul, en grand ; les actions sont dans la liste. */
+@media (max-width: 640px) {
+  .ns-mini {
+    width: 210%;
+    margin-left: -55%;
+  }
+
+  .ns-mini .l,
+  .ns-mini .axe {
+    display: none;
+  }
+}
+
+.ns-boutons-j tr.vise td {
+  background: #4a3826;
 }
 
 .ns-boutons-j tr.presse td {

@@ -3,8 +3,7 @@ import type { Action } from './entrees';
 import { expo, zoneMorte } from './filtres';
 
 /**
- * Réglage complet du T.16000M : un profil par situation, 16 boutons sur deux couches, quatre axes
- * et le chapeau. Données et fonctions pures ; la lecture du matériel est dans `entrees.ts`.
+ * Réglage complet du T.16000M : un profil par situation, 16 boutons, quatre axes et le chapeau. Données et fonctions pures ; la lecture du matériel est dans `entrees.ts`.
  */
 
 export const MODES_MANCHE = ['pied', 'astronaute', 'pesanteur', 'vide'] as const;
@@ -16,8 +15,8 @@ export const NOMS_MODES: Record<ModeManche, string> = {
   vide: 'Vaisseau, dans le vide',
 };
 
-/** Rôle d'un bouton : une action du jeu, la couche Maj, ou rien. */
-export type Bouton = Action | 'maj' | '';
+/** Rôle d'un bouton : une action du jeu, ou rien. */
+export type Bouton = Action | '';
 
 export const ROLES_AXE = [
   'aucun',
@@ -53,7 +52,6 @@ export const NOMS_AXES = ['Manche ↔', 'Manche ↕', 'Torsion', 'Gaz'] as const
 
 export interface Profil {
   boutons: Bouton[];
-  maj: Bouton[];
   axes: ReglageAxe[];
   chapeauX: RoleAxe;
   chapeauY: RoleAxe;
@@ -62,6 +60,8 @@ export interface ReglagesJoystick {
   profils: Record<ModeManche, Profil>;
   /** Mode imposé par le joueur ; null : le jeu suit la situation. */
   impose: ModeManche | null;
+  /** Interrupteur sous le socle : les boutons 5 à 10 sont à droite. */
+  baseEchangee: boolean;
 }
 
 export const NB_BOUTONS = 16;
@@ -84,7 +84,7 @@ function profilDefaut(mode: ModeManche): Profil {
         1: pied ? 'sauter' : 'monter',
         2: 'interagir',
         3: pied ? 'carte' : 'descendre',
-        4: 'maj',
+        4: pied ? 'courir' : 'carte',
         5: 'cornet',
         6: 'lampe',
         7: 'enregistreur',
@@ -92,10 +92,8 @@ function profilDefaut(mode: ModeManche): Profil {
         9: 'menu',
         10: 'bracelet',
         11: 'journal',
-        12: 'courir',
         16: 'modeManche',
       }),
-      maj: couche({ 1: pied ? 'courir' : '', 2: 'journal', 3: pied ? 'journal' : 'carte' }),
       axes: [axe('lateral'), axe('avant'), axe('regardX', T), axe('aucun')],
       chapeauX: 'regardX',
       chapeauY: 'regardY',
@@ -107,11 +105,11 @@ function profilDefaut(mode: ModeManche): Profil {
       1: 'boost',
       2: vide ? 'frein' : 'interagir',
       3: vide ? 'verrou' : 'carte',
-      4: 'maj',
-      5: vide ? 'rejoindre' : 'cornet',
-      6: vide ? 'caler' : 'assistance',
+      4: vide ? 'rejoindre' : 'frein',
+      5: vide ? 'caler' : 'cornet',
+      6: 'assistance',
       7: vide ? 'ciblePrec' : 'enregistreur',
-      8: vide ? 'cibleSuiv' : 'frein',
+      8: vide ? 'cibleSuiv' : 'journal',
       9: 'menu',
       10: 'vue',
       11: vide ? 'carte' : 'verrou',
@@ -121,7 +119,6 @@ function profilDefaut(mode: ModeManche): Profil {
       15: vide ? 'journal' : 'cibleSuiv',
       16: 'modeManche',
     }),
-    maj: couche({ 2: vide ? 'interagir' : 'frein', 3: vide ? 'carte' : 'journal' }),
     axes: [axe('roulis'), axe('tangage'), axe('lacet', T), axe('avant')],
     chapeauX: 'lateral',
     chapeauY: 'vertical',
@@ -134,7 +131,11 @@ export const profilsDefaut = (): Record<ModeManche, Profil> => ({
   pesanteur: profilDefaut('pesanteur'),
   vide: profilDefaut('vide'),
 });
-export const joystickDefaut = (): ReglagesJoystick => ({ profils: profilsDefaut(), impose: null });
+export const joystickDefaut = (): ReglagesJoystick => ({
+  profils: profilsDefaut(),
+  impose: null,
+  baseEchangee: false,
+});
 
 const borne = (v: unknown, min: number, max: number, defaut: number): number =>
   typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : defaut;
@@ -143,18 +144,21 @@ const borne = (v: unknown, min: number, max: number, defaut: number): number =>
 export function relireJoystick(brut: unknown, connue: (a: string) => boolean): ReglagesJoystick {
   const d = joystickDefaut();
   if (!brut || typeof brut !== 'object') return d;
-  const b = brut as { profils?: Record<string, Partial<Profil>>; impose?: unknown };
+  const b = brut as {
+    profils?: Record<string, Partial<Profil>>;
+    impose?: unknown;
+    baseEchangee?: unknown;
+  };
   const role = (r: unknown, defaut: RoleAxe): RoleAxe =>
     ROLES_AXE.includes(r as RoleAxe) ? (r as RoleAxe) : defaut;
   for (const m of MODES_MANCHE) {
     const s = b.profils?.[m];
     const p = d.profils[m];
     if (!s || typeof s !== 'object') continue;
-    for (const c of ['boutons', 'maj'] as const)
-      p[c] = p[c].map((x, i) => {
-        const v = Array.isArray(s[c]) ? s[c][i] : undefined;
-        return v === '' || v === 'maj' || (typeof v === 'string' && connue(v)) ? v : x;
-      });
+    p.boutons = p.boutons.map((x, i) => {
+      const v = Array.isArray(s.boutons) ? s.boutons[i] : undefined;
+      return v === '' || (typeof v === 'string' && connue(v)) ? v : x;
+    });
     p.axes = p.axes.map((x, i) => {
       const v = Array.isArray(s.axes) ? s.axes[i] : undefined;
       if (!v || typeof v !== 'object') return x;
@@ -169,6 +173,7 @@ export function relireJoystick(brut: unknown, connue: (a: string) => boolean): R
     p.chapeauY = role(s.chapeauY, p.chapeauY);
   }
   if (MODES_MANCHE.includes(b.impose as ModeManche)) d.impose = b.impose as ModeManche;
+  d.baseEchangee = b.baseEchangee === true;
   return d;
 }
 
@@ -206,13 +211,10 @@ export const valeurAxe = (v: number, a: ReglageAxe): number =>
 export const sensNaturel = (axeManche: number, role: RoleAxe): number =>
   axeManche === 1 && (role === 'avant' || role === 'vertical' || role === 'regardY') ? -1 : 1;
 
-/** Boutons à presser pour une action, dans un profil : ['B5'], ou ['B4', 'B3'] avec la couche Maj. */
+/** Bouton à presser pour une action, dans un profil : ['B5']. */
 export function boutonsPour(p: Profil, a: Bouton): string[] | null {
   const i = p.boutons.indexOf(a);
-  if (i >= 0) return [`B${i + 1}`];
-  const k = p.maj.indexOf(a);
-  const m = p.boutons.indexOf('maj');
-  return k >= 0 && m >= 0 ? [`B${m + 1}`, `B${k + 1}`] : null;
+  return i >= 0 ? [`B${i + 1}`] : null;
 }
 
 /** Noms des commandes physiques qui portent ces rôles. */
