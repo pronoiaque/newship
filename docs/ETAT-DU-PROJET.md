@@ -2,7 +2,18 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : l'eau d'Osier, la comète et la rivière qui coule en rond (2026-12-24)
+## Dernier jalon : Cendre, courir avec la nuit (2026-12-24)
+
+- **La nuit accélère** (3,3 à 7,8 m/s) et six secondes de plein soleil tuent. Relief, voûtes, stèle et
+  Nasse font de l'ombre. Chaque aube arrache un feuillet du sol, qui ne revient jamais.
+- **Lieux** : Tranchée d'ombre, Puits de lumière et son Thermomètre, Dernière stèle, la Mésange.
+- Le rail de Cendre avançait par à-coups de 0,5 s : corrigé, sa trajectoire change très peu.
+- **WebGPU** : Lisière (déjà en ligne) et Cendre donnaient un **écran noir**, avec 17 entrées par pixel
+  pour 16 permises. Corrigé et testé. À retenir : un essai en WebGL2 ne suffit pas.
+- Reste : `docs/TACHES-RESTANTES.md`, la liste complète des tâches du projet. Fiche :
+  `docs/mondes/cendre.md`.
+
+## Jalon précédent : l'eau d'Osier, la comète et la rivière qui coule en rond (2026-12-24)
 
 - **Rivière** (`src/rendu/eau.ts`, `src/rendu/materiaux/eau.ts`) : vagues sur deux couches, écume
   déchirée dans les chutes, transparence selon la vraie profondeur, reflet de la vraie couleur du ciel.

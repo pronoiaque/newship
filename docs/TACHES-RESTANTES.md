@@ -1,0 +1,302 @@
+# Tâches restantes
+
+État au 24/12/2026. Relevé dans les fiches (`docs/mondes/`), le plan (`docs/PLAN-EVO-07-MONDES.md`),
+les rapports des trois derniers chantiers et le code. À tenir à jour : on coche ici, on raconte dans
+`docs/ETAT-DU-PROJET.md`.
+
+**Priorité** : P1 bloque le jeu ou la suite · P2 grande valeur · P3 confort · P4 un jour.
+**Taille** : S (un point précis) · M (une PR) · L (plusieurs PR).
+**Qui** : _moi_ (cette instance) · _audio_ (l'autre instance) · _Olivier_.
+
+## 1. Vue d'ensemble
+
+| Astres | État | Lieux critiques faits |
+| --- | --- | --- |
+| Osier et Claie | vivant, à compléter | 2 / 2 |
+| Lisière, Escarbille | faits, à compléter | 5 / 5 |
+| Diapason | jouable, sprint 3 à faire | 5 / 5 atteignables, le Cœur à habiller |
+| Soufflet | jouable, **à intégrer** | 4 / 4, porte de so3 fermée |
+| Reflux | jouable, **à intégrer** | 5 / 5 |
+| Cendre | jouable, fin à faire | aucun |
+| Ourlet, Maille | forme simple | 0 / 5 |
+| La Bourre (4 astéroïdes) | forme simple | 0 / 9 |
+| Carène, Dérive | forme simple | 0 / 6 |
+| La Graine | forme simple | 0 / 2 |
+| Frimas, Grésil, Balise | forme simple | aucun |
+| Ombrelle | forme simple | aucun |
+| Harmonique, Navette, Bulle, Remous, Ganse, Bobine, Pelote, Fanal, Errante | forme simple et objets | aucun |
+
+« Forme simple » : l'astre existe, on s'y pose, ses lieux se lisent, mais ils n'ont ni leur vraie forme ni
+leur mécanisme complet. **21 lieux critiques sur 43 sont habillés ou jouables ; il en reste 22.**
+
+### L'ordre conseillé
+
+```text
+1. Intégrer Cendre, Soufflet, Reflux          (§2)
+2. Alléger les images, essais sur vraies machines   (§3)
+3. Les trois accords jouables, porte de so3    (§4)
+4. Ourlet et Maille  ──► Bourre  ──► Graine    (§6)  ← le jeu se finit de bout en bout
+        └──────────────► Carène et Dérive
+5. Éléments naturels, secrets de rivière       (§5)  en parallèle, par petites PR
+6. Frimas, Ombrelle, petites lunes             (§6)
+7. Audio                                       (§8)  autre instance, sans attendre
+```
+
+## 2. En cours : intégrer les trois astres
+
+- [x] **I-1** — **Rivière d'Osier** : PR 39 fusionnée.
+- [x] **I-2** — **Cendre** : intégrée, vue en WebGL2 et en WebGPU.
+- [ ] **I-3** · P1 · M · _moi_ — **Soufflet** (`feat/monde-soufflet`). Conflits attendus avec Cendre dans
+      `joueur.ts`, `formes.ts`, `vueCorps.ts`, `visiere.ts`, `diegese.ts`, `valeurs.ts`.
+- [ ] **I-4** · P1 · M · _moi_ — **Reflux** (`feat/monde-reflux`). À relire en priorité : `joueur.ts` porte
+      désormais le joueur sur un sol mobile, ce qui touche **tous** les astres.
+- [ ] **I-5** · P1 · S · _moi_ — Relancer `tools/monuments/placer.ts` après les trois : chacun a replacé
+      un monument de son côté (entonnoir, orgue, pendule).
+- [ ] **I-6** · P2 · S · _moi_ — Copier les décodeurs (`tools/assets/copier-decodeurs.ts`)
+      automatiquement : sans eux, le sol n'est pas dessiné, sans message clair.
+- [ ] **I-7** · P3 · S · _moi_ — Retirer les trois copies de travail et leurs branches.
+
+**Fini quand** : on enchaîne Osier → Cendre → Soufflet → Reflux dans une seule partie, tests verts.
+
+## 3. Technique et fluidité
+
+- [ ] **T-1** · P1 · L · _moi_ — **Alléger les images.** On relève 300 à 440 dessins par image au sol, là
+      où les fiches en visent 70 à 130. Pistes, dans l'ordre : compter par famille (`?banc`), fusionner les
+      objets lointains, regrouper les matériaux, couper plus tôt ce qui est caché.
+      _Fini quand_ : moins de 150 au sol en réglage Moyen sur les six astres faits.
+- [ ] **T-2** · P1 · S · _Olivier_ — **Mesurer sur la GTX 960 (pcob)** : `?banc=lisiere`, puis Claie, la
+      rivière, Soufflet. Rien n'y a été mesuré depuis la mi-décembre.
+- [ ] **T-3** · P1 · S · _Olivier_ — **Mesurer sur le S25** : chauffe, fluidité, commandes tactiles.
+- [ ] **T-4** · P2 · M · _moi_ — **Erreur « uniform buffer too small » en WebGL2.** Un objet est refusé
+      pendant une image à l'arrivée sur un astre. Vue sur Cendre, Soufflet et Reflux, et déjà auparavant.
+      Le tampon en cause est celui des lumières. Hypothèse à vérifier : l'ordre des lumières change avant
+      que le shader soit recompilé.
+- [ ] **T-5** · P2 · S · _moi_ — **Passer Reflux et Soufflet en WebGPU.** Reflux n'y a jamais été vu,
+      Soufflet une seule fois.
+- [x] **T-5b** — **Écran noir en WebGPU** sur Lisière et Cendre : 17 entrées par pixel pour 16 permises.
+      Corrigé, et un test l'interdit (`tests/rendu/entreesPixels.test.ts`).
+- [ ] **T-6** · P2 · S · _moi_ — **Coût de la rivière** : eau, galets et lanternes n'ont pas été mesurés.
+- [ ] **T-7** · P2 · S · _moi_ — **Réveil inexpliqué** : sur une capture à 2 ou 3 images/s, le joueur est
+      passé en « boucle 2 ». À reproduire avec un frein artificiel.
+- [ ] **T-8** · P3 · S · _moi_ — Seize leçons d'affilée : jamais jouées d'une traite.
+- [ ] **T-9** · P3 · S · _moi_ — Trois images `*_imposteur.png` inutilisées (3,7 Mo) dans
+      `public/assets/osier/`.
+- [ ] **T-10** · P3 · S · _moi_ — Silhouettes d'objets en 64 pixels : visibles de près, à affiner.
+- [ ] **T-11** · P4 · L — EVO-03 : porter le générateur d'univers en TypeScript. À décider, rien n'en dépend.
+
+## 4. Jouer du début à la fin
+
+Le but : qu'un joueur puisse **finir l'histoire** en ne faisant que des gestes du monde.
+
+- [ ] **J-1** · P1 · M · _moi_ — **Jouer les trois accords au cornet.** Aujourd'hui, ils sont seulement
+      « connus ». Le Lore demande de les **jouer** au Seuil de la Graine. À concevoir : une note tenue
+      (Diapason), un rythme (Soufflet), une mélodie à retourner (Reflux).
+      _Fini quand_ : on peut se tromper, l'entendre, et recommencer.
+- [ ] **J-2** · P1 · S · _moi_ — **Porte de so3** (Soufflet) : l'ouvrir quand on bat le bon rythme. C'est
+      la première utilisation de J-1.
+- [ ] **J-3** · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
+      l'envers, le Peigne doit offrir l'autre sens une fois `F-REFLUX-SENS` connu.
+- [ ] **J-4** · P2 · M · _moi_ — **Voyage par fil** : il ne relie que Dévidoir et Rouet, et le passage est
+      instantané. La fiche demande un trajet continu, le long du fil, sur tout le réseau.
+- [ ] **J-5** · P2 · M · _moi_ — **Rejeu complet automatique** : un test qui suit le chemin critique de
+      bout en bout, dans les horaires de la boucle, avec le vrai joueur et le vrai vaisseau.
+- [ ] **J-6** · P2 · S · _moi_ — **Rôle des monuments dans le récit** : les onze se manœuvrent, aucun ne
+      sert encore à apprendre quelque chose.
+- [ ] **J-7** · P2 · M · _moi_ — **Les fins** : aujourd'hui, une page du carnet et un résumé. Chaque fin
+      mérite une scène, même courte (semer, dénouer, transmettre).
+
+## 5. Éléments naturels
+
+Demande d'Olivier : le même soin que la rivière d'Osier, « au propre comme au figuré », pour tous.
+
+### 5.1 De vrais reflets
+
+Le code ne contient aucune réflexion de l'environnement : l'eau ne prend que la couleur du ciel.
+
+- [ ] **N-1** · P2 · M · _moi_ — **Sonde de reflets** commune : le ciel et le relief proche, en basse
+      définition, rafraîchis rarement. Coupée en réglage Bas.
+- [ ] **N-2** · P2 · S · _moi_ — **Eau** : reflet des rives et du soleil, et **lisible la nuit** (elle est
+      presque noire).
+- [ ] **N-3** · P2 · S · _moi_ — **Glace** de Lisière et Frimas : reflet flou, épaisseur bleutée, bulles.
+- [ ] **N-4** · P2 · S · _moi_ — **Verre** de Lisière (jour) et du Mausolée : reflet net, bord vert.
+- [ ] **N-5** · P2 · M · _moi_ — **Cristal** de Diapason : arcs-en-ciel, le lieu di4 n'existe que pour cela.
+      Miroir de quartz (di13).
+- [ ] **N-6** · P3 · S · _moi_ — **Lac d'Ourlet** : fibre fondue où l'anneau se reflète.
+
+### 5.2 Ce qui manque au ciel et à l'air
+
+- [ ] **N-7** · P2 · M — **Nuages d'Osier** : il n'y en a aucun. Leur ombre doit glisser sur les collines.
+- [ ] **N-8** · P2 · M — **Aurores de Frimas** : elles portent le mécanisme de l'astre (§6.5).
+- [ ] **N-9** · P2 · M — **La Veilleuse** : granulation, taches, arches ; la voir gonfler et vieillir.
+- [ ] **N-10** · P3 · S — **Neige et givre** qui tombent (Lisière la nuit, Frimas).
+- [ ] **N-11** · P3 · S — **Poussière** : sable qui file sur Ourlet, craie sur Reflux.
+- [ ] **N-12** · P3 · S — **Vent visible** : herbes et saules qui plient ensemble au passage d'une rafale.
+
+### 5.3 Sol, roche, plantes
+
+- [ ] **N-13** · P2 · M — **Matières propres** à chaque astre qui n'en a pas : Ourlet, Frimas, Bourre,
+      Carène, Dérive. Elles dépendent de leur chantier (§6).
+- [ ] **N-14** · P3 · S — **Rochers et arbres de Cendre** : noirs même en plein soleil.
+- [ ] **N-15** · P3 · S — **Lave et braise d'Escarbille** : coulée qui refroidit après chaque jet.
+
+### 5.4 Un secret par cours d'eau
+
+- [x] **Osier** — la rivière coule en rond : on plonge en aval, on ressort à la source.
+- [ ] **N-16** · P2 · M — **Reflux** : le torrent monte ; le suivre mène au bassin du haut.
+- [ ] **N-17** · P3 · S — **Lisière** : le ruisseau de fonte n'existe qu'à l'aube, et dessine une entrée.
+- [ ] **N-18** · P3 · S — **Soufflet** : les fleuves de brume coulent vers la porte du lac (so7).
+- [ ] **N-19** · P3 · S — **Frimas** : le courant sous la glace mène aux sphères noires (fr7).
+- [ ] **N-20** · P3 · S — **Ourlet** : le filet de fibre fondue mène au lac miroir.
+
+## 6. Les astres
+
+Méthode commune, quatre étapes : **le sol**, **l'horloge**, **les lieux**, **l'air**. Un astre est fini
+quand on le reconnaît en deux secondes, que l'image et le contact sont d'accord à toute heure, et que le
+vrai joueur atteint chaque lieu critique dans sa fenêtre.
+
+### 6.1 À compléter
+
+**Osier et Claie** — P3
+
+- [ ] **A-1** · M — Imposteurs des maisons lointaines ; carte locale de Claie dans le carnet.
+- [ ] **A-2** · S — La Nasse traverse encore les monuments et les objets.
+
+**Diapason, sprint 3** (EVO-08) — P2
+
+- [ ] **A-3** · M — **Cœur** (di3), Cavité (di9), Racines (di10), Chambre d'écoute (di11) : leur vraie forme.
+- [ ] **A-4** · S — **Brèche du pôle** (di12) : fissure permanente, sortie de secours de la cavité.
+- [ ] **A-5** · S — **Prisonnier du cristal** (di8) : silhouette à 3 m sous la surface, une main levée.
+- [ ] **A-6** · M — Géodes chantantes (di5), Champ d'arcs-en-ciel (di4), Miroir (di13), Cénotaphe (di14).
+- [ ] **A-7** · S — Objets sur la face interne : elle est vide.
+- [ ] **A-8** · M — **Harmonique** : poussière qui flotte 78 s et retombe d'un bloc ; Écho inversé (ha3),
+      Grotte du silence (ha6), Diapason géant (ha4).
+- [ ] **A-9** · M — **Navette** : fuseau creux, atelier, hublot. On monte sur un monde, on descend sur un
+      autre (5:00 et 16:00).
+
+**Soufflet** (EVO-09) — P2
+
+- [ ] **A-10** · S — **so10 et so15** sont noyés à marée haute (jusqu'à 19 m de brume) : à percher.
+- [ ] **A-11** · S — **so12** ne se découvre qu'au sixième souffle : trop tard, à remonter.
+- [ ] **A-12** · M — Vingt à trente **cheminées** qui sifflent et portent le joueur sur 25 m.
+- [ ] **A-13** · M — Plaines-membranes qui se soulèvent ; Lac de pression (so7) ; Grande Valve (so16).
+- [ ] **A-14** · M — **Bulle** : peau qu'on enfonce en marchant. Remplacer dans `rails.ts` la copie de
+      l'ancienne courbe par `souffle()`.
+
+**Reflux** (EVO-10) — P2
+
+- [ ] **A-15** · M — **Cascade montante** de 20 m (avec N-16).
+- [ ] **A-16** · S — Échafaudages de 19:00 ; heure du Pont gravée sur une dalle.
+- [ ] **A-17** · S — Traces de pas déjà là, qui s'effacent sous le joueur (re5) ; re14, re15.
+- [ ] **A-18** · S — Paroi de la gorge trop sombre.
+- [ ] **A-19** · M — Vaisseau posé sur une pièce mobile : il n'est pas porté.
+- [ ] **A-20** · S — La « vidéo à l'envers » : filmer 10 s, inverser, elle doit paraître normale.
+- [ ] **A-21** · M — **Remous** : chaque zone rejoue ses 30 secondes, un rocher tombe 44 fois.
+
+**Cendre** (EVO-15) — P3
+
+- [ ] **A-22** · M — **La fin** : contact à 12:20, mur de feu, engloutissement à 15:00.
+- [ ] **A-23** · S — Phrases et rampes effacées par l'aube ; ombre du joueur qui s'allonge ; poids allégé à midi.
+- [ ] **A-24** · S — Intérieur de la Mésange : à voir vraiment, et à éclairer.
+- [ ] **A-25** · S — Lignes de la stèle trop grossières ; parois transparentes si l'on arrive sous terre
+      avant que la grotte soit prête.
+
+### 6.2 Ourlet, Maille et Ganse (EVO-11) — P1, le plus gros morceau
+
+Fiche : `docs/mondes/ourlet.md`. Débloque la Bourre et la Graine.
+
+- [ ] **A-26** · S — **Corriger les positions** : ou4 en (3,6 ; −76,6), ou6 en (−6,9 ; −39), ou7 en
+      (−10 ; −33), ou12 en (24 ; 150). Ganse dans le plan de l'anneau, phase 300°.
+- [ ] **A-27** · M — **Le sol** : grands plis de 14 m, matière d'étoffe blanche.
+- [ ] **A-28** · L — **L'anneau** et son **ombre** sur la planète. Aucun astre n'en projette encore sur un
+      autre : c'est une brique neuve (`src/monde/ombres.ts`), utile aussi à l'Ombrelle et à Grésil.
+- [ ] **A-29** · L — **Les trois chutes** (6:30, 12:00, 17:30) : câble qui claque, 15 s de chute, puits de
+      45 × 60 m, onde de plis à 25 m/s. Creusement **daté**, brique neuve elle aussi.
+- [ ] **A-30** · M — **Lieux** : ou1, ou2, ou3 (nef de 90 m, douze métiers), puis ou12.
+- [ ] **A-31** · M — **Maille** (ma1, ma2) : sas ouvert seulement à l'ombre. Le construire par blocs :
+      aujourd'hui, chaque ouverture recalcule tout l'astre, près d'une seconde de blocage.
+- [ ] **A-32** · S — **Ganse** : treuil, câbles qui claquent à chaque chute.
+
+_Fini quand_ : à 11:59, ou2 est un sol plein ; à 12:01, on y descend. Aucune image de plus de 25 ms
+autour d'une chute.
+
+### 6.3 La Bourre et Bobine (EVO-12) — P1, neuf lieux critiques
+
+Fiche : `docs/mondes/bourre.md`.
+
+- [ ] **A-33** · M — **Fuseau** : le bas est aux deux bouts. Pointes (fu1, fu4) et Carte des fils (fu5).
+- [ ] **A-34** · M — **Dévidoir** : le tambour perd un tour toutes les 2 min 20 ; Mécanisme ouvert à 9:20
+      (dv1, dv2, dv4).
+- [ ] **A-35** · M — **Rouet** : roue de 60 s, saut à l'alignement (ro1, ro2, ro3). La jonction à 14:00.
+- [ ] **A-36** · S — **Quenouille** : se poser moteur coupé, ou tout brûler.
+- [ ] **A-37** · S — **Bobine** : matière des fils, Écheveau, chambre centrale.
+- [ ] **A-38** · S — **Pelote** et **Fanal** : jour de deux minutes ; école d'apesanteur.
+
+Dépend de : J-4 (voyage par fil).
+
+### 6.4 Carène et Dérive (EVO-13) — P1, six lieux critiques
+
+Fiche : `docs/mondes/carene.md`.
+
+- [ ] **A-39** · S — **Accorder le roulis** : le code fait un demi-tour brusque toutes les 3 min, la fiche
+      veut un roulis continu, où l'on marche sur chaque face à son tour.
+- [ ] **A-40** · L — **Carène** : coque par blocs, six sections, Coque (ca1) et Puits de gravité (ca14).
+- [ ] **A-41** · L — **Dérive** : une explosion à l'arrêt. Fragment (de1), Ville d'origine (de2), Premier
+      métier (de5), Cratère (de7), mur de lumière.
+
+### 6.5 La Graine, Frimas, Ombrelle
+
+- [ ] **A-42** · P1 · L — **La Graine** (EVO-14, `graine.md`) : cocon qui se desserre à 19:00 et se referme à
+      21:30 ; Seuil (gr1) ouvert par les accords (J-1) ; Métier (gr2), où chaque astre passe à son heure.
+- [ ] **A-43** · P3 · L — **Frimas** (EVO-16, `frimas.md`) : trois rideaux d'aurore qui dressent des murs
+      de givre toutes les 4 min ; Île de cristal qui sombre à 18:00 ; Station de glace portée par un mur.
+- [ ] **A-44** · P3 · S — **Grésil**, **Balise**, **Errante** : fresques en lumière rasante ; station qui
+      pivote et émet à 20:30 ; chevauchée de la queue vers 10:00.
+- [ ] **A-45** · P3 · M — **L'Ombrelle** (EVO-15, `ombrelle.md`) : voile de 240 m, ombre qui passe de 55 à
+      14 m. Demande la brique des ombres (A-28).
+
+## 7. Joueur, Nasse, commandes
+
+- [ ] **C-1** · P2 · M · _moi_ — **Jambes et ombre** du joueur : on ne se voit pas en baissant les yeux.
+- [ ] **C-2** · P2 · S · _moi_ — Le **souffle des jets** devrait pousser aussi la Nasse, au bon moment du calcul.
+- [ ] **C-3** · P3 · M · _moi_ — Pilote visible du dehors en vue de poursuite.
+- [ ] **C-4** · P3 · S · _moi_ — Cockpit à alléger : trop d'objets devant les yeux.
+- [ ] **C-5** · P3 · S · _moi_ — Poser une épingle depuis la carte.
+- [ ] **C-6** · P1 · S · _Olivier_ — **Vrai T.16000M** : menu F1, 16 boutons, miniature 3D, changement de
+      mode, pilote d'appoint. Tout n'a été essayé qu'en simulation.
+
+## 8. Son, musique, voix (autre instance)
+
+Cahier complet : [`AMBIANCES-SONORES.md`](AMBIANCES-SONORES.md). Notes et rythmes :
+[`MUSIQUE-TABLES.md`](MUSIQUE-TABLES.md).
+
+- [ ] **S-1** · P2 — Socle : état, milieux, grains, bus, limiteur, les neuf grands moments.
+- [ ] **S-2** · P2 — Corps : pas sur 14 matières, souffle, jetpack.
+- [ ] **S-3** · P2 — Nasse et Osier, dont la rivière et ses anneaux.
+- [ ] **S-4** · P2 — Diapason (remis en Ré), Lisière, Escarbille, Harmonique.
+- [ ] **S-5** · P2 — Soufflet, Reflux (sons à l'envers), Cendre : **après** §2.
+- [ ] **S-6** · P3 — Les autres astres, au fil de leur chantier.
+- [ ] **S-7** · P3 — Onze monuments.
+- [ ] **S-8** · P2 — Musique, par moments ; mélodie de Claie retournée sur Reflux.
+- [ ] **S-9** · P2 — **Voix Piper** : PR 38, ouverte par l'autre instance. À fusionner par elle.
+
+Point de contact entre les deux instances : `src/jeu/jeu.ts`, `src/config/valeurs.ts`, `docs/VALEURS.md`
+et `docs/ETAT-DU-PROJET.md`. Fusionner souvent, par petites PR.
+
+## 9. Ce qui attend Olivier
+
+| Quoi | Pourquoi moi je ne peux pas |
+| --- | --- |
+| Essai sur pcob (T-2) et S25 (T-3) | il faut la vraie machine |
+| Essai du T.16000M (C-6) | il faut la vraie manette |
+| Écoute des sons | aucun test sonore sans ton accord |
+| Trois agents pour Ourlet, Bourre et Carène ? | tu décides quand j'en lance |
+| Dépôt public ou privé ? | il est public aujourd'hui, je n'y touche pas |
+
+## 10. Règles à ne pas oublier
+
+- Tout est **dans le monde** : rien en surimpression, sauf le menu.
+- **Aucun élément d'Outer Wilds.** Modèles faits par code, sans Blender, sans impression 3D.
+- Assets sous licence CC0, MIT ou CC-BY-4.0, inscrits au registre.
+- Un sol daté a **une seule formule**, écrite deux fois : calcul et shader. On retouche les deux.
+- Après tout changement de relief : sentiers, itinéraires, monuments à recalculer, puis tests.
+- Une PR = un sujet, CI verte avant fusion, état du projet à jour.

@@ -63,37 +63,37 @@ function mantelShader(wgsl: boolean): string {
 }`;
 }
 
+/**
+ * WebGPU n'accepte que 16 entrées par pixel, et Babylon en prend déjà 13 ici : l'épaisseur du
+ * manteau voyage donc avec la normale (`vSolNormale.w`). Une de plus, et l'image entière est noire.
+ */
 function sommets(wgsl: boolean): Record<string, string> {
   if (wgsl)
     return {
       CUSTOM_VERTEX_DEFINITIONS: `attribute solLocal: vec4f;
 attribute manteau: vec4f;
 varying vSolLocal: vec4f;
-varying vSolNormale: vec3f;
-varying vManteau: f32;
+varying vSolNormale: vec4f;
 ${heureShader(true)}
 ${mantelShader(true)}`,
       CUSTOM_VERTEX_UPDATE_POSITION: `let momC = couchesCendre(vertexInputs.manteau.w, heureCendre(vertexInputs.solLocal.xyz, uniforms.cielCendre));
 positionUpdated = positionUpdated + normalize(vertexInputs.solLocal.xyz) * momC.x;`,
       CUSTOM_VERTEX_UPDATE_NORMAL: `normalUpdated = normalize(mix(normalUpdated, vertexInputs.manteau.xyz, momC.y));`,
       CUSTOM_VERTEX_MAIN_END: `vertexOutputs.vSolLocal = vertexInputs.solLocal;
-vertexOutputs.vSolNormale = normalize(mix(vertexInputs.normal, vertexInputs.manteau.xyz, momC.y));
-vertexOutputs.vManteau = momC.x;${jourVersPixels(true)}`,
+vertexOutputs.vSolNormale = vec4f(normalize(mix(vertexInputs.normal, vertexInputs.manteau.xyz, momC.y)), momC.x);${jourVersPixels(true)}`,
     };
   return {
     CUSTOM_VERTEX_DEFINITIONS: `attribute vec4 solLocal;
 attribute vec4 manteau;
 varying vec4 vSolLocal;
-varying vec3 vSolNormale;
-varying float vManteau;
+varying vec4 vSolNormale;
 ${heureShader(false)}
 ${mantelShader(false)}`,
     CUSTOM_VERTEX_UPDATE_POSITION: `vec2 momC = couchesCendre(manteau.w, heureCendre(solLocal.xyz, cielCendre));
 positionUpdated += normalize(solLocal.xyz) * momC.x;`,
     CUSTOM_VERTEX_UPDATE_NORMAL: `normalUpdated = normalize(mix(normalUpdated, manteau.xyz, momC.y));`,
     CUSTOM_VERTEX_MAIN_END: `vSolLocal = solLocal;
-vSolNormale = normalize(mix(normal, manteau.xyz, momC.y));
-vManteau = momC.x;${jourVersPixels(false)}`,
+vSolNormale = vec4(normalize(mix(normal, manteau.xyz, momC.y)), momC.x);${jourVersPixels(false)}`,
   };
 }
 
@@ -122,18 +122,16 @@ ${signature} {
         ? `var detailCendreSampler: sampler;
 var detailCendre: texture_2d<f32>;
 varying vSolLocal: vec4f;
-varying vSolNormale: vec3f;
-varying vManteau: f32;
+varying vSolNormale: vec4f;
 `
         : `uniform sampler2D detailCendre;
 varying vec4 vSolLocal;
-varying vec3 vSolNormale;
-varying float vManteau;
+varying vec4 vSolNormale;
 `) + fonctions,
     CUSTOM_FRAGMENT_MAIN_BEGIN: `${f3}braiseC = ${V3}(0.0, 0.0, 0.0);`,
     CUSTOM_FRAGMENT_UPDATE_DIFFUSE: `{
   ${f3}pC = ${e}vSolLocal.xyz;
-  ${f3}nC = normalize(${e}vSolNormale);
+  ${f3}nC = normalize(${e}vSolNormale.xyz);
   ${f3}wC = pow(abs(nC), ${V3}(4.0, 4.0, 4.0));
   wC = wC / (wC.x + wC.y + wC.z);
   ${f1}distC = length(${e}vPositionW - ${oeil}.xyz);
@@ -147,7 +145,7 @@ varying float vManteau;
   ${f1}ouvert = smoothstep(0.36, 0.62, 0.55 * large.b + 0.45 * vaste.b);
   ${f1}fente = max(pres.r * finC * (0.18 + 0.82 * ouvert), large.r * large.r * 0.6 * ouvert);
   // La tranche des feuillets : des lits fins, clairs et sombres, sur tout ce qui penche.
-  ${f1}alt = ${e}vSolLocal.w + ${e}vManteau;
+  ${f1}alt = ${e}vSolLocal.w + ${e}vSolNormale.w;
   // Un lit épais tous les 60 cm, des filets entre deux.
   ${f1}onde = alt * 10.5 + large.b * 3.0;
   ${f1}lit = smoothstep(-0.25, 0.35, sin(onde)) * 0.75 + 0.25 * (0.5 + 0.5 * sin(onde * 3.3 + 1.0));
@@ -180,7 +178,7 @@ varying float vManteau;
     braiseC = braiseC + ${V3}(1.0, 0.27, 0.05) * (fente * (0.10 + 1.7 * chaud) + 0.09 * chaud * (1.0 - tranche));
   }
   // L'aube arrache : un liseré ardent sur ce qui part.
-  ${f1}part = ${e}vManteau * dehorsC;
+  ${f1}part = ${e}vSolNormale.w * dehorsC;
   ${f1}ha = max(mC.x * (1.0 - mC.x), 0.0) + max(mC.y * (1.0 - mC.y), 0.0);
   braiseC = braiseC + ${V3}(1.0, 0.42, 0.10) * smoothstep(0.02, 0.25, ha) * smoothstep(0.02, 0.4, part) * (0.25 + 0.9 * large.r + 0.6 * pres.g * finC);
   braiseC = mix(braiseC, ${V3}(1.0, 0.28, 0.06) * (0.75 * ouvert * max(pres.r * pres.r * finC, large.r * large.r * 0.5)) + roche * ${V3}(0.95, 0.74, 0.66), fondC);
