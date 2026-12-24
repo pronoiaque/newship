@@ -4,7 +4,7 @@
  * (`src/rendu/materiaux/ourlet.ts`) lève l'onde avec la même formule : on ne remaille jamais.
  */
 import { OURLET } from '../../config/valeurs';
-import { type Vec3, dot, length, normalize, scale } from '../../physics/vec3';
+import { type Vec3, distance, dot, length, normalize, scale } from '../../physics/vec3';
 import { Bruit } from '../forme/bruit';
 import type { AnneauOurlet, PanLache } from './anneauOurlet';
 
@@ -118,6 +118,17 @@ export class SolOurlet {
     const d = normalize(p);
     const v = (this.onde(d, t) - this.onde(d, t - dt)) / dt;
     return Math.abs(v) < 0.02 ? null : scale(d, v);
+  }
+
+  /** Un lest vient-il de s'abattre à moins de `portee` mètres de ce point ? */
+  ecrase(p: Vec3, t: number, dt: number, portee = OURLET.lest.rayon_m + 2): boolean {
+    return this.bouches.some(
+      ({ lacher: l }) =>
+        t >= l.tImpact &&
+        t - dt < l.tImpact &&
+        length(p) > this.rayon - 20 &&
+        distance(p, scale(l.dir, this.rayon)) < portee,
+    );
   }
 
   /** Part du soleil qui atteint ce point : jamais nulle, la toile de l'anneau en laisse filtrer. */

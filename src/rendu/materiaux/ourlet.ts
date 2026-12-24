@@ -221,7 +221,7 @@ vec3 bosseO(vec3 p, vec3 w, float k) {
   LET F rangO = fract(sin(floor(litO) * 12.9898) * 43758.5453);
   LET F bordO = smoothstep(0.0, 0.16, fract(litO)) * (1.0 - 0.35 * smoothstep(0.8, 1.0, fract(litO)));
   LET V3 lameO = mix(V3(0.46, 0.31, 0.19), V3(0.80, 0.70, 0.55), rangO);
-  lameO = mix(lameO, V3(0.27, 0.25, 0.34), step(0.86, rangO));
+  lameO = mix(lameO, V3(0.29, 0.24, 0.27), step(0.86, rangO) * 0.7);
   LET F penteO = 1.0 - abs(dot(nO, hautO));
   lameO = mix(V3(0.52, 0.38, 0.25), lameO * (0.45 + 0.55 * bordO), smoothstep(0.15, 0.5, penteO));
   toileO = mix(toileO, lameO, sousO);
@@ -239,19 +239,24 @@ vec3 bosseO(vec3 p, vec3 w, float k) {
   // De très loin, la tuile n'est pas découpée : le puits ouvert reste une bouche noire.
   LET F troueO = max(puits0, max(puits1, puits2)) * smoothstep(300.0, 700.0, distO);
   toileO = toileO * (1.0 - 0.93 * troueO);
+  // Sous terre, le fil d'or rend un peu de la lumière des lanternes : le sol se devine.
+  lueurO = toileO * V3(1.0, 0.70, 0.40) * 0.075 * sousO * (1.0 - IN.vColor.a);
   baseColor = V4(toileO, baseColor.a);${ombre(sol)}
   soleilK = (1.0 - ${f(1 - A.filtre)} * ombreO) / U.demisO.w;
 }`;
   const corriger = 'diffuseBase = precS + (diffuseBase - precS) * facteurS;';
   const code: Record<string, string> = {
     CUSTOM_FRAGMENT_DEFINITIONS: definitions,
-    CUSTOM_FRAGMENT_MAIN_BEGIN: traduire('LET F soleilK = 1.0; LET V3 bosseW = V3(0.0, 0.0, 0.0);', wgsl), // prettier-ignore
+    CUSTOM_FRAGMENT_MAIN_BEGIN: traduire('LET F soleilK = 1.0; LET V3 bosseW = V3(0.0, 0.0, 0.0); LET V3 lueurO = V3(0.0, 0.0, 0.0);', wgsl), // prettier-ignore
     CUSTOM_FRAGMENT_UPDATE_DIFFUSE: traduire(corps, wgsl).replace(/\bATAN\(/g, wgsl ? 'atan2(' : 'atan('), // prettier-ignore
     CUSTOM_FRAGMENT_BEFORE_LIGHTS: traduire(
       `normalW = normalize(normalW + bosseW);
-LET F jourS = IN.vColor.a; LET V3 precS = V3(0.0, 0.0, 0.0); LET F facteurS = 1.0;`,
+LET F jourS = pow(IN.vColor.a, 0.6); LET V3 precS = V3(0.0, 0.0, 0.0); LET F facteurS = 1.0;`,
       wgsl,
     ),
+    CUSTOM_FRAGMENT_BEFORE_FOG: wgsl
+      ? 'color = vec4f(color.rgb + lueurO, color.a);'
+      : 'color.rgb += lueurO;',
     '!aggShadow\\s*=\\s*aggShadow\\s*\\/\\s*numLights;': `${corriger}\naggShadow=aggShadow/numLights;`,
   };
   // Le jour des puits éteint tout sauf les lampes ; l'ombre de l'anneau n'éteint que la Veilleuse.

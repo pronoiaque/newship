@@ -1002,6 +1002,7 @@ export class Jeu {
           pierre: 'Heurté par une pierre.',
           pression: 'Écrasé sous la brume.',
           soleil: 'Brûlé par la Veilleuse.',
+          lest: 'Pris sous un pan de l’anneau.',
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }

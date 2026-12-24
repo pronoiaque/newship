@@ -220,7 +220,23 @@ export const OURLET = {
     facteur: 0.6,
   },
   onde: { vitesse_ms: 25, duree_s: 50, hauteur_m: 5, large_m: 18, depart_m: 34 },
-  puits: { rayon_m: 22.5, profond_m: 60, plat_m: 31, fondu_m: 34 },
+  puits: {
+    /** Le trou, sa profondeur, et le replat autour de sa bouche, raccordé en tant de mètres. */
+    rayon_m: 22.5,
+    profond_m: 60,
+    plat_m: 31,
+    fondu_m: 34,
+    /** Le bouchon d'étoffe, trou et départ de la rampe compris (m). */
+    bouchon_m: 30,
+    /** La rampe, taillée dans la paroi : rayon de son axe, demi-largeur, hauteur libre (m), tour (°). */
+    rampe_m: 25,
+    rampeLarge_m: 2.7,
+    rampeHaute_m: 4.6,
+    rampeTour_deg: 320,
+  },
+  /** Galerie de ou2 à ou3 : rayon de la voûte, écart des méandres (m) ; puis la nef des métiers. */
+  galerie: { rayon_m: 5.6, meandre_m: 13 },
+  nef: { rayon_m: 16, demi_m: 52, metiers: 12, metierHaut_m: 15 },
 } as const;
 
 // [escarbille] — EVO-07 : jets de gaz réguliers et Aiguille amarrée.

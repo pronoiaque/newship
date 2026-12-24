@@ -134,7 +134,10 @@ export class VueCorps {
       this.dedans.racine.parent = this.racine;
       this.coeur = new VueCoeur(scene, forme.croute, this.racine);
     }
-    if (forme.ouvragesOurlet) this.anneau = new VueOurlet(scene, forme.ouvragesOurlet, this.racine);
+    if (forme.ouvragesOurlet)
+      this.anneau = new VueOurlet(scene, forme.ouvragesOurlet, this.racine, this.materiau, (d) =>
+        forme.hauteur!(d, 0),
+      );
     if (forme.respirant) this.poumon = new VueSoufflet(scene, forme.respirant, this.racine);
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
     if (forme.type === 'volume') {
@@ -191,7 +194,7 @@ export class VueCorps {
     if (f.croute) this.chanter(f.croute, camLocal, t, pxParRad);
     if (this.aube && f.givre) this.aube.ciel = f.givre.ciel(t);
     if (this.etoffe) this.etoffe.t = t;
-    this.anneau?.mettreAJour(t);
+    this.anneau?.mettreAJour(t, camLocal, dist < 5 * f.rayon);
     if (this.feuillets && f.epluche) {
       this.feuillets.ciel = f.epluche.ciel(t);
       const pres = dist < 5 * f.rayon;

@@ -1,9 +1,13 @@
 import type { Scene } from '@babylonjs/core/scene';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
+import type { Material } from '@babylonjs/core/Materials/material';
 import { ShaderLanguage } from '@babylonjs/core/Materials/shaderLanguage';
 import { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Matrix, Quaternion, Vector3, Vector4 } from '@babylonjs/core/Maths/math.vector';
+import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder';
+import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import '@babylonjs/core/Meshes/thinInstanceMesh';
@@ -13,10 +17,13 @@ import '@babylonjs/core/ShadersWGSL/ShadersInclude/instancesDeclaration';
 import '@babylonjs/core/ShadersWGSL/ShadersInclude/instancesVertex';
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { OURLET, RAILS } from '../config/valeurs';
+import type { Maillage } from '../monde/forme/maillage';
+import { attributSol } from '../monde/forme/tuileAtelier';
 import { AnneauOurlet } from '../monde/mondes/anneauOurlet';
 import type { Segment } from '../monde/mondes/structures';
-import type { OuvragesOurlet } from '../monde/mondes/ouvragesOurlet';
-import { type Vec3, scale } from '../physics/vec3';
+import type { OuvragesOurlet, PuitsOurlet } from '../monde/mondes/ouvragesOurlet';
+import { type Vec3, add, cross, dot, normalize, scale, sub } from '../physics/vec3';
+import { versMesh } from './maillageBabylon';
 import { tubes } from './structures';
 import { textureTrame, traduire } from './materiaux/ourlet';
 
@@ -53,7 +60,7 @@ const TOILE = `
   LET F dessusO = smoothstep(-6.0, 6.0, coteO);
   LET V3 eclaireO = toileO * (0.10 + 1.05 * sqrt(abs(rasO)));
   LET V3 filtreO = toileO * V3(1.0, 0.76, 0.50) * (0.10 + 0.26 * finO.b);
-  LET V3 finalO = mix(filtreO, eclaireO, dessusO) * U.teinte.xyz * jourO + toileO * V3(0.012, 0.014, 0.022);`;
+  LET V3 finalO = mix(filtreO, eclaireO, dessusO) * U.teinte.xyz * jourO + toileO * V3(0.045, 0.043, 0.050);`;
 
 /** Toile éclairée des deux côtés ; les pans de l'anneau sont des instances, les rubans non. */
 const SOURCES = {
@@ -169,6 +176,94 @@ export function pan(): VertexData & { uvO: number[] } {
   return vd;
 }
 
+/** Un ruban tombé : du bord du puits à cent mètres, large de neuf. */
+const RUBAN = { long: 40, large: 2, pres_m: 27, etendue_m: 92, largeur_m: 9 };
+
+/** Où se couche chaque sommet des rubans : direction et altitude, onde à part. */
+export function coucher(p: PuitsOurlet, sol: (d: Vec3) => number): { d: Vec3; h: number }[] {
+  const out: { d: Vec3; h: number }[] = [];
+  for (let b = 0; b < BANDES; b++) {
+    // En étoile, sauf devant la rampe.
+    const cap = p.depart + (52 + b * 43) * DEG;
+    for (let k = 0; k <= RUBAN.long; k++) {
+      const u = k / RUBAN.long;
+      const x = RUBAN.pres_m + RUBAN.etendue_m * u;
+      for (let c = 0; c <= RUBAN.large; c++) {
+        const y = (c / RUBAN.large - 0.5) * RUBAN.largeur_m + 5 * Math.sin(u * 7 + b * 2);
+        const d = normalize(p.point(cap + y / x, x, p.bouche));
+        // Des plis serrés, posés sur le sol.
+        out.push({ d, h: sol(d) + 0.35 + 0.3 * Math.abs(Math.sin(u * 47 + b)) });
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * Les sept bandes d'un pan qui se décroche : chacune part de sa place dans l'anneau, tombe avec le lest
+ * et se couche en étoile autour du puits. Fonction pure de l'heure.
+ */
+export function rubans(
+  o: OuvragesOurlet,
+  p: PuitsOurlet,
+  t: number,
+  lit: ReturnType<typeof coucher>,
+  out: Float32Array,
+): void {
+  const { sol } = o;
+  const { anneau } = sol;
+  const l = p.lacher;
+  const s = Math.max(0, t - l.tLacher);
+  const depart = AnneauOurlet.milieu(l.pan) + anneau.phase(Math.min(t, l.tLacher));
+  const pas = (A.dehors_m - A.dedans_m) / BANDES;
+  const demi = (A.pan_deg / 2) * DEG;
+  const houle = sol.front(t) !== null;
+  let i = 0;
+  for (let b = 0; b < BANDES; b++)
+    for (let k = 0; k <= RUBAN.long; k++) {
+      const u = k / RUBAN.long;
+      const arrivee = l.tImpact - l.tLacher + 1.5 + (OURLET.rubans_s - 1.5) * u;
+      const q = Math.min(1, s / arrivee);
+      const w = q * q * (3 - 2 * q);
+      const a = depart + demi * (2 * u - 1);
+      const flotte = Math.sin(t * 2.3 + u * 11 + b) * 26 * w * (1 - w);
+      for (let c = 0; c <= RUBAN.large; c++, i++) {
+        const v = c / RUBAN.large;
+        const { d: df, h } = lit[i]!;
+        let g = sol.rayon + h;
+        let d = df;
+        if (q < 1) {
+          const r0 = A.dedans_m + (b + 0.5) * pas + (v - 0.5) * (pas - FENTE);
+          const f = anneau.enChute(r0, q * anneau.chute(r0).duree);
+          const da = anneau.dir(a + f.angle);
+          d = normalize(add(add(scale(da, 1 - w), scale(df, w)), scale(anneau.normale, flotte / sol.rayon))); // prettier-ignore
+          g = f.r + h * w;
+        }
+        if (houle && q > 0.8) g += sol.onde(d, t);
+        out[3 * i] = d.x * g;
+        out[3 * i + 1] = d.y * g;
+        out[3 * i + 2] = d.z * g;
+      }
+    }
+}
+
+/** Ce qui entoure un puits et change à son heure. */
+interface Chute {
+  puits: PuitsOurlet;
+  bouchon: Mesh;
+  /** Le puits lui-même, maillé par l'atelier des grottes. */
+  paroi: AbstractMesh | null;
+  lest: Mesh;
+  cable: Mesh;
+  rubans: Mesh;
+  lit: ReturnType<typeof coucher>;
+  poussiere: Mesh;
+  /** Rubans déjà couchés : plus rien à recalculer. */
+  couches: boolean;
+}
+const GRAINS = 34;
+const POUSSIERE_S = 13;
+
 export class VueOurlet {
   private readonly toile: ShaderMaterial;
   private readonly pans: Mesh;
@@ -176,11 +271,17 @@ export class VueOurlet {
   private readonly rives: Mesh;
   private readonly lests: Mesh;
   private tombes = -1;
+  private chutes: Chute[] | null = null;
+  private readonly plomb: StandardMaterial;
 
   constructor(
     private readonly scene: Scene,
     private readonly o: OuvragesOurlet,
     private readonly parent: TransformNode,
+    /** Matériau du sol : les bouchons sont faits de la même étoffe. */
+    private readonly etoffe: Material,
+    /** Hauteur du sol, sans l'onde. */
+    private readonly hauteur: (d: Vec3) => number,
   ) {
     const wgsl = scene.getEngine().isWebGPU;
     this.toile = new ShaderMaterial('mat-toile', scene, SOURCES[wgsl ? 'wgsl' : 'glsl'], {
@@ -206,7 +307,7 @@ export class VueOurlet {
     plomb.specularColor = new Color3(0.2, 0.2, 0.22);
     plomb.emissiveColor = new Color3(0.02, 0.02, 0.024);
     this.lests = this.mesh('balises-anneau-lests', lest(true));
-    this.lests.material = plomb;
+    this.lests.material = this.plomb = plomb;
     // L'anneau déborde de tout : inutile de demander à chaque image s'il est visible.
     for (const m of [this.pans, this.lests, this.rives]) m.alwaysSelectAsActiveMesh = true;
   }
@@ -238,8 +339,146 @@ export class VueOurlet {
     return vd;
   }
 
-  /** `centre` : la planète, dans le repère du rendu. */
-  mettreAJour(t: number): void {
+  private batir(): Chute[] {
+    const { scene, o } = this;
+    const poudre = new StandardMaterial('mat-poussiere-ourlet', scene);
+    poudre.disableLighting = true;
+    poudre.diffuseColor = Color3.Black();
+    poudre.specularColor = Color3.Black();
+    poudre.opacityTexture = bouffee(scene);
+    poudre.backFaceCulling = false;
+    return o.puits.map((puits) => {
+      const id = puits.lacher.id;
+      const m = etoffeDuBouchon(o, puits);
+      const bouchon = versMesh(`bouchon-${id}`, m, scene);
+      bouchon.setVerticesData(
+        'solLocal',
+        attributSol(m.positions, m.centre, o.sol.rayon),
+        false,
+        4,
+      );
+      bouchon.parent = this.parent;
+      bouchon.material = this.etoffe;
+      bouchon.isPickable = false;
+      const gros = this.mesh(`lest-${id}`, lest(false));
+      gros.material = this.plomb;
+      const cable = this.mesh(`balises-cable-${id}`, cableRompu());
+      cable.material = this.rives.material;
+      const vd = new VertexData() as VertexData & { uvO: number[] };
+      const n = BANDES * (RUBAN.long + 1) * (RUBAN.large + 1);
+      const positions = new Float32Array(3 * n);
+      const [indices, uvO]: [number[], number[]] = [[], []];
+      const L = RUBAN.large + 1;
+      for (let b = 0, k = 0; b < BANDES; b++)
+        for (let i = 0; i <= RUBAN.long; i++)
+          for (let j = 0; j < L; j++, k++) {
+            uvO.push(j * 40 + b * 90, i * 11.6, j / RUBAN.large);
+            if (i < RUBAN.long && j + 1 < L) indices.push(k, k + 1, k + L, k + 1, k + L + 1, k + L);
+          }
+      Object.assign(vd, { positions, indices, normals: new Float32Array(3 * n).fill(0.577) });
+      const bandes = new Mesh(`balises-rubans-${id}`, scene, this.parent);
+      vd.applyToMesh(bandes, true);
+      bandes.setVerticesData('uvO', uvO, false, 3);
+      bandes.material = this.toile;
+      bandes.isPickable = false;
+      bandes.alwaysSelectAsActiveMesh = true;
+      const poussiere = CreatePlane(`balises-poussiere-${id}`, { size: 2 }, scene);
+      poussiere.parent = this.parent;
+      poussiere.isPickable = false;
+      poussiere.alwaysSelectAsActiveMesh = true;
+      poussiere.material = poudre.clone(`mat-poussiere-${id}`);
+      poussiere.thinInstanceSetBuffer('matrix', new Float32Array(16 * GRAINS), 16, false);
+      return {
+        puits,
+        bouchon,
+        paroi: null,
+        lest: gros,
+        cable,
+        rubans: bandes,
+        lit: coucher(puits, this.hauteur),
+        poussiere,
+        couches: false,
+      };
+    });
+  }
+
+  private animer(c: Chute, t: number, oeil: Vec3): void {
+    const { puits: p } = c;
+    const l = p.lacher;
+    const tombe = t > l.tLacher;
+    // Tant que la paroi n'est pas maillée, l'étoffe la cache : jamais de trou sur le ciel.
+    c.paroi ??= this.scene.getMeshByName(`grotte-${p.nom}`);
+    c.bouchon.setEnabled(t < l.tImpact || !c.paroi);
+    c.lest.setEnabled(tombe);
+    c.cable.setEnabled(tombe && t < l.tImpact);
+    if (tombe) {
+      const q = this.o.lest(p, t);
+      c.lest.position.set(q.x, q.y, q.z);
+      c.cable.position.copyFrom(c.lest.position);
+      const m = Matrix.Identity();
+      const n = normalize(q);
+      const u = normalize(cross(n, this.o.sol.anneau.normale));
+      Matrix.FromXYZAxesToRef(v3b(n), v3b(cross(u, n)), v3b(u), m);
+      Quaternion.FromRotationMatrixToRef(m, c.cable.rotationQuaternion!);
+    }
+    c.rubans.setEnabled(tombe);
+    const fin = t > l.tImpact + OURLET.rubans_s && !this.o.sol.front(t);
+    if (tombe && !(fin && c.couches)) {
+      const pos = c.rubans.getVerticesData('position') as Float32Array;
+      rubans(this.o, p, t, c.lit, pos);
+      const nor = c.rubans.getVerticesData('normal') as Float32Array;
+      VertexData.ComputeNormals(pos, c.rubans.getIndices(), nor);
+      c.rubans.updateVerticesData('position', pos);
+      c.rubans.updateVerticesData('normal', nor);
+      c.couches = fin;
+    }
+    if (!tombe) c.couches = false;
+    this.poudrer(c, t - l.tImpact, t, oeil);
+  }
+
+  /** Bouffées qui roulent autour de la bouche, montent un peu et se défont. */
+  private poudrer(c: Chute, s: number, t: number, oeil: Vec3): void {
+    const vif = s > 0 && s < POUSSIERE_S;
+    c.poussiere.setEnabled(vif);
+    if (!vif) return;
+    const b = new Float32Array(16 * GRAINS);
+    const k = 1 - Math.exp(-s / 2.6);
+    for (let i = 0; i < GRAINS; i++) {
+      const h = (n: number): number => {
+        const v = Math.sin(i * 127.1 + n * 311.7) * 43758.5453;
+        return v - Math.floor(v);
+      };
+      const rho = 8 + (20 + 44 * h(1)) * k;
+      const p = c.puits.point(i * 2.4, rho, c.puits.bouche + 3 + (3 + 26 * h(2) ** 2) * k);
+      const g = 6 + (12 + 14 * h(3)) * k;
+      // Chaque bouffée fait face à l'œil.
+      const z = normalize(sub(p, oeil));
+      const x = normalize(cross(p, z));
+      const y = cross(z, x);
+      const [m, tour] = [
+        Matrix.Identity(),
+        Matrix.RotationZ(6.28 * h(4) + s * 0.05 * (h(5) - 0.5)),
+      ];
+      Matrix.FromXYZAxesToRef(v3b(scale(x, g)), v3b(scale(y, g * 0.85)), v3b(z), m);
+      tour
+        .multiply(m)
+        .multiply(Matrix.Translation(p.x, p.y, p.z))
+        .copyToArray(b, 16 * i);
+    }
+    c.poussiere.thinInstanceSetBuffer('matrix', b, 16, false);
+    const m = c.poussiere.material as StandardMaterial;
+    m.alpha = 0.55 * (1 - s / POUSSIERE_S) ** 1.3 * Math.min(1, s * 3);
+    const lum = this.scene.getLightByName('veilleuse-lumiere')?.diffuse ?? Color3.White();
+    const jour = 0.45 + 0.3 * Math.min(1, Math.max(0, 0.2 + 2 * dot(c.puits.lacher.dir, this.o.sol.anneau.etat(t).soleil))); // prettier-ignore
+    m.emissiveColor.set(0.8 * jour * lum.r, 0.64 * jour * lum.g, 0.44 * jour * lum.b);
+  }
+
+  mettreAJour(t: number, oeil: Vec3, pres: boolean): void {
+    if (pres) this.chutes ??= this.batir();
+    for (const c of this.chutes ?? []) {
+      if (pres) this.animer(c, t, oeil);
+      else for (const m of [c.bouchon, c.lest, c.cable, c.rubans, c.poussiere]) m.setEnabled(false);
+    }
     const { anneau, rayon } = this.o.sol;
     const { scene, toile } = this;
     const e = anneau.etat(t);
@@ -286,6 +525,68 @@ export class VueOurlet {
       m.thinInstanceSetBuffer('matrix', b, 16, true);
     }
   }
+}
+
+/** Bouffée de poussière : un rond qui s'effiloche, blanc, dont seule la transparence change. */
+function bouffee(scene: Scene): RawTexture {
+  const N = 64;
+  const b = new Uint8Array(N * N * 4).fill(255);
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      const [u, v] = [(2 * (x + 0.5)) / N - 1, (2 * (y + 0.5)) / N - 1];
+      const a = Math.atan2(v, u);
+      const bord = 0.82 + 0.1 * Math.sin(3 * a + 1) + 0.06 * Math.sin(7 * a);
+      const k = Math.max(0, 1 - Math.hypot(u, v) / bord);
+      const grain = 0.8 + 0.2 * Math.sin(u * 9 + 2 * Math.sin(v * 7)) * Math.sin(v * 11);
+      b[(y * N + x) * 4 + 3] = Math.round(255 * Math.min(1, k * k * (3 - 2 * k) * grain));
+    }
+  const t = RawTexture.CreateRGBATexture(b, N, N, scene);
+  t.hasAlpha = true;
+  return t;
+}
+
+/** Disque de sol au-dessus d'un puits, même étoffe et mêmes canaux que les tuiles. */
+function etoffeDuBouchon(o: OuvragesOurlet, p: PuitsOurlet): Maillage {
+  const { sol } = o;
+  const centre = scale(p.lacher.dir, sol.rayon + p.bouche);
+  const [N, M] = [12, 60];
+  const [pos, nor, col, idx]: [number[], number[], number[], number[]] = [[], [], [], []];
+  for (let i = 0; i <= N; i++)
+    for (let j = 0; j < M; j++) {
+      const q = p.point((j / M) * 2 * Math.PI, (OURLET.puits.bouchon_m * i) / N, p.bouche + 0.015);
+      const [d, c] = [sub(q, centre), sol.couleur(q)];
+      const n = normalize(q);
+      pos.push(d.x, d.y, d.z);
+      nor.push(n.x, n.y, n.z);
+      col.push(c[0], c[1], c[2], 1);
+      if (i < N) {
+        const [a, b] = [i * M + j, i * M + ((j + 1) % M)];
+        idx.push(a, a + M, b, b, a + M, b + M);
+      }
+    }
+  // Face avant vers le ciel, dans le sens des tuiles.
+  const [a, b, c] = [0, 1, 2].map((k) => idx[6 * M * 3 + k]! * 3) as [number, number, number];
+  const e = (k: number, l: number): Vec3 => ({ x: pos[k]! - pos[l]!, y: pos[k + 1]! - pos[l + 1]!, z: pos[k + 2]! - pos[l + 2]! }); // prettier-ignore
+  if (dot(cross(e(b, a), e(c, a)), p.lacher.dir) > 0)
+    for (let k = 0; k < idx.length; k += 3) [idx[k + 1], idx[k + 2]] = [idx[k + 2]!, idx[k + 1]!];
+  return {
+    positions: new Float32Array(pos),
+    normales: new Float32Array(nor),
+    couleurs: new Float32Array(col),
+    indices: new Uint32Array(idx),
+    centre,
+  };
+}
+
+/** Le câble rompu, qui fouette au-dessus du lest pendant sa chute. */
+function cableRompu(): VertexData {
+  const p = (k: number): Vec3 => ({ x: 18 + k * 6, y: 0.05 * k * k * Math.sin(k * 0.8), z: 0.04 * k * k * Math.cos(k * 0.6) }); // prettier-ignore
+  const vd = tubes(
+    Array.from({ length: 16 }, (_, k) => trait(p(k), p(k + 1), 0.9)),
+    ORIGINE,
+  );
+  vd.colors = null;
+  return vd;
 }
 
 /** Le lest : un plomb de couturière, rond ; son anneau et, là-haut, ses quatre haubans. */

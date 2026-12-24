@@ -165,7 +165,7 @@ export class AnneauOurlet {
     if (t >= l.tImpact) {
       // Il traverse l'étoffe sur sa lancée, et s'enfouit dans le fond.
       const bas = fond - OURLET.lest.enfoui_m;
-      return scale(l.dir, bas + (sol - bas) * Math.exp(-(t - l.tImpact) * 2.2));
+      return scale(l.dir, bas + (sol - bas) * Math.exp(-(t - l.tImpact) * 1.05));
     }
     const q = this.enChute(A.lest_m, t - l.tLacher);
     const phi = l.psi + this.phase(l.tLacher) + q.angle;
