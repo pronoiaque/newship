@@ -11,7 +11,11 @@
   de Babylon est corrigé pour épargner les lunes et traiter arbres et sol de la même façon.
 - Vu en WebGL2 et, pour la première fois, en WebGPU (rendu logiciel :
   `--enable-unsafe-webgpu --use-webgpu-adapter=swiftshader`).
-- Reste : relief et maisons changent encore de finesse d'un coup.
+- **Saules** : le même feuillage de près et de loin, éclairé comme une boule (les rameaux verticaux
+  étaient presque noirs). À-coup le plus fort en approchant de Claie : 2,5 → 0,4 (niveaux de gris).
+- Fondu entre tuiles de relief : essayé, mesuré, abandonné. Une fois les tuiles chargées, l'à-coup est
+  dix fois plus petit que le mouvement de l'image ; le fondu coûtait 15 à 20 % par tuile sans rien changer.
+- Les trois images `*_imposteur.png` (3,7 Mo) ne servent plus au jeu : à retirer si on n'y revient pas.
 
 ## Jalon précédent : le corps du joueur (2026-12-24)
 

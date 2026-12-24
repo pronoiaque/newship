@@ -717,7 +717,6 @@ Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabil
 | `VILLAGE.degagement_m` | 0.6 | hauteur de sondage du dégagement |
 | `VILLAGE.lod1_m` | 40 | bascule LOD0 → LOD1 (distance d'un secteur) |
 | `VILLAGE.lod2_m` | 100 | bascule LOD1 → LOD2 |
-| `VILLAGE.imposteur_m` | 170 | bascule vers les imposteurs des saules |
 | `VILLAGE.majLod_images` | 12 | rafraîchissement des niveaux (images) |
 | `VILLAGE.visibleJusqua_m` | 3000 | au-delà, le village n'est plus tenu à jour |
 | `VILLAGE.budgetDrawCalls` | 120 | budget de draw calls du village (hors ombres) |

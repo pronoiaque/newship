@@ -6,12 +6,12 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import type { Material } from '@babylonjs/core/Materials/material';
+import type { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
-import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { VILLAGE } from '../config/valeurs';
 import type { Village, PosePrefab } from '../monde/village/village';
 import type { PrefabDef } from '../monde/village/prefabs';
-import { type Vec3, length, sub } from '../physics/vec3';
+import { type Vec3, add, dot, length, normalize, scale, sub } from '../physics/vec3';
 import { chargerAsset } from './assets/chargeur';
 import type { VueCorps } from './vueCorps';
 import { Eau } from './eau';
@@ -22,7 +22,6 @@ import { Brises } from './particules';
 import { Ambiances, type SourceAmbiance } from '../audio/ambiances';
 import type { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import type { PreReglages } from '../config/preReglages';
-import { normalize } from '../physics/vec3';
 
 /** Ce que le jeu prête au village (S3) : préréglages (lanternes) et audio (ambiances). */
 export interface OptionsVillage {
@@ -34,8 +33,8 @@ export interface OptionsVillage {
  * Rendu du village de Claie (EVO-06 S2). Le village est statique : il est découpé en secteurs
  * (le fond, puis 8 secteurs angulaires sur deux anneaux) et, au chargement, chaque secteur fusionne
  * ses prefabs en **un maillage par matériau et par niveau de détail**. À l'affichage, chaque
- * secteur montre un seul niveau selon sa distance à la caméra (LOD0, LOD1, LOD2, puis LOD2 avec les
- * saules en imposteur). Seuls les secteurs en LOD0 portent des ombres. Le nombre de draw calls ne
+ * secteur montre un seul niveau selon sa distance à la caméra (LOD0, LOD1, LOD2 ; les saules
+ * s'arrêtent au LOD1). Seuls les secteurs en LOD0 portent des ombres. Le nombre de draw calls ne
  * dépend plus du nombre de types de prefabs (S3 en ajoutera beaucoup).
  *
  * Repère : le chargeur glTF de Babylon passe du glTF au repère gaucher en inversant x ; le
@@ -51,10 +50,10 @@ interface Source {
 interface Secteur {
   centre: Vec3;
   rayon: number;
-  /** Maillages fusionnés par niveau (0, 1, 2, 3 = loin). */
+  /** Maillages fusionnés par niveau (0, 1, 2) ; au-delà du dernier seuil, rien. */
   niveaux: Mesh[][];
   actif: number;
-  /** Distances de bascule LOD0 → 1 → 2 → 3. */
+  /** Distances de bascule LOD0 → 1 → 2 → rien. */
   seuils: [number, number, number];
 }
 
@@ -137,13 +136,11 @@ export class VueVillage {
       const k = p.type === 'prop' ? 1000 + VueVillage.celluleProp(p) : VueVillage.secteurDe(p);
       parSecteur.set(k, [...(parSecteur.get(k) ?? []), p]);
     }
-    const materiaux = new Map<string, Material>();
     // Géométrie extraite une fois par maillage source (et sous-maillage), copiée à chaque pose.
     const extraits = new Map<string, VertexData>();
     for (const [k, poses] of parSecteur) {
-      const niveaux: Mesh[][] = [[], [], [], []];
-      // Les props n'ont pas de niveau 3 (au-delà de leur portée, ils ne sont plus affichés).
-      for (let niv = 0; niv < (k >= 1000 ? 3 : 4); niv++) {
+      const niveaux: Mesh[][] = [[], [], []];
+      for (let niv = 0; niv < 3; niv++) {
         // Par matériau : liste des (géométrie, matrice).
         const lots = new Map<string, { mat: Material | null; vd: VertexData[] }>();
         for (const p of poses) {
@@ -156,20 +153,10 @@ export class VueVillage {
             new Quaternion(p.q.x, p.q.y, p.q.z, p.q.w),
             new Vector3(p.origine.x, p.origine.y, p.origine.z),
           );
-          if (niv === 3 && p.def.imposteur) {
-            const imp = this.imposteur(p.def, materiaux);
-            const l = lots.get(imp.mat.name) ?? { mat: imp.mat, vd: [] };
-            const vd = new VertexData();
-            vd.positions = imp.vd.positions!.slice();
-            vd.normals = imp.vd.normals!.slice();
-            vd.uvs = imp.vd.uvs!.slice();
-            vd.indices = imp.vd.indices!.slice();
-            vd.transform(P);
-            l.vd.push(vd);
-            lots.set(imp.mat.name, l);
-            continue;
-          }
-          for (const { mesh, local } of src.lods[Math.min(niv, 2)]!) {
+          // Les saules gardent le même feuillage de près et de loin : plus clairsemé, ou réduit à
+          // deux images croisées, l'arbre changeait de forme et de couleur sous les yeux.
+          const finesse = p.def.imposteur ? Math.min(niv, 1) : niv;
+          for (const { mesh, local } of src.lods[finesse]!) {
             const M = local.multiply(DEMI_TOUR).multiply(P);
             const sous = mesh.subMeshes ?? [];
             const multi = mesh.material && 'subMaterials' in mesh.material;
@@ -186,6 +173,10 @@ export class VueVillage {
               const vd = copier(brut);
               vd.transform(M);
               const cle = mat?.name ?? 'sans';
+              if (/feuillage/.test(cle)) {
+                dresserFeuillage(vd, p);
+                (mat as PBRMaterial).twoSidedLighting = false;
+              }
               const l = lots.get(cle) ?? { mat, vd: [] };
               l.vd.push(vd);
               lots.set(cle, l);
@@ -231,7 +222,7 @@ export class VueVillage {
       const seuils: [number, number, number] =
         k >= 1000
           ? [VILLAGE.propsLod1_m, VILLAGE.propsLod2_m, VILLAGE.propsVisibles_m]
-          : [VILLAGE.lod1_m, VILLAGE.lod2_m, VILLAGE.imposteur_m];
+          : [VILLAGE.lod1_m, VILLAGE.lod2_m, Infinity];
       this.secteurs.push({ centre, rayon, niveaux, actif: -1, seuils });
     }
     // Les sources ne servent plus : on libère leurs maillages.
@@ -287,52 +278,6 @@ export class VueVillage {
     return lods;
   }
 
-  /** Deux plans croisés texturés par l'atlas (vues 0 et 90°), pour les saules au loin. */
-  private imposteur(
-    def: PrefabDef,
-    cache: Map<string, Material>,
-  ): { vd: VertexData; mat: Material } {
-    const im = def.imposteur!;
-    const [l, h] = im.cadre_m;
-    const pos: number[] = [];
-    const uv: number[] = [];
-    const ind: number[] = [];
-    [0, 2].forEach((col, k) => {
-      const b = pos.length / 3;
-      for (const [s, t] of [
-        [-1, 0],
-        [1, 0],
-        [1, 1],
-        [-1, 1],
-      ] as const) {
-        pos.push(k === 0 ? (s * l) / 2 : 0, t * h, k === 0 ? 0 : (s * l) / 2);
-        uv.push((col + (s + 1) / 2) / 4, 0.5 + t * 0.5);
-      }
-      ind.push(b, b + 1, b + 2, b, b + 2, b + 3);
-    });
-    const vd = new VertexData();
-    vd.positions = pos;
-    vd.uvs = uv;
-    vd.indices = ind;
-    const nrm: number[] = [];
-    VertexData.ComputeNormals(pos, ind, nrm);
-    vd.normals = nrm;
-    const nom = `imp-${def.id}`;
-    let mat = cache.get(nom);
-    if (!mat) {
-      const m = new StandardMaterial(nom, this.scene);
-      const tex = new Texture(`${import.meta.env.BASE_URL}assets/${im.fichier}`, this.scene);
-      tex.hasAlpha = true;
-      m.diffuseTexture = tex;
-      m.useAlphaFromDiffuseTexture = true;
-      m.backFaceCulling = false;
-      m.specularColor = Color3.Black();
-      m.transparencyMode = 1; // ALPHATEST
-      cache.set(nom, (mat = m));
-    }
-    return { vd, mat };
-  }
-
   private mettreAJour(): void {
     const cam = this.vue.camLocal;
     const loin =
@@ -386,6 +331,24 @@ export class VueVillage {
     this.faune.dispose();
     this.brises.dispose();
   }
+}
+
+/**
+ * Un rameau pend à la verticale : éclairé comme un mur, il est noir dès que le soleil est haut. On
+ * éclaire le feuillage comme une boule, par le dessus et vers le dehors.
+ */
+function dresserFeuillage(vd: VertexData, p: PosePrefab): void {
+  const pos = vd.positions!;
+  const n = new Float32Array(pos.length);
+  const haut = normalize(p.origine);
+  for (let i = 0; i < pos.length; i += 3) {
+    const d = sub({ x: pos[i]!, y: pos[i + 1]!, z: pos[i + 2]! }, p.origine);
+    const cote = sub(d, scale(haut, dot(d, haut)));
+    const l = length(cote);
+    const u = normalize(add(haut, scale(cote, l > 0.1 ? 0.8 / l : 0)));
+    n.set([u.x, u.y, u.z], i);
+  }
+  vd.normals = n;
 }
 
 /** Copie d'une géométrie extraite (tableaux typés : moins de déchets que des number[]). */
