@@ -204,7 +204,7 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.bille.incl_deg` | 0 |
 | `ORIENTATION_DEG.osier` | -133 |
 | `ROTATION_PROPRE_S.pelote` | 120 |
-| `ROTATION_PROPRE_S.fuseau` | 20 |
+| `ROTATION_PROPRE_S.fuseau` | 30 | Culbute bout sur bout (EVO-12) |
 | `ROTATION_PROPRE_S.rouet` | 60 |
 
 ## [lisiere]

@@ -122,7 +122,7 @@ export const ORIENTATION_DEG: Record<string, number> = {
 /** Rotation propre (s par tour, autour de l'axe +Y local). Lisière est réglée sur l'étoile. */
 export const ROTATION_PROPRE_S: Record<string, number> = {
   pelote: 120,
-  fuseau: 20,
+  fuseau: 30,
   rouet: 60,
 };
 
@@ -615,6 +615,43 @@ export const REFLUX = {
   rougeoiement: { debut_s: 1200, front_s: 75, montee_s: 65 },
   /** Au plus chaud, l'air s'use autant de fois plus vite. */
   usureAir: 3,
+} as const;
+
+// [bourre] — EVO-12 : les outils géants de la ceinture, tournés comme du bois.
+export const BOURRE = {
+  /** Fuseau culbute bout sur bout ; le tour est dans `ROTATION_PROPRE_S.fuseau` (s). */
+  fuseau: {
+    /** Demi-longueur, rayon à la taille, épaisseur de paroi, sol des Pointes (m). */
+    long_m: 117,
+    rayon_m: 44,
+    paroi_m: 3,
+    pointe_m: 86,
+    /** Anneaux intérieurs de chaque côté de la taille. */
+    anneaux: 7,
+  },
+  /** Tambour de Dévidoir : le fil perd un tour en `tour_s`, `tours` fois. */
+  devidoir: {
+    rayon_m: 40,
+    demi_m: 18,
+    joue_m: 46,
+    tours: 6,
+    tour_s: 140,
+    fil_m: 0.5,
+    /** Sol de la machinerie, autour de l'axe (m). */
+    noyau_m: 16,
+    /** Vitesse du fil (m/s) : un tour de tambour en `tour_s`. */
+    fil_ms: 1.8,
+  },
+  /** Rouet : la bande de roulement, la pesanteur à l'intérieur, le moyeu immobile. */
+  rouet: {
+    jante_m: 112.8,
+    demi_m: 8,
+    dedans_ms2: 3,
+    moyeu_m: 22,
+    noeud_m: 8,
+    /** Le bout du fil glisse à cette hauteur au-dessus de la bande : on passe dessous (m). */
+    patin_m: 1.8,
+  },
 } as const;
 
 // [soufflet] — la respiration, sa nappe de brume, les gorges et leurs lieux (EVO-09).
