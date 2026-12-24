@@ -28,7 +28,11 @@ import { AnneauxEau } from '../village/anneauxEau';
 import { Gouffre } from '../mondes/gouffre';
 import { OuvragesDiapason } from '../mondes/ouvragesDiapason';
 import { Structures } from '../mondes/structures';
+import { SolReflux, terrasses } from '../mondes/solReflux';
+import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
+import { habillerSoufflet } from '../mondes/soufflet';
+import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
 import {
@@ -90,6 +94,10 @@ export interface Forme {
   /** Ouvrages qui répondent au Chant (Diapason). */
   chantants?: OuvragesDiapason | undefined;
   gouffre?: Gouffre | undefined;
+  /** Ruines qui remontent, et leur sol (Reflux). */
+  reflux?: OuvragesReflux | undefined;
+  /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
+  respirant?: OuvragesSoufflet | undefined;
   /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
   anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
@@ -207,6 +215,9 @@ export class Ecorce implements Forme {
   jets?: Jets;
   ancres?: Map<string, Vec3>;
   gouffre?: Gouffre;
+  reflux?: OuvragesReflux;
+  solReflux?: SolReflux;
+  respirant?: OuvragesSoufflet;
   anneauxEau?: AnneauxEau;
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
@@ -300,10 +311,8 @@ export class Ecorce implements Forme {
       }
       case 'dunes':
         return (base * 0.4 + 0.3 * Math.sin((d.x * 9 + base * 3) * 3)) * A;
-      case 'plateaux': {
-        const h = base * A;
-        return Math.max(Math.min(h, A * 0.25), -A * 0.3) + h * 0.15;
-      }
+      case 'plateaux':
+        return terrasses(B, d, base * A);
       case 'lisiere': {
         // Face vitrifiée lisse (+X, vers l'étoile) ; face gelée accidentée.
         const face = lisse((d.x + 0.2) / 0.4);
@@ -341,7 +350,8 @@ export class Ecorce implements Forme {
 
   /** Relief modelé, sans le manteau de givre. */
   hauteurSeche(d: Vec3, t: number): number {
-    let h = this.hauteurAvantModelage(d, t);
+    // Sur les plateaux de Reflux, le relief d'origine ne compte plus : on ne le calcule pas.
+    let h = this.solReflux?.aplani(d) ? 0 : this.hauteurAvantModelage(d, t);
     if (this.modeleur) h = this.modeleur(d, h);
     for (const a of this.aplats) {
       const c = dot(d, a.dir);
@@ -395,7 +405,7 @@ export class Ecorce implements Forme {
     const h = this.hauteurSansCreusements(d, t);
     let s = r - (this.rayon + h);
     s *=
-      this.facettes || this.p.style === 'feuillets'
+      this.facettes || this.solReflux || this.p.style === 'feuillets'
         ? this.pente(d, t, h, s)
         : this.facteur * this.raccord(d);
     if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
@@ -432,7 +442,8 @@ export class Ecorce implements Forme {
    * tiendrait à un demi-mètre au-dessus des plats.
    */
   private pente(d: Vec3, t: number, h: number, s: number): number {
-    if (Math.abs(s) > FACETTES.ras_m) return this.facteur;
+    const facteur = this.solReflux?.facteur(d) ?? this.facteur;
+    if (Math.abs(s) > FACETTES.ras_m) return facteur;
     const e = 0.4 / this.rayon;
     const u = normalize(
       Math.abs(d.y) < 0.9 ? { x: d.z, y: 0, z: -d.x } : { x: 0, y: -d.z, z: d.y },
@@ -443,11 +454,12 @@ export class Ecorce implements Forme {
         normalize({ x: d.x + a.x * k, y: d.y + a.y * k, z: d.z + a.z * k }),
         t,
       );
-    const gu = (H(u, e) - H(u, -e)) / 0.8;
-    const gv = (H(v, e) - H(v, -e)) / 0.8;
-    void h;
+    // Reflux : un relief plus coûteux, deux lectures de moins.
+    const un = !!this.solReflux;
+    const gu = un ? (H(u, e) - h) / 0.4 : (H(u, e) - H(u, -e)) / 0.8;
+    const gv = un ? (H(v, e) - h) / 0.4 : (H(v, e) - H(v, -e)) / 0.8;
     const local = 1 / Math.sqrt(1 + gu * gu + gv * gv);
-    return local + (this.facteur - local) * lisse(Math.abs(s) / FACETTES.ras_m);
+    return local + (facteur - local) * lisse(Math.abs(s) / FACETTES.ras_m);
   }
 
   /** Donne une cavité au corps ; prépare la version dont le cristal ne fond jamais. */
@@ -478,6 +490,7 @@ export class Ecorce implements Forme {
       const soufre = lisse(1 - pres / 11 + 0.6 * taches) * lisse(pres / 3);
       c = mix(c, [0.62, 0.5, 0.17], 0.6 * soufre);
     }
+    if (this.solReflux) c = this.solReflux.couleur(p, pente);
     if (this.p.style === 'lisiere') c = mix(c, c2, lisse((d.x + 0.2) / 0.4) * 0.5);
     const grain = this.bruit.n3(p.x * 0.08, p.y * 0.08, p.z * 0.08) * 0.08;
     c = mix(c, [c[0] * 0.55, c[1] * 0.5, c[2] * 0.5], sat(pente * 2.2));
@@ -971,6 +984,11 @@ export class Formes {
           );
           e.creusements = c;
           e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5 || c.sansVegetation(p);
+        }
+        if (d.id === 'reflux') batirReflux(e, d.mecanique, lieux, this.rails);
+        if (d.id === 'soufflet') {
+          const { periode_s } = d.mecanique;
+          habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);
         }
         if (d.id === 'diapason' || d.id === 'harmonique') e.facteur = FACETTES.facteur;
         if (d.id === 'diapason') {

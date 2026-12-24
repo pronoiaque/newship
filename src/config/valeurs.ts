@@ -556,6 +556,104 @@ export const DIAPASON = {
   },
 } as const;
 
+// [reflux] — les ruines qui remontent (EVO-10)
+export const REFLUX = {
+  /** Hauteur d'une terrasse (m), part de la marche dans l'étage, champ de distance hors de la gorge. */
+  terrasse_m: 9,
+  bord: 0.28,
+  facteur: 0.42,
+  /** Creux laissé par une pierre partie (m). */
+  empreinte_m: 0.3,
+  /** Pesanteur des chutes lues à l'envers (m/s²) ; glissement final de la pierre à sa place (s). */
+  chute_ms2: 9,
+  glisse_s: 1.2,
+  /** Dalles : vitesse de levage (m/s), mise en route et arrêt (s). */
+  levage_ms: 1.2,
+  elan_s: 1,
+  /** La poussière revient vers la pierre avant son départ (s). */
+  annonce_s: 4,
+  /** Index des pièces : durée d'une tranche (s). */
+  tranche_s: 30,
+  /** Gorge du Pont : largeur, demi-longueur, rampes des bouts, profondeur, parois (m). */
+  gorge: {
+    large_m: 64,
+    long_m: 112,
+    rampe_m: 76,
+    profond_m: 30,
+    paroi_m: 13,
+    /** L'autre rive domine d'autant : la porte de l'Archive s'ouvre dans sa paroi (m). */
+    marche_m: 10,
+    /** Plateau des rives : demi-côtés et raccord (m). */
+    plateauX_m: 108,
+    plateauZ_m: 80,
+    fondu_m: 40,
+    /** Angle entre la direction de la Cité et l'axe du Pont. */
+    tour_deg: 128,
+    facteur: 0.19,
+  },
+  /** Pont : rangs de deux dalles, longueur d'un rang, épaisseur, piles à ± (m). */
+  pont: {
+    rangs: 24,
+    rang_m: 2.56,
+    depart_m: -34,
+    epais_m: 0.6,
+    piles_m: 12,
+    /** Les piles, puis les arches, puis le tablier (s) ; le tablier finit avec `pont_entier_s`. */
+    piles_s: 300,
+    arches_s: 600,
+    tablier_s: 700,
+    /** Démontage : dernier départ, trajet d'un bloc vers la carrière (s). */
+    demonte_s: 46,
+    trajet_s: 14,
+  },
+  cite: { tours: 24, plateau_m: 68 },
+  cirque: { talus_m: 6, volee_s: 40, volees: 32, premiere_s: 20 },
+  horloge: { ecart_m: 21, plateau_m: 42, rayon_m: 15 },
+  /** Archive : profondeur du sol sous le terrain, rotonde (m). */
+  archive: { profond_m: 20, salle_m: [12, 8, 12] },
+  /** Le sol se souvient de la supernova : début, traversée de l'astre, montée (s). */
+  rougeoiement: { debut_s: 1200, front_s: 75, montee_s: 65 },
+  /** Au plus chaud, l'air s'use autant de fois plus vite. */
+  usureAir: 3,
+} as const;
+
+// [soufflet] — la respiration, sa nappe de brume, les gorges et leurs lieux (EVO-09).
+export const SOUFFLET = {
+  /** Quatre temps, deux longs, deux brefs (s) : expiration, poumon vide, inspiration, plein. */
+  temps_s: [85, 35, 85, 35],
+  /** Altitude de la nappe, poumon plein et poumon vide (m). */
+  plein_m: 22,
+  vide_m: -108,
+  /** Bourrelet sous l'étoile et creux à l'opposé (m) : au réveil, puis quand elle a gonflé. */
+  bourrelet_m: [8, 20],
+  creux_m: [6, 8],
+  /** Sous la nappe, la pression tue en ce temps (s) ; la combinaison s'en remet en celui-ci. */
+  pression_s: 10,
+  relache_s: 14,
+  /** On voit à cette distance sous la nappe (m). */
+  vue_m: 15,
+  /** Part gardée du relief d'origine sur les plaines. */
+  plaine: 0.65,
+  /** Gorges : altitude du fond, demi-largeur du fond, paliers tous les 20 m (m). */
+  gorge: {
+    fond_m: -108,
+    demiFond_m: 9,
+    paliers_m: [-80, -60, -40, -20, 0],
+    /** Paroi du chemin, puis paroi d'en face : largeur des paliers (m) et pente. */
+    palier_m: [3, 1.2],
+    pente: [5, 8],
+    /** Tuyaux d'orgue : saillie et largeur d'une colonne (m). */
+    tuyau_m: 0.8,
+    tuyauLarge_m: 5.5,
+  },
+  /** Voie taillée dans la paroi : pente, demi-largeur (m), raideur du talus. */
+  voie: { pente: 0.48, demi_m: 2.2, talus: 5 },
+  /** Buttes : altitude du sommet (m), au-dessus de toute marée ; pente de leurs flancs. */
+  butte: { corniche_m: 34, abris_m: 35, valve_m: 34, refuge_m: 36, pente: 0.5 },
+  /** Valve du nord : rayon de l'anneau, hauteur de l'axe, recul derrière le lieu (m). */
+  valve: { lames: 12, rayon_m: 16, axe_m: 9.2, recul_m: 13, ouverture_deg: 78, repos_deg: 2 },
+} as const;
+
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)
 export const CREUSEMENTS = {
   /** Champ d'un sommet : sûr jusqu'à une pente de 1,6 (58°). */

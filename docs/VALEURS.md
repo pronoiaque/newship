@@ -953,6 +953,82 @@ Le Chant, la croûte à deux faces, la cavité. Figures et seuils : `docs/mondes
 | `DIAPASON.gouffre.large_m` | 48 |
 | `DIAPASON.gouffre.profond_m` | 28 |
 
+### [reflux] — EVO-10
+
+Pièces mobiles, gorge et Pont, Cité, Archive, rougeoiement. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur |
+|---|---|
+| `REFLUX.terrasse_m` | 9 |
+| `REFLUX.bord` | 0.28 |
+| `REFLUX.facteur` | 0.42 |
+| `REFLUX.empreinte_m` | 0.3 |
+| `REFLUX.chute_ms2` | 9 |
+| `REFLUX.glisse_s` | 1.2 |
+| `REFLUX.levage_ms` | 1.2 |
+| `REFLUX.elan_s` | 1 |
+| `REFLUX.annonce_s` | 4 |
+| `REFLUX.tranche_s` | 30 |
+| `REFLUX.gorge.large_m` | 64 |
+| `REFLUX.gorge.long_m` | 112 |
+| `REFLUX.gorge.rampe_m` | 76 |
+| `REFLUX.gorge.profond_m` | 30 |
+| `REFLUX.gorge.paroi_m` | 13 |
+| `REFLUX.gorge.marche_m` | 10 |
+| `REFLUX.gorge.plateauX_m` | 108 |
+| `REFLUX.gorge.plateauZ_m` | 80 |
+| `REFLUX.gorge.fondu_m` | 40 |
+| `REFLUX.gorge.tour_deg` | 128 |
+| `REFLUX.gorge.facteur` | 0.19 |
+| `REFLUX.pont.rangs` | 24 |
+| `REFLUX.pont.rang_m` | 2.56 |
+| `REFLUX.pont.depart_m` | -34 |
+| `REFLUX.pont.epais_m` | 0.6 |
+| `REFLUX.pont.piles_m` | 12 |
+| `REFLUX.pont.piles_s` | 300 |
+| `REFLUX.pont.arches_s` | 600 |
+| `REFLUX.pont.tablier_s` | 700 |
+| `REFLUX.pont.demonte_s` | 46 |
+| `REFLUX.pont.trajet_s` | 14 |
+| `REFLUX.cite.tours` | 24 |
+| `REFLUX.cite.plateau_m` | 68 |
+| `REFLUX.cirque.talus_m` | 6 |
+| `REFLUX.cirque.volee_s` | 40 |
+| `REFLUX.cirque.volees` | 32 |
+| `REFLUX.cirque.premiere_s` | 20 |
+| `REFLUX.horloge.ecart_m` | 21 |
+| `REFLUX.horloge.plateau_m` | 42 |
+| `REFLUX.horloge.rayon_m` | 15 |
+| `REFLUX.archive.profond_m` | 20 |
+| `REFLUX.archive.salle_m` | 12 × 8 × 12 |
+| `REFLUX.rougeoiement.debut_s` | 1200 |
+| `REFLUX.rougeoiement.front_s` | 75 |
+| `REFLUX.rougeoiement.montee_s` | 65 |
+| `REFLUX.usureAir` | 3 |
+
+### [soufflet] — EVO-09
+
+La respiration, les gorges, la Valve du nord. Choix et mesures : `docs/mondes/soufflet.md`.
+
+| Clé | Valeur |
+|---|---|
+| `SOUFFLET.plein_m` | 22 |
+| `SOUFFLET.vide_m` | -108 |
+| `SOUFFLET.pression_s` | 10 |
+| `SOUFFLET.relache_s` | 14 |
+| `SOUFFLET.vue_m` | 15 |
+| `SOUFFLET.plaine` | 0.65 |
+| `SOUFFLET.gorge.fond_m` | -108 |
+| `SOUFFLET.voie.pente` | 0.48 |
+| `SOUFFLET.voie.demi_m` | 2.2 |
+| `SOUFFLET.butte.corniche_m` | 34 |
+| `SOUFFLET.butte.abris_m` | 35 |
+| `SOUFFLET.butte.valve_m` | 34 |
+| `SOUFFLET.butte.refuge_m` | 36 |
+| `SOUFFLET.valve.lames` | 12 |
+| `SOUFFLET.valve.rayon_m` | 16 |
+| `SOUFFLET.valve.ouverture_deg` | 78 |
+
 ### [cendre] — EVO-15
 
 La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`. Coutures des deux couches :

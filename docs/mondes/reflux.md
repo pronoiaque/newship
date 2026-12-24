@@ -3,8 +3,52 @@
 > Planète, R = 400 m, g = 9 m/s², à 28 000 m de la Veilleuse. 17 lieux, 5 critiques (re1, re2, re3,
 > re4, re6). Avec sa lune **Remous**, 9 lieux.
 
-**Aujourd'hui dans le code** : relief `plateaux` de −9 à +8 m. `pontReflux(t)` donne la fenêtre de
-15:00 à 19:00, mais **aucun pont n'existe** et rien ne remonte. Tout ce qui suit est proposé.
+**État : le mécanisme et les cinq lieux critiques sont dans le jeu.** Remous reste à faire.
+
+### Fait
+
+- **661 pièces mobiles** (`src/monde/mobiles.ts`) : une formule par trajet, aucune simulation. Un arbre
+  de boîtes par tranche de 30 s : 8 à 11 boîtes lues par question au lieu de 661.
+- **Le joueur est porté** (`src/physique/joueur.ts`) : il part avec la pièce sous ses pieds, marche par
+  rapport à elle et saute avec son élan. Une pierre lancée blesse au-delà de 12 m/s, tue au-delà de 20.
+- **Pont (re2)** : piles dès 5:00, arches dès 10:00, tablier dès 11:40. Entier de 15:00 à 19:00
+  exactement comme `pontReflux(t)`, puis démonté vers la carrière.
+- **Cité (re4)** : 24 tours et 32 dalles-ascenseurs, la première à 1:28. La dernière pierre se pose à
+  21:59.
+- **Champ de débris (re1)**, **Horloge (re6)**, **Archive (re3)** et sa galerie.
+- **Rougeoiement** du sol et des pierres dès 20:00 ; l'air s'y use jusqu'à trois fois plus vite.
+
+### Choix faits en codant
+
+- **Gorge de 30 m** au lieu de 45, tours de 28 m au plus au lieu de 40 : plus haut, une chute dépasse
+  40 cm par image, la limite des tests.
+- **L'Archive est du côté de la Cité**, d'après la position des lieux, et non au-delà du Pont. On y entre
+  donc par une porte dans la paroi de l'autre rive, au bout du tablier. Cette rive domine de 10 m. Une
+  galerie contourne la gorge et descend sous re3.
+- **Le haut de l'arche centrale se referme en dernier**, juste avant 15:00 : sans lui, on ne passe pas.
+- Les deux rangs des bouts du tablier tiennent au roc : ils ne partent jamais.
+- **Glissement final de 1,2 s** : la pierre arrive à côté de sa place puis s'y glisse. À l'endroit, elle
+  sort du mur puis tombe. Sans cela, elle traverserait ses voisines.
+- **Volées du Champ pendant toute la boucle**, et pas seulement avant 5:00 : on arrive rarement si tôt.
+- Les blocs de la Cité vont jusqu'à 5 m. Les dalles font 4,4 m et deviennent des balcons.
+- **Horloge** : l'aiguille recule d'un tour par minute, une stèle se relève à chaque tour. Les stèles
+  encore couchées sont les minutes qui restent. Elle est décalée de 21 m, pour laisser re6 au sol libre.
+- **La Cité et le Pont sont toujours du côté nuit** (étoile de 27 à 58° sous l'horizon) : l'astre cache
+  l'étoile à leurs pierres, la craie garde une faible clarté propre, et des lampes éclairent les rues,
+  les rives, le fond de la gorge et l'Archive. Leur lueur est calculée dans le shader
+  (`src/rendu/materiaux/lampes.ts`), sans lumière de scène : le sol, les pierres et les ouvrages la
+  partagent.
+- **Le Pendule** a été replacé : le relief a changé sous lui.
+
+### Reste
+
+- Cascade montante, échafaudages de 19:00, heure du Pont gravée sur une dalle qui passe (re1).
+- Le vaisseau posé sur une pièce mobile n'est pas porté.
+- Le son enveloppé à l'envers.
+- Pilier du temps (re15), traces du joueur (re5), Ruines du début (re14) et autres lieux non critiques.
+- Mesurer le budget sur la GTX 960 et le S25 Ultra : la boucle des 16 lampes s'applique à tout le sol.
+- Dans le vide d'une rive à l'autre, la paroi de la gorge reste très sombre.
+- **Remous**.
 
 ## En deux secondes
 

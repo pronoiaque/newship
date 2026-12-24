@@ -1,5 +1,6 @@
 import type { Rails } from './rails';
 import { Rails as R } from './rails';
+import { souffle } from './respiration';
 import { length, sub } from '../physics/vec3';
 
 const num = (v: unknown, d: number): number => (typeof v === 'number' ? v : d);
@@ -42,12 +43,9 @@ export class Evenements {
     return Math.max(0, Math.sin((2 * Math.PI * t) / P));
   }
 
-  /** Respiration de Soufflet : 0 (inspiré) → 1 (expiré, à 120 s). */
+  /** Respiration de Soufflet : 0 (poumon plein) → 1 (poumon vide), en quatre temps. */
   souffle(t: number): number {
-    return Math.sin(
-      (Math.PI * mod(t, num(this.m('soufflet').periode_s, 240))) /
-        num(this.m('soufflet').periode_s, 240),
-    );
+    return souffle(t, num(this.m('soufflet').periode_s, 240));
   }
 
   /** Maille dans l'ombre de l'anneau d'Ourlet (sas ouvert). */
