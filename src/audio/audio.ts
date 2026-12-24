@@ -5,8 +5,8 @@ import { type Scene, choisirMusique } from './musique/choix';
 import { Musique } from './musique/musique';
 import { VOIX_JOURNAL } from './repliques';
 
-/** Accord de cloches du Chant, à la note la plus grave. */
-const CHANT_HZ = [261.6, 392, 523.2, 659.3];
+/** Accord de cloches du Chant, à la note la plus grave : ré, la, ré, fa dièse. */
+const CHANT_HZ = [293.66, 440, 587.33, 739.99];
 
 /**
  * Audio procédural (Web Audio ; seuls fichiers : les voix enregistrées, si elles existent) : drone d'ambiance qui s'assombrit avec la boucle,
@@ -165,7 +165,10 @@ export class Audio {
       this.lecteur.parle ||
       ctx.currentTime < this.babilJusqua ||
       (this.voix && typeof speechSynthesis !== 'undefined' && speechSynthesis.speaking);
-    const place = (parle ? MUSIQUE.parole : 1) * (1 - (1 - MUSIQUE.chant) * Math.min(1, chant * 3));
+    const place =
+      etat.place *
+      (parle ? MUSIQUE.parole : 1) *
+      (1 - (1 - MUSIQUE.chant) * Math.min(1, chant * 3));
     musique.regler(MUSIQUE.niveau * this.volumeMusique * place, parle ? 0.3 : 1.2);
     musique.avancer(ctx.currentTime, etat);
   }

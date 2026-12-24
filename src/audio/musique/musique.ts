@@ -5,6 +5,8 @@ import { type Humeur, type Instrument, type NomTheme, THEMES } from './partition
 /** Ce que joue la musique à un instant : un thème (ou le silence) et une humeur. */
 export interface EtatMusique extends Humeur {
   theme: NomTheme | null;
+  /** Part de volume gardée, de 0 à 1 : elle laisse la place aux sons du monde. */
+  place: number;
 }
 
 interface Piste {
@@ -58,10 +60,17 @@ export class Musique {
     if (p.prochaine < t - 1) p.prochaine = t + 0.1;
     while (p.prochaine < t + MUSIQUE.avance_s) {
       for (const n of theme.jouer(p.mesure, etat))
-        this.instruments[n.instrument](p.prochaine + n.t * temps, n.d * temps, n.midi, n.v, p.gain);
+        this.instruments[n.instrument](
+          p.prochaine + n.t * temps,
+          n.d * temps,
+          n.midi + theme.ton,
+          n.v,
+          p.gain,
+        );
       p.prochaine += theme.temps * temps;
       p.mesure++;
-      if (p.mesure % (2 * theme.mesures) === 0 && etat.tension === 0) p.prochaine += theme.repos_s;
+      if (p.mesure % (2 * theme.mesures) === 0 && etat.tension === 0)
+        p.prochaine += MUSIQUE.repos_s;
     }
   }
 

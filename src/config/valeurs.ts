@@ -1211,8 +1211,8 @@ export const MUSIQUE = {
   niveau: 0.9,
   parole: 0.4,
   chant: 0.2,
-  /** Part gardée du bourdon d’ambiance quand un thème joue. */
-  bourdon: 0.25,
+  /** Part gardée du bourdon d’ambiance quand un thème joue (−9 dB). */
+  bourdon: 0.35,
   /** Fondu entre deux thèmes, avance d’écriture des mesures (s). */
   fondu_s: 4,
   avance_s: 0.6,
@@ -1222,4 +1222,11 @@ export const MUSIQUE = {
   /** Claie : présence entière jusqu’à cette distance du Hamac, puis fondu (m). */
   village_m: 90,
   villageFondu_m: 150,
+  /** Silence après deux tours (s) : la musique vient par moments. */
+  repos_s: 95,
+  /** Elle se tait avant la supernova (s). */
+  silenceFin_s: 10,
+  /** Près des Tours de fil de Lisière (m), part gardée (−12 dB). */
+  harpes_m: 160,
+  presHarpes: 0.25,
 } as const;

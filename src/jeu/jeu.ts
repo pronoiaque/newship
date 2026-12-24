@@ -28,6 +28,7 @@ import { GESTES, type Support, placerSupports, supportAPortee } from '../monde/s
 import { ascenseursDe } from '../monde/chemins/passages';
 import { Epingles } from './epingles';
 import { Nacelle } from './nacelle';
+import { VoyageFil, filDepuis } from './voyageFil';
 import { COULEURS_EPINGLE } from '../modeles/reperes';
 import { VueReperes } from '../rendu/reperes';
 import type { Itineraire } from '../monde/chemins/itineraires';
@@ -98,6 +99,8 @@ import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
 import { NUAGES_OSIER, NuagesOsier, nuagesActifs, ombreNuageAuSol } from '../rendu/nuages';
 
 type Mode = 'vaisseau' | 'combinaison';
+/** Le voyageur monte à cette distance du fil (m). */
+const ECART_FIL_M = 1.6;
 
 const DEG = 180 / Math.PI;
 /** En deçà de cette altitude (en rayons du corps), le corps est « proche » : ombres et étalonnage. */
@@ -197,6 +200,7 @@ export class Jeu {
   readonly supports: Support[];
   private readonly vueSupports: VueSupports;
   private readonly nacelles: Nacelle[];
+  private readonly fil = new VoyageFil();
   private readonly epingles: Epingles;
   /** Apprentissage (`?ecole`) : leçons, pas de boucle, rien d'enregistré. */
   readonly ecole: Ecole | null;
@@ -377,6 +381,7 @@ export class Jeu {
     this.verrou.liberer();
     this.passager.debarquer();
     for (const x of this.nacelles) x.reinitialiser();
+    this.fil.annuler();
     for (const m of this.monuments.tous) m.reinitialiser();
     this.camVaisseau.reinitialiser();
     this.corps.reinitialiser();
@@ -724,26 +729,45 @@ export class Jeu {
       this.ui.annoncer('Il faut être à pied, le Peigne à la main.');
       return;
     }
-    const corps = this.joueur.etat.corps;
-    const vers = corps === 'devidoir' ? 'rouet' : corps === 'rouet' ? 'devidoir' : null;
-    if (!vers) {
+    if (this.fil.actif) return;
+    const j = this.joueur;
+    const { t } = this.horloge;
+    // Seul ce fil-là se voit dans le ciel : on ne monte pas à un fil invisible.
+    if (filDepuis(this.monde, j.etat.corps, t)?.fil.id !== 'devidoir-rouet') {
       this.ui.annoncer('Aucun fil à portée.');
       return;
     }
-    if (this.monde.ev.filDevidoir(this.horloge.t) < 1) {
+    const ici = versMonde(this.monde, j.etat.corps, j.etat.p, t);
+    const r = this.fil.demarrer(this.monde, j.etat.corps, t, undefined, ici);
+    if (!r.ok) {
       this.ui.annoncer('Le fil n’est pas encore tendu.');
       return;
     }
-    const d = normalize(
-      sub(
-        this.monde.rails.position(corps, this.horloge.t),
-        this.monde.rails.position(vers, this.horloge.t),
-      ),
-    );
-    const local = qRot(qConj(this.monde.rails.rotation(vers, this.horloge.t)), d);
-    const p = this.monde.formes.poser(vers, local, this.horloge.t);
-    this.joueur.poserSur(vers, add(p, scale(normalize(p), 0.2)));
-    this.ui.annoncer(`Tiré par le fil jusqu’à ${this.monde.rails.def(vers).nom}.`, 'grande');
+    this.ui.annoncer(`Tiré par le fil vers ${this.monde.rails.def(r.destination).nom}.`, 'grande');
+  }
+
+  /** Une avancée le long du fil : il décide de la place, le voyageur garde son regard. */
+  private glisserSurLeFil(h: number, t: number, c: CommandesJoueur): void {
+    const { fil, joueur: j, monde: m } = this;
+    const cap = qRot(m.rails.rotation(j.etat.corps, t), j.cap);
+    const e = fil.pas(m, h, t);
+    if (e.arrivee) {
+      const { corps, pLocal } = e.arrivee;
+      j.poserSur(corps, pLocal);
+      const vu = qRot(qConj(m.rails.rotation(corps, t)), cap);
+      j.cap = normalize(sub(vu, scale(j.haut, dot(vu, j.haut))));
+      return;
+    }
+    const corps = e.progression < 0.5 ? fil.origine : fil.destination;
+    let place = e.positionMonde;
+    if (!e.approche) {
+      // On monte à côté du fil, face à lui ; le corps bascule autour de cette direction.
+      const d = e.directionMonde;
+      fil.axe ??= normalize(sub(cap, scale(d, dot(cap, d))));
+      const k = Math.min(1, 40 * e.progression, 40 * (1 - e.progression));
+      place = add(place, scale(fil.axe, -ECART_FIL_M * k));
+    }
+    j.porter(corps, place, e.hautMonde, t, c);
   }
 
   private interagir(): void {
@@ -954,7 +978,8 @@ export class Jeu {
       if (this.passager.aBord) {
         this.passager.pas(h, t, this.joueur, this.vaisseau, c);
         if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
-      } else {
+      } else if (this.fil.actif) this.glisserSurLeFil(h, t, c);
+      else {
         const porte = this.nacelles.some((n) => n.occupee);
         this.joueur.pas(
           h,
@@ -1550,15 +1575,23 @@ export class Jeu {
     // La combe de Claie est centrée sur le Hamac.
     const place = this.lieux.find((l) => l.id === this.univers.boucle.reveil.lieu)!;
     const alerte = this.horloge.avertissement;
-    const phase = m.formes.get(mobile.corps)?.givre?.moment(normalize(mobile.p), t).phase;
+    const forme = m.formes.get(mobile.corps);
+    const phase = forme?.givre?.moment(normalize(mobile.p), t).phase;
+    const respiration = forme?.respirant?.respiration;
+    const sousBrume = (respiration?.profondeur(mobile.p, t) ?? 0) > 0;
+    const harpes = this.lieux.find((l) => l.id === 'li7');
     this.audio.jouerMusique(
       {
         corps: mobile.corps,
         altitudeR: alt / m.rails.def(mobile.corps).rayon,
         village_m: mobile.corps === place.corps ? length(sub(mobile.p, place.p)) : Infinity,
         fin: this.ecole ? -1 : (t - alerte) / (this.horloge.duree - alerte),
-        sousTerre: this.sousTerre(),
+        sousTerre: sousBrume ? 1 : this.sousTerre(),
         jour: phase ? { nuit: 0, bande: 0.5, jour: 1 }[phase] : 0.5,
+        souffle: respiration?.souffle(t) ?? 0,
+        harpes_m:
+          harpes && harpes.corps === mobile.corps ? length(sub(mobile.p, harpes.p)) : Infinity,
+        reste_s: this.ecole ? Infinity : this.horloge.restant(),
         finie: this.finEnCours,
       },
       chant,
@@ -1654,6 +1687,7 @@ export class Jeu {
 
   /** Accès de test : téléporte le vaisseau au-dessus d'un lieu (sondes visuelles). */
   allerA(corps: string, lat: number, lon: number, alt: number, aBord = true): void {
+    this.fil.annuler();
     const d = dirLatLon(lat, lon);
     const sol = this.monde.formes.poser(corps, d, this.horloge.t);
     const n = normalize(sol);

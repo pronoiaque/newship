@@ -11,10 +11,16 @@ export interface Scene {
   village_m: number;
   /** Temps depuis l'avertissement, en part de ce qui reste avant la supernova ; négatif avant. */
   fin: number;
-  /** De 0 à 1 : sous la roche. */
+  /** De 0 à 1 : sous la roche, ou sous la brume de Soufflet. */
   sousTerre: number;
   /** Heure locale, sur les mondes dont le jour compte : 0 nuit, 0,5 aube, 1 jour. */
   jour: number;
+  /** Soufflet : 0 poumon plein, 1 poumon vide. */
+  souffle: number;
+  /** Distance aux Tours de fil de Lisière (m) : leurs harpes glissent hors de toute gamme. */
+  harpes_m: number;
+  /** Temps avant la supernova (s). */
+  reste_s: number;
   /** Mort ou supernova : la musique se tait jusqu'au réveil. */
   finie: boolean;
 }
@@ -26,13 +32,15 @@ const DU_MONDE: Readonly<Record<string, NomTheme>> = {
   osier: 'osier',
   lisiere: 'lisiere',
   diapason: 'diapason',
+  soufflet: 'soufflet',
+  reflux: 'reflux',
 };
 
 /** `avant` : thème en cours. Il tient un peu au-delà de sa frontière, pour ne pas osciller. */
 export function choisirMusique(s: Scene, avant: NomTheme | null): EtatMusique {
   const seuil = avant === 'espace' ? MUSIQUE.solR : MUSIQUE.espaceR;
   let theme: NomTheme | null = s.altitudeR > seuil ? 'espace' : (DU_MONDE[s.corps] ?? null);
-  if (s.finie || s.sousTerre > 0.5) theme = null;
+  if (s.finie || s.sousTerre > 0.5 || s.reste_s < MUSIQUE.silenceFin_s) theme = null;
   return {
     theme,
     presence:
@@ -40,6 +48,8 @@ export function choisirMusique(s: Scene, avant: NomTheme | null): EtatMusique {
         ? 0
         : borne(1 - (s.village_m - MUSIQUE.village_m) / MUSIQUE.villageFondu_m),
     jour: s.jour,
+    souffle: s.souffle,
+    place: theme === 'lisiere' && s.harpes_m < MUSIQUE.harpes_m ? MUSIQUE.presHarpes : 1,
     tension: s.fin < 0 ? 0 : borne(0.55 + 0.45 * s.fin),
   };
 }

@@ -6,11 +6,25 @@
  */
 import type { Monde } from '../monde/monde';
 import { qConj, qRot } from '../physics/quat';
-import { type Vec3, add, length, lerp, normalize, scale, sub, v3 } from '../physics/vec3';
+import {
+  type Vec3,
+  add,
+  cross,
+  dot,
+  length,
+  lerp,
+  normalize,
+  scale,
+  sub,
+  v3,
+} from '../physics/vec3';
 
 export const VITESSE_FIL_MS = 60;
 export const RAMPE_FIL_S = 1.5;
 export const MARGE_ANCRE_M = 0.25;
+/** Avant de monter, le fil tire le voyageur au ras du sol jusqu'à son pied (m/s, hauteur en m). */
+export const VITESSE_APPROCHE_MS = 40;
+const HAUTEUR_APPROCHE_M = 4;
 
 export interface FilReseau {
   id: string;
@@ -131,6 +145,10 @@ export interface EtatPasFil {
   positionMonde: Vec3;
   directionMonde: Vec3;
   progression: number;
+  /** Verticale du voyageur (monde) : l'astre quitté sous les pieds, puis l'astre rejoint. */
+  hautMonde: Vec3;
+  /** Encore au ras du sol, tiré vers le pied du fil. */
+  approche: boolean;
   arrivee?: { corps: string; pLocal: Vec3; hautLocal: Vec3 };
 }
 
@@ -143,13 +161,19 @@ export class VoyageFil {
   duree_s = 0;
   positionMonde: Vec3 = v3();
   directionMonde: Vec3 = v3(0, 0, 1);
+  hautMonde: Vec3 = v3(0, 1, 0);
+  /** Axe autour duquel le corps bascule à mi-chemin : vers le fil, pour qu'il reste devant. */
+  axe: Vec3 | null = null;
   private ecoule_s = 0;
+  private approche: { dir: Vec3; altitude: number; duree_s: number; ecoule_s: number } | null =
+    null;
 
   demarrer(
     monde: Monde,
     origine: string,
     t: number,
     vitesse_ms = VITESSE_FIL_MS,
+    depuis?: Vec3,
   ): ResultatDepartFil {
     const info = filDepuis(monde, origine, t);
     if (!info) return { ok: false, raison: 'aucun_fil' };
@@ -171,14 +195,85 @@ export class VoyageFil {
     this.duree_s = Math.max(0.1, duree);
     this.positionMonde = ancres.departMonde;
     this.directionMonde = normalize(sub(ancres.arriveeMonde, ancres.departMonde));
+    this.hautMonde = this.directionMonde;
+    this.axe = null;
+    this.approche = null;
+    if (depuis) {
+      const local = qRot(
+        qConj(monde.rails.rotation(origine, t)),
+        sub(depuis, monde.rails.position(origine, t)),
+      );
+      const dir = normalize(local);
+      const pied = this.versPied(monde, t);
+      const arc = Math.acos(Math.min(1, Math.max(-1, dot(dir, pied)))) * length(local);
+      this.approche = {
+        dir,
+        altitude: length(local) - length(monde.formes.poser(origine, dir, t)),
+        duree_s: Math.max(0.8, arc / VITESSE_APPROCHE_MS),
+        ecoule_s: 0,
+      };
+      this.positionMonde = depuis;
+    }
     return { ok: true, destination: info.destination, duree_s: this.duree_s };
   }
 
+  /** Direction du pied du fil, dans le repère de l'astre quitté. */
+  private versPied(monde: Monde, t: number): Vec3 {
+    const { rails } = monde;
+    const d = sub(rails.position(this.destination, t), rails.position(this.origine, t));
+    return normalize(qRot(qConj(rails.rotation(this.origine, t)), d));
+  }
+
+  /** Au ras du sol, le long d'un grand cercle, jusqu'au pied du fil. */
+  private approcher(monde: Monde, dt: number, t: number): EtatPasFil {
+    const a = this.approche!;
+    a.ecoule_s += Math.max(0, dt);
+    const x = Math.min(1, a.ecoule_s / a.duree_s);
+    const k = x * x * (3 - 2 * x);
+    const pied = this.versPied(monde, t);
+    const angle = Math.acos(Math.min(1, Math.max(-1, dot(a.dir, pied))));
+    // Aux antipodes, tous les chemins se valent : on en prend un.
+    let cote = sub(pied, scale(a.dir, dot(a.dir, pied)));
+    if (length(cote) < 1e-4)
+      cote = Math.abs(a.dir.y) < 0.9 ? cross(a.dir, v3(0, 1, 0)) : v3(1, 0, 0);
+    const u = normalize(cote);
+    const dir = normalize(add(scale(a.dir, Math.cos(k * angle)), scale(u, Math.sin(k * angle))));
+    const sol = length(monde.formes.poser(this.origine, dir, t));
+    const saut = HAUTEUR_APPROCHE_M * Math.sin(Math.PI * k);
+    const r = sol + a.altitude * (1 - k) + MARGE_ANCRE_M * k + saut;
+    const q = monde.rails.rotation(this.origine, t);
+    this.positionMonde = add(monde.rails.position(this.origine, t), qRot(q, scale(dir, r)));
+    this.hautMonde = qRot(q, dir);
+    if (x >= 1) this.approche = null;
+    return {
+      actif: true,
+      termine: false,
+      positionMonde: this.positionMonde,
+      directionMonde: this.directionMonde,
+      progression: 0,
+      hautMonde: this.hautMonde,
+      approche: true,
+    };
+  }
+
+  /** De « vers l'astre rejoint » à « vers l'astre quitté » : un demi-tour lent, à mi-chemin. */
+  private basculer(u: number): Vec3 {
+    const d = this.directionMonde;
+    const x = Math.min(1, Math.max(0, (u - 0.38) / 0.24));
+    const angle = Math.PI * x * x * (3 - 2 * x);
+    const brut = this.axe ?? (Math.abs(d.y) < 0.9 ? v3(0, 1, 0) : v3(1, 0, 0));
+    const axe = normalize(sub(brut, scale(d, dot(brut, d))));
+    return add(scale(d, Math.cos(angle)), scale(cross(axe, d), Math.sin(angle)));
+  }
+
   pas(monde: Monde, dt: number, t: number): EtatPasFil {
+    if (this.actif && this.approche) return this.approcher(monde, dt, t);
     if (!this.actif) {
       return {
         actif: false,
         termine: false,
+        hautMonde: this.hautMonde,
+        approche: false,
         positionMonde: this.positionMonde,
         directionMonde: this.directionMonde,
         progression: this.progression,
@@ -191,6 +286,7 @@ export class VoyageFil {
     this.positionMonde = lerp(ancres.departMonde, ancres.arriveeMonde, u);
     const dir = sub(ancres.arriveeMonde, ancres.departMonde);
     if (length(dir) > 1e-6) this.directionMonde = normalize(dir);
+    this.hautMonde = this.basculer(u);
 
     if (u >= 1) {
       this.actif = false;
@@ -200,6 +296,8 @@ export class VoyageFil {
         positionMonde: ancres.arriveeMonde,
         directionMonde: this.directionMonde,
         progression: 1,
+        hautMonde: this.hautMonde,
+        approche: false,
         arrivee: {
           corps: this.destination,
           pLocal: ancres.arriveeLocal,
@@ -213,11 +311,14 @@ export class VoyageFil {
       positionMonde: this.positionMonde,
       directionMonde: this.directionMonde,
       progression: u,
+      hautMonde: this.hautMonde,
+      approche: false,
     };
   }
 
   annuler(): void {
     this.actif = false;
+    this.approche = null;
     this.progression = 0;
     this.ecoule_s = 0;
   }

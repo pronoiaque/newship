@@ -1,9 +1,13 @@
+import { MELODIE_ARCHIVE, MOTIF_SOUFFLE_RATIOS } from '../../jeu/accords';
+
 /**
- * Partitions de la musique adaptative : des données et des fonctions pures, sans Web Audio. Tout le
- * système partage une cellule, sol – do – mi, prise à l'accord du Chant de Diapason : valse lente
- * sur Osier, étirée quatre fois dans l'espace.
+ * Partitions de la musique adaptative : des données et des fonctions pures, sans Web Audio. Les
+ * partitions sont écrites en do ; `ton` les met à la hauteur de chaque monde, et ré est le centre
+ * commun (docs/MUSIQUE-TABLES.md, docs/AMBIANCES-SONORES.md §9). Une cellule revient partout,
+ * sol – do – mi, et la mélodie de Claie porte l'énigme de Reflux.
  */
-export type Instrument = 'corde' | 'flute' | 'cloche' | 'nappe' | 'basse' | 'bois' | 'verre';
+export type Instrument =
+  'corde' | 'flute' | 'cloche' | 'nappe' | 'basse' | 'bois' | 'verre' | 'envers' | 'souffle';
 
 export interface Note {
   /** Début et durée, en temps depuis le début de la mesure. */
@@ -24,6 +28,8 @@ export interface Humeur {
   tension: number;
   /** Heure locale : 0 la nuit, 0,5 à l'aube et au crépuscule, 1 en plein jour. */
   jour: number;
+  /** Soufflet : 0 poumon plein, 1 poumon vide. */
+  souffle: number;
 }
 
 export interface Theme {
@@ -31,8 +37,8 @@ export interface Theme {
   tempo: number;
   temps: number;
   mesures: number;
-  /** Silence après deux tours (s) ; sous tension, on enchaîne. */
-  repos_s: number;
+  /** Demi-tons ajoutés à la partition, écrite en do : +2 donne le ré commun (docs/MUSIQUE-TABLES.md §5). */
+  ton: number;
   /** Part de réverbération. */
   espace: number;
   jouer(mesure: number, h: Humeur): Note[];
@@ -75,6 +81,37 @@ const finir = (notes: Note[], temps: number, h: Humeur): Note[] => [
   ...battement(temps, h.tension),
 ];
 
+// ─── La mélodie de Claie ─────────────────────────────────────────────────────
+
+/** Les degrés de l'accord à rebours (`src/jeu/accords.ts`), en do. */
+const DEGRES: Readonly<Record<number, number>> = { 1: 72, 2: 74, 5: 79, 6: 81 };
+/** Deux mesures de 6/8 des tables musicales : long, bref, tenu ; long, bref, tenu. */
+const DUREES_MERE = [2, 1, 3, 2, 1, 3];
+
+type Placee = readonly [t: number, d: number, midi: number];
+
+/**
+ * La mélodie du village, sur douze temps. Le joueur l'entend dès le réveil : c'est elle qu'il devra
+ * reconnaître, retournée, sur Reflux.
+ */
+export const MELODIE_MERE: readonly Placee[] = MELODIE_ARCHIVE.map((degre, i) => [
+  DUREES_MERE.slice(0, i).reduce((a, b) => a + b, 0),
+  DUREES_MERE[i]!,
+  DEGRES[degre]!,
+]);
+
+/** Lit une phrase de la fin vers le début, comme une bande passée à l'envers. */
+export const retourner = (phrase: readonly Placee[], longueur: number): Placee[] =>
+  phrase.map(([t, d, midi]): Placee => [longueur - t - d, d, midi]).reverse();
+
+/** Découpe une phrase en mesures. */
+const enMesures = (phrase: readonly Placee[], temps: number, mesures: number): Phrase[] =>
+  Array.from({ length: mesures }, (_, m) =>
+    phrase
+      .filter(([t]) => Math.floor(t / temps) === m)
+      .map(([t, d, midi]): Placee => [t - m * temps, d, midi]),
+  );
+
 // ─── Osier ───────────────────────────────────────────────────────────────────
 
 const DO: Accord = [48, 55, 60, 64, 67];
@@ -82,12 +119,14 @@ const LAm: Accord = [45, 52, 60, 64, 67];
 const FA: Accord = [41, 53, 57, 60, 65];
 const SOL: Accord = [43, 50, 59, 62, 67];
 const MIm: Accord = [40, 52, 59, 64, 67];
-const REm: Accord = [50, 57, 60, 65, 69];
+
+const MERE_ACCORDS: readonly Accord[] = [DO, FA, SOL, DO];
 
 const OSIER_ACCORDS: readonly Accord[] = [
   ...[DO, LAm, FA, SOL, DO, MIm, FA, SOL],
   ...[DO, LAm, FA, SOL, LAm, FA, SOL, DO],
-  ...[LAm, MIm, FA, DO, REm, LAm, FA, SOL],
+  ...MERE_ACCORDS,
+  ...MERE_ACCORDS,
   ...[DO, LAm, FA, SOL, LAm, FA, SOL, DO],
 ];
 
@@ -129,36 +168,8 @@ const A2: readonly Phrase[] = [
   ],
   [[0, 2.6, 72]],
 ];
-const B: readonly Phrase[] = [
-  [
-    [0, 2, 81],
-    [2, 1, 79],
-  ],
-  [
-    [0, 2, 76],
-    [2, 1, 79],
-  ],
-  [
-    [0, 1, 81],
-    [1, 1, 79],
-    [2, 1, 77],
-  ],
-  [[0, 2.6, 76]],
-  [
-    [0, 2, 77],
-    [2, 1, 76],
-  ],
-  [
-    [0, 2, 72],
-    [2, 1, 76],
-  ],
-  [
-    [0, 1, 74],
-    [1, 1, 72],
-    [2, 1, 69],
-  ],
-  [[0, 2.6, 71]],
-];
+const MERE_3 = enMesures(MELODIE_MERE, 3, 4);
+const B: readonly Phrase[] = [...MERE_3, ...MERE_3];
 const OSIER_CHANT = [...A1, ...A2, ...B, ...A2];
 
 /** Deux brins de corde pincée qui se croisent, comme l'osier : l'un monte, l'autre redescend. */
@@ -171,12 +182,14 @@ export const OSIER: Theme = {
   tempo: 88,
   temps: 3,
   mesures: 32,
-  repos_s: 40,
+  ton: 2,
   espace: 0.22,
   jouer(mesure, h) {
     const m = mesure % 32;
     const reprise = Math.floor(mesure / 32) % 2;
-    const a = OSIER_ACCORDS[m]!;
+    // Au réveil, la mélodie du village seule, puis le thème.
+    const mere = mesure < 4;
+    const a = mere ? MERE_ACCORDS[m]! : OSIER_ACCORDS[m]!;
     const notes: Note[] = [{ t: 0, d: 2.5, midi: a[0]!, v: 0.62, instrument: 'corde' }];
     TRESSE[m % 2]!.forEach((rang, i) => {
       const v = (i % 2 ? 0.26 : 0.34) * (0.85 + 0.3 * hasard(mesure, i));
@@ -187,9 +200,9 @@ export const OSIER: Theme = {
       notes.push({ t: 0, d: 3, midi, v: 0.24 + 0.08 * h.presence, instrument: 'nappe' });
     // Le chant : flûte au premier tour, corde au second ; seul au loin, on n'entend que des bribes.
     const section = Math.floor(m / 8);
-    const chante = mesure >= 4 && (h.presence > 0.3 || m % 8 < 4);
+    const chante = h.presence > 0.3 || m % 8 < 4;
     if (chante)
-      for (const [t, d, midi] of OSIER_CHANT[m]!) {
+      for (const [t, d, midi] of mere ? MERE_3[m]! : OSIER_CHANT[m]!) {
         notes.push({ t, d, midi, v: 0.5, instrument: reprise ? 'corde' : 'flute' });
         if (section === 3) notes.push({ t, d, midi: midi - 12, v: 0.2, instrument: 'corde' });
       }
@@ -249,7 +262,7 @@ export const ESPACE: Theme = {
   tempo: 50,
   temps: 4,
   mesures: 16,
-  repos_s: 25,
+  ton: 2,
   espace: 0.55,
   jouer(mesure, h) {
     const m = mesure % 16;
@@ -369,7 +382,7 @@ export const LISIERE: Theme = {
   tempo: 63,
   temps: 4,
   mesures: 16,
-  repos_s: 25,
+  ton: -1,
   espace: 0.4,
   jouer(mesure, h) {
     const m = mesure % 16;
@@ -473,19 +486,19 @@ const DIAPASON_CHANT: Readonly<Record<number, Phrase>> = {
 
 /**
  * Cinq temps, et des mesures en miroir comme les figures de sable : chaque dessin de cloches se lit
- * dans les deux sens. Le sol du milieu ne s'arrête jamais : c'est l'accord de cristal, une note.
+ * dans les deux sens. Une note ne s'arrête jamais, le ré 4 : c'est l'accord de cristal.
  */
 export const DIAPASON: Theme = {
   tempo: 76,
   temps: 5,
   mesures: 16,
-  repos_s: 25,
+  ton: 2,
   espace: 0.5,
   jouer(mesure, h) {
     const m = mesure % 16;
     const basse = DIAPASON_BASSES[m >> 1]!;
     const [x, y, z] = DIAPASON_FIGURES[(m >> 1) % 4]!;
-    const notes: Note[] = [{ t: 0, d: 5, midi: 67, v: 0.2, instrument: 'verre' }];
+    const notes: Note[] = [{ t: 0, d: 5, midi: 60, v: 0.24, instrument: 'verre' }];
     if (m % 2 === 0) {
       notes.push({ t: 0, d: 10, midi: basse, v: 0.24, instrument: 'basse' });
       for (const midi of [55, 60]) notes.push({ t: 0, d: 10, midi, v: 0.2, instrument: 'nappe' });
@@ -502,10 +515,125 @@ export const DIAPASON: Theme = {
   },
 };
 
+// ─── Soufflet ────────────────────────────────────────────────────────────────
+
+/** Quatre temps du souffle, ramenés à une mesure de six : l'accord de Soufflet, au bon rapport. */
+const TOTAL_SOUFFLE = MOTIF_SOUFFLE_RATIOS.reduce((a, b) => a + b, 0);
+export const COUPS_SOUFFLE: readonly (readonly [t: number, d: number])[] = MOTIF_SOUFFLE_RATIOS.map(
+  (r, i) => [
+    (6 * MOTIF_SOUFFLE_RATIOS.slice(0, i).reduce((a, b) => a + b, 0)) / TOTAL_SOUFFLE,
+    (6 * r) / TOTAL_SOUFFLE,
+  ],
+);
+
+const MERE_6 = enMesures(MELODIE_MERE, 6, 2);
+const SOUFFLET_ACCORDS: readonly (readonly [Accord, Accord])[] = [
+  [DO, FA],
+  [SOL, DO],
+  [LAm, FA],
+  [MIm, SOL],
+];
+
+/**
+ * Le rythme de la planète, long – bref – long – bref, bat sous la mélodie de Claie. La musique
+ * respire avec la brume : poumon plein, elle est basse et serrée ; poumon vide, elle s'ouvre.
+ */
+export const SOUFFLET: Theme = {
+  tempo: 92,
+  temps: 6,
+  mesures: 16,
+  ton: 2,
+  espace: 0.32,
+  jouer(mesure, h) {
+    const m = mesure % 16;
+    const accords = SOUFFLET_ACCORDS[m % 4]!;
+    const notes: Note[] = [];
+    COUPS_SOUFFLE.forEach(([t, d], i) => {
+      const long = i % 2 === 0;
+      const a = accords[i >> 1]!;
+      notes.push({
+        t,
+        d: d * 0.85,
+        midi: long ? 55 : 67,
+        v: long ? 0.6 : 0.45,
+        instrument: 'souffle',
+      });
+      notes.push({ t, d: d * 0.7, midi: a[0]!, v: long ? 0.42 : 0.24, instrument: 'basse' });
+      notes.push({ t, d: 0.2, midi: long ? 60 : 72, v: long ? 0.3 : 0.22, instrument: 'bois' });
+    });
+    accords.forEach((a, i) => {
+      for (const midi of a.slice(1, 4))
+        notes.push({ t: 3 * i, d: 3, midi, v: 0.26 - 0.1 * h.souffle, instrument: 'nappe' });
+      // La brume partie, les parois répondent : un arpège de corde monte des gorges.
+      if (h.souffle > 0.3)
+        for (let k = 0; k < 3; k++)
+          notes.push({
+            t: 3 * i + 0.5 + k * 0.5,
+            d: 1.5,
+            midi: a[2 + k]!,
+            v: 0.18 + 0.14 * h.souffle,
+            instrument: 'corde',
+          });
+    });
+    // Deux mesures de mélodie, deux mesures de souffle seul.
+    if (m >= 2 && m % 4 < 2)
+      for (const [t, d, midi] of MERE_6[m % 4]!)
+        notes.push({
+          t,
+          d,
+          midi: h.souffle > 0.5 ? midi : midi - 12,
+          v: 0.5,
+          instrument: 'flute',
+        });
+    // Battement réduit à deux coups : le rythme de Soufflet doit rester lisible.
+    return finir(notes, 3, h);
+  },
+};
+
+// ─── Reflux ──────────────────────────────────────────────────────────────────
+
+/** Accompagnement à l'endroit de la mélodie de Claie : une corde à chaque temps. */
+const REFLUX_CORDES: readonly Placee[] = MERE_ACCORDS.flatMap((a, m) =>
+  [1, 3, 2].map((rang, i): Placee => [3 * m + i, 1, a[rang]!]),
+);
+const REFLUX_CHANT = enMesures(retourner(MELODIE_MERE, 12), 3, 4);
+const REFLUX_TRAME = enMesures(retourner(REFLUX_CORDES, 12), 3, 4);
+const REFLUX_ACCORDS = [...MERE_ACCORDS].reverse();
+
+/**
+ * La mélodie de Claie, passée à l'envers : les notes de la fin vers le début, et chaque son enfle
+ * puis se coupe net. C'est l'accord à rebours ; rien ne l'annonce, au joueur de le reconnaître.
+ */
+export const REFLUX: Theme = {
+  tempo: 58,
+  temps: 3,
+  mesures: 24,
+  ton: -2,
+  espace: 0.5,
+  jouer(mesure, h) {
+    const m = mesure % 24;
+    const a = REFLUX_ACCORDS[m % 4]!;
+    const notes: Note[] = [{ t: 0, d: 3, midi: a[0]!, v: 0.36, instrument: 'basse' }];
+    for (const midi of a.slice(1, 4))
+      notes.push({ t: 0, d: 3, midi, v: 0.22, instrument: 'nappe' });
+    for (const [t, d, midi] of REFLUX_TRAME[m % 4]!)
+      notes.push({ t, d, midi, v: 0.24, instrument: 'envers' });
+    // Quatre mesures de chant, quatre de trame seule.
+    if (m % 8 < 4)
+      for (const [t, d, midi] of REFLUX_CHANT[m % 4]!) {
+        notes.push({ t, d, midi, v: 0.6, instrument: 'envers' });
+        if (m >= 8) notes.push({ t, d, midi, v: 0.2, instrument: 'verre' });
+      }
+    return finir(notes, 3, h);
+  },
+};
+
 export const THEMES = {
   osier: OSIER,
   espace: ESPACE,
   lisiere: LISIERE,
   diapason: DIAPASON,
+  soufflet: SOUFFLET,
+  reflux: REFLUX,
 } as const;
 export type NomTheme = keyof typeof THEMES;

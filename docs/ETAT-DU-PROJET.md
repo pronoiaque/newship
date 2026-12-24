@@ -2,7 +2,14 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : le ciel vit (2026-12-24)
+## Dernier jalon : voyage par fil et page GitHub (2026-12-24)
+
+- **Voyage par fil** (`src/jeu/voyageFil.ts`) : trajet continu entre Dévidoir et Rouet, au ras du sol
+  puis face à la corde ; le corps bascule à mi-chemin. Vu en WebGL2, pas encore en WebGPU.
+- **Captures du README** : `npm run captures` (`tools/captures/prendre.ts`) refait les images de
+  `docs/img/`, sans panneau de debug. À relancer quand un monde change d'aspect.
+
+## Jalon précédent : le ciel vit (2026-12-24)
 
 - **Veilleuse** (`src/rendu/materiaux/veilleuse.ts`) : grains, taches et couleur par température ; elle
   rougit et s'agite jusqu'à la fin. Son intensité reste proche de 1 : au-delà, le halo efface tout.
@@ -10,7 +17,7 @@
   du sol comme de l'espace. Le soleil faiblit quand un nuage passe devant ; pas encore d'ombre
   dessinée sur les collines. Coupés en préréglage bas. Coût non mesuré.
 - **Briques prêtes, pas encore branchées** : `monde/ombres.ts`, `rendu/reflets.ts`,
-  `monde/forme/blocs.ts`, `jeu/{voyageFil,accords,peigne}.ts`, `monde/mondes/{graine,derive,ourlet}.ts`.
+  `monde/forme/blocs.ts`, `jeu/{accords,peigne}.ts`, `monde/mondes/{graine,derive,ourlet}.ts`.
 
 ## Jalon précédent : Reflux, les ruines qui remontent (2026-12-24)
 
@@ -51,7 +58,7 @@
   l'un ressort par l'autre et apprend K-os11. Trois lanternes flottantes font la boucle sans fin.
 - **Errante** (`src/rendu/comete.ts`) : neuf fils ondulants, voile bleu, traîne de poussière courbée.
 - **Son** : cahier de réalisation de toutes les ambiances hors voix, `docs/AMBIANCES-SONORES.md`, et
-  tables musicales d'Olivier, `docs/MUSIQUE-TABLES.md`. Rien n'est encore codé.
+  tables musicales d'Olivier, `docs/MUSIQUE-TABLES.md`. Seule la musique est commencée.
 - Vu en WebGL2 et en WebGPU logiciel. Pas mesuré sur la GTX 960 ni sur téléphone.
 - À venir : un secret par cours d'eau (torrent de Reflux, fonte de Lisière, brume de Soufflet, courant
   de Frimas, fibre d'Ourlet), et le même soin pour les autres éléments naturels.
@@ -353,9 +360,10 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 - **Voix Piper** : 658 répliques enregistrées (30 min, 3,75 Mo, `docs/VOIX.md`). Restent sans voix :
   annonces à l'écran, indices de lieux, notes de Vime.
 - **Musique adaptative** (`src/audio/musique/`, réglages `MUSIQUE`) : thèmes d'Osier, de l'espace,
-  de Lisière (nuit, aube et jour) et de Diapason, synthétisés. Elle s'efface sous les voix et le
-  Chant, s'assombrit après 20:00, se tait sous terre et à la supernova. Restent : un thème pour
-  chaque autre monde, un motif de supernova, un thème de réveil. Coût processeur à mesurer sur mobile.
+  de Lisière, de Diapason, de Soufflet et de Reflux, selon `docs/MUSIQUE-TABLES.md` et
+  `docs/AMBIANCES-SONORES.md` §9 (S-8). La mélodie de Claie vient de `src/jeu/accords.ts` : Osier la
+  joue au réveil, Reflux à l'envers, Soufflet sur son rythme. Le Chant et les carillons sont en ré.
+  Restent : les autres mondes, un motif de supernova, le Métier. Coût à mesurer sur mobile.
 - **Dialogues longs** : `tools/generate-content.ts` est un squelette (EVO-03) ; le jeu utilise
   les indices et textes de `universe.json`.
 - Le bundle reste lourd (Babylon par chemins profonds) : passe d'allègement à faire.

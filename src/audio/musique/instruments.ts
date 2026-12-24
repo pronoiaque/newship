@@ -66,6 +66,18 @@ export function salle(ctx: BaseAudioContext, duree: number): AudioBuffer {
 
 export function creerInstruments(ctx: BaseAudioContext): Record<Instrument, Joueur> {
   const cordes = new Map<number, AudioBuffer>();
+  const cordesEnvers = new Map<number, AudioBuffer>();
+  const pincer = (midi: number, envers: boolean): AudioBuffer => {
+    const table = envers ? cordesEnvers : cordes;
+    let b = table.get(midi);
+    if (!b) {
+      const x = cordePincee(hertz(midi), ctx.sampleRate);
+      b = ctx.createBuffer(1, x.length, ctx.sampleRate);
+      b.getChannelData(0).set(envers ? x.reverse() : x);
+      table.set(midi, b);
+    }
+    return b;
+  };
   const souffle = bruitBlanc(ctx, 2);
   const enveloppe = (t: number, monte: number, tient: number, tombe: number, v: number) => {
     const g = ctx.createGain();
@@ -94,15 +106,8 @@ export function creerInstruments(ctx: BaseAudioContext): Record<Instrument, Joue
 
   return {
     corde(t, _d, midi, v, sortie) {
-      let b = cordes.get(midi);
-      if (!b) {
-        const x = cordePincee(hertz(midi), ctx.sampleRate);
-        b = ctx.createBuffer(1, x.length, ctx.sampleRate);
-        b.getChannelData(0).set(x);
-        cordes.set(midi, b);
-      }
       const s = ctx.createBufferSource();
-      s.buffer = b;
+      s.buffer = pincer(midi, false);
       const g = ctx.createGain();
       g.gain.value = v * 0.72;
       // Plus on joue fort, plus c'est brillant ; un peu de place dans la stéréo selon la hauteur.
@@ -166,6 +171,37 @@ export function creerInstruments(ctx: BaseAudioContext): Record<Instrument, Joue
           .connect(g)
           .connect(sortie);
       }
+    },
+
+    envers(t, d, midi, v, sortie) {
+      // La corde lue à l'envers : elle enfle pendant toute la note et se coupe sur son attaque.
+      const s = ctx.createBufferSource();
+      s.buffer = pincer(midi, true);
+      const long = Math.min(d, s.buffer.duration);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(v * 0.75, t + Math.min(0.2, long / 3));
+      s.connect(filtre('lowpass', 1600 + 3500 * v))
+        .connect(g)
+        .connect(sortie);
+      s.start(t, s.buffer.duration - long);
+    },
+
+    souffle(t, d, midi, v, sortie) {
+      // Une bouffée d'air : un bruit filtré dont la hauteur retombe.
+      const s = ctx.createBufferSource();
+      s.buffer = souffle;
+      s.loop = true;
+      const f = filtre('bandpass', hertz(midi) * 3, 1.4);
+      f.frequency.setValueAtTime(hertz(midi) * 3, t);
+      f.frequency.exponentialRampToValueAtTime(hertz(midi) * 1.5, t + d);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, t);
+      g.gain.linearRampToValueAtTime(v * 0.3, t + 0.05);
+      g.gain.exponentialRampToValueAtTime(1e-3, t + d);
+      s.connect(f).connect(g).connect(sortie);
+      s.start(t, (midi * 0.13) % 1.5);
+      s.stop(t + d);
     },
 
     nappe(t, d, midi, v, sortie) {
