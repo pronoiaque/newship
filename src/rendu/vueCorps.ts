@@ -171,7 +171,14 @@ export class VueCorps {
       this.feuillets.ciel = f.epluche.ciel(t);
       const pres = dist < 5 * f.rayon;
       if (pres)
-        this.cendre ??= new VueCendre(this.scene, f.epluche, f.ouvragesCendre!, this.racine);
+        this.cendre ??= new VueCendre(
+          this.scene,
+          f.epluche,
+          f.ouvragesCendre!,
+          this.racine,
+          f.creusements!.cavites.length,
+          VueCorps.atelier,
+        );
       this.cendre?.mettreAJour(camLocal, t, pres);
     }
     if (f.structures) {

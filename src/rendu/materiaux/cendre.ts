@@ -143,10 +143,14 @@ varying float vManteau;
   ${f3}vaste = detailC(pC, wC, 120.0);
   ${f4}mC = heureCendre(pC, ${ciel});
   ${f1}pente = 1.0 - clamp(dot(nC, normalize(pC)), 0.0, 1.0);
-  ${f1}fente = max(pres.r * finC, large.r * 0.75);
+  // Les fentes ne courent pas partout : des plages entières restent fermées.
+  ${f1}ouvert = smoothstep(0.36, 0.62, 0.55 * large.b + 0.45 * vaste.b);
+  ${f1}fente = max(pres.r * finC * (0.18 + 0.82 * ouvert), large.r * large.r * 0.6 * ouvert);
   // La tranche des feuillets : des lits fins, clairs et sombres, sur tout ce qui penche.
   ${f1}alt = ${e}vSolLocal.w + ${e}vManteau;
-  ${f1}lit = 0.5 + 0.5 * sin(alt * 21.0 + large.b * 5.0);
+  // Un lit épais tous les 60 cm, des filets entre deux.
+  ${f1}onde = alt * 10.5 + large.b * 3.0;
+  ${f1}lit = smoothstep(-0.25, 0.35, sin(onde)) * 0.75 + 0.25 * (0.5 + 0.5 * sin(onde * 3.3 + 1.0));
   ${f1}tranche = smoothstep(0.05, 0.22, pente);
   // Dessus : une poussière grise, par plaques, sur l'ardoise noire.
   ${f1}poudre = smoothstep(0.35, 0.65, 0.6 * large.b + 0.4 * vaste.b);
@@ -166,10 +170,10 @@ varying float vManteau;
   // Le disque couvre au moins 60° de ciel : il éclaire de biais tant qu'il en reste un bout.
   ${f1}vuC = clamp((mC.w + ${ciel}.y) / (2.0 * ${ciel}.y), 0.0, 1.0);
   ${f1}biais = 0.5 + 0.5 * dot(nC, ${V3}(cos(${ciel}.x), 0.0, sin(${ciel}.x)));
-  braiseC = solC * ${V3}(1.0, 0.66, 0.42) * biais * biais * sqrt(vuC) * (1.0 - smoothstep(0.35, 0.85, mC.w)) * 1.25;
-  braiseC = braiseC + solC * ${V3}(1.0, 0.82, 0.62) * smoothstep(0.1, 0.9, vuC) * 0.55;
+  braiseC = solC * ${V3}(1.0, 0.66, 0.42) * biais * biais * sqrt(vuC) * (1.0 - smoothstep(0.35, 0.85, mC.w)) * 3.4;
+  braiseC = braiseC + solC * ${V3}(1.0, 0.82, 0.62) * smoothstep(0.0, 0.9, vuC) * 1.35;
   // La nuit, le mur de feu rougit encore l'horizon ; les étoiles font le reste.
-  braiseC = braiseC + solC * ${V3}(0.46, 0.40, 0.44) * (1.0 - vuC) * 0.62;
+  braiseC = braiseC + solC * ${V3}(0.46, 0.40, 0.44) * (1.0 - vuC) * 1.25;
   // Braises : le jour s'est couché, la chaleur ressort par les fentes et s'éteint au fil de la nuit.
   if (mC.z < 0.0) {
     ${f1}chaud = exp(mC.z * 1.25);
@@ -179,7 +183,7 @@ varying float vManteau;
   ${f1}part = ${e}vManteau * dehorsC;
   ${f1}ha = max(mC.x * (1.0 - mC.x), 0.0) + max(mC.y * (1.0 - mC.y), 0.0);
   braiseC = braiseC + ${V3}(1.0, 0.42, 0.10) * smoothstep(0.02, 0.25, ha) * smoothstep(0.02, 0.4, part) * (0.25 + 0.9 * large.r + 0.6 * pres.g * finC);
-  braiseC = mix(braiseC, ${V3}(1.0, 0.28, 0.06) * (0.9 * max(pres.r * pres.r * finC, large.r * large.r * 0.6)) + roche * ${V3}(0.17, 0.10, 0.08), fondC);
+  braiseC = mix(braiseC, ${V3}(1.0, 0.28, 0.06) * (0.75 * ouvert * max(pres.r * pres.r * finC, large.r * large.r * 0.5)) + roche * ${V3}(0.95, 0.74, 0.66), fondC);
 }`,
     CUSTOM_FRAGMENT_BEFORE_FOG: wgsl
       ? 'color = vec4f(color.rgb + braiseC, color.a);'

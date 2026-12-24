@@ -260,7 +260,7 @@ function mesange(centre: Vec3, vers: Vec3): Sculpture {
     // La verrière, crevée.
     s = Math.max(s, -sdEllipsoide({ x: p.x, y: p.y - 1.5, z: p.z - 5.4 }, { x: 1.7, y: 1.5, z: 2.2 })); // prettier-ignore
     // Brûlures : des trous rongés dans le dos.
-    s = Math.max(s, (B.n3(p.x * 0.55, p.y * 0.55 + 3, p.z * 0.55) - 0.3 - 0.12 * p.y) * -1.1);
+    s = Math.max(s, (B.n3(p.x * 0.5, p.y * 0.5 + 3, p.z * 0.5) - 0.34 + 0.09 * p.y) * 1.1);
     // Les côtes d'osier restent là où la peau a brûlé.
     for (const z of [-5, -3, -1, 1, 3]) {
       const k = Math.sqrt(1 - (z / r.z) ** 2);
@@ -276,14 +276,16 @@ function mesange(centre: Vec3, vers: Vec3): Sculpture {
     // La banquette du bord, contre la cloison arrière.
     return smin(s, sdBoite({ x: p.x - 0.6, y: p.y + 1, z: p.z + 4.6 }, { x: 1.5, y: 0.22, z: 0.5 }, 0.1), 0.15) * 0.8; // prettier-ignore
   };
-  return new Sculpture('mesange', centre, vers, 9.6, 76, champ, (q) => {
+  return new Sculpture('mesange', centre, vers, 9.6, 76, champ, (q, n) => {
     const p = pencher(q);
     const ext = sdEllipsoide(p, r);
     const suie = 0.5 + 0.5 * B.n3(p.x * 0.7, p.y * 0.7, p.z * 0.7 + 8);
     // Dehors, un reste de peinture bleue sous la suie ; dedans, le bois noirci.
-    if (ext < -0.15) return [0.16 + 0.1 * suie, 0.12 + 0.07 * suie, 0.1 + 0.05 * suie];
+    if (ext < -0.15) return [0.26 + 0.14 * suie, 0.2 + 0.1 * suie, 0.17 + 0.08 * suie];
     const bleu = Math.max(0, 1 - suie * 1.5) * (p.y < 0.6 ? 1 : 0.3);
-    return [0.17 + 0.14 * bleu, 0.15 + 0.27 * bleu, 0.15 + 0.36 * bleu];
+    // Le dos a blanchi au soleil.
+    const cuit = 0.3 * Math.max(0, n.y) * suie;
+    return [0.3 + 0.12 * bleu + cuit, 0.26 + 0.26 * bleu + cuit, 0.25 + 0.36 * bleu + 0.9 * cuit];
   });
 }
 
@@ -303,20 +305,14 @@ function stele(centre: Vec3, vers: Vec3): Sculpture {
     const socle = sdBoite({ x: q.x, y: q.y + 0.2, z: q.z }, { x: 1.7, y: 0.45, z: 0.8 }, 0.08);
     return Math.min(s, socle) * 0.95;
   };
-  return new Sculpture(
-    'derniere-stele',
-    add(centre, { x: 0, y: 0, z: 0 }),
-    vers,
-    4.4,
-    72,
-    champ,
-    (p, n) => {
-      const cuit = Math.max(0, n.z) * Math.min(1, Math.max(0, p.y / 3));
-      const grave = p.z > 0.12 && p.z < 0.245 && p.y > 1 && p.y < 3.1;
-      if (grave) return [0.95, 0.5, 0.24];
-      return [0.24 + 0.3 * cuit, 0.215 + 0.25 * cuit, 0.21 + 0.2 * cuit];
-    },
-  );
+  return new Sculpture('derniere-stele', centre, vers, 4.4, 72, champ, (p, n) => {
+    const cuit = Math.max(0, n.z) * Math.min(1, Math.max(0, p.y / 3));
+    // Le fond des lignes couve encore.
+    const z = p.z + 0.05 * p.y;
+    const grave = z > 0.13 && z < 0.235 && Math.abs(p.x) < 0.95 && p.y > 1.1 && p.y < 3.1;
+    if (grave) return [0.95, 0.5, 0.24];
+    return [0.24 + 0.3 * cuit, 0.215 + 0.25 * cuit, 0.21 + 0.2 * cuit];
+  });
 }
 
 /** Le Thermomètre : colonne tressée, un anneau tous les deux mètres, une marque plus haut que la braise. */

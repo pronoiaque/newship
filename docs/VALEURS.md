@@ -952,6 +952,37 @@ Le Chant, la croûte à deux faces, la cavité. Figures et seuils : `docs/mondes
 | `DIAPASON.gouffre.large_m` | 48 |
 | `DIAPASON.gouffre.profond_m` | 28 |
 
+### [cendre] — EVO-15
+
+La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`. Coutures des deux couches :
+`coutureHaut_deg` = −40, `coutureBas_deg` = 620. Bornes du relief : `creuxMax_m` = 12, `sommetMax_m` = 20.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `CENDRE.mortel_s` | 6 | plein soleil : temps mortel |
+| `CENDRE.apaisement_s` | 10 | refroidir à l'ombre |
+| `CENDRE.seuil` | 0.15 | part du disque sans effet |
+| `CENDRE.plein` | 0.5 | part du disque qui vaut plein soleil |
+| `CENDRE.feuillet_m` | 1.8 | épaisseur d'un feuillet |
+| `CENDRE.marche` | 0.34 | part de la montée entre deux feuillets |
+| `CENDRE.levre_m` | 0.18 | bord retroussé |
+| `CENDRE.facteur` | 0.45 | champ sûr jusqu'à 63° de pente |
+| `CENDRE.haut_m` | 2.3 | couche du dessus, première aube |
+| `CENDRE.bas_m` | 2 | couche du dessous, troisième aube |
+| `CENDRE.couture_deg` | 14 | amincissement au méridien de couture |
+| `CENDRE.chute_deg` | 10 | largeur de l'effritement |
+| `CENDRE.fondu_m` | 18 | fondu autour des lieux |
+| `CENDRE.nu_m` | 9 | sol nu autour d'un lieu |
+| `CENDRE.tranchee.profond_m` | 14 |  |
+| `CENDRE.tranchee.voute_m` | 33 | demi-longueur de la voûte |
+| `CENDRE.tranchee.large_m` | 2.6 | demi-largeur |
+| `CENDRE.tranchee.pente` | 0.42 | rampes |
+| `CENDRE.puits.lat` | 0 | à l'équateur : l'étoile passe dans l'axe |
+| `CENDRE.puits.lon` | 132 |  |
+| `CENDRE.puits.rayon_m` | 3 |  |
+| `CENDRE.puits.profond_m` | 34 |  |
+| `CENDRE.puits.thermometre_m` | 20 |  |
+
 ## Registre des patchs
 
 | Patch | Date | Changement | Raison |
