@@ -2,7 +2,19 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : EVO-07 « Lisière » (2026-12-24)
+## Jalon courant : pilotage assisté, le Quêteur (2026-12-24)
+
+- Couche `src/pilotage/` au-dessus de la propulsion, qui n'a pas changé d'une ligne. Audit, calculs,
+  scénarios et calibration : `docs/PILOTAGE.md`.
+- **H** accroche la cible, **Y** la rejoint, **U** cale la vitesse, **P / N** changent de cible. Tout
+  geste rend la main aussitôt.
+- **Rien en surimpression** : l'instrument (`src/modeles/queteur.ts`) montre la cible, la vitesse
+  permise et ce que fait le pilote ; les manches bougent seuls, les mains les lâchent.
+- Le pilote s'arrête au-dessus du but et tient sa place : **la pose reste au joueur**.
+- Pour tout couper : case « Quêteur » du menu, `?sanspilote`, ou `PILOTAGE.actif`.
+- Vu en WebGL2 seulement ; sons pas écoutés ; manette et joystick testés par simulation.
+
+## Jalon précédent : EVO-07 « Lisière » (2026-12-24)
 
 Olivier a validé les cinq questions du plan (§9) et donné son feu vert aux autres mondes.
 

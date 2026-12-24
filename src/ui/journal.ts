@@ -50,6 +50,9 @@ const GESTES: readonly [string, Geste][] = [
   ['En vol : plein gaz', 'boost'],
   ['En vol : stabiliser', 'frein'],
   ['En vol : pose aidée', 'assistance'],
+  ['Quêteur : accrocher', 'verrou'],
+  ['Quêteur : rejoindre', 'rejoindre'],
+  ['Quêteur : caler', 'caler'],
   ['Pause, réglages', 'menu'],
 ];
 

@@ -7,11 +7,17 @@ import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { DIEGESE } from '../../config/valeurs';
 import { Modele, anneau } from '../../modeles/maillage';
 import { NASSE } from '../../modeles/nasse';
+import { QUETEUR } from '../../modeles/queteur';
 import { distanceCoque } from '../../physique/coqueNasse';
 import { type Vec3, add, length, normalize, scale, sub, v3 } from '../../physics/vec3';
 import { qRegard } from '../../physics/quat';
 import { type Ctx, ajuster, distance } from '../../ui/dessin';
+import type { Prise } from '../../pilotage/etats';
 import { Toile, batir } from './support';
+
+/** Bord droit du tambour du Quêteur, vu de l'œil (rad). */
+const QUETEUR_DROITE =
+  (QUETEUR.centre.x + QUETEUR.tambour.longueur / 2 + 0.03) / (QUETEUR.centre.z - NASSE.oeil.z);
 
 /** Pente (tangente) sous laquelle les cadrans cachent la vitre. */
 const PENTE_BASSE = -0.035;
@@ -70,7 +76,17 @@ export function surVerriere(dir: Vec3): { p: Vec3; bord: boolean } {
 export interface InfosVol {
   /** Direction de la vitesse par rapport à la cible (repère du vaisseau), ou null à l'arrêt. */
   vitesse: Vec3 | null;
-  cible: { nom: string; dir: Vec3; distance: number; eta_s: number | null } | null;
+  cible: {
+    nom: string;
+    dir: Vec3;
+    distance: number;
+    eta_s: number | null;
+    /** Accrochée par le Quêteur ? Cachée par quel astre ? */
+    prise?: Prise;
+    cachee_par?: string | null;
+  } | null;
+  /** Astre que le pilote d'appoint contourne : direction, repère du vaisseau. */
+  obstacle?: Vec3 | null;
   approche: boolean;
   essence: boolean;
 }
@@ -78,7 +94,8 @@ export interface InfosVol {
 /** Texte de la plaque de cible : ne change que quand la lecture change. */
 export function lireCible(c: NonNullable<InfosVol['cible']>, bord: boolean): [string, string] {
   const eta = c.eta_s !== null && c.eta_s < 3600 ? ` · ${Math.round(c.eta_s)} s` : '';
-  return [c.nom, `${distance(c.distance)}${eta}${bord ? ' · hors vue' : ''}`];
+  const ou = c.cachee_par ? ` · derrière ${c.cachee_par}` : bord ? ' · hors vue' : '';
+  return [c.nom, `${distance(c.distance)}${eta}${ou}`];
 }
 
 const PLAQUE = { l: 512, h: 128 } as const;
@@ -124,6 +141,11 @@ export class Verriere {
   private readonly vitesse: TransformNode;
   private readonly cible: TransformNode;
   private readonly plaque: TransformNode;
+  /** Second losange, dedans : la griffe est refermée. */
+  private readonly agrafe: TransformNode;
+  private readonly retro: TransformNode;
+  private readonly obstacle: TransformNode;
+  private readonly matCible: StandardMaterial;
   private readonly matAxe: StandardMaterial;
   private dernier = 0;
   private cote = 1;
@@ -170,7 +192,24 @@ export class Verriere {
       cerner(m, [v3(-0.7), v3(-1.7)], false);
       cerner(m, [v3(0, 0.7), v3(0, 1.4)], false);
     });
-    this.cible = trait('cible', lumineux('cible', '#ffb84d'), (m) => {
+    this.retro = trait('retro', lumineux('retro', '#5f9fb8'), (m) => {
+      cerner(m, cercle(0.7), true);
+      cerner(m, [v3(-0.5, -0.5), v3(0.5, 0.5)], false);
+      cerner(m, [v3(-0.5, 0.5), v3(0.5, -0.5)], false);
+    });
+    this.obstacle = trait('obstacle', lumineux('obstacle', '#ff5a36'), (m) => {
+      for (const y of [-0.55, 0.15]) cerner(m, [v3(-0.9, y), v3(0, y + 0.75), v3(0.9, y)], false);
+    });
+    this.matCible = lumineux('cible', '#ffb84d');
+    const coins = [v3(0, 1), v3(1), v3(0, -1), v3(-1)];
+    this.agrafe = trait('agrafe', this.matCible, (m) => {
+      coins.forEach((a, i) => {
+        const [b, c] = [coins[(i + 1) % 4]!, coins[(i + 3) % 4]!];
+        const vers = (x: Vec3): Vec3 => scale(add(scale(a, 0.68), scale(x, 0.32)), 0.72);
+        cerner(m, [vers(c), scale(a, 0.72), vers(b)], false);
+      });
+    });
+    this.cible = trait('cible', this.matCible, (m) => {
       const c = [v3(0, 1.25), v3(1.25), v3(0, -1.25), v3(-1.25)];
       const pts = c.flatMap((a, i) =>
         [0, 0.25, 0.5, 0.75].map((k) => add(scale(a, 1 - k), scale(c[(i + 1) % 4]!, k))),
@@ -212,17 +251,37 @@ export class Verriere {
     const v = i.vitesse ? surVerriere(i.vitesse) : null;
     this.vitesse.setEnabled(!!v && !v.bord);
     if (v) this.poser(this.vitesse, v.p, R);
+    // À l'opposé de la vitesse : c'est là qu'il faut pousser pour freiner.
+    const r = i.vitesse ? surVerriere(scale(i.vitesse, -1)) : null;
+    this.retro.setEnabled(!!r && !r.bord);
+    if (r) this.poser(this.retro, r.p, R * 0.8);
+    const o = i.obstacle ? surVerriere(i.obstacle) : null;
+    this.obstacle.setEnabled(!!o);
+    if (o) this.poser(this.obstacle, o.p, R * (o.bord ? 0.7 : 1));
+    const prise = i.cible?.prise;
+    const ferme = prise === 'ferme' || prise === 'fantome';
+    this.agrafe.setEnabled(!!i.cible && ferme);
+    if (prise === 'fantome') this.matCible.emissiveColor.set(0.42, 0.52, 0.68);
+    else
+      this.matCible.emissiveColor
+        .set(1, 0.72, 0.3)
+        .scaleToRef(ferme ? 1 : 0.7, this.matCible.emissiveColor);
     this.cible.setEnabled(!!i.cible);
     this.plaque.setEnabled(!!i.cible);
     if (!i.cible) return;
     const c = surVerriere(i.cible.dir);
     this.poser(this.cible, c.p, R * (c.bord ? 0.65 : 1));
+    this.poser(this.agrafe, c.p, R * (c.bord ? 0.65 : 1));
     const vers = normalize(sub(c.p, NASSE.oeil));
     // Du côté opposé au repère d'axe, pour ne pas le couvrir ; vers lui au bord de la vitre.
     if (Math.abs(vers.x) > 0.04) this.cote = Math.sign(vers.x) * (Math.abs(vers.x) > 0.45 ? -1 : 1);
     const cote = this.cote;
     const droite = normalize(v3(vers.z, 0, -vers.x));
-    const decale = add(vers, scale(droite, cote * (DIEGESE.plaque_rad / 2 + R * 2)));
+    let decale = add(vers, scale(droite, cote * (DIEGESE.plaque_rad / 2 + R * 2)));
+    // Le Quêteur tient la gauche : la plaque passe à sa droite au lieu de se cacher derrière.
+    const gauche = decale.x - DIEGESE.plaque_rad / 2;
+    if (gauche < QUETEUR_DROITE && decale.x > -0.75 && decale.y < 0.36)
+      decale = add(decale, v3(QUETEUR_DROITE - gauche));
     const site = v3(decale.x, Math.max(0.02, decale.y), decale.z);
     this.poser(this.plaque, surLaCoque(normalize(site)), DIEGESE.plaque_rad);
     const now = performance.now();

@@ -76,6 +76,7 @@ export interface Hamac {
 export class Etiquettes {
   readonly toile: Toile;
   private readonly pose: Mesh;
+  private readonly vol: Mesh;
   private readonly siege: Mesh;
   private image = 0;
 
@@ -94,12 +95,30 @@ export class Etiquettes {
       dedans,
       mat,
     );
-    coudre(scene, 'etiq-levre', [surLevre('carte', 0.333), surLevre('carnet', 0.667)], dedans, mat);
-    // Au milieu : seulement quand on est posé.
+    // Posé, la lèvre dit comment partir ; en vol, elle dit les gestes du Quêteur.
     this.pose = coudre(
       scene,
       'etiq-pose',
-      [surLevre('selever', 0.444), surLevre('decoller', 0.556)],
+      [
+        surLevre('carte', 0.333),
+        surLevre('selever', 0.444),
+        surLevre('decoller', 0.556),
+        surLevre('carnet', 0.667),
+      ],
+      dedans,
+      mat,
+    );
+    this.vol = coudre(
+      scene,
+      'etiq-vol',
+      [
+        surLevre('carte', 0.222),
+        surLevre('autre', 0.333),
+        surLevre('griffe', 0.444),
+        surLevre('rejoindre', 0.556),
+        surLevre('caler', 0.667),
+        surLevre('carnet', 0.778),
+      ],
       dedans,
       mat,
     );
@@ -168,6 +187,7 @@ export class Etiquettes {
 
   mettreAJour(e: { pose: boolean; assis: boolean; echelle: number }): void {
     this.pose.setEnabled(e.pose && e.assis);
+    this.vol.setEnabled(!e.pose && e.assis);
     this.siege.setEnabled(!e.assis);
     // La signature se lit quatre fois par seconde environ.
     if (this.image++ % 15) return;

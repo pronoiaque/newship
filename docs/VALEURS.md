@@ -789,6 +789,65 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `PNJ.appointNuit` | 0.05 |
 | `PNJ.appointJour` | 0.3 |
 
+## Pilotage assisté (`PILOTAGE`)
+
+Calcul et réglage : `docs/PILOTAGE.md`.
+
+| Clé | Valeur |
+|---|---|
+| `PILOTAGE.actif` | true |
+| `PILOTAGE.verrou.cone_rad` | 0.175 |
+| `PILOTAGE.verrou.prime` | 0.15 |
+| `PILOTAGE.verrou.primeTaille` | 0.15 |
+| `PILOTAGE.verrou.primeProche` | 0.1 |
+| `PILOTAGE.verrou.periode_s` | 0.1 |
+| `PILOTAGE.arret.astre_m` | 90 |
+| `PILOTAGE.arret.structure_m` | 60 |
+| `PILOTAGE.arret.etoileR` | 2.2 |
+| `PILOTAGE.arret.tournantMax_ms2` | 4 |
+| `PILOTAGE.marge` | 0.5 |
+| `PILOTAGE.gainArret` | 0.35 |
+| `PILOTAGE.gainVitesse` | 1.2 |
+| `PILOTAGE.vitesseMax_ms` | 220 |
+| `PILOTAGE.recul_ms` | 12 |
+| `PILOTAGE.phaseMin_s` | 1.5 |
+| `PILOTAGE.alignement.sortie_rad` | 0.14 |
+| `PILOTAGE.alignement.retour_rad` | 0.5 |
+| `PILOTAGE.derive.entree_ms` | 18 |
+| `PILOTAGE.derive.sortie_ms` | 5 |
+| `PILOTAGE.tenue.entree_m` | 4 |
+| `PILOTAGE.tenue.entree_ms` | 0.8 |
+| `PILOTAGE.tenue.sortie_m` | 15 |
+| `PILOTAGE.urgence.entree` | 0.85 |
+| `PILOTAGE.urgence.sortie` | 0.5 |
+| `PILOTAGE.degagement.altitude_m` | 70 |
+| `PILOTAGE.degagement.vitesse_ms` | 14 |
+| `PILOTAGE.reprise.poussee` | 0.15 |
+| `PILOTAGE.reprise.rotation` | 0.35 |
+| `PILOTAGE.evitement.actif` | true |
+| `PILOTAGE.evitement.margeR` | 1.15 |
+| `PILOTAGE.evitement.etoileR` | 1.08 |
+| `PILOTAGE.evitement.marge_m` | 60 |
+| `PILOTAGE.evitement.hysteresis` | 1.08 |
+| `PILOTAGE.evitement.large` | 1.05 |
+| `PILOTAGE.evitement.freinage_ms2` | 5 |
+| `PILOTAGE.evitement.prevision_s` | 60 |
+| `PILOTAGE.evitement.portee_m` | 6000 |
+| `PILOTAGE.evitement.periode_s` | 0.2 |
+| `PILOTAGE.evitement.dureeMin_s` | 4 |
+| `PILOTAGE.barriere.freinage_ms2` | 4 |
+| `PILOTAGE.barriere.marge_m` | 15 |
+| `PILOTAGE.perturbation.borne_ms2` | 8 |
+| `PILOTAGE.perturbation.constante_s` | 0.8 |
+| `PILOTAGE.accelerationCibleMax_ms2` | 12 |
+| `PILOTAGE.adaptateur.gainCap` | 1.6 |
+| `PILOTAGE.adaptateur.avanceCap` | 0.8 |
+| `PILOTAGE.adaptateur.roulisDebut_ms2` | 1 |
+| `PILOTAGE.adaptateur.roulisPlein_ms2` | 3 |
+| `PILOTAGE.adaptateur.seuilHaut` | 0.02 |
+| `PILOTAGE.adaptateur.seuilBas` | 0.008 |
+| `PILOTAGE.adaptateur.montee_s` | 0.25 |
+
 ## Registre des patchs
 
 | Patch | Date | Changement | Raison |

@@ -158,6 +158,7 @@ npm run banc    # 📈 banc de performance (après npm run build && npx vite pre
 | [`LORE.md`](docs/LORE.md) | 🧺 peuples, mondes, mystère, palette, chronologie |
 | [`LIEUX.md`](docs/LIEUX.md) · [`GRAPHE.md`](docs/GRAPHE.md) | 📍 les 262 lieux et les graphes de savoir |
 | [`MOTEUR-UX.md`](docs/MOTEUR-UX.md) | ⚙️ moteur et UX : leçons d'Echo Solaris, audit du lore |
+| [`PILOTAGE.md`](docs/PILOTAGE.md) | 🧭 pilote d'appoint et Quêteur : conflits, calculs, scénarios, calibration |
 | [`RELIEF.md`](docs/RELIEF.md) | ⛰️ corps modelés, transitions de l'espace au sol, marche |
 | [`VOIX.md`](docs/VOIX.md) | 🗣️ synthèse vocale |
 | [`VALEURS.md`](docs/VALEURS.md) | 🔢 toutes les constantes, synchronisées au code par un test |

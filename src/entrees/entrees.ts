@@ -22,6 +22,11 @@ export type Action =
   | 'enregistreur'
   | 'peigne'
   | 'assistance'
+  | 'verrou'
+  | 'cibleSuiv'
+  | 'ciblePrec'
+  | 'rejoindre'
+  | 'caler'
   | 'menu'
   | 'debug'
   | 'lampe'
@@ -55,6 +60,12 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   enregistreur: ['KeyL'],
   peigne: ['KeyR'],
   assistance: ['KeyV'],
+  // Pilote d'appoint (docs/PILOTAGE.md) : au siège seulement.
+  verrou: ['KeyH'],
+  cibleSuiv: ['KeyN'],
+  ciblePrec: ['KeyP'],
+  rejoindre: ['KeyY'],
+  caler: ['KeyU'],
   menu: ['Escape'],
   debug: ['F3'],
   lampe: ['KeyT'],
@@ -95,6 +106,12 @@ export function fusionnerReglages(sauves: Partial<Reglages>): Reglages {
   // C appartenait à « descendre » avant la vue de poursuite.
   if (sauves.liaisons && !sauves.liaisons.vue)
     liaisons.descendre = liaisons.descendre.filter((c) => c !== 'KeyC');
+  // Une action nouvelle ne prend pas une touche que le joueur a déjà donnée à une autre.
+  if (sauves.liaisons) {
+    const prises = new Set(Object.values(sauves.liaisons).flat());
+    for (const a of ['verrou', 'cibleSuiv', 'ciblePrec', 'rejoindre', 'caler'] as const)
+      if (!sauves.liaisons[a]) liaisons[a] = liaisons[a].filter((c) => !prises.has(c));
+  }
   return { ...d, ...sauves, liaisons };
 }
 
@@ -310,6 +327,14 @@ export class Entrees {
       // Même bouton : la vue de poursuite au siège, le bracelet à pied (jeu.ts).
       if (vient(9)) this.appuisFrame.add('vue');
       if (vient(9)) this.appuisFrame.add('bracelet');
+      // Base droite : le pilote d'appoint. Si le chapeau arrive en boutons (12 à 15), il les garde.
+      if (vient(10)) this.appuisFrame.add('verrou');
+      if (vient(11)) this.appuisFrame.add('rejoindre');
+      if (fmt !== 'boutons') {
+        if (vient(12)) this.appuisFrame.add('caler');
+        if (vient(13)) this.appuisFrame.add('ciblePrec');
+        if (vient(14)) this.appuisFrame.add('cibleSuiv');
+      }
     } else {
       // Manette standard (Xbox / DualSense).
       ax.lateral += filtrerAxe(pad.axes[0] ?? 0);
@@ -320,20 +345,22 @@ export class Entrees {
       ax.tangage += filtrerAxe(pad.axes[3] ?? 0);
       ax.vertical += (pad.buttons[7]?.value ?? 0) - (pad.buttons[6]?.value ?? 0);
       ax.roulis += (appui(5) ? 1 : 0) - (appui(4) ? 1 : 0);
+      // LB et RB ensemble : le roulis s'annule, et les boutons passent au pilote d'appoint.
+      const couche = appui(4) && appui(5) && this.contexte === 'vaisseau';
       if (appui(0)) this.actionsManette.add('sauter');
       if (appui(10)) this.actionsManette.add('boost').add('courir');
       if (appui(2)) this.actionsManette.add('interagir');
-      if (vient(0)) this.appuisFrame.add('sauter');
+      if (vient(0)) this.appuisFrame.add('sauter').add(couche ? 'rejoindre' : 'verrou');
       if (vient(2)) this.appuisFrame.add('interagir');
       if (vient(3)) this.appuisFrame.add('carte');
       if (vient(8)) this.appuisFrame.add('journal');
       if (vient(9)) this.appuisFrame.add('menu');
-      if (vient(1)) this.appuisFrame.add('cornet');
+      if (vient(1)) this.appuisFrame.add(couche ? 'caler' : 'cornet');
       if (vient(12)) this.appuisFrame.add('enregistreur');
       if (vient(13)) this.appuisFrame.add('peigne');
       if (vient(11)) this.appuisFrame.add('vue');
-      if (vient(14)) this.appuisFrame.add('bracelet');
-      if (vient(15)) this.appuisFrame.add('lampe');
+      if (vient(14)) this.appuisFrame.add(couche ? 'ciblePrec' : 'bracelet');
+      if (vient(15)) this.appuisFrame.add(couche ? 'cibleSuiv' : 'lampe');
     }
     this.boutonsPrec = pad.buttons.map((b) => b.pressed);
   }

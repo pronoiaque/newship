@@ -22,6 +22,7 @@ export type Geste =
 /** Boutons des manettes : (numéro, action, nom lisible). */
 export const BOUTONS_STANDARD: readonly [number, Action, string][] = [
   [0, 'sauter', 'A'],
+  [0, 'verrou', 'A'],
   [1, 'cornet', 'B'],
   [2, 'interagir', 'X'],
   [3, 'carte', 'Y'],
@@ -46,6 +47,11 @@ export const BOUTONS_T16000M: readonly [number, Action, string][] = [
   [8, 'menu', 'B9'],
   [9, 'bracelet', 'B10'],
   [9, 'vue', 'B10'],
+  [10, 'verrou', 'B11'],
+  [11, 'rejoindre', 'B12'],
+  [12, 'caler', 'B13'],
+  [13, 'ciblePrec', 'B14'],
+  [14, 'cibleSuiv', 'B15'],
 ];
 
 const AXES: Record<'manette' | 'joystick' | 'tactile', Partial<Record<Geste, string[]>>> = {
@@ -60,6 +66,10 @@ const AXES: Record<'manette' | 'joystick' | 'tactile', Partial<Record<Geste, str
     roulis: ['LB', 'RB'],
     pages: ['Stick G ↔'],
     lignes: ['Stick G ↕'],
+    rejoindre: ['LB', 'RB', 'A'],
+    caler: ['LB', 'RB', 'B'],
+    ciblePrec: ['LB', 'RB', '←'],
+    cibleSuiv: ['LB', 'RB', '→'],
   },
   joystick: {
     deplacer: ['Gaz', 'Chapeau'],
@@ -84,6 +94,8 @@ const AXES: Record<'manette' | 'joystick' | 'tactile', Partial<Record<Geste, str
     sauter: ['⤒'],
     monter: ['⤒'],
     menu: ['☰'],
+    verrou: ['◇'],
+    rejoindre: ['➤'],
   },
 };
 
