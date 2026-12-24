@@ -2,7 +2,14 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : le ciel vit (2026-12-24)
+## Dernier jalon : voyage par fil et page GitHub (2026-12-24)
+
+- **Voyage par fil** (`src/jeu/voyageFil.ts`) : trajet continu entre Dévidoir et Rouet, au ras du sol
+  puis face à la corde ; le corps bascule à mi-chemin. Vu en WebGL2, pas encore en WebGPU.
+- **Captures du README** : `npm run captures` (`tools/captures/prendre.ts`) refait les images de
+  `docs/img/`, sans panneau de debug. À relancer quand un monde change d'aspect.
+
+## Jalon précédent : le ciel vit (2026-12-24)
 
 - **Veilleuse** (`src/rendu/materiaux/veilleuse.ts`) : grains, taches et couleur par température ; elle
   rougit et s'agite jusqu'à la fin. Son intensité reste proche de 1 : au-delà, le halo efface tout.
@@ -10,7 +17,7 @@
   du sol comme de l'espace. Le soleil faiblit quand un nuage passe devant ; pas encore d'ombre
   dessinée sur les collines. Coupés en préréglage bas. Coût non mesuré.
 - **Briques prêtes, pas encore branchées** : `monde/ombres.ts`, `rendu/reflets.ts`,
-  `monde/forme/blocs.ts`, `jeu/{voyageFil,accords,peigne}.ts`, `monde/mondes/{graine,derive,ourlet}.ts`.
+  `monde/forme/blocs.ts`, `jeu/{accords,peigne}.ts`, `monde/mondes/{graine,derive,ourlet}.ts`.
 
 ## Jalon précédent : Reflux, les ruines qui remontent (2026-12-24)
 

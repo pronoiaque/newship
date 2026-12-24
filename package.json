@@ -25,7 +25,8 @@
     "assets:temoin": "tsx tools/assets/creer-temoin.ts",
     "assets:optimiser": "tsx tools/assets/optimiser.ts",
     "assets:credits": "tsx tools/assets/credits.ts --ecrire",
-    "banc": "tsx tools/banc/lancer.ts"
+    "banc": "tsx tools/banc/lancer.ts",
+    "captures": "tsx tools/captures/prendre.ts"
   },
   "dependencies": {
     "@babylonjs/core": "9.38.1",
