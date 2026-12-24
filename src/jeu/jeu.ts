@@ -89,7 +89,8 @@ import { VueMecanismes } from '../rendu/mecanismes';
 import { DecorAstres } from '../rendu/decor';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
 import { VueCorps } from '../rendu/vueCorps';
-import { Ciel, couleurVeilleuse } from '../rendu/ciel';
+import { Brume } from '../rendu/brume';
+import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
 
 type Mode = 'vaisseau' | 'combinaison';
 
@@ -143,6 +144,7 @@ export class Jeu {
   private readonly legendes: Legendes;
   private readonly post: PostTraitement;
   private readonly ciel: Ciel;
+  private readonly brume: Brume;
   readonly ui: Interface;
   private readonly ancre: TransformNode;
   /** Informations portées par des objets du monde (EVO-06). */
@@ -231,6 +233,7 @@ export class Jeu {
     scene.setRenderingAutoClearDepthStencil(1, true, true, false);
 
     VueCorps.atelier ??= AtelierTuiles.creer(univers);
+    this.brume = new Brume(scene);
     this.vue = new VueSysteme(scene, this.monde, mobile);
     this.supports = placerSupports(this.lieux, (c) => this.monde.formes.get(c));
     this.vueSupports = new VueSupports(scene, this.vue.corps, this.supports, (l) =>
@@ -1237,7 +1240,7 @@ export class Jeu {
     const couleur = couleurVeilleuse(t / this.horloge.duree);
     this.vue.lumiere.diffuse = couleur;
     this.lumiereProche.soleil.diffuse = couleur;
-    const jour = this.ciel.mettreAJour({
+    const etatCiel: EtatCiel = {
       haut: normalize(sub(oeil, pCorps)),
       soleil: scale(versEtoile, 1 / dEtoile),
       demiAngle: Math.atan(m.rails.rayon('veilleuse', t) / dEtoile),
@@ -1245,7 +1248,9 @@ export class Jeu {
       densite: atm ? Math.min(1, Math.max(0, 1 - alt / epaisseur)) : 0,
       couleurSoleil: couleur,
       grotte: this.sousTerre(),
-    });
+    };
+    const jour = this.ciel.mettreAJour(etatCiel);
+    this.brume.mettreAJour(corpsCourant, rayonCourant, etatCiel, qRot(q, v3(0, 0, 1)), jour);
     this.habitants?.eclairer(jour);
     this.interfaceFrame(oeil, q);
   }

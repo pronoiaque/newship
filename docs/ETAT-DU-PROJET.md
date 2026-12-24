@@ -2,7 +2,18 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : le corps du joueur (2026-12-24)
+## Jalon courant : sol varié et brume de distance (2026-12-24)
+
+- **Sol** (`src/rendu/materiaux/sol.ts`) : de près, un bruit lent choisit par plages le sens et le
+  décalage du carreau. Répétition mesurée à 9 m : 0,064 → 0,041, à coût égal.
+- **Brume** (`src/rendu/brume.ts`, réglages `BRUME`) : l'air voile le relief lointain, de la couleur du
+  ciel à l'horizon, plus ou moins épais selon l'astre ; nulle dans le vide et sous terre. Le brouillard
+  de Babylon est corrigé pour épargner les lunes et traiter arbres et sol de la même façon.
+- Vu en WebGL2 et, pour la première fois, en WebGPU (rendu logiciel :
+  `--enable-unsafe-webgpu --use-webgpu-adapter=swiftshader`).
+- Reste : relief et maisons changent encore de finesse d'un coup.
+
+## Jalon précédent : le corps du joueur (2026-12-24)
 
 - `src/jeu/corps.ts` suit la physique sans l'influencer : foulée réglée sur la distance et la gravité,
   flexion à la réception, détente du saut, corps qui penche et tremble sous le jetpack.

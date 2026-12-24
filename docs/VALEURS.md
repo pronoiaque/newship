@@ -540,6 +540,8 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | Clé | Valeur |
 |---|---|
 | `SOL.echelle_m` | 2.5 |
+| `SOL.plage_m` | 7 | plages où le carreau garde le même sens |
+| `SOL.poses` | 8 | poses différentes du carreau |
 | `SOL.distanceFondu_m` | 260 |
 | `SOL.intensite` | 0.65 |
 
@@ -778,6 +780,14 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `DIEGESE.verriereRetrait_m` | 0.2 | retrait des traits sous la vitre |
 | `DIEGESE.viseur_rad` | 0.024 | rayon apparent des traits |
 | `DIEGESE.plaque_rad` | 0.42 | largeur apparente de la plaque de cible |
+
+### Brume (`BRUME`)
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `BRUME.portee_R` | 0.6 | distance où 63 % du relief est voilé, en rayons |
+| `BRUME.fin_R` | 3 | au-delà, plus de voile (lunes, planètes) |
+| `BRUME.nuit` | 0.35 | part gardée la nuit |
 
 ### Corps du joueur (`CORPS`)
 
