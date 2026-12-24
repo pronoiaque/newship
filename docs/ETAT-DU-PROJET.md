@@ -2,7 +2,27 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : EVO-06 « monde vivant » — S5, S6, diégèse et objets (2026-12-24)
+## Jalon courant : EVO-07 « Lisière » (2026-12-24)
+
+Olivier a validé les cinq questions du plan (§9) et donné son feu vert aux autres mondes.
+
+- **Le sol est une horloge** : givre la nuit, argile à l'aube, verre craquelé le jour, braise le soir.
+  Une seule formule, dans `src/monde/mondes/lisiere.ts` (contact) et `src/rendu/materiaux/lisiere.ts`
+  (image) ; aucune tuile n'est remaillée. **Toute retouche se fait aux deux endroits.**
+- La Cité givrée sort de 24 m de glace, l'aube y passe de 8:00 à 13:00 (testé à 10 s près).
+- **Ouvrages tisserands** (`src/monde/mondes/structures.ts`) : une liste de fils sert au dessin et au
+  contact. Cité (9 tours), Chambre des plis, Tours de fil, Observatoire, Camp de Vime, Mausolée,
+  Dernière borne.
+- **Escarbille** : les jets lancent le joueur (toutes les 3 min, annoncés 15 s avant), l'Aiguille est
+  amarrée à 76 m. Bond et atterrissage testés avec le vrai scaphandre sur cinq éruptions.
+- Hors de la bande du crépuscule, l'air s'use deux fois plus vite.
+- Écart au plan : pas d'attribut « heure de passage » par sommet (B1), l'heure solaire se calcule.
+- **Reste d'EVO-07** : Crevasse chaude et tunnel vers la Cité basse, rigoles, sons de la bande, givre
+  sur la visière, matière propre d'Escarbille, banc `?banc=lisiere`.
+- WebGPU : shaders validés à la compilation seulement. Sur actob, Chrome perd le périphérique au
+  démarrage, avec ou sans ce travail ; à voir sur pcob.
+
+## Jalon précédent : EVO-06 « monde vivant » — S5, S6, diégèse et objets (2026-12-24)
 
 - **La Nasse se pilote pour de bon** (S6) : décollage et atterrissage réparés ; vue de poursuite (C) ;
   mode intérieur automatique quand on monte à pied ; mains, périscope, maquette du système ; on peut

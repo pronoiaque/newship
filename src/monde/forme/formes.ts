@@ -4,11 +4,15 @@ import { type Vec3, dot, length, normalize, scale, v3 } from '../../physics/vec3
 import type { Rails } from '../rails';
 import type { Evenements } from '../evenements';
 import { Bruit, hachage } from './bruit';
-import { VILLAGE } from '../../config/valeurs';
+import { LISIERE, VILLAGE } from '../../config/valeurs';
 import { Village } from '../village/village';
 import { planClaie } from '../village/plan';
 import { Creusements } from './creusements';
 import { couloirs } from '../chemins/degagement';
+import { SolLisiere } from '../mondes/lisiere';
+import { ouvragesLisiere } from '../mondes/ouvragesLisiere';
+import type { Structures } from '../mondes/structures';
+import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
 import {
@@ -59,6 +63,16 @@ export interface Forme {
   emission?: RGB;
   /** Montagnes, canyons et grottes de l'écorce (EVO-06 S5). */
   creusements?: Creusements | undefined;
+  /** Manteau de givre de Lisière (EVO-07) : le sol monte et descend avec l'aube. */
+  givre?: SolLisiere | undefined;
+  /** Ouvrages tisserands posés sur l'écorce : dessin et contact. */
+  structures?: Structures | undefined;
+  /** Colonnes de gaz qui lancent le joueur (Escarbille). */
+  jets?: Jets | undefined;
+  /** Lieux portés par un ouvrage, hors du sol. */
+  ancres?: ReadonlyMap<string, Vec3> | undefined;
+  /** Le même sol sans son manteau : là où l'on pose ce qui ne bouge pas. */
+  sec?: Forme | undefined;
   /** Hauteur du sol avant les creusements (écorces). */
   hauteurSansCreusements?(d: Vec3, t: number): number;
 }
@@ -146,6 +160,12 @@ export class Ecorce implements Forme {
   modeleur?: (d: Vec3, h: number) => number;
   /** Facteur de Lipschitz du champ (pente maximale du relief). */
   facteur = 0.85;
+  /** Manteau de givre (Lisière), ajouté au relief sec. */
+  givre?: SolLisiere;
+  structures?: Structures;
+  jets?: Jets;
+  ancres?: ReadonlyMap<string, Vec3>;
+  sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
   creusements?: Creusements;
 
@@ -249,8 +269,25 @@ export class Ecorce implements Forme {
 
   /** Relief modelé (combe), avant les montagnes, les canyons et les grottes. */
   hauteurSansCreusements(d: Vec3, t: number): number {
+    const h = this.hauteurSeche(d, t);
+    return this.givre ? this.givre.hauteur(d, h, t) : h;
+  }
+
+  /** Relief modelé, sans le manteau de givre. */
+  hauteurSeche(d: Vec3, t: number): number {
     const h = this.hauteurAvantModelage(d, t);
     return this.modeleur ? this.modeleur(d, h) : h;
+  }
+
+  /** Pose le manteau de givre, et prépare le sol sec pour ce qui y est posé. */
+  geler(sol: SolLisiere): void {
+    this.modeleur = (d, h) => sol.relief(d, h);
+    this.givre = sol;
+    this.facteur = 0.7;
+    (this as { rayonEnglobant: number }).rayonEnglobant += LISIERE.givreMax_m;
+    const sec = Object.create(this) as Ecorce;
+    Object.defineProperty(sec, 'givre', { value: undefined });
+    this.sec = sec;
   }
 
   /** Relief avec les terrasses des lieux, avant le modelage local (combe). */
@@ -378,8 +415,9 @@ export class Formes {
   }
 
   /** Projette une direction sur la surface (point de pose d'un lieu, d'un décor). */
-  poser(id: string, dir: Vec3, t: number): Vec3 {
-    const f = this.m.get(id)!;
+  poser(id: string, dir: Vec3, t: number, sec = false): Vec3 {
+    const g = this.m.get(id)!;
+    const f = (sec && g.sec) || g;
     const d = normalize(dir);
     if (f.hauteur) return scale(d, f.rayon + f.hauteur(d, t));
     // Lancer de rayon depuis l'extérieur (sphere tracing) ; si la direction passe par un trou
@@ -681,6 +719,35 @@ export class Formes {
           const itineraires = couloirs('osier');
           e.exclureVegetation = (p) => v.sansVegetation(p) || c.sansVegetation(p) || itineraires(p);
           e.ajouter((p) => v.composite.sdf(p), R + c.altitudeMax);
+        }
+        if (d.id === 'lisiere') {
+          const cite = lieux.get('li2');
+          e.geler(
+            new SolLisiere(
+              this.rails,
+              R,
+              spots.filter((s) => !cite || dot(normalize(s), normalize(cite)) < 0.99999),
+            ),
+          );
+          const o = ouvragesLisiere(R, (dir) => e.hauteurSeche(dir, 0), lieux);
+          e.structures = o;
+          e.ajouter((p) => o.sdf(p), R + o.altitudeMax + 1);
+          e.exclureVegetation = (p) => o.sdf(p) < 1.5;
+        }
+        if (d.id === 'escarbille') {
+          const { periode_s, duree_s } = d.mecanique;
+          const o = ouvragesEscarbille(
+            R,
+            (dir) => e.hauteurSansCreusements(dir, 0),
+            lieux,
+            typeof periode_s === 'number' ? periode_s : 180,
+            typeof duree_s === 'number' ? duree_s : 8,
+          );
+          e.structures = o.structures;
+          e.jets = o.jets;
+          e.ancres = o.ancres;
+          e.ajouter((p) => o.structures.sdf(p), R + o.structures.altitudeMax + 1);
+          e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5;
         }
         if (d.id === 'bobine') {
           // Fils enroulés autour du noyau : matière (rendu + contact) et gravité filaire.

@@ -146,7 +146,8 @@
      480,
      780
     ],
-    "vitesse_deg_min": 1
+    "vitesse_deg_min": -7,
+    "phase_deg": 44
    },
    "palette": [
     "#7a2f1d",
@@ -3062,7 +3063,7 @@
    "indice": "Le campement de l'exploratrice disparue, figé dans le givre.",
    "position": {
     "lat": 30.9,
-    "lon": -64.5
+    "lon": -139
    },
    "interieur": false,
    "requis": [
@@ -3320,7 +3321,7 @@
    "arc": "vime",
    "corps": "escarbille",
    "nom": "L'Aiguille",
-   "indice": "Une flèche tisserande en orbite basse, hors de portée… sauf d'un bond.",
+   "indice": "Une flèche tisserande amarrée très haut, hors de portée… sauf d'un bond.",
    "position": null,
    "interieur": true,
    "requis": [

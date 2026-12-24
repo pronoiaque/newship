@@ -61,7 +61,7 @@ export function fabriquerCavite(monde: Monde, d: DemandeCavite): TuileFabriquee 
 
 /** Tampons transférables (sans copie) d'une tuile fabriquée. */
 export function transferables(t: TuileFabriquee): ArrayBuffer[] {
-  return [t.positions, t.normales, t.couleurs, t.indices, t.solLocal].map(
-    (a) => a.buffer as ArrayBuffer,
-  );
+  const a = [t.positions, t.normales, t.couleurs, t.indices, t.solLocal];
+  if (t.manteau) a.push(t.manteau);
+  return a.map((x) => x.buffer as ArrayBuffer);
 }

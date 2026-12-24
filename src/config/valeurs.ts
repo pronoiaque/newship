@@ -122,6 +122,41 @@ export const ROTATION_PROPRE_S: Record<string, number> = {
   rouet: 60,
 };
 
+/** [lisiere] — EVO-07 : givre, fonte à l'aube, cuvette de la Cité givrée. */
+export const LISIERE = {
+  /** Le manteau fond en ce temps après le premier rayon (s). */
+  fonte_s: 200,
+  /** Il se reforme en ce temps après le dernier (s). */
+  gel_s: 600,
+  /** Le verre rougeoie encore après le coucher (s). */
+  braise_s: 180,
+  /** Épaisseur sur les crêtes et dans les creux (m). */
+  givreMin_m: 0.8,
+  givreMax_m: 8,
+  /** Rayon à nu autour des lieux tisserands (m) ; le manteau est entier au triple. */
+  nu_m: 13,
+  /** Hors de la bande, l'air s'use plus vite. */
+  usureAir: 2,
+  /** Cuvette de la Cité givrée (li2). */
+  cite: { lat: 13.8, lon: -119.5, fond_m: 28, bord_m: 95, profondeur_m: 26, glace_m: 24 },
+} as const;
+
+// [escarbille] — EVO-07 : jets de gaz réguliers et Aiguille amarrée.
+export const ESCARBILLE = {
+  rayonBouche_m: 3.4,
+  /** Hauteur de la colonne de gaz qui pousse (m). */
+  colonne_m: 30,
+  /** Vitesse donnée au scaphandre (m/s) et accélération (m/s²). */
+  jet_ms: 20,
+  poussee_ms2: 70,
+  /** Les bouches rougeoient avant de souffler (s). */
+  annonce_s: 15,
+  /** Plateau de l'Aiguille : hauteur, écart à l'axe du jet, rayon (m). */
+  aiguille_m: 76,
+  aiguilleEcart_m: 9,
+  plateau_m: 5,
+} as const;
+
 // [etoile] — R★(t) : gonfle lentement, +8 % à 17:00, +40 % à 20:00, flash à 22:00.
 export const ETOILE = {
   gonflement17h: 0.08,
@@ -456,6 +491,9 @@ export const CIEL = {
   demiAngleMin: 0.012,
   ambiantNuit: 0.1,
   ambiantJour: 0.55,
+  /** Une étoile immense (disque au-delà de `disqueLarge`, sinus du demi-angle) éclaire même à moitié couchée. */
+  ambiantDisque: 2.6,
+  disqueLarge: 0.2,
   /** Au fond d'une grotte : lumière d'ambiance au moins égale à ceci, renvoyée par la roche. */
   ambiantGrotte: 0.4,
   veilleuseDebut: '#fff0d8',

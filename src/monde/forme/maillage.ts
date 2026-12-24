@@ -12,6 +12,8 @@ export interface Maillage {
   indices: Uint32Array;
   /** Centre (repère du corps) : les positions lui sont relatives (précision float32). */
   centre: Vec3;
+  /** Manteau de givre (Lisière) : normale de l'état gelé (xyz) et épaisseur (w, m) par sommet. */
+  manteau?: Float32Array;
 }
 
 // Faces du cube : normale, axe u, axe v.
@@ -86,7 +88,10 @@ export function directionTuile(k: CleTuile): Vec3 {
  * Tuile d'écorce : (segments+1)² sommets échantillonnés **exactement** sur h(dir) de la forme
  * (le contact lit la même fonction), plus une jupe le long des bords contre les fissures.
  */
-export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: number): Maillage {
+export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t: number): Maillage {
+  // Sol daté (Lisière) : on maille le sol sec ; le shader lève le manteau, sans jamais remailler.
+  const forme = forme0.sec ?? forme0;
+  const givre = forme0.givre;
   if (!forme.hauteur) throw new Error('construireTuile : écorce attendue');
   const n = 2 ** k.niveau;
   const u0 = -1 + (2 * k.ix) / n;
@@ -124,6 +129,21 @@ export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: 
       const p = pts[q]!;
       pts[q] = scale(p, (length(p) - fleche[q]!) / length(p));
     }
+  const epais = givre ? pts.map((p) => givre.epaisseur(normalize(p), length(p) - forme.rayon)) : [];
+  if (givre)
+    // La flèche doit aussi couvrir l'état gelé, dont les creux ne sont pas les mêmes.
+    for (let j = 1; j + 2 < S; j++)
+      for (let i = 1; i + 2 < S; i++) {
+        const dm = directionCube(k.face, u0 + (i - 0.5) * du, v0 + (j - 0.5) * du);
+        const coins = [j * S + i, j * S + i + 1, (j + 1) * S + i, (j + 1) * S + i + 1];
+        const f =
+          coins.reduce((s, q) => s + epais[q]!, 0) / 4 - givre.epaisseur(dm, forme.hauteur(dm, t));
+        if (f > 0.02) for (const q of coins) fleche[q] = Math.max(fleche[q]!, f + 1000);
+      }
+  if (givre)
+    for (let q = 0; q < S * S; q++)
+      if (fleche[q]! > 1000) epais[q] = Math.max(0, epais[q]! - (fleche[q]! - 1000));
+  const gele = givre ? pts.map((p, q) => scale(p, 1 + epais[q]! / length(p))) : pts;
   const centre = scale(directionTuile(k), forme.rayon + forme.hauteur(directionTuile(k), t));
   const V = segments + 1;
   const nb = V * V + 4 * segments;
@@ -132,7 +152,12 @@ export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: 
   const couleurs = new Float32Array(nb * 4);
   const P = (i: number, j: number) => pts[j * S + i]!;
   let w = 0;
-  const ecrire = (p: Vec3, nn: Vec3) => {
+  const manteau = givre ? new Float32Array(nb * 4) : undefined;
+  const ecrire = (p: Vec3, nn: Vec3, i: number, j: number) => {
+    if (manteau) {
+      const g = normaleEn(i, j, gele);
+      manteau.set([g.x, g.y, g.z, epais[j * S + i]!], w * 4);
+    }
     const c = forme.couleur(p, nn, t);
     positions[w * 3] = p.x - centre.x;
     positions[w * 3 + 1] = p.y - centre.y;
@@ -146,7 +171,8 @@ export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: 
     couleurs[w * 4 + 3] = 1;
     w++;
   };
-  const normaleEn = (i: number, j: number): Vec3 => {
+  const normaleEn = (i: number, j: number, grille = pts): Vec3 => {
+    const P = (a: number, b: number) => grille[b * S + a]!;
     const dx = sub(P(i + 1, j), P(i - 1, j));
     const dy = sub(P(i, j + 1), P(i, j - 1));
     let nn = normalize(cross(dy, dx));
@@ -156,7 +182,7 @@ export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: 
     return nn;
   };
   for (let j = 0; j < V; j++)
-    for (let i = 0; i < V; i++) ecrire(P(i + 1, j + 1), normaleEn(i + 1, j + 1));
+    for (let i = 0; i < V; i++) ecrire(P(i + 1, j + 1), normaleEn(i + 1, j + 1), i + 1, j + 1);
   // Jupes : sommets de bord abaissés vers le centre.
   const prof = espacementTuile(forme.rayon, k.niveau, segments) * 2 + 1;
   const bord: [number, number][] = [];
@@ -166,7 +192,12 @@ export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: 
   for (let j = segments; j > 0; j--) bord.push([0, j]);
   for (const [i, j] of bord) {
     const p = P(i + 1, j + 1);
-    ecrire(scale(normalize(p), Math.hypot(p.x, p.y, p.z) - prof), normaleEn(i + 1, j + 1));
+    ecrire(
+      scale(normalize(p), Math.hypot(p.x, p.y, p.z) - prof),
+      normaleEn(i + 1, j + 1),
+      i + 1,
+      j + 1,
+    );
   }
   const idx: number[] = [];
   for (let j = 0; j < segments; j++)
@@ -185,7 +216,8 @@ export function construireTuile(forme: Forme, k: CleTuile, segments: number, t: 
     const sb = V * V + ((e + 1) % bord.length);
     idx.push(a, b, sa, b, sb, sa);
   }
-  const m = { positions, normales, couleurs, indices: new Uint32Array(idx), centre };
+  const m: Maillage = { positions, normales, couleurs, indices: new Uint32Array(idx), centre };
+  if (manteau) m.manteau = manteau;
   const cr = forme.creusements;
   const demiAngle = (Math.PI / 4) * 2 ** -k.niveau * 1.5;
   if (

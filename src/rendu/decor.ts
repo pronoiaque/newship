@@ -37,6 +37,8 @@ interface Modele extends TypePose {
 }
 
 const cleC = (c: CleCellule): string => `${c.face}/${c.i}/${c.j}`;
+/** Objets faits de givre (Lisière) : posés sur le manteau, ils fondent avec lui. */
+const DE_GIVRE: ReadonlySet<string> = new Set(['plumes_givre', 'colonne_givre', 'penitents']);
 const MAX_CACHE = 1200;
 const MAX_ASTRES = 2;
 
@@ -57,6 +59,10 @@ export class DecorAstres {
   private poses: Objet[] = [];
   private proches: Objet[] = [];
   private centreProches: Vec3 = v3(Infinity);
+  /** Objets sur le sol sec, avant le givre. */
+  private secs: Objet[] = [];
+  private origineSecs: Vec3 = v3();
+  private prochainGivre = 0;
   instances = 0;
   private exclure: (p: Vec3, r: number) => boolean = () => false;
 
@@ -161,19 +167,25 @@ export class DecorAstres {
       this.aJour = false;
       this.portee(rayonVue);
     }
+    // Lisière : ce qui tient au givre suit le manteau, deux fois par seconde.
+    if (f.givre && this.aJour && Math.abs(t - this.prochainGivre) > 0.5) {
+      this.prochainGivre = t;
+      this.reconstruire(this.secs, types, this.origineSecs, t);
+    }
     if (this.aJour) return;
     const t1 = performance.now();
     for (const c of this.voulues) {
       const k = cleC(c);
       if (this.cache.has(k)) continue;
       if (performance.now() - t1 > DECOR.budgetMs) return;
-      this.cache.set(k, objetsCellule(f, c, types, densite, t, exclure));
+      this.cache.set(k, objetsCellule(f.sec ?? f, c, types, densite, t, exclure));
     }
     this.aJour = true;
     this.reconstruire(
       this.voulues.flatMap((c) => this.cache.get(cleC(c)) ?? []),
       types,
       scale(dir, f.rayon),
+      t,
     );
     if (this.cache.size > MAX_CACHE) {
       const gardees = new Set(this.voulues.map(cleC));
@@ -257,10 +269,35 @@ export class DecorAstres {
       loin.push(creer(alleger(g, lueur ? DECOR.lodTriangles / 4 : DECOR.lodTriangles), 'loin'));
     }
     const { poids, rayon, hauteur, recette } = type;
-    return { type, meshes, loin, poids, rayon, hauteur, solide: recette.solide };
+    return {
+      type,
+      meshes,
+      loin,
+      poids,
+      rayon,
+      hauteur,
+      solide: recette.solide,
+      givre: DE_GIVRE.has(type.nom),
+    };
   }
 
-  private reconstruire(objets: Objet[], types: Modele[], origine: Vec3): void {
+  private reconstruire(secs: Objet[], types: Modele[], origine: Vec3, t = 0): void {
+    const f = this.vue?.forme;
+    const g = f?.givre;
+    this.secs = secs;
+    this.origineSecs = origine;
+    const objets = !g
+      ? secs
+      : secs.flatMap((o) => {
+          const m = types[o.type]!;
+          if (!m.givre) return [o];
+          const d = normalize(o.p);
+          const k = g.moment(d, t).givre;
+          if (k < 0.02) return [];
+          // En fondant, l'objet s'enfonce dans le manteau qui baisse.
+          const dy = k * g.epaisseur(d, f.sec!.hauteur!(d, t)) - (1 - k) * m.hauteur * o.echelle;
+          return [{ ...o, p: scale(d, length(o.p) + dy) }];
+        });
     this.poses = objets;
     this.centreProches = v3(Infinity);
     this.instances = objets.length;

@@ -198,6 +198,11 @@ export class Ciel {
     const atm = e.couleurAtm ? Color3.FromHexString(e.couleurAtm) : new Color3(0.55, 0.6, 0.8);
     this.ambiant.diffuse = Color3.Lerp(new Color3(0.55, 0.6, 0.8), atm, e.couleurAtm ? 0.8 : 0);
     this.ambiant.intensity = CIEL.ambiantNuit + (CIEL.ambiantJour - CIEL.ambiantNuit) * jour;
+    const sd = Math.sin(e.demiAngle);
+    if (sd > CIEL.disqueLarge && e.densite > 0) {
+      const vu = Math.min(1, Math.max(0, (hs + sd) / (2 * sd)));
+      this.ambiant.intensity += CIEL.ambiantDisque * (sd - CIEL.disqueLarge) * Math.sqrt(vu);
+    }
     // Les yeux s'habituent : la roche se devine sans lampe, plafond compris.
     Color3.LerpToRef(SOL_DEHORS, SOL_GROTTE, e.grotte, this.ambiant.groundColor);
     this.ambiant.intensity = Math.max(this.ambiant.intensity, CIEL.ambiantGrotte * e.grotte);

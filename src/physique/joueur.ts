@@ -1,6 +1,7 @@
-import { ATMOSPHERES, JOUEUR } from '../config/valeurs';
+import { ATMOSPHERES, ESCARBILLE, JOUEUR, LISIERE } from '../config/valeurs';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import type { Monde } from '../monde/monde';
+import type { Forme } from '../monde/forme/formes';
 import { gradient } from '../monde/forme/sdf';
 import { type EtatMobile, changerDominant, graviteLocale } from './repere';
 import { qIdentite } from '../physics/quat';
@@ -97,6 +98,12 @@ export class Joueur {
     return add(this.etat.p, scale(this.haut, JOUEUR.hauteur - 0.15));
   }
 
+  /** Lisière : hors de la bande du crépuscule, le froid ou la chaleur use l'air plus vite. */
+  private usureAir(forme: Forme | undefined, t: number): number {
+    const g = forme?.givre;
+    return g && g.moment(normalize(this.etat.p), t).phase !== 'bande' ? LISIERE.usureAir : 1;
+  }
+
   pas(dt: number, t: number, c: CommandesJoueur): void {
     if (this.mort) return;
     const m = this.monde;
@@ -170,6 +177,14 @@ export class Joueur {
     }
     if (jpOn) v = add(v, scale(normalize(jp), JOUEUR.jetpack * dt * Math.min(1, length(jp))));
 
+    // --- Jet de gaz (Escarbille) : la colonne lance le scaphandre ---
+    const jet = forme?.jets?.souffle(e.p, t);
+    if (jet) {
+      const manque = ESCARBILLE.jet_ms - dot(v, jet);
+      if (manque > 0) v = add(v, scale(jet, Math.min(manque, ESCARBILLE.poussee_ms2 * dt)));
+      this.auSol = false;
+    }
+
     // --- Atmosphère et fluide (océan de Frimas : non portant, freine et givre) ---
     const atm = ATMOSPHERES[e.corps];
     const rp = length(e.p);
@@ -184,7 +199,9 @@ export class Joueur {
       (!!atm?.respirable &&
         forme !== undefined &&
         forme.sdf(e.p, t) < atm.epaisseurR * forme.rayon);
-    this.o2 = respirable ? Math.min(JOUEUR.o2_s, this.o2 + dt * 30) : Math.max(0, this.o2 - dt);
+    this.o2 = respirable
+      ? Math.min(JOUEUR.o2_s, this.o2 + dt * 30)
+      : Math.max(0, this.o2 - dt * this.usureAir(forme, t));
     if (this.o2 <= 0) this.mort = 'asphyxie';
     if (this.givre >= 1) this.mort = 'givre';
 

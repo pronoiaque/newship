@@ -51,7 +51,7 @@ export function poserLieux(u: Universe, monde: Monde): LieuPose[] {
       const lon = (r() - 0.5) * 360;
       dir = dirLatLon(lat, lon);
     }
-    const p = monde.formes.poser(l.corps, dir, 0);
+    const p = monde.formes.poser(l.corps, dir, 0, true);
     return {
       id: l.id,
       corps: l.corps,
@@ -79,6 +79,8 @@ export function sitesDuVillage(monde: Monde): Map<string, Vec3> {
   // Sites creusés ou dressés dans le relief (EVO-06 S5) : fond du Puits, butte, pied de falaise.
   for (const f of monde.formes.tous())
     for (const [lieu, p] of f.creusements?.sites ?? []) out.set(lieu, p);
+  // Lieux portés par un ouvrage (l'Aiguille d'Escarbille).
+  for (const f of monde.formes.tous()) for (const [lieu, p] of f.ancres ?? []) out.set(lieu, p);
   if (!v) return out;
   for (const s of v.plan.sites) {
     let p: Vec3;

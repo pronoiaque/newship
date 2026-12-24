@@ -200,6 +200,29 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `ROTATION_PROPRE_S.fuseau` | 20 |
 | `ROTATION_PROPRE_S.rouet` | 60 |
 
+## [lisiere]
+
+EVO-07. Le manteau de givre suit l'heure solaire du lieu ; formule partagée entre le contact
+(`src/monde/mondes/lisiere.ts`) et le shader (`src/rendu/materiaux/lisiere.ts`).
+
+| Clé | Valeur | Remarque |
+|---|---|---|
+| `LISIERE.fonte_s` | 200 | fonte complète après le premier rayon |
+| `LISIERE.gel_s` | 600 | retour du givre après le dernier |
+| `LISIERE.braise_s` | 180 | le verre rougeoie après le coucher |
+| `LISIERE.givre` | 0,8 à 8 m | 24 m dans la cuvette de la Cité |
+| `LISIERE.nu_m` | 13 | sol à nu autour des lieux tisserands |
+| `LISIERE.cite.profondeur_m` | 26 | |
+
+## [escarbille]
+
+| Clé | Valeur | Remarque |
+|---|---|---|
+| `ESCARBILLE.colonne_m` | 30 | hauteur de la colonne de gaz qui pousse |
+| `ESCARBILLE.annonce_s` | 15 | les bouches rougeoient avant le jet |
+| Vitesse du jet | 20 m/s | 30 m/s dans la fiche : bond de 470 m, trop déporté |
+| Plateau de l'Aiguille | 76 m | amarré par trois fils |
+
 ## [etoile]
 
 | Clé | Valeur |
