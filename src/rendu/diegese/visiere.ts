@@ -14,6 +14,8 @@ import { GROUPE_MAINS } from './support';
 const BUEE = Color3.FromHexString('#c9d6d8');
 const GIVRE = Color3.FromHexString('#e6f2ff');
 const ROUSSI = Color3.FromHexString('#8a4a22');
+/** Plein soleil de Cendre : l'image se délave jusqu'au blanc. */
+const ARDENT = Color3.FromHexString('#fff1d6');
 export class Visiere {
   private readonly voile: Mesh;
   private readonly mat: StandardMaterial;
@@ -58,12 +60,19 @@ export class Visiere {
   }
 
   /** `manque` ∈ [0, 1] : 0 à l'aise, 1 à bout de souffle. */
-  mettreAJour(dt: number, manque: number, climat = { froid: 0, chaud: 0 }): void {
-    const bord = Math.max(0.42 * climat.froid, 0.36 * climat.chaud);
+  mettreAJour(dt: number, manque: number, climat = { froid: 0, chaud: 0, soleil: 0 }): void {
+    const ardent = 1.1 * climat.soleil;
+    const bord = Math.max(0.42 * climat.froid, 0.36 * climat.chaud, ardent);
     const voulu = Math.max(manque, bord);
     this.force += (voulu - this.force) * Math.min(1, dt * 2);
     this.mat.emissiveColor.copyFrom(
-      manque >= bord ? BUEE : climat.froid >= climat.chaud ? GIVRE : ROUSSI,
+      manque >= bord
+        ? BUEE
+        : bord === ardent
+          ? ARDENT
+          : climat.froid >= climat.chaud
+            ? GIVRE
+            : ROUSSI,
     );
     const actif = this.force > 0.01;
     this.voile.setEnabled(actif);

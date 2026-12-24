@@ -448,8 +448,8 @@ Notes, motifs, humanisation et mixage : [`MUSIQUE-TABLES.md`](MUSIQUE-TABLES.md)
    12 dB à moins de 160 m.
 
 **Les trois accords du récit** ne sont pas ceux de la table (`Dmaj9`, `Bm7`, `A6sus4`). Dans le Lore, ce
-sont une **note** (Diapason), un **rythme** (Soufflet) et une **mélodie à inverser** (Reflux). Proposition,
-sans rien changer à la table :
+sont une **note** (Diapason), un **rythme** (Soufflet) et une **mélodie à inverser** (Reflux). Décidé, sans
+rien changer à la table :
 
 - La mélodie à inverser **est celle de Claie**, jouée à l'envers sur Reflux (`reverseProb` à 1, et non
   0,35). Le joueur l'a dans l'oreille depuis le réveil ; il la reconnaît en la retournant.
@@ -604,13 +604,11 @@ Sans navigateur, sur les fonctions pures :
 Pour l'écoute, `OfflineAudioContext` rend un extrait sans haut-parleur : on peut en contrôler la crête et
 le niveau moyen. **Aucun test sonore à voix haute sans l'accord d'Olivier.**
 
-## 13. Décisions
+## 13. Décisions d'Olivier (24/12/2026)
 
-**Tranché** : dans le vide, on triche pour les grands moments (§4), et seulement pour eux.
+1. **Musique par moments**, pas en continu : 2 à 3 minutes, puis au moins 90 s de monde seul (§9).
+2. **La mélodie de Claie, retournée sur Reflux, est le troisième accord** (§9). Le jeu ne l'annonce pas : au
+   joueur de la reconnaître.
+3. **Dans le vide, on triche pour les neuf grands moments** (§4), et seulement pour eux.
 
-**À trancher par Olivier** :
-
-1. **Musique** : par moments, comme proposé (§9), ou presque en continu ?
-2. **Mélodie de Claie retournée sur Reflux** pour porter le troisième accord : on garde ?
-
-En attendant, l'instance audio peut commencer par S1 à S3, qui n'en dépendent pas.
+Rien d'autre n'attend de réponse : toutes les étapes peuvent être codées.

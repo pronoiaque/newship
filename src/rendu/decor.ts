@@ -226,10 +226,13 @@ export class DecorAstres {
 
   private exclusions(f: Forme): (p: Vec3, r: number) => boolean {
     const village = f.id === 'osier' ? this.monde.formes.village : null;
-    return degager(
+    const libre = degager(
       this.lieux.filter((l) => l.corps === f.id).map((l) => l.p),
       village ? scale(village.repere.dir(0, 0), f.rayon) : null,
     );
+    // Cendre : rien sur les feuillets que l'aube arrachera (ni enterré avant, ni flottant après).
+    const ep = f.epluche;
+    return ep ? (p, r) => libre(p, r) || ep.epaisseur(normalize(p), 0) > 0.05 : libre;
   }
 
   /** Un modèle → un maillage aux couleurs de sommet, et un second pour ce qui brille. */

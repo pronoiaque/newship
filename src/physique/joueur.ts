@@ -1,9 +1,10 @@
-import { ATMOSPHERES, DIAPASON, ESCARBILLE, JOUEUR, LISIERE } from '../config/valeurs';
+import { ATMOSPHERES, CENDRE, DIAPASON, ESCARBILLE, JOUEUR, LISIERE } from '../config/valeurs';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import type { Monde } from '../monde/monde';
 import type { Forme } from '../monde/forme/formes';
 import type { Croute } from '../monde/mondes/croute';
 import { gradient } from '../monde/forme/sdf';
+import { PeauAuSoleil } from '../monde/mondes/cendre';
 import { type EtatMobile, changerDominant, graviteLocale } from './repere';
 import { qIdentite } from '../physics/quat';
 
@@ -63,6 +64,9 @@ export class Joueur {
   mort: string | null = null;
   dansFluide = false;
   givre = 0;
+  /** Dose de plein soleil (Cendre) : 1 = mort. */
+  brulure = 0;
+  private readonly peau = new PeauAuSoleil();
   gravite: Vec3 = v3();
   /** Solide ajouté au relief (la Nasse posée) : distance signée, ou Infinity. */
   obstacle: ((corps: string, p: Vec3) => number) | null = null;
@@ -328,6 +332,12 @@ export class Joueur {
     }
     e.p = p;
     e.v = v;
+    // --- Plein soleil (Cendre) : à l'ombre du relief, d'une voûte ou de la Nasse, on refroidit ---
+    if (forme?.epluche && !this.abri) {
+      const buste = add(p, scale(this.haut, JOUEUR.hauteur * 0.7));
+      this.brulure = this.peau.pas(dt, t, forme.epluche, solide, buste, this.brulure);
+      if (this.brulure >= 1) this.mort ??= 'soleil';
+    } else this.brulure = Math.max(0, this.brulure - dt / CENDRE.apaisement_s);
   }
 
   /**
@@ -396,6 +406,8 @@ export class Joueur {
     this.blessure = 0;
     this.mort = null;
     this.givre = 0;
+    this.brulure = 0;
+    this.peau.reinitialiser();
     this.traversee = null;
     this.passee = false;
   }

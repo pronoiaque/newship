@@ -3,7 +3,7 @@
  * le Web Worker (travailleur.ts) et par le repli synchrone, pour un résultat identique au bit près.
  */
 import type { Monde } from '../monde';
-import { type CleTuile, type Maillage, construireTuile } from './maillage';
+import { type CleTuile, type Maillage, construireTuile, surfaceNets } from './maillage';
 import { mailleCavite } from './mailleCavite';
 import type { Vec3 } from '../../physics/vec3';
 
@@ -15,7 +15,10 @@ export interface DemandeTuile {
   t: number;
 }
 
-/** Demande du maillage d'une grotte (EVO-06 S5) : indice dans `forme.creusements.cavites`. */
+/**
+ * Demande du maillage d'une grotte (EVO-06 S5) : indice dans `forme.creusements.cavites`. Passé la
+ * dernière grotte viennent les ouvrages sculptés de Cendre (EVO-15).
+ */
 export interface DemandeCavite {
   id: number;
   corps: string;
@@ -55,7 +58,8 @@ export function fabriquerTuile(monde: Monde, d: DemandeTuile): TuileFabriquee {
 export function fabriquerCavite(monde: Monde, d: DemandeCavite): TuileFabriquee {
   const forme = monde.formes.get(d.corps);
   if (!forme) throw new Error(`Corps inconnu : ${d.corps}`);
-  const m = mailleCavite(forme, d.cavite, d.t);
+  const s = forme.ouvragesCendre?.sculptures[d.cavite - forme.creusements!.cavites.length];
+  const m = s ? surfaceNets(s, s.cellules, d.t) : mailleCavite(forme, d.cavite, d.t);
   return { ...m, id: d.id, solLocal: attributSol(m.positions, m.centre, forme.rayon) };
 }
 
