@@ -11,12 +11,15 @@ import { rayonCoeur } from '../monde/mondes/cavite';
 import type { Croute } from '../monde/mondes/croute';
 import type { Vec3 } from '../physics/vec3';
 import { dessinerBreche } from './breche';
+import { VueObjetsCavite } from './objetsCavite';
+import { dessinerPrisonnier } from './prisonnier';
 
 /** Le Cœur résonant (EVO-08) : sphère de quartz à cannelures, et le halo qui éclaire la cavité. */
 export class VueCoeur {
   private readonly coeur: Mesh;
   private readonly halo: Mesh;
   private readonly lueur: StandardMaterial;
+  private readonly objets: VueObjetsCavite | null;
 
   constructor(
     scene: Scene,
@@ -51,6 +54,8 @@ export class VueCoeur {
     this.halo.material = this.lueur;
     this.halo.billboardMode = Mesh.BILLBOARDMODE_ALL;
     if (croute.breche) dessinerBreche(scene, croute.breche, parent);
+    if (croute.prisonnier) dessinerPrisonnier(scene, croute.prisonnier, parent);
+    this.objets = croute.objets ? new VueObjetsCavite(scene, croute.objets, parent) : null;
     for (const x of [this.coeur, this.halo]) {
       x.parent = parent;
       x.isPickable = false;
@@ -60,6 +65,7 @@ export class VueCoeur {
   mettreAJour(t: number, visible: boolean): void {
     this.coeur.setEnabled(visible);
     this.halo.setEnabled(visible);
+    this.objets?.mettreAJour(visible);
     if (!visible) return;
     const e = this.croute.chant.etat(t);
     // Il bat doucement, et s'embrase pendant le Chant.

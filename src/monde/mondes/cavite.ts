@@ -8,6 +8,8 @@ import { dirLatLon } from '../forme/repereCorps';
 import { Breche } from './breche';
 import type { Croute } from './croute';
 import { PIEDS_RACINES } from './diapason';
+import { ObjetsCavite } from './objetsCavite';
+import { Prisonnier } from './prisonnier';
 import { Chantier, type Ouvrage, type Segment } from './structures';
 
 const C = DIAPASON.cavite;
@@ -43,21 +45,64 @@ const ecart = (a: Vec3, b: Vec3, R: number): number => {
 /** Ce que l'on aménage dans la croûte et dans la cavité. */
 export class Cavite {
   readonly breche: Breche;
+  readonly prisonnier: Prisonnier;
+  readonly objets: ObjetsCavite;
   /** Hauteurs des sols aplanis de di9 et de di11. */
   private readonly h9: number;
   private readonly h11: number;
 
   constructor(
     private readonly c: Croute,
+    di8: Vec3,
     di12: Vec3,
-    dehors: number,
+    /** Relief externe, avant tout modelage. */
+    relief: (d: Vec3) => number,
   ) {
     const brut = (d: Vec3): number => Math.min(-15, Math.max(-19, c.interne(d)));
     this.h9 = brut(DIR_LIEUX.di9);
     this.h11 = brut(DIR_LIEUX.di11);
-    this.breche = new Breche(c.R, di12, dehors, C.fondBreche_m);
+    this.breche = new Breche(c.R, di12, relief(di12), C.fondBreche_m);
     c.breche = this.breche;
+    this.prisonnier = c.prisonnier = new Prisonnier(c.R, di8, relief(di8));
     c.amenager = (d, h) => this.modeler(d, h);
+    this.objets = c.objets = new ObjetsCavite(c, (d, r) => this.occupe(d, r));
+  }
+
+  /** Face externe : le sol poli du Prisonnier et le tour de la Brèche. */
+  modelerDehors(d: Vec3, h: number): number {
+    return this.breche.aplanir(d, this.prisonnier.aplanir(d, h), this.breche.dehors);
+  }
+
+  /** Face interne : place prise par un ouvrage, un lieu, une Racine ou la montagne du gouffre. */
+  private occupe(d: Vec3, r: number): boolean {
+    const { R } = this.c;
+    return (
+      this.c.renflement(d) > 0.3 ||
+      this.breche.bord(d) < 18 + r ||
+      ecart(d, DIR_LIEUX.di9, R) < C.oculus_m + 5 + r ||
+      ecart(d, DIR_LIEUX.di11, R) < C.gradins * C.gradin_m + C.scene_m + 3 + r ||
+      PIEDS_RACINES.some(([lat, lon]) => ecart(d, dirLatLon(lat, lon), R) < 20 + r)
+    );
+  }
+
+  /** Contact des ouvrages et des objets de la cavité. */
+  sdf(p: Vec3, ouvrages: { sdf(p: Vec3): number }): number {
+    return Math.min(ouvrages.sdf(p), this.objets.sdf(p));
+  }
+
+  /** Sol nu : rien ne pousse ici. */
+  nu(d: Vec3): boolean {
+    return this.breche.bord(d) < 16 || this.prisonnier.ecart(d) < 8;
+  }
+
+  /** Trous des tuiles, couverts par la margelle de la Brèche et par le pan du Prisonnier. */
+  touche(d: Vec3, demiAngle: number): boolean {
+    return this.breche.touche(d, demiAngle) || this.prisonnier.touche(d, demiAngle);
+  }
+
+  percee(p: Vec3, interne: boolean): number {
+    const b = this.breche.percee(p);
+    return interne ? b : Math.min(b, this.prisonnier.percee(p));
   }
 
   /** Face interne : l'aire de di9, le creux en gradins de di11, le tour de la Brèche. */

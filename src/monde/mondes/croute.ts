@@ -7,6 +7,8 @@ import { type Vec3, add, length, normalize, scale } from '../../physics/vec3';
 import { Chant, profondeurVentre } from '../chant';
 import { Facettes } from '../forme/facettes';
 import type { Breche } from './breche';
+import type { ObjetsCavite } from './objetsCavite';
+import type { Prisonnier } from './prisonnier';
 import { rayonCoeur } from './cavite';
 import type { Structures } from './structures';
 
@@ -29,6 +31,10 @@ export class Croute {
   amenager: (d: Vec3, h: number) => number = (_d, h) => h;
   /** Fissure permanente du pôle (di12). */
   breche: Breche | null = null;
+  /** Le Prisonnier du cristal (di8), sous son pan de quartz. */
+  prisonnier: Prisonnier | null = null;
+  /** Objets posés sur la face interne. */
+  objets: ObjetsCavite | null = null;
 
   constructor(
     readonly R: number,

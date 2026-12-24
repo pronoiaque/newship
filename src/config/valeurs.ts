@@ -564,6 +564,10 @@ export const DIAPASON = {
     fondu_m: 24,
     vue_m: 60,
   },
+  /** Prisonnier (di8) : distance à la stèle, rayon du pan de quartz, profondeur du corps (m). */
+  prisonnier: { pas_m: 6, pan_m: 3.2, fond_m: 3 },
+  /** Objets de la face interne : tirages, seuil du sol qui ne s'ouvre jamais, part des dessins au ras du sol ailleurs. */
+  objets: { essais: 9000, dur: 0.86, ras: 0.12, penteMin: 0.9, case_m: 6, marge_m: 2 },
   /** Cavité : Cœur à cannelures, Oculus (di9), Chambre d'écoute (di11), fond de la Brèche. */
   cavite: {
     cannelures: 16,

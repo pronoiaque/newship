@@ -1022,10 +1022,9 @@ export class Formes {
           const g = new Gouffre(R, di6, di7, e.hauteurAvantModelage(di6, 0), pont);
           e.gouffre = g;
           c.renflement = (dir) => g.renflement(dir);
-          const di12 = normalize(lieux.get('di12')!);
-          const cavite = new Cavite(c, di12, e.hauteurAvantModelage(di12, 0));
-          const { breche } = cavite;
-          e.modeleur = (dir, h) => breche.aplanir(dir, g.modeler(dir, h), breche.dehors);
+          const [di8, di12] = ['di8', 'di12'].map((id) => normalize(lieux.get(id)!)) as [Vec3, Vec3]; // prettier-ignore
+          const cavite = new Cavite(c, di8, di12, (dir) => e.hauteurAvantModelage(dir, 0));
+          e.modeleur = (dir, h) => cavite.modelerDehors(dir, g.modeler(dir, h));
           c.racines = racinesDeLumiere(c);
           e.ancres = cavite.ancres(ancresCavite(c));
           const o = new OuvragesDiapason(
@@ -1040,11 +1039,11 @@ export class Formes {
           e.structures = new Structures([...c.racines.ouvrages, ...o.fixes.ouvrages, ...dedans.ouvrages], R); // prettier-ignore
           e.chantants = o;
           e.ajouter(
-            (p, t) => Math.min(c.racines!.sdf(p), o.sdf(p, t), dedans.sdf(p)),
+            (p, t) => Math.min(c.racines!.sdf(p), o.sdf(p, t), cavite.sdf(p, dedans)),
             Math.max(e.rayonEnglobant, R + o.fixes.altitudeMax + 1),
           );
-          e.exclureVegetation = (p) => o.occupe(p) || breche.bord(normalize(p)) < 16;
-          e.trous = breche;
+          e.exclureVegetation = (p) => o.occupe(p) || cavite.nu(normalize(p));
+          e.trous = cavite;
           e.evider(c);
         }
         if (d.id === 'bobine') {
