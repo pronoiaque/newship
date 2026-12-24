@@ -1,7 +1,16 @@
+import { MenuClavier } from './menuClavier';
 import { MenuJoystick } from './menuJoystick';
 import { GAME_SPEED_PRESETS } from '../config/valeurs';
-import { type Action, type Entrees, LIAISONS_DEFAUT } from '../entrees/entrees';
+import type { Action, Entrees } from '../entrees/entrees';
+import {
+  AIDE_NIVEAUX,
+  NIVEAUX_COMMANDES,
+  NOMS_NIVEAUX_COMMANDES,
+  type NiveauCommandes,
+} from '../entrees/niveaux';
+import { estT16000M } from '../entrees/filtres';
 import type { Interface } from './interface';
+import type { Legendes } from './touches';
 import { NIVEAUX, NOMS_NIVEAUX, type PreReglages, estNiveau } from '../config/preReglages';
 
 export interface OptionsJeu {
@@ -13,7 +22,7 @@ export interface OptionsJeu {
   volume: number;
 }
 
-const NOMS: Record<Action, string> = {
+export const NOMS_ACTIONS: Record<Action, string> = {
   avant: 'Avancer',
   arriere: 'Reculer',
   gauche: 'Gauche',
@@ -39,6 +48,7 @@ const NOMS: Record<Action, string> = {
   rejoindre: 'Quêteur : rejoindre la cible',
   caler: 'Quêteur : caler la vitesse',
   menu: 'Menu',
+  commandes: 'Réglage des commandes',
   debug: 'Débogage',
   lampe: 'Lampe',
   vue: 'Vue de poursuite',
@@ -48,25 +58,30 @@ const NOMS: Record<Action, string> = {
 
 /**
  * Menu Échap : reprise, vitesse du jeu, accessibilité (taille du texte, flashs, compteur de
- * boucle, voix), remappage des touches, réglage complet du joystick (`menuJoystick.ts`), axes de la
- * manette en direct, nouvelle partie.
+ * boucle, voix), réglage complet du joystick (`menuJoystick.ts`), du clavier et de la souris
+ * (`menuClavier.ts`), axes de la manette en direct, nouvelle partie. F1 mène droit aux commandes.
  */
 export class Menu {
   private readonly el: HTMLElement;
   visible = false;
   private calib: HTMLElement | null = null;
-  private page: 'general' | 'joystick' = 'general';
+  private page: 'general' | 'joystick' | 'clavier' = 'general';
   private readonly manche: MenuJoystick;
+  private readonly clavier: MenuClavier;
+  /** Pages déjà montrées par F1 : il passe de l'une à l'autre, puis ferme. */
+  private tour = 0;
 
   constructor(
     parent: HTMLElement,
     private readonly entrees: Entrees,
+    legendes: Legendes,
     private readonly ui: Interface,
     private readonly options: OptionsJeu,
     private readonly preReglages: PreReglages,
     private readonly actions: { nouvellePartie: () => void; appliquer: () => void },
   ) {
-    this.manche = new MenuJoystick(entrees, NOMS);
+    this.manche = new MenuJoystick(entrees, NOMS_ACTIONS);
+    this.clavier = new MenuClavier(entrees, NOMS_ACTIONS, legendes);
     this.el = document.createElement('div');
     this.el.className = 'ns-menu';
     this.el.hidden = true;
@@ -79,35 +94,81 @@ export class Menu {
     if (this.visible) {
       document.exitPointerLock?.();
       this.rendre();
-    } else this.manche.fermer();
+    } else {
+      this.manche.fermer();
+      this.clavier.fermer();
+      this.tour = 0;
+      this.page = 'general';
+    }
     return this.visible;
+  }
+
+  /** F1 : la page du périphérique en main, puis l'autre, puis retour au jeu. */
+  commandes(): void {
+    if (this.tour >= 2) {
+      this.basculer();
+      return;
+    }
+    const pad = this.entrees.derniereManette;
+    const premiere = pad && estT16000M(pad.id) ? 'joystick' : 'clavier';
+    const autre = premiere === 'joystick' ? 'clavier' : 'joystick';
+    // Déjà sur l'une des deux par les onglets : on passe à l'autre.
+    const suivante =
+      this.tour === 0 && this.page === 'general'
+        ? premiere
+        : this.page === premiere
+          ? autre
+          : premiere;
+    this.tour = this.page === 'general' ? 1 : 2;
+    this.page = suivante;
+    if (this.visible) this.rendre();
+    else this.basculer();
+  }
+
+  /** Basique, simple, complet : vaut pour le joystick, le clavier et la souris. */
+  private choixNiveau(): string {
+    const n = this.entrees.reglages.niveau;
+    return `<fieldset class="ns-niveaux"><legend>Commandes</legend>${NIVEAUX_COMMANDES.map(
+      (x) =>
+        `<label><input type="radio" name="niveau" value="${x}" ${x === n ? 'checked' : ''}/> ${NOMS_NIVEAUX_COMMANDES[x]}</label>`,
+    ).join('')}<span>${AIDE_NIVEAUX[n]}</span></fieldset>`;
   }
 
   private rendre(): void {
     const o = this.options;
-    const r = this.entrees.reglages;
-    const lignesTouches = (Object.keys(NOMS) as Action[])
-      .map(
-        (a) =>
-          `<tr><td>${NOMS[a]}</td><td><button data-remap="${a}">${r.liaisons[a].join(', ') || '—'}</button></td></tr>`,
-      )
-      .join('');
     this.el.innerHTML = `
       <h2>NewShip</h2>
       <div class="ns-onglets" role="tablist">
         <button role="tab" data-page="general" aria-selected="${this.page === 'general'}">Général</button>
         <button role="tab" data-page="joystick" aria-selected="${this.page === 'joystick'}">Joystick T.16000M</button>
+        <button role="tab" data-page="clavier" aria-selected="${this.page === 'clavier'}">Clavier + Souris</button>
+        <small class="ns-raccourci">F1 : joystick et clavier</small>
       </div>
+      ${this.page === 'general' ? '' : this.choixNiveau()}
       <div class="ns-page"></div>`;
+    this.el.querySelectorAll<HTMLInputElement>('[name="niveau"]').forEach((x) =>
+      x.addEventListener('change', () => {
+        this.entrees.reglages.niveau = x.value as NiveauCommandes;
+        this.entrees.sauver();
+        this.rendre();
+        this.el.querySelector<HTMLElement>('[name="niveau"]:checked')?.focus();
+      }),
+    );
     this.el.querySelectorAll<HTMLButtonElement>('[data-page]').forEach((b) =>
       b.addEventListener('click', () => {
         this.page = b.dataset.page as typeof this.page;
+        this.tour = 0;
         this.rendre();
       }),
     );
     const page = this.el.querySelector<HTMLElement>('.ns-page')!;
     this.calib = null;
     this.manche.fermer();
+    this.clavier.fermer();
+    if (this.page === 'clavier') {
+      this.clavier.ouvrir(page);
+      return;
+    }
     if (this.page === 'joystick') {
       this.manche.ouvrir(page);
       return;
@@ -132,30 +193,14 @@ export class Menu {
           <label><input type="checkbox" data-opt="soustitres" ${this.ui.sousTitresEcran ? 'checked' : ''}/> Sous-titres à l'écran</label>
           <label><input type="checkbox" data-opt="voix" ${o.voix ? 'checked' : ''}/> Voix synthétique (Web Speech)</label>
           <label>Volume <input type="range" min="0" max="1" step="0.05" value="${o.volume}" data-opt="volume"/></label>
-          <label><input type="checkbox" data-opt="inverser" ${r.inverserY ? 'checked' : ''}/> Inverser l'axe vertical</label>
-          <label>Sensibilité <input type="range" min="0.3" max="3" step="0.1" value="${r.sensibilite}" data-opt="sensibilite"/></label>
+        </section>
+        <section>
           <h3>Manette</h3>
           <div class="ns-calib"></div>
           <button data-act="nouvelle" class="danger">Nouvelle partie (efface le journal)</button>
         </section>
-        <section>
-          <h3>Touches <small>(cliquer puis appuyer)</small></h3>
-          <table>${lignesTouches}</table>
-          <button data-act="defauts">Touches par défaut</button>
-        </section>
       </div>`;
     this.calib = this.el.querySelector('.ns-calib');
-    this.el.querySelectorAll<HTMLButtonElement>('[data-remap]').forEach((b) =>
-      b.addEventListener('click', () => {
-        this.entrees.enRemappage = b.dataset.remap as Action;
-        b.textContent = '…';
-        const attendre = () => {
-          if (this.entrees.enRemappage) requestAnimationFrame(attendre);
-          else this.rendre();
-        };
-        requestAnimationFrame(attendre);
-      }),
-    );
     const on = (sel: string, f: (e: HTMLInputElement & HTMLSelectElement) => void) =>
       this.el
         .querySelector<HTMLInputElement & HTMLSelectElement>(`[data-opt="${sel}"]`)
@@ -176,16 +221,9 @@ export class Menu {
     on('soustitres', (e) => (this.ui.sousTitresEcran = e.checked));
     on('voix', (e) => (o.voix = e.checked));
     on('volume', (e) => (o.volume = Number(e.value)));
-    on('inverser', (e) => (r.inverserY = e.checked));
-    on('sensibilite', (e) => (r.sensibilite = Number(e.value)));
     this.el
       .querySelector('[data-act="reprendre"]')
       ?.addEventListener('click', () => this.basculer());
-    this.el.querySelector('[data-act="defauts"]')?.addEventListener('click', () => {
-      this.entrees.reglages.liaisons = structuredClone(LIAISONS_DEFAUT);
-      this.entrees.sauver();
-      this.rendre();
-    });
     this.el.querySelector('[data-act="nouvelle"]')?.addEventListener('click', () => {
       if (confirm('Effacer tout le journal et recommencer ?')) {
         this.actions.nouvellePartie();
@@ -194,13 +232,17 @@ export class Menu {
     });
   }
 
-  /** « Trouver un bouton » attend un appui : il ne doit pas fermer le menu. */
+  /** Un réglage attend un appui (bouton ou touche) : il ne doit pas fermer le menu. */
   get occupe(): boolean {
-    return this.visible && this.manche.occupe;
+    return this.visible && (this.manche.occupe || this.clavier.occupe);
   }
 
   /** Page de calibration : axes bruts, filtrés, chapeau (rafraîchie tant que le menu est ouvert). */
   mettreAJour(): void {
+    if (this.visible && this.page === 'clavier') {
+      this.clavier.mettreAJour();
+      return;
+    }
     if (this.visible && this.page === 'joystick') {
       // La touche séquentielle passe d'un onglet à l'autre.
       if (this.entrees.vient('modeManche') && !this.manche.occupe) this.manche.suivant();

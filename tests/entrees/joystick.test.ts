@@ -38,6 +38,7 @@ function manche(): {
     buttons: boutons,
   };
   const e = new Entrees(null, () => [pad]);
+  e.reglages.niveau = 'complet';
   return {
     axes,
     boutons,

@@ -53,6 +53,7 @@ import { type Quat, qConj, qRegard, qRot, qMul, qAxeAngle } from '../physics/qua
 import { dirLatLon } from '../monde/forme/formes';
 import { Entrees } from '../entrees/entrees';
 import { NOMS_MODES, modeDeSituation, modeSuivant } from '../entrees/joystick';
+import { NOMS_NIVEAUX_COMMANDES, niveauDe } from '../entrees/niveaux';
 import { installerTactile } from '../entrees/tactile';
 import { VueSysteme } from '../rendu/scene';
 import { Cockpit } from '../rendu/cockpit';
@@ -66,7 +67,7 @@ import { Diegese } from '../rendu/diegese/diegese';
 import { degagerPancartes, piedsPancartes } from './hamac';
 import { Carte } from '../ui/carte';
 import { Journal } from '../ui/journal';
-import { Menu, type OptionsJeu } from '../ui/menu';
+import { Menu, NOMS_ACTIONS, type OptionsJeu } from '../ui/menu';
 import { Audio } from '../audio/audio';
 import { ATMOSPHERES, ESCARBILLE, PILOTAGE } from '../config/valeurs';
 import { ShipAutopilotService } from '../pilotage/service';
@@ -130,6 +131,7 @@ export class Jeu {
   private readonly lumiereProche: LumiereProche;
   private readonly vegetation: VegetationProche;
   readonly decor: DecorAstres;
+  private readonly legendes: Legendes;
   private readonly post: PostTraitement;
   private readonly ciel: Ciel;
   readonly ui: Interface;
@@ -239,7 +241,7 @@ export class Jeu {
     this.ciel = new Ciel(scene, this.vue.ambiant);
     this.cabine = new Cabine(scene, this.vue.nasse, this.monde.rails);
     this.ui = new Interface(uiRacine);
-    const legendes = new Legendes(this.entrees);
+    const legendes = (this.legendes = new Legendes(this.entrees));
     this.carte = new Carte(this.monde);
     this.journal = new Journal(univers, this.savoir, legendes, (t) => this.audio.dire(t));
     const { corps: chez, lieu: idReveil } = univers.boucle.reveil;
@@ -263,15 +265,23 @@ export class Jeu {
         : null,
     });
     this.cockpit = new Cockpit(scene, this.vue.nasse.tableau, this.diegese.etiquettes.toile.mat);
-    this.menu = new Menu(uiRacine, this.entrees, this.ui, this.options, this.preReglages, {
-      nouvellePartie: () => {
-        this.savoir.effacer();
-        this.vueSupports.toutActualiser();
-        this.epingles.effacer();
-        this.reveil(false);
+    this.menu = new Menu(
+      uiRacine,
+      this.entrees,
+      legendes,
+      this.ui,
+      this.options,
+      this.preReglages,
+      {
+        nouvellePartie: () => {
+          this.savoir.effacer();
+          this.vueSupports.toutActualiser();
+          this.epingles.effacer();
+          this.reveil(false);
+        },
+        appliquer: () => this.appliquerOptions(),
       },
-      appliquer: () => this.appliquerOptions(),
-    });
+    );
     installerTactile(uiRacine, this.entrees);
     const geste = () => this.audio.demarrer();
     window.addEventListener('pointerdown', geste, { once: true });
@@ -438,10 +448,16 @@ export class Jeu {
       else if (this.carte.visible) this.carte.basculer();
       else this.menu.basculer();
     }
+    if (e.vient('commandes') && !this.menu.occupe) this.menu.commandes();
     if (this.menu.visible) {
       this.menu.mettreAJour();
       return;
     }
+    const refusee = e.refusee();
+    if (refusee)
+      this.ui.annoncer(
+        `${NOMS_ACTIONS[refusee]} : au niveau ${NOMS_NIVEAUX_COMMANDES[niveauDe(refusee)]} (${this.legendes.touches('commandes').join(' ')}).`,
+      );
     if (e.vient('modeManche')) {
       const j = e.reglages.joystick;
       j.impose = modeSuivant(j.impose);

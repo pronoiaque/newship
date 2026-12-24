@@ -5,7 +5,9 @@ const channel = process.env.PW_CHANNEL;
 
 export default defineConfig({
   testDir: 'tests/smoke',
-  timeout: 120_000,
+  // Sans GPU, la CI met parfois plus d'une minute à démarrer et à prendre les trois photos,
+  // en plus des 60 s de jeu.
+  timeout: 240_000,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
     baseURL: 'http://localhost:4173',

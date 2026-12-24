@@ -79,6 +79,7 @@ describe('étiquettes du monde', () => {
     for (const [bouton, action] of table) {
       const p = pad(id);
       const e = new Entrees(null, () => [p]);
+      e.reglages.niveau = 'complet';
       e.lire();
       p.buttons[bouton] = { pressed: true, value: 1 };
       e.lire();
@@ -98,8 +99,9 @@ describe('étiquettes du monde', () => {
     });
     try {
       const e = new Entrees(null, () => []);
-      expect(e.reglages.liaisons.interagir).toEqual(['KeyU']);
-      expect(e.reglages.liaisons.bracelet).toEqual(['KeyB']);
+      // La touche choisie reste ; le clic gauche s'y ajoute.
+      expect(e.reglages.liaisons.interagir).toEqual(['KeyU', 'Mouse0']);
+      expect(e.reglages.liaisons.bracelet).toContain('KeyB');
     } finally {
       if (avant) Object.defineProperty(globalThis, 'localStorage', avant);
       else delete g.localStorage;
