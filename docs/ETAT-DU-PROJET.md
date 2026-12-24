@@ -2,7 +2,17 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : onze mécanismes et onze monuments (2026-12-24)
+## Jalon courant : le corps du joueur (2026-12-24)
+
+- `src/jeu/corps.ts` suit la physique sans l'influencer : foulée réglée sur la distance et la gravité,
+  flexion à la réception, détente du saut, corps qui penche et tremble sous le jetpack.
+- **Main droite** (`src/modeles/brasDroit.ts`, `src/rendu/diegese/brasDroit.ts`) : elle va à la
+  commande quand on presse F, s'y tient tant que F est enfoncée, touche les objets à lire, salue.
+- Case « Balancement de la vue à pied » au menu ; coupée d'office si le système demande moins de
+  mouvement. Réglages : `CORPS` dans `src/config/valeurs.ts`.
+- Reste : jambes et ombre du joueur, bruits de pas.
+
+## Jalon précédent : onze mécanismes et onze monuments (2026-12-24)
 
 - **Mécanismes** (`docs/MECANISMES.md`) : onze machines à taille d'homme, à 22 endroits.
 - **Monuments** (`docs/MONUMENTS.md`) : onze constructions de 14 à 52 m, une terrasse plane chacune, 38

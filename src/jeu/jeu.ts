@@ -70,6 +70,7 @@ import { Carte } from '../ui/carte';
 import { Journal } from '../ui/journal';
 import { Ecole, ID_BILLE, LECONS } from './ecole';
 import type { TexteLecon } from '../ui/ardoiseEcole';
+import { type Allure, CorpsJoueur } from './corps';
 import { Menu, NOMS_ACTIONS, type OptionsJeu } from '../ui/menu';
 import { Audio } from '../audio/audio';
 import { ATMOSPHERES, ESCARBILLE, PILOTAGE } from '../config/valeurs';
@@ -156,6 +157,7 @@ export class Jeu {
     vitesseIdx: GAME_SPEED_DEFAUT,
     assistance: true,
     pilotage: PILOTAGE.actif && !new URLSearchParams(location.search).has('sanspilote'),
+    balancement: !matchMedia('(prefers-reduced-motion: reduce)').matches,
     voix: false,
     volume: 0.7,
   };
@@ -163,6 +165,9 @@ export class Jeu {
   enPause = false;
   /** Temps passé sans toucher le sol (s). */
   private enLair_s = 0;
+  /** Foulée, réceptions, bras : l'effet du mouvement sur le corps du joueur. */
+  readonly corps = new CorpsJoueur();
+  private commandesCorps: CommandesJoueur = commandesJoueurNeutres();
   /** Quêteur : cible accrochée et pilote d'appoint (docs/PILOTAGE.md). */
   readonly verrou: TargetLockController;
   readonly pilote: ShipAutopilotService;
@@ -361,6 +366,7 @@ export class Jeu {
     for (const x of this.nacelles) x.reinitialiser();
     for (const m of this.monuments.tous) m.reinitialiser();
     this.camVaisseau.reinitialiser();
+    this.corps.reinitialiser();
     this.equiper(this.joueur);
     this.echanges.clear();
     this.habitants?.finParole();
@@ -739,17 +745,25 @@ export class Jeu {
       const { corps, p } = this.joueur.etat;
       if (this.nacelles.some((n) => n.occupee)) return;
       this.agi = true;
-      if (this.nacelles.some((n) => n.agir(corps, p))) return;
+      if (this.nacelles.some((n) => n.agir(corps, p))) {
+        this.corps.tendre('prendre', null);
+        return;
+      }
       const levier = this.commandeEnMain();
       if (levier) {
+        this.corps.tendre('prendre', versCorps(levier.m.pose, levier.c.poignee));
         levier.m.agir(levier.c);
         return;
       }
       const s = this.supportEnMain();
       const h = this.interlocuteur();
-      if (h && !(s && this.regarde(s.p))) this.parler(h);
-      else if (s) this.decouvrir(this.lieux.find((l) => l.id === s.lieu)!);
-      else this.agi = false;
+      if (h && !(s && this.regarde(s.p))) {
+        this.corps.tendre('saluer', null);
+        this.parler(h);
+      } else if (s) {
+        this.corps.tendre('toucher', add(s.p, scale(s.haut, 1)));
+        this.decouvrir(this.lieux.find((l) => l.id === s.lieu)!);
+      } else this.agi = false;
       return;
     }
     const v = this.vaisseau;
@@ -912,6 +926,7 @@ export class Jeu {
       if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
     } else {
       const c = this.suiveur?.commandes(this.joueur, h) ?? this.commandesJoueur();
+      this.commandesCorps = c;
       if (!premier && !this.suiveur) {
         c.lacet = 0;
         c.site = 0;
@@ -1108,11 +1123,13 @@ export class Jeu {
     } else {
       const j = this.joueur;
       const rot = m.rails.rotation(j.etat.corps, t);
+      const a = this.vivre(dt);
+      const vue = qMul(qMul(rot, qRegard(j.regard(), j.haut)), a.vue);
       const pose = this.camVaisseau.raccorder(
         dt,
         {
-          p: versMonde(m, j.etat.corps, j.oeil(), t),
-          q: qMul(rot, qRegard(j.regard(), j.haut)),
+          p: add(versMonde(m, j.etat.corps, j.oeil(), t), qRot(vue, a.oeil)),
+          q: vue,
         },
         vaisseau,
       );
@@ -1231,6 +1248,30 @@ export class Jeu {
     });
     this.habitants?.eclairer(jour);
     this.interfaceFrame(oeil, q);
+  }
+
+  /** Le corps du joueur suit ce que fait la physique (repères de l'œil et du corps). */
+  private vivre(dt: number): Allure {
+    const j = this.joueur;
+    const c = this.commandesCorps;
+    const v = this.passager.aBord ? sub(j.etat.v, this.vaisseau.etat.v) : j.etat.v;
+    const regard = j.regard();
+    const droite = j.droite();
+    const dessus = cross(regard, droite);
+    const oeil = j.oeil();
+    const pousse = j.jetpack > 0 ? c.jetpack : v3();
+    return this.corps.pas(dt, {
+      v: v3(dot(v, droite), dot(v, j.haut), dot(v, j.cap)),
+      auSol: j.auSol,
+      gravite: length(j.gravite),
+      jet: pousse,
+      tenu: this.entrees.enfoncee('interagir'),
+      balancement: this.options.balancement,
+      versOeil: (p) => {
+        const d = sub(p, oeil);
+        return v3(dot(d, droite), dot(d, dessus), dot(d, regard));
+      },
+    });
   }
 
   /** Ce que montre le Quêteur : utile aussi quand on pilote soi-même (les deux perles). */
@@ -1364,6 +1405,7 @@ export class Jeu {
     const dtVue = Math.min(0.1, this.engine.getDeltaTime() / 1000);
     this.diegese.mettreAJour(dtVue, {
       climat: this.ressentir(this.enPause ? 0 : dtVue, t),
+      allure: this.corps.allure,
       pilote: this.mode === 'vaisseau',
       aBord: aBordAPied,
       pose: v.vol === 'POSE',

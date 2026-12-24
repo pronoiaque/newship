@@ -17,7 +17,9 @@ import type { Legendes } from '../../ui/touches';
 import type { VueNasse } from '../nasse';
 import type { TexteLecon } from '../../ui/ardoiseEcole';
 import { Ardoise } from './ardoise';
+import type { Allure } from '../../jeu/corps';
 import { Bracelet } from './bracelet';
+import { BrasDroit } from './brasDroit';
 import { Etiquettes, type Hamac } from './etiquettes';
 import { type GenreObjet, ObjetTenu } from './objetTenu';
 import { Ruban } from './ruban';
@@ -35,6 +37,8 @@ export interface EtatDiegese {
   dehors: boolean;
   /** Froid et chaleur ressentis, de 0 à 1 : givre ou roussi au bord de la visière. */
   climat: { froid: number; chaud: number };
+  /** Ce que fait le corps : élan des bras, main tendue. */
+  allure: Allure;
   bracelet: Omit<InfosBracelet, 'message' | 'boucle'>;
   boucle: number;
   vol: InfosVol;
@@ -69,6 +73,7 @@ export class Diegese implements Relais {
   /** Suit l'œil ; éclairé comme le corps proche (`lumiere.ts`, porteurs). */
   readonly mains: TransformNode;
   readonly bracelet: Bracelet;
+  readonly brasDroit: BrasDroit;
   readonly objet: ObjetTenu;
   readonly ruban: Ruban;
   readonly verriere: Verriere;
@@ -106,6 +111,7 @@ export class Diegese implements Relais {
     this.etiquettes = new Etiquettes(scene, p.nasse.tableau, p.nasse.racine, p.legendes);
     if (p.hamac) this.etiquettes.planter(p.hamac, materiau);
     this.bracelet = new Bracelet(scene, this.mains, materiau, this.etiquettes.toile.mat);
+    this.brasDroit = new BrasDroit(scene, this.mains, materiau);
     this.objet = new ObjetTenu(scene, this.mains, materiau);
     this.scene = scene;
     this.ruban = new Ruban(scene, this.mains, materiau);
@@ -228,8 +234,16 @@ export class Diegese implements Relais {
         boucle: ui.montrerCompteur ? e.boucle : null,
         message: now < this.passager.fin ? this.passager.texte : null,
       },
-      { visible: !e.pilote, baisse: deuxMains, neuf: journal.neuf, echelle },
+      {
+        visible: !e.pilote,
+        baisse: deuxMains,
+        neuf: journal.neuf,
+        echelle,
+        elan: e.allure.elanGauche,
+      },
     );
+    // Un objet en main occupe la droite.
+    this.brasDroit.mettreAJour(!e.pilote && !e.dehors && !this.objet.enMain, e.allure);
     const alerte = e.pilote ? 0 : (this.bracelet.lecture?.alerte ?? 0);
     if (alerte > this.alerte) this.bracelet.montrer();
     this.alerte = alerte;
