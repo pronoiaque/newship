@@ -146,7 +146,8 @@ function tranches(x: Paroi, borne?: Trou): [number, number, number, number, numb
   return out;
 }
 
-function paroi(b: Brut, x: Paroi): void {
+/** Un pas par arête du profil : l'ouvrage se bâtit sans figer l'image. */
+function* paroi(b: Brut, x: Paroi): Generator<void> {
   const plume = new Plume(b, x.matiere);
   const { trous = [], secteur, cotes = 48, q } = x.options;
   const tournee = (n: Vec3): Vec3 => (q ? sub(x.versGroupe(n), x.versGroupe(v3())) : n);
@@ -167,6 +168,7 @@ function paroi(b: Brut, x: Paroi): void {
   const dans = (t: Trou, a: number): boolean => ecart(a, t.a) < t.demi;
 
   for (const e of aretes(x)) {
+    yield;
     const [mr, my] = [(e.r0 + e.r1) / 2, (e.y0 + e.y1) / 2];
     const ici = trous.filter((t) => mr > t.r[0] + 1e-6 && mr < t.r[1] - 1e-6 && my > t.y[0] + 1e-6 && my < t.y[1] - 1e-6); // prettier-ignore
     for (const [a, c] of pas) {
@@ -271,8 +273,15 @@ function tube(
 export const finesseFil = (e: Helice): { segments: number; pans: number } =>
   e.r < 0.5 ? { segments: 64, pans: 6 } : { segments: 96, pans: 10 };
 
+/** Maille une pièce d'un trait. */
 export function maillerElement(b: Brut, e: Element): void {
-  if (e instanceof Paroi) paroi(b, e);
+  const g = etapes(b, e);
+  while (!g.next().done);
+}
+
+/** Maille une pièce par petites étapes. */
+export function* etapes(b: Brut, e: Element): Generator<void> {
+  if (e instanceof Paroi) yield* paroi(b, e);
   else if (e instanceof Barre) {
     const court = Math.max(e.ra, e.rb);
     tube(b, e.matiere, [e.a, e.b], (k) => e.ra + (e.rb - e.ra) * k, court > 0.6 ? 16 : court > 0.15 ? 10 : 6); // prettier-ignore

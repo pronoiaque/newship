@@ -11,7 +11,7 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { filParti } from '../monde/mondes/bourre/horloge';
-import { type Brut, brutVide, finesseFil, maillerElement } from '../monde/mondes/bourre/maillage';
+import { type Brut, brutVide, etapes, finesseFil } from '../monde/mondes/bourre/maillage';
 import { type Groupe, type Outil, angleGroupe, fixe } from '../monde/mondes/bourre/outil';
 import { type Element, Helice } from '../monde/mondes/bourre/tournage';
 import { v3 } from '../physics/vec3';
@@ -171,8 +171,8 @@ export class VueOutil {
     const lots: Record<Face, Brut> = { dehors: brutVide(), dedans: brutVide(), lueur: brutVide() };
     for (const e of elements) {
       const b = brutVide();
-      maillerElement(b, e);
-      this.trier(b, e.matiere === 'lueur', lots);
+      yield* etapes(b, e);
+      yield* this.trier(b, e.matiere === 'lueur', lots);
       yield;
     }
     for (const f of FACES) {
@@ -197,10 +197,11 @@ export class VueOutil {
   }
 
   /** Range chaque triangle : dehors, dans une salle, ou lumineux. */
-  private trier(b: Brut, lueur: boolean, lots: Record<Face, Brut>): void {
+  private *trier(b: Brut, lueur: boolean, lots: Record<Face, Brut>): Generator<void> {
     const { positions: p, normales: n, couleurs: c, indices } = b;
     const deja: Record<Face, Map<number, number>> = { dehors: new Map(), dedans: new Map(), lueur: new Map() }; // prettier-ignore
     for (let t = 0; t < indices.length; t += 3) {
+      if (t % 6000 === 0) yield;
       const [i, j, k] = [indices[t]! * 3, indices[t + 1]! * 3, indices[t + 2]! * 3];
       // Un peu devant la face : c'est l'air qu'elle borde qui compte.
       const o = (d: number): number => (p[i + d]! + p[j + d]! + p[k + d]!) / 3 + (n[i + d]! + n[j + d]! + n[k + d]!) * 0.1; // prettier-ignore
