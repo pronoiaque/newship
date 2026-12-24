@@ -1,3 +1,4 @@
+import type { Color3 } from '@babylonjs/core/Maths/math.color';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
 import type { AbstractEngine } from '@babylonjs/core/Engines/abstractEngine';
@@ -93,6 +94,7 @@ import { Brume } from '../rendu/brume';
 import { noyer } from '../rendu/soufflet';
 import type { Climat } from '../rendu/diegese/visiere';
 import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
+import { NUAGES_OSIER, NuagesOsier, nuagesActifs, ombreNuageAuSol } from '../rendu/nuages';
 
 type Mode = 'vaisseau' | 'combinaison';
 
@@ -130,6 +132,7 @@ export class Jeu {
   readonly entrees: Entrees;
   readonly camera: FreeCamera;
   readonly vue: VueSysteme;
+  private readonly nuages: NuagesOsier;
   private readonly cockpit: Cockpit;
   /** Mains du pilote, périscope et carte de bord. */
   readonly cabine: Cabine;
@@ -237,6 +240,8 @@ export class Jeu {
     VueCorps.atelier ??= AtelierTuiles.creer(univers);
     this.brume = new Brume(scene);
     this.vue = new VueSysteme(scene, this.monde, mobile);
+    this.nuages = new NuagesOsier(scene);
+    this.nuages.mesh.parent = this.vue.corps.get('osier')!.racine;
     this.supports = placerSupports(this.lieux, (c) => this.monde.formes.get(c));
     this.vueSupports = new VueSupports(scene, this.vue.corps, this.supports, (l) =>
       this.savoir.aVisite(l),
@@ -1252,7 +1257,9 @@ export class Jeu {
     const epaisseur = (atm?.epaisseurR ?? 0) * rayonCourant;
     const couleur = couleurVeilleuse(t / this.horloge.duree);
     this.vue.lumiere.diffuse = couleur;
-    this.lumiereProche.soleil.diffuse = couleur;
+    this.lumiereProche.soleil.diffuse = couleur.scale(
+      1 - this.ennuager(corpsCourant, oeil, t, couleur),
+    );
     const etatCiel: EtatCiel = {
       haut: normalize(sub(oeil, pCorps)),
       soleil: scale(versEtoile, 1 / dEtoile),
@@ -1268,6 +1275,30 @@ export class Jeu {
     if (souffles) noyer(this.scene, souffles.respiration.profondeur(qRot(qConj(m.rails.rotation(corpsCourant, t)), sub(oeil, pCorps)), t), jour); // prettier-ignore
     this.habitants?.eclairer(jour);
     this.interfaceFrame(oeil, q);
+  }
+
+  /** Nuages d'Osier, vus du sol comme de l'espace ; renvoie l'ombre du nuage qui passe sur l'œil. */
+  private ennuager(corps: string, oeil: Vec3, t: number, couleurSoleil: Color3): number {
+    const { rails } = this.monde;
+    const p = rails.position('osier', t);
+    const versLocal = qConj(rails.rotation('osier', t));
+    const o = qRot(versLocal, sub(oeil, p));
+    const soleil = qRot(versLocal, normalize(sub(rails.position('veilleuse', t), p)));
+    // Ils s'effacent avec la distance : 1 jusqu'à 12 rayons, 0 à 30.
+    const loin = length(o) / rails.def('osier').rayon;
+    const densiteAir = Math.min(1, Math.max(0, (30 - loin) / 18));
+    const { niveau } = this.preReglages;
+    const couche = rails.def('osier').rayon + NUAGES_OSIER.altitude_m;
+    this.nuages.mettreAJour({
+      oeil: scale(o, 1 / couche),
+      soleil,
+      couleurSoleil,
+      temps_s: t,
+      densiteAir,
+      niveau,
+    });
+    const dessous = length(o) < couche;
+    return corps === 'osier' && dessous && nuagesActifs(niveau) ? ombreNuageAuSol(o, soleil, t) : 0;
   }
 
   /** Le corps du joueur suit ce que fait la physique (repères de l'œil et du corps). */

@@ -21,7 +21,7 @@ export const MASQUE_PROCHE = 0x10000000;
 const MASQUE_NORMAL = 0x0fffffff;
 
 /** Maillages qui ne projettent pas d'ombre (voiles, lueurs, balises). */
-const SANS_OMBRE = /^(atm-|imp-|balises-|halo|fond-|v-flamme|v-verre|COL_|jet-)/;
+const SANS_OMBRE = /^(atm-|nuages-|imp-|balises-|halo|fond-|v-flamme|v-verre|COL_|jet-)/;
 const RECOIT_SEULEMENT = /^(veg-|v-int-|grotte-|tuile-lisiere-)/;
 
 /**

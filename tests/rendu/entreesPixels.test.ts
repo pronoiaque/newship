@@ -8,12 +8,13 @@ import { describe, expect, it } from 'vitest';
  */
 describe('Entrées des pixels', () => {
   const dossier = 'src/rendu/materiaux/';
-  it.each(readdirSync(dossier).filter((f) => f.endsWith('.ts')))(
-    '%s ajoute deux valeurs au plus au matériau standard',
-    (f) => {
-      const code = readFileSync(dossier + f, 'utf8');
-      const noms = [...code.matchAll(/varying (?:(?:vec[234]|float) )?(v\w+)/g)].map((m) => m[1]);
-      expect(new Set(noms).size, [...new Set(noms)].join(', ')).toBeLessThanOrEqual(2);
-    },
+  // Seuls les greffons s'ajoutent au matériau standard ; un shader autonome a ses 16 entrées à lui.
+  const greffons = readdirSync(dossier).filter((f) =>
+    readFileSync(dossier + f, 'utf8').includes('extends MaterialPluginBase'),
   );
+  it.each(greffons)('%s ajoute deux valeurs au plus au matériau standard', (f) => {
+    const code = readFileSync(dossier + f, 'utf8');
+    const noms = [...code.matchAll(/varying (?:(?:vec[234]|float) )?(v\w+)/g)].map((m) => m[1]);
+    expect(new Set(noms).size, [...new Set(noms)].join(', ')).toBeLessThanOrEqual(2);
+  });
 });
