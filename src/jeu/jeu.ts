@@ -82,6 +82,7 @@ import { PreReglages } from '../config/preReglages';
 import { LumiereProche } from '../rendu/lumiere';
 import { PostTraitement } from '../rendu/post';
 import { VegetationProche } from '../rendu/vegetation';
+import { VueMecanismes } from '../rendu/mecanismes';
 import { DecorAstres } from '../rendu/decor';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
 import { VueCorps } from '../rendu/vueCorps';
@@ -134,6 +135,7 @@ export class Jeu {
   private readonly lumiereProche: LumiereProche;
   private readonly vegetation: VegetationProche;
   readonly decor: DecorAstres;
+  private readonly mecanismes: VueMecanismes;
   private readonly legendes: Legendes;
   private readonly post: PostTraitement;
   private readonly ciel: Ciel;
@@ -246,6 +248,7 @@ export class Jeu {
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);
+    this.mecanismes = new VueMecanismes(scene, this.monde, this.lieux);
     this.decor = new DecorAstres(scene, this.monde, preReglages, this.lieux);
     this.ancre = new TransformNode('ancre-invite', scene);
     this.ciel = new Ciel(scene, this.vue.ambiant);
@@ -385,7 +388,11 @@ export class Jeu {
     j.obstacle = (corps, p) => {
       const v = this.vaisseau;
       const nasse = v.vol === 'POSE' && v.etat.corps === corps ? sdNasse(v.versBord(p)) : Infinity;
-      return Math.min(nasse, this.decor?.sdf(corps, p) ?? Infinity);
+      return Math.min(
+        nasse,
+        this.decor?.sdf(corps, p) ?? Infinity,
+        this.mecanismes?.sdf(corps, p) ?? Infinity,
+      );
     };
   }
 
@@ -1160,7 +1167,9 @@ export class Jeu {
       [this.vue.vaisseau, this.diegese.mains],
     );
     this.post.etalonner(proche);
-    this.decor.mettreAJour(proche ? (this.vue.corps.get(proche) ?? null) : null, t);
+    const vueProche = proche ? (this.vue.corps.get(proche) ?? null) : null;
+    this.decor.mettreAJour(vueProche, t);
+    this.mecanismes.mettreAJour(vueProche, t);
     this.vegetation.mettreAJour(
       proche ? (this.vue.corps.get(proche) ?? null) : null,
       t,

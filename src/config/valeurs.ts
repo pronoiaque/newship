@@ -660,6 +660,21 @@ export const VEGETATION = {
   vent: 0.12,
 } as const;
 
+// [mecanismes] — machines d'instrument et de jeu près des lieux (src/monde/mecanismes.ts).
+export const MECANISMES = {
+  /** Distance au lieu (m) : au moins le rayon de la machine + `recul_m`, au plus `portee_m`. */
+  recul_m: 2.2,
+  portee_m: 8.5,
+  /** Hauteur (m) d'où l'on cherche le sol, au-dessus du lieu. */
+  chute_m: 3,
+  /** Dénivelé toléré sous le socle (m). */
+  denivele_m: 0.35,
+  /** Distance à laquelle la machine est chargée et animée (m). */
+  vue_m: 140,
+  /** Part du rayon qui arrête le joueur. */
+  solide: 0.75,
+} as const;
+
 // [ecole] — apprentissage hors boucle (src/jeu/ecole.ts).
 export const ECOLE = {
   /** Le jour d'école : à `fin_s`, le ciel revient à `debut_s`, bien avant la supernova. */

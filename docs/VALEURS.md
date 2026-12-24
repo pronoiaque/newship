@@ -556,6 +556,17 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | `VEGETATION.budgetMs` | 2.5 |
 | `VEGETATION.vent` | 0.12 |
 
+## [mecanismes]
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `MECANISMES.recul_m` | 2.2 | Recul minimal au lieu, en plus du rayon |
+| `MECANISMES.portee_m` | 8.5 | Distance maximale au lieu |
+| `MECANISMES.chute_m` | 3 | Hauteur d'où l'on cherche le sol |
+| `MECANISMES.denivele_m` | 0.35 | Dénivelé toléré sous le socle |
+| `MECANISMES.vue_m` | 140 | Distance de chargement et d'animation |
+| `MECANISMES.solide` | 0.75 | Part du rayon qui arrête le joueur |
+
 ## [ecole]
 
 | Clé | Valeur | Rôle |
