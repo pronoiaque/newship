@@ -208,7 +208,7 @@ export class Joueur {
 
     let v = e.v;
     // --- Sol qui bouge (dalles de Reflux) : on part avec lui, et l'on marche par rapport à lui ---
-    const mobiles = forme?.reflux?.mobiles;
+    const mobiles = forme?.mobiles;
     const porteur = this.auSol && mobiles ? this.porteur : null;
     const porte = porteur ? vitesseSol(porteur, e.p, t, dt, true) : v3();
     if (porteur) {

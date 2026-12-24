@@ -28,6 +28,7 @@ import { AnneauxEau } from '../village/anneauxEau';
 import { Gouffre } from '../mondes/gouffre';
 import { OuvragesDiapason } from '../mondes/ouvragesDiapason';
 import { Structures } from '../mondes/structures';
+import type { Mobiles } from '../mobiles';
 import { SolReflux, terrasses } from '../mondes/solReflux';
 import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
@@ -96,6 +97,8 @@ export interface Forme {
   gouffre?: Gouffre | undefined;
   /** Ruines qui remontent, et leur sol (Reflux). */
   reflux?: OuvragesReflux | undefined;
+  /** Pièces mobiles qui portent ce qui s'y pose (Reflux, Remous). */
+  mobiles?: Mobiles | undefined;
   /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
   respirant?: OuvragesSoufflet | undefined;
   /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
@@ -217,6 +220,7 @@ export class Ecorce implements Forme {
   gouffre?: Gouffre;
   reflux?: OuvragesReflux;
   solReflux?: SolReflux;
+  mobiles?: Mobiles;
   respirant?: OuvragesSoufflet;
   anneauxEau?: AnneauxEau;
   sec?: Forme;

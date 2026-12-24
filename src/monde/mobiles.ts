@@ -4,7 +4,7 @@
  * tranches de temps évite de toutes les tester à chaque pas.
  */
 import { REFLUX } from '../config/valeurs';
-import { type Quat, qAxeAngle, qConj, qMul, qRot, qSlerp } from '../physics/quat';
+import { type Quat, qAxeAngle, qConj, qMul, qNorm, qRot, qSlerp } from '../physics/quat';
 import { type Vec3, add, dot, length, scale, sub, v3 } from '../physics/vec3';
 import { sdBoite } from './forme/sdf';
 
@@ -265,9 +265,9 @@ export class Mobiles {
     return this.chercher(p, t, Infinity).s;
   }
 
-  /** Pièce que touche `p`, ou null. */
-  touche(p: Vec3, t: number): Piece | null {
-    const { i } = this.chercher(p, t, CONTACT);
+  /** Pièce que touche `p` (ou une boule de rayon `r` autour de lui), ou null. */
+  touche(p: Vec3, t: number, r = 0): Piece | null {
+    const { i } = this.chercher(p, t, r + CONTACT);
     return i < 0 ? null : this.pieces[i]!;
   }
 }
@@ -285,6 +285,18 @@ export function vitesseSol(x: Piece, p: Vec3, t: number, dt: number, debut: bool
   const [a, b] = debut ? [poseEn(x, avant), poseEn(x, t)] : [poseEn(x, t), poseEn(x, avant)];
   const autre = add(b.p, qRot(b.q, qRot(qConj(a.q), sub(p, a.p))));
   return scale(sub(autre, p), (debut ? 1 : -1) / dt);
+}
+
+/**
+ * Emporte un corps posé sur la pièce (la Nasse) : place et orientation à `t`, d'après celles de
+ * `t - dt`. La pièce et lui ne font qu'un bloc ; null si elle ne bouge pas.
+ */
+export function emporter(x: Piece, corps: Pose, t: number, dt: number): Pose | null {
+  const avant = Math.max(0, t - dt);
+  if (dt <= 0 || !bouge(x, avant, t)) return null;
+  const [a, b] = [poseEn(x, avant), poseEn(x, t)];
+  const tour = qMul(b.q, qConj(a.q));
+  return { p: add(b.p, qRot(tour, sub(corps.p, a.p))), q: qNorm(qMul(tour, corps.q)) };
 }
 
 /** Distance d'un point à la boîte d'un nœud. */

@@ -635,6 +635,7 @@ export function batirReflux(
   const soleil = normalize(qRot(qConj(rails.rotation(e.id, fin)), vers));
   const o = new OuvragesReflux(e.rayon, sol, (d) => e.hauteur(d, 0), lieux, entier, archive, soleil); // prettier-ignore
   e.reflux = o;
+  e.mobiles = o.mobiles;
   e.structures = o.fixes;
   e.ancres = o.ancres;
   // Le même sol sans rien qui bouge : on y pose les objets à lire et le décor.
