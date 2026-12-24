@@ -947,6 +947,10 @@ Le Chant, la croûte à deux faces, la cavité. Figures et seuils : `docs/mondes
 | `DIAPASON.graviteCoeur` | 3 |
 | `DIAPASON.racine_m` | 1 |
 | `DIAPASON.souleve_m` | 0.3 |
+| `DIAPASON.ouvrages.fourches` | 12 |
+| `DIAPASON.ouvrages.salle_m` | 31 |
+| `DIAPASON.gouffre.large_m` | 48 |
+| `DIAPASON.gouffre.profond_m` | 28 |
 
 ## Registre des patchs
 

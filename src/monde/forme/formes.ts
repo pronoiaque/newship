@@ -4,7 +4,7 @@ import { type Vec3, dot, length, normalize, scale, sub, v3 } from '../../physics
 import type { Rails } from '../rails';
 import type { Evenements } from '../evenements';
 import { Bruit, hachage } from './bruit';
-import { FACETTES, LISIERE, VILLAGE } from '../../config/valeurs';
+import { DIAPASON, FACETTES, LISIERE, VILLAGE } from '../../config/valeurs';
 import { Chant } from '../chant';
 import { ancresCavite, racinesDeLumiere } from '../mondes/diapason';
 import { Croute } from '../mondes/croute';
@@ -17,7 +17,9 @@ import { SolLisiere } from '../mondes/lisiere';
 import type { Aplat } from '../monuments';
 import { passagesANu, planEscarbille, planLisiere } from '../mondes/creux';
 import { ouvragesLisiere } from '../mondes/ouvragesLisiere';
-import type { Structures } from '../mondes/structures';
+import { Gouffre } from '../mondes/gouffre';
+import { OuvragesDiapason } from '../mondes/ouvragesDiapason';
+import { Structures } from '../mondes/structures';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
@@ -73,6 +75,9 @@ export interface Forme {
   givre?: SolLisiere | undefined;
   /** Ouvrages tisserands posés sur l'écorce : dessin et contact. */
   structures?: Structures | undefined;
+  /** Ouvrages qui répondent au Chant (Diapason). */
+  chantants?: OuvragesDiapason | undefined;
+  gouffre?: Gouffre | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
   jets?: Jets | undefined;
   /** Lieux portés par un ouvrage, hors du sol. */
@@ -181,8 +186,10 @@ export class Ecorce implements Forme {
   /** Manteau de givre (Lisière), ajouté au relief sec. */
   givre?: SolLisiere;
   structures?: Structures;
+  chantants?: OuvragesDiapason;
   jets?: Jets;
-  ancres?: ReadonlyMap<string, Vec3>;
+  ancres?: Map<string, Vec3>;
+  gouffre?: Gouffre;
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
   creusements?: Creusements;
@@ -356,6 +363,7 @@ export class Ecorce implements Forme {
     const h = this.hauteurSansCreusements(d, t);
     let s = r - (this.rayon + h);
     s *= this.facettes ? this.pente(d, t, h, s) : this.facteur * this.raccord(d);
+    if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
     if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
     if (this.croute) s = this.fondre(this.croute.creuser(s, r, d), d, t);
     return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
@@ -918,10 +926,29 @@ export class Formes {
             ),
             (dir) => e.hauteurSansCreusements(dir, 0),
           );
+          const [di6, di7] = [normalize(lieux.get('di6')!), lieux.get('di7')!];
+          const pont = DIAPASON.figures[DIAPASON.ouvrages.pontFigure];
+          const g = new Gouffre(R, di6, di7, e.hauteurAvantModelage(di6, 0), pont);
+          e.gouffre = g;
+          e.modeleur = (dir, h) => g.modeler(dir, h);
+          c.renflement = (dir) => g.renflement(dir);
           c.racines = racinesDeLumiere(c);
-          e.structures = c.racines;
           e.ancres = ancresCavite(c);
-          e.ajouter((p) => c.racines!.sdf(p), e.rayonEnglobant);
+          const o = new OuvragesDiapason(
+            R,
+            (dir) => e.hauteurSansCreusements(dir, 0),
+            c.chant,
+            lieux,
+            g,
+          );
+          e.ancres.set('di6', o.quai);
+          e.structures = new Structures([...c.racines.ouvrages, ...o.fixes.ouvrages], R);
+          e.chantants = o;
+          e.ajouter(
+            (p, t) => Math.min(c.racines!.sdf(p), o.sdf(p, t)),
+            Math.max(e.rayonEnglobant, R + o.fixes.altitudeMax + 1),
+          );
+          e.exclureVegetation = (p) => o.occupe(p);
           e.evider(c);
         }
         if (d.id === 'bobine') {

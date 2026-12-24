@@ -4,8 +4,8 @@
 > di6, di7). Avec sa lune **Harmonique**, 7 lieux.
 
 **Dans le code (sprint 1)** : facettes, figures du Chant, croûte à deux faces, traversée, cavité, Cœur,
-six Racines, note propre à chaque figure. **Reste (sprints 2 et 3)** : Orgues, Pont, fourches, Brèche,
-Prisonnier, géodes, objets de la cavité, Harmonique.
+six Racines, note propre à chaque figure. **Sprint 2** : Orgues, Salle des diapasons, gouffre et Pont de
+prismes. **Reste (sprint 3)** : Brèche, Prisonnier, géodes, objets de la cavité, Harmonique.
 
 ### Choix faits en codant
 
@@ -19,6 +19,15 @@ Prisonnier, géodes, objets de la cavité, Harmonique.
 - Soulèvement de ±0,3 m au lieu de ±0,6 m : les objets posés flotteraient.
 - Facettes : 74 % du sol est parfaitement plat à 1,2 m près ; plus de 80 % se marche.
 - Huit secondes avant le Chant, la **note de la figure suivante** monte doucement.
+
+- **Gouffre du Pont : 28 m** au lieu de 60. La croûte n'a que 14 m : sous le gouffre, elle gonfle d'autant
+  vers la cavité, où l'on voit une montagne suspendue.
+- **Le fond du gouffre s'ouvre pendant que le Pont porte** (même figure). Tomber mène à la cavité. Seuls
+  les quais de quartz ne s'ouvrent pas ; ils vont jusqu'au sol dur, à 49 m du milieu.
+- Le Pont prend la direction où les rives dures sont les plus proches, et non celle de la Salle. Il
+  clignote pendant ses trois dernières secondes.
+- **Une couleur par figure** : bleu, violet, or, vert, rouge. La fourche qui chante s'allume en plein ;
+  celle du Chant suivant luit entre-temps. Les aiguilles du Pont portent le violet de la leur.
 
 ## En deux secondes
 
@@ -90,7 +99,7 @@ soleil de quartz.
 
 - **Facettes** : le relief devient un maximum de plans inclinés, de vrais plats de 3 à 25 m et des
   arêtes vives, au lieu d'un bruit adouci. Amplitude portée à 40 m.
-- **Gouffre du Pont** : 48 m de large, 60 m de profondeur.
+- **Gouffre du Pont** : 48 m de large, 170 m de long, 28 m de profondeur (`src/monde/mondes/gouffre.ts`).
 - **Brèche du pôle** (di12) : fissure permanente de 3 m de large. C'est l'entrée de secours, sans Chant.
 - **Géodes** : cavités de 5 à 12 m tapissées d'aiguilles.
 - **Matières** : cristal à facettes irisées (couleur selon l'angle de vue), quartz laiteux, poussière
@@ -124,6 +133,7 @@ moitié ensuite (déjà codé dans `Champ`) : la poussière flotte 78 s et retom
   `src/monde/chant.ts`, partagées avec le shader `src/rendu/materiaux/diapason.ts`.
 - `src/monde/mondes/croute.ts` : les deux faces, la pesanteur, l'ouverture des ventres.
 - `src/monde/mondes/diapason.ts` : Racines et lieux de la cavité. `src/rendu/cavite.ts` : le Cœur.
+- `src/monde/mondes/ouvragesDiapason.ts` : Orgues, fourches, Pont. `src/rendu/lueursChant.ts` : lueurs.
 - **Sol traversable** : `Joueur.traverser` et `Croute.ouvrir`. `Forme.dure` est le même corps sans Chant.
 - **Face interne** : `FaceInterne`, une écorce retournée, sans élimination par l'horizon.
 - La gravité actuelle atteint 36 m/s² à 100 m du centre : `Croute.gravite` la remplace.

@@ -4,7 +4,7 @@
  */
 import { type Vec3, add, cross, dot, length, normalize, scale, sub } from '../../physics/vec3';
 
-export type Matiere = 'fil' | 'mat' | 'pierre' | 'lueur';
+export type Matiere = 'fil' | 'mat' | 'pierre' | 'lueur' | 'quartz' | 'prisme';
 
 export interface Segment {
   a: Vec3;

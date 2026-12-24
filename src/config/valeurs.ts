@@ -487,6 +487,36 @@ export const DIAPASON = {
   racinePortee_m: 9,
   /** Soulèvement des ventres pendant le Chant (m) : au-delà, les objets posés flotteraient. */
   souleve_m: 0.3,
+  /** Ouvrages de la surface. */
+  ouvrages: {
+    /** Orgues : rangs (rayon m, tubes), ouverture (rad), hauteurs (m). */
+    orguesRangs: [
+      [17, 14],
+      [23, 20],
+      [29, 26],
+    ],
+    orguesArc_rad: 3.9,
+    orguesHaut_m: [8, 45],
+    /** Salle des diapasons : fourches, rayon du cercle (m), hauteurs (m). */
+    fourches: 12,
+    salle_m: 31,
+    fourchesHaut_m: [30, 60],
+    /** Pont : rang de sa figure, clignotement avant de disparaître (s). */
+    pontFigure: 1,
+    pontAlerte_s: 3,
+  },
+  /** Gouffre du Pont : largeur, demi-longueur, profondeur, largeur des parois et des raccords (m). */
+  gouffre: {
+    large_m: 48,
+    long_m: 85,
+    profond_m: 28,
+    paroi_m: 14,
+    fondu_m: 24,
+    renflement_m: 28,
+    /** Les rives dépassent le ventre d'autant (m). */
+    marge_m: 4,
+    facteur: 0.3,
+  },
 } as const;
 
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)
