@@ -2,7 +2,13 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Jalon courant : pilotage assisté, le Quêteur (2026-12-24)
+## Jalon courant : joystick réglable et pilotage assisté (2026-12-24)
+
+- **T.16000M entièrement réglable** (`docs/JOYSTICK.md`) : menu Échap, onglet « Joystick ». 16 boutons
+  sur deux couches, quatre axes et le chapeau, pour quatre modes : à pied, astronaute, vaisseau sous
+  gravité, vaisseau dans le vide. Le jeu change de mode tout seul ; **B16 ou K** l'impose à la suite.
+- À pied, le manche fait enfin marcher et la torsion tourne la tête (avant, on ne pouvait pas regarder).
+- Essayé avec un joystick simulé seulement : à confirmer avec le vrai.
 
 - Couche `src/pilotage/` au-dessus de la propulsion, qui n'a pas changé d'une ligne. Audit, calculs,
   scénarios et calibration : `docs/PILOTAGE.md`.

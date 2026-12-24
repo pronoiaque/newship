@@ -763,6 +763,10 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `ENTREES.cranSlider` | 0.05 |
 | `ENTREES.appuiLong_ms` | 400 |
 | `ENTREES.doubleAppui_ms` | 300 |
+| `ENTREES.regardJoystick_rads` | 2.2 |
+| `ENTREES.modes.videDebut_ms2` | 0.8 |
+| `ENTREES.modes.videFin_ms2` | 1.2 |
+| `ENTREES.modes.saut_s` | 1 |
 
 
 ## [habitants]

@@ -1,4 +1,12 @@
 import type { Action, Entrees, Peripherique, Reglages } from '../entrees/entrees';
+import {
+  MODES_MANCHE,
+  type Profil,
+  type RoleAxe,
+  axesPour,
+  boutonsPour,
+  profilsDefaut,
+} from '../entrees/joystick';
 
 /**
  * Noms des commandes, tels qu'on les lit sur les étiquettes du monde (EVO-06, tout diégétique).
@@ -36,25 +44,7 @@ export const BOUTONS_STANDARD: readonly [number, Action, string][] = [
   [14, 'bracelet', 'Croix ←'],
   [15, 'lampe', 'Croix →'],
 ];
-export const BOUTONS_T16000M: readonly [number, Action, string][] = [
-  [0, 'boost', 'B1'],
-  [1, 'interagir', 'B2'],
-  [2, 'carte', 'B3'],
-  [4, 'cornet', 'B5'],
-  [5, 'assistance', 'B6'],
-  [6, 'enregistreur', 'B7'],
-  [7, 'peigne', 'B8'],
-  [8, 'menu', 'B9'],
-  [9, 'bracelet', 'B10'],
-  [9, 'vue', 'B10'],
-  [10, 'verrou', 'B11'],
-  [11, 'rejoindre', 'B12'],
-  [12, 'caler', 'B13'],
-  [13, 'ciblePrec', 'B14'],
-  [14, 'cibleSuiv', 'B15'],
-];
-
-const AXES: Record<'manette' | 'joystick' | 'tactile', Partial<Record<Geste, string[]>>> = {
+const AXES: Record<'manette' | 'tactile', Partial<Record<Geste, string[]>>> = {
   manette: {
     deplacer: ['Stick G'],
     regarder: ['Stick D'],
@@ -70,18 +60,6 @@ const AXES: Record<'manette' | 'joystick' | 'tactile', Partial<Record<Geste, str
     caler: ['LB', 'RB', 'B'],
     ciblePrec: ['LB', 'RB', '←'],
     cibleSuiv: ['LB', 'RB', '→'],
-  },
-  joystick: {
-    deplacer: ['Gaz', 'Chapeau'],
-    piloter: ['Manche'],
-    poussee: ['Gaz'],
-    verticale: ['Chapeau ↕'],
-    monter: ['Chapeau ↑'],
-    descendre: ['Chapeau ↓'],
-    roulis: ['Manche ↔'],
-    pages: ['Chapeau ↔'],
-    frein: ['B4', 'B2'],
-    journal: ['B4', 'B3'],
   },
   tactile: {
     deplacer: ['Pouce G'],
@@ -140,7 +118,19 @@ export function nomTouche(code: string, disposition: Disposition, azerty: boolea
 
 /** Ce qu'il faut savoir des entrées pour écrire une étiquette. */
 export type SourceTouches = Pick<Entrees, 'peripherique'> & {
-  reglages: Pick<Reglages, 'liaisons'>;
+  reglages: Pick<Reglages, 'liaisons'> & Partial<Pick<Reglages, 'joystick'>>;
+} & Partial<Pick<Entrees, 'modeManche' | 'revision'>>;
+
+/** Rôles d'axe qui font un geste : le joystick peut les porter n'importe où. */
+const ROLES_GESTE: Partial<Record<Geste, readonly RoleAxe[]>> = {
+  deplacer: ['avant', 'lateral'],
+  regarder: ['regardX', 'regardY'],
+  piloter: ['tangage', 'lacet'],
+  poussee: ['avant'],
+  verticale: ['vertical'],
+  roulis: ['roulis'],
+  pages: ['lateral'],
+  lignes: ['avant'],
 };
 
 export class Legendes {
@@ -166,7 +156,9 @@ export class Legendes {
 
   /** Change dès qu'une étiquette doit être refaite. */
   get signature(): string {
-    return `${this.entrees.peripherique}|${this.disposition ? 1 : 0}|${JSON.stringify(this.entrees.reglages.liaisons)}`;
+    const e = this.entrees;
+    const manche = e.peripherique === 'joystick' ? `${e.modeManche}${e.revision}` : '';
+    return `${e.peripherique}${manche}|${this.disposition ? 1 : 0}|${JSON.stringify(this.entrees.reglages.liaisons)}`;
   }
 
   get peripherique(): Peripherique {
@@ -181,12 +173,38 @@ export class Legendes {
     return noms.find((n) => /^\p{Lu}$/u.test(n)) ?? noms[0] ?? '—';
   }
 
+  /** Au joystick : le mode en vigueur d'abord, puis les autres (l'étiquette d'à côté reste juste). */
+  private manche(g: Geste): string[] | null {
+    const profils = this.entrees.reglages.joystick?.profils ?? profilsDefaut();
+    const mode = this.entrees.modeManche ?? 'pesanteur';
+    const secours: readonly RoleAxe[] = g === 'monter' || g === 'descendre' ? ['vertical'] : [];
+    const lire = (p: Profil): string[] | null => {
+      const roles = ROLES_GESTE[g];
+      if (roles) {
+        const a = axesPour(p, roles);
+        return a.length ? a : null;
+      }
+      const b = boutonsPour(p, g as Action);
+      if (b) return b;
+      const a = axesPour(p, secours);
+      return a.length ? a : null;
+    };
+    for (const m of [mode, ...MODES_MANCHE.filter((x) => x !== mode)]) {
+      const n = lire(profils[m]);
+      if (n) return n;
+    }
+    return null;
+  }
+
   /** Touches à presser pour un geste, avec le périphérique en main. */
   touches(g: Geste, p: Peripherique = this.entrees.peripherique): string[] {
-    if (p !== 'clavier') {
+    if (p === 'joystick') {
+      const n = this.manche(g);
+      if (n) return n;
+    } else if (p !== 'clavier') {
       const axe = AXES[p][g];
       if (axe) return axe;
-      const table = p === 'manette' ? BOUTONS_STANDARD : p === 'joystick' ? BOUTONS_T16000M : [];
+      const table = p === 'manette' ? BOUTONS_STANDARD : [];
       const b = table.find(([, a]) => a === g);
       if (b) return [b[2]];
     }

@@ -1,3 +1,4 @@
+import { MenuJoystick } from './menuJoystick';
 import { GAME_SPEED_PRESETS } from '../config/valeurs';
 import { type Action, type Entrees, LIAISONS_DEFAUT } from '../entrees/entrees';
 import type { Interface } from './interface';
@@ -42,17 +43,20 @@ const NOMS: Record<Action, string> = {
   lampe: 'Lampe',
   vue: 'Vue de poursuite',
   bracelet: 'Lever le bracelet',
+  modeManche: 'Joystick : mode suivant',
 };
 
 /**
  * Menu Échap : reprise, vitesse du jeu, accessibilité (taille du texte, flashs, compteur de
- * boucle, voix), remappage des touches, calibration du joystick (axes bruts et filtrés en direct),
- * nouvelle partie.
+ * boucle, voix), remappage des touches, réglage complet du joystick (`menuJoystick.ts`), axes de la
+ * manette en direct, nouvelle partie.
  */
 export class Menu {
   private readonly el: HTMLElement;
   visible = false;
   private calib: HTMLElement | null = null;
+  private page: 'general' | 'joystick' = 'general';
+  private readonly manche: MenuJoystick;
 
   constructor(
     parent: HTMLElement,
@@ -62,6 +66,7 @@ export class Menu {
     private readonly preReglages: PreReglages,
     private readonly actions: { nouvellePartie: () => void; appliquer: () => void },
   ) {
+    this.manche = new MenuJoystick(entrees, NOMS);
     this.el = document.createElement('div');
     this.el.className = 'ns-menu';
     this.el.hidden = true;
@@ -74,7 +79,7 @@ export class Menu {
     if (this.visible) {
       document.exitPointerLock?.();
       this.rendre();
-    }
+    } else this.manche.fermer();
     return this.visible;
   }
 
@@ -89,6 +94,25 @@ export class Menu {
       .join('');
     this.el.innerHTML = `
       <h2>NewShip</h2>
+      <div class="ns-onglets" role="tablist">
+        <button role="tab" data-page="general" aria-selected="${this.page === 'general'}">Général</button>
+        <button role="tab" data-page="joystick" aria-selected="${this.page === 'joystick'}">Joystick T.16000M</button>
+      </div>
+      <div class="ns-page"></div>`;
+    this.el.querySelectorAll<HTMLButtonElement>('[data-page]').forEach((b) =>
+      b.addEventListener('click', () => {
+        this.page = b.dataset.page as typeof this.page;
+        this.rendre();
+      }),
+    );
+    const page = this.el.querySelector<HTMLElement>('.ns-page')!;
+    this.calib = null;
+    this.manche.fermer();
+    if (this.page === 'joystick') {
+      this.manche.ouvrir(page);
+      return;
+    }
+    page.innerHTML = `
       <div class="ns-colonnes">
         <section>
           <h3>Partie</h3>
@@ -110,13 +134,7 @@ export class Menu {
           <label>Volume <input type="range" min="0" max="1" step="0.05" value="${o.volume}" data-opt="volume"/></label>
           <label><input type="checkbox" data-opt="inverser" ${r.inverserY ? 'checked' : ''}/> Inverser l'axe vertical</label>
           <label>Sensibilité <input type="range" min="0.3" max="3" step="0.1" value="${r.sensibilite}" data-opt="sensibilite"/></label>
-          <h3>Joystick</h3>
-          <label>Slider des gaz
-            <select data-opt="slider"><option value="centre" ${r.sliderMode === 'centre' ? 'selected' : ''}>centré (cran ±5 %)</option><option value="absolu" ${r.sliderMode === 'absolu' ? 'selected' : ''}>absolu</option></select>
-          </label>
-          <label>Chapeau
-            <select data-opt="chapeau">${(['auto', 'axe', 'boutons', 'deux-axes'] as const).map((f) => `<option ${r.chapeauFormat === f ? 'selected' : ''}>${f}</option>`).join('')}</select>
-          </label>
+          <h3>Manette</h3>
           <div class="ns-calib"></div>
           <button data-act="nouvelle" class="danger">Nouvelle partie (efface le journal)</button>
         </section>
@@ -160,8 +178,6 @@ export class Menu {
     on('volume', (e) => (o.volume = Number(e.value)));
     on('inverser', (e) => (r.inverserY = e.checked));
     on('sensibilite', (e) => (r.sensibilite = Number(e.value)));
-    on('slider', (e) => (r.sliderMode = e.value as 'absolu' | 'centre'));
-    on('chapeau', (e) => (r.chapeauFormat = e.value as typeof r.chapeauFormat));
     this.el
       .querySelector('[data-act="reprendre"]')
       ?.addEventListener('click', () => this.basculer());
@@ -178,8 +194,19 @@ export class Menu {
     });
   }
 
+  /** « Trouver un bouton » attend un appui : il ne doit pas fermer le menu. */
+  get occupe(): boolean {
+    return this.visible && this.manche.occupe;
+  }
+
   /** Page de calibration : axes bruts, filtrés, chapeau (rafraîchie tant que le menu est ouvert). */
   mettreAJour(): void {
+    if (this.visible && this.page === 'joystick') {
+      // La touche séquentielle passe d'un onglet à l'autre.
+      if (this.entrees.vient('modeManche') && !this.manche.occupe) this.manche.suivant();
+      this.manche.mettreAJour();
+      return;
+    }
     if (!this.visible || !this.calib) return;
     const p = this.entrees.derniereManette;
     const ax = this.entrees.axes;

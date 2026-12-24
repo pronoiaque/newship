@@ -186,6 +186,65 @@
   padding: 2px 8px 2px 0;
 }
 
+.ns-onglets {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 4px 0 8px;
+  border-bottom: 1px solid #6b5a40;
+}
+
+.ns-menu .ns-onglets button {
+  margin: 0 4px 0 0;
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+}
+
+.ns-menu .ns-onglets button[aria-selected='true'] {
+  color: #1b130c;
+  background: #ffb76b;
+}
+
+.ns-menu th {
+  text-align: left;
+  font-weight: normal;
+  color: var(--ns-laiton);
+  padding-right: 8px;
+}
+
+.ns-menu select {
+  max-width: 100%;
+  min-height: 30px;
+  color: var(--ns-encre);
+  background: #2a1f14;
+  border: 1px solid #6b5a40;
+  border-radius: 5px;
+}
+
+.ns-boutons-j select {
+  width: min(15em, 30vw);
+}
+
+.ns-page td b {
+  white-space: nowrap;
+}
+
+.ns-axes-j {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ns-axes-j .ns-barre {
+  width: 56px;
+}
+
+.ns-boutons-j tr.presse td {
+  background: #7a4a16;
+}
+
+.ns-axes-j input[type='range'] {
+  width: 64px;
+}
+
 .ns-calib {
   font:
     12px ui-monospace,

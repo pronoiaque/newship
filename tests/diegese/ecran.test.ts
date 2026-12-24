@@ -14,6 +14,7 @@ const PERMIS = [
   'src/main.ts', // message d'échec du moteur
   'src/ui/interface.ts',
   'src/ui/menu.ts',
+  'src/ui/menuJoystick.ts',
   'src/ui/debugOverlay.ts',
   'src/entrees/tactile.ts',
   'src/outils/banc.ts',

@@ -716,6 +716,10 @@ export const ENTREES = {
   cranSlider: 0.05,
   appuiLong_ms: 400,
   doubleAppui_ms: 300,
+  /** Vitesse du regard au joystick, à fond de course (rad/s). */
+  regardJoystick_rads: 2.2,
+  /** Bascule des profils du joystick : pesanteur (m/s²) sous laquelle c'est le vide, et retour ; durée d'un saut (s). */
+  modes: { videDebut_ms2: 0.8, videFin_ms2: 1.2, saut_s: 1 },
 } as const;
 
 // [village] — Claie, la structure (EVO-06 S2) : combe, prefabs, collisions, marchabilité, eau.

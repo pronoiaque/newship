@@ -9,7 +9,7 @@ import {
   casePancarte,
   dessinerAtlas,
 } from '../../src/ui/etiquettes';
-import { BOUTONS_STANDARD, BOUTONS_T16000M, Legendes, nomTouche } from '../../src/ui/touches';
+import { BOUTONS_STANDARD, Legendes, nomTouche } from '../../src/ui/touches';
 import { fauxCtx } from './fauxDessin';
 
 const atlas = (l: Legendes, echelle = 1): ReturnType<typeof fauxCtx>['textes'] => {
@@ -24,7 +24,6 @@ const dans = (l: Legendes, nom: NomEtiquette, echelle = 1): string[] => {
     .filter((t) => t.x >= c.x && t.x <= c.x + c.l && t.y >= c.y && t.y <= c.y + c.h)
     .map((t) => t.t);
 };
-const REPOS_T16000M = [0, 0, 0, 0, 0, 0, 0, 0, 0, 3.28];
 const pad = (
   id: string,
   n = 17,
@@ -76,14 +75,9 @@ describe('étiquettes du monde', () => {
 
   it.each([
     ['manette standard', 'Xbox 360 Controller (STANDARD GAMEPAD)', BOUTONS_STANDARD],
-    ['T.16000M', 'T.16000M (Vendor: 044f Product: b10a)', BOUTONS_T16000M],
   ] as const)('la table des boutons dit ce que lit le jeu : %s', (_, id, table) => {
     for (const [bouton, action] of table) {
-      // Le vrai T.16000M : dix axes, le chapeau sur le dernier (au repos, hors de [-1, 1]).
-      const p = {
-        ...pad(id),
-        ...(id.startsWith('T.') ? { mapping: '', axes: REPOS_T16000M } : {}),
-      };
+      const p = pad(id);
       const e = new Entrees(null, () => [p]);
       e.lire();
       p.buttons[bouton] = { pressed: true, value: 1 };
