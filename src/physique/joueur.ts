@@ -101,7 +101,17 @@ export class Joueur {
   /** Lisière : hors de la bande du crépuscule, le froid ou la chaleur use l'air plus vite. */
   private usureAir(forme: Forme | undefined, t: number): number {
     const g = forme?.givre;
+    // Sous terre, la roche garde sa tiédeur.
+    if (forme?.creusements && forme.creusements.percee(this.oeil()) < 0) return 1;
     return g && g.moment(normalize(this.etat.p), t).phase !== 'bande' ? LISIERE.usureAir : 1;
+  }
+
+  /** Sur le verre brûlant de Lisière, les semelles collent. */
+  private semelles(forme: Forme | undefined, t: number): number {
+    const g = forme?.givre;
+    if (!g || (forme.creusements?.percee(this.oeil()) ?? 1) < 0) return 1;
+    const m = g.moment(normalize(this.etat.p), t);
+    return m.phase === 'jour' && m.depuis > LISIERE.fonte_s ? LISIERE.semelles : 1;
   }
 
   pas(dt: number, t: number, c: CommandesJoueur): void {
@@ -141,7 +151,8 @@ export class Joueur {
     // --- Vitesse voulue ---
     const R = forme?.rayon ?? 100;
     const froude = JOUEUR.froude * Math.sqrt(Math.max(lg, 0.1) * R);
-    const vMax = Math.min(c.courir ? JOUEUR.course : JOUEUR.marche, froude);
+    const colle = this.semelles(m.formes.get(e.corps), t);
+    const vMax = Math.min(c.courir ? JOUEUR.course : JOUEUR.marche, froude) * colle;
     const dirVoulue = add(scale(this.cap, c.deplacement.y), scale(this.droite(), c.deplacement.x));
     const nv = Math.min(1, length(dirVoulue));
     const voulue = nv > 0 ? scale(normalize(dirVoulue), nv * vMax) : v3();

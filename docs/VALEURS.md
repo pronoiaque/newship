@@ -211,6 +211,7 @@ EVO-07. Le manteau de givre suit l'heure solaire du lieu ; formule partagée ent
 | `LISIERE.gel_s` | 600 | retour du givre après le dernier |
 | `LISIERE.braise_s` | 180 | le verre rougeoie après le coucher |
 | `LISIERE.givre` | 0,8 à 8 m | 24 m dans la cuvette de la Cité |
+| `LISIERE.semelles` | 0,8 | marche ralentie sur le verre brûlant du jour |
 | `LISIERE.nu_m` | 13 | sol à nu autour des lieux tisserands |
 | `LISIERE.cite.profondeur_m` | 26 | |
 

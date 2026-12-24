@@ -66,24 +66,24 @@ PNJ = [
 LIEUX = {
 "envol": """
 os1 | osier | La Hune | La Navette d'ivoire dort sous une cloche de verre. | F-PEIGNE=Le Peigne traduit les glyphes-nœuds en parcourant un fil. | - | R-GRAINE=Au télescope de la Hune : un point noir frôle parfois la Veilleuse.
-os2 | osier | La Rampe d'envol | La Nasse attend, rapiécée, au bout de la rampe. | F-CODES=Jonc a confié les codes de vol : la Nasse est à vous. | -
+os2 | osier | La Rampe d'envol | La Nasse attend, rapiécée, au bout de la rampe. | F-NOEUD-ENVOL=Jonc m'a appris le nœud d'envol : deux boucles, un tour mort, et l'amarre lâche. La Nasse est à moi. | -
 os3 | osier | Le Puits aux échos | Au fond du vieux puits, un fil chante tout bas. | F-NAVETTE-IVOIRE=Un fil du puits dit : « Qui touchera la navette se souviendra. » | F-PEIGNE
 os4 | osier | Claie, la place aux lanternes | Le cœur du village, où l'on raconte les voyages. | Les Vanniers sont arrivés à Claie il y a trois siècles en suivant une « corde du ciel » tombée. | -
 os5 | osier | La Combe des saules géants | Les plus vieux saules poussent autour d'un fil tombé. | Les saules géants poussent le long d'un fil tisserand enfoui qui nourrit la forêt. | K-os4
-os6 | osier | L'Atelier de Jonc | Établi, cuivre, résine. | Le réacteur de la Nasse est fait d'une pièce tisserande récupérée sur Pelote. | F-CODES
+os6 | osier | L'Atelier de Jonc | Établi, cuivre, résine. | Le réacteur de la Nasse est fait d'une pièce tisserande récupérée sur Pelote. | F-NOEUD-ENVOL
 os7 | osier | La Colline aux brises | Le pollen doré monte en colonnes. | F-BRISES=Les brises porteuses montent toutes les 40 s le long des colonnes de pollen : elles aident à décoller. | -
 os8 | osier | La Cabane de Rotin | Des cartes punaisées, une absente marquée en rouge. | Rotin a cartographié les fils visibles d'Osier : l'un d'eux pointe vers la Bourre. | -
 os9 | osier | Le Musée bas | Des fragments de fil sous verre, mal étiquetés. | Les fragments du musée ne sont pas des cordes : ce sont des textes. | F-PEIGNE | R-FRESQUES=Une étiquette du musée parle de « fresques qui ne se voient qu'au jour », sur une lune lointaine.
 os10 | osier | La Falaise d'argile | Des nœuds pétrifiés dans l'argile. | Des fils fossiles prouvent que les Tisserands sont venus sur Osier bien avant les Vanniers. | F-PEIGNE
 os11 | osier | Le Gué de la rivière lente | On dit que l'eau y coule en rond. | La rivière tourne autour d'un nœud enfoui qui déforme l'espace. | K-os10
 os12 | osier | Le Hamac | Votre hamac, sous le grand saule. Tout recommence ici. | Au réveil, la Navette d'ivoire est toujours tiède. | F-BOUCLE
-pe1 | pelote | L'Avant-poste de Pelote | Trois cabanes d'osier ancrées au roc. | Sisal, le veilleur de Pelote, note depuis des années des passages qu'il ne comprend pas. | F-CODES
+pe1 | pelote | L'Avant-poste de Pelote | Trois cabanes d'osier ancrées au roc. | Sisal, le veilleur de Pelote, note depuis des années des passages qu'il ne comprend pas. | F-NOEUD-ENVOL
 pe2 | pelote | La Mine de cuivre | Les Vanniers y extraient des débris tisserands. | Le « cuivre » de Pelote est un alliage tisserand qui conduit la mémoire des fils. | K-pe1
 pe3 | pelote | Le Cadran solaire | Une journée dure deux minutes ici. | F-PELOTE-JOUR=Pelote tourne sur elle-même en 120 s : il faut marcher avec la lumière. | -
 pe4 | pelote | La Lunette de Sisal | Un registre rempli de croix. | Le registre de Sisal montre un objet noir qui revient… toujours à la même heure. | K-pe1
 pe5 | pelote | La Crevasse aux lanternes | Des lanternes descendent dans le noir. | Au fond, un fil relie Pelote à Osier : la lune est cousue à sa planète. | F-PELOTE-JOUR
 pe6 | pelote | Le Puits de la pièce | La cavité d'où vient le réacteur de la Nasse. | Le réacteur vient d'un moteur de navette tisserande : la Nasse peut « entendre » les fils. | K-pe2,K-os6
-fa1 | fanal | Le Fanal | La première lanterne des Vanniers dans le vide. | F-EVA=En apesanteur, la combinaison se dirige au jetpack ; le Fanal sert d'école. | F-CODES
+fa1 | fanal | Le Fanal | La première lanterne des Vanniers dans le vide. | F-EVA=En apesanteur, la combinaison se dirige au jetpack ; le Fanal sert d'école. | F-NOEUD-ENVOL
 fa2 | fanal | La Nacelle du Fanal | Les noms des premiers pilotes, gravés dans le bois. | Le nom de Vime est gravé avec une date d'il y a dix ans, et une seconde date effacée. | F-EVA
 fa3 | fanal | L'Antenne du Fanal | Elle capte un bruit régulier venu d'au-delà d'Ourlet. | Le Fanal capte un signal des Confins, répété toutes les 22 minutes. | F-EVA
 bo1 | bobine | L'Écheveau | Des fils se croisent en tous sens ; le sol change de côté. | F-GRAV-FIL=Sur Bobine, la pesanteur suit les fils. | -
@@ -93,7 +93,7 @@ bo4 | bobine | Le Fil de rappel | Un fil tendu vers Osier, qui vibre. | F-FIL-NO
 bo5 | bobine | La Chambre d'écheveau | Une salle au cœur de la lune, sans haut ni bas. | Fil d'Ourdisse : « Nous avons cousu chaque monde pour qu'il tienne jusqu'à la fin. » | K-bo3
 """,
 "vime": """
-li1 | lisiere | Camp de Vime | Le campement de l'exploratrice disparue, figé dans le givre. | F-LISIERE-FENETRE=Notes de Vime : la Cité givrée émerge entre 08:00 et 13:00. | F-CODES | F-VIME-CALCUL=Vime avait calculé l'heure exacte de la mort de la Veilleuse.
+li1 | lisiere | Camp de Vime | Le campement de l'exploratrice disparue, figé dans le givre. | F-LISIERE-FENETRE=Notes de Vime : la Cité givrée émerge entre 08:00 et 13:00. | F-NOEUD-ENVOL | F-VIME-CALCUL=Vime avait calculé l'heure exacte de la mort de la Veilleuse.
 li2 | lisiere | La Cité givrée | Des tours de fil sortent de la glace quand le crépuscule passe. | Les rues de la Cité mènent toutes à une salle où « l'ombre arrive avant l'objet ». | F-LISIERE-FENETRE
 li3 | lisiere | La Chambre des plis | Une salle où l'ombre arrive avant l'objet. | F-REFLUX-SENS=Dans les plis du temps, l'effet précède la cause : certains nœuds se lisent à rebours. | K-li2 | F-GRAINE-NATURE=Les Tisserands ont noué une Graine qui « rejoue » un système pour l'apprendre.
 li4 | lisiere | La Face brûlée | Du verre noir à perte de vue. | Sur la face brûlée, des fils fondus forment un mot : « trop tôt ». | -
@@ -106,7 +106,7 @@ li10 | lisiere | La Crevasse chaude | Une fissure qui souffle de l'air chaud. | 
 li11 | lisiere | La Cité basse | Les étages enfouis de la Cité givrée. | Fil de Trame : « Et si le témoin ne voulait pas ? » | F-LISIERE-RACCOURCI
 li12 | lisiere | Le Mausolée de verre | Des silhouettes de fil, debout dans le verre. | Des Tisserands ont choisi de rester sur Lisière plutôt que d'entrer dans la Graine. | K-li11 | F-TRAME-REFUS=Au début, Trame a refusé la Graine.
 li13 | lisiere | La Dernière borne de Vime | Une balise vannière, pile vide. | F-VIME-DESTIN=Dernier message de Vime : elle partait pour Cendre, « voir l'étoile de près ». | F-VIME-CARNET
-es1 | escarbille | La Bouche-catapulte | La lune tousse ; quelque chose brille très haut au-dessus. | F-ESCARBILLE-RYTHME=Escarbille entre en éruption toutes les 3 minutes. | F-CODES
+es1 | escarbille | La Bouche-catapulte | La lune tousse ; quelque chose brille très haut au-dessus. | F-ESCARBILLE-RYTHME=Escarbille entre en éruption toutes les 3 minutes. | F-NOEUD-ENVOL
 es2 | escarbille | L'Aiguille | Une flèche tisserande en orbite basse, hors de portée… sauf d'un bond. | F-MAILLE-OMBRE=Depuis l'Aiguille : le sas de Maille ne s'ouvre que dans l'ombre d'Ourlet. | F-ESCARBILLE-RYTHME
 es3 | escarbille | Les Cheminées alignées | Six bouches en ligne droite. | Les bouches visent Maille : les Tisserands se servaient des éruptions comme d'un canon. | -
 es4 | escarbille | La Coulée froide | Une lave noire figée en vagues. | La lave est figée en plein mouvement : le temps s'y est arrêté le jour où la Graine fut nouée. | -
@@ -121,13 +121,13 @@ ce6 | cendre | La Tranchée d'ombre | Un sillon où l'on survit quelques minutes
 ce7 | cendre | La Dernière stèle | Une stèle tournée vers l'étoile. | Fil de Lisse : « La Graine boit l'étoile. Nous l'avons voulu. » | K-ce6
 """,
 "chant": """
-di1 | diapason | Les Orgues de quartz | Le vent fait chanter des colonnes creuses. | F-DIAPASON-CHANT=Toutes les 90 s, la croûte de Diapason devient traversable pendant 12 s. | F-CODES
+di1 | diapason | Les Orgues de quartz | Le vent fait chanter des colonnes creuses. | F-DIAPASON-CHANT=Toutes les 90 s, la croûte de Diapason devient traversable pendant 12 s. | F-NOEUD-ENVOL
 di2 | diapason | La Faille du Chant | Toutes les 90 secondes, la croûte devient eau. | Sous la croûte s'ouvre une cavité immense, pleine de lumière. | F-DIAPASON-CHANT
 di3 | diapason | Le Cœur résonant | Au centre, une note tenue depuis des éons. | A-CRISTAL=Premier accord : la note tenue du Cœur résonant. | K-di2,F-ACCORDAGE
 di4 | diapason | Le Champ d'arcs-en-ciel | La lumière se brise en mille couleurs. | Chaque couleur correspond à une note : Diapason écrit en lumière. | -
 di5 | diapason | Les Géodes chantantes | Des bulles de cristal où l'on entend des voix. | Les géodes ont enregistré des Tisserands en train de chanter le Chant. | F-PEIGNE
 di6 | diapason | Le Pont de prismes | Un pont de lumière solide, par moments. | Le pont de prismes ne tient que pendant le Chant. | F-DIAPASON-CHANT
-di7 | diapason | La Salle des diapasons | Des fourches de cristal hautes comme des tours. | F-ACCORDAGE=Le signalscope s'accorde sur une note tenue si l'on règle sa fréquence en suivant l'écho. | K-di6
+di7 | diapason | La Salle des diapasons | Des fourches de cristal hautes comme des tours. | F-ACCORDAGE=Le cornet d'écoute s'accorde sur une note tenue si l'on règle sa fréquence en suivant l'écho. | K-di6
 di8 | diapason | Le Prisonnier du cristal | Une silhouette figée dans la croûte. | Un Tisserand est piégé dans le cristal depuis qu'il a raté la fenêtre. | F-DIAPASON-CHANT
 di9 | diapason | La Cavité intérieure | Un ciel intérieur, avec son propre soleil de quartz. | Le soleil de quartz est une copie miniature de la Veilleuse. | K-di2
 di10 | diapason | Les Racines de lumière | Des filaments plongent vers le centre. | Les filaments portent le Chant jusqu'à la Navette. | K-di9
@@ -149,7 +149,7 @@ na4 | navette | Le Hublot en huit | Une fenêtre d'où l'on voit les deux mondes
 na5 | navette | Le Carnet de bord tisserand | Un fil noué de chiffres. | F-NAVETTE-SAUT=Au croisement du huit, on peut sauter de la Navette vers la Bourre. | K-na4
 """,
 "souffle": """
-so1 | soufflet | La Corniche-abri | Un surplomb où les Tisserands attendaient la fin de la tempête. | F-SOUFFLET-CYCLE=Soufflet respire : 2 min d'expiration, 2 min d'inspiration. | F-CODES
+so1 | soufflet | La Corniche-abri | Un surplomb où les Tisserands attendaient la fin de la tempête. | F-SOUFFLET-CYCLE=Soufflet respire : 2 min d'expiration, 2 min d'inspiration. | F-NOEUD-ENVOL
 so2 | soufflet | Les Grands Soufflets | Des poumons de fil grands comme des montagnes. | F-NAVETTE-HORAIRE=La Navette frôle Diapason à 05:00 et Soufflet à 16:00. | F-SOUFFLET-CYCLE
 so3 | soufflet | Le Canyon des souffles | On n'en voit le fond qu'à l'expiration. | A-SOUFFLE=Deuxième accord : le rythme de la respiration de Soufflet. | F-SOUFFLET-CYCLE,F-RYTHME
 so4 | soufflet | La Mer de brume | Un océan de brouillard ocre. | La brume monte et descend comme une marée, au rythme des soufflets. | -
@@ -177,7 +177,7 @@ bu8 | bulle | La Chambre de la berceuse | Un fil qui chante une berceuse. | La b
 bu9 | bulle | Le Nid de Lisse | Un bureau rempli de fils noués. | Dernier nœud du journal de Lisse : « Le témoin sera un enfant. » | K-bu8
 """,
 "rebours": """
-re1 | reflux | Le Champ de débris montants | Les pierres y tombent vers le haut. | F-REFLUX-PONT=Le Pont à rebours est entier entre 15:00 et 19:00. | F-CODES
+re1 | reflux | Le Champ de débris montants | Les pierres y tombent vers le haut. | F-REFLUX-PONT=Le Pont à rebours est entier entre 15:00 et 19:00. | F-NOEUD-ENVOL
 re2 | reflux | Le Pont à rebours | Il se construit tout seul ; il sera entier plus tard. | Le pont mène à l'Archive inversée. | F-REFLUX-PONT
 re3 | reflux | L'Archive inversée | Les nœuds y sont noués à l'envers. | A-REBOURS=Troisième accord : la mélodie de l'Archive, à jouer inversée. | K-re2,F-REFLUX-SENS,F-REFLUX-HORLOGE | V-TEMOIN=La Graine a besoin d'un témoin : son journal est sa nourriture.
 re4 | reflux | La Cité qui se relève | Les murs remontent de minute en minute. | La cité n'est entière qu'à 22:00, au moment exact où tout disparaît. | -
@@ -205,7 +205,7 @@ rm8 | remous | Le Sceau | Une plaque scellée de nœuds. | V-GRAINE-ESSAI=La Gra
 rm9 | remous | La Vigie de Remous | On y voit Reflux à l'envers. | Depuis la vigie, le pilier de Reflux pointe vers la Graine. | F-REFLUX-PILIER
 """,
 "anneau": """
-ou1 | ourlet | Les Dunes d'étoffe | Du sable blanc tissé de fibres. | F-OURLET-CHUTES=Les pans de l'anneau tombent à 06:30, 12:00 et 17:30. | F-CODES
+ou1 | ourlet | Les Dunes d'étoffe | Du sable blanc tissé de fibres. | F-OURLET-CHUTES=Les pans de l'anneau tombent à 06:30, 12:00 et 17:30. | F-NOEUD-ENVOL
 ou2 | ourlet | Le Puits de 12:00 | Le ciel s'ouvre à midi. | Le puits de 12:00 mène aux galeries des métiers. | F-OURLET-CHUTES
 ou3 | ourlet | La Galerie des métiers | Sous les dunes, les métiers où l'anneau fut tissé. | F-COCON=Le cocon de la Graine se détend à la chaleur de la Veilleuse. | K-ou2
 ou4 | ourlet | Le Puits de 06:30 | Le premier pan tombe tôt. | Le puits de 06:30 mène à une salle de plans. | F-OURLET-CHUTES

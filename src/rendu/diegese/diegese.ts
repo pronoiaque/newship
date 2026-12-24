@@ -31,6 +31,8 @@ export interface EtatDiegese {
   pose: boolean;
   /** Vue de poursuite : rien n'est tenu en main. */
   dehors: boolean;
+  /** Froid et chaleur ressentis, de 0 à 1 : givre ou roussi au bord de la visière. */
+  climat: { froid: number; chaud: number };
   bracelet: Omit<InfosBracelet, 'message' | 'boucle'>;
   boucle: number;
   vol: InfosVol;
@@ -222,7 +224,7 @@ export class Diegese implements Relais {
     this.alerte = alerte;
     this.sons.alerteAir(alerte as 0 | 1 | 2, now);
     const manque = alerte ? 1 - e.bracelet.o2_s / DIEGESE.o2Bas_s : 0;
-    this.visiere.mettreAJour(dt, alerte ? 0.3 + 0.7 * manque : 0);
+    this.visiere.mettreAJour(dt, alerte ? 0.3 + 0.7 * manque : 0, e.climat);
 
     // --- Paroles ---
     const i = e.invite;

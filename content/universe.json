@@ -924,9 +924,9 @@
    "source": "lieu:os1"
   },
   {
-   "id": "F-CODES",
+   "id": "F-NOEUD-ENVOL",
    "type": "fait",
-   "texte": "Jonc a confié les codes de vol : la Nasse est à vous.",
+   "texte": "Jonc m'a appris le nœud d'envol : deux boucles, un tour mort, et l'amarre lâche. La Nasse est à moi.",
    "source": "lieu:os2"
   },
   {
@@ -1292,7 +1292,7 @@
   {
    "id": "F-ACCORDAGE",
    "type": "fait",
-   "texte": "Le signalscope s'accorde sur une note tenue si l'on règle sa fréquence en suivant l'écho.",
+   "texte": "Le cornet d'écoute s'accorde sur une note tenue si l'on règle sa fréquence en suivant l'écho.",
    "source": "lieu:di7"
   },
   {
@@ -2612,7 +2612,7 @@
    "interieur": false,
    "requis": [],
    "revele": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "critique": true
   },
@@ -2683,7 +2683,7 @@
    },
    "interieur": false,
    "requis": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "revele": [
     "K-os6"
@@ -2810,7 +2810,7 @@
    },
    "interieur": false,
    "requis": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "revele": [
     "K-pe1"
@@ -2920,7 +2920,7 @@
    },
    "interieur": false,
    "requis": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "revele": [
     "F-EVA"
@@ -3067,7 +3067,7 @@
    },
    "interieur": false,
    "requis": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "revele": [
     "F-LISIERE-FENETRE",
@@ -3309,7 +3309,7 @@
    },
    "interieur": false,
    "requis": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "revele": [
     "F-ESCARBILLE-RYTHME"
@@ -3541,7 +3541,7 @@
    },
    "interieur": false,
    "requis": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "revele": [
     "F-DIAPASON-CHANT"
@@ -4005,7 +4005,7 @@
    },
    "interieur": false,
    "requis": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "revele": [
     "F-SOUFFLET-CYCLE"
@@ -4465,7 +4465,7 @@
    },
    "interieur": false,
    "requis": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "revele": [
     "F-REFLUX-PONT"
@@ -4951,7 +4951,7 @@
    },
    "interieur": false,
    "requis": [
-    "F-CODES"
+    "F-NOEUD-ENVOL"
    ],
    "revele": [
     "F-OURLET-CHUTES"

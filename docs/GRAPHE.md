@@ -57,7 +57,7 @@ flowchart LR
   os1 -.-> F_PEIGNE
   os1 -.-> R_GRAINE
   os2["★ La Rampe d'envol"]:::crit
-  os2 -.-> F_CODES
+  os2 -.-> F_NOEUD_ENVOL
   os3["Le Puits aux échos"]:::lieu
   F_PEIGNE --> os3
   os3 -.-> F_NAVETTE_IVOIRE
@@ -66,7 +66,7 @@ flowchart LR
   os5["La Combe des saules géants"]:::lieu
   K_os4 --> os5
   os6["L'Atelier de Jonc"]:::lieu
-  F_CODES --> os6
+  F_NOEUD_ENVOL --> os6
   os6 -.-> K_os6
   os7["La Colline aux brises"]:::lieu
   os7 -.-> F_BRISES
@@ -82,7 +82,7 @@ flowchart LR
   os12["Le Hamac"]:::lieu
   F_BOUCLE --> os12
   pe1["L'Avant-poste de Pelote"]:::lieu
-  F_CODES --> pe1
+  F_NOEUD_ENVOL --> pe1
   pe1 -.-> K_pe1
   pe2["La Mine de cuivre"]:::lieu
   K_pe1 --> pe2
@@ -97,7 +97,7 @@ flowchart LR
   K_pe2 --> pe6
   K_os6 --> pe6
   fa1["Le Fanal"]:::lieu
-  F_CODES --> fa1
+  F_NOEUD_ENVOL --> fa1
   fa1 -.-> F_EVA
   fa2["La Nacelle du Fanal"]:::lieu
   F_EVA --> fa2
@@ -117,7 +117,7 @@ flowchart LR
   K_bo3 --> bo5
   F_BOUCLE["⇢ F-BOUCLE"]:::ext
   F_BRISES["F-BRISES"]:::fait
-  F_CODES["F-CODES"]:::fait
+  F_NOEUD_ENVOL["F-NOEUD-ENVOL"]:::fait
   F_EVA["F-EVA"]:::fait
   F_FIL_NOTE["F-FIL-NOTE"]:::fait
   F_GRAV_FIL["F-GRAV-FIL"]:::fait
@@ -144,7 +144,7 @@ flowchart LR
   classDef ext fill:#2a2f45,stroke:#9fe3e8,color:#e8f4ff,stroke-dasharray:4 3
   classDef cle fill:#f1ead8,stroke:#d8a7ff,color:#1a1208,stroke-width:3px
   li1["★ Camp de Vime"]:::crit
-  F_CODES --> li1
+  F_NOEUD_ENVOL --> li1
   li1 -.-> F_LISIERE_FENETRE
   li1 -.-> F_VIME_CALCUL
   li2["★ La Cité givrée"]:::crit
@@ -184,7 +184,7 @@ flowchart LR
   F_VIME_CARNET --> li13
   li13 -.-> F_VIME_DESTIN
   es1["★ La Bouche-catapulte"]:::crit
-  F_CODES --> es1
+  F_NOEUD_ENVOL --> es1
   es1 -.-> F_ESCARBILLE_RYTHME
   es2["★ L'Aiguille"]:::crit
   F_ESCARBILLE_RYTHME --> es2
@@ -215,7 +215,7 @@ flowchart LR
   ce7["La Dernière stèle"]:::lieu
   K_ce6 --> ce7
   F_CENDRE_AVALEE["F-CENDRE-AVALEE"]:::fait
-  F_CODES["⇢ F-CODES"]:::ext
+  F_NOEUD_ENVOL["⇢ F-NOEUD-ENVOL"]:::ext
   F_ESCARBILLE_RYTHME["F-ESCARBILLE-RYTHME"]:::fait
   F_ETOILE_AGE["F-ETOILE-AGE"]:::fait
   F_GRAINE_NATURE["F-GRAINE-NATURE"]:::fait
@@ -249,7 +249,7 @@ flowchart LR
   classDef ext fill:#2a2f45,stroke:#9fe3e8,color:#e8f4ff,stroke-dasharray:4 3
   classDef cle fill:#f1ead8,stroke:#d8a7ff,color:#1a1208,stroke-width:3px
   di1["★ Les Orgues de quartz"]:::crit
-  F_CODES --> di1
+  F_NOEUD_ENVOL --> di1
   di1 -.-> F_DIAPASON_CHANT
   di2["★ La Faille du Chant"]:::crit
   F_DIAPASON_CHANT --> di2
@@ -318,7 +318,7 @@ flowchart LR
   na5 -.-> F_NAVETTE_SAUT
   A_CRISTAL["A-CRISTAL"]:::cle
   F_ACCORDAGE["F-ACCORDAGE"]:::fait
-  F_CODES["⇢ F-CODES"]:::ext
+  F_NOEUD_ENVOL["⇢ F-NOEUD-ENVOL"]:::ext
   F_DIAPASON_CHANT["F-DIAPASON-CHANT"]:::fait
   F_DIAPASON_POLE["F-DIAPASON-POLE"]:::fait
   F_HARMONIQUE_POULS["F-HARMONIQUE-POULS"]:::fait
@@ -348,7 +348,7 @@ flowchart LR
   classDef ext fill:#2a2f45,stroke:#9fe3e8,color:#e8f4ff,stroke-dasharray:4 3
   classDef cle fill:#f1ead8,stroke:#d8a7ff,color:#1a1208,stroke-width:3px
   so1["★ La Corniche-abri"]:::crit
-  F_CODES --> so1
+  F_NOEUD_ENVOL --> so1
   so1 -.-> F_SOUFFLET_CYCLE
   so2["Les Grands Soufflets"]:::lieu
   F_SOUFFLET_CYCLE --> so2
@@ -413,7 +413,7 @@ flowchart LR
   A_SOUFFLE["A-SOUFFLE"]:::cle
   F_BOURRE_CARTE["F-BOURRE-CARTE"]:::fait
   F_BULLE_MONTEE["F-BULLE-MONTEE"]:::fait
-  F_CODES["⇢ F-CODES"]:::ext
+  F_NOEUD_ENVOL["⇢ F-NOEUD-ENVOL"]:::ext
   F_NAVETTE_HORAIRE["F-NAVETTE-HORAIRE"]:::fait
   F_RYTHME["F-RYTHME"]:::fait
   F_SAULES_TISSES["F-SAULES-TISSES"]:::fait
@@ -438,7 +438,7 @@ flowchart LR
   classDef ext fill:#2a2f45,stroke:#9fe3e8,color:#e8f4ff,stroke-dasharray:4 3
   classDef cle fill:#f1ead8,stroke:#d8a7ff,color:#1a1208,stroke-width:3px
   re1["★ Le Champ de débris montants"]:::crit
-  F_CODES --> re1
+  F_NOEUD_ENVOL --> re1
   re1 -.-> F_REFLUX_PONT
   re2["★ Le Pont à rebours"]:::crit
   F_REFLUX_PONT --> re2
@@ -507,7 +507,7 @@ flowchart LR
   rm9["La Vigie de Remous"]:::lieu
   F_REFLUX_PILIER --> rm9
   A_REBOURS["A-REBOURS"]:::cle
-  F_CODES["⇢ F-CODES"]:::ext
+  F_NOEUD_ENVOL["⇢ F-NOEUD-ENVOL"]:::ext
   F_REFLUX_HORLOGE["F-REFLUX-HORLOGE"]:::fait
   F_REFLUX_PILIER["F-REFLUX-PILIER"]:::fait
   F_REFLUX_PONT["F-REFLUX-PONT"]:::fait
@@ -539,7 +539,7 @@ flowchart LR
   classDef ext fill:#2a2f45,stroke:#9fe3e8,color:#e8f4ff,stroke-dasharray:4 3
   classDef cle fill:#f1ead8,stroke:#d8a7ff,color:#1a1208,stroke-width:3px
   ou1["★ Les Dunes d'étoffe"]:::crit
-  F_CODES --> ou1
+  F_NOEUD_ENVOL --> ou1
   ou1 -.-> F_OURLET_CHUTES
   ou2["★ Le Puits de 12:00"]:::crit
   F_OURLET_CHUTES --> ou2
@@ -604,7 +604,7 @@ flowchart LR
   K_ga3 --> ga6
   F_BOUCLES_ANCIENNES["F-BOUCLES-ANCIENNES"]:::fait
   F_COCON["F-COCON"]:::fait
-  F_CODES["⇢ F-CODES"]:::ext
+  F_NOEUD_ENVOL["⇢ F-NOEUD-ENVOL"]:::ext
   F_GANSE_TREUIL["F-GANSE-TREUIL"]:::fait
   F_GRAINE_PERIASTRE["F-GRAINE-PERIASTRE"]:::fait
   F_MAILLE_OMBRE["⇢ F-MAILLE-OMBRE"]:::ext

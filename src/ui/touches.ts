@@ -22,7 +22,7 @@ export type Geste =
 /** Boutons des manettes : (numéro, action, nom lisible). */
 export const BOUTONS_STANDARD: readonly [number, Action, string][] = [
   [0, 'sauter', 'A'],
-  [1, 'signalscope', 'B'],
+  [1, 'cornet', 'B'],
   [2, 'interagir', 'X'],
   [3, 'carte', 'Y'],
   [8, 'journal', 'Vue'],
@@ -39,7 +39,7 @@ export const BOUTONS_T16000M: readonly [number, Action, string][] = [
   [0, 'boost', 'B1'],
   [1, 'interagir', 'B2'],
   [2, 'carte', 'B3'],
-  [4, 'signalscope', 'B5'],
+  [4, 'cornet', 'B5'],
   [5, 'assistance', 'B6'],
   [6, 'enregistreur', 'B7'],
   [7, 'peigne', 'B8'],

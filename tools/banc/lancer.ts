@@ -6,7 +6,7 @@
  *
  * Options :
  *   --url <url>        jeu à mesurer (défaut http://localhost:4173/)
- *   --scene <nom>      claie | temoin | orbite (défaut claie)
+ *   --scene <nom>      claie | foule | temoin | orbite | lisiere (défaut claie)
  *   --preset <niveau>  bas | moyen | haut | ultra (défaut haut)
  *   --visible          fenêtre visible : **recommandé sur pcob** (vrai GPU, pas de rendu logiciel)
  *   --webgl2           forcer WebGL2 au lieu de WebGPU

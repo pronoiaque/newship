@@ -18,7 +18,7 @@ export type Action =
   | 'interagir'
   | 'carte'
   | 'journal'
-  | 'signalscope'
+  | 'cornet'
   | 'enregistreur'
   | 'peigne'
   | 'assistance'
@@ -51,7 +51,7 @@ export const LIAISONS_DEFAUT: Record<Action, string[]> = {
   // « M » n'est pas à la même place sur AZERTY (Semicolon) et sur QWERTY (KeyM).
   carte: ['KeyM', 'Semicolon'],
   journal: ['KeyJ', 'Tab'],
-  signalscope: ['KeyG'],
+  cornet: ['KeyG'],
   enregistreur: ['KeyL'],
   peigne: ['KeyR'],
   assistance: ['KeyV'],
@@ -86,6 +86,12 @@ export function reglagesDefaut(): Reglages {
 export function fusionnerReglages(sauves: Partial<Reglages>): Reglages {
   const d = reglagesDefaut();
   const liaisons = { ...d.liaisons, ...sauves.liaisons };
+  // Le cornet d'écoute portait un autre nom dans les réglages d'avant.
+  const ancien = liaisons as Record<string, string[]>;
+  if (ancien.signalscope) {
+    liaisons.cornet = ancien.signalscope;
+    delete ancien.signalscope;
+  }
   // C appartenait à « descendre » avant la vue de poursuite.
   if (sauves.liaisons && !sauves.liaisons.vue)
     liaisons.descendre = liaisons.descendre.filter((c) => c !== 'KeyC');
@@ -296,7 +302,7 @@ export class Entrees {
       if (appui(1)) this.actionsManette.add(maj ? 'frein' : 'interagir');
       if (vient(1)) this.appuisFrame.add(maj ? 'frein' : 'interagir');
       if (vient(2)) this.appuisFrame.add(maj ? 'journal' : 'carte');
-      if (vient(4)) this.appuisFrame.add('signalscope');
+      if (vient(4)) this.appuisFrame.add('cornet');
       if (vient(5)) this.appuisFrame.add('assistance');
       if (vient(6)) this.appuisFrame.add('enregistreur');
       if (vient(7)) this.appuisFrame.add('peigne');
@@ -322,7 +328,7 @@ export class Entrees {
       if (vient(3)) this.appuisFrame.add('carte');
       if (vient(8)) this.appuisFrame.add('journal');
       if (vient(9)) this.appuisFrame.add('menu');
-      if (vient(1)) this.appuisFrame.add('signalscope');
+      if (vient(1)) this.appuisFrame.add('cornet');
       if (vient(12)) this.appuisFrame.add('enregistreur');
       if (vient(13)) this.appuisFrame.add('peigne');
       if (vient(11)) this.appuisFrame.add('vue');

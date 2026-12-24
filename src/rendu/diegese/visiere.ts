@@ -8,8 +8,12 @@ import { GROUPE_MAINS } from './support';
 
 /**
  * Buée de la visière quand l'air manque : un voile qui gagne depuis les bords, au rythme du
- * souffle. Pas un texte ni une jauge : ce que voit quelqu'un qui étouffe.
+ * souffle. Pas un texte ni une jauge : ce que voit quelqu'un qui étouffe. Le froid y pose du givre
+ * et la chaleur un roussi, toujours par les bords et sans jamais cacher le centre.
  */
+const BUEE = Color3.FromHexString('#c9d6d8');
+const GIVRE = Color3.FromHexString('#e6f2ff');
+const ROUSSI = Color3.FromHexString('#8a4a22');
 export class Visiere {
   private readonly voile: Mesh;
   private readonly mat: StandardMaterial;
@@ -43,7 +47,7 @@ export class Visiere {
     this.voile.hasVertexAlpha = true;
     this.mat = new StandardMaterial('mat-buee', scene);
     this.mat.disableLighting = true;
-    this.mat.emissiveColor = Color3.FromHexString('#c9d6d8');
+    this.mat.emissiveColor = BUEE.clone();
     this.mat.backFaceCulling = false;
     this.mat.disableDepthWrite = true;
     this.voile.material = this.mat;
@@ -54,12 +58,18 @@ export class Visiere {
   }
 
   /** `manque` ∈ [0, 1] : 0 à l'aise, 1 à bout de souffle. */
-  mettreAJour(dt: number, manque: number): void {
-    this.force += (manque - this.force) * Math.min(1, dt * 2);
+  mettreAJour(dt: number, manque: number, climat = { froid: 0, chaud: 0 }): void {
+    const bord = Math.max(0.42 * climat.froid, 0.36 * climat.chaud);
+    const voulu = Math.max(manque, bord);
+    this.force += (voulu - this.force) * Math.min(1, dt * 2);
+    this.mat.emissiveColor.copyFrom(
+      manque >= bord ? BUEE : climat.froid >= climat.chaud ? GIVRE : ROUSSI,
+    );
     const actif = this.force > 0.01;
     this.voile.setEnabled(actif);
     if (!actif) return;
-    const souffle = Math.sin(performance.now() * (0.002 + 0.003 * this.force));
+    // Le givre ne respire pas ; la buée, si.
+    const souffle = manque >= bord ? Math.sin(performance.now() * (0.002 + 0.003 * this.force)) : 0;
     this.voile.visibility = Math.min(0.92, this.force * (0.75 + 0.2 * souffle));
     const s = 1.15 - 0.3 * this.force - 0.03 * souffle;
     this.voile.scaling.set(s, s, 1);

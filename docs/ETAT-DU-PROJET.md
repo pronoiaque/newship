@@ -17,8 +17,18 @@ Olivier a validé les cinq questions du plan (§9) et donné son feu vert aux au
   amarrée à 76 m. Bond et atterrissage testés avec le vrai scaphandre sur cinq éruptions.
 - Hors de la bande du crépuscule, l'air s'use deux fois plus vite.
 - Écart au plan : pas d'attribut « heure de passage » par sommet (B1), l'heure solaire se calcule.
-- **Reste d'EVO-07** : Crevasse chaude et tunnel vers la Cité basse, rigoles, sons de la bande, givre
-  sur la visière, matière propre d'Escarbille, banc `?banc=lisiere`.
+- **Sous la roche** (`src/monde/mondes/creux.ts`) : Crevasse chaude (li10), tunnel de 700 m jusqu'à la
+  Cité basse (li11), Caverne au carnet (li8), falaise de la Face brûlée (li4), Grotte de basalte
+  d'Escarbille (es6). Aller et retour testés au vrai scaphandre. Un long tunnel est coupé en
+  tronçons de 84 m, un maillage chacun, sans cloison entre eux.
+- **Sons** (`src/audio/mondes.ts`) : la nuit craque, l'aube goutte, le jour bourdonne ; les harpes
+  montent en chauffant ; les bouches sifflent avant de gronder. Givre ou roussi au bord de la visière.
+- **Corrigé sur tous les mondes** : le « jour » des grottes n'arrivait pas au shader (Babylon ne
+  transmet l'alpha des sommets qu'aux maillages transparents). Les grottes d'Osier sont donc enfin
+  sombres : il faut la lampe. Les mondes sans herbe n'ont plus de teinte de mousse (`SOL_MINERAL`).
+- Le _signalscope_ est devenu le **cornet d'écoute** et les codes de vol le **nœud d'envol**
+  (`F-NOEUD-ENVOL`) ; anciennes sauvegardes et anciens réglages repris.
+- Banc : `?banc=lisiere`.
 - WebGPU : shaders validés à la compilation seulement. Sur actob, Chrome perd le périphérique au
   démarrage, avec ou sans ce travail ; à voir sur pcob.
 

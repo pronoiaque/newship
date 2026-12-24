@@ -39,7 +39,7 @@ const GESTES: readonly [string, Geste][] = [
   ['Bracelet', 'bracelet'],
   ['Carte', 'carte'],
   ['Carnet', 'journal'],
-  ['Cornet d’écoute', 'signalscope'],
+  ['Cornet d’écoute', 'cornet'],
   ['Lampe', 'lampe'],
   ['Noter un repère', 'enregistreur'],
   ['Peigne', 'peigne'],

@@ -241,7 +241,7 @@ donnent déjà le vocabulaire ; on le reprend en l'unifiant.
   utilisé : clavier, T.16000M, tactile).
 
 ### 6.3 Outils
-- **Signalscope** : vignette, fréquences par arc, force du signal (barre + son), verrouillage.
+- **Cornet d'écoute** : vignette, fréquences par arc, force du signal (barre + son), verrouillage.
 - **Peigne** : lecture des fils tisserands (traduction + babil, `VOIX.md`).
 
 ### 6.4 Journal de bord
@@ -305,4 +305,4 @@ outillage) ; seule sa partie « orbites » est refondue (rails).
 | 3 | Cockpit diégétique, surimpression, carte de bord, enregistreur L | M2 |
 | 4 | Scaphandre : marche quaternion, jetpack, apesanteur, casque, boussole, mini-globe | M3 |
 | 5 | Atmosphères complètes, mécaniques locales datées (Reflux, Remous, Soufflet, Frimas…) | M3–M4 |
-| 6 | Journal-graphe, réveil, signalscope, Peigne | M4–M5 |
+| 6 | Journal-graphe, réveil, cornet, Peigne | M4–M5 |

@@ -121,7 +121,7 @@ describe('étiquettes du monde', () => {
       'bracelet',
       'journal',
       'carte',
-      'signalscope',
+      'cornet',
       'lampe',
       'enregistreur',
       'peigne',
