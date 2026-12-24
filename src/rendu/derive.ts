@@ -1,3 +1,4 @@
+import type { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
@@ -54,14 +55,15 @@ function mur(scene: Scene, parent: TransformNode): Mesh {
   const px = new Uint8Array(n * n * 4);
   for (let i = 0; i < n * n; i++) {
     const [x, y] = [i % n, Math.floor(i / n)];
-    const g = 0.9 + 0.1 * hacher(x, y, 3) - 0.07 * hacher(x >> 3, y >> 2, 4);
+    const g = 0.955 + 0.045 * hacher(x, y, 3) - 0.035 * hacher(x >> 3, y >> 2, 4);
     px.set([255 * g, 250 * g, 232 * g, 255], i * 4);
   }
   const tex = RawTexture.CreateRGBATexture(px, n, n, scene, true, false, Texture.TRILINEAR_SAMPLINGMODE); // prettier-ignore
   tex.wrapU = tex.wrapV = Texture.WRAP_ADDRESSMODE;
   const mat = new StandardMaterial('mat-mur-derive', scene);
   mat.disableLighting = true;
-  mat.emissiveColor = Color3.Black();
+  // La texture s'ajoute : le blanc du mur dépasse un, il éblouit.
+  mat.emissiveColor = new Color3(0.1, 0.09, 0.07);
   mat.emissiveTexture = tex;
   mat.backFaceCulling = false;
   mat.fogEnabled = false;
@@ -69,6 +71,17 @@ function mur(scene: Scene, parent: TransformNode): Mesh {
   m.parent = parent;
   m.isPickable = false;
   return m;
+}
+
+/**
+ * Le mur est grand comme le ciel : il éclaire aussi ce qu'il ne voit que de biais. Remplace l'ambiance
+ * du vide tant que l'on est sur la Dérive ; `versMur` : direction du mur (repère de la scène).
+ */
+export function eclaircir(ambiant: HemisphericLight, versMur: Vec3): void {
+  ambiant.direction.set(versMur.x, versMur.y, versMur.z);
+  ambiant.diffuse.set(1, 0.92, 0.8);
+  ambiant.groundColor.set(0.1, 0.13, 0.24);
+  ambiant.intensity = 0.55;
 }
 
 /** Maisons éclatées, éclats, métier, herbes et mur de lumière de la Dérive (EVO-13). */
@@ -113,7 +126,7 @@ export class VueDerive {
       .forEach((l, i) => {
         for (let k = 0; k < 3; k++)
           this.lampes[i * 4 + k] = l.x * w[k]! + l.y * w[4 + k]! + l.z * w[8 + k]! + w[12 + k]!;
-        this.lampes[i * 4 + 3] = 1.2;
+        this.lampes[i * 4 + 3] = 2;
       });
   }
 }

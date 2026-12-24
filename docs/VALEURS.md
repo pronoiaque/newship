@@ -1105,7 +1105,7 @@ La coque qui roule et l'explosion arrêtée : `docs/mondes/carene.md`. Mètres, 
 | `DERIVE.marches` | 9 | éclats à grimper |
 | `DERIVE.marche_m` | 1.5 | un saut en franchit 2,5 |
 | `DERIVE.metier_m` | 12 | hauteur du Premier métier |
-| `DERIVE.herbes` | 1100 | touffes |
+| `DERIVE.herbes` | 1900 | touffes |
 
 ## Registre des patchs
 

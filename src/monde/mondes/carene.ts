@@ -311,6 +311,8 @@ export class Epave {
     const k0 = norme(p.x / X, p.y / Y, p.z / Z);
     const d = k0 > 0.02 ? versCoque(p) : -Y;
     if (d > 14) return d - 8;
+    // Derrière la poupe, plus rien : on y approche sans que l'altimètre voie la coque trop près.
+    if (p.z < C.poupe_m - 2) return Math.max(C.poupe_m - p.z, d - 8);
     if (d < -16) return Math.max(1.5, (1 - k0) * Y - 7);
     const a = (Math.atan2(p.y / Y, p.x / X) + TAU) % TAU;
     const echelle = Math.sqrt(Math.max(0.02, 1 - (p.z / Z) ** 2));
@@ -339,7 +341,7 @@ export class Epave {
       }
       s = Math.min(s, m);
     }
-    const long = Math.max(C.poupe_m - 6 - p.z, p.z - 396);
+    const long = Math.max(C.poupe_m - p.z, p.z - 396);
     const lisses = TAU / 10;
     const al = Math.abs(((a + lisses / 2) % lisses) - lisses / 2) * rho;
     s = Math.min(s, Math.max(al - 0.8, Math.abs(d + 2.6) - 1, long));

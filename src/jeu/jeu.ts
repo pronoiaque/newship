@@ -94,6 +94,7 @@ import { VueCorps } from '../rendu/vueCorps';
 import { Brume } from '../rendu/brume';
 import { noyer } from '../rendu/soufflet';
 import type { Climat } from '../rendu/diegese/visiere';
+import { eclaircir } from '../rendu/derive';
 import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
 import { NUAGES_OSIER, NuagesOsier, nuagesActifs, ombreNuageAuSol } from '../rendu/nuages';
 
@@ -1303,6 +1304,7 @@ export class Jeu {
       grotte: this.sousTerre(),
     };
     const jour = this.ciel.mettreAJour(etatCiel);
+    if (fixe) eclaircir(this.vue.ambiant, scale(dirLumiere, -1));
     this.brume.mettreAJour(corpsCourant, rayonCourant, etatCiel, qRot(q, v3(0, 0, 1)), jour);
     const souffles = m.formes.get(corpsCourant)?.respirant;
     if (souffles) noyer(this.scene, souffles.respiration.profondeur(qRot(qConj(m.rails.rotation(corpsCourant, t)), sub(oeil, pCorps)), t), jour); // prettier-ignore

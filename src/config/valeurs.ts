@@ -538,7 +538,7 @@ export const DERIVE = {
   marche_m: 1.5,
   metier_m: 12,
   /** Touffes d'herbe tressée. */
-  herbes: 1100,
+  herbes: 1900,
 } as const;
 
 // [facettes] — relief taillé de Diapason et d'Harmonique (EVO-08), en parts du rayon

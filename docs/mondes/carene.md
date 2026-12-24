@@ -4,9 +4,8 @@
 > **Dérive** : fragment de 120 m de rayon, g = 4 m/s², amarré à 1 500 m. 11 lieux, 4 critiques (de1, de2,
 > de5, de7).
 
-**Aujourd'hui dans le code** : la Carène est une coque ellipsoïdale avec deux brèches et un plancher.
-Toutes les 3 min, `Rails.rotation` la **retourne de 180° en 1,5 s** : ses extrémités dépassent alors
-1 300 m/s. La Dérive est un caillou ordinaire. Tout ce qui suit est proposé.
+**État** : roulis, pesanteur au bas fixe, coque, épine, salles, puits, fil et Dérive sont codés et testés.
+Ce qui diffère de la proposition est dans « Choix faits en codant », ce qui manque dans « Reste ».
 
 ## En deux secondes
 
@@ -107,3 +106,45 @@ sections, avec portes et occultation. CPU : 3 ms sur la Carène, 1,5 sur la Dér
 - Vue du dehors, la Carène roule avec lenteur et poids.
 - Une même maison type est reconnaissable intacte, fumante et éclatée, à trois distances du mur.
 - Sans texte, un testeur dit : « en m'éloignant de la lumière, je remonte le temps. »
+
+## Fait
+
+- **Roulis** continu de 360 s (`Rails.rotation`, deux fois `periode_bascule_s`) ; 2,93 m/s au plus à la
+  muraille. Le bas des salles est fixe dans l'espace, à 4 m/s².
+- **Carène** (`src/monde/mondes/carene.ts`) : coque de 96 rangs de bordés à clins, membrures tous les 20 m,
+  cinq brèches et la poupe ouverte ; une épine en croix de 720 m, six sections, 87 salles sur les quatre
+  faces ; mobilier cloué (`meublesCarene.ts`), un usage par face ; puits de 9 m à chicanes. Dessin par
+  blocs, meubles à part. ca1 est au quai de poupe, sur l'axe ; ca14 à la bouche basse du puits.
+- **Dérive** (`src/monde/mondes/ouvragesDerive.ts`) : chemin de 374 m du mur au cratère, quatorze fois la
+  même maison, neuf dalles à grimper à de1, métier de 12 m à de5, vasque de 25 m et herbe tressée à de7,
+  tuile de la Faille à de10, mur solide en un seul dessin. Chaque pièce est écartée, tournée et noircie
+  selon `etatDerive` à sa place d'origine.
+- **Fil** visible de l'une à l'autre : le geste du Peigne y monte, depuis ca14 quand la bouche du puits lui
+  fait face (de 251 à 268 s de chaque tour), depuis la Dérive de partout.
+
+## Choix faits en codant
+
+- **Cloisons ouvertes au ras d'une seule face**, une différente à chaque fois (tribord, plafond, bâbord,
+  plancher, tribord) : c'est ce qui oblige à attendre que la pièce tourne.
+- **Pesanteur dans l'épine et le puits seulement.** Autour, dans la coque et contre elle, 0,4 m/s² vers
+  l'axe : on ne tombe pas de 190 m. Au quai, 1,5 m/s² vers l'avant, pour que la Nasse tienne.
+- **Pente** : le `Joueur` marche jusqu'à 35° et glisse de 35 à 50°, pas 45° net. Entre deux faces, on glisse
+  une vingtaine de secondes vers l'angle.
+- **Chute** : 12 m au plus dans le puits. D'un fond de salle, par la porte, jusqu'à la face opposée de la
+  coursive, il y a 18 m, soit 12 m/s : au seuil de la blessure, loin de la mort. Deux portes ne se font
+  jamais face.
+- **Outres d'air et de lumière** tous les 24 m : la réserve dure 360 s, un trajet prend plus d'un tour.
+- **Entraînement par la coque** : inutile, le `Joueur` est intégré dans le repère qui tourne.
+- **de3** est au pied du mur : son point de `universe.json` tombe derrière la surface.
+- **Jour de la Dérive** : rayons parallèles venus du mur, plus une ambiance orientée, car le mur est grand
+  comme le ciel. De8 et de7 lui tournent le dos : ils sont dans la nuit, à la lanterne, et non sous des
+  « ombres dures ».
+- **Bourdonnement, insectes et vent** : `src/audio/` n'est pas touché ici.
+
+## Reste
+
+- Décor propre à ca2 à ca13 et ca15 (les salles existent, meublées comme les autres), et à de4, de6, de9
+  et de11. De8 n'a que les maisons types.
+- Objets qui roulent d'une face à l'autre, craquements, sons de la Dérive.
+- Le danger du mur (il est solide, sans effet) et son bourdonnement.
+- Occultation entre sections : seule la distance écarte les meubles.

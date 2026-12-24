@@ -136,7 +136,7 @@ export class OuvragesDerive {
     // La terre battue du chemin, puis la glaçure de la vasque.
     c = mix(c, mix(TERRE, CHARBON, e.instant * 0.7), 0.55 * (1 - lisse((this.versChemin(d) - 1.4) / 1.6))); // prettier-ignore
     const rc = Math.acos(Math.min(1, dot(d, this.cratere))) * R;
-    c = mix(c, [0.2, 0.24, 0.3], 1 - lisse((rc - D.vasque_m + 0.8) / 0.8));
+    c = mix(c, [0.4, 0.46, 0.55], 1 - lisse((rc - D.vasque_m + 0.8) / 0.8));
     return c.map((x) => borne(x * (0.94 + 0.12 * h), 0, 1)) as RGB;
   }
 
@@ -172,10 +172,10 @@ export class OuvragesDerive {
     const p = add(b.p, scale(add(add(scale(tangent, 0.7), dehors), scale(haut, 0.55 + 0.5 * h(2))), x)); // prettier-ignore
     const axe = normalize(v3(h(3) - 0.5, h(4) - 0.5, h(5) - 0.5));
     const q = x > 0 ? qNorm(qMul(qAxeAngle(axe, Math.min(2.4, x * 0.45 * h(6))), b.q)) : b.q;
-    const brule = lisse((e.instant - 0.3) / 0.55);
+    const brule = lisse((e.instant - 0.35) / 0.6);
     // Aux derniers instants, quelques bords rougeoient encore.
     const braise = e.instant > 0.62 && h(7) < 0.16 ? 0.5 * lisse((e.instant - 0.62) / 0.2) : 0;
-    const teinte = braise ? mix(b.teinte, [0.9, 0.3, 0.1], 0.8) : mix(b.teinte, CHARBON, 0.85 * brule); // prettier-ignore
+    const teinte = braise ? mix(b.teinte, [0.9, 0.3, 0.1], 0.8) : mix(b.teinte, CHARBON, 0.72 * brule); // prettier-ignore
     return { ...b, p, q, teinte, lueur: b.lueur ?? braise };
   }
 
@@ -350,12 +350,12 @@ export class OuvragesDerive {
       n++;
       const o = this.poser(d, u);
       const vert = mix(mix([0.3, 0.5, 0.24], [0.55, 0.62, 0.3], h(4)), [0.3, 0.2, 0.12], lisse(instant * 1.6)); // prettier-ignore
-      for (let b = 0; b < 3; b++) {
+      for (let b = 0; b < 4; b++) {
         const l = haut * (0.9 + 0.9 * h(10 + b));
-        const pli = qMul(qAxeAngle(v3(0, 1, 0), 2.1 * b + 6 * h(5)), qAxeAngle(v3(1, 0, 0), 0.18 + 0.25 * h(6 + b))); // prettier-ignore
+        const pli = qMul(qAxeAngle(v3(0, 1, 0), 1.6 * b + 6 * h(5)), qAxeAngle(v3(1, 0, 0), 0.18 + 0.25 * h(20 + b))); // prettier-ignore
         const bout = qRot(pli, v3(0, l / 2, 0));
         this.liste.push({
-          ...this.piece(o, bout, v3(0.03, l / 2, 0.012), vert, pli),
+          ...this.piece(o, bout, v3(0.016, l / 2, 0.008), vert, pli),
           legere: true,
         });
         if (instant < 0.25 && b === 0 && h(15) < 0.3)

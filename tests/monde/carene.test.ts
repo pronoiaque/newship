@@ -5,9 +5,10 @@ import type { Universe } from '../../src/content/schema';
 import { poserLieux } from '../../src/jeu/lieux';
 import { PASSAGES, basCarene, surFace } from '../../src/monde/mondes/carene';
 import { Monde } from '../../src/monde/monde';
-import { qRot } from '../../src/physics/quat';
+import { qRegard, qRot } from '../../src/physics/quat';
 import { type Vec3, dot, length, normalize, scale, sub, v3 } from '../../src/physics/vec3';
 import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
+import { Vaisseau, commandesNeutres } from '../../src/physique/vaisseau';
 
 const monde = new Monde(universe as unknown as Universe);
 const f = monde.formes.get('carene')!;
@@ -148,6 +149,24 @@ describe('Carène : la coque roule, pas la pesanteur', () => {
     expect(choc).toBeLessThan(JOUEUR.atterrissageMort);
     expect(j.blessure).toBe(0);
     console.log('arrivée', t.toFixed(0), 's ; choc max', choc.toFixed(1), 'm/s ; air', j.o2.toFixed(0)); // prettier-ignore
+  });
+
+  it('la Nasse se pose d’elle-même au quai, sur l’axe, et n’en bouge plus', () => {
+    const v = new Vaisseau(monde, {
+      corps: 'carene',
+      p: v3(14, 0, CARENE.poupe_m - 14),
+      v: v3(0, 0, 1),
+      q: qRegard(v3(0, 1, 0), v3(0, 0, -1)),
+    });
+    v.vol = 'APPROCHE';
+    const posee = (): boolean => v.vol === 'POSE';
+    let t = 0;
+    for (; t < 60 && !posee(); t += DT) v.pas(DT, t, commandesNeutres());
+    expect(v.vol).toBe('POSE');
+    const pose = v.etat.p;
+    for (const fin = t + 60; t < fin; t += DT) v.pas(DT, t, commandesNeutres());
+    expect(length(sub(v.etat.p, pose))).toBeLessThan(0.1);
+    expect(length(sub(pose, v3(14, 0, CARENE.poupe_m)))).toBeLessThan(6);
   });
 
   it('une outre d’air au moins par section, à portée de la coursive ; point d’air dehors', () => {
