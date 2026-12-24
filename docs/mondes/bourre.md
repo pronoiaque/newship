@@ -151,6 +151,15 @@ Fichiers : `src/monde/mondes/bourre/` (règles et formes, sans moteur 3D), `src/
   se prennent sans risque ; c'est aussi là que se tient le décor, que le feu laisserait en l'air ailleurs.
   Attendre dans le front brûle ; le traverser en courant blesse.
 
+## Mesures
+
+- Triangles : Fuseau 115 000, Dévidoir 126 000, Rouet 65 000, Quenouille 23 000 et environ 95 000 pour
+  ses fibres. De 32 à 160 dessins pour toute la scène, selon l'endroit (réglage moyen, WebGL2).
+- Fabrication : 0,1 à 0,7 s par outil sur une machine chargée, découpée ; le plus long pas mesuré est de
+  81 ms (tambour). D'ici là, une boule tient la place.
+- Fuseau : pesanteur de 3 m/s² à la Pointe, 0 à la taille. Dans le puits du Cœur, on touche à 11,4 m/s
+  (blessure dès 12).
+
 ## Reste
 
 - **dv3** : on ne chevauche pas encore le Bout du fil ; le lieu est au pied de l'amarre.
