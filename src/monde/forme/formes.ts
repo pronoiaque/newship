@@ -34,6 +34,7 @@ import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
 import { habillerBobine } from '../mondes/bobine';
+import { habillerPelote } from '../mondes/pelote';
 import type { Ecole } from '../mondes/fanal';
 import type { PetitCorps } from '../mondes/petitsCorps';
 import { planOsier } from './reliefOsier';
@@ -1036,6 +1037,7 @@ export class Formes {
           e.evider(c);
         }
         if (d.id === 'bobine') habillerBobine(e, lieux, this.rails);
+        if (d.id === 'pelote') habillerPelote(e, lieux, this.rails);
         return e;
       }
     }
