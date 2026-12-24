@@ -270,8 +270,9 @@ export function maillerBloc(
 function quad(idx: number[], q: [number, number, number, number], sens: boolean): void {
   if (q[0] < 0 || q[1] < 0 || q[2] < 0 || q[3] < 0) return;
   const [a, b, c, d] = q;
-  if (sens) idx.push(a, b, c, a, c, d);
-  else idx.push(a, c, b, a, d, c);
+  // Même sens que les tuiles d'écorce : Babylon écarte l'autre face.
+  if (sens) idx.push(a, c, b, a, d, c);
+  else idx.push(a, b, c, a, c, d);
 }
 
 /** État d'un bloc aux yeux de l'arbre : maillé (même s'il est vide), ou absent. */

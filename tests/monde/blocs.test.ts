@@ -12,9 +12,10 @@ import {
   tailleBloc,
 } from '../../src/monde/forme/blocs';
 import { Volume } from '../../src/monde/forme/formes';
+import { type Maillage, construireTuile } from '../../src/monde/forme/maillage';
 import { sdBoite } from '../../src/monde/forme/sdf';
 import { fabriquerBloc } from '../../src/monde/forme/tuileAtelier';
-import { type Vec3, length, v3 } from '../../src/physics/vec3';
+import { type Vec3, cross, dot, length, sub, v3 } from '../../src/physics/vec3';
 
 const u = JSON.parse(
   readFileSync(new URL('../../content/universe.json', import.meta.url), 'utf8'),
@@ -36,6 +37,24 @@ const cleSommet = (x: number, y: number, z: number): string =>
   `${Math.round(x * 2000)},${Math.round(y * 2000)},${Math.round(z * 2000)}`;
 
 describe('maillage par blocs 16^3 (B8)', () => {
+  it('tourne ses faces dans le même sens que les tuiles d’écorce : vues du dehors, pas du dedans', () => {
+    /** Part des triangles dont l'ordre des sommets suit la normale. */
+    const suivent = (m: Maillage): number => {
+      const pt = (i: number): Vec3 => v3(m.positions[i * 3]!, m.positions[i * 3 + 1]!, m.positions[i * 3 + 2]!); // prettier-ignore
+      let n = 0;
+      for (let i = 0; i < m.indices.length; i += 3) {
+        const [a, b, c] = [m.indices[i]!, m.indices[i + 1]!, m.indices[i + 2]!];
+        const g = cross(sub(pt(b), pt(a)), sub(pt(c), pt(a)));
+        if (dot(g, v3(m.normales[a * 3]!, m.normales[a * 3 + 1]!, m.normales[a * 3 + 2]!)) > 0) n++;
+      }
+      return n / (m.indices.length / 3);
+    };
+    const tuile = construireTuile(new Monde(u).formes.get('derive')!, { face: 0, niveau: 2, ix: 1, iy: 1 }, 24, 0); // prettier-ignore
+    const bloc = maillerBloc(formeSphere(15), { ix: 1, iy: 0, iz: 0 }, 0, { cellules: 8, pas_m: 1.5 })!; // prettier-ignore
+    expect(suivent(tuile)).toBe(0);
+    expect(suivent(bloc)).toBe(0);
+  });
+
   it('ignore les blocs lointains et colle à la sphère analytique', () => {
     const sphere = formeSphere(15);
     const cfg = { cellules: 8, pas_m: 1.5 };
