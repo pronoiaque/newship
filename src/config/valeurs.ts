@@ -398,6 +398,18 @@ export const ATMOSPHERES: Record<string, Atmosphere> = {
   },
 };
 
+// [brume] — l'air voile le lointain, de la couleur du ciel à l'horizon.
+export const BRUME = {
+  /** Distance où 63 % du relief est voilé, en rayons de l'astre. */
+  portee_R: 0.6,
+  /** Au-delà (en rayons), ce n'est plus l'air du monde : lunes et planètes restent nettes. */
+  fin_R: 3,
+  /** Épaisseur propre à chaque air (1 : comme Osier). */
+  air: { osier: 1, lisiere: 1.1, diapason: 0.8, soufflet: 1.6, reflux: 1.35, ourlet: 0.85, frimas: 1.45 } as Record<string, number>, // prettier-ignore
+  /** Part gardée la nuit. */
+  nuit: 0.35,
+} as const;
+
 // [relief] — EVO-05 : formes procédurales.
 export const RELIEF = {
   /** Tuiles demandées aux Web Workers et pas encore revenues, au plus (EVO-06 S1). */
@@ -738,6 +750,9 @@ export const DECOR = {
 export const SOL = {
   /** Taille d'une répétition de la texture de détail, au plus près (m). */
   echelle_m: 2.5,
+  /** Contre la répétition : taille des plages (m) et nombre de poses différentes du carreau. */
+  plage_m: 7,
+  poses: 8,
   /** Au-delà, le détail s'efface (fondu de 60 % à 100 % de cette distance). */
   distanceFondu_m: 260,
   /** Force du détail (0 : couleur du monde seule). */

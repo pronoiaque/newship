@@ -8,7 +8,7 @@ import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import type { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import { CIEL } from '../config/valeurs';
-import type { Vec3 } from '../physics/vec3';
+import { type Vec3, dot, length, normalize, scale, sub } from '../physics/vec3';
 
 /**
  * Ciel vu de l'intérieur d'une atmosphère (EVO-06 S1) : dôme centré sur la caméra, diffusion de
@@ -144,6 +144,36 @@ export function couleurVeilleuse(avancement: number): Color3 {
 export function facteurJour(hauteurSoleil: number): number {
   const x = Math.min(1, Math.max(0, (hauteurSoleil + 0.28) / 0.4));
   return x * x * (3 - 2 * x);
+}
+
+/**
+ * Couleur du dôme au ras de l'horizon, vers `regard` (linéaire, voile de nuit compris) : même calcul
+ * que le shader, sans le disque. La brume la prend pour que le relief lointain se fonde dans le ciel.
+ */
+export function couleurHorizon(e: EtatCiel, regard: Vec3): Color3 {
+  if (!e.couleurAtm) return Color3.Black();
+  const hs = dot(e.haut, e.soleil);
+  const plat = sub(regard, scale(e.haut, dot(regard, e.haut)));
+  const mu = length(plat) > 1e-3 ? dot(normalize(plat), e.soleil) : 0;
+  const jour = facteurJour(hs);
+  const od = 1 / 0.35;
+  const odS = 1 / (Math.max(hs, 0) * 4 + 0.35);
+  const g = 0.76;
+  const mie = ((1 - g * g) / (12.566 * (1 + g * g - 2 * g * mu) ** 1.5)) * 0.35 * od;
+  const crep = Math.max(0, Math.min(1, 1 - Math.abs(hs) * 4)) * Math.max(mu * 0.5 + 0.5, 0) ** 3;
+  const alpha = Math.min(1, Math.max(jour * 0.97, crep * 0.8));
+  const atm = Color3.FromHexString(e.couleurAtm).toLinearSpace();
+  const canal = (a: number, s: number, beta: number, chaud: number): number => {
+    const trans = Math.exp(-beta * odS * 0.55);
+    const ray = a * 0.75 * (1 + mu * mu) * trans * (0.55 + 0.22 * od);
+    return ((ray + s * trans * mie) * jour * CIEL.intensite + s * chaud * crep * 0.9) * alpha;
+  };
+  const s = e.couleurSoleil;
+  return new Color3(
+    canal(atm.r, s.r, 0.18, 1),
+    canal(atm.g, s.g, 0.42, 0.45),
+    canal(atm.b, s.b, 1, 0.2),
+  );
 }
 
 export class Ciel {

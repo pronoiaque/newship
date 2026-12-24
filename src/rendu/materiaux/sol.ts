@@ -12,7 +12,8 @@ import { SOL } from '../../config/valeurs';
  * Sol triplanaire (EVO-06 S1) : la couleur reste celle du monde (couleurs de sommets issues de la
  * forme), la texture de détail `sol/sol_details.ktx2` y ajoute le grain de quatre matières rangées
  * dans ses canaux (R herbe, G argile, B roche, A mousse). Le mélange dépend de la pente, de
- * l'altitude et d'un bruit lent ; deux échelles pour casser la répétition ; fondu avec la distance.
+ * l'altitude et d'un bruit lent ; fondu avec la distance. Contre la répétition : deux échelles, et un
+ * bruit lent qui choisit par plages le sens et le décalage du carreau ; deux poses voisines se fondent.
  * Coordonnées dans le **repère du corps** (pas de glissement quand la caméra bouge), fournies par
  * l'attribut de sommet `solLocal` (xyz : position dans le corps, w : altitude), écrit par
  * `attributSol` (src/monde/forme/tuileAtelier.ts). Aucun uniforme par maillage : en WebGPU, ils n'atteignent pas ce shader partagé.
@@ -60,14 +61,56 @@ varying vec3 vSolNormale;
 vec4 solTriplanaire(vec3 p, vec3 w, float echelle) {
   return texture2D(solDetails, p.zy / echelle) * w.x + texture2D(solDetails, p.xz / echelle) * w.y
     + texture2D(solDetails, p.xy / echelle) * w.z;
+}
+float solHasard(vec3 c) {
+  vec3 q = fract(c * 0.1031);
+  q += dot(q, q.zyx + 31.32);
+  return fract((q.x + q.y) * q.z);
+}
+float solLent(vec3 p) {
+  vec3 c = floor(p);
+  vec3 f = p - c;
+  f = f * f * (3.0 - 2.0 * f);
+  vec2 e = vec2(0.0, 1.0);
+  vec4 bas = vec4(solHasard(c), solHasard(c + e.yxx), solHasard(c + e.xyx), solHasard(c + e.yyx));
+  vec4 haut = vec4(solHasard(c + e.xxy), solHasard(c + e.yxy), solHasard(c + e.xyy), solHasard(c + e.yyy));
+  vec4 m = mix(bas, haut, f.z);
+  vec2 n = mix(m.xz, m.yw, f.x);
+  return mix(n.x, n.y, f.y);
+}
+vec4 solPose(vec2 uv, vec2 dx, vec2 dy, float i) {
+  float a = i * 2.399963;
+  mat2 r = mat2(cos(a), sin(a), -sin(a), cos(a));
+  return textureGrad(solDetails, r * uv + vec2(0.754, 0.569) * i, r * dx, r * dy);
+}
+vec4 solFace(vec2 uv, vec2 dx, vec2 dy, float i, float f) {
+  vec4 a = solPose(uv, dx, dy, i);
+  vec4 b = solPose(uv, dx, dy, i + 1.0);
+  return mix(a, b, smoothstep(0.2, 0.8, f - 0.1 * dot(a - b, vec4(1.0))));
+}
+vec4 solVarie(vec3 p, vec3 w, float echelle, float lent) {
+  vec3 q = p / echelle;
+  vec3 dx = dFdx(q);
+  vec3 dy = dFdy(q);
+  float i = floor(lent);
+  float f = lent - i;
+  vec4 s = vec4(0.0);
+  if (w.x > 0.0) s += w.x * solFace(q.zy, dx.zy, dy.zy, i, f);
+  if (w.y > 0.0) s += w.y * solFace(q.xz, dx.xz, dy.xz, i, f);
+  if (w.z > 0.0) s += w.z * solFace(q.xy, dx.xy, dy.xy, i, f);
+  return s;
 }`;
 const GLSL_FRAGMENT_DIFFUSE = `{
   vec3 nS = normalize(vSolNormale);
   vec3 upS = normalize(vSolLocal.xyz);
   vec3 wS = pow(abs(nS), vec3(4.0));
   wS /= (wS.x + wS.y + wS.z);
+  // Une face qui compte à peine n'est pas lue.
+  wS = max(wS - 0.04, 0.0);
+  wS /= (wS.x + wS.y + wS.z);
   float distS = length(vPositionW - vEyePosition.xyz);
-  vec4 procheS = solTriplanaire(vSolLocal.xyz, wS, solParams.y);
+  float lentS = solLent(vSolLocal.xyz / ${SOL.plage_m.toFixed(1)}) * ${SOL.poses.toFixed(1)};
+  vec4 procheS = solVarie(vSolLocal.xyz, wS, solParams.y, lentS);
   vec4 loinS = solTriplanaire(vSolLocal.xyz, wS, solParams.y * 7.3);
   vec4 bruitS = solTriplanaire(vSolLocal.xyz, wS, solParams.y * 41.0);
   vec4 detS = mix(procheS, loinS, smoothstep(6.0, 40.0, distS) * 0.6);
@@ -105,14 +148,56 @@ fn solTriplanaire(p: vec3f, w: vec3f, echelle: f32) -> vec4f {
   return textureSample(solDetails, solDetailsSampler, p.zy / echelle) * w.x
     + textureSample(solDetails, solDetailsSampler, p.xz / echelle) * w.y
     + textureSample(solDetails, solDetailsSampler, p.xy / echelle) * w.z;
+}
+fn solHasard(c: vec3f) -> f32 {
+  var q = fract(c * 0.1031);
+  q = q + dot(q, q.zyx + 31.32);
+  return fract((q.x + q.y) * q.z);
+}
+fn solLent(p: vec3f) -> f32 {
+  let c = floor(p);
+  var f = p - c;
+  f = f * f * (3.0 - 2.0 * f);
+  let e = vec2f(0.0, 1.0);
+  let bas = vec4f(solHasard(c), solHasard(c + e.yxx), solHasard(c + e.xyx), solHasard(c + e.yyx));
+  let haut = vec4f(solHasard(c + e.xxy), solHasard(c + e.yxy), solHasard(c + e.xyy), solHasard(c + e.yyy));
+  let m = mix(bas, haut, f.z);
+  let n = mix(m.xz, m.yw, f.x);
+  return mix(n.x, n.y, f.y);
+}
+fn solPose(uv: vec2f, dx: vec2f, dy: vec2f, i: f32) -> vec4f {
+  let a = i * 2.399963;
+  let r = mat2x2f(cos(a), sin(a), -sin(a), cos(a));
+  return textureSampleGrad(solDetails, solDetailsSampler, r * uv + vec2f(0.754, 0.569) * i, r * dx, r * dy);
+}
+fn solFace(uv: vec2f, dx: vec2f, dy: vec2f, i: f32, f: f32) -> vec4f {
+  let a = solPose(uv, dx, dy, i);
+  let b = solPose(uv, dx, dy, i + 1.0);
+  return mix(a, b, smoothstep(0.2, 0.8, f - 0.1 * dot(a - b, vec4f(1.0))));
+}
+fn solVarie(p: vec3f, w: vec3f, echelle: f32, lent: f32) -> vec4f {
+  let q = p / echelle;
+  let dx = dpdx(q);
+  let dy = dpdy(q);
+  let i = floor(lent);
+  let f = lent - i;
+  var s = vec4f(0.0);
+  if (w.x > 0.0) { s = s + w.x * solFace(q.zy, dx.zy, dy.zy, i, f); }
+  if (w.y > 0.0) { s = s + w.y * solFace(q.xz, dx.xz, dy.xz, i, f); }
+  if (w.z > 0.0) { s = s + w.z * solFace(q.xy, dx.xy, dy.xy, i, f); }
+  return s;
 }`;
 const WGSL_FRAGMENT_DIFFUSE = `{
   let nS = normalize(fragmentInputs.vSolNormale);
   let upS = normalize(fragmentInputs.vSolLocal.xyz);
   var wS = pow(abs(nS), vec3f(4.0));
   wS = wS / (wS.x + wS.y + wS.z);
+  // Une face qui compte à peine n'est pas lue.
+  wS = max(wS - 0.04, vec3f(0.0));
+  wS = wS / (wS.x + wS.y + wS.z);
   let distS = length(fragmentInputs.vPositionW - scene.vEyePosition.xyz);
-  let procheS = solTriplanaire(fragmentInputs.vSolLocal.xyz, wS, solParams.y);
+  let lentS = solLent(fragmentInputs.vSolLocal.xyz / ${SOL.plage_m.toFixed(1)}) * ${SOL.poses.toFixed(1)};
+  let procheS = solVarie(fragmentInputs.vSolLocal.xyz, wS, solParams.y, lentS);
   let loinS = solTriplanaire(fragmentInputs.vSolLocal.xyz, wS, solParams.y * 7.3);
   let bruitS = solTriplanaire(fragmentInputs.vSolLocal.xyz, wS, solParams.y * 41.0);
   let detS = mix(procheS, loinS, smoothstep(6.0, 40.0, distS) * 0.6);
