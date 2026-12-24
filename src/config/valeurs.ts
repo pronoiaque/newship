@@ -813,6 +813,31 @@ export const CAMERA = {
   sensibiliteSouris: 0.0022,
 } as const;
 
+// [corps] — ce que le corps du joueur ajoute à sa vue et à ses bras. La physique n'en dépend pas.
+export const CORPS = {
+  /** Longueur d'un pas (m) : fixe + part de la vitesse ; il s'allonge quand la gravité faiblit. */
+  pas_m: 0.45,
+  pasVitesse_s: 0.2,
+  pasGravite_ms2: 8,
+  /** Balancement de l'œil à pleine course : haut-bas, côté (m), roulis (deg). */
+  hauteur_m: 0.034,
+  cote_m: 0.018,
+  roulis_deg: 0.45,
+  /** Jambes : ressort (rad/s) et amorti ; part de la vitesse de chute qu'elles encaissent. */
+  jambes_rads: 13,
+  jambesAmorti: 0.62,
+  reception: 0.42,
+  detente_ms: 0.9,
+  flexionMax_m: 0.26,
+  /** Jetpack : inclinaison du corps (deg), tremblement (m). */
+  jet_deg: 2.6,
+  jet_m: 0.0022,
+  /** Main droite : aller et retour (s), tenue minimale (s), allonge depuis l'œil (m). */
+  geste_s: 0.24,
+  tenue_s: 0.4,
+  allonge_m: 0.5,
+} as const;
+
 // [input-joystick] — prompt §10.1.
 export const ENTREES = {
   zoneMorte: 0.08,

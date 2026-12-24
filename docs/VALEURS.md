@@ -779,6 +779,27 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `DIEGESE.viseur_rad` | 0.024 | rayon apparent des traits |
 | `DIEGESE.plaque_rad` | 0.42 | largeur apparente de la plaque de cible |
 
+### Corps du joueur (`CORPS`)
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `CORPS.pas_m` | 0.45 | longueur d'un pas à l'arrêt |
+| `CORPS.pasVitesse_s` | 0.2 | allongement par m/s |
+| `CORPS.pasGravite_ms2` | 8 | gravité où le pas garde sa longueur |
+| `CORPS.hauteur_m` | 0.034 | haut-bas de l'œil à pleine course |
+| `CORPS.cote_m` | 0.018 | balancement de côté |
+| `CORPS.roulis_deg` | 0.45 | roulis de la foulée |
+| `CORPS.jambes_rads` | 13 | ressort des jambes |
+| `CORPS.jambesAmorti` | 0.62 | amorti des jambes |
+| `CORPS.reception` | 0.42 | part de la chute encaissée |
+| `CORPS.detente_ms` | 0.9 | détente du saut |
+| `CORPS.flexionMax_m` | 0.26 | flexion la plus basse |
+| `CORPS.jet_deg` | 2.6 | inclinaison sous le jetpack |
+| `CORPS.jet_m` | 0.0022 | tremblement du jetpack |
+| `CORPS.geste_s` | 0.24 | aller ou retour de la main droite |
+| `CORPS.tenue_s` | 0.4 | tenue minimale du geste |
+| `CORPS.allonge_m` | 0.5 | allonge depuis l'œil |
+
 ## [origin]
 
 | Clé | Valeur |

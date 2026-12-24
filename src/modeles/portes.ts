@@ -85,6 +85,62 @@ export function construireBracelet(): Objet {
   return m;
 }
 
+/** Longueurs du bras et de l'avant-bras droits (m), jointures des doigts dans le repère de la main. */
+export const BRAS_DROIT = { bras: 0.3, avant: 0.28, phalange1: 0.086, phalange2: 0.044 } as const;
+
+/**
+ * Bras droit du joueur à pied, en pièces articulées. Chacune s'étend le long de +z depuis son
+ * articulation ; pouce en haut, paume vers la gauche : les doigts se replient autour de y.
+ */
+export function construireBrasDroit(): Record<
+  'bras' | 'avant' | 'main' | 'doigts' | 'bouts',
+  Objet
+> {
+  const { bras: L1, avant: L2, phalange2: P2 } = BRAS_DROIT;
+  const p = { bras: new Modele(), avant: new Modele(), main: new Modele(), doigts: new Modele(), bouts: new Modele() } as Record<'bras' | 'avant' | 'main' | 'doigts' | 'bouts', Objet>; // prettier-ignore
+  p.bras.tube(
+    'tissu_bleu',
+    [v3(0, 0, -0.03), v3(0, 0, L1 / 2), v3(0, 0, L1)],
+    (k) => 0.05 - 0.01 * k,
+    14,
+  );
+  p.avant.bloc('tissu_bleu', v3(), v3(0.041, 0.041, 0.041), undefined, 1, 12);
+  p.avant.tube(
+    'tissu_bleu',
+    [v3(), v3(0, 0, 0.1), v3(0, 0, L2 - 0.06)],
+    (k) => 0.041 - 0.007 * k,
+    14,
+  );
+  p.avant.tube('osier_fonce', [v3(0, 0, L2 - 0.066), v3(0, 0, L2 - 0.055)], 0.0365, 14);
+  p.avant.tube(
+    'peau',
+    [v3(0, 0, L2 - 0.08), v3(0, 0, L2 - 0.03), v3(0, 0, L2 + 0.012)],
+    (k) => 0.025 - 0.003 * k,
+    12,
+  );
+  p.main.bloc('peau', v3(0, 0, 0.045), v3(0.018, 0.033, 0.048), undefined, 0.8, 14);
+  doigt(
+    p.main,
+    [v3(-0.004, 0.024, 0.02), v3(-0.012, 0.052, 0.044), v3(-0.022, 0.06, 0.078)],
+    0.0128,
+  );
+  for (const y of [-0.0155, 0.0155]) {
+    p.doigts.tube(
+      'peau',
+      [v3(0, y, -0.008), v3(0, y * 1.05, P2 / 2), v3(0, y * 1.1, P2)],
+      0.0135,
+      9,
+    );
+    p.doigts.bloc('peau', v3(0, y * 1.1, P2), v3(0.0133, 0.0133, 0.0133), undefined, 1, 8);
+    doigt(
+      p.bouts,
+      [v3(0, y * 1.1, 0), v3(-0.002, y * 1.1, 0.02), v3(-0.006, y * 1.05, 0.04)],
+      0.0131,
+    );
+  }
+  return p;
+}
+
 /** Émail et couronne : disque et anneau, sur une texture 2 × 1 (émail à gauche). */
 export function construireCadran(): Modele<Surface> {
   const m = new Modele<Surface>();

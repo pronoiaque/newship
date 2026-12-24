@@ -18,6 +18,8 @@ export interface OptionsJeu {
   assistance: boolean;
   /** Le Quêteur et son pilote d'appoint (docs/PILOTAGE.md). */
   pilotage: boolean;
+  /** L'œil suit la foulée, les réceptions et le jetpack. */
+  balancement: boolean;
   voix: boolean;
   volume: number;
 }
@@ -203,6 +205,7 @@ export class Menu {
           <h3>Accessibilité</h3>
           <label>Taille du texte <input type="range" min="0.8" max="1.6" step="0.1" value="${this.ui.echelleTexte}" data-opt="texte"/></label>
           <label><input type="checkbox" data-opt="flash" ${this.ui.reduireFlash ? 'checked' : ''}/> Réduire les flashs</label>
+          <label><input type="checkbox" data-opt="balancement" ${o.balancement ? 'checked' : ''}/> Balancement de la vue à pied (à couper si la tête tourne)</label>
           <label><input type="checkbox" data-opt="compteur" ${this.ui.montrerCompteur ? 'checked' : ''}/> Compteur de boucle sur le bracelet</label>
           <label><input type="checkbox" data-opt="soustitres" ${this.ui.sousTitresEcran ? 'checked' : ''}/> Sous-titres à l'écran</label>
           <label><input type="checkbox" data-opt="voix" ${o.voix ? 'checked' : ''}/> Voix synthétique (Web Speech)</label>
@@ -226,6 +229,7 @@ export class Menu {
     on('vitesse', (e) => (o.vitesseIdx = Number(e.value)));
     on('assistance', (e) => (o.assistance = e.checked));
     on('pilotage', (e) => (o.pilotage = e.checked));
+    on('balancement', (e) => (o.balancement = e.checked));
     on('qualite', (e) => {
       if (estNiveau(e.value)) this.preReglages.definir(e.value);
     });
