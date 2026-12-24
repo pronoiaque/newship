@@ -1,0 +1,38 @@
+{
+  "arc": "envol",
+  "lieux": [
+    {
+      "id": "os1",
+      "voix": "vannier",
+      "description": "Sous la Hune, ça sent la cire et la poussière chaude. Des cordes luisantes dorment dans leurs casiers. Au milieu, sous une cloche de verre, la Navette d’ivoire. Le télescope vise la Veilleuse, œilleton usé par les cils.",
+      "titre": "Le cahier de l’étagère",
+      "fragment": "Prêté : un peigne à fil, dents de cuivre. Quand on le passe le long d’une corde du ciel, il accroche à chaque nœud et ça fait des mots. Rendu : jamais. Vu au télescope, trois matins de suite : un point noir tout contre l’étoile. J’ai nettoyé la lentille. Il y est encore.",
+      "porte": [
+        "F-PEIGNE",
+        "R-GRAINE"
+      ],
+      "variantes": [
+        {
+          "description": "La cloche de verre a une trace de doigts, à ma hauteur. Je ne me rappelle pas l’avoir faite aujourd’hui. Les cordes du musée luisent dans leurs casiers, et le télescope attend, tourné vers l’étoile.",
+          "fragment": "Inventaire de la Hune. Un peigne de cuivre, pour les cordes : il suit le fil, il bute sur les nœuds, et chaque nœud se lit. Un télescope, qui montre une saleté noire au bord de la Veilleuse. Essuyé deux fois. La saleté bouge toute seule. Ce n’est donc pas une saleté."
+        }
+      ]
+    },
+    {
+      "id": "bo2",
+      "voix": "tisserand",
+      "description": "Le nœud est gros comme une maison, gris, poli par rien puisqu’il n’y a pas de vent. Mes pieds collent aux brins. En me penchant, je vois la Veilleuse passer derrière une boucle, toute petite.",
+      "titre": "Le brin du dessous",
+      "fragment": "Moi, Lisse, je tiens le compte. On me demande qui a serré ce nœud. Il l’était déjà quand la Veilleuse n’était encore qu’un nuage froid. De ce brin, Trame l’a regardée prendre, comme on regarde prendre un feu. Elle a fumé longtemps. Puis elle a donné sa première lumière, et le nœud l’a reçue.",
+      "porte": [
+        "K-bo2"
+      ],
+      "variantes": [
+        {
+          "description": "Tous les fils de Bobine finissent par passer ici. Ils plongent dans le nœud et ressortent plus pâles. Je pose la main dessus. C’est lisse, usé, froid comme un galet au fond d’un puits.",
+          "fragment": "Lisse, pour mémoire. On me demande l’âge du nœud. Je réponds : comptez l’âge de l’étoile, puis remontez encore. Il a attendu serré, dans le noir, sans rien pour l’éclairer. La première lumière qu’il a reçue de la Veilleuse, c’était aussi la première qu’elle donnait."
+        }
+      ]
+    }
+  ]
+}

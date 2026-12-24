@@ -1,0 +1,22 @@
+{
+  "arc": "vime",
+  "lieux": [
+    {
+      "id": "li1",
+      "voix": "vime",
+      "description": "La toile de tente est raide comme une planche. Dedans, un bol, une couverture pliée en quatre, une bouilloire prise dans la glace. Tout est rangé. Vime comptait repartir d’ici, et vite.",
+      "titre": "Les notes du camp",
+      "fragment": "La Cité sort de la glace huit minutes après le lever, et la glace la reprend à la treizième. Arriver avant, attendre, ne pas traîner. Au dos : la fin de la Veilleuse, calculée quatre fois. Toujours le même matin, toujours la vingt-deuxième minute. Je connais donc l’heure. J’aurais préféré me tromper.",
+      "porte": [
+        "F-LISIERE-FENETRE",
+        "F-VIME-CALCUL"
+      ],
+      "variantes": [
+        {
+          "description": "Le givre a poussé sur la bouilloire comme une mousse blanche. Un crayon est resté planté dans la neige, mine en l’air, à côté d’une chaise pliante. Il manque une paire de moufles au crochet.",
+          "fragment": "Mes doigts gèlent, j’écris court. Cité givrée : dehors de la huitième à la treizième minute, pas une de plus. L’étoile, elle, s’arrête à la vingt-deuxième. J’ai la date, j’ai le matin. J’ai vérifié avec un autre crayon, comme si ça changeait quelque chose."
+        }
+      ]
+    }
+  ]
+}

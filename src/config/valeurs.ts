@@ -1230,3 +1230,21 @@ export const MUSIQUE = {
   harpes_m: 160,
   presHarpes: 0.25,
 } as const;
+
+// [recits] — textes des lieux et dialogues (content/recits/, content/dialogues/).
+export const RECITS = {
+  /** Heures (s) où les habitants changent de propos ; `rouge_s` = retour des villageois. */
+  apresMidi_s: 600,
+  rouge_s: 1140,
+  /** Longueurs admises (mots), contrôlées par `npm run check:recits`. */
+  descriptionMin: 20,
+  descriptionMax: 45,
+  fragmentMin: 25,
+  fragmentMax: 70,
+  /** Place réelle (caractères) : une page du carnet, son titre, le ruban de parole, une page de fin. */
+  descriptionCar: 300,
+  fragmentCar: 460,
+  titreCar: 44,
+  repliqueCar: 170,
+  finCar: 420,
+} as const;

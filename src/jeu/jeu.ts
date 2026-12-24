@@ -70,7 +70,11 @@ import { Legendes } from '../ui/touches';
 import { Diegese } from '../rendu/diegese/diegese';
 import { degagerPancartes, piedsPancartes } from './hamac';
 import { Carte } from '../ui/carte';
-import { Journal } from '../ui/journal';
+import { Journal, type Lecture } from '../ui/journal';
+import { Recits } from '../recits/recits';
+import { estNoeudInverse, peutLireARebours } from './peigne';
+import { chargerTextes } from '../recits/charger';
+import { type FichierDialogue, bavarder } from '../pnj/bavardage';
 import { Ecole, ID_BILLE, LECONS } from './ecole';
 import type { TexteLecon } from '../ui/ardoiseEcole';
 import { type Allure, CorpsJoueur } from './corps';
@@ -128,8 +132,11 @@ export class Jeu {
   village: VueVillage | null = null;
   /** Habitants de Claie et personnages des autres corps (EVO-06 S4). */
   habitants: VueHabitants | null = null;
-  /** Échanges tenus avec chacun dans cette boucle. */
-  private echanges = new Map<string, number>();
+  /** Ce que chacun a dit dans cette boucle, hors rumeurs neuves. */
+  private echanges = new Map<string, string[]>();
+  /** Textes des lieux, des fins et des habitants (M5), chargés après le démarrage. */
+  private readonly recits = new Recits();
+  private readonly dialogues = new Map<string, FichierDialogue>();
   vaisseau: Vaisseau;
   joueur: Joueur;
   mode: Mode = 'combinaison';
@@ -281,7 +288,14 @@ export class Jeu {
     this.ui = new Interface(uiRacine);
     const legendes = (this.legendes = new Legendes(this.entrees));
     this.carte = new Carte(this.monde);
-    this.journal = new Journal(univers, this.savoir, legendes, (t) => this.audio.dire(t));
+    this.journal = new Journal(
+      univers,
+      this.savoir,
+      legendes,
+      (t) => this.audio.dire(t),
+      (id) => this.lectureDe(id),
+    );
+    void chargerTextes(this.recits, this.dialogues);
     const { corps: chez, lieu: idReveil } = univers.boucle.reveil;
     const hamac = this.lieux.find((l) => l.id === idReveil)!;
     const racineHamac = this.vue.corps.get(chez)?.racine;
@@ -684,6 +698,7 @@ export class Jeu {
       this.journal.naviguer(dx, dy);
       this.prochainePage = now + 280;
     }
+    if (this.entrees.vient('peigne')) this.journal.retourner();
     if (this.entrees.vient('interagir')) this.journal.valider();
   }
 
@@ -900,8 +915,8 @@ export class Jeu {
   /** Un échange avec un habitant : une rumeur nouvelle s'il en a, sinon il bavarde. */
   private parler(h: Habitant): void {
     const t = this.horloge.t;
-    const n = this.echanges.get(h.id) ?? 0;
-    this.echanges.set(h.id, n + 1);
+    const dits = this.echanges.get(h.id) ?? [];
+    this.echanges.set(h.id, dits);
     const p = this.univers.personnages.find((x) => x.id === h.id);
     const lieu = this.univers.lieux.find((l) => l.id === p?.lieu);
     const peut = !lieu || lieu.requis.every((r) => this.savoir.connait(r) || r === `K-${lieu.id}`);
@@ -911,9 +926,18 @@ export class Jeu {
       (id) => this.savoir.connait(id),
       (id) => this.savoir.texte(id),
       peut,
-      n,
+      dits.length,
       t,
     );
+    if (!r.apprend) {
+      const ecrites = this.dialogues.get(h.nomme ? h.id : 'villageois')?.repliques ?? [];
+      const sues = (p?.donne ?? []).flatMap((d) =>
+        this.savoir.connait(d) && h.paroles[d] ? [h.paroles[d]] : [],
+      );
+      const connait = (id: string): boolean => this.savoir.connait(id);
+      r.texte = bavarder(h, ecrites, [...h.repliques, ...sues], dits, connait, t) || r.texte;
+      dits.push(r.texte);
+    }
     this.habitants?.parlerA(h);
     this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
     const dit = this.audio.parler(h.id, h.voix, [r.texte]);
@@ -1075,7 +1099,8 @@ export class Jeu {
     const deja = this.savoir.aVisite(lieu.id);
     const v = this.savoir.visiter(lieu.id, t, !this.habitants?.pret);
     this.ui.annoncer(`${lieu.nom}`, deja ? 'lieu' : 'lieu neuf');
-    if (v.manque.length > 0)
+    const recit = this.lectureDe(lieu.id);
+    if (v.manque.length > 0 && !recit)
       this.ui.annoncer(`« ${lieu.indice} » Il manque quelque chose pour comprendre.`, 'savoir');
     const pnj = this.univers.personnages.find((p) => p.lieu === lieu.id);
     const nouveaux = v.appris.filter((x) => !x.startsWith('K-'));
@@ -1088,8 +1113,35 @@ export class Jeu {
     for (const id of nouveaux) this.ui.annoncer(this.savoir.texte(id), 'savoir');
     if (nouveaux.length) this.audio.carillon();
     if (!deja) this.vueSupports.actualiser(lieu.corps);
-    if (v.appris.includes('V-CHOIX') || (lieu.corps === 'graine' && this.savoir.connait('V-CHOIX')))
-      this.proposerFin();
+    const choix = lieu.corps === 'graine' && this.savoir.connait('V-CHOIX');
+    if (!recit) {
+      if (choix) this.proposerFin();
+      return;
+    }
+    // Un lieu observé en vol n'arrache pas les mains des commandes : la page attend dans le carnet.
+    const enMain = this.supports.some((s) => s.lieu === lieu.id);
+    this.journal.ouvrir(recit, enMain, choix ? () => this.proposerFin() : null);
+    if (enMain) this.direRecit(recit);
+  }
+
+  /** Le récit d'un lieu pour cette boucle ; sans son fragment s'il manque un savoir. */
+  private lectureDe(id: string): Lecture | null {
+    const r = this.recits.lieu(id, this.savoir.boucles);
+    const l = r && this.univers.lieux.find((x) => x.id === id);
+    if (!r || !l) return null;
+    const connait = (q: string): boolean => this.savoir.connait(q);
+    // Un nœud tissé à l'envers se montre toujours : sans F-REFLUX-SENS, il reste illisible.
+    const muet = r.voix === 'tisserand' && estNoeudInverse(l.corps) && !peutLireARebours(connait);
+    const complet = muet || l.requis.every((q) => connait(q) || q === `K-${id}`);
+    const { corps, nom, indice } = l;
+    return { ...r, lieu: id, corps, nom, indice, fragment: complet ? r.fragment : '' };
+  }
+
+  /** À voix haute : le journal lit, sauf les fils (babil des Tisserands) et les notes de Vime. */
+  private direRecit(r: Lecture): void {
+    if (r.fragment && (r.voix === 'tisserand' || r.voix === 'vime'))
+      this.audio.parler(r.voix, r.voix, [r.fragment]);
+    else this.audio.dire(r.fragment ? [r.description, r.fragment] : [r.description]);
   }
 
   private evenements(): void {
@@ -1121,17 +1173,31 @@ export class Jeu {
           return;
         }
         this.savoir.conclure(fin.id);
-        this.audio.dire([fin.resume]);
-        this.journal.proposer(
-          fin.nom,
-          `${fin.resume} — Fins vues : ${this.savoir.fins().length} sur ${this.univers.fins.length}.`,
-          [{ id: '', nom: 'Revivre la boucle' }],
-          () => {
-            this.enPause = false;
-            this.horloge.reinitialiser();
-            this.reveil(false);
-          },
-        );
+        this.jouerFin(fin, 0);
+      },
+    );
+  }
+
+  /** Une fin se lit temps par temps dans le carnet, puis la boucle peut reprendre. */
+  private jouerFin(fin: Universe['fins'][number], k: number): void {
+    const scene = this.recits.fin(fin.id);
+    const temps = scene?.temps[k];
+    if (scene && temps) {
+      this.audio.dire([temps.texte]);
+      this.journal.proposer(scene.titre, temps.texte, [{ id: '', nom: 'Tourner la page' }], () =>
+        this.jouerFin(fin, k + 1),
+      );
+      return;
+    }
+    this.audio.dire([fin.resume]);
+    this.journal.proposer(
+      fin.nom,
+      `${fin.resume} — Fins vues : ${this.savoir.fins().length} sur ${this.univers.fins.length}.`,
+      [{ id: '', nom: 'Revivre la boucle' }],
+      () => {
+        this.enPause = false;
+        this.horloge.reinitialiser();
+        this.reveil(false);
       },
     );
   }
