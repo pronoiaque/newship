@@ -148,6 +148,8 @@ const STYLES: Record<string, ParamsEcorce> = {
   devidoir: { amp: 0.2, freq: 2, octaves: 5, style: 'roche' },
   quenouille: { amp: 0.2, freq: 2, octaves: 5, style: 'poussiere' },
   derive: { amp: 0.18, freq: 2.2, octaves: 5, style: 'roche' },
+  // Lune d'école : de longues ondulations, aucun piège.
+  bille: { amp: 0.012, freq: 1.6, octaves: 2, style: 'collines' },
 };
 
 interface Spot {

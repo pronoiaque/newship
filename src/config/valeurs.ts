@@ -47,11 +47,13 @@ export const G_SURFACE_PAR_TAILLE = {
 export const RAYON_SPECIFIQUE: Record<string, number> = {
   cendre: 180,
   graine: 60,
+  bille: 130,
 };
 
 /** Gravité de surface particulière (m/s²). */
 export const G_SPECIFIQUE: Record<string, number> = {
   graine: 6,
+  bille: 2.5,
 };
 
 // [rails] — EVO-04 §3.4 et §5 : corps sur rails analytiques, réglés sur les rendez-vous du lore.
@@ -105,6 +107,8 @@ export const RAILS: Record<string, Rail> = {
   carene: { type: 'fixe', r: 45000, angle_deg: 300, y: -2000 },
   derive: { type: 'fixe', r: 1500, angle_deg: 0, y: 200 },
   graine: { type: 'kepler', e: 0.6, omega_deg: 250, incl_deg: 6 },
+  // Apprentissage seulement (absente d'universe.json) : presque immobile au-dessus du Hamac.
+  bille: { type: 'cercle_cine', r: 1700, periode_s: 40000, phase_deg: 0, incl_deg: 0 },
 };
 
 /**
@@ -654,6 +658,22 @@ export const VEGETATION = {
   corps: ['osier', 'pelote'] as readonly string[],
   /** Amplitude du vent (m au sommet d'une plante de 1 m). */
   vent: 0.12,
+} as const;
+
+// [ecole] — apprentissage hors boucle (src/jeu/ecole.ts).
+export const ECOLE = {
+  /** Le jour d'école : à `fin_s`, le ciel revient à `debut_s`, bien avant la supernova. */
+  debut_s: 30,
+  fin_s: 1080,
+  /** Arrêt à tenir pour savoir stabiliser (s). */
+  arret_s: 1,
+  /** Hauteur (m) à partir de laquelle Osier devient rond. */
+  espace_m: 350,
+  /** Écart toléré (rad) et temps à tenir (s) pour viser la Bille. */
+  visee_rad: 0.12,
+  visee_s: 1.5,
+  /** Silence entre deux leçons (s). */
+  souffle_s: 1.6,
 } as const;
 
 // [decor] — objets des autres astres, posés par cellules déterministes.

@@ -89,7 +89,9 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `G_SURFACE_PAR_TAILLE.minuscule` | 1.5 |
 | `RAYON_SPECIFIQUE.cendre` | 180 |
 | `RAYON_SPECIFIQUE.graine` | 60 |
+| `RAYON_SPECIFIQUE.bille` | 130 | Lune d'école |
 | `G_SPECIFIQUE.graine` | 6 |
+| `G_SPECIFIQUE.bille` | 2.5 | Lune d'école |
 
 ## [rails]
 
@@ -195,6 +197,11 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.graine.e` | 0.6 |
 | `RAILS.graine.omega_deg` | 250 |
 | `RAILS.graine.incl_deg` | 6 |
+| `RAILS.bille.type` | cercle_cine | Apprentissage seulement |
+| `RAILS.bille.r` | 1700 |
+| `RAILS.bille.periode_s` | 40000 | Presque immobile |
+| `RAILS.bille.phase_deg` | 0 |
+| `RAILS.bille.incl_deg` | 0 |
 | `ORIENTATION_DEG.osier` | -133 |
 | `ROTATION_PROPRE_S.pelote` | 120 |
 | `ROTATION_PROPRE_S.fuseau` | 20 |
@@ -548,6 +555,18 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | `VEGETATION.altitudeRoseaux` | -1 |
 | `VEGETATION.budgetMs` | 2.5 |
 | `VEGETATION.vent` | 0.12 |
+
+## [ecole]
+
+| Clé | Valeur | Rôle |
+| --- | --- | --- |
+| `ECOLE.debut_s` | 30 | Heure à laquelle le ciel d'école revient |
+| `ECOLE.fin_s` | 1080 | Fin de la journée d'école |
+| `ECOLE.arret_s` | 1 | Arrêt à tenir pour savoir stabiliser |
+| `ECOLE.espace_m` | 350 | Hauteur où Osier devient rond |
+| `ECOLE.visee_rad` | 0.12 | Écart toléré vers la Bille |
+| `ECOLE.visee_s` | 1.5 | Temps de visée |
+| `ECOLE.souffle_s` | 1.6 | Silence entre deux leçons |
 
 ## [decor]
 
