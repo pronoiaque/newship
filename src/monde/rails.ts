@@ -12,6 +12,7 @@ import {
   v3,
   dot,
 } from '../physics/vec3';
+import { culbute, tambour } from './mondes/bourre/horloge';
 import { type Quat, qAxeAngle, qIdentite } from '../physics/quat';
 
 const DEG = Math.PI / 180;
@@ -168,6 +169,8 @@ export class Rails {
   /** Orientation du repère de surface (rotation propre). */
   rotation(id: string, t: number): Quat {
     const d = this.def(id);
+    if (id === 'fuseau') return culbute(t, d.rotation_s!);
+    if (id === 'devidoir') return tambour(this, t);
     if (d.rotation_s) return qAxeAngle(UP, (2 * Math.PI * t) / d.rotation_s);
     if (id === 'lisiere') {
       // Verrouillée sur l'étoile, avec une dérive : l'aube avance de 7°/min vers l'ouest (EVO-07).

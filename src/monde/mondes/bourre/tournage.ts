@@ -12,7 +12,10 @@ export type Pt = readonly [r: number, y: number];
 
 export type Bois = 'bois' | 'clair' | 'sombre' | 'bronze' | 'fil' | 'laine' | 'lueur';
 
-/** Porte percée dans une paroi : rectangle du profil, sur un secteur (azimut et demi-angle, rad). */
+/**
+ * Porte percée dans une paroi : rectangle du profil, sur un secteur (azimut et demi-angle, rad). Du côté
+ * ouvert, le rectangle déborde d'un mètre : au ras de son bord, la capsule croirait toucher la paroi.
+ */
 export interface Trou {
   r: readonly [number, number];
   y: readonly [number, number];

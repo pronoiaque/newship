@@ -737,7 +737,9 @@ export class Jeu {
     const ici = versMonde(this.monde, j.etat.corps, j.etat.p, t);
     const r = this.fil.demarrer(this.monde, j.etat.corps, t, undefined, ici);
     if (!r.ok) {
-      this.ui.annoncer('Le fil n’est pas encore tendu.');
+      this.ui.annoncer(
+        r.raison === 'dedans' ? 'Le fil passe dehors.' : 'Le fil n’est pas encore tendu.',
+      );
       return;
     }
     this.ui.annoncer(`Tiré par le fil vers ${this.monde.rails.def(r.destination).nom}.`, 'grande');

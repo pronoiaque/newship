@@ -46,7 +46,7 @@ function tambour(): Paroi {
       pas: 3,
       trous: [
         { r: [SALLE.haut - 1, R + 1], y: [PORTE.y - PORTE.demi_y, PORTE.y + PORTE.demi_y], a: PORTE.a, demi: PORTE.demi }, // prettier-ignore
-        { r: [D.noyau_m, D.noyau_m + PASSAGE.haut_m], y: [MUR.y0 - 0.2, MUR.y1 + 0.2], a: PASSAGE.a, demi: PASSAGE.demi }, // prettier-ignore
+        { r: [D.noyau_m, D.noyau_m + PASSAGE.haut_m], y: [MUR.y0 - 1, MUR.y1 + 1], a: PASSAGE.a, demi: PASSAGE.demi }, // prettier-ignore
       ],
     },
   );
@@ -55,11 +55,12 @@ function tambour(): Paroi {
 /** Roue à gorge percée de cinq jours : sa rotation se voit. */
 function roue(c: Vec3, r: number, epais: number): Element[] {
   const e = epais / 2;
-  const [m, k] = [r - 0.55, Math.min(0.55, r * 0.3)];
+  const g = Math.min(0.4, r * 0.16);
+  const [m, k] = [r - 0.8, Math.min(0.55, r * 0.3)];
   return [
     new Paroi(
       'clair',
-      [[[0, -e - 0.15], [k, -e - 0.15], [k, -e * 0.4], [m, -e * 0.4], [m, -e], [r, -e], [r - 0.3, 0], [r, e], [m, e], [m, e * 0.4], [k, e * 0.4], [k, e + 0.15], [0, e + 0.15]]], // prettier-ignore
+      [[[0, -e - 0.15], [k, -e - 0.15], [k, -e * 0.4], [m, -e * 0.4], [m, -e], [r, -e], [r - g, -0.36], [r - g, 0.36], [r, e], [m, e], [m, e * 0.4], [k, e * 0.4], [k, e + 0.15], [0, e + 0.15]]], // prettier-ignore
       {
         o: c,
         cotes: 40,
@@ -156,7 +157,7 @@ export function batirDevidoir(): Outil {
     const [suivant, q] = [centres[(i + 1) % 9]!, POULIES[(i + 1) % 9]!];
     const bord = (p: Vec3, rp: number, haut: boolean): Vec3 => {
       const l = Math.hypot(p.x, p.z);
-      const k = 1 + ((haut ? 1 : -1) * (rp - 0.2)) / l;
+      const k = 1 + ((haut ? 1 : -1) * (rp - 0.58)) / l;
       return v3(p.x * k, p.y, p.z * k);
     };
     fixes.push(new Barre('fil', bord(c, r, i % 2 === 0), bord(suivant, q, i % 2 !== 0), 0.1));
@@ -197,6 +198,8 @@ export function batirDevidoir(): Outil {
       const c = Math.hypot(d.x, d.z);
       return Math.min((D.joue_m + 1) / Math.max(c, 1e-6), (bout + 1) / Math.max(Math.abs(d.y), 1e-6)); // prettier-ignore
     },
+    // Sur la poulie de renvoi, là où commence le brin visible.
+    attache: (d) => pol(RENVOI.x + D.fil_m, Math.atan2(d.z, d.x), 0),
     dedans: (p) => Math.hypot(p.x, p.z) < SALLE.haut + 1.5 && Math.abs(p.y) < D.demi_m,
     // Le tambour attire vers son axe, pas vers un point : on y marche d'aplomb d'une joue à l'autre.
     gravite: (p, mu) => {

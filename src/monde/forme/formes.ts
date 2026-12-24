@@ -34,6 +34,8 @@ import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
+import { batirOutil } from '../mondes/bourre';
+import type { Outil } from '../mondes/bourre/outil';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
 import {
@@ -97,6 +99,8 @@ export interface Forme {
   /** Ouvrages qui répondent au Chant (Diapason). */
   chantants?: OuvragesDiapason | undefined;
   gouffre?: Gouffre | undefined;
+  /** Outil géant de la Bourre : pièces tournées, fixes ou en rotation (EVO-12). */
+  outil?: Outil | undefined;
   /** Ruines qui remontent, et leur sol (Reflux). */
   reflux?: OuvragesReflux | undefined;
   /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
@@ -177,7 +181,6 @@ const STYLES: Record<string, ParamsEcorce> = {
   ganse: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
   gresil: { amp: 0.06, freq: 3, octaves: 6, style: 'glace' },
   errante: { amp: 0.15, freq: 2.5, octaves: 5, style: 'roche' },
-  devidoir: { amp: 0.2, freq: 2, octaves: 5, style: 'roche' },
   quenouille: { amp: 0.2, freq: 2, octaves: 5, style: 'poussiere' },
   derive: { amp: 0.18, freq: 2.2, octaves: 5, style: 'roche' },
   // Lune d'école : de longues ondulations, aucun piège.
@@ -539,6 +542,8 @@ export class Volume implements Forme {
   version?: Forme['version'];
   emission?: RGB;
   blocs?: BlocsForme;
+  outil?: Outil;
+  ancres?: ReadonlyMap<string, Vec3>;
 
   constructor(
     readonly id: string,
@@ -657,59 +662,16 @@ export class Formes {
     switch (d.id) {
       case 'veilleuse':
         return new FormeEtoile(d.id, R, this.rails);
-      case 'fuseau': {
-        // Fuseau creux, ouvert aux pôles ; on marche dedans (pesanteur centrifuge).
-        const L = R * 2.6;
-        const e = 6;
-        const v = new Volume(
-          d.id,
-          R,
-          L * 1.05,
-          (p) => {
-            const ext = sdEllipsoide(p, { x: R, y: L, z: R });
-            const sh = coque(ext + e / 2, e);
-            const trous = sdCylindre(p, R * 0.22, L * 1.2);
-            return soustraction(sh, trous);
-          },
-          d.palette,
-          64,
-        );
-        const w = (2 * Math.PI) / (d.rotation_s ?? 20);
-        v.graviteLocale = (p, _t, mu) => {
-          const rax = Math.hypot(p.x, p.z);
-          const dedans = rax < R - e && Math.abs(p.y) < L * 0.9;
-          if (dedans) return { x: p.x * w * w, y: 0, z: p.z * w * w };
-          const r = Math.max(length(p), 1);
-          return scale(p, -mu / (r * r));
-        };
+      case 'fuseau':
+      case 'devidoir':
+      case 'rouet': {
+        const outil = batirOutil(d.id, d.rotation_s);
+        const v = new Volume(d.id, R, outil.englobant, (p, t) => outil.sdf(p, t), d.palette);
+        v.outil = outil;
+        v.ancres = outil.ancres;
+        v.graviteLocale = (p, _t, mu) => outil.options.gravite(p, mu);
         return v;
       }
-      case 'rouet':
-        return new Volume(
-          d.id,
-          R,
-          R * 1.05,
-          (p) => {
-            let s = sdTore(p, R * 0.82, R * 0.12);
-            s = union(s, sdSphere(p, R * 0.18));
-            for (let i = 0; i < 6; i++) {
-              const a = (i / 6) * Math.PI * 2;
-              s = smin(
-                s,
-                sdCapsule(
-                  p,
-                  v3(),
-                  { x: Math.cos(a) * R * 0.82, y: 0, z: Math.sin(a) * R * 0.82 },
-                  R * 0.045,
-                ),
-                4,
-              );
-            }
-            return s;
-          },
-          d.palette,
-          64,
-        );
       case 'maille': {
         const B = new Bruit(hachage('maille'));
         const v = new Volume(

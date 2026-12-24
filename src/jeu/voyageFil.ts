@@ -98,13 +98,13 @@ export function ancresFil(
   const qD = monde.rails.rotation(destination, t);
 
   const locO = qRot(qConj(qO), versDest);
-  const surfO = monde.formes.poser(origine, locO, t);
+  const surfO = piedDuFil(monde, origine, locO, t);
   const hautO = normalize(surfO);
   const depLocal = add(surfO, scale(hautO, MARGE_ANCRE_M));
   const departMonde = add(po, qRot(qO, depLocal));
 
   const locD = qRot(qConj(qD), versOrig);
-  const surfD = monde.formes.poser(destination, locD, t);
+  const surfD = piedDuFil(monde, destination, locD, t);
   const hautArriveeLocal = normalize(surfD);
   const arriveeLocal = add(surfD, scale(hautArriveeLocal, MARGE_ANCRE_M));
   const arriveeMonde = add(pd, qRot(qD, arriveeLocal));
@@ -116,6 +116,65 @@ export function ancresFil(
     hautArriveeLocal,
     longueur_m: length(sub(arriveeMonde, departMonde)),
   };
+}
+
+/** Point du monde → repère d'un corps. */
+function versRepere(monde: Monde, corps: string, w: Vec3, t: number): Vec3 {
+  return qRot(qConj(monde.rails.rotation(corps, t)), sub(w, monde.rails.position(corps, t)));
+}
+
+/** Là où le fil venu de la direction `dir` touche le corps. */
+function piedDuFil(monde: Monde, corps: string, dir: Vec3, t: number): Vec3 {
+  return (
+    monde.formes.get(corps)?.outil?.options.attache?.(dir) ?? monde.formes.poser(corps, dir, t)
+  );
+}
+
+/** Descente vers le pied du fil, sur un outil de la Bourre (m d'arc). */
+const DESCENTE_M = 12;
+
+/**
+ * Rayon du sol à suivre jusqu'au pied du fil. Un outil de la Bourre a des joues et des rails : on en
+ * survole l'enveloppe, sans à-coup, et l'on ne descend qu'en arrivant au fil.
+ */
+function survol(monde: Monde, corps: string, dir: Vec3, pied: Vec3, t: number): number {
+  const enveloppe = monde.formes.get(corps)?.outil?.options.survol(dir);
+  if (enveloppe === undefined) return length(monde.formes.poser(corps, dir, t));
+  const bas = length(piedDuFil(monde, corps, pied, t));
+  const x = Math.min(1, (Math.acos(Math.min(1, Math.max(-1, dot(dir, pied)))) * bas) / DESCENTE_M);
+  return bas + (enveloppe - bas) * x * x * (3 - 2 * x);
+}
+
+/** Direction à la part `k` du grand cercle qui va de `de` à `pied`. */
+function surLArc(de: Vec3, pied: Vec3, k: number): Vec3 {
+  const angle = Math.acos(Math.min(1, Math.max(-1, dot(de, pied))));
+  // Aux antipodes, tous les chemins se valent : on en prend un.
+  let cote = sub(pied, scale(de, dot(de, pied)));
+  if (length(cote) < 1e-4) cote = Math.abs(de.y) < 0.9 ? cross(de, v3(0, 1, 0)) : v3(1, 0, 0);
+  const u = normalize(cote);
+  return normalize(add(scale(de, Math.cos(k * angle)), scale(u, Math.sin(k * angle))));
+}
+
+/** Longueur à compter pour l'approche (m) : autour d'un outil, celle du tronçon le plus étiré. */
+function longueurApproche(
+  monde: Monde,
+  corps: string,
+  dir: Vec3,
+  pied: Vec3,
+  r: number,
+  t: number,
+): number {
+  if (!monde.formes.get(corps)?.outil) {
+    return Math.acos(Math.min(1, Math.max(-1, dot(dir, pied)))) * r;
+  }
+  const n = 32;
+  const place = (i: number): Vec3 => {
+    const d = surLArc(dir, pied, i / n);
+    return scale(d, survol(monde, corps, d, pied, t));
+  };
+  let pire = 0;
+  for (let i = 0; i < n; i++) pire = Math.max(pire, length(sub(place(i + 1), place(i))));
+  return pire * n;
 }
 
 /** Profil trapézoïdal normalisé : position ∈ [0, 1] à l'instant `tau ∈ [0, duree]`. */
@@ -137,7 +196,7 @@ function progressionTrapeze(tau: number, duree: number, rampe: number): number {
 
 export type ResultatDepartFil =
   | { ok: true; destination: string; duree_s: number }
-  | { ok: false; raison: 'aucun_fil' | 'non_tendu' };
+  | { ok: false; raison: 'aucun_fil' | 'non_tendu' | 'dedans' };
 
 export interface EtatPasFil {
   actif: boolean;
@@ -178,6 +237,10 @@ export class VoyageFil {
     const info = filDepuis(monde, origine, t);
     if (!info) return { ok: false, raison: 'aucun_fil' };
     if (!info.tendu) return { ok: false, raison: 'non_tendu' };
+    const ici = depuis && versRepere(monde, origine, depuis, t);
+    if (ici && monde.formes.get(origine)?.outil?.options.dedans(ici)) {
+      return { ok: false, raison: 'dedans' };
+    }
     const ancres = ancresFil(monde, origine, info.destination, t);
     const vMax = Math.max(1, vitesse_ms);
     const rampe = RAMPE_FIL_S;
@@ -198,17 +261,14 @@ export class VoyageFil {
     this.hautMonde = this.directionMonde;
     this.axe = null;
     this.approche = null;
-    if (depuis) {
-      const local = qRot(
-        qConj(monde.rails.rotation(origine, t)),
-        sub(depuis, monde.rails.position(origine, t)),
-      );
+    if (depuis && ici) {
+      const local = ici;
       const dir = normalize(local);
       const pied = this.versPied(monde, t);
-      const arc = Math.acos(Math.min(1, Math.max(-1, dot(dir, pied)))) * length(local);
+      const arc = longueurApproche(monde, origine, dir, pied, length(local), t);
       this.approche = {
         dir,
-        altitude: length(local) - length(monde.formes.poser(origine, dir, t)),
+        altitude: length(local) - survol(monde, origine, dir, pied, t),
         duree_s: Math.max(0.8, arc / VITESSE_APPROCHE_MS),
         ecoule_s: 0,
       };
@@ -231,14 +291,8 @@ export class VoyageFil {
     const x = Math.min(1, a.ecoule_s / a.duree_s);
     const k = x * x * (3 - 2 * x);
     const pied = this.versPied(monde, t);
-    const angle = Math.acos(Math.min(1, Math.max(-1, dot(a.dir, pied))));
-    // Aux antipodes, tous les chemins se valent : on en prend un.
-    let cote = sub(pied, scale(a.dir, dot(a.dir, pied)));
-    if (length(cote) < 1e-4)
-      cote = Math.abs(a.dir.y) < 0.9 ? cross(a.dir, v3(0, 1, 0)) : v3(1, 0, 0);
-    const u = normalize(cote);
-    const dir = normalize(add(scale(a.dir, Math.cos(k * angle)), scale(u, Math.sin(k * angle))));
-    const sol = length(monde.formes.poser(this.origine, dir, t));
+    const dir = surLArc(a.dir, pied, k);
+    const sol = survol(monde, this.origine, dir, pied, t);
     const saut = HAUTEUR_APPROCHE_M * Math.sin(Math.PI * k);
     const r = sol + a.altitude * (1 - k) + MARGE_ANCRE_M * k + saut;
     const q = monde.rails.rotation(this.origine, t);

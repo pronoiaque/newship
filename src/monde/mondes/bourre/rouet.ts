@@ -98,7 +98,12 @@ export function batirRouet(periode_s: number): Outil {
   lampe(roue, v3(27, 3.9, 3.9));
   lampe(roue, v3(27, -3.9, -3.9));
   // Quatre fanaux autour de la trappe, un tous les soixante degrés sur la bande.
-  for (const [a, y] of [[0.045, 3.4], [-0.045, 3.4], [0.045, -3.4], [-0.045, -3.4]] as const) {
+  for (const [a, y] of [
+    [0.045, 3.4],
+    [-0.045, 3.4],
+    [0.045, -3.4],
+    [-0.045, -3.4],
+  ] as const) {
     roue.push(new Barre('sombre', pol(R - 0.3, a, y), pol(R + 2.6, a, y), 0.12, 0.08));
     lampe(roue, pol(R + 2.8, a, y));
   }
@@ -146,7 +151,7 @@ export function batirRouet(periode_s: number): Outil {
     ['ro2', v3(0, -O.noeud_m, 0)],
     ['ro3', v3(0, O.noeud_m, 0)],
     ['ro4', pol(R, 93 * DEG, 3)],
-    ['ro5', v3(COURONNE.dehors * 0.98, 0, COURONNE.dehors * 0.17)],
+    ['ro5', pol(COURONNE.dehors, 9 * DEG, 0)],
     ['ro6', v3(0, O.moyeu_m, 0)],
     ['ro7', pol(R, -110 * DEG, -4)],
   ]);
@@ -155,6 +160,7 @@ export function batirRouet(periode_s: number): Outil {
       const c = Math.hypot(d.x, d.z);
       return Math.min((R + 1.2) / Math.max(c, 1e-6), 24 / Math.max(Math.abs(d.y), 1e-6));
     },
+    attache: (d) => pol(R, Math.atan2(d.z, d.x), Math.max(-6, Math.min(6, (R * d.y) / Math.hypot(d.x, d.z)))), // prettier-ignore
     dedans: (p) => length(p) < O.moyeu_m + 0.5 || (length(p) < R - 1 && p.x > 0 && Math.hypot(p.y, p.z) < PUITS.sas_m + 1), // prettier-ignore
     vire: (p) => (length(p) < O.moyeu_m ? -w : 0),
     gravite: (p, mu) => {

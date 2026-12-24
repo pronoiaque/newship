@@ -145,7 +145,7 @@ export function batirFuseau(periode_s: number): Outil {
       const r2 = Math.max(length(p) ** 2, 1);
       const ro = Math.hypot(p.x, p.z);
       // Dans la salle, seule compte la culbute ; dehors, le fuseau attire encore un peu.
-      const w = Math.abs(p.y) < F.pointe_m ? lisse((ro - salle(p.y)) / F.paroi_m) : 1;
+      const w = lisse((ro - salle(p.y)) / F.paroi_m);
       const a = (-mu / r2) * w;
       const c = w2 * (1 - lisse((Math.sqrt(r2) - F.long_m * 1.05) / 55));
       return v3(a * p.x, (a + c) * p.y, a * p.z);

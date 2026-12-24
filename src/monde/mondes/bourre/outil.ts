@@ -54,6 +54,8 @@ interface Suivi {
 
 export class Outil {
   private readonly suivis: Suivi[];
+  /** Rayon de la boule qui contient tout (m). */
+  readonly englobant: number;
 
   constructor(
     readonly id: string,
@@ -64,6 +66,8 @@ export class Outil {
     readonly options: {
       /** Rayon de l'enveloppe dans une direction : ce que l'on survole sans rien toucher. */
       survol: (d: Vec3) => number;
+      /** Attache du fil venu de la direction `d`. */
+      attache?: (d: Vec3) => Vec3;
       /** Dans l'ouvrage, d'où l'on ne peut pas prendre le fil. */
       dedans: (p: Vec3) => boolean;
       /** Pesanteur (repère du corps), hors attraction de la Veilleuse. */
@@ -72,6 +76,7 @@ export class Outil {
       vire?: (p: Vec3) => number;
     },
   ) {
+    this.englobant = 1 + Math.max(...groupes.flatMap((g) => g.elements.map((e) => Math.hypot(e.centre.x, e.centre.y, e.centre.z) + e.rayon))); // prettier-ignore
     this.suivis = groupes
       .filter((g) => !g.decor)
       .map((g) => ({ g, piece: g.tourne ? pieceDe(g.nom, g.tourne) : null, t: NaN, c: 1, s: 0 }));
@@ -94,7 +99,8 @@ export class Outil {
 
   private distance(x: Suivi, p: Vec3, t: number, max: number): number {
     const q = this.vers(x, p, t);
-    let s = x.g.distance ? x.g.distance(q, t) : Infinity;
+    if (x.g.distance) return x.g.distance(q, t);
+    let s = Infinity;
     for (const e of x.g.elements) {
       const c = e.centre;
       const loin = Math.hypot(q.x - c.x, q.y - c.y, q.z - c.z) - e.rayon;
