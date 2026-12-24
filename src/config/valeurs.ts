@@ -470,6 +470,17 @@ export const RELIEF = {
   cellulesVolume: 56,
 } as const;
 
+// [blocs] — volumes dessinés par blocs (`forme.blocs`)
+export const BLOCS = {
+  /** Côté d'une cellule à l'écran (px) avant de couper le bloc en huit. */
+  tolerancePxPC: 9,
+  tolerancePxMobile: 18,
+  /** Blocs demandés aux Web Workers et pas encore revenus, au plus. */
+  enVolMax: 4,
+  /** Un bloc fin qui ne sert plus est rendu après ce nombre d'images. */
+  oubli_images: 600,
+} as const;
+
 // [facettes] — relief taillé de Diapason et d'Harmonique (EVO-08), en parts du rayon
 export const FACETTES = {
   echelles: [

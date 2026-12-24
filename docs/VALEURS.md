@@ -400,6 +400,10 @@ EVO-07. Le manteau de givre suit l'heure solaire du lieu ; formule partagée ent
 | `RELIEF.tuilesMaxMobile` | 200 |
 | `RELIEF.horizonCreux_rad` | 0.4 |
 | `RELIEF.cellulesVolume` | 56 |
+| `BLOCS.tolerancePxPC` | 9 |
+| `BLOCS.tolerancePxMobile` | 18 |
+| `BLOCS.enVolMax` | 4 |
+| `BLOCS.oubli_images` | 600 |
 
 ## [creusements]
 

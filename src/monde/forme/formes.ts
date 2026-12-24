@@ -3,6 +3,7 @@ import type { BodyDef } from '../../world/systemDef';
 import { type Vec3, dot, length, normalize, scale, sub, v3 } from '../../physics/vec3';
 import type { Rails } from '../rails';
 import type { Evenements } from '../evenements';
+import type { BlocsForme } from './blocs';
 import { Bruit, hachage } from './bruit';
 import { CENDRE, DIAPASON, FACETTES, LISIERE, VILLAGE } from '../../config/valeurs';
 import { Chant } from '../chant';
@@ -76,6 +77,8 @@ export interface Forme {
   version?(t: number): string;
   /** Cellules par côté pour le maillage volumique. */
   cellules?: number;
+  /** Volume dessiné par blocs, à plusieurs niveaux de détail, au lieu d'un seul maillage. */
+  blocs?: BlocsForme | undefined;
   atmosphere?: Atmosphere;
   /** Zones sans végétation (bâtiments, allées, lit de rivière : EVO-06 S2). */
   exclureVegetation?: (p: Vec3) => boolean;
@@ -535,6 +538,7 @@ export class Volume implements Forme {
   graviteLocale?: Forme['graviteLocale'];
   version?: Forme['version'];
   emission?: RGB;
+  blocs?: BlocsForme;
 
   constructor(
     readonly id: string,
