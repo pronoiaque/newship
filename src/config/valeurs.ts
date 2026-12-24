@@ -417,6 +417,62 @@ export const RELIEF = {
   cellulesVolume: 56,
 } as const;
 
+// [facettes] — relief taillé de Diapason et d'Harmonique (EVO-08), en parts du rayon
+export const FACETTES = {
+  echelles: [
+    { maille: 0.3, hauteur: 0.062, pente: [0.34, 0.56], part: 0.62 },
+    { maille: 0.15, hauteur: 0.025, pente: [0.42, 0.75], part: 0.55 },
+    { maille: 0.07, hauteur: 0.008, pente: [0.45, 0.9], part: 0.4 },
+  ],
+  /** Le sol moyen est ramené au rayon nominal (part de l'amplitude). */
+  creux: 0.3,
+  /** Champ de distance : sûr partout, puis exact au ras du sol (m). */
+  facteur: 0.45,
+  ras_m: 3,
+} as const;
+
+// [diapason] — le Chant, la croûte et la cavité (EVO-08)
+export const DIAPASON = {
+  /** Figures : trois en boucle, puis la note descend. `seuil` ouvre 35 % de la surface. */
+  figures: [
+    { k: 12, seuil: 0.29802, note: 1.5 },
+    { k: 14, seuil: 0.23649, note: 1.6818 },
+    { k: 20, seuil: 0.33314, note: 2.2449 },
+    { k: 8, seuil: 0.44356, note: 1.1225 },
+    { k: 6, seuil: 0.19376, note: 1 },
+  ],
+  /** Le cristal chauffe : figure 4, puis figure 5 (s dans la boucle). */
+  basDepuis_s: 1080,
+  graveDepuis_s: 1260,
+  /** La poussière glisse vers la figure suivante (s). */
+  glisse_s: 20,
+  /** Le sol frissonne avant le Chant (s). */
+  frisson_s: 8,
+  /** Le cristal met un instant à s'assouplir (s). */
+  assouplit_s: 0.3,
+  /** Face interne : profondeur moyenne de la croûte et bosses (m). */
+  croute_m: 14,
+  bosses_m: 9,
+  /** Traversée : durée visée (s) et vitesses extrêmes (m/s). */
+  traversee_s: 5,
+  traverseeMin_ms: 2.5,
+  traverseeMax_ms: 12,
+  /** Plus profond que cela dans la croûte quand elle durcit, on est pris (m). */
+  prise_m: 0.3,
+  /** Pesanteur au sol de la cavité (m/s²). */
+  graviteInterne: 4,
+  /** Cœur : rayon, pesanteur, portée (m, m/s², m). */
+  coeur_m: 20,
+  graviteCoeur: 3,
+  porteeCoeur_m: 14,
+  /** Racines de lumière : rayon, distance où elles tiennent le marcheur, portée (m). */
+  racine_m: 1,
+  racineTenue_m: 3,
+  racinePortee_m: 9,
+  /** Soulèvement des ventres pendant le Chant (m) : au-delà, les objets posés flotteraient. */
+  souleve_m: 0.3,
+} as const;
+
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)
 export const CREUSEMENTS = {
   /** Champ d'un sommet : sûr jusqu'à une pente de 1,6 (58°). */

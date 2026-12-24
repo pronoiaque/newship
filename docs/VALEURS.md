@@ -852,6 +852,30 @@ Calcul et réglage : `docs/PILOTAGE.md`.
 | `PILOTAGE.adaptateur.seuilBas` | 0.008 |
 | `PILOTAGE.adaptateur.montee_s` | 0.25 |
 
+### [facettes] et [diapason] — EVO-08
+
+Le Chant, la croûte à deux faces, la cavité. Figures et seuils : `docs/mondes/diapason.md`.
+
+| Clé | Valeur |
+|---|---|
+| `FACETTES.creux` | 0.3 |
+| `FACETTES.facteur` | 0.45 |
+| `FACETTES.ras_m` | 3 |
+| `DIAPASON.basDepuis_s` | 1080 |
+| `DIAPASON.graveDepuis_s` | 1260 |
+| `DIAPASON.glisse_s` | 20 |
+| `DIAPASON.frisson_s` | 8 |
+| `DIAPASON.assouplit_s` | 0.3 |
+| `DIAPASON.croute_m` | 14 |
+| `DIAPASON.bosses_m` | 9 |
+| `DIAPASON.traversee_s` | 5 |
+| `DIAPASON.prise_m` | 0.3 |
+| `DIAPASON.graviteInterne` | 4 |
+| `DIAPASON.coeur_m` | 20 |
+| `DIAPASON.graviteCoeur` | 3 |
+| `DIAPASON.racine_m` | 1 |
+| `DIAPASON.souleve_m` | 0.3 |
+
 ## Registre des patchs
 
 | Patch | Date | Changement | Raison |

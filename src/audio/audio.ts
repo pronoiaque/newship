@@ -1,6 +1,9 @@
 import { BORD } from '../config/valeurs';
 import { SonCabine } from './cabine';
 
+/** Accord de cloches du Chant, à la note la plus grave. */
+const CHANT_HZ = [261.6, 392, 523.2, 659.3];
+
 /**
  * Audio procédural (Web Audio, aucun fichier) : drone d'ambiance qui s'assombrit avec la boucle,
  * souffle des réacteurs, Chant de Diapason, babil des personnages (formants aléatoires mais
@@ -12,7 +15,7 @@ export class Audio {
   private maitre: GainNode | null = null;
   private drone: { osc: OscillatorNode[]; gain: GainNode; filtre: BiquadFilterNode } | null = null;
   private souffle: { gain: GainNode; filtre: BiquadFilterNode } | null = null;
-  private chant: { gain: GainNode } | null = null;
+  private chant: { gain: GainNode; osc: OscillatorNode[] } | null = null;
   /** Tout ce qui sonne dehors (vent, drone, chant, ambiances) : la coque l'étouffe. */
   private dehors: { entree: GainNode; filtre: BiquadFilterNode } | null = null;
   private cabine: SonCabine | null = null;
@@ -72,7 +75,7 @@ export class Audio {
       const gc = ctx.createGain();
       gc.gain.value = 0;
       gc.connect(entree);
-      for (const f of [392, 587.3, 784, 987.8]) {
+      const voix = CHANT_HZ.map((f) => {
         const o = ctx.createOscillator();
         o.type = 'triangle';
         o.frequency.value = f;
@@ -80,8 +83,9 @@ export class Audio {
         g.gain.value = 0.25;
         o.connect(g).connect(gc);
         o.start();
-      }
-      this.chant = { gain: gc };
+        return o;
+      });
+      this.chant = { gain: gc, osc: voix };
     } catch (e) {
       console.warn('[audio] indisponible :', e);
       this.ctx = null;
@@ -111,9 +115,10 @@ export class Audio {
 
   /**
    * Frame : `fin` ∈ [0, 1] (avancée de la boucle), `poussee` ∈ [0, 1], `chant` ∈ [0, 1]
-   * (proximité de Diapason pendant le Chant), `vent` ∈ [0, 1] (atmosphère).
+   * (proximité de Diapason pendant le Chant), `vent` ∈ [0, 1] (atmosphère), `note` : hauteur du
+   * Chant, propre à chaque figure (l'oreille connaît la porte avant l'œil).
    */
-  mettreAJour(fin: number, poussee: number, chant: number, vent: number): void {
+  mettreAJour(fin: number, poussee: number, chant: number, vent: number, note = 1): void {
     const ctx = this.ctx;
     if (!ctx) return;
     const t = ctx.currentTime;
@@ -126,7 +131,10 @@ export class Audio {
       this.souffle.gain.gain.setTargetAtTime(poussee * 0.25 + vent * 0.08, t, 0.08);
       this.souffle.filtre.frequency.setTargetAtTime(200 + poussee * 500, t, 0.1);
     }
-    if (this.chant) this.chant.gain.gain.setTargetAtTime(chant * 0.06, t, 0.3);
+    if (this.chant) {
+      this.chant.gain.gain.setTargetAtTime(chant * 0.06, t, 0.3);
+      this.chant.osc.forEach((o, i) => o.frequency.setTargetAtTime(CHANT_HZ[i]! * note, t, 0.08));
+    }
   }
 
   /** Babil procédural d'un personnage (syllabes formantées, hauteur propre à la graine). */

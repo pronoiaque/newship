@@ -4,7 +4,11 @@ import { type Vec3, dot, length, normalize, scale, sub, v3 } from '../../physics
 import type { Rails } from '../rails';
 import type { Evenements } from '../evenements';
 import { Bruit, hachage } from './bruit';
-import { LISIERE, VILLAGE } from '../../config/valeurs';
+import { FACETTES, LISIERE, VILLAGE } from '../../config/valeurs';
+import { Chant } from '../chant';
+import { ancresCavite, racinesDeLumiere } from '../mondes/diapason';
+import { Croute } from '../mondes/croute';
+import { Facettes } from './facettes';
 import { Village } from '../village/village';
 import { planClaie } from '../village/plan';
 import { Creusements } from './creusements';
@@ -74,6 +78,14 @@ export interface Forme {
   ancres?: ReadonlyMap<string, Vec3> | undefined;
   /** Le même sol sans son manteau : là où l'on pose ce qui ne bouge pas. */
   sec?: Forme | undefined;
+  /** Croûte à deux faces, sa cavité et son Chant (Diapason). */
+  croute?: Croute | undefined;
+  /** Le même corps, croûte toujours dure : la coque de la Nasse flotte, elle ne s'enfonce pas. */
+  dure?: Forme | undefined;
+  /** Écorce vue du dedans : les normales regardent le centre. */
+  interne?: boolean;
+  /** Verticale de repos en un point, quand elle n'est pas radiale (cavité de Diapason). */
+  haut?(p: Vec3): Vec3;
   /** Hauteur du sol avant les creusements (écorces). */
   hauteurSansCreusements?(d: Vec3, t: number): number;
 }
@@ -99,7 +111,7 @@ export { dirLatLon };
 type Style =
   | 'collines'
   | 'crateres'
-  | 'cristaux'
+  | 'facettes'
   | 'canyons'
   | 'dunes'
   | 'plateaux'
@@ -119,7 +131,7 @@ interface ParamsEcorce {
 const STYLES: Record<string, ParamsEcorce> = {
   osier: { amp: 0.07, freq: 2.2, octaves: 7, style: 'collines' },
   lisiere: { amp: 0.06, freq: 2.5, octaves: 6, style: 'lisiere' },
-  diapason: { amp: 0.06, freq: 3, octaves: 6, style: 'cristaux' },
+  diapason: { amp: 0.06, freq: 3, octaves: 6, style: 'facettes' },
   soufflet: { amp: 0.07, freq: 2.4, octaves: 6, style: 'canyons' },
   reflux: { amp: 0.06, freq: 2.2, octaves: 6, style: 'plateaux' },
   ourlet: { amp: 0.05, freq: 3, octaves: 6, style: 'dunes' },
@@ -128,7 +140,7 @@ const STYLES: Record<string, ParamsEcorce> = {
   escarbille: { amp: 0.1, freq: 3, octaves: 6, style: 'braise' },
   bobine: { amp: 0.06, freq: 3, octaves: 5, style: 'crateres' },
   pelote: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
-  harmonique: { amp: 0.06, freq: 3.5, octaves: 6, style: 'cristaux' },
+  harmonique: { amp: 0.06, freq: 3.5, octaves: 6, style: 'facettes' },
   remous: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
   ganse: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
   gresil: { amp: 0.06, freq: 3, octaves: 6, style: 'glace' },
@@ -169,6 +181,10 @@ export class Ecorce implements Forme {
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
   creusements?: Creusements;
+  /** Relief taillé (Diapason, Harmonique). */
+  private readonly facettes: Facettes | null;
+  croute?: Croute;
+  dure?: Forme;
 
   constructor(
     readonly id: string,
@@ -180,6 +196,17 @@ export class Ecorce implements Forme {
   ) {
     this.bruit = new Bruit(hachage(id));
     this.amp = p.amp * rayon;
+    this.facettes =
+      p.style === 'facettes'
+        ? new Facettes(
+            id,
+            FACETTES.echelles.map((e) => ({
+              ...e,
+              maille: e.maille * rayon,
+              hauteur: e.hauteur * rayon,
+            })),
+          )
+        : null;
     this.rayonEnglobant = rayon + this.amp * 1.6 + 2;
     this.pal = palette.map(hex);
     while (this.pal.length < 3) this.pal.push(mix(this.pal[this.pal.length - 1]!, [1, 1, 1], 0.35));
@@ -199,6 +226,8 @@ export class Ecorce implements Forme {
 
   /** Relief brut, sans les terrasses. */
   brute(d: Vec3, t: number): number {
+    if (this.facettes)
+      return this.facettes.hauteur(scale(d, this.rayon)) - FACETTES.creux * this.amp;
     const B = this.bruit;
     const f = this.p.freq;
     const A = this.amp;
@@ -228,8 +257,6 @@ export class Ecorce implements Forme {
         if (this.p.style === 'braise') h += B.cretes(x * 2, y * 2, z * 2, 4) * A * 0.4;
         return h;
       }
-      case 'cristaux':
-        return (base * 0.4 + B.cretes(x, y, z, 5) * 1.1 - 0.3) * A;
       case 'canyons': {
         const c = B.cretes(x * 0.8, y * 0.8, z * 0.8, 5);
         return (base * 0.6 - c * c * 1.2 + 0.3) * A;
@@ -309,10 +336,53 @@ export class Ecorce implements Forme {
     const r = length(p);
     const d = r > 1e-6 ? scale(p, 1 / r) : v3(0, 1, 0);
     const h = this.hauteurSansCreusements(d, t);
-    const k = this.facteur;
-    let s = (r - (this.rayon + h)) * k;
+    let s = r - (this.rayon + h);
+    s *= this.facettes ? this.pente(d, t, h, s) : this.facteur;
     if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
+    if (this.croute) s = this.fondre(this.croute.creuser(s, r, d), d, t);
     return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
+  }
+
+  haut(p: Vec3): Vec3 {
+    return this.croute ? this.croute.haut(p) : normalize(p);
+  }
+
+  /** Le cristal des ventres, fluide pendant le Chant. */
+  protected fondre(s: number, d: Vec3, t: number): number {
+    return this.croute!.ouvrir(s, d, t);
+  }
+
+  /**
+   * Facettes : au ras du sol, le champ est corrigé de la pente sous les pieds. Sans cela, on se
+   * tiendrait à un demi-mètre au-dessus des plats.
+   */
+  private pente(d: Vec3, t: number, h: number, s: number): number {
+    if (Math.abs(s) > FACETTES.ras_m) return this.facteur;
+    const e = 0.4 / this.rayon;
+    const u = normalize(
+      Math.abs(d.y) < 0.9 ? { x: d.z, y: 0, z: -d.x } : { x: 0, y: -d.z, z: d.y },
+    );
+    const v = { x: d.y * u.z - d.z * u.y, y: d.z * u.x - d.x * u.z, z: d.x * u.y - d.y * u.x };
+    const H = (a: Vec3, k: number): number =>
+      this.hauteurSansCreusements(
+        normalize({ x: d.x + a.x * k, y: d.y + a.y * k, z: d.z + a.z * k }),
+        t,
+      );
+    const gu = (H(u, e) - H(u, -e)) / 0.8;
+    const gv = (H(v, e) - H(v, -e)) / 0.8;
+    void h;
+    const local = 1 / Math.sqrt(1 + gu * gu + gv * gv);
+    return local + (this.facteur - local) * lisse(Math.abs(s) / FACETTES.ras_m);
+  }
+
+  /** Donne une cavité au corps ; prépare la version dont le cristal ne fond jamais. */
+  evider(croute: Croute): void {
+    this.croute = croute;
+    this.graviteLocale = (p, _t, mu) => croute.gravite(p, mu);
+    const dure = Object.create(this) as Ecorce;
+    Object.defineProperty(dure, 'fondre', { value: (s: number) => s });
+    this.dure = dure;
+    this.sec = dure;
   }
 
   couleur(p: Vec3, n: Vec3, t: number): RGB {
@@ -339,6 +409,34 @@ export class Ecorce implements Forme {
     if (this.creusements) c = this.creusements.teinte(p, pente, c);
     void t;
     return [sat(c[0] + grain), sat(c[1] + grain), sat(c[2] + grain)];
+  }
+}
+
+/** La face interne d'une croûte, vue du dedans : mêmes tuiles que l'écorce, retournées. */
+export class FaceInterne implements Forme {
+  readonly type = 'ecorce' as const;
+  readonly interne = true;
+  readonly rayon: number;
+  readonly rayonEnglobant: number;
+
+  constructor(
+    readonly id: string,
+    private readonly hote: Ecorce,
+  ) {
+    this.rayon = hote.rayon;
+    this.rayonEnglobant = hote.rayon;
+  }
+
+  hauteur(d: Vec3): number {
+    return this.hote.croute!.interne(d);
+  }
+
+  sdf(p: Vec3, t: number): number {
+    return this.hote.sdf(p, t);
+  }
+
+  couleur(p: Vec3, n: Vec3): RGB {
+    return this.hote.couleur(p, n, 0);
   }
 }
 
@@ -393,6 +491,8 @@ export class FormeEtoile implements Forme {
   }
 }
 
+export const ID_INTERNE = 'diapason#interne';
+
 /** Fabrique et met en cache les formes des 30 corps. */
 export class Formes {
   private readonly m = new Map<string, Forme>();
@@ -408,10 +508,15 @@ export class Formes {
     lieux: ReadonlyMap<string, Vec3> = new Map(),
   ) {
     for (const d of defs) this.m.set(d.id, this.fabriquer(d, lieuxParCorps.get(d.id) ?? [], lieux));
+    const diapason = this.m.get('diapason');
+    if (diapason instanceof Ecorce) this.interne = new FaceInterne(ID_INTERNE, diapason);
   }
 
+  /** Face interne de Diapason : à part, ce n'est pas un corps. */
+  readonly interne: FaceInterne | null = null;
+
   get(id: string): Forme | undefined {
-    return this.m.get(id);
+    return id === ID_INTERNE ? (this.interne ?? undefined) : this.m.get(id);
   }
 
   tous(): Forme[] {
@@ -769,6 +874,23 @@ export class Formes {
           );
           e.creusements = c;
           e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5 || c.sansVegetation(p);
+        }
+        if (d.id === 'diapason' || d.id === 'harmonique') e.facteur = FACETTES.facteur;
+        if (d.id === 'diapason') {
+          const { periode_s, fenetre_s } = d.mecanique;
+          const c = new Croute(
+            R,
+            new Chant(
+              typeof periode_s === 'number' ? periode_s : 90,
+              typeof fenetre_s === 'number' ? fenetre_s : 12,
+            ),
+            (dir) => e.hauteurSansCreusements(dir, 0),
+          );
+          c.racines = racinesDeLumiere(c);
+          e.structures = c.racines;
+          e.ancres = ancresCavite(c);
+          e.ajouter((p) => c.racines!.sdf(p), e.rayonEnglobant);
+          e.evider(c);
         }
         if (d.id === 'bobine') {
           // Fils enroulés autour du noyau : matière (rendu + contact) et gravité filaire.

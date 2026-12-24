@@ -72,6 +72,7 @@ export function changerDominant(m: Monde, e: EtatMobile, t: number): boolean {
 export function altitude(m: Monde, e: { corps: string; p: Vec3 }, t: number): number {
   const f = m.formes.get(e.corps);
   if (!f) return length(e.p);
+  if (f.croute) return f.croute.altitude(e.p);
   // Écorce : hauteur radiale exacte (la SDF est volontairement sous-estimée pour le tracé).
   if (f.hauteur) {
     const r = length(e.p);

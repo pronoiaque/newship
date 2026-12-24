@@ -3,9 +3,22 @@
 > Planète, R = 400 m, g = 9 m/s², à 14 500 m de la Veilleuse. 14 lieux, 5 critiques (di1, di2, di3,
 > di6, di7). Avec sa lune **Harmonique**, 7 lieux.
 
-**Aujourd'hui dans le code** : relief `cristaux` de −9 à +18 m, fait de crêtes arrondies ; planète
-pleine. Le Chant (`Evenements.chant`) change la gravité d'Harmonique et la musique, mais **la croûte
-n'est jamais traversable**. Tout ce qui suit est proposé.
+**Dans le code (sprint 1)** : facettes, figures du Chant, croûte à deux faces, traversée, cavité, Cœur,
+six Racines, note propre à chaque figure. **Reste (sprints 2 et 3)** : Orgues, Pont, fourches, Brèche,
+Prisonnier, géodes, objets de la cavité, Harmonique.
+
+### Choix faits en codant
+
+- **Traversée portée** : le cristal fluide emmène le joueur en 5 s, quelle que soit l'épaisseur. Il se
+  retourne en route et arrive debout. Une viscosité réglée à la main laissait des gens coincés.
+- Une fois passé, le sol redevient dur sous ses pieds jusqu'à la fin du Chant : on ne repart pas.
+- **La coque de la Nasse flotte** : elle ne s'enfonce jamais, même posée sur un ventre.
+- À l'instant 0 de la boucle, le cristal met 0,3 s à s'assouplir : tout ce qui est posé tient.
+- Les ventres ouverts sont une **résille de filets lumineux**, pas une transparence : on voit la cavité
+  au travers, sans tri de transparence.
+- Soulèvement de ±0,3 m au lieu de ±0,6 m : les objets posés flotteraient.
+- Facettes : 74 % du sol est parfaitement plat à 1,2 m près ; plus de 80 % se marche.
+- Huit secondes avant le Chant, la **note de la figure suivante** monte doucement.
 
 ## En deux secondes
 
@@ -107,15 +120,13 @@ moitié ensuite (déjà codé dans `Champ`) : la poussière flotte 78 s et retom
 
 ## Génération
 
-- `src/monde/mondes/diapason.ts` : facettes par maximum de plans (Voronoï de `Bruit.worley`), figures
-  dans `src/monde/chant.ts`, partagées avec le shader.
-- **Sol traversable** : `sdf(p, t)` reçoit un terme de croûte. Pendant le Chant et dans un ventre, la
-  croûte n'est plus solide mais **fluide**, avec la mécanique de `Forme.fluide` déjà écrite pour Frimas
-  (viscosité, sans le givre).
-- **Vibration** : canal `pouls` de B1. Le masque de poussière est calculé dans le fragment shader.
-- **Face interne** : écorce retournée (B7). `VueCorps` élimine aujourd'hui les tuiles au-delà de
-  l'horizon : ce test doit être coupé à l'intérieur.
-- La gravité actuelle atteint 36 m/s² à 100 m du centre : `graviteLocale` est obligatoire ici.
+- `src/monde/forme/facettes.ts` : cristaux en pyramides tronquées, à trois échelles. Figures dans
+  `src/monde/chant.ts`, partagées avec le shader `src/rendu/materiaux/diapason.ts`.
+- `src/monde/mondes/croute.ts` : les deux faces, la pesanteur, l'ouverture des ventres.
+- `src/monde/mondes/diapason.ts` : Racines et lieux de la cavité. `src/rendu/cavite.ts` : le Cœur.
+- **Sol traversable** : `Joueur.traverser` et `Croute.ouvrir`. `Forme.dure` est le même corps sans Chant.
+- **Face interne** : `FaceInterne`, une écorce retournée, sans élimination par l'horizon.
+- La gravité actuelle atteint 36 m/s² à 100 m du centre : `Croute.gravite` la remplace.
 
 ## Budget
 

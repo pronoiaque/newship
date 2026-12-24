@@ -20,6 +20,16 @@
 - Pour tout couper : case « Quêteur » du menu, `?sanspilote`, ou `PILOTAGE.actif`.
 - Vu en WebGL2 seulement ; sons pas écoutés ; manette et joystick testés par simulation.
 
+## En cours : EVO-08 « Diapason », sprint 1 (2026-12-24)
+
+- Relief taillé en facettes ; la poussière dessine la figure du prochain Chant.
+- Pendant le Chant, les taches nues s'ouvrent : on traverse la croûte en 5 s et l'on arrive debout sur
+  la face interne. Trop tard dans le cristal : la boucle s'arrête.
+- Cavité de 385 m de rayon, éclairée par le Cœur ; six Racines de lumière où l'on marche jusqu'à lui.
+- `di3`, `di9`, `di10`, `di11` sont dans la cavité. Le Chant a une note par figure.
+- Reste : ouvrages des lieux, Brèche, Pont, objets de la cavité, Harmonique. Fiche :
+  `docs/mondes/diapason.md`.
+
 ## Jalon précédent : EVO-07 « Lisière » (2026-12-24)
 
 Olivier a validé les cinq questions du plan (§9) et donné son feu vert aux autres mondes.

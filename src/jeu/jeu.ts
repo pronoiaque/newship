@@ -784,6 +784,7 @@ export class Jeu {
           chute: 'Chute mortelle.',
           asphyxie: 'Plus d’oxygène.',
           givre: 'Pris par le givre.',
+          cristal: 'Pris dans le cristal.',
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }
@@ -1268,7 +1269,10 @@ export class Jeu {
     }
     // Audio : chant de Diapason si l'on est près de Diapason / Harmonique.
     const dDiap = length(sub(m.rails.position('diapason', t), oeil));
-    const chant = this.monde.ev.chant(t) ? Math.max(0, 1 - dDiap / 8000) : 0;
+    // Huit secondes avant le Chant, la note de la figure à venir monte doucement.
+    const etat = m.formes.get('diapason')?.croute?.chant.etat(t);
+    const voix = etat ? (etat.actif ? 1 : 0.35 * etat.frisson) : 0;
+    const chant = voix * Math.max(0, 1 - dDiap / 8000);
     this.audio.mettreAJour(
       t / this.horloge.duree,
       this.mode === 'vaisseau'
@@ -1276,6 +1280,7 @@ export class Jeu {
         : length(this.entrees.axes.vertical ? v3(0, 1, 0) : v3()) * 0.3,
       chant,
       dansAtm ? 0.5 : 0,
+      etat ? (etat.actif ? etat.figure : etat.suivante).note : 1,
     );
     this.sonMondes.mettreAJour(this.audio.graphe, alt < 400 ? this.melangeMonde(mobile, t) : null);
   }

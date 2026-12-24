@@ -1,7 +1,8 @@
-import { ATMOSPHERES, ESCARBILLE, JOUEUR, LISIERE } from '../config/valeurs';
+import { ATMOSPHERES, DIAPASON, ESCARBILLE, JOUEUR, LISIERE } from '../config/valeurs';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import type { Monde } from '../monde/monde';
 import type { Forme } from '../monde/forme/formes';
+import type { Croute } from '../monde/mondes/croute';
 import { gradient } from '../monde/forme/sdf';
 import { type EtatMobile, changerDominant, graviteLocale } from './repere';
 import { qIdentite } from '../physics/quat';
@@ -65,6 +66,10 @@ export class Joueur {
   gravite: Vec3 = v3();
   /** Solide ajouté au relief (la Nasse posée) : distance signée, ou Infinity. */
   obstacle: ((corps: string, p: Vec3) => number) | null = null;
+  /** Dans le cristal devenu fluide (Diapason) : vers le Cœur (−1) ou vers le ciel (1). */
+  traversee: { sens: -1 | 1; vitesse: number } | null = null;
+  /** Croûte déjà traversée pendant ce Chant : jusqu'à sa fin, le sol est dur sous les pieds. */
+  private passee = false;
   /** À l'abri (dans la Nasse) : air respirable partout. */
   abri = false;
   /** Dernière vitesse d'atterrissage (pour l'interface). */
@@ -76,7 +81,7 @@ export class Joueur {
     p: Vec3,
   ) {
     this.etat = { corps, p, v: v3(), q: qIdentite() };
-    this.haut = normalize(p);
+    this.haut = monde.formes.get(corps)?.croute?.haut(p) ?? normalize(p);
     this.cap = normalize(plan({ x: 0, y: 0, z: 1 }, this.haut));
     if (length(this.cap) < 0.5 || Number.isNaN(this.cap.x))
       this.cap = normalize(plan({ x: 1, y: 0, z: 0 }, this.haut));
@@ -121,19 +126,24 @@ export class Joueur {
     if (changerDominant(m, e, t)) {
       // La verticale est réexprimée dans le nouveau repère : on repart de la radiale.
       this.haut = normalize(e.p);
+      this.traversee = null;
       this.cap = normalize(plan(this.cap, this.haut));
     }
     const forme = m.formes.get(e.corps);
     const g = graviteLocale(m, e, t);
     this.gravite = g;
     const lg = length(g);
+    const traverse = !!forme?.croute && this.traverser(forme, forme.croute, dt, t);
+    if (this.mort) return;
 
     // --- Verticale : slerp vers −g (en apesanteur, elle reste où elle est) ---
-    if (lg > 0.05) {
+    if (lg > 0.05 && !traverse) {
       const cible = scale(g, -1 / lg);
       const ang = Math.acos(Math.min(1, Math.max(-1, dot(this.haut, cible))));
       if (ang > 1e-4) {
-        const axe = cross(this.haut, cible);
+        let axe = cross(this.haut, cible);
+        // Tête en bas (face interne de Diapason) : on bascule sur le côté.
+        if (length(axe) < 1e-3 && ang > 3) axe = this.droite();
         const la = length(axe);
         const pasMax = JOUEUR.rotationVerticale_degs * DEG * dt * (this.auSol ? 4 : 1);
         if (la > 1e-6) {
@@ -186,7 +196,15 @@ export class Joueur {
       if (nv > 0) v = add(v, scale(sub(plan(voulue, this.haut), vt), k));
       if (this.glisse) v = add(v, scale(plan(g, this.normaleSol), dt * 0.5));
     }
-    if (jpOn) v = add(v, scale(normalize(jp), JOUEUR.jetpack * dt * Math.min(1, length(jp))));
+    const courant = this.traversee;
+    if (courant) {
+      // Le cristal fluide porte : le même temps partout, et l'on ne garde qu'un peu de jeu de côté.
+      const d = normalize(e.p);
+      const but = add(scale(d, courant.sens * courant.vitesse), scale(plan(voulue, d), 0.3));
+      v = add(e.v, scale(sub(but, e.v), Math.min(1, 4 * dt)));
+      this.auSol = false;
+    } else if (jpOn)
+      v = add(v, scale(normalize(jp), JOUEUR.jetpack * dt * Math.min(1, length(jp))));
 
     // --- Jet de gaz (Escarbille) : la colonne lance le scaphandre ---
     const jet = forme?.jets?.souffle(e.p, t);
@@ -217,8 +235,9 @@ export class Joueur {
     if (this.givre >= 1) this.mort = 'givre';
 
     // --- Collide-and-slide (sous-pas : jamais plus d'un demi-rayon par itération) ---
+    const chair = this.passee && forme?.dure ? forme.dure : forme;
     const solide = (q: Vec3): number =>
-      Math.min(forme?.sdf(q, t) ?? Infinity, this.obstacle?.(e.corps, q) ?? Infinity);
+      Math.min(chair?.sdf(q, t) ?? Infinity, this.obstacle?.(e.corps, q) ?? Infinity);
     const avantSol = this.auSol;
     const vAvant = v;
     const n = Math.max(1, Math.min(24, Math.ceil((length(v) * dt) / (JOUEUR.rayonCapsule * 0.5))));
@@ -295,12 +314,60 @@ export class Joueur {
     e.v = v;
   }
 
+  /**
+   * Passage d'une face à l'autre de la croûte pendant le Chant. Rend vrai quand le corps bascule :
+   * la verticale suit alors la traversée, pas la pesanteur.
+   */
+  private traverser(forme: Forme, croute: Croute, dt: number, t: number): boolean {
+    const figure = croute.chant.ouverte(t);
+    if (!figure) this.passee = false;
+    const p = this.etat.p;
+    const milieu = add(p, scale(this.haut, JOUEUR.hauteur / 2));
+    if (!figure || this.passee) {
+      this.traversee = null;
+      // Le cristal a durci autour du corps.
+      if (!this.abri && forme.dure!.sdf(milieu, t) < -DIAPASON.prise_m) this.mort = 'cristal';
+      return false;
+    }
+    const d = normalize(milieu);
+    if (!this.traversee) {
+      const sens = croute.entree(milieu);
+      if (!sens || forme.dure!.sdf(milieu, t) > 0) return false;
+      this.traversee = { sens, vitesse: croute.vitesse(d) };
+    }
+    const { sens } = this.traversee;
+    const cible = scale(d, sens);
+    const ang = Math.acos(Math.min(1, Math.max(-1, dot(this.haut, cible))));
+    if (ang > 1e-3) {
+      let axe = cross(this.haut, cible);
+      if (length(axe) < 0.02) axe = this.droite();
+      const a = Math.min(ang, (Math.PI / (DIAPASON.traversee_s * 0.6)) * dt);
+      const u = normalize(axe);
+      // Le corps tourne autour de son milieu, pas de ses pieds.
+      this.haut = normalize(tourner(this.haut, u, a));
+      this.cap = normalize(plan(tourner(this.cap, u, a), this.haut));
+      this.etat.p = sub(milieu, scale(this.haut, JOUEUR.hauteur / 2));
+    }
+    const f = croute.faces(d);
+    const r = length(milieu);
+    const marge = JOUEUR.hauteur / 2 + 0.15;
+    if (sens < 0 ? r < f.dedans - marge : r > f.dehors + marge) {
+      this.traversee = null;
+      this.passee = true;
+      this.etat.v = scale(d, sens * Math.min(1.5, length(this.etat.v)));
+      return false;
+    }
+    return true;
+  }
+
   /** Téléporte le joueur sur la surface du corps, dans la direction `dir` (local). */
   poserSur(corps: string, point: Vec3): void {
     this.etat.corps = corps;
     this.etat.p = point;
     this.etat.v = v3();
-    this.haut = normalize(point);
+    this.haut = this.monde.formes.get(corps)?.croute?.haut(point) ?? normalize(point);
+    this.traversee = null;
+    this.passee = false;
     const c = plan({ x: 0, y: 1, z: 0 }, this.haut);
     this.cap = length(c) > 0.1 ? normalize(c) : normalize(plan({ x: 1, y: 0, z: 0 }, this.haut));
     this.auSol = true;
@@ -313,5 +380,7 @@ export class Joueur {
     this.blessure = 0;
     this.mort = null;
     this.givre = 0;
+    this.traversee = null;
+    this.passee = false;
   }
 }

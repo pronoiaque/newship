@@ -93,6 +93,8 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
   const forme = forme0.sec ?? forme0;
   const givre = forme0.givre;
   if (!forme.hauteur) throw new Error('construireTuile : écorce attendue');
+  // Face interne d'une croûte : la matière est au-dessus, tout se retourne.
+  const sens = forme.interne ? -1 : 1;
   const n = 2 ** k.niveau;
   const u0 = -1 + (2 * k.ix) / n;
   const v0 = -1 + (2 * k.iy) / n;
@@ -114,7 +116,7 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
       const h = (a: number, b: number) => length(pts[b * S + a]!) - forme.rayon;
       const moy = (h(i, j) + h(i + 1, j) + h(i, j + 1) + h(i + 1, j + 1)) / 4;
       const dm = directionCube(k.face, u0 + (i - 0.5) * du, v0 + (j - 0.5) * du);
-      const f = moy - forme.hauteur(dm, t);
+      const f = (moy - forme.hauteur(dm, t)) * sens;
       if (f <= 0.02) continue;
       for (const [a, b] of [
         [i, j],
@@ -127,7 +129,7 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
   for (let q = 0; q < S * S; q++)
     if (fleche[q]! > 0) {
       const p = pts[q]!;
-      pts[q] = scale(p, (length(p) - fleche[q]!) / length(p));
+      pts[q] = scale(p, (length(p) - fleche[q]! * sens) / length(p));
     }
   const epais = givre ? pts.map((p) => givre.epaisseur(normalize(p), length(p) - forme.rayon)) : [];
   if (givre)
@@ -168,7 +170,8 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
     couleurs[w * 4] = c[0];
     couleurs[w * 4 + 1] = c[1];
     couleurs[w * 4 + 2] = c[2];
-    couleurs[w * 4 + 3] = 1;
+    // Le jour n'entre pas dans une cavité.
+    couleurs[w * 4 + 3] = sens < 0 ? 0 : 1;
     w++;
   };
   const normaleEn = (i: number, j: number, grille = pts): Vec3 => {
@@ -176,9 +179,9 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
     const dx = sub(P(i + 1, j), P(i - 1, j));
     const dy = sub(P(i, j + 1), P(i, j - 1));
     let nn = normalize(cross(dy, dx));
-    // Orientation vers l'extérieur.
+    // Orientation vers l'extérieur (vers le centre pour une face interne).
     const p = P(i, j);
-    if (nn.x * p.x + nn.y * p.y + nn.z * p.z < 0) nn = scale(nn, -1);
+    if ((nn.x * p.x + nn.y * p.y + nn.z * p.z) * sens < 0) nn = scale(nn, -1);
     return nn;
   };
   for (let j = 0; j < V; j++)
@@ -193,7 +196,7 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
   for (const [i, j] of bord) {
     const p = P(i + 1, j + 1);
     ecrire(
-      scale(normalize(p), Math.hypot(p.x, p.y, p.z) - prof),
+      scale(normalize(p), Math.hypot(p.x, p.y, p.z) - prof * sens),
       normaleEn(i + 1, j + 1),
       i + 1,
       j + 1,
@@ -216,6 +219,7 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
     const sb = V * V + ((e + 1) % bord.length);
     idx.push(a, b, sa, b, sb, sa);
   }
+  if (sens < 0) idx.reverse();
   const m: Maillage = { positions, normales, couleurs, indices: new Uint32Array(idx), centre };
   if (manteau) m.manteau = manteau;
   const cr = forme.creusements;
