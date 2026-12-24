@@ -5,7 +5,6 @@
  */
 import { type Quat, qConj, qRot } from '../../../physics/quat';
 import { type Vec3, add, length, sub, v3 } from '../../../physics/vec3';
-import type { Segment } from '../structures';
 
 /** Point d'un profil : distance à l'axe, hauteur le long de l'axe (m). */
 export type Pt = readonly [r: number, y: number];
@@ -228,9 +227,5 @@ export class Barre implements Element {
     let k = (x * d.x + y * d.y + z * d.z) / this.l2;
     k = k < 0 ? 0 : k > 1 ? 1 : k;
     return Math.hypot(x - d.x * k, y - d.y * k, z - d.z * k) - (this.ra + (this.rb - this.ra) * k);
-  }
-
-  segment(): Segment {
-    return { a: this.a, b: this.b, ra: this.ra, rb: this.rb, matiere: 'fil' };
   }
 }

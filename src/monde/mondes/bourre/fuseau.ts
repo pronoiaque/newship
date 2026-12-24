@@ -116,6 +116,7 @@ export function batirFuseau(periode_s: number): Outil {
       lampe(pol(salle(coteAnneau(5)) - 0.4, a + 45 * DEG, s * (coteAnneau(5) - 1.6)), cordes);
       if (k % 2) lampe(pol(salle(14) - 0.4, a + 45 * DEG, s * 11), cordes);
     }
+  for (const s of [-1, 1]) lampe(pol(5.4, 0.8, s * (F.pointe_m - 3)), cordes);
   // Le moyeu : deux tourillons de bronze sur l'axe de la culbute.
   const r = F.rayon_m + CEINTURE.saillie;
   for (const s of [-1, 1]) cordes.push(new Barre('bronze', v3(s * (r - 1), 0, 0), v3(s * (r + 2.2), 0, 0), 1.2, 0.8)); // prettier-ignore
@@ -141,6 +142,8 @@ export function batirFuseau(periode_s: number): Outil {
   return new Outil('fuseau', groupes, ancres, lampes, {
     survol: () => F.long_m + 1,
     dedans: (p) => Math.hypot(p.x, p.z) < salle(p.y) + 1,
+    // La taille et ses baies, et l'anneau d'où se lit la Carte.
+    passage: (p) => Math.hypot(p.x, p.z) < salle(0) + 6 && (Math.abs(p.y) < 10 || (Math.abs(Math.atan2(p.z, p.x) - CARTE.a) < 0.5 && p.y < yc + 14 && p.y > yc - 1)), // prettier-ignore
     gravite: (p, mu) => {
       const r2 = Math.max(length(p) ** 2, 1);
       const ro = Math.hypot(p.x, p.z);

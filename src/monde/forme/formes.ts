@@ -46,7 +46,6 @@ import {
   sdEllipsoide,
   sdSphere,
   sdTore,
-  smin,
   soustraction,
   union,
   rotX,
@@ -543,6 +542,7 @@ export class Volume implements Forme {
   emission?: RGB;
   blocs?: BlocsForme;
   outil?: Outil;
+  exclureVegetation?: (p: Vec3) => boolean;
   ancres?: ReadonlyMap<string, Vec3>;
 
   constructor(
@@ -669,6 +669,7 @@ export class Formes {
         const v = new Volume(d.id, R, outil.englobant, (p, t) => outil.sdf(p, t), d.palette);
         v.outil = outil;
         v.ancres = outil.ancres;
+        v.exclureVegetation = (p) => outil.occupe(p);
         v.graviteLocale = (p, _t, mu) => outil.options.gravite(p, mu);
         return v;
       }

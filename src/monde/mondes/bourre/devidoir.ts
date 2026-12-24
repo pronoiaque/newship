@@ -201,6 +201,14 @@ export function batirDevidoir(): Outil {
     // Sur la poulie de renvoi, là où commence le brin visible.
     attache: (d) => pol(RENVOI.x + D.fil_m, Math.atan2(d.z, d.x), 0),
     dedans: (p) => Math.hypot(p.x, p.z) < SALLE.haut + 1.5 && Math.abs(p.y) < D.demi_m,
+    arret: JONCTION_S,
+    // La goulotte et ses rails dehors ; dedans, l'aplomb de la porte et le passage du mur.
+    passage: (p) => {
+      const r = Math.hypot(p.x, p.z);
+      if (r > SALLE.haut) return p.y > RAILS.y[0]! - 2 && p.y < RAILS.y[1]! + 2;
+      const a = Math.atan2(p.z, p.x);
+      return [PORTE.a, PASSAGE.a].some((b) => Math.abs(a - b) < 0.4);
+    },
     // Le tambour attire vers son axe, pas vers un point : on y marche d'aplomb d'une joue à l'autre.
     gravite: (p, mu) => {
       const y = p.y - Math.max(-SALLE.bout, Math.min(SALLE.bout, p.y));

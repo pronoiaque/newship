@@ -39,6 +39,13 @@ export function angleGroupe(g: Groupe, t: number): number {
   return 2 * Math.PI * (((r.tours0 ?? 0) + r.hz * Math.min(t, r.fin ?? Infinity)) % 1);
 }
 
+/** Lampe : sa place dans le repère de son groupe (sans groupe, celui du corps). */
+export type Lampe = Vec3 & { groupe?: string; force?: number };
+
+/** Le groupe ne bouge jamais. */
+export const fixe = (g: Groupe): boolean =>
+  !g.tourne && !g.leve && !g.rouage && !g.vibre && !g.distance;
+
 /** Écart sous lequel un point appartient à la pièce (m). */
 const CONTACT = 0.06;
 /** Au-delà, la distance à la boule suffit (m). */
@@ -62,7 +69,7 @@ export class Outil {
     readonly groupes: readonly Groupe[],
     readonly ancres: ReadonlyMap<string, Vec3>,
     /** Lampes (repère du corps), pour le dessin. */
-    readonly lampes: readonly Vec3[],
+    readonly lampes: readonly Lampe[],
     readonly options: {
       /** Rayon de l'enveloppe dans une direction : ce que l'on survole sans rien toucher. */
       survol: (d: Vec3) => number;
@@ -70,6 +77,12 @@ export class Outil {
       attache?: (d: Vec3) => Vec3;
       /** Dans l'ouvrage, d'où l'on ne peut pas prendre le fil. */
       dedans: (p: Vec3) => boolean;
+      /** À l'abri de l'étoile (dessin) ; par défaut, `dedans`. */
+      clos?: (p: Vec3) => boolean;
+      /** Chemins à garder libres : ni décor ni plante. */
+      passage?: (p: Vec3) => boolean;
+      /** Heure où la machine s'arrête de trembler (s). */
+      arret?: number;
       /** Pesanteur (repère du corps), hors attraction de la Veilleuse. */
       gravite: (p: Vec3, mu: number) => Vec3;
       /** Le sol y tourne : vitesse de la vue autour de +Y (rad/s). */
@@ -108,6 +121,30 @@ export class Outil {
       s = Math.min(s, loin > LOIN ? loin : e.distance(q));
     }
     return s;
+  }
+
+  clos(p: Vec3): boolean {
+    return (this.options.clos ?? this.options.dedans)(p);
+  }
+
+  /** Rien ne pousse ni ne traîne ici : pièces qui bougent, chemins. */
+  occupe(p: Vec3): boolean {
+    if (this.options.passage?.(p)) return true;
+    return this.suivis.some((x) => !fixe(x.g) && this.distance(x, p, 0, 2) < 2);
+  }
+
+  /** Point fixe d'un groupe → repère du corps, à l'instant `t`. */
+  placeDe(nom: string | undefined, p: Vec3, t: number): Vec3 {
+    const g = nom && this.groupes.find((x) => x.nom === nom);
+    if (!g || !g.tourne) return p;
+    const a = angleGroupe(g, t);
+    const c = g.tourne.centre;
+    const [dx, dz] = [p.x - c.x, p.z - c.z];
+    return v3(
+      c.x + Math.cos(a) * dx + Math.sin(a) * dz,
+      p.y,
+      c.z - Math.sin(a) * dx + Math.cos(a) * dz,
+    );
   }
 
   sdf(p: Vec3, t: number): number {

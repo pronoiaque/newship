@@ -1010,6 +1010,32 @@ Pièces mobiles, gorge et Pont, Cité, Archive, rougeoiement. Raisons : `docs/mo
 | `REFLUX.rougeoiement.montee_s` | 65 |
 | `REFLUX.usureAir` | 3 |
 
+### [bourre] — EVO-12
+
+Les outils géants de la ceinture, tournés comme du bois. Choix et mesures : `docs/mondes/bourre.md`.
+
+| Clé | Valeur |
+|---|---|
+| `BOURRE.fuseau.long_m` | 117 |
+| `BOURRE.fuseau.rayon_m` | 44 |
+| `BOURRE.fuseau.paroi_m` | 3 |
+| `BOURRE.fuseau.pointe_m` | 86 |
+| `BOURRE.fuseau.anneaux` | 7 |
+| `BOURRE.devidoir.rayon_m` | 40 |
+| `BOURRE.devidoir.demi_m` | 18 |
+| `BOURRE.devidoir.joue_m` | 46 |
+| `BOURRE.devidoir.tours` | 6 |
+| `BOURRE.devidoir.tour_s` | 140 |
+| `BOURRE.devidoir.fil_m` | 0.5 |
+| `BOURRE.devidoir.noyau_m` | 16 |
+| `BOURRE.devidoir.fil_ms` | 1.8 |
+| `BOURRE.rouet.jante_m` | 112.8 |
+| `BOURRE.rouet.demi_m` | 8 |
+| `BOURRE.rouet.dedans_ms2` | 3 |
+| `BOURRE.rouet.moyeu_m` | 22 |
+| `BOURRE.rouet.noeud_m` | 8 |
+| `BOURRE.rouet.patin_m` | 1.8 |
+
 ### [soufflet] — EVO-09
 
 La respiration, les gorges, la Valve du nord. Choix et mesures : `docs/mondes/soufflet.md`.

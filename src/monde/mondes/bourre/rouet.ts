@@ -6,7 +6,7 @@
 import { BOURRE } from '../../../config/valeurs';
 import { qAxeAngle, qEntre } from '../../../physics/quat';
 import { type Vec3, length, normalize, scale, v3 } from '../../../physics/vec3';
-import { type Groupe, Outil } from './outil';
+import { type Groupe, type Lampe, Outil } from './outil';
 import { Barre, type Element, Paroi, type Pt, Tore } from './tournage';
 
 const O = BOURRE.rouet;
@@ -46,11 +46,16 @@ export function batirRouet(periode_s: number): Outil {
   const w = TOUR / periode_s;
   const versX = qAxeAngle(v3(0, 0, 1), -Math.PI / 2);
   const [R, h] = [O.jante_m, O.demi_m];
-  const lampes: Vec3[] = [];
+  const lampes: Lampe[] = [];
   const roue: Element[] = [];
   const lampe = (e: Element[], p: Vec3, r = 0.24): void => {
     e.push(new Barre('lueur', p, v3(p.x + 0.01, p.y, p.z), r));
-    lampes.push(p);
+    // Le rayon creux est étroit : ses lampes sont petites ; celles de la bande, plus vives.
+    lampes.push(
+      e === roue
+        ? { ...p, force: length(p) > R ? 1.2 : 0.35 }
+        : { ...p, groupe: 'moyeu', force: 1.4 },
+    );
   };
   // --- La jante, sa bande de roulement et ses deux lèvres.
   roue.push(
@@ -162,6 +167,15 @@ export function batirRouet(periode_s: number): Outil {
     },
     attache: (d) => pol(R, Math.atan2(d.z, d.x), Math.max(-6, Math.min(6, (R * d.y) / Math.hypot(d.x, d.z)))), // prettier-ignore
     dedans: (p) => length(p) < O.moyeu_m + 0.5 || (length(p) < R - 1 && p.x > 0 && Math.hypot(p.y, p.z) < PUITS.sas_m + 1), // prettier-ignore
+    clos: (p) => {
+      const c = Math.hypot(p.y, p.z);
+      if (length(p) < O.moyeu_m + 0.5) return true;
+      const sas =
+        Math.hypot(p.x - PUITS.sas_x, c) < PUITS.sas_m + 0.4 && length(p) > COURONNE.dehors - 0.1;
+      return sas || (p.x > PUITS.sas_x && p.x < O.jante_m - 1 && c < PUITS.tube_m + 0.4);
+    },
+    // La trappe, le rayon creux et le sas.
+    passage: (p) => p.x > 0 && Math.hypot(p.y, p.z) < 8,
     vire: (p) => (length(p) < O.moyeu_m ? -w : 0),
     gravite: (p, mu) => {
       const r = Math.max(1e-3, length(p));

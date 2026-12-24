@@ -1190,7 +1190,7 @@ export class Jeu {
     const pxParRad = this.engine.getRenderHeight() / this.camera.fov;
     this.vue.mettreAJour(t, oeil, this.camera, pxParRad, vaisseau);
     this.vueReperes.mettreAJour(this.epingles.toutes(), this.nacelles);
-    this.vueSupports.mettreAJour(this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps);
+    this.vueSupports.mettreAJour(this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps, t);
     const jv = this.joueur;
     this.habitants?.mettreAJour(
       this.enPause ? 0 : Math.min(0.1, this.engine.getDeltaTime() / 1000),
@@ -1376,6 +1376,7 @@ export class Jeu {
     if (this.mode !== 'combinaison') return 0;
     const j = this.joueur;
     const oeil = add(j.etat.p, scale(j.haut, 1));
+    if (this.monde.formes.get(j.etat.corps)?.outil?.clos(oeil)) return 1;
     const s = this.monde.formes.get(j.etat.corps)?.creusements?.percee(oeil) ?? 1;
     return Math.max(0, Math.min(1, -s / 1.5));
   }
