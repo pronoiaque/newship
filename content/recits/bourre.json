@@ -1,0 +1,430 @@
+{
+  "arc": "bourre",
+  "lieux": [
+    {
+      "id": "fu1",
+      "voix": "tisserand",
+      "description": "Le ciel tourne dans l’ouverture, étoile comprise, alors je regarde mes bottes. Elles sont bien posées, tout au bout de l’astéroïde, sur un bois fileté et luisant. Une inscription en fait le tour.",
+      "titre": "L’avis de la pointe nord",
+      "fragment": "Avis aux nouveaux. Fuseau tourne vite, et ce qui tourne vite jette tout vers ses bouts. Ton bas est donc ici, à la pointe. Ton camarade de la pointe sud a le sien là-bas, et vous vous parlez tête contre tête. N’essaie pas de le convaincre qu’il est à l’envers. Il dira la même chose de toi.",
+      "porte": [
+        "F-FUSEAU-CENTRI"
+      ],
+      "variantes": [
+        {
+          "description": "Une clé de bois, une pelote, un bol fendu. Tout ce petit monde s’est ramassé dans la cuvette du bout. J’y glisse à mon tour, sur les fesses, sans pouvoir me retenir à grand-chose.",
+          "fragment": "Tu as perdu une bobine ? Cherche dans une pointe, jamais au milieu. Fuseau tourne si fort qu’il chasse tout vers ses deux bouts, les outils comme les gens. Le jour où il s’arrêterait, tu flotterais, et la bobine aussi. Nous ne l’arrêterons pas pour une bobine."
+        }
+      ]
+    },
+    {
+      "id": "fu2",
+      "voix": "vime",
+      "description": "Plus je m’approche de la taille de Fuseau, plus mes pas deviennent longs et mous. Un carnet est attaché à une cheville de bois. Sa ficelle ondule sans se décider pour un côté.",
+      "titre": "Le carnet à la ficelle",
+      "fragment": "Fait le tour par la pointe nord, puis par la pointe sud. Pas d’entrée. J’ai les chevilles en compote. La porte est au milieu, à la taille, là où l’on ne pèse plus rien. On la rate en marchant. Il faut se lâcher, flotter, et la poignée arrive dans la main.",
+      "porte": [
+        "K-fu2"
+      ],
+      "variantes": [
+        {
+          "description": "Un crayon tourne lentement devant moi, sans tomber. Autour, la coque se resserre en un anneau lisse, avec une rainure que mes gants suivent sans peine.",
+          "fragment": "Relevé de Fuseau, deuxième essai. Au nord, on pèse. Au sud, on pèse. Juste entre les deux, plus rien, mon crayon flotte. C’est aussi là que j’ai trouvé la porte. Logique : qui irait hisser des ballots par un endroit où ils sont lourds ? Moi, visiblement, toute la matinée."
+        }
+      ]
+    },
+    {
+      "id": "fu3",
+      "voix": "tisserand",
+      "description": "Des écheveaux gris pendent à la paroi, rêches comme du crin. Un peu plus loin sur le même crochet, la fibre s’amincit, pâlit, et finit en un seul brin ivoire qui éclaire mes gants.",
+      "titre": "La leçon de filage",
+      "fragment": "Prends la fibre brute des cailloux voisins, la grise, celle qui gratte. Accroche un bout au nord, un bout au sud. Laisse tourner Fuseau : c’est lui qui tord, toi tu alimentes. Ce qui en sort, c’est notre fil, l’ivoire, le vrai. S’il casse, tu as été pingre.",
+      "porte": [
+        "K-fu3"
+      ],
+      "variantes": [
+        {
+          "description": "L’atelier a gardé ses paniers pleins. La bourre y est emmêlée de poussière et de petits cailloux. Un tabouret est vissé au mur. Son jumeau lui fait face, pieds en l’air.",
+          "fragment": "Compte de la journée. Entrés : trente paniers de bourre, ramassés sur toute la ceinture, gravier compris. Sortie : une bobine de fil ivoire, et ma manche, prise dedans. On croit que Fuseau est un caillou. C’est un outil. Il n’a jamais rien fait d’autre que filer."
+        }
+      ]
+    },
+    {
+      "id": "fu4",
+      "voix": "carnet",
+      "description": "Cette pointe est plus usée que l’autre. Le bois est creusé de traits fins, polis par le passage. Quand la lumière de l’étoile balaie la coupole, ils ressortent une seconde, puis s’effacent.",
+      "titre": "Les traits de la pointe sud",
+      "fragment": "J’ai pris ces traits pour de l’usure. J’attends que la lumière repasse. Un rond au centre, d’autres ronds autour, chacun à sa distance, et un petit caillou à côté de certains. Je connais cette disposition. Je cherche Osier. Je le trouve sous mon talon. La pointe sud est une carte gravée, et je marche dessus.",
+      "porte": [
+        "K-fu4"
+      ],
+      "variantes": [
+        {
+          "description": "Ça accroche sous mes semelles. Des rainures partent dans tous les sens, les unes creusées à l’outil, les autres par des siècles de pieds. Un chiffon est resté coincé dans la plus profonde.",
+          "fragment": "Je frotte avec ma manche. La résine noire part, le dessin reste : l’étoile au milieu, les mondes sur leurs cercles, et d’autres traits encore qui vont de l’un à l’autre. Une carte, gravée dans toute la pointe sud. Une flèche monte le long de la paroi. Je la suis des yeux : la suite est plus haut."
+        }
+      ]
+    },
+    {
+      "id": "fu5",
+      "voix": "tisserand",
+      "description": "Des clous de bronze sont plantés dans la paroi courbe, et des fils vont de l’un à l’autre. Sous chaque clou, une petite case. J’effleure un brin : trois clous plus loin, un autre remue.",
+      "titre": "La case du passeur",
+      "fragment": "Un clou, c’est un monde. Un brin, c’est un vrai fil, dehors, qui va d’un monde au suivant. Regarde comme ils se rejoignent : d’où que tu partes, tu arrives partout. Et on s’y accroche, oui, on voyage avec. Pas à mains nues, tu y laisserais les doigts. La bonne prise s’apprend chez les gens de Dévidoir.",
+      "porte": [
+        "F-CARTE-FILS"
+      ],
+      "variantes": [
+        {
+          "description": "La paroi est piquée de bronze du sol au plafond. Les brins font une toile à trous, où je retrouve l’ordre des mondes en partant de l’étoile. Un tiroir est resté ouvert.",
+          "fragment": "On me demande à quoi servent les fils du ciel. À tenir les mondes ensemble, d’abord. À passer de l’un à l’autre, ensuite. Suis les brins avec le doigt : tout se touche, aucun monde n’est au fond d’une impasse. Le voyageur s’accroche au fil et se retrouve chez le voisin. Pour le tour de main, demande à la Salle des poulies."
+        }
+      ]
+    },
+    {
+      "id": "fu6",
+      "voix": "tisserand",
+      "description": "Une guérite de fil, juste assez large pour s’asseoir. Par la fente, on surveille un grand morceau de ciel. Une perche est appuyée au mur. Le sol est jonché de cailloux gros comme le poing.",
+      "titre": "Le nœud de la guérite",
+      "fragment": "Mon tour de veille. Un gravier arrive par la gauche, de la taille d’une tête. S’il touche les fils, il en coupe trois. Je sors la perche, je pousse, il passe à côté. Le suivant est pour ce soir. On m’a promis un remplaçant au printemps. Je ne sais plus quel printemps.",
+      "porte": [
+        "K-fu6"
+      ],
+      "variantes": [
+        {
+          "description": "L’abri tourne le dos à l’atelier et regarde dehors. Un siège creusé par l’usage, une perche ébréchée, des encoches dans le montant. J’en compte six rangées avant d’abandonner.",
+          "fragment": "Une encoche par pierre détournée. Les fils passent juste derrière moi, je les entends quand il fait calme. Rien ne les touche tant que je suis là : je vois venir le débris, je tends la perche, il change d’avis. La seule nuit où j’ai dormi, il a fallu recoudre jusqu’au matin."
+        }
+      ]
+    },
+    {
+      "id": "fu7",
+      "voix": "vime",
+      "description": "L’axe de Fuseau me passe sous le ventre, épais comme un tronc, et le ciel fait sa ronde autour. Quelques feuilles sont coincées dans une fente du bois, écrites petit, au crayon gras.",
+      "titre": "Le relevé du moyeu",
+      "fragment": "Du moyeu part un seul fil. Je l’ai visé au compas, trois fois : il va droit sur Dévidoir, le gros tambour d’à côté. Je l’ai pincé. Il a répondu. Je n’ai pas insisté. J’ai traversé la moitié du système en panier, et c’est une ficelle qui m’intimide.",
+      "porte": [
+        "K-fu7"
+      ],
+      "variantes": [
+        {
+          "description": "Au centre exact, l’axe. Il ne pèse rien, moi non plus, et pourtant il ronfle assez fort pour me faire vibrer les dents. Un brin clair en sort et s’en va dehors, très droit.",
+          "fragment": "Question du soir : où va le brin du moyeu ? Réponse, après une heure à plat ventre avec la lunette : chez Dévidoir. Il y entre par le côté. Fuseau fabrique, Dévidoir enroule, et la livraison passe par là. C’est mieux organisé que ma soute."
+        }
+      ]
+    },
+    {
+      "id": "dv1",
+      "voix": "tisserand",
+      "description": "Un tambour grand comme une colline, strié de rainures. Un fil plus épais que moi le quitte et file vers une roue, là-bas, petite et claire dans le noir. Sur l’étagère, des tablettes percées de trous.",
+      "titre": "Les tablettes de la bobine-mère",
+      "fragment": "Horaire du grand fil. Au lever, il est tout entier sur le tambour. Il sort, il s’allonge, il vise Rouet. À la septième minute, il a fait la moitié du chemin. À la quatorzième, il touche la roue et se tend. Avant, il pend dans le vide et ne mène nulle part. Après, il y est, et il y reste.",
+      "porte": [
+        "F-DEVIDOIR-FIL"
+      ],
+      "variantes": [
+        {
+          "description": "Je longe le tambour sans en voir le bout. Le fil part au-dessus de ma tête, énorme, et s’amincit en direction de Rouet. Des jetons de bois s’alignent sur l’étagère, du plus clair au plus foncé.",
+          "fragment": "Quatorze jetons, un par minute depuis le lever. À chaque jeton, le fil sorti de Dévidoir s’est rapproché de Rouet. Pose le quatorzième et regarde : il touche. Un apprenti a voulu sauter au treizième. Il lui manquait la longueur d’une rue. On l’a repêché, et on a peint le dernier jeton en noir."
+        }
+      ]
+    },
+    {
+      "id": "dv2",
+      "voix": "tisserand",
+      "description": "Deux mâchoires de bois serrent un axe plus large que la place de Claie. De la poussière de fibre dans les dents, une coulure d’huile, un chiffon raidi pendu au levier.",
+      "titre": "La consigne du frein",
+      "fragment": "Ne touche pas au frein, il est réglé. La même longueur de fil sort à chaque battement, au début comme à la fin, que le tambour soit gros ou maigre. Mesure une minute, et tu sauras où il en sera dans cinq. J’ai mis trois saisons à obtenir ça. Alors, les mains dans les poches.",
+      "porte": [
+        "K-dv2"
+      ],
+      "variantes": [
+        {
+          "description": "Les engrenages sont en fil, des brins roulés si serré qu’on dirait de la corne. Chaque dent entre dans la suivante sans jeu. À hauteur d’yeux, une règle graduée, polie au milieu par les pouces.",
+          "fragment": "Mesuré au lever : une règle de fil par battement. Mesuré plus tard : une règle. Mesuré par Lisse, qui ne croit personne : une règle. Le mécanisme ne s’emballe pas, il ne faiblit pas, il donne toujours autant de fil dans le même temps. Le cuisinier règle ses œufs dessus."
+        }
+      ]
+    },
+    {
+      "id": "dv3",
+      "voix": "tisserand",
+      "description": "Au bout du fil, un crochet lesté, large comme une selle, et le vide des deux côtés. Des sangles usées pendent au métal. La peinture a disparu là où l’on poserait les cuisses.",
+      "titre": "Gravé sur le crochet",
+      "fragment": "Une place assise. Installe-toi sur le crochet, passe la sangle, rentre tes filaments. Le fil avance tout seul, et tu avances avec lui. Quand ça cogne, tu es à Rouet, tu descends. C’est long, il va au pas d’un promeneur. Prends de quoi manger. Ne fais pas de grands signes à ceux qui sont restés.",
+      "porte": [
+        "K-dv3"
+      ],
+      "variantes": [
+        {
+          "description": "Le fil finit par un crochet de métal noir, tourné vers la roue lointaine. Le dessus brille, poli par des générations de fonds de culotte. J’essaie la place. Elle est froide.",
+          "fragment": "Règlement du bout du fil. On monte au départ. On ne freine pas avec les pieds. On ne chante pas à deux. Le fil porte son cavalier devant lui, jusqu’à Rouet, sans moteur et sans effort. Là-bas, une main se tend, en principe. S’il n’y a personne, saute quand même, la roue est large."
+        }
+      ]
+    },
+    {
+      "id": "dv4",
+      "voix": "tisserand",
+      "description": "Neuf poulies, la plus petite plus haute que moi. Le fil passe de l’une à l’autre et vibre à peine. Contre le mur, une rangée de crochets vides, chacun avec l’ombre d’un peigne peinte derrière.",
+      "titre": "La leçon des passeurs",
+      "fragment": "Pour les nouveaux passeurs. Prends ton peigne, celui qui sert à lire. Choisis un fil tendu, bien raide : un fil mou ne tire personne. Plante les dents en travers du brin et serre le manche à deux mains. Ne pousse pas, ne marche pas. La tension te prend et t’emmène. Ton seul travail, c’est de ne pas lâcher.",
+      "porte": [
+        "F-ACCROCHE"
+      ],
+      "variantes": [
+        {
+          "description": "Les poulies montent jusqu’au plafond, creusées au milieu par le passage du fil. Au sol, deux empreintes de pieds enfoncées dans le bois, côte à côte, devant le brin le plus raide.",
+          "fragment": "Première fois : j’ai poussé avec les jambes, j’ai lâché, on a ri. Recommence, m’a dit la passeuse. Vérifie que le fil est raide, sinon laisse. Fais mordre le peigne en travers du brin. Puis attends. Le fil est tendu, il tire, et tu pars avec lui. Deuxième fois : j’ai perdu une botte, mais pas le peigne."
+        },
+        {
+          "description": "Une silhouette de fil est clouée au mur, grandeur nature. Elle tient un peigne au-dessus de sa tête, les dents prises dans un vrai brin. Ses pieds ne touchent pas terre.",
+          "fragment": "Questions d’élèves. Et si le fil pend ? Les dents du peigne mordent, et tu restes là. Il faut un fil tendu. De quel côté dois-je pousser ? D’aucun. Le peigne est accroché, la tension tire, tu suis. Et si je lâche ? Personne n’a jamais posé cette question deux fois."
+        }
+      ]
+    },
+    {
+      "id": "dv5",
+      "voix": "tisserand",
+      "description": "Des écheveaux jusqu’au fond, par milliers, enfilés sur des perches. Beaucoup de perches sont nues. J’avance entre les rangs, et la poussière de fibre me colle aux gants.",
+      "titre": "Le nœud des sorties",
+      "fragment": "Sorties de la réserve, à jour. Pour l’anneau d’Ourlet : onze mille écheveaux. Pour les fils entre les mondes : quatre mille. Pour Maille, pour les soufflets, pour nos lits : le reste. Fibre venue d’ailleurs : aucune. Tout ce que nous avons tissé est parti de cette ceinture, et je peux dire de quelle perche.",
+      "porte": [
+        "K-dv5"
+      ],
+      "variantes": [
+        {
+          "description": "Je tire un écheveau du bas de la pile. Toute la rangée soupire et se tasse. Une étiquette nouée pend à chaque perche, même à celles qui n’ont plus rien à porter.",
+          "fragment": "On me réclame du fil d’un autre endroit. Il n’y a pas d’autre endroit. Le lien qui tient ta lune, la corde de ton berceau, le grand anneau que tu montres aux enfants : même fibre, même Bourre, même porte de sortie. Je noue une étiquette par écheveau. Il m’en faudra d’autres. Des étiquettes, pas des écheveaux."
+        }
+      ]
+    },
+    {
+      "id": "dv6",
+      "voix": "tisserand",
+      "description": "Une ouverture ronde, bordée de feutre usé. Vers l’étoile, une grosse tache ocre. Vers la nuit, une bille grise. Je passe la tête d’un côté, puis de l’autre, sans trouver laquelle je préfère.",
+      "titre": "Gravé dans l’embrasure",
+      "fragment": "Vers l’étoile, l’ocre qui enfle et se vide, c’est Soufflet. Vers le large, le gris, c’est Reflux, où tout va à rebours. Nous habitons la bande entre les deux. Les gens du souffle nous trouvent lents. Ceux du rebours nous souhaitent bonne nuit le matin. On finit par répondre.",
+      "porte": [
+        "K-dv6"
+      ],
+      "variantes": [
+        {
+          "description": "Deux coussins dans l’embrasure de la fenêtre, un tourné vers l’étoile, un vers le large. J’essaie les deux. Le second est plus creusé. En bas, les cailloux de la ceinture défilent sans bruit.",
+          "fragment": "Coussin de gauche : Soufflet, qui respire. Coussin de droite : Reflux, qui remonte sa journée. La Bourre passe au milieu, tout du long, haie mitoyenne entre deux voisins qui ne vivent pas à la même heure. Je prends mon repas ici. Je change de coussin pour le dessert."
+        }
+      ]
+    },
+    {
+      "id": "qu1",
+      "voix": "tisserand",
+      "description": "Je m’enfonce jusqu’aux genoux dans une toison blonde, sèche, qui crisse. Aucun rocher dessous, ou alors très profond. Un nœud gris dépasse, gros comme une borne de chemin.",
+      "titre": "La borne des fileurs",
+      "fragment": "À qui arrive en machine : éteins avant de toucher. Cette fibre est si sèche qu’un souffle de réacteur suffit. Elle prend, et tout le manteau y passe, avec toi au milieu. Coupe le moteur en l’air et laisse-toi tomber les derniers mètres. C’est épais, ça amortit. Tu auras l’air bête, et des sourcils.",
+      "porte": [
+        "F-QUENOUILLE-FEU"
+      ],
+      "variantes": [
+        {
+          "description": "Les fibres se dressent à mon passage et se collent à ma combinaison. Plus sèches que l’étoupe de Jonc. Une borne nouée se tient là, bien en vue, à l’endroit le plus plat.",
+          "fragment": "Rappel, puisque le rappel précédent a brûlé avec son poteau. Un réacteur allumé contre la bourre, c’est le feu, tout de suite et partout. On coupe avant, on se pose éteint, on ne rallume qu’une fois remonté d’un bond. Les fileurs avaient mis un an à la peigner, cette colline."
+        }
+      ]
+    },
+    {
+      "id": "qu2",
+      "voix": "vime",
+      "description": "Un grand rond noir dans la toison, où rien n’a repoussé. Au centre, trois marques de patins, et une planchette plantée dans la cendre, écrite au charbon.",
+      "titre": "La planchette au charbon",
+      "fragment": "Pardon pour le trou. Jonc m’avait prévenue : jamais sur un caillou de fibres. J’ai posé la Mésange réacteur allumé, parce que je calculais autre chose. Dégâts : une clairière, un patin, une manche. La prochaine fois, je coupe avant. Et je calcule après. Vime.",
+      "porte": [
+        "K-qu2"
+      ],
+      "variantes": [
+        {
+          "description": "La cendre est fine, grise, avec des traces de patins moins larges que ceux de la Nasse. Le décollage a labouré le sol. Un bout de toile cirée bleue est resté collé, à moitié fondu.",
+          "fragment": "Rapport de pose, sans indulgence. Appareil : la Mésange. Pilote : moi, Vime. Réacteur : allumé. Sol : inflammable. Résultat : je suis repartie dans ma propre fumée, et ce rond noir est à moi. Je l’écris au charbon. Ce n’est pas ce qui manque."
+        }
+      ]
+    },
+    {
+      "id": "qu3",
+      "voix": "vime",
+      "description": "La fibre se resserre en nid. Au milieu, une chose brune et lisse, presque aussi haute que moi, fendue d’une ligne claire. Sur l’étagère, une loupe vannière et un papier plié.",
+      "titre": "Le papier plié sous la loupe",
+      "fragment": "J’ai cru à une pierre. C’est une graine de saule, les mêmes veines que celles de Claie, en mille fois plus gros. J’ai piqué à l’aiguille : vert dedans. Elle dort. Ici, ni terre ni eau, elle dormira toujours. Dans la boue d’Osier, elle lèverait en une saison. Trop lourde pour la Mésange. J’ai essayé.",
+      "porte": [
+        "K-qu3",
+        "F-GRAINE-SAULE"
+      ],
+      "variantes": [
+        {
+          "description": "Il fait sombre et presque doux. Les brins forment une coque autour d’une masse brune, veinée, tiède sous la paume. Une aiguille est restée plantée dans son bouchon, à côté d’un papier plié en quatre.",
+          "fragment": "Examen. Écorce : saule. Taille : une barrique, deux avec la pointe. État : vivante, elle a suinté quand j’ai piqué. Il lui manque de la boue, de la pluie, une berge. En somme, Osier. Si tu as une soute plus grande que la mienne, emporte cette graine et plante-la chez nous. Loin des maisons, tout de même."
+        }
+      ]
+    },
+    {
+      "id": "qu4",
+      "voix": "tisserand",
+      "description": "Des cadres par centaines, tous inclinés du même côté. Les fibres y sont peignées à plat, si fines que la lumière passe au travers. Derrière, ma main devient toute rouge.",
+      "titre": "Le nœud du premier cadre",
+      "fragment": "Étends la fibre mouillée sur le cadre, bien en face de la Veilleuse. Elle est loin, elle prend son temps, et sa chaleur ne casse pas le brin. Quand le dessus est blond, retourne. Tu peux t’asseoir dans la lumière en attendant. Tout le monde fait semblant de surveiller.",
+      "porte": [
+        "K-qu4"
+      ],
+      "variantes": [
+        {
+          "description": "Je passe entre deux rangées de claies, et toutes regardent l’étoile. De ce côté, la fibre est blonde. Dessous, à l’ombre, elle est restée grise et poisseuse.",
+          "fragment": "Le feu irait plus vite, dit le nouveau. Le feu a déjà mangé un hangar. L’étoile sèche une claie en un jour et ne réclame rien. Le matin, nous tournons les cadres vers elle. Le soir, nous ramassons. Voilà tout le métier. Le nouveau a demandé ce qu’on faisait entre les deux."
+        }
+      ]
+    },
+    {
+      "id": "qu5",
+      "voix": "carnet",
+      "description": "La hutte est bâtie autour d’un peigne haut comme trois étages. Ses dents de cuivre luisent sous la poussière. Une mèche de fibre y est encore prise, à moitié démêlée.",
+      "titre": "Les dents du grand peigne",
+      "fragment": "Je sors mon Peigne et je le lève devant le grand. Même dos courbe, même cuivre, et la quatrième dent un peu tordue. Sur le mien, je croyais à un défaut. À Claie, on a dû trouver un peigne de cardeur, un petit, et le refaire à l’identique, dent tordue comprise. Je ne dirai rien à Clisse.",
+      "porte": [
+        "K-qu5"
+      ],
+      "variantes": [
+        {
+          "description": "Un toit de fibre, un tabouret, et ce peigne immense planté dans le sol. Une gravure montre de longues mains qui tirent la bourre entre les dents.",
+          "fragment": "La gravure donne les mesures de l’outil. Dos courbe, vingt-deux dents, un manche à deux creux. Je compte sur mon Peigne : vingt-deux, dos courbe, deux creux. Avec nos trois doigts, un seul creux suffisait. Nos artisans ont recopié celui du cardeur sans oser rien enlever."
+        }
+      ]
+    },
+    {
+      "id": "qu6",
+      "voix": "carnet",
+      "description": "Un fil court tout autour de la pièce, de clou en clou. À un bout, un point rouge, sans flamme et sans fumée. Dessous, sur l’étagère, une coupelle avec un soupçon de cendre.",
+      "titre": "L’étiquette du fil d’allumage",
+      "fragment": "L’étiquette dit : un cheveu de brûlé chaque fois que le jour recommence. J’approche la lampe. La partie noire est plus courte que mon ongle. Le reste fait le tour des murs, et la suite dort en pelote dans un panier. On avait prévu beaucoup plus de réveils que je n’en ai eu.",
+      "porte": [
+        "K-qu6"
+      ],
+      "variantes": [
+        {
+          "description": "Dans la pénombre, une braise minuscule au bout d’un fil. J’attends de la voir avancer. J’attends encore. Des marques régulières sont peintes sur le mur, à un doigt l’une de l’autre.",
+          "fragment": "Une marque pour cent recommencements de la journée, c’est noué sous l’étagère. La braise n’a même pas atteint la première. Je refais le compte de mes réveils dans le hamac. Puis je suis les marques avec la lampe. Elles vont jusqu’à la porte, passent dessus, et continuent sur l’autre mur."
+        }
+      ]
+    },
+    {
+      "id": "ro1",
+      "voix": "tisserand",
+      "description": "La roue passe au-dessus de moi, immense, et grince à intervalles réguliers. Dans son flanc, une ouverture défile puis s’en va. Je suis sur une rampe fixe, rayée par beaucoup de départs ratés.",
+      "titre": "Gravé au bord de la rampe",
+      "fragment": "La porte est dans la roue. Toi, tu es sur la rampe. Elles se font face une fois par tour, et le tour dure une minute. Tu viens de la manquer ? Ne cours pas après. Compte soixante, elle revient au même endroit. À cinquante-cinq, plie les genoux. À soixante, saute.",
+      "porte": [
+        "F-ROUET-ALIGN"
+      ],
+      "variantes": [
+        {
+          "description": "Rouet tourne sans hâte au bout de la rampe. Un trou rond glisse devant moi, sombre, assez grand pour trois personnes. Le temps de me décider, il est déjà parti vers le haut.",
+          "fragment": "Chanson de la rampe. Elle se chante sans se presser et dure une minute juste, le temps d’un tour de roue. Au premier mot, l’entrée est devant toi. Au dernier, elle y est de nouveau, et tu sautes. Si tu chantes faux, compte jusqu’à soixante. La roue ne fait pas la différence. Nous, si."
+        }
+      ]
+    },
+    {
+      "id": "ro2",
+      "voix": "carnet",
+      "description": "Ici, rien ne tourne. Les rayons arrivent de partout et se perdent dans une boule de fils plus haute que la Hune. Des ivoires, des verts d’eau, des gris. Je n’entends plus grincer la roue.",
+      "titre": "Croquis du moyeu",
+      "fragment": "Je suis un brin du doigt. Il est couvert de poussière ocre, il vient de Soufflet. Son voisin est raide de givre. Un autre porte le pollen doré de chez nous. Il en arrive de chaque monde, et tous entrent dans le même nœud. Je cherche un fil qui passerait à côté. Je n’en trouve pas.",
+      "porte": [
+        "K-ro2"
+      ],
+      "variantes": [
+        {
+          "description": "Le moyeu ne bouge pas. C’est la roue qui tourne autour, et mon estomac met du temps à l’admettre. Devant moi, un nœud énorme, où l’on entre presque comme dans un fourré.",
+          "fragment": "Je dessine le nœud, puis je note d’où vient chaque fil. Osier. Diapason, qui tinte. Reflux. Ourlet. La petite lune de Lisière, avec sa suie. J’arrive au bas de la page et il en entre encore. Tout le système est attaché ici, au moins par un bout. J’écris les derniers dans la marge."
+        }
+      ]
+    },
+    {
+      "id": "ro3",
+      "voix": "tisserand",
+      "description": "Une rosace de leviers, un par fil. Chaque fil sort par sa fente et disparaît dans le noir. Certains pendent, d’autres sont droits comme des règles. Au milieu, un nœud à hauteur de main.",
+      "titre": "Le nœud des départs",
+      "fragment": "Pour partir d’ici. Choisis ton monde et trouve son fil. Attends qu’il soit tendu, raide d’un bout à l’autre : cela n’arrive pas à toute heure. À ce moment-là, à pied, approche-toi, accroche ton peigne au brin et tiens bon. Le fil te tire jusqu’au monde où il est attaché. Laisse ta machine, elle ne passe pas.",
+      "porte": [
+        "V-VOYAGE-FIL"
+      ],
+      "variantes": [
+        {
+          "description": "Des fils partent vers tous les murs, chacun dans son anneau. Un levier, un petit dessin gravé, un monde. Je reconnais Dévidoir à son tambour. Devant chaque anneau, le sol est usé en demi-lune.",
+          "fragment": "Exemple, pour les lents, dont je suis. Je veux aller à Dévidoir. Avant la quatorzième minute, son fil n’arrive pas jusqu’ici : je m’assieds. À la quatorzième, il se tend. Je vais au fil, à pied, j’y accroche mon peigne, et il me tire jusqu’à Dévidoir. Pour un autre monde, même geste : son fil, à son heure."
+        },
+        {
+          "description": "La salle bourdonne. Une gravure montre un levier baissé et un fil qui pend, puis un levier levé et un fil bien droit. Le nœud du centre est poli par des centaines de mains.",
+          "fragment": "Mes trois départs ratés. Le premier, le fil était mou : j’ai pendu là, avec mon peigne. Le deuxième, il était tendu, et mon peigne sur mon lit. Le troisième, tout était bon, sauf le fil : je voulais Maille, j’ai eu Reflux. Alors regarde quel monde il relie, attends qu’il soit raide, accroche le peigne. Il te tirera jusqu’au bout."
+        }
+      ]
+    },
+    {
+      "id": "ro4",
+      "voix": "tisserand",
+      "description": "Je cours sur le bord de la roue, et la roue court avec moi. Mes jambes retrouvent un pas qu’elles connaissent. Une étagère est vissée là, avec des cailloux d’essai et une balance à ressort.",
+      "titre": "Les pesées de la jante",
+      "fragment": "Entraînement obligatoire avant tout départ pour Osier. La jante est réglée : tu y pèses ce que tu pèseras là-bas, ton seau aussi. Un caillou lâché du genou met le même temps à tomber. Si tu t’essouffles ici, tu t’essouffleras au bord de la rivière. N’accuse pas la roue.",
+      "porte": [
+        "K-ro4"
+      ],
+      "variantes": [
+        {
+          "description": "Une piste de bois fait tout le tour de Rouet. Des sandales longues et étroites traînent près d’une balance. Je saute une fois, pour voir. Je retombe exactement quand je m’y attends.",
+          "fragment": "Pesées comparées. Un panier d’argile, sur Osier : sept crans. Le même panier, sur la jante : sept crans. Au moyeu, il flotte, mais personne ne porte de panier au moyeu. Ceux qui ont vécu sur Osier viennent marcher ici le soir. Ils ferment les yeux et font un tour complet."
+        }
+      ]
+    },
+    {
+      "id": "ro5",
+      "voix": "tisserand",
+      "description": "Des bobines neuves, alignées par taille, jamais entamées. Elles brillent plus fort que les vieux fils. Chaque étiquette porte le même petit dessin : une boule entourée d’un cercle.",
+      "titre": "Le bon de commande",
+      "fragment": "Commande d’Ourlet, urgente. L’anneau perd ses mailles. Il faut du fil neuf, assez long pour faire le tour de la planète sans raccord. Quarante bobines sont prêtes. On devait venir les prendre ce matin. J’ai gardé la dernière sur mes genoux, pour ne pas fermer trop vite.",
+      "porte": [
+        "K-ro5"
+      ],
+      "variantes": [
+        {
+          "description": "Des bobines empaquetées, une brouette, une feuille de fil nouée à la porte. Il ne manque que le livreur. Le fil neuf éclaire l’atelier à lui tout seul.",
+          "fragment": "Pour : l’anneau d’Ourlet. Quantité : ce que tu peux porter, puis reviens. Motif : il se défait plus vite qu’on ne le reprise. Qualité : la meilleure, c’est une étoffe que tout le monde voit d’en bas. Départ : par la prochaine Navette. Cette ligne-là n’est pas cochée."
+        }
+      ]
+    },
+    {
+      "id": "ro6",
+      "voix": "tisserand",
+      "description": "Un siège haut, creusé par un dos étroit. Devant, mille fils arrivent en éventail. Un tableau percé de trous couvre le mur, et une petite étagère porte des chevilles de rechange.",
+      "titre": "Le tableau à chevilles",
+      "fragment": "Au tableau, une ligne par fil, un trou par minute. Une cheville : le fil est tendu, laisse passer. Un trou vide : il est mou, personne ne monte, même pas le chef. Pour Dévidoir, les chevilles commencent à la quatorzième minute. Les autres fils ont chacun leur heure, toujours la même. Regarde avant de courir.",
+      "porte": [
+        "F-HORAIRES-FILS"
+      ],
+      "variantes": [
+        {
+          "description": "Le siège pivote encore. D’ici, on voit chaque fil entrer dans la salle. Les chevilles du tableau dessinent des escaliers, une marche ici, une autre plus loin. Mille lignes, et aucune pareille.",
+          "fragment": "On me réveille pour avoir un fil. Je demande lequel, et pour quelle heure. Les mondes tournent, l’écart change, et chaque fil ne se raidit qu’à son moment. Celui de Dévidoir : quatorze minutes après le lever, pas treize. C’est écrit au tableau, ligne par ligne. On repart fâché, on revient à l’heure."
+        }
+      ]
+    },
+    {
+      "id": "ro7",
+      "voix": "tisserand",
+      "description": "Un fil seul, à l’écart des autres, sort par le côté de la roue. Je le suis des yeux jusqu’à le confondre avec les étoiles. Il est glacé, même à travers le gant.",
+      "titre": "La plaque du long fil",
+      "fragment": "Ne pas confondre avec les fils de tous les jours. Celui-ci dépasse la dernière planète et va jusqu’aux Confins. Emporte de quoi respirer, de quoi manger, et quelqu’un à qui parler. Il est solide, nous l’avons vérifié souvent. Chacun a trouvé une excellente raison de ne pas l’essayer.",
+      "porte": [
+        "K-ro7"
+      ],
+      "variantes": [
+        {
+          "description": "Une plaque, un anneau, et ce brin plus épais que ses voisins qui s’en va tout droit, loin de l’étoile. Le plancher n’a pas une rayure devant lui.",
+          "fragment": "Destination : les Confins. Arrêts : aucun. Passé Frimas, tu ne verras plus rien sur les côtés, c’est normal, il n’y a plus rien. L’aiguilleur me demande chaque matin si la place est prise. Je réponds qu’elle est libre. Il l’inscrit quand même."
+        }
+      ]
+    }
+  ]
+}
