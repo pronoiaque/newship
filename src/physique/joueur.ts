@@ -5,12 +5,14 @@ import {
   ESCARBILLE,
   JOUEUR,
   LISIERE,
+  REFLUX,
   SOUFFLET,
 } from '../config/valeurs';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import type { Monde } from '../monde/monde';
 import type { Forme } from '../monde/forme/formes';
 import type { Croute } from '../monde/mondes/croute';
+import { type Piece, vitesseSol } from '../monde/mobiles';
 import { gradient } from '../monde/forme/sdf';
 import { PeauAuSoleil } from '../monde/mondes/cendre';
 import { type EtatMobile, changerDominant, graviteLocale } from './repere';
@@ -88,6 +90,9 @@ export class Joueur {
   anneauFranchi = false;
   /** Croûte déjà traversée pendant ce Chant : jusqu'à sa fin, le sol est dur sous les pieds. */
   private passee = false;
+  /** Pièce mobile sous les pieds (Reflux), et sa vitesse au dernier pas (m/s). */
+  private porteur: Piece | null = null;
+  private vSol: Vec3 = v3();
   /** À l'abri (dans la Nasse) : air respirable partout. */
   abri = false;
   /** Dernière vitesse d'atterrissage (pour l'interface). */
@@ -126,7 +131,10 @@ export class Joueur {
     const g = forme?.givre;
     // Sous terre, la roche garde sa tiédeur.
     if (forme?.creusements && forme.creusements.percee(this.oeil()) < 0) return 1;
-    return g && g.moment(normalize(this.etat.p), t).phase !== 'bande' ? LISIERE.usureAir : 1;
+    if (g) return g.moment(normalize(this.etat.p), t).phase !== 'bande' ? LISIERE.usureAir : 1;
+    // Reflux, après 20:00 : le sol rougeoie, l'air s'use à mesure qu'il chauffe.
+    const chaud = forme?.reflux?.chaleur(normalize(this.etat.p), t) ?? 0;
+    return 1 + (REFLUX.usureAir - 1) * chaud;
   }
 
   /** Sur le verre brûlant de Lisière, les semelles collent. */
@@ -196,13 +204,23 @@ export class Joueur {
     else if (this.auSol) this.jetpack = Math.min(JOUEUR.jetpack_s, this.jetpack + dt * 2);
 
     let v = e.v;
+    // --- Sol qui bouge (dalles de Reflux) : on part avec lui, et l'on marche par rapport à lui ---
+    const mobiles = forme?.reflux?.mobiles;
+    const porteur = this.auSol && mobiles ? this.porteur : null;
+    const porte = porteur ? vitesseSol(porteur, e.p, t, dt, true) : v3();
+    if (porteur) {
+      // Une pierre qui bondit sous les pieds frappe comme une chute.
+      const choc = length(sub(porte, this.vSol));
+      if (length(porte) > length(this.vSol)) this.heurter(choc, 'pierre');
+    }
+    this.vSol = porte;
     if (this.auSol && !this.glisse) {
       // Au sol : la vitesse tangente tend vers la vitesse voulue (dans le plan du sol).
       const n = this.normaleSol;
-      const vt = plan(v, n);
+      const vt = plan(sub(v, porte), n);
       const cibleSol = plan(voulue, n);
       const k = Math.min(1, 12 * dt);
-      v = add(vt, scale(sub(cibleSol, vt), k));
+      v = add(porte, add(vt, scale(sub(cibleSol, vt), k)));
       if (c.sauter) {
         v = add(v, scale(this.haut, JOUEUR.saut));
         this.auSol = false;
@@ -261,14 +279,19 @@ export class Joueur {
     const solide = (q: Vec3): number =>
       Math.min(chair?.sdf(q, t) ?? Infinity, this.obstacle?.(e.corps, q) ?? Infinity);
     const avantSol = this.auSol;
+    // Le champ est lu à l'heure de fin du pas : le sol a déjà bougé, on commence par le suivre.
+    let p = add(e.p, scale(porte, dt));
+    const elan = (): Vec3 => sub(v, porte);
     const vAvant = v;
-    const n = Math.max(1, Math.min(24, Math.ceil((length(v) * dt) / (JOUEUR.rayonCapsule * 0.5))));
+    const n = Math.max(1, Math.min(24, Math.ceil((length(elan()) * dt) / (JOUEUR.rayonCapsule * 0.5)))); // prettier-ignore
     const h = dt / n;
-    let p = e.p;
     let contactSol: Vec3 | null = null;
     let impact = 0;
+    /** Vitesse de ce que l'on touche en dernier ; heurté par une pierre lancée. */
+    let vTouche = porte;
+    let lancee = false;
     for (let i = 0; i < n && forme; i++) {
-      p = add(p, scale(v, h));
+      p = add(p, scale(elan(), h));
       for (let it = 0; it < 4; it++) {
         let pousse = false;
         // Deux sphères : pieds et tête de la capsule.
@@ -277,10 +300,18 @@ export class Joueur {
           const d = solide(centre) - JOUEUR.rayonCapsule;
           if (d >= 0) continue;
           const nn = gradient(solide, centre, 0.05);
+          // Le point touché, avant que la capsule ne soit repoussée.
+          const point = sub(centre, scale(nn, JOUEUR.rayonCapsule + d));
+          const piece = mobiles?.touche(point, t);
+          vTouche = piece ? vitesseSol(piece, point, t, dt, false) : v3();
           p = add(p, scale(nn, -d + 1e-4));
-          const vn = dot(v, nn);
+          const vn = dot(sub(v, vTouche), nn);
           if (vn < 0) {
-            impact = Math.max(impact, -vn);
+            // Une pierre lancée fait mal, que l'on soit debout ou en l'air.
+            if (dot(vTouche, nn) > JOUEUR.atterrissageDegats) {
+              lancee = true;
+              this.heurter(-vn, 'pierre');
+            } else impact = Math.max(impact, -vn);
             v = sub(v, scale(nn, vn));
           }
           if (
@@ -298,7 +329,7 @@ export class Joueur {
     if (forme) {
       const pieds = add(p, scale(this.haut, JOUEUR.rayonCapsule));
       const d = solide(pieds) - JOUEUR.rayonCapsule;
-      const montee = dot(v, this.haut);
+      const montee = dot(sub(v, vTouche), this.haut);
       if (!contactSol && d < JOUEUR.collage && avantSol && montee < 1) {
         const nn = gradient(solide, pieds, 0.05);
         if (dot(nn, this.haut) > Math.cos(JOUEUR.penteGlisse_deg * DEG)) {
@@ -315,18 +346,12 @@ export class Joueur {
       this.glisse = pente > JOUEUR.penteMarche_deg && !lattes;
       if (!avantSol) {
         // Atterrissage : dégâts au-delà de 12 m/s, mort au-delà de 20 m/s.
-        const vImpact = Math.max(impact, -dot(vAvant, contactSol));
+        const vImpact = Math.max(impact, -dot(sub(vAvant, vTouche), contactSol));
         this.dernierAtterrissage = vImpact;
-        if (vImpact > JOUEUR.atterrissageMort) this.mort = 'chute';
-        else if (vImpact > JOUEUR.atterrissageDegats)
-          this.blessure = Math.min(
-            1,
-            this.blessure +
-              (vImpact - JOUEUR.atterrissageDegats) /
-                (JOUEUR.atterrissageMort - JOUEUR.atterrissageDegats),
-          );
-        if (this.blessure >= 1) this.mort = 'chute';
+        if (!lancee) this.heurter(vImpact, 'chute');
+        this.vSol = vTouche;
       }
+      this.porteur = mobiles?.touche(sub(add(p, scale(this.haut, JOUEUR.rayonCapsule)), scale(contactSol, JOUEUR.rayonCapsule)), t) ?? null; // prettier-ignore
       this.auSol = true;
     } else {
       this.auSol = false;
@@ -399,6 +424,13 @@ export class Joueur {
     return true;
   }
 
+  /** Choc à `v` m/s : dégâts au-delà de 12, mort au-delà de 20. */
+  private heurter(v: number, cause: string): void {
+    const { atterrissageDegats: bas, atterrissageMort: haut } = JOUEUR;
+    this.blessure = Math.min(1, this.blessure + Math.max(0, v - bas) / (haut - bas));
+    if (this.blessure >= 1) this.mort = cause;
+  }
+
   /** Téléporte le joueur sur la surface du corps, dans la direction `dir` (local). */
   poserSur(corps: string, point: Vec3): void {
     this.etat.corps = corps;
@@ -410,6 +442,8 @@ export class Joueur {
     const c = plan({ x: 0, y: 1, z: 0 }, this.haut);
     this.cap = length(c) > 0.1 ? normalize(c) : normalize(plan({ x: 1, y: 0, z: 0 }, this.haut));
     this.auSol = true;
+    this.vSol = v3();
+    this.porteur = null;
     this.site = 0;
   }
 
@@ -419,6 +453,8 @@ export class Joueur {
     this.blessure = 0;
     this.mort = null;
     this.givre = 0;
+    this.vSol = v3();
+    this.porteur = null;
     this.pression = 0;
     this.brulure = 0;
     this.peau.reinitialiser();

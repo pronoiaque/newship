@@ -33,6 +33,9 @@ import { VueCavites } from './cavites';
 import { VueLueursChant } from './lueursChant';
 import { VueSoufflet } from './soufflet';
 import { VueJets, dessinerOuvrages } from './structures';
+import { PluginReflux } from './materiaux/reflux';
+import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
+import { NUIT, VueReflux } from './reflux';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
 const RACINE = /^\d\/0\//;
@@ -71,6 +74,10 @@ export class VueCorps {
   private horloge = 0;
   private ouvrages: Mesh[] | null = null;
   private jets: VueJets | null = null;
+  /** Ruines qui remontent, et rougeoiement du sol (Reflux). */
+  private ruines: VueReflux | null = null;
+  private readonly souvenir: PluginReflux | null = null;
+  private readonly lampes = new Float32Array(LAMPES_MAX * 4);
   /** Sol daté de Lisière (EVO-07). */
   private readonly aube: PluginLisiere | null = null;
   /** Sol daté de Cendre (EVO-15), et ce qui y vit. */
@@ -111,6 +118,11 @@ export class VueCorps {
         ? new PluginCavite(this.materiau)
         : new PluginDiapason(this.materiau);
     else if (forme.type === 'ecorce') new PluginSol(this.materiau, forme.id !== 'osier');
+    if (forme.reflux) {
+      this.souvenir = new PluginReflux(this.materiau, forme.reflux.versSoleil);
+      new PluginLampes(this.materiau, this.lampes);
+      this.materiau.emissiveColor = NUIT.clone();
+    }
     if (forme.croute && interne) {
       this.dedans = new VueCorps(scene, interne, palette, mobile);
       this.dedans.racine.parent = this.racine;
@@ -201,6 +213,19 @@ export class VueCorps {
         t,
         pres && !this.masquee,
       );
+    }
+    if (f.reflux) {
+      this.souvenir!.t = t;
+      const pres = dist < 5 * f.rayon;
+      if (pres)
+        this.ruines ??= new VueReflux(
+          this.scene,
+          f.reflux,
+          this.racine,
+          this.lampes,
+          this.ouvrages ?? [],
+        );
+      this.ruines?.mettreAJour(t, pres, camLocal, pres && f.creusements!.percee(camLocal) < 0);
     }
     this.cavites?.mettreAJour(camLocal, t, VueCorps.atelier);
     if (this.masquee) {

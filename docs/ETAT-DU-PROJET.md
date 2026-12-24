@@ -2,7 +2,15 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : Soufflet, le poumon de brume (2026-12-24)
+## Dernier jalon : Reflux, les ruines qui remontent (2026-12-24)
+
+- **Sol mobile** (`src/monde/mobiles.ts`, `src/physique/joueur.ts`) : on marche sur une dalle qui
+  bouge, on part avec elle, et une pierre lancée blesse. Les astres sans pièce mobile ne changent pas.
+- **Lieux** : Pont entier de 15:00 à 19:00, puis démonté ; Cité, Cirque, Horloge, Archive. Après 20:00
+  le sol rougeoie et l'air s'use jusqu'à trois fois plus vite.
+- Reste : cascade montante, échafaudages de 19:00, Nasse portée. Fiche : `docs/mondes/reflux.md`.
+
+## Jalon précédent : Soufflet, le poumon de brume (2026-12-24)
 
 - **Respiration en quatre temps** (240 s : deux longs, deux brefs), `src/monde/respiration.ts`. La nappe
   de brume monte et descend dans les gorges ; dix secondes dessous tuent, et la visière craque d'abord.
