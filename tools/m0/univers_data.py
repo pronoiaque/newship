@@ -21,7 +21,7 @@ ARCS = [
 CORPS = [
  ("veilleuse","La Veilleuse","etoile",None,"1/r2","geante","coeur",dict(nom="Fin de vie",supernova_s=1320,avertissement_s=1200),["#ff6a3d","#ffb07a","#fff4e0"]),
  ("cendre","Cendre","planete_naine","veilleuse","1/r","petite","vime",dict(nom="Engloutissement",avalee_s=900),["#5a524c","#ff9a5a"]),
- ("lisiere","Lisière","planete","veilleuse","1/r","moyenne","vime",dict(nom="Crépuscule mobile",fenetre_cite_givree_s=[480,780],vitesse_deg_min=1),["#7a2f1d","#cfe3f2","#c77d8e"]),
+ ("lisiere","Lisière","planete","veilleuse","1/r","moyenne","vime",dict(nom="Crépuscule mobile",fenetre_cite_givree_s=[480,780],vitesse_deg_min=-7,phase_deg=44),["#7a2f1d","#cfe3f2","#c77d8e"]),
  ("escarbille","Escarbille","lune","lisiere","1/r","petite","vime",dict(nom="Éruptions-catapultes",periode_s=180,duree_s=8),["#2b2423","#ff8a3a"]),
  ("osier","Osier","planete","veilleuse","1/r","moyenne","envol",dict(nom="Brises porteuses",periode_s=40),["#5f7f3a","#a7b86a","#d8c27a"]),
  ("bobine","Bobine","lune","osier","1/r","petite","envol",dict(nom="Gravité filaire",rayon_influence_fil_m=6),["#3b3550","#f1ead8"]),

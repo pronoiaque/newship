@@ -104,7 +104,9 @@ export class Champ {
       }
       const r = length(sub(p, pc));
       if (r >= soi) continue;
-      if (gravitant && r < d.rayon * SOI.solR) {
+      // Un ouvrage debout prolonge le sol : sur l'Aiguille, à 76 m, on est encore sur Escarbille.
+      const haut = this.formes.get(id)?.structures?.altitudeMax ?? 0;
+      if (gravitant && r < Math.max(d.rayon * SOI.solR, haut && d.rayon + haut + 20)) {
         const satellite = sol !== null && this.descend(id, sol);
         const parent = sol !== null && this.descend(sol, id);
         if (satellite || (!parent && d.rayon > rayonSol)) {

@@ -65,7 +65,7 @@ describe('pose des lieux', () => {
       if (l.observe) continue;
       const f = monde.formes.get(l.corps)!;
       // Écorce : sur le sol ; volume : une entrée, au bord d'une ouverture au plus.
-      expect(Math.abs(f.sdf(l.p, 0)), l.id).toBeLessThan(f.type === 'ecorce' ? 1 : 6);
+      expect(Math.abs((f.sec ?? f).sdf(l.p, 0)), l.id).toBeLessThan(f.type === 'ecorce' ? 1 : 6);
     }
   });
   it('le Hamac est à portée quand on s’y tient', () => {

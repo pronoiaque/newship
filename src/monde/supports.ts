@@ -198,7 +198,7 @@ export function placerSupports(
   const out: Support[] = [];
   for (const l of lieux) {
     const f = l.observe ? undefined : forme(l.corps);
-    if (f && f.type !== 'etoile') out.push(placerSupport(f, l));
+    if (f && f.type !== 'etoile') out.push(placerSupport(f.sec ?? f, l));
   }
   return out;
 }

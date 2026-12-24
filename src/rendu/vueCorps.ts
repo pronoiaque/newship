@@ -1,6 +1,7 @@
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
-import { Quaternion } from '@babylonjs/core/Maths/math.vector';
+import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { BoundingInfo } from '@babylonjs/core/Culling/boundingInfo';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
@@ -19,9 +20,11 @@ import { type Vec3, dot, length, normalize, scale, sub } from '../physics/vec3';
 import type { Quat } from '../physics/quat';
 import { versMesh } from './maillageBabylon';
 import { PluginSol } from './materiaux/sol';
+import { PluginLisiere } from './materiaux/lisiere';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
+import { VueJets, dessinerOuvrages } from './structures';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
 const RACINE = /^\d\/0\//;
@@ -57,6 +60,10 @@ export class VueCorps {
   private versionVolume = '';
   private imposteur: Mesh | null = null;
   private horloge = 0;
+  private ouvrages: Mesh[] | null = null;
+  private jets: VueJets | null = null;
+  /** Sol daté de Lisière (EVO-07). */
+  private readonly aube: PluginLisiere | null = null;
   /** Nombre de tuiles affichées (debug). */
   affichees = 0;
   /** Grottes de l'écorce (EVO-06 S5). */
@@ -75,7 +82,8 @@ export class VueCorps {
     this.materiau.diffuseColor = Color3.White();
     if (forme.emission) this.materiau.emissiveColor = new Color3(...forme.emission);
     // Écorce : sol triplanaire à quatre matières (EVO-06 S1).
-    if (forme.type === 'ecorce') new PluginSol(this.materiau);
+    if (forme.givre) this.aube = new PluginLisiere(this.materiau);
+    else if (forme.type === 'ecorce') new PluginSol(this.materiau);
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(
@@ -128,6 +136,15 @@ export class VueCorps {
       return;
     }
     if (f.type !== 'ecorce') return;
+    if (this.aube && f.givre) this.aube.ciel = f.givre.ciel(t);
+    if (f.structures) {
+      const pres = dist < 5 * f.rayon;
+      if (pres && !this.ouvrages)
+        this.ouvrages = dessinerOuvrages(this.scene, f.structures.ouvrages, this.racine);
+      for (const m of this.ouvrages ?? []) m.setEnabled(pres);
+      if (pres && f.jets && !this.jets) this.jets = new VueJets(this.scene, f.jets, this.racine);
+      this.jets?.mettreAJour(t, pres);
+    }
     this.cavites?.mettreAJour(camLocal, t, VueCorps.atelier);
     const tol = this.mobile ? RELIEF.tolerancePxMobile : RELIEF.tolerancePxPC;
     const resol = this.mobile ? RELIEF.resolutionMobile : RELIEF.resolutionPC;
@@ -262,6 +279,15 @@ export class VueCorps {
   private ajouter(c: string, m: Maillage, solLocal: Float32Array): void {
     const mesh = versMesh(`tuile-${this.forme.id}-${c}`, m, this.scene);
     mesh.setVerticesData('solLocal', solLocal, false, 4);
+    if (m.manteau) {
+      mesh.setVerticesData('manteau', m.manteau, false, 4);
+      // Le shader lève les sommets : la boîte englobante doit contenir l'état gelé.
+      const b = mesh.getBoundingInfo().boundingBox;
+      let e = 0;
+      for (let i = 3; i < m.manteau.length; i += 4) e = Math.max(e, m.manteau[i]!);
+      const marge = new Vector3(e, e, e);
+      mesh.setBoundingInfo(new BoundingInfo(b.minimum.subtract(marge), b.maximum.add(marge)));
+    }
     mesh.material = this.materiau;
     mesh.parent = this.racine;
     mesh.setEnabled(false);

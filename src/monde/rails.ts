@@ -170,10 +170,11 @@ export class Rails {
     const d = this.def(id);
     if (d.rotation_s) return qAxeAngle(UP, (2 * Math.PI * t) / d.rotation_s);
     if (id === 'lisiere') {
-      // Verrouillée sur l'étoile, le terminateur glisse de 1°/min.
+      // Verrouillée sur l'étoile, avec une dérive : l'aube avance de 7°/min vers l'ouest (EVO-07).
       const dir = normalize(sub(this.position('veilleuse', t), this.position(id, t)));
       const vit = typeof d.mecanique.vitesse_deg_min === 'number' ? d.mecanique.vitesse_deg_min : 1;
-      return qAxeAngle(UP, Math.atan2(-dir.z, dir.x) + ((vit * t) / 60) * DEG);
+      const ph = typeof d.mecanique.phase_deg === 'number' ? d.mecanique.phase_deg : 0;
+      return qAxeAngle(UP, Math.atan2(-dir.z, dir.x) + (ph + (vit * t) / 60) * DEG);
     }
     if (id === 'carene') {
       const P =

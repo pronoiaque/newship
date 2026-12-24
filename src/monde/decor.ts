@@ -17,6 +17,8 @@ export interface TypePose {
   hauteur: number;
   /** Rayon solide au pied (m), ou rien si l'on passe au travers. */
   solide?: number;
+  /** Tient au manteau de givre de Lisière : monte, fond et revient avec lui. */
+  givre?: boolean;
 }
 
 export interface Objet {

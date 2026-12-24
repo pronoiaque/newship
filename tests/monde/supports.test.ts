@@ -20,8 +20,11 @@ describe('supports de secret (EVO-06 S5)', () => {
   });
 
   it('aucun ne flotte : au plus 0,3 m entre l’appui et une surface', () => {
-    for (const s of supports)
-      expect(Math.abs(monde.formes.get(s.corps)!.sdf(s.p, 0)), s.lieu).toBeLessThan(0.3);
+    for (const s of supports) {
+      // Lisière : les secrets sont sur le sol sec, parfois sous la glace au réveil.
+      const f = monde.formes.get(s.corps)!;
+      expect(Math.abs((f.sec ?? f).sdf(s.p, 0)), s.lieu).toBeLessThan(0.3);
+    }
   });
 
   it('repère orthonormé, et cinq sortes d’objets', () => {
