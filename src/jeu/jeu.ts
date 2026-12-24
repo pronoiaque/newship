@@ -67,7 +67,12 @@ import { Carte } from '../ui/carte';
 import { Journal } from '../ui/journal';
 import { Menu, type OptionsJeu } from '../ui/menu';
 import { Audio } from '../audio/audio';
-import { ATMOSPHERES, ESCARBILLE } from '../config/valeurs';
+import { ATMOSPHERES, ESCARBILLE, PILOTAGE } from '../config/valeurs';
+import { ShipAutopilotService } from '../pilotage/service';
+import { TargetLockController } from '../pilotage/verrou';
+import { relatif } from '../pilotage/referentiel';
+import { vitessePermise } from '../pilotage/guidage';
+import type { EtatQueteur } from '../rendu/queteur';
 import { PreReglages } from '../config/preReglages';
 import { LumiereProche } from '../rendu/lumiere';
 import { PostTraitement } from '../rendu/post';
@@ -139,11 +144,17 @@ export class Jeu {
   readonly options: OptionsJeu = {
     vitesseIdx: GAME_SPEED_DEFAUT,
     assistance: true,
+    pilotage: PILOTAGE.actif && !new URLSearchParams(location.search).has('sanspilote'),
     voix: false,
     volume: 0.7,
   };
   private readonly pas = new FixedStepper(1 / PHYSIQUE.hz, PHYSIQUE.pasMaxParFrame);
   enPause = false;
+  /** Quêteur : cible accrochée et pilote d'appoint (docs/PILOTAGE.md). */
+  readonly verrou: TargetLockController;
+  readonly pilote: ShipAutopilotService;
+  /** Dernières commandes reçues par la Nasse : les manches les montrent. */
+  private commandes = commandesNeutres();
   vueExterne = false;
   private cornet = false;
   private readonly sonMondes = new SonMondes();
@@ -177,6 +188,8 @@ export class Jeu {
     readonly preReglages: PreReglages = new PreReglages(null, false),
   ) {
     this.monde = new Monde(univers);
+    this.verrou = new TargetLockController(this.monde);
+    this.pilote = new ShipAutopilotService(this.monde);
     this.passager = new Passager(this.monde);
     this.horloge = new Horloge(univers.boucle.duree_s, univers.boucle.avertissement_s);
     this.savoir = new Savoir(univers, stockageNavigateur());
@@ -273,6 +286,10 @@ export class Jeu {
   }
 
   private appliquerOptions(): void {
+    if (!this.options.pilotage) {
+      this.pilote.rendre();
+      this.verrou.liberer();
+    }
     this.vaisseau.assistance = this.options.assistance;
     this.audio.regler(this.options.volume, this.options.voix);
   }
@@ -301,6 +318,8 @@ export class Jeu {
     });
     this.vaisseau.vol = 'POSE';
     this.vueExterne = false;
+    this.pilote.rendre();
+    this.verrou.liberer();
     this.passager.debarquer();
     for (const x of this.nacelles) x.reinitialiser();
     this.camVaisseau.reinitialiser();
@@ -427,6 +446,49 @@ export class Jeu {
     if (e.vient('peigne')) this.voyagerParFil();
     if (e.vient('interagir')) this.interagir();
     if (e.vient('vue') && this.mode === 'vaisseau') this.vueExterne = !this.vueExterne;
+    if (this.mode === 'vaisseau' && this.options.pilotage) this.gestesQueteur();
+  }
+
+  /** Gestes du Quêteur, au siège : accrocher, changer de cible, rejoindre, caler la vitesse. */
+  private gestesQueteur(): void {
+    const e = this.entrees;
+    const { verrou, pilote } = this;
+    if (e.vient('verrou')) {
+      if (verrou.ferme) {
+        verrou.liberer();
+        pilote.rendre();
+      } else if (!verrou.accrocher())
+        this.ui.annoncer('La griffe se referme sur rien : vise un astre.');
+    }
+    const sens = e.vient('cibleSuiv') ? 1 : e.vient('ciblePrec') ? -1 : 0;
+    if (sens) {
+      const v = this.vaisseau.etat;
+      const oeil = versMonde(this.monde, v.corps, v.p, this.horloge.t);
+      const id = verrou.cycler(oeil, this.horloge.t, sens);
+      const { ordre } = pilote.lecture;
+      if (id && pilote.actif && ordre) pilote.engager(ordre, id);
+    }
+    for (const [geste, ordre] of [
+      ['rejoindre', 'APPROACH'],
+      ['caler', 'MATCH_VEL'],
+    ] as const) {
+      if (!e.vient(geste)) continue;
+      // Le même geste, une seconde fois, rend les manches.
+      if (pilote.actif && pilote.lecture.ordre === ordre) pilote.rendre();
+      else if (verrou.ferme || verrou.accrocher()) pilote.engager(ordre, verrou.lecture.cible!);
+      else this.ui.annoncer('Le Quêteur attend une cible : vise un astre.');
+    }
+  }
+
+  /** Un pas de la Nasse : le pilote d'appoint, s'il tient les manches, sinon le joueur. */
+  private volerPas(h: number, t: number, manuel: CommandesVaisseau): void {
+    const v = this.vaisseau;
+    this.commandes = this.pilote.pas(h, t, v, manuel);
+    // La pose aidée ajoute sa propre poussée : jamais les deux à la fois.
+    v.assistance = this.options.assistance && !this.pilote.actif;
+    v.pas(h, t, this.commandes);
+    const mot = this.pilote.prendreMot();
+    if (mot) this.ui.annoncer(mot);
   }
 
   /** Carnet ouvert : les commandes de déplacement tournent les pages et changent de ligne. */
@@ -662,8 +724,7 @@ export class Jeu {
   private pasPhysique(h: number, premier: boolean): void {
     const t = this.horloge.t;
     if (this.mode === 'vaisseau') {
-      const c = premier ? this.commandesVaisseau() : this.commandesVaisseau();
-      this.vaisseau.pas(h, t, c);
+      this.volerPas(h, t, this.commandesVaisseau());
       if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
     } else {
       const c = this.suiveur?.commandes(this.joueur, h) ?? this.commandesJoueur();
@@ -672,7 +733,10 @@ export class Jeu {
         c.site = 0;
       }
       // Le vaisseau, sans pilote, continue de subir la physique (s'il n'est pas posé).
-      if (this.vaisseau.vol !== 'POSE') this.vaisseau.pas(h, t, commandesNeutres());
+      // Le pilote d'appoint, lui, garde les manches tant qu'on est à bord.
+      if (!this.passager.aBord) this.pilote.rendre();
+      if (this.vaisseau.vol !== 'POSE' || this.pilote.actif)
+        this.volerPas(h, t, commandesNeutres());
       this.joueur.abri = this.passager.aBord;
       if (this.passager.aBord) {
         this.passager.pas(h, t, this.joueur, this.vaisseau, c);
@@ -880,7 +944,11 @@ export class Jeu {
         : { corps: jv.etat.corps, p: jv.oeil() },
     );
     // Les manches montrent ce que reçoit le vaisseau, souris comprise.
-    const cmd = this.mode === 'vaisseau' ? this.commandesVaisseau() : commandesNeutres();
+    const cmd = this.pilote.actif
+      ? this.commandes
+      : this.mode === 'vaisseau'
+        ? this.commandesVaisseau()
+        : commandesNeutres();
     this.vue.nasse.mettreAJour(dt, {
       poussee: v.intensitePoussee,
       ouverte: v.vol === 'POSE',
@@ -903,7 +971,7 @@ export class Jeu {
       distance: length(sub(pVaisseau, oeil)),
       interieur: this.cabine.interieur,
     });
-    this.cabine.mettreAJour(dt, {
+    const declics = this.cabine.mettreAJour(dt, {
       auxCommandes: this.mode === 'vaisseau',
       bascule: this.camVaisseau.bascule,
       aBord: this.passager.aBord,
@@ -914,7 +982,13 @@ export class Jeu {
       position: pVaisseau,
       avant: qRot(qVaisseau, v3(0, 0, 1)),
       cible: this.cible,
+      queteur: this.options.pilotage ? this.lireQueteur(t, pVaisseau, qVaisseau) : null,
+      mainsLibres: this.pilote.actif,
     });
+    if (this.mode === 'vaisseau' || this.passager.aBord) {
+      if (declics.cran) this.diegese.sons.cran();
+      if (declics.griffe) this.diegese.sons.griffe(declics.griffe === 'fermee');
+    }
     this.audio.interieur(this.cabine.interieur);
     // Atmosphère : voilée quand on est dedans (on la voit au-dessus de soi).
     const corpsCourant = this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps;
@@ -964,6 +1038,25 @@ export class Jeu {
     this.interfaceFrame(oeil, q);
   }
 
+  /** Ce que montre le Quêteur : utile aussi quand on pilote soi-même (les deux perles). */
+  private lireQueteur(t: number, p: Vec3, q: Quat): EtatQueteur {
+    const { cible, prise } = this.verrou.lecture;
+    const l = this.pilote.lecture;
+    const base = { prise, etat: l.etat, urgence: l.urgence };
+    if (!cible) return { ...base, dir: null, rapprochement_ms: 0, permise_ms: 0 };
+    const { rails } = this.monde;
+    const r = relatif(
+      sub(rails.position(cible, t), p),
+      sub(rails.vitesse(cible, t), vitesseMonde(this.monde, this.vaisseau.etat, t)),
+    );
+    return {
+      ...base,
+      dir: qRot(qConj(q), r.r),
+      rapprochement_ms: r.rapprochement,
+      permise_ms: vitessePermise(this.monde, cible, r.d, t),
+    };
+  }
+
   /** 0 dehors, 1 à 1,5 m ou plus à l'intérieur du vide d'une grotte. */
   private sousTerre(): number {
     if (this.mode !== 'combinaison') return 0;
@@ -994,6 +1087,18 @@ export class Jeu {
       }
     }
     if (meilleur) this.cible = meilleur;
+    if (this.options.pilotage) {
+      // Le Quêteur suit le regard tant que sa griffe est ouverte.
+      const mot = this.verrou.mettreAJour(oeil, avant, t, now / 1000);
+      if (mot) this.ui.annoncer(mot);
+      this.cible = this.verrou.lecture.cible;
+    }
+    document.body.classList.toggle(
+      'ns-au-siege',
+      this.mode === 'vaisseau' && this.options.pilotage,
+    );
+    const { prise, cachee_par } = this.verrou.lecture;
+    const obstacle = this.pilote.lecture.obstacle;
     const cible = this.cible ?? mobile.corps;
     const vMonde = vitesseMonde(m, mobile, t);
     const vCible = m.rails.vitesse(cible, t);
@@ -1095,7 +1200,10 @@ export class Jeu {
           dir: versBord(dCible),
           distance: distCible,
           eta_s: vApproche > 0.5 ? distCible / vApproche : null,
+          prise,
+          cachee_par: cachee_par ? m.rails.def(cachee_par).nom : null,
         },
+        obstacle: obstacle ? versBord(sub(m.rails.position(obstacle, t), oeil)) : null,
         approche,
         essence: v.carburant < VAISSEAU.carburant_s * DIEGESE.essenceBasse,
       },

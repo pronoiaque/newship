@@ -6,6 +6,8 @@ import { NIVEAUX, NOMS_NIVEAUX, type PreReglages, estNiveau } from '../config/pr
 export interface OptionsJeu {
   vitesseIdx: number;
   assistance: boolean;
+  /** Le Quêteur et son pilote d'appoint (docs/PILOTAGE.md). */
+  pilotage: boolean;
   voix: boolean;
   volume: number;
 }
@@ -30,6 +32,11 @@ const NOMS: Record<Action, string> = {
   enregistreur: 'Enregistreur',
   peigne: 'Peigne (voyage par fil)',
   assistance: 'Atterrissage assisté',
+  verrou: 'Quêteur : accrocher la cible',
+  cibleSuiv: 'Quêteur : cible suivante',
+  ciblePrec: 'Quêteur : cible précédente',
+  rejoindre: 'Quêteur : rejoindre la cible',
+  caler: 'Quêteur : caler la vitesse',
   menu: 'Menu',
   debug: 'Débogage',
   lampe: 'Lampe',
@@ -90,6 +97,7 @@ export class Menu {
             <select data-opt="vitesse">${GAME_SPEED_PRESETS.map((p, i) => `<option value="${i}" ${i === o.vitesseIdx ? 'selected' : ''}>${p.nom} ×${p.valeur}</option>`).join('')}</select>
           </label>
           <label><input type="checkbox" data-opt="assistance" ${o.assistance ? 'checked' : ''}/> Atterrissage assisté</label>
+          <label><input type="checkbox" data-opt="pilotage" ${o.pilotage ? 'checked' : ''}/> Quêteur (pilote d’appoint)</label>
           <label>Qualité graphique
             <select data-opt="qualite">${NIVEAUX.map((n) => `<option value="${n}" ${n === this.preReglages.niveau ? 'selected' : ''}>${NOMS_NIVEAUX[n]}</option>`).join('')}</select>
           </label>
@@ -140,6 +148,7 @@ export class Menu {
         });
     on('vitesse', (e) => (o.vitesseIdx = Number(e.value)));
     on('assistance', (e) => (o.assistance = e.checked));
+    on('pilotage', (e) => (o.pilotage = e.checked));
     on('qualite', (e) => {
       if (estNiveau(e.value)) this.preReglages.definir(e.value);
     });

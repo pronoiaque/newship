@@ -40,6 +40,20 @@ export const orientationManche = (m: PoseManche): Quat =>
 export const prise = (m: PoseManche): Vec3 =>
   add(m.p, qRot(orientationManche(m), v3(0, MANCHES.prise, 0)));
 
+/** Manches fictifs que tiennent les mains : k = 0, les vrais ; k = 1, posées sur les genoux. */
+export function lacherManches(
+  m: readonly [PoseManche, PoseManche],
+  k: number,
+): [PoseManche, PoseManche] {
+  const f = (a: PoseManche): PoseManche => ({
+    p: add(a.p, scale(v3(0, -0.2, -0.2), k)),
+    x: a.x * (1 - k) + 0.5 * k,
+    y: a.y * (1 - k),
+    z: a.z * (1 - k),
+  });
+  return k < 1e-3 ? [m[0], m[1]] : [f(m[0]), f(m[1])];
+}
+
 /** Cinématique inverse à deux os. `c` = −1 (gauche) ou 1 (droite). */
 export function poserBras(c: 1 | -1, m: PoseManche): PoseBras {
   const { bras: L1, avantBras: L2 } = PILOTE;

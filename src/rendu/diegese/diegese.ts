@@ -70,7 +70,7 @@ export class Diegese implements Relais {
   readonly verriere: Verriere;
   readonly etiquettes: Etiquettes;
   private readonly visiere: Visiere;
-  private readonly sons: Sons;
+  readonly sons: Sons;
   /** Pivot de celui qui parle (posé par le jeu avant `sousTitrer`). */
   locuteur: TransformNode | null = null;
   /** Message passager : bracelet à pied, ardoise du pupitre à bord. */

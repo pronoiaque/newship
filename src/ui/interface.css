@@ -241,6 +241,11 @@
   border-radius: 12px;
 }
 
+/* Gestes du Quêteur : au siège seulement (`jeu.ts` pose la classe). */
+body:not(.ns-au-siege) .ns-siege {
+  display: none;
+}
+
 .ns-banc {
   position: absolute;
   inset: auto 4vw 4vh auto;

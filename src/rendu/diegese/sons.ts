@@ -58,6 +58,20 @@ export class Sons {
     this.souffle(900, 0.45, 0.16, 0.3);
   }
 
+  /** Le tambour du Quêteur tombe dans son cran. */
+  cran(): void {
+    this.souffle(1700, 0.035, 0.3);
+    this.souffle(850, 0.06, 0.32, 0.045);
+    this.note(196, 0.09, 0.05, 0.045);
+  }
+
+  /** La griffe se referme sur la cible, ou la lâche. */
+  griffe(fermee: boolean): void {
+    this.souffle(fermee ? 2600 : 1500, 0.03, 0.3);
+    this.note(fermee ? 1568 : 784, 0.22, 0.06, 0.02);
+    if (fermee) this.note(2349, 0.3, 0.03, 0.05);
+  }
+
   /** Grelot du pupitre : on descend trop vite. */
   alerteVol(actif: boolean, t_ms: number): void {
     if (!actif || t_ms < this.prochain) return;

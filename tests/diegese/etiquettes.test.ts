@@ -24,6 +24,7 @@ const dans = (l: Legendes, nom: NomEtiquette, echelle = 1): string[] => {
     .filter((t) => t.x >= c.x && t.x <= c.x + c.l && t.y >= c.y && t.y <= c.y + c.h)
     .map((t) => t.t);
 };
+const REPOS_T16000M = [0, 0, 0, 0, 0, 0, 0, 0, 0, 3.28];
 const pad = (
   id: string,
   n = 17,
@@ -78,7 +79,11 @@ describe('étiquettes du monde', () => {
     ['T.16000M', 'T.16000M (Vendor: 044f Product: b10a)', BOUTONS_T16000M],
   ] as const)('la table des boutons dit ce que lit le jeu : %s', (_, id, table) => {
     for (const [bouton, action] of table) {
-      const p = pad(id);
+      // Le vrai T.16000M : dix axes, le chapeau sur le dernier (au repos, hors de [-1, 1]).
+      const p = {
+        ...pad(id),
+        ...(id.startsWith('T.') ? { mapping: '', axes: REPOS_T16000M } : {}),
+      };
       const e = new Entrees(null, () => [p]);
       e.lire();
       p.buttons[bouton] = { pressed: true, value: 1 };
@@ -133,6 +138,11 @@ describe('étiquettes du monde', () => {
       'boost',
       'frein',
       'assistance',
+      'verrou',
+      'cibleSuiv',
+      'ciblePrec',
+      'rejoindre',
+      'caler',
     ];
     for (const a of attendues) expect(vues, a).toContain(a);
   });

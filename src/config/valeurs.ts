@@ -210,6 +210,81 @@ export const VAISSEAU = {
   ouverture_s: 1.6,
 } as const;
 
+// [pilotage] — verrouillage de cible et pilote d'appoint, au-dessus de la propulsion (docs/PILOTAGE.md).
+export const PILOTAGE = {
+  /** Interrupteur général : à false, la Nasse se pilote exactement comme avant. */
+  actif: true,
+  verrou: {
+    /** Demi-angle du cône de visée, en plus du disque apparent de l'astre (rad). */
+    cone_rad: 0.175,
+    /** Primes de la note : cible déjà proposée, grosse à l'écran, proche. */
+    prime: 0.15,
+    primeTaille: 0.15,
+    primeProche: 0.1,
+    /** Relevé de la cible et des astres qui la cachent (s). */
+    periode_s: 0.1,
+  },
+  /** Point d'arrêt : au-delà du relief d'un astre, d'une structure (m) ; de l'étoile (rayons). */
+  arret: { astre_m: 90, structure_m: 60, etoileR: 2.2, tournantMax_ms2: 4 },
+  /** Part de la poussée principale prévue pour le freinage (le reste est la marge). */
+  marge: 0.5,
+  /** Gain de l'enveloppe près du but et gain de la boucle de vitesse (1/s). */
+  gainArret: 0.35,
+  gainVitesse: 1.2,
+  vitesseMax_ms: 220,
+  recul_ms: 12,
+  /** Durée minimale d'une phase de croisière (s) : l'affichage ne clignote pas. */
+  phaseMin_s: 1.5,
+  /** On sort d'ALIGN sous le premier angle, on y revient au-delà du second (rad). */
+  alignement: { sortie_rad: 0.14, retour_rad: 0.5 },
+  /** Dérive (m/s) qui fait caler la vitesse avant d'avancer, et celle qui l'autorise. */
+  derive: { entree_ms: 18, sortie_ms: 5 },
+  /** Arrivé : écart au point d'arrêt (m) et vitesse (m/s) ; il repart au-delà de `sortie_m`. */
+  tenue: { entree_m: 4, entree_ms: 0.8, sortie_m: 15 },
+  /** Freinage requis, en parts de la poussée principale : pleine poussée, puis retour au calme. */
+  urgence: { entree: 0.85, sortie: 0.5 },
+  /** Dégagement du sol : jusqu'à cette altitude (m), à cette vitesse (m/s). */
+  degagement: { altitude_m: 70, vitesse_ms: 14 },
+  /** Écart de commande qui rend la main au pilote (part de la course). */
+  reprise: { poussee: 0.15, rotation: 0.35 },
+  evitement: {
+    actif: true,
+    /** Garde autour d'un astre : rayon × margeR + marge_m ; on sort à hysteresis × garde. */
+    margeR: 1.15,
+    /** L'étoile est tenue plus grosse qu'elle n'est (elle gonfle, et rien ne presse d'y toucher). */
+    etoileR: 1.08,
+    marge_m: 60,
+    hysteresis: 1.08,
+    /** Le contournement vise un cercle un peu plus large que la garde. */
+    large: 1.05,
+    freinage_ms2: 5,
+    prevision_s: 60,
+    /** Au-delà, un astre aura bougé avant qu'on y soit : on ne s'en occupe pas encore (m). */
+    portee_m: 6000,
+    periode_s: 0.2,
+    /** Un contournement commencé dure au moins ce temps (s). */
+    dureeMin_s: 4,
+  },
+  /** Barrière : freinage gardé en réserve vers tout astre (m/s²) et hauteur au-dessus du relief (m). */
+  barriere: { freinage_ms2: 4, marge_m: 15 },
+  /** Estimation de ce que le modèle ignore : borne (m/s²) et constante de temps (s). */
+  perturbation: { borne_ms2: 8, constante_s: 0.8 },
+  /** Accélération de cible suivie au plus (m/s²) : au-delà, c'est un saut de rail. */
+  accelerationCibleMax_ms2: 12,
+  adaptateur: {
+    /** Cap : gain (1/s) et avance de phase contre le retard de la propulsion. */
+    gainCap: 1.6,
+    avanceCap: 0.8,
+    /** Poids en travers (m/s²) à partir duquel la Nasse se redresse, et où elle le fait à plein. */
+    roulisDebut_ms2: 1,
+    roulisPlein_ms2: 3,
+    /** Zone morte à deux seuils et temps de montée d'une voie (s). */
+    seuilHaut: 0.02,
+    seuilBas: 0.008,
+    montee_s: 0.25,
+  },
+} as const;
+
 // [nasse] — vue de poursuite, mode intérieur, périscope, maquette, modèle allégé (lot « nasse »).
 export const NASSE_VUE = {
   /** Durée de la bascule cockpit ↔ poursuite (s) : la caméra sort par la verrière. */
