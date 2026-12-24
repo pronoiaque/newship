@@ -4,6 +4,7 @@ import {
   DIAPASON,
   ESCARBILLE,
   JOUEUR,
+  PETITS,
   LISIERE,
   REFLUX,
   SOUFFLET,
@@ -14,6 +15,7 @@ import type { Forme } from '../monde/forme/formes';
 import type { Croute } from '../monde/mondes/croute';
 import { type Piece, vitesseSol } from '../monde/mobiles';
 import { gradient } from '../monde/forme/sdf';
+import type { Ecole } from '../monde/mondes/fanal';
 import { PeauAuSoleil } from '../monde/mondes/cendre';
 import { type EtatMobile, changerDominant, graviteLocale } from './repere';
 import { qConj, qIdentite, qRot } from '../physics/quat';
@@ -95,6 +97,10 @@ export class Joueur {
   private vSol: Vec3 = v3();
   /** À l'abri (dans la Nasse) : air respirable partout. */
   abri = false;
+  /** Une main sur une barre du Fanal. */
+  tient = false;
+  /** Parti d'une barre, touche encore enfoncée. */
+  private lance = false;
   /** Dernière vitesse d'atterrissage (pour l'interface). */
   dernierAtterrissage = 0;
 
@@ -199,7 +205,11 @@ export class Joueur {
       add(scale(this.droite(), c.jetpack.x), scale(this.haut, c.jetpack.y)),
       scale(this.cap, c.jetpack.z),
     );
-    const jpOn = length(jp) > 0.05 && this.jetpack > 0;
+    // Une main sur une barre du Fanal : les bras suffisent. Les gaz restent coupés tant que l'on n'a
+    // pas relâché : l'élan pris sur la barre n'est pas gâché.
+    this.lance = this.tient || (this.lance && length(jp) > 0.05);
+    this.tient = false;
+    const jpOn = length(jp) > 0.05 && this.jetpack > 0 && !this.lance;
     if (jpOn) this.jetpack = Math.max(0, this.jetpack - dt * Math.min(1, length(jp)));
     else if (this.auSol) this.jetpack = Math.min(JOUEUR.jetpack_s, this.jetpack + dt * 2);
 
@@ -214,7 +224,9 @@ export class Joueur {
       if (length(porte) > length(this.vSol)) this.heurter(choc, 'pierre');
     }
     this.vSol = porte;
-    if (this.auSol && !this.glisse) {
+    // Sans poids, personne n'est « debout » : on se tient.
+    const ecole = lg < 0.1 ? forme?.ecole : undefined;
+    if (this.auSol && !this.glisse && !ecole) {
       // Au sol : la vitesse tangente tend vers la vitesse voulue (dans le plan du sol).
       const n = this.normaleSol;
       const vt = plan(sub(v, porte), n);
@@ -227,10 +239,12 @@ export class Joueur {
       }
     } else {
       v = add(v, scale(g, dt));
+      // Fanal : dans le vide, on ne nage pas ; on se hale d'une barre à l'autre.
+      if (forme && ecole) v = this.haler(forme, ecole, v, dt, t, c);
       // Contrôle en l'air réduit (20 %).
       const vt = plan(v, this.haut);
       const k = Math.min(1, 12 * dt * JOUEUR.controleAir);
-      if (nv > 0) v = add(v, scale(sub(plan(voulue, this.haut), vt), k));
+      if (nv > 0 && !ecole) v = add(v, scale(sub(plan(voulue, this.haut), vt), k));
       if (this.glisse) v = add(v, scale(plan(g, this.normaleSol), dt * 0.5));
     }
     const courant = this.traversee;
@@ -422,6 +436,30 @@ export class Joueur {
       return false;
     }
     return true;
+  }
+
+  /**
+   * Au Fanal, tout ce qui est à portée de main sert de prise (barre, anneau, paroi) : on part où l'on
+   * regarde, et le jetpack se recharge. Plus loin, on dérive.
+   */
+  private haler(
+    forme: Forme,
+    ecole: Ecole,
+    v: Vec3,
+    dt: number,
+    t: number,
+    c: CommandesJoueur,
+  ): Vec3 {
+    // prettier-ignore
+    const milieu = add(this.etat.p, scale(this.haut, JOUEUR.hauteur / 2));
+    this.tient = forme.sdf(milieu, t) < PETITS.fanal.allonge_m;
+    if (!this.tient) return v;
+    this.jetpack = Math.min(JOUEUR.jetpack_s, this.jetpack + dt * 2);
+    const voulue = add(
+      add(scale(this.regard(), c.deplacement.y), scale(this.droite(), c.deplacement.x)),
+      scale(this.haut, c.sauter ? 1 : c.jetpack.y),
+    );
+    return ecole.haler(v, voulue, dt);
   }
 
   /** Choc à `v` m/s : dégâts au-delà de 12, mort au-delà de 20. */
