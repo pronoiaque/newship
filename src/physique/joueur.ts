@@ -16,7 +16,7 @@ import { type Piece, vitesseSol } from '../monde/mobiles';
 import { gradient } from '../monde/forme/sdf';
 import { PeauAuSoleil } from '../monde/mondes/cendre';
 import { type EtatMobile, changerDominant, graviteLocale } from './repere';
-import { qIdentite } from '../physics/quat';
+import { qConj, qIdentite, qRot } from '../physics/quat';
 
 export interface CommandesJoueur {
   /** Déplacement voulu : x droite, y avant, dans [-1, 1]. */
@@ -429,6 +429,31 @@ export class Joueur {
     const { atterrissageDegats: bas, atterrissageMort: haut } = JOUEUR;
     this.blessure = Math.min(1, this.blessure + Math.max(0, v - bas) / (haut - bas));
     if (this.blessure >= 1) this.mort = cause;
+  }
+
+  /**
+   * Porté dans le vide (voyage par fil) : place et verticale imposées, dans le repère du monde. Le
+   * corps tourne avec sa verticale et garde son regard, que `c` déplace toujours.
+   */
+  porter(corps: string, w: Vec3, haut: Vec3, t: number, c: CommandesJoueur): void {
+    const { rails } = this.monde;
+    const avant = rails.rotation(this.etat.corps, t);
+    const versCorps = qConj(rails.rotation(corps, t));
+    let cap = qRot(avant, this.cap);
+    const ancien = qRot(avant, this.haut);
+    const axe = cross(ancien, haut);
+    const la = length(axe);
+    if (la > 1e-6) cap = tourner(cap, scale(axe, 1 / la), Math.atan2(la, dot(ancien, haut)));
+    this.etat.corps = corps;
+    this.etat.p = qRot(versCorps, sub(w, rails.position(corps, t)));
+    this.etat.v = v3();
+    this.haut = normalize(qRot(versCorps, haut));
+    this.cap = normalize(plan(tourner(qRot(versCorps, cap), this.haut, c.lacet), this.haut));
+    this.site = Math.max(-1.5, Math.min(1.5, this.site + c.site));
+    this.auSol = false;
+    this.traversee = null;
+    this.porteur = null;
+    this.vSol = v3();
   }
 
   /** Téléporte le joueur sur la surface du corps, dans la direction `dir` (local). */

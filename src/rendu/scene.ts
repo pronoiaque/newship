@@ -1,3 +1,4 @@
+import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { Comete } from './comete';
 import { VueNasse } from './nasse';
 import type { Scene } from '@babylonjs/core/scene';
@@ -19,7 +20,7 @@ import type { Camera } from '@babylonjs/core/Cameras/camera';
 import { ATMOSPHERES } from '../config/valeurs';
 import { MateriauVeilleuse } from './materiaux/veilleuse';
 import type { Monde } from '../monde/monde';
-import { type Vec3, add, length, normalize, scale, sub } from '../physics/vec3';
+import { type Vec3, add, dot, length, normalize, scale, sub } from '../physics/vec3';
 import { type Quat, qConj, qRot } from '../physics/quat';
 import { VueCorps, budget } from './vueCorps';
 import { RELIEF } from '../config/valeurs';
@@ -27,6 +28,33 @@ import { RELIEF } from '../config/valeurs';
 const dirVers = (v: Vec3): Vector3 => new Vector3(v.x, v.y, v.z);
 
 /** Oriente un cylindre unitaire (axe Y, hauteur 1) de a vers b (coordonnées de rendu). */
+/** Longueur d'un tour de la torsade (m). */
+const PAS_TORSADE_M = 3;
+
+/** Trois brins de laine tordus, un nœud de couleur par tour : c'est lui qui dit la vitesse. */
+function torsade(scene: Scene): DynamicTexture {
+  const n = 128;
+  const tex = new DynamicTexture('tex-fil', { width: n, height: n }, scene, true);
+  const ctx = tex.getContext() as CanvasRenderingContext2D;
+  const img = ctx.createImageData(n, n);
+  for (let y = 0; y < n; y++)
+    for (let x = 0; x < n; x++) {
+      const brin = (((x + y) / n) * 3) % 1;
+      const creux = Math.sin(Math.PI * brin) ** 0.6;
+      const fibre = 0.88 + 0.12 * Math.sin(((x + y) / n) * 2 * Math.PI * 24 + Math.sin(y * 0.4));
+      const k = (0.22 + 0.78 * creux) * fibre;
+      const noeud = y < n * 0.12;
+      const c = noeud ? [0.78, 0.3, 0.16] : [1, 0.86, 0.58];
+      for (let i = 0; i < 3; i++) img.data[(y * n + x) * 4 + i] = 255 * k * c[i]!;
+      img.data[(y * n + x) * 4 + 3] = 255;
+    }
+  ctx.putImageData(img, 0, 0);
+  tex.update();
+  tex.wrapU = tex.wrapV = Texture.WRAP_ADDRESSMODE;
+  tex.anisotropicFilteringLevel = 8;
+  return tex;
+}
+
 function segment(m: Mesh, a: Vec3, b: Vec3, rayon: number): void {
   const d = sub(b, a);
   const L = length(d);
@@ -57,6 +85,7 @@ export class VueSysteme {
   private readonly atmos = new Map<string, Mesh>();
   private readonly anneau: Mesh[] = [];
   private readonly fil: Mesh;
+  private readonly brins: DynamicTexture;
   private readonly comete: Comete;
   private readonly fond: Mesh;
   readonly vaisseau: TransformNode;
@@ -175,9 +204,12 @@ export class VueSysteme {
     // --- Fil de Dévidoir, queue de l'Errante ---
     const mf = new StandardMaterial('mat-fil', scene);
     mf.disableLighting = true;
-    mf.emissiveColor = Color3.FromHexString('#ffe9b0');
-    this.fil = CreateCylinder('fil', { height: 1, diameter: 2, tessellation: 6 }, scene);
+    // La torsade s'ajoute à la couleur propre : elle porte donc toute la lumière.
+    mf.emissiveColor = Color3.Black();
+    this.fil = CreateCylinder('fil', { height: 1, diameter: 2, tessellation: 12, cap: 0 }, scene);
     this.fil.material = mf;
+    this.brins = torsade(scene);
+    mf.emissiveTexture = this.brins;
     this.fil.isPickable = false;
     this.comete = new Comete(scene, monde.rails.def('errante').rayon);
 
@@ -298,7 +330,14 @@ export class VueSysteme {
     const pD = m.rails.position('devidoir', t);
     const pR = m.rails.position('rouet', t);
     const f = m.ev.filDevidoir(t);
-    segment(this.fil, sub(pD, cam), sub(add(pD, scale(sub(pR, pD), f)), cam), 1.2);
+    const [bas, haut] = [sub(pD, cam), sub(add(pD, scale(sub(pR, pD), f)), cam)];
+    // Une corde de près, un trait encore visible de loin.
+    const long = Math.max(1, length(sub(haut, bas)));
+    const d = scale(sub(haut, bas), 1 / long);
+    const u = Math.min(long, Math.max(0, -dot(bas, d)));
+    const ecart = length(add(bas, scale(d, u)));
+    segment(this.fil, bas, haut, Math.min(1.2, 0.3 + ecart * 0.004));
+    this.brins.vScale = long / PAS_TORSADE_M;
 
     // Queue de l'Errante : à l'opposé de l'étoile, plus longue près du périhélie.
     const pEr = m.rails.position('errante', t);

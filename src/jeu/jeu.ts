@@ -98,8 +98,8 @@ import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
 import { NUAGES_OSIER, NuagesOsier, nuagesActifs, ombreNuageAuSol } from '../rendu/nuages';
 
 type Mode = 'vaisseau' | 'combinaison';
-/** À côté du fil, pas dedans : il fait 1,2 m d'épaisseur. */
-const ECART_FIL_M = 2.5;
+/** Le voyageur monte à cette distance du fil (m). */
+const ECART_FIL_M = 1.6;
 
 const DEG = 180 / Math.PI;
 /** En deçà de cette altitude (en rayons du corps), le corps est « proche » : ombres et étalonnage. */
@@ -199,8 +199,6 @@ export class Jeu {
   private readonly vueSupports: VueSupports;
   private readonly nacelles: Nacelle[];
   private readonly fil = new VoyageFil();
-  /** Écart entre le voyageur et le fil (m, repère du monde). */
-  private coteFil: Vec3 = v3();
   private readonly epingles: Epingles;
   /** Apprentissage (`?ecole`) : leçons, pas de boucle, rien d'enregistré. */
   readonly ecole: Ecole | null;
@@ -736,31 +734,37 @@ export class Jeu {
       this.ui.annoncer('Aucun fil à portée.');
       return;
     }
-    const r = this.fil.demarrer(this.monde, j.etat.corps, t);
+    const ici = versMonde(this.monde, j.etat.corps, j.etat.p, t);
+    const r = this.fil.demarrer(this.monde, j.etat.corps, t, undefined, ici);
     if (!r.ok) {
       this.ui.annoncer('Le fil n’est pas encore tendu.');
       return;
     }
-    // On glisse à côté du fil, qui reste devant les yeux.
-    const cote = qRot(this.monde.rails.rotation(j.etat.corps, t), scale(j.cap, -ECART_FIL_M));
-    const d = this.fil.directionMonde;
-    this.coteFil = sub(cote, scale(d, dot(cote, d)));
     this.ui.annoncer(`Tiré par le fil vers ${this.monde.rails.def(r.destination).nom}.`, 'grande');
   }
 
   /** Une avancée le long du fil : il décide de la place, le voyageur garde son regard. */
-  private glisserSurLeFil(h: number, t: number): void {
-    const j = this.joueur;
-    const e = this.fil.pas(this.monde, h, t);
+  private glisserSurLeFil(h: number, t: number, c: CommandesJoueur): void {
+    const { fil, joueur: j, monde: m } = this;
+    const cap = qRot(m.rails.rotation(j.etat.corps, t), j.cap);
+    const e = fil.pas(m, h, t);
     if (e.arrivee) {
       const { corps, pLocal } = e.arrivee;
       j.poserSur(corps, pLocal);
+      const vu = qRot(qConj(m.rails.rotation(corps, t)), cap);
+      j.cap = normalize(sub(vu, scale(j.haut, dot(vu, j.haut))));
       return;
     }
-    const k = Math.min(1, 20 * e.progression, 20 * (1 - e.progression));
-    j.etat.p = versLocal(this.monde, j.etat.corps, add(e.positionMonde, scale(this.coteFil, k)), t);
-    j.etat.v = v3();
-    j.auSol = false;
+    const corps = e.progression < 0.5 ? fil.origine : fil.destination;
+    let place = e.positionMonde;
+    if (!e.approche) {
+      // On monte à côté du fil, face à lui ; le corps bascule autour de cette direction.
+      const d = e.directionMonde;
+      fil.axe ??= normalize(sub(cap, scale(d, dot(cap, d))));
+      const k = Math.min(1, 40 * e.progression, 40 * (1 - e.progression));
+      place = add(place, scale(fil.axe, -ECART_FIL_M * k));
+    }
+    j.porter(corps, place, e.hautMonde, t, c);
   }
 
   private interagir(): void {
@@ -970,8 +974,9 @@ export class Jeu {
       if (this.passager.aBord) {
         this.passager.pas(h, t, this.joueur, this.vaisseau, c);
         if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
-      } else {
-        const porte = this.fil.actif || this.nacelles.some((n) => n.occupee);
+      } else if (this.fil.actif) this.glisserSurLeFil(h, t, c);
+      else {
+        const porte = this.nacelles.some((n) => n.occupee);
         this.joueur.pas(
           h,
           t,
@@ -1012,7 +1017,6 @@ export class Jeu {
       this.joueur.etat.v = v3();
       this.joueur.auSol = true;
     }
-    if (this.fil.actif) this.glisserSurLeFil(h, t);
     // Mort par l'étoile : on s'en approche trop (ou elle nous rattrape).
     const pos = this.positionMonde();
     if (

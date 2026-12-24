@@ -92,8 +92,8 @@ Le but : qu'un joueur puisse **finir l'histoire** en ne faisant que des gestes d
       la première utilisation de J-1.
 - [ ] **J-3** _(brique prête : `src/jeu/peigne.ts`, à brancher)_ · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
       l'envers, le Peigne doit offrir l'autre sens une fois `F-REFLUX-SENS` connu.
-- [ ] **J-4** _(brique prête : `src/jeu/voyageFil.ts`, à brancher)_ · P2 · M · _moi_ — **Voyage par fil** : il ne relie que Dévidoir et Rouet, et le passage est
-      instantané. La fiche demande un trajet continu, le long du fil, sur tout le réseau.
+- [ ] **J-4** · P2 · S · _moi_ — **Voyage par fil** : trajet continu fait entre Dévidoir et Rouet. Restent
+      Carène–Dérive et Frimas–Grésil : leur fil n'est pas encore dessiné dans le ciel.
 - [ ] **J-5** · P2 · M · _moi_ — **Rejeu complet automatique** : un test qui suit le chemin critique de
       bout en bout, dans les horaires de la boucle, avec le vrai joueur et le vrai vaisseau.
 - [ ] **J-6** · P2 · S · _moi_ — **Rôle des monuments dans le récit** : les onze se manœuvrent, aucun ne
