@@ -29,6 +29,8 @@ import { Gouffre } from '../mondes/gouffre';
 import { OuvragesDiapason } from '../mondes/ouvragesDiapason';
 import { Structures } from '../mondes/structures';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
+import { habillerSoufflet } from '../mondes/soufflet';
+import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
 import {
@@ -90,6 +92,8 @@ export interface Forme {
   /** Ouvrages qui répondent au Chant (Diapason). */
   chantants?: OuvragesDiapason | undefined;
   gouffre?: Gouffre | undefined;
+  /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
+  respirant?: OuvragesSoufflet | undefined;
   /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
   anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
@@ -207,6 +211,7 @@ export class Ecorce implements Forme {
   jets?: Jets;
   ancres?: Map<string, Vec3>;
   gouffre?: Gouffre;
+  respirant?: OuvragesSoufflet;
   anneauxEau?: AnneauxEau;
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
@@ -971,6 +976,10 @@ export class Formes {
           );
           e.creusements = c;
           e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5 || c.sansVegetation(p);
+        }
+        if (d.id === 'soufflet') {
+          const { periode_s } = d.mecanique;
+          habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);
         }
         if (d.id === 'diapason' || d.id === 'harmonique') e.facteur = FACETTES.facteur;
         if (d.id === 'diapason') {

@@ -15,7 +15,7 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | Osier et Claie | vivant, à compléter | 2 / 2 |
 | Lisière, Escarbille | faits, à compléter | 5 / 5 |
 | Diapason | jouable, sprint 3 à faire | 5 / 5 atteignables, le Cœur à habiller |
-| Soufflet | jouable, **à intégrer** | 4 / 4, porte de so3 fermée |
+| Soufflet | jouable, fin à faire | 4 / 4, porte de so3 fermée |
 | Reflux | jouable, **à intégrer** | 5 / 5 |
 | Cendre | jouable, fin à faire | aucun |
 | Ourlet, Maille | forme simple | 0 / 5 |
@@ -46,8 +46,7 @@ leur mécanisme complet. **21 lieux critiques sur 43 sont habillés ou jouables 
 
 - [x] **I-1** — **Rivière d'Osier** : PR 39 fusionnée.
 - [x] **I-2** — **Cendre** : intégrée, vue en WebGL2 et en WebGPU.
-- [ ] **I-3** · P1 · M · _moi_ — **Soufflet** (`feat/monde-soufflet`). Conflits attendus avec Cendre dans
-      `joueur.ts`, `formes.ts`, `vueCorps.ts`, `visiere.ts`, `diegese.ts`, `valeurs.ts`.
+- [x] **I-3** — **Soufflet** : intégré ; gorge et nappe vues en WebGPU.
 - [ ] **I-4** · P1 · M · _moi_ — **Reflux** (`feat/monde-reflux`). À relire en priorité : `joueur.ts` porte
       désormais le joueur sur un sol mobile, ce qui touche **tous** les astres.
 - [ ] **I-5** · P1 · S · _moi_ — Relancer `tools/monuments/placer.ts` après les trois : chacun a replacé
@@ -71,8 +70,7 @@ leur mécanisme complet. **21 lieux critiques sur 43 sont habillés ou jouables 
       pendant une image à l'arrivée sur un astre. Vue sur Cendre, Soufflet et Reflux, et déjà auparavant.
       Le tampon en cause est celui des lumières. Hypothèse à vérifier : l'ordre des lumières change avant
       que le shader soit recompilé.
-- [ ] **T-5** · P2 · S · _moi_ — **Passer Reflux et Soufflet en WebGPU.** Reflux n'y a jamais été vu,
-      Soufflet une seule fois.
+- [ ] **T-5** · P2 · S · _moi_ — **Passer Reflux en WebGPU** : il n'y a jamais été vu.
 - [x] **T-5b** — **Écran noir en WebGPU** sur Lisière et Cendre : 17 entrées par pixel pour 16 permises.
       Corrigé, et un test l'interdit (`tests/rendu/entreesPixels.test.ts`).
 - [ ] **T-6** · P2 · S · _moi_ — **Coût de la rivière** : eau, galets et lanternes n'ont pas été mesurés.

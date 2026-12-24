@@ -2,7 +2,15 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : Cendre, courir avec la nuit (2026-12-24)
+## Dernier jalon : Soufflet, le poumon de brume (2026-12-24)
+
+- **Respiration en quatre temps** (240 s : deux longs, deux brefs), `src/monde/respiration.ts`. La nappe
+  de brume monte et descend dans les gorges ; dix secondes dessous tuent, et la visière craque d'abord.
+- **Lieux** : Canyon des souffles, Valve du nord et ses douze lames, buttes-refuges.
+- **Visière** : givre, roussi, brume et plein soleil passent par une seule règle, le plus fort l'emporte.
+- Reste : la porte de so3, qui doit s'ouvrir au bon rythme. Fiche : `docs/mondes/soufflet.md`.
+
+## Jalon précédent : Cendre, courir avec la nuit (2026-12-24)
 
 - **La nuit accélère** (3,3 à 7,8 m/s) et six secondes de plein soleil tuent. Relief, voûtes, stèle et
   Nasse font de l'ombre. Chaque aube arrache un feuillet du sol, qui ne revient jamais.

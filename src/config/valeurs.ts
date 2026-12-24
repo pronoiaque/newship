@@ -556,6 +556,43 @@ export const DIAPASON = {
   },
 } as const;
 
+// [soufflet] — la respiration, sa nappe de brume, les gorges et leurs lieux (EVO-09).
+export const SOUFFLET = {
+  /** Quatre temps, deux longs, deux brefs (s) : expiration, poumon vide, inspiration, plein. */
+  temps_s: [85, 35, 85, 35],
+  /** Altitude de la nappe, poumon plein et poumon vide (m). */
+  plein_m: 22,
+  vide_m: -108,
+  /** Bourrelet sous l'étoile et creux à l'opposé (m) : au réveil, puis quand elle a gonflé. */
+  bourrelet_m: [8, 20],
+  creux_m: [6, 8],
+  /** Sous la nappe, la pression tue en ce temps (s) ; la combinaison s'en remet en celui-ci. */
+  pression_s: 10,
+  relache_s: 14,
+  /** On voit à cette distance sous la nappe (m). */
+  vue_m: 15,
+  /** Part gardée du relief d'origine sur les plaines. */
+  plaine: 0.65,
+  /** Gorges : altitude du fond, demi-largeur du fond, paliers tous les 20 m (m). */
+  gorge: {
+    fond_m: -108,
+    demiFond_m: 9,
+    paliers_m: [-80, -60, -40, -20, 0],
+    /** Paroi du chemin, puis paroi d'en face : largeur des paliers (m) et pente. */
+    palier_m: [3, 1.2],
+    pente: [5, 8],
+    /** Tuyaux d'orgue : saillie et largeur d'une colonne (m). */
+    tuyau_m: 0.8,
+    tuyauLarge_m: 5.5,
+  },
+  /** Voie taillée dans la paroi : pente, demi-largeur (m), raideur du talus. */
+  voie: { pente: 0.48, demi_m: 2.2, talus: 5 },
+  /** Buttes : altitude du sommet (m), au-dessus de toute marée ; pente de leurs flancs. */
+  butte: { corniche_m: 34, abris_m: 35, valve_m: 34, refuge_m: 36, pente: 0.5 },
+  /** Valve du nord : rayon de l'anneau, hauteur de l'axe, recul derrière le lieu (m). */
+  valve: { lames: 12, rayon_m: 16, axe_m: 9.2, recul_m: 13, ouverture_deg: 78, repos_deg: 2 },
+} as const;
+
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)
 export const CREUSEMENTS = {
   /** Champ d'un sommet : sûr jusqu'à une pente de 1,6 (58°). */
