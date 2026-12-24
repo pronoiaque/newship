@@ -32,6 +32,7 @@ import { Structures } from '../mondes/structures';
 import { SolReflux, terrasses } from '../mondes/solReflux';
 import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
+import { Epave, habillerCarene, tourCarene } from '../mondes/carene';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
 import { planOsier } from './reliefOsier';
@@ -109,6 +110,10 @@ export interface Forme {
   ancres?: ReadonlyMap<string, Vec3> | undefined;
   /** Le même sol sans son manteau : là où l'on pose ce qui ne bouge pas. */
   sec?: Forme | undefined;
+  /** Salles, meubles et pesanteur de la Carène. */
+  epave?: Epave | undefined;
+  /** Endroits où l'on respire sans atmosphère (outres d'air de la Carène). */
+  air?(p: Vec3, t: number): boolean;
   /** Croûte à deux faces, sa cavité et son Chant (Diapason). */
   croute?: Croute | undefined;
   /** Le même corps, croûte toujours dure : la coque de la Nasse flotte, elle ne s'enfonce pas. */
@@ -539,6 +544,10 @@ export class Volume implements Forme {
   version?: Forme['version'];
   emission?: RGB;
   blocs?: BlocsForme;
+  epave?: Epave;
+  ancres?: ReadonlyMap<string, Vec3>;
+  air?: (p: Vec3, t: number) => boolean;
+  exclureVegetation?: (p: Vec3) => boolean;
 
   constructor(
     readonly id: string,
@@ -843,40 +852,8 @@ export class Formes {
         return v;
       }
       case 'carene': {
-        // Épave : coque creuse percée, côtes ; pesanteur artificielle vers −Y local (elle bascule).
-        const v = new Volume(
-          d.id,
-          R,
-          R * 0.75,
-          (p) => {
-            const ext = sdEllipsoide(p, { x: R * 0.28, y: R * 0.16, z: R * 0.7 });
-            const int = sdEllipsoide(p, { x: R * 0.28 - 16, y: R * 0.16 - 16, z: R * 0.7 - 16 });
-            let s = soustraction(ext, int);
-            s = soustraction(
-              s,
-              sdBoite({ x: p.x, y: p.y, z: p.z - R * 0.5 }, { x: R, y: R * 0.08, z: R * 0.12 }),
-            );
-            s = soustraction(
-              s,
-              sdBoite(
-                { x: p.x - R * 0.25, y: p.y, z: p.z + R * 0.1 },
-                { x: R * 0.1, y: R * 0.07, z: R * 0.12 },
-              ),
-            );
-            const plancher = sdBoite(
-              { x: p.x, y: p.y + R * 0.05, z: p.z },
-              { x: R * 0.24, y: 4, z: R * 0.62 },
-            );
-            return union(s, plancher);
-          },
-          d.palette,
-          96,
-        );
-        v.graviteLocale = (p) => {
-          const dedans = sdEllipsoide(p, { x: R * 0.3, y: R * 0.18, z: R * 0.72 }) < 0;
-          return dedans ? { x: 0, y: -4, z: 0 } : v3();
-        };
-        return v;
+        const e = new Epave(tourCarene(d.mecanique));
+        return habillerCarene(new Volume(d.id, R, R * 0.75, (p) => e.sdf(p), d.palette), e);
       }
       case 'graine': {
         const v = new Volume(

@@ -26,7 +26,9 @@ import { PluginCavite, PluginDiapason } from './materiaux/diapason';
 import { VueCoeur } from './cavite';
 import { PluginLisiere } from './materiaux/lisiere';
 import { PluginCendre } from './materiaux/cendre';
+import { VueCarene } from './carene';
 import { VueCendre } from './cendre';
+import { PluginBois } from './materiaux/bois';
 import { VueBlocs } from './blocs';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
@@ -86,6 +88,8 @@ export class VueCorps {
   /** Sol daté de Cendre (EVO-15), et ce qui y vit. */
   private readonly feuillets: PluginCendre | null = null;
   private cendre: VueCendre | null = null;
+  /** Meubles et outres de la Carène (EVO-13). */
+  private carene: VueCarene | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
@@ -125,6 +129,10 @@ export class VueCorps {
       this.souvenir = new PluginReflux(this.materiau, forme.reflux.versSoleil);
       new PluginLampes(this.materiau, this.lampes);
       this.materiau.emissiveColor = NUIT.clone();
+    }
+    if (forme.epave) {
+      new PluginBois(this.materiau, false);
+      new PluginLampes(this.materiau, this.lampes);
     }
     if (forme.croute && interne) {
       this.dedans = new VueCorps(scene, interne, palette, mobile);
@@ -173,6 +181,9 @@ export class VueCorps {
         if (!montre) this.blocs.masquer();
         this.imposteur?.setEnabled(!montre);
         this.affichees = this.blocs.affiches;
+        if (f.epave && dist < 700)
+          this.carene ??= new VueCarene(this.scene, f.epave, this.racine, this.lampes);
+        this.carene?.mettreAJour(camLocal);
         return;
       }
       const version = f.version?.(t) ?? '';

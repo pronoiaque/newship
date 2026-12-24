@@ -12,6 +12,7 @@ import {
   v3,
   dot,
 } from '../physics/vec3';
+import { tourCarene } from './mondes/carene';
 import { type Quat, qAxeAngle, qIdentite } from '../physics/quat';
 
 const DEG = Math.PI / 180;
@@ -177,12 +178,9 @@ export class Rails {
       return qAxeAngle(UP, Math.atan2(-dir.z, dir.x) + (ph + (vit * t) / 60) * DEG);
     }
     if (id === 'carene') {
-      const P =
-        typeof d.mecanique.periode_bascule_s === 'number' ? d.mecanique.periode_bascule_s : 180;
-      const k = Math.floor(t / P);
-      const frac = t - k * P;
-      const angle = k === 0 ? 0 : Math.PI * (k - 1 + lisse(frac / 1.5));
-      return qAxeAngle({ x: 1, y: 0, z: 0 }, angle);
+      // Roulis continu autour de sa longueur (EVO-13) : au bout de la période du lore, le plafond est
+      // devenu le sol.
+      return qAxeAngle({ x: 0, y: 0, z: 1 }, (-2 * Math.PI * t) / tourCarene(d.mecanique));
     }
     const o = ORIENTATION_DEG[id];
     return o === undefined ? qIdentite() : qAxeAngle(UP, o * DEG);

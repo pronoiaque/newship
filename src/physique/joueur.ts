@@ -262,6 +262,7 @@ export class Joueur {
     } else this.givre = Math.max(0, this.givre - dt / 30);
     const respirable =
       this.abri ||
+      !!forme?.air?.(this.oeil(), t) ||
       (!!atm?.respirable &&
         forme !== undefined &&
         forme.sdf(e.p, t) < atm.epaisseurR * forme.rayon);
