@@ -33,6 +33,8 @@ import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
+import { type SolOurlet, plisOurlet } from '../mondes/ourlet';
+import { type OuvragesOurlet, batirOurlet } from '../mondes/ouvragesOurlet';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
 import {
@@ -98,6 +100,10 @@ export interface Forme {
   reflux?: OuvragesReflux | undefined;
   /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
   respirant?: OuvragesSoufflet | undefined;
+  /** L'étoffe d'Ourlet, l'onde qui la parcourt et l'ombre de son anneau. */
+  etoffe?: SolOurlet | undefined;
+  /** Ses puits, sa galerie, ses métiers. */
+  ouvragesOurlet?: OuvragesOurlet | undefined;
   /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
   anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
@@ -148,6 +154,7 @@ type Style =
   | 'roche'
   | 'braise'
   | 'feuillets'
+  | 'etoffe'
   | 'poussiere';
 
 interface ParamsEcorce {
@@ -163,7 +170,7 @@ const STYLES: Record<string, ParamsEcorce> = {
   diapason: { amp: 0.06, freq: 3, octaves: 6, style: 'facettes' },
   soufflet: { amp: 0.07, freq: 2.4, octaves: 6, style: 'canyons' },
   reflux: { amp: 0.06, freq: 2.2, octaves: 6, style: 'plateaux' },
-  ourlet: { amp: 0.05, freq: 3, octaves: 6, style: 'dunes' },
+  ourlet: { amp: 0.05, freq: 3, octaves: 6, style: 'etoffe' },
   frimas: { amp: 0.1, freq: 2.5, octaves: 6, style: 'glace' },
   cendre: { amp: 0.06, freq: 3, octaves: 6, style: 'feuillets' },
   escarbille: { amp: 0.1, freq: 3, octaves: 6, style: 'braise' },
@@ -218,6 +225,10 @@ export class Ecorce implements Forme {
   reflux?: OuvragesReflux;
   solReflux?: SolReflux;
   respirant?: OuvragesSoufflet;
+  etoffe?: SolOurlet;
+  ouvragesOurlet?: OuvragesOurlet;
+  /** Ce qui lève le sol en passant (l'onde d'Ourlet). */
+  houle?: (d: Vec3, t: number) => number;
   anneauxEau?: AnneauxEau;
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
@@ -269,6 +280,7 @@ export class Ecorce implements Forme {
   aplanir(a: Aplat): void {
     this.aplats.push(a);
     this.epluche?.proteger(a.dir, a.dehors * this.rayon);
+    this.etoffe?.proteger(a.dir, a.dehors * this.rayon);
   }
 
   /** Relief brut, sans les terrasses. */
@@ -276,6 +288,7 @@ export class Ecorce implements Forme {
     if (this.facettes)
       return this.facettes.hauteur(scale(d, this.rayon)) - FACETTES.creux * this.amp;
     if (this.p.style === 'feuillets') return reliefFeuillets(this.bruit, d);
+    if (this.p.style === 'etoffe') return plisOurlet(d, this.rayon).h;
     const B = this.bruit;
     const f = this.p.freq;
     const A = this.amp;
@@ -345,6 +358,7 @@ export class Ecorce implements Forme {
   hauteurSansCreusements(d: Vec3, t: number): number {
     const h = this.hauteurSeche(d, t);
     if (this.epluche) return h + this.epluche.epaisseur(d, t);
+    if (this.houle) return h + this.houle(d, t);
     return this.givre ? this.givre.hauteur(d, h, t) : h;
   }
 
@@ -405,7 +419,7 @@ export class Ecorce implements Forme {
     const h = this.hauteurSansCreusements(d, t);
     let s = r - (this.rayon + h);
     s *=
-      this.facettes || this.solReflux || this.p.style === 'feuillets'
+      this.facettes || this.solReflux || this.etoffe || this.p.style === 'feuillets'
         ? this.pente(d, t, h, s)
         : this.facteur * this.raccord(d);
     if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
@@ -490,6 +504,7 @@ export class Ecorce implements Forme {
       const soufre = lisse(1 - pres / 11 + 0.6 * taches) * lisse(pres / 3);
       c = mix(c, [0.62, 0.5, 0.17], 0.6 * soufre);
     }
+    if (this.etoffe) return this.etoffe.couleur(p);
     if (this.solReflux) c = this.solReflux.couleur(p, pente);
     if (this.p.style === 'lisiere') c = mix(c, c2, lisse((d.x + 0.2) / 0.4) * 0.5);
     const grain = this.bruit.n3(p.x * 0.08, p.y * 0.08, p.z * 0.08) * 0.08;
@@ -986,6 +1001,7 @@ export class Formes {
           e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5 || c.sansVegetation(p);
         }
         if (d.id === 'reflux') batirReflux(e, d.mecanique, lieux, this.rails);
+        if (d.id === 'ourlet') batirOurlet(e, lieux, this.rails);
         if (d.id === 'soufflet') {
           const { periode_s } = d.mecanique;
           habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);

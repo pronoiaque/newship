@@ -7,7 +7,7 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import type { PointLight } from '@babylonjs/core/Lights/pointLight';
-import { CENDRE, RELIEF } from '../config/valeurs';
+import { CENDRE, OURLET, RELIEF } from '../config/valeurs';
 import type { Forme } from '../monde/forme/formes';
 import type { Croute } from '../monde/mondes/croute';
 import {
@@ -32,6 +32,7 @@ import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
 import { VueLueursChant } from './lueursChant';
 import { VueSoufflet } from './soufflet';
+import { PluginOurlet } from './materiaux/ourlet';
 import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
@@ -83,6 +84,8 @@ export class VueCorps {
   /** Sol daté de Cendre (EVO-15), et ce qui y vit. */
   private readonly feuillets: PluginCendre | null = null;
   private cendre: VueCendre | null = null;
+  /** Étoffe d'Ourlet (EVO-11). */
+  private readonly etoffe: PluginOurlet | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
@@ -113,6 +116,7 @@ export class VueCorps {
     // Écorce : sol triplanaire à quatre matières (EVO-06 S1).
     if (forme.givre) this.aube = new PluginLisiere(this.materiau);
     else if (forme.epluche) this.feuillets = new PluginCendre(this.materiau);
+    else if (forme.etoffe) this.etoffe = new PluginOurlet(this.materiau, forme.etoffe);
     else if (forme.croute || forme.interne)
       this.cristal = forme.interne
         ? new PluginCavite(this.materiau)
@@ -183,6 +187,7 @@ export class VueCorps {
     if (f.type !== 'ecorce') return;
     if (f.croute) this.chanter(f.croute, camLocal, t, pxParRad);
     if (this.aube && f.givre) this.aube.ciel = f.givre.ciel(t);
+    if (this.etoffe) this.etoffe.t = t;
     if (this.feuillets && f.epluche) {
       this.feuillets.ciel = f.epluche.ciel(t);
       const pres = dist < 5 * f.rayon;
@@ -394,6 +399,12 @@ export class VueCorps {
   private ajouter(c: string, m: Maillage, solLocal: Float32Array): void {
     const mesh = versMesh(`tuile-${this.forme.id}-${c}`, m, this.scene);
     mesh.setVerticesData('solLocal', solLocal, false, 4);
+    if (this.etoffe) {
+      // L'onde lève les sommets : la boîte la contient.
+      const [b, h] = [mesh.getBoundingInfo().boundingBox, OURLET.onde.hauteur_m];
+      const marge = new Vector3(h, h, h);
+      mesh.setBoundingInfo(new BoundingInfo(b.minimum.subtract(marge), b.maximum.add(marge)));
+    }
     if (m.manteau) {
       mesh.setVerticesData('manteau', m.manteau, false, 4);
       // Le shader lève les sommets : la boîte englobante doit contenir l'état gelé.

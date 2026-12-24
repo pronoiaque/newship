@@ -201,6 +201,8 @@ export const OURLET = {
     calage_deg: 20,
     /** Un pan lâché s'effiloche en ce temps : le jour passe peu à peu (s). */
     dechire_s: 8,
+    /** Part du jour que sa toile laisse filtrer : à son ombre, les plis se devinent encore. */
+    filtre: 0.12,
   },
   /** Rayon du lest (m), et enfoncement de son centre sous le fond du puits. */
   lest: { rayon_m: 20, enfoui_m: 13 },
@@ -210,12 +212,12 @@ export const OURLET = {
     /** Grand train de plis, petit train en travers : hauteur et écart de deux creux (m). */
     grand_m: 11,
     grandPas_m: 56,
-    petit_m: 2.6,
+    petit_m: 2.2,
     petitPas_m: 27,
     /** Arrondi du fond des creux : 0, un pli coupant. */
     pince: 0.16,
     /** Champ du relief : sûr jusqu'à cette pente, onde comprise. */
-    facteur: 0.66,
+    facteur: 0.6,
   },
   onde: { vitesse_ms: 25, duree_s: 50, hauteur_m: 5, large_m: 18, depart_m: 34 },
   puits: { rayon_m: 22.5, profond_m: 60, plat_m: 31, fondu_m: 34 },
