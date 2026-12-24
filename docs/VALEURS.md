@@ -1033,6 +1033,30 @@ Pièces mobiles, gorge et Pont, Cité, Archive, rougeoiement. Raisons : `docs/mo
 | `REFLUX.rougeoiement.montee_s` | 65 |
 | `REFLUX.usureAir` | 3 |
 
+### [torrent] — EVO-10
+
+L'eau qui remonte la paroi de la gorge de Reflux. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `TORRENT.lit_m` | 1.1 | demi-largeur du lit |
+| `TORRENT.fond_m` | 30 | profondeur de la gorge |
+| `TORRENT.vasque_m` | 3.6 | vasque au pied de la paroi |
+| `TORRENT.creux_m` | 0.95 | profondeur du lit |
+| `TORRENT.berge` | 0.6 | pente des berges |
+| `TORRENT.z_m` | 34 | milieu de la nappe, dans le plan du Pont |
+| `TORRENT.demi_m` | 3.2 | demi-largeur de la nappe |
+| `TORRENT.haut_m` | 20.2 | hauteur remontée |
+| `TORRENT.pente` | 3.7 | paroi |
+| `TORRENT.flanc` | 2.9 | flancs de la gouttière et du bassin |
+| `TORRENT.levre_x_m` | 31.5 | arête du haut |
+| `TORRENT.bassin_x_m` | 42 | centre du bassin |
+| `TORRENT.bassin_m` | 8 | rayon du bassin |
+| `TORRENT.prise_m` | 1.4 | l'eau prend le corps à cette distance |
+| `TORRENT.porte_ms` | 4 | vitesse de l'eau qui porte |
+| `TORRENT.air` | 40 | air rendu, en secondes par seconde |
+| `TORRENT.soin` | 0.12 | blessure effacée par seconde |
+
 ### [soufflet] — EVO-09
 
 La respiration, les gorges, la Valve du nord. Choix et mesures : `docs/mondes/soufflet.md`.

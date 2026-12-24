@@ -617,6 +617,34 @@ export const REFLUX = {
   usureAir: 3,
 } as const;
 
+// [torrent] — Reflux, l'eau qui remonte la paroi et son bassin (EVO-10) ; plan du Pont, en mètres.
+export const TORRENT = {
+  /** Axe du lit, de la source au pied de la paroi ; profondeur de la gorge. */
+  lit: [[-14, 21], [-7, 26], [2, 25.5], [11, 31], [21.5, 34]] as readonly (readonly [number, number])[], // prettier-ignore
+  fond_m: 30,
+  /** Demi-largeur et creux du lit, rayon de la vasque du pied, pente des berges. */
+  lit_m: 1.1,
+  vasque_m: 3.6,
+  creux_m: 0.95,
+  berge: 0.6,
+  /** Nappe : milieu, demi-largeur, hauteur, pente de la paroi et de ses flancs, arête du haut. */
+  z_m: 34,
+  demi_m: 3.2,
+  haut_m: 20.2,
+  pente: 3.7,
+  flanc: 2.9,
+  levre_x_m: 31.5,
+  /** Bassin du haut : centre et rayon. */
+  bassin_x_m: 42,
+  bassin_m: 8,
+  /** L'eau prend le corps à cette distance (m) et le porte à cette vitesse (m/s). */
+  prise_m: 1.4,
+  porte_ms: 4,
+  /** Dans le bassin : air rendu (s par seconde), blessure effacée (part par seconde). */
+  air: 40,
+  soin: 0.12,
+} as const;
+
 // [soufflet] — la respiration, sa nappe de brume, les gorges et leurs lieux (EVO-09).
 export const SOUFFLET = {
   /** Quatre temps, deux longs, deux brefs (s) : expiration, poumon vide, inspiration, plein. */

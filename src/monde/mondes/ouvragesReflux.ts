@@ -3,7 +3,7 @@
  * écroulée une fois ; ici chaque pierre refait sa chute à l'envers, à heure fixe, et se pose quand
  * ce qui la porte est déjà en place.
  */
-import { REFLUX } from '../../config/valeurs';
+import { REFLUX, TORRENT } from '../../config/valeurs';
 import { type Quat, qAxeAngle, qConj, qMul, qRegard, qRot } from '../../physics/quat';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../../physics/vec3';
 import { alea, hachage } from '../forme/bruit';
@@ -52,6 +52,12 @@ export interface Dalle {
   t0: number;
   t1: number;
   haut: number;
+}
+
+/** Une lampe et sa force. */
+export interface Lampe {
+  p: Vec3;
+  force: number;
 }
 
 /** Lampes du fond de la gorge : écart au milieu du Pont (m). */
@@ -137,11 +143,28 @@ export class OuvragesReflux {
     return Math.min(1, Math.max(0, (t - r.debut_s - loin * r.front_s) / r.montee_s));
   }
 
-  /** Où brillent les lampes, dehors (rues et Pont) ou dessous (galerie et Archive). */
-  lampes(dessous: boolean): Vec3[] {
-    return this.fixes.ouvrages
-      .filter((o) => (dessous ? ['galerie', 'archive'] : ['cite', 'pont']).includes(o.nom))
-      .flatMap((o) => o.segments.filter((s) => s.matiere === 'lueur').map((s) => scale(add(s.a, s.b), 0.5))); // prettier-ignore
+  /** Sol fini, empreintes comprises. */
+  altitude(d: Vec3): number {
+    return this.hauteur(d);
+  }
+
+  /**
+   * Où brillent les lampes, dehors (rues, Pont et torrent) ou dessous (galerie et Archive). Celles qui
+   * se touchent n'en font qu'une, plus forte : le shader n'en lit que seize.
+   */
+  lampes(dessous: boolean): Lampe[] {
+    const out: Lampe[] = [];
+    for (const o of this.fixes.ouvrages) {
+      if (!(dessous ? ['galerie', 'archive'] : ['cite', 'pont', 'torrent']).includes(o.nom)) continue; // prettier-ignore
+      for (const s of o.segments) {
+        if (s.matiere !== 'lueur') continue;
+        const p = scale(add(s.a, s.b), 0.5);
+        const voisine = dessous ? undefined : out.find((l) => length(sub(l.p, p)) < 2.5);
+        if (voisine) voisine.force++;
+        else out.push({ p, force: 1 });
+      }
+    }
+    return out;
   }
 
   get versSoleil(): Vec3 {
@@ -541,6 +564,30 @@ export class OuvragesReflux {
     tete.fil(pont.pt(x, -2.9, h), pont.pt(x, 2.9, h), 0.34, 'craie');
     for (const z of [-1.2, 0, 1.2]) tete.fil(pont.pt(x - 0.42, z, h), pont.pt(x - 0.42, z + 0.01, h + 0.02), 0.2, 'lueur'); // prettier-ignore
     out.push(tete);
+
+    // Au pied de la nappe et au bord du bassin, deux lampes ; des pierres dressées autour de l'eau.
+    const { torrent } = this.sol;
+    const eau = new Chantier('torrent', torrent.site.pt(TORRENT.levre_x_m, TORRENT.z_m), this.R, this.hauteur); // prettier-ignore
+    const surSol = (px: number, pz: number, dh: number): Vec3 => {
+      const d = pont.dir(px, pz);
+      return scale(d, this.R + this.hauteur(d) + dh);
+    };
+    for (const [px, pz, h] of [
+      [torrent.pied - 7, TORRENT.z_m + 6.5, 2.6],
+      [TORRENT.levre_x_m + 1.4, TORRENT.z_m - 5, 1.5],
+      [TORRENT.bassin_x_m + 5.5, TORRENT.z_m + 4.5, 2.6],
+    ] as const) {
+      eau.fil(surSol(px, pz, -0.5), surSol(px, pz, h), 0.3, 'craie', 0.18);
+      eau.fil(surSol(px, pz, h + 0.3), surSol(px, pz, h + 0.7), 0.28, 'lueur', 0.16);
+    }
+    for (let k = 0; k < 14; k++) {
+      const a = Math.PI + ((k - 6.5) / 14) * TOUR;
+      const r = TORRENT.bassin_m - 0.5;
+      const [px, pz] = [TORRENT.bassin_x_m + r * Math.cos(a), TORRENT.z_m + r * Math.sin(a)];
+      if (Math.cos(a) < -0.9) continue;
+      eau.fil(surSol(px, pz, -0.4), surSol(px, pz, 1.1 + 0.5 * Math.sin(k * 2.7)), 0.34, 'craie', 0.24); // prettier-ignore
+    }
+    out.push(eau);
 
     // Le fût et sa vasque : le sable y remonte (`rendu/reflux.ts`).
     const c = new Chantier('horloge', horloge.n, this.R, this.hauteur);

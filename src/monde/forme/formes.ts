@@ -408,6 +408,7 @@ export class Ecorce implements Forme {
       this.facettes || this.solReflux || this.p.style === 'feuillets'
         ? this.pente(d, t, h, s)
         : this.facteur * this.raccord(d);
+    if (this.solReflux) s = this.solReflux.serrer(s, d, r - this.rayon);
     if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
     if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
     if (this.croute) s = this.fondre(this.croute.creuser(s, r, d), d, t);

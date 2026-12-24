@@ -16,9 +16,10 @@ import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { REFLUX } from '../config/valeurs';
 import { alea, hachage } from '../monde/forme/bruit';
 import { type MatierePiece, type Piece, bouge, poseEn } from '../monde/mobiles';
-import type { OuvragesReflux } from '../monde/mondes/ouvragesReflux';
+import type { Lampe, OuvragesReflux } from '../monde/mondes/ouvragesReflux';
 import { type Quat, qRot } from '../physics/quat';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
+import { VueTorrent } from './refluxTorrent';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 
 const TEINTES: Record<MatierePiece, string> = { craie: '#dcdcd6', dalle: '#c3b79f', sombre: '#3c4048' }; // prettier-ignore
@@ -112,8 +113,9 @@ export class VueReflux {
   private readonly tGrains = new Float32Array(GRAINS * 16);
   private readonly tOmbres = new Float32Array(OMBRES * 16);
   private readonly hasard: number[];
-  private readonly dehors: Vec3[];
-  private readonly dessous: Vec3[];
+  private readonly torrent: VueTorrent;
+  private readonly dehors: Lampe[];
+  private readonly dessous: Lampe[];
   private avant = NaN;
   private allume = true;
 
@@ -156,7 +158,7 @@ export class VueReflux {
       this.lots.push(lot);
     }
     for (const m of ouvrages) {
-      if (!/ouvrage-(cite|pont)-mat$/.test(m.name)) continue;
+      if (!/ouvrage-(cite|pont|torrent)-mat$/.test(m.name)) continue;
       const mat = m.material as StandardMaterial;
       if (!mat.pluginManager?.getPlugin('Lampes')) new PluginLampes(mat, lampes);
       mat.emissiveColor.copyFrom(NUIT);
@@ -196,6 +198,10 @@ export class VueReflux {
     this.sable.rotationQuaternion = new Quaternion(q.x, q.y, q.z, q.w);
     this.sable.bakeTransformIntoVertices(Matrix.Translation(0, 0.5, 0));
     this.sable.material = matSable;
+
+    const { torrent, pont } = o.sol;
+    this.torrent = new VueTorrent(scene, torrent, parent, lampes, (x, z) => o.altitude(pont.dir(x, z)) - pont.h); // prettier-ignore
+    for (const m of this.torrent.meshes) this.dansLaNuit(m);
   }
 
   private dansLaNuit(m: Mesh): void {
@@ -221,17 +227,18 @@ export class VueReflux {
       this.allume = visible;
       for (const m of [...this.lots.map((l) => l.mesh), this.grains, this.ombres, this.sable])
         m.setEnabled(visible);
+      this.torrent.montrer(visible);
       this.avant = NaN;
     }
     const monde = this.parent.getWorldMatrix();
     // Dehors, il y en a moins que le maximum ; dessous, on garde les plus proches.
     const lampes = sousTerre
-      ? [...this.dessous].sort((a, b) => length(sub(a, cam)) - length(sub(b, cam)))
+      ? [...this.dessous].sort((a, b) => length(sub(a.p, cam)) - length(sub(b.p, cam)))
       : this.dehors;
     this.lampes.fill(0);
-    lampes.slice(0, LAMPES_MAX).forEach((p, i) => {
+    lampes.slice(0, LAMPES_MAX).forEach(({ p, force }, i) => {
       Vector3.TransformCoordinatesFromFloatsToRef(p.x, p.y, p.z, monde, vtmp);
-      this.lampes.set([vtmp.x, vtmp.y, vtmp.z, visible ? (sousTerre ? BAS : 1) : 0], i * 4);
+      this.lampes.set([vtmp.x, vtmp.y, vtmp.z, visible ? force * (sousTerre ? BAS : 1) : 0], i * 4);
     });
     if (!visible || t === this.avant) return;
     const avant = Number.isNaN(this.avant) ? null : this.avant;
@@ -245,6 +252,7 @@ export class VueReflux {
       e.addToRef(NUIT, e);
     }
     this.annoncer(t);
+    this.torrent.mettreAJour(t);
     this.avant = t;
   }
 
