@@ -10,15 +10,20 @@ import type { AssetContainer } from '@babylonjs/core/assetContainer';
 import type { MorphTargetManager } from '@babylonjs/core/Morph/morphTargetManager';
 import { Material } from '@babylonjs/core/Materials/material';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
-import { PNJ } from '../config/valeurs';
+import { GESTES, PNJ } from '../config/valeurs';
 import type { PreReglages } from '../config/preReglages';
 import type { Monde } from '../monde/monde';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import { qRegard } from '../physics/quat';
+import { delaiPrise } from '../pnj/gestes/pose';
+import type { Repere } from '../pnj/gestes/squelette';
 import { type Acte, type Habitant, peupler, vitesseMarche } from '../pnj/habitants';
+import { Journees, type Moment, orienter } from '../pnj/journee';
+import { Fil, type Proposition, arbitrer, suspend } from '../pnj/priorite';
 import { Reseau, versPoint } from '../pnj/reseau';
-import { Routines } from '../pnj/routine';
+import type { Routines } from '../pnj/routine';
 import { chargerAsset } from './assets/chargeur';
+import { PoseurDeGestes, VueObjets } from './gestes';
 
 interface Articulation {
   n: TransformNode;
@@ -47,8 +52,13 @@ interface Avatar {
   p: Vec3;
   haut: Vec3;
   avant: Vec3;
-  /** Temps de retard pris en conversation (s). */
-  retard: number;
+  /** Sa journée, suspendue par une conversation ou une réaction. */
+  fil: Fil;
+  /** Gestes sur l'ossature, moment vécu, et objet accroché à la main (repère de l'habitant). */
+  gestes: PoseurDeGestes | null;
+  moment: Moment | null;
+  reaction: Proposition | null;
+  objet: Repere | null;
   /** Regard vers le joueur, lissé : lacet et site (rad). */
   regard: [number, number];
   actif: boolean;
@@ -63,6 +73,14 @@ export interface JoueurVu {
   p: Vec3;
   oeil: Vec3;
 }
+
+/** Une source d'écarts datés à la journée (réactions) : ce qu'elle demande à cet habitant, ou null. */
+export type SourceDePropositions = (
+  h: Habitant,
+  t: number,
+  place: { corps: string; p: Vec3 },
+  joueur: JoueurVu | null,
+) => Proposition | null;
 
 const CLIP_DE: Record<Acte, string> = {
   attente: 'attente',
@@ -83,7 +101,13 @@ const CLIP_DE: Record<Acte, string> = {
 export class VueHabitants {
   readonly avatars: Avatar[] = [];
   private readonly habitants: Habitant[];
+  readonly journees: Journees;
   readonly routines: Routines;
+  /** Réactions branchées sur le village (EVO-18d). */
+  readonly reactions: SourceDePropositions[] = [];
+  private readonly objets: VueObjets;
+  /** Temps passé aux gestes sur la dernière image (ms), pour le banc. */
+  gestes_ms = 0;
   readonly reseau = new Reseau();
   private readonly materiau: StandardMaterial;
   private readonly observateur: Observer<Scene>;
@@ -105,8 +129,13 @@ export class VueHabitants {
     private readonly preReglages: PreReglages,
   ) {
     const village = monde.formes.village!;
-    this.habitants = peupler((a, b) => this.reseau.trajet(a, b).longueur);
-    this.routines = new Routines(this.reseau, village, this.habitants);
+    this.journees = new Journees(
+      this.reseau,
+      village,
+      peupler((a, b) => this.reseau.trajet(a, b).longueur),
+    );
+    this.habitants = this.journees.habitants;
+    this.routines = this.journees.routines;
     const m = new StandardMaterial('habitants', scene);
     m.specularColor = new Color3(0.06, 0.055, 0.05);
     m.specularPower = 24;
@@ -116,6 +145,7 @@ export class VueHabitants {
     // Le sens des faces est celui que le chargeur glTF a posé sur chaque maillage.
     m.sideOrientation = null;
     this.materiau = m;
+    this.objets = new VueObjets(scene, this.journees, () => this.racines('osier'));
     this.avantClips = scene.onBeforeAnimationsObservable.add(() => this.rendrePoses());
     this.observateur = scene.onAfterAnimationsObservable.add(() => this.animerActifs());
     void this.charger(lieux);
@@ -201,7 +231,11 @@ export class VueHabitants {
       p: lieu?.p ?? v3(),
       haut: v3(0, 1, 0),
       avant: v3(0, 0, 1),
-      retard: 0,
+      fil: new Fil(),
+      gestes: PoseurDeGestes.pour(noeuds),
+      moment: null,
+      reaction: null,
+      objet: null,
       regard: [0, 0],
       actif: false,
       d: Infinity,
@@ -288,7 +322,7 @@ export class VueHabitants {
     camera: { corps: string; p: Vec3 },
   ): void {
     this.image++;
-    if (t < this.tPrec) for (const a of this.avatars) a.retard = 0;
+    if (t < this.tPrec) for (const a of this.avatars) a.fil.retard = 0;
     this.tPrec = t;
     const village = this.monde.formes.village!;
     const P = this.preReglages.valeurs;
@@ -297,40 +331,45 @@ export class VueHabitants {
     const proches: Avatar[] = [];
     for (const a of this.avatars) {
       const cause = a === this.enParole;
-      if (cause) a.retard += dt;
-      else a.retard = Math.max(0, a.retard - dt * PNJ.rattrapage);
-      if (!a.h.fixe) {
-        const e = this.routines.a(a.h, Math.max(0, t - a.retard));
+      a.reaction = null;
+      for (const s of this.reactions) a.reaction ??= s(a.h, t, a, joueur);
+      const m = a.h.fixe ? null : this.journees.a(a.h, a.fil.heure(t));
+      const choix = arbitrer([cause ? { source: 'parler', acte: 'parole' } : null, a.reaction, m]);
+      const arret = suspend(choix.source);
+      a.fil.avancer(dt, arret);
+      a.moment = m;
+      if (m) {
+        const e = m.etat;
         a.p = versPoint(village, e.p);
-        a.haut = village.repere.dir(e.p[0], e.p[1]);
-        const l = Math.hypot(e.dir[0], e.dir[1]) || 1;
-        const q = village.repere.dir(e.p[0] + e.dir[0] / l, e.p[1] + e.dir[1] / l);
-        const cap = normalize(sub(sub(q, a.haut), scale(a.haut, dot(sub(q, a.haut), a.haut))));
+        const { haut, avant: cap } = orienter(village, e.p, e.dir);
+        a.haut = haut;
         const k = this.image < 3 ? 1 : Math.min(1, dt * 6);
-        const m = add(scale(a.avant, 1 - k), scale(cap, k));
-        const plan = sub(m, scale(a.haut, dot(m, a.haut)));
+        const mi = add(scale(a.avant, 1 - k), scale(cap, k));
+        const plan = sub(mi, scale(a.haut, dot(mi, a.haut)));
         a.avant = length(plan) > 0.05 ? normalize(plan) : cap;
         a.acte = e.acte;
-        a.vitesse = cause ? 0 : e.vitesse * (a.retard > 0 ? 1 + PNJ.rattrapage : 1);
+        a.vitesse = arret ? 0 : e.vitesse * (a.fil.retard > 0 ? 1 + PNJ.rattrapage : 1);
       } else {
         a.acte = a.h.routine[0]![2];
         a.vitesse = 0;
       }
-      if (cause && joueur) {
-        // En conversation, on se tourne vers le joueur.
-        const v = sub(joueur.p, a.p);
+      if (choix.acte) a.acte = choix.acte;
+      const face = cause ? joueur?.p : choix.vers;
+      if (face && !this.occupe(a)) {
+        // En conversation, on se tourne vers le joueur ; une réaction dit vers quoi.
+        const v = sub(face, a.p);
         const f = sub(v, scale(a.haut, dot(v, a.haut)));
         if (length(f) > 0.1) {
           const m = add(a.avant, scale(normalize(f), Math.min(1, dt * 5)));
           a.avant = normalize(sub(m, scale(a.haut, dot(m, a.haut))));
         }
-        a.acte = 'parole';
       }
       a.d = camera.corps === a.corps ? length(sub(a.p, camera.p)) : Infinity;
       const visible = a.d < PNJ.fouleVisible_m;
       a.pivot.setEnabled(visible);
       if (!visible) {
         a.actif = false;
+        a.objet = null;
         continue;
       }
       a.pivot.position.set(a.p.x, a.p.y, a.p.z);
@@ -341,6 +380,7 @@ export class VueHabitants {
     proches.sort((x, y) => x.d - y.d);
     const complets = new Set(proches.slice(0, P.squelettesMax));
     this.actifs = complets.size;
+    this.gestes_ms = 0;
     this.avatars.forEach((a, i) => {
       if (a.d >= PNJ.fouleVisible_m) return;
       const actif = complets.has(a);
@@ -357,22 +397,56 @@ export class VueHabitants {
         const g = a.clips.get(a.clip);
         if (g && !g.isPlaying) g.play(true);
       } else if (a.clip !== clip || a.fondu) {
+        a.gestes?.rendre();
         this.jouer(a, clip, v, false);
         a.clips.get(clip)?.pause();
+        this.gesticuler(a);
       } else {
         // Foule : la pose avance par paliers décalés, puis se fige au loin.
-        const pas = a.d < 60 ? 3 : a.d < 120 ? 8 : 0;
+        const loin = a.moment?.couche ? GESTES.paliersLoin : 0;
+        const pas = a.d < 60 ? 3 : a.d < 120 ? 8 : loin;
         const g = a.clips.get(clip);
         if (g && pas && (this.image + i) % pas === 0) {
           g.pause();
           const duree = (g.to - g.from) / PNJ.clipIps;
           const u = (((performance.now() / 1000) * v) / duree + a.h.phase) % 1;
           g.goToFrame(g.from + u * (g.to - g.from));
+          this.gesticuler(a);
         }
       }
       a.actif = actif;
       if (actif) this.viser(a, dt, joueur, t);
     });
+    const parId = new Map(this.avatars.map((a) => [a.h.id, a]));
+    this.objets.mettreAJour(
+      t,
+      camera,
+      (id) => parId.get(id)?.fil.heure(t) ?? t,
+      (id) => {
+        const a = parId.get(id);
+        return a?.pivot.isEnabled() ? { pivot: a.pivot, place: a.objet } : null;
+      },
+    );
+  }
+
+  /** Assis, ou penché sur ce qu'il prend : il ne tourne que la tête. */
+  private occupe(a: Avatar): boolean {
+    const c = a.moment?.couche;
+    if (!c) return false;
+    if (c.geste.siege) return true;
+    return !!c.outil && Math.min(c.t, c.reste) < delaiPrise(c.geste) + GESTES.leve_s;
+  }
+
+  /** Pose les gestes de l'instant par-dessus l'animation de fond. */
+  private gesticuler(a: Avatar): void {
+    if (!a.gestes) return;
+    const jour = a.moment?.couche ?? null;
+    const t0 = performance.now();
+    a.objet = a.gestes.poser(jour, a.reaction?.couche ?? null, {
+      profil: a.h.profil,
+      regard: a.actif ? a.regard : [0, 0],
+    });
+    this.gestes_ms += performance.now() - t0;
   }
 
   /** Angles du regard : vers le joueur s'il est près, sinon vagabondage lent. */
@@ -409,12 +483,14 @@ export class VueHabitants {
    * pose du clip, les retouches s'additionneraient d'image en image.
    */
   private rendrePoses(): void {
-    for (const a of this.avatars)
+    for (const a of this.avatars) {
+      if (a.actif) a.gestes?.rendre();
       for (const j of [a.tete, a.buste]) {
         if (!j?.retouche) continue;
         j.n.rotationQuaternion?.copyFrom(j.clip);
         j.retouche = false;
       }
+    }
   }
 
   /** Après les clips : port de tête, regard, dos voûté (les plus proches seulement). */
@@ -423,6 +499,11 @@ export class VueHabitants {
       if (!a.actif) continue;
       const g = a.clips.get(a.clip);
       if (!g?.isPlaying) continue;
+      if (a.gestes && (a.moment?.couche || a.reaction?.couche)) {
+        this.gesticuler(a);
+        continue;
+      }
+      a.objet = null;
       const tourner = (j: Articulation | undefined, lacet: number, site: number): void => {
         const q = j?.n.rotationQuaternion;
         if (!j || !q) return;
@@ -468,6 +549,7 @@ export class VueHabitants {
   dispose(): void {
     this.scene.onBeforeAnimationsObservable.remove(this.avantClips);
     this.scene.onAfterAnimationsObservable.remove(this.observateur);
+    this.objets.dispose();
     for (const a of this.avatars) a.pivot.dispose();
   }
 }
