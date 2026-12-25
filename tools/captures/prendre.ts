@@ -38,6 +38,8 @@ const VUES: Record<string, Vue> = {
   journal: { t: 100, touche: 'j' },
   commandes: { t: 100, touche: 'F1' },
   riviere: { t: 100, corps: 'osier', de: [18.006, -110.906, 2.8], vers: [18.8, -116, 8] },
+  maison: { t: 100, corps: 'osier', de: [14.9, -87.6, 2], vers: [13.037, -86.925, 2.6], attente_s: 10 }, // prettier-ignore
+  chambre: { t: 100, corps: 'osier', de: [13.38, -86.89, 1.65], vers: [12.9, -87.2, 1.35], attente_s: 8 }, // prettier-ignore
   osier: { t: 100, corps: 'osier', de: [3, -105, 1150], vers: [3, -97, 60] },
   veilleuse: { t: 1240, etoile: 5600 },
   fil: { t: 860, corps: 'devidoir', de: [40, 20, 1], geste: 'fil' },

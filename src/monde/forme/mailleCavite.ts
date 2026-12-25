@@ -62,7 +62,8 @@ export function mailleCavite(forme0: Forme, indice: number, t: number): Maillage
           m = Math.min(m, sol[b * NX + a]!);
       solMin[k * NX + i] = m;
     }
-  const complet = (p: Vec3): number => forme.sdf(p, t);
+  const nue = forme.coque ?? forme;
+  const complet = (p: Vec3): number => nue.sdf(p, t);
   // Toutes les cavités : deux tronçons de tunnel qui se suivent n'ont pas de cloison entre eux.
   const seule = (p: Vec3): number => -cr.percee(p);
   const profond = (i: number, k: number, y: number): boolean => y < solMin[k * NX + i]! - 3;

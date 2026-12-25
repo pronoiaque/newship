@@ -1386,6 +1386,22 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `BALISE.montee_s` | 3 |
 | `BALISE.faisceau_m` | 9000 |
 
+### [batir] — EVO-17
+
+Demeures à plusieurs pièces, portes, échelles : `docs/BATIR.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `BATIR.portee_m` | 1.6 | portée de la main sur une porte, depuis l'œil |
+| `BATIR.raccord_m` | 6 | raccord de la terrasse avec le relief |
+| `BATIR.tour_m` | 1.2 | tour de maison laissé plat |
+| `BATIR.echelle_ms` | 1.5 | vitesse sur une échelle |
+| `BATIR.prise_m` | 0.45 | distance où l'on a prise sur l'échelle |
+| `BATIR.interieur_m` | 45 | au-delà, l'intérieur n'est plus dessiné |
+| `BATIR.vue_m` | 700 | au-delà, la maison n'est plus dessinée |
+| `BATIR.maillage_ms` | 3 | temps par image pour mailler une maison qui apparaît |
+| `BATIR.parTaille` | 40 | ni au-delà de tant de fois la taille de l'ouverture |
+
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 
 Fiches : `docs/mondes/bourre.md` et `docs/mondes/pelote-fanal.md`.

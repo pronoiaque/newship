@@ -2,7 +2,15 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : quatre lots menés en parallèle (2026-12-25)
+## Dernier jalon : une maison où l'on entre (2026-12-25)
+
+- **Jeu de pièces à bâtir** (EVO-17a, `docs/BATIR.md`) : portes, escaliers, échelles, toits, fenêtres et
+  vingt meubles, en deux familles de matières. Une maison se décrit par un plan ; dessin et contact en
+  sortent à moins de 5 cm l'un de l'autre.
+- **Maison témoin** à Claie : trois pièces et une chambre à l'étage, porte à ouvrir avec F. Vue en WebGPU.
+- Reste : portes muettes, fenêtres sombres de loin la nuit, famille tisserande employée nulle part.
+
+## Jalon précédent : quatre lots menés en parallèle (2026-12-25)
 
 - **Reflux et Remous** (EVO-10) : un torrent qui remonte et porte le joueur, des échafaudages à 19:00, des
   pas déjà là qui s'effacent ; sur Remous, le même rocher tombe 44 fois. La Nasse suit une dalle mobile.

@@ -307,6 +307,13 @@ export class Joueur {
       this.auSol = false;
     }
 
+    // --- Échelle d'un bâtiment (EVO-17) : on y monte en marchant vers elle ---
+    const barreaux = forme?.batis?.grimper(e.p, voulue, this.auSol);
+    if (barreaux) {
+      v = barreaux;
+      this.auSol = false;
+    }
+
     // --- Atmosphère, et froid de Frimas : la visière givre, une faille tue ---
     const atm = ATMOSPHERES[e.corps];
     const froid = this.abri ? undefined : banquise?.froid(e.p, t);
@@ -390,7 +397,11 @@ export class Joueur {
     if (forme) {
       const pieds = add(p, scale(this.haut, JOUEUR.rayonCapsule));
       const d = solide(pieds) - JOUEUR.rayonCapsule;
-      const montee = dot(sub(v, vTouche), this.haut);
+      const elanSol = sub(v, vTouche);
+      let montee = dot(elanSol, this.haut);
+      // Dans un escalier (EVO-17), on suit la pente des marches sans décoller à chaque pas.
+      if (forme.batis?.pres(p))
+        montee = Math.min(dot(elanSol, this.normaleSol), dot(elanSol, gradient(solide, pieds, 0.05))) - 1.5; // prettier-ignore
       if (!contactSol && d < JOUEUR.collage && avantSol && montee < 1) {
         const nn = gradient(solide, pieds, 0.05);
         if (dot(nn, this.haut) > Math.cos(JOUEUR.penteGlisse_deg * DEG)) {

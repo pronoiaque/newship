@@ -96,9 +96,18 @@ export class Village {
     return this.disposer().disposition;
   }
 
+  private readonly reserves: { x: number; z: number; r: number }[] = [];
+  /** Terrain pris par une demeure (EVO-17) : aucun prop n'y est posé. */
+  reserver(places: readonly { x: number; z: number; r: number }[]): void {
+    this.reserves.push(...places);
+    this.propsCache = null;
+  }
+
   private disposer(): { disposition: PropPlace[]; props: PosePrefab[] } {
     if (this.propsCache) return this.propsCache;
-    const disposition = disposer(this.terrainProps);
+    const disposition = disposer(this.terrainProps).filter((d) =>
+      this.reserves.every((r) => Math.hypot(d.x - r.x, d.z - r.z) > r.r),
+    );
     const props: PosePrefab[] = [];
     for (const d of disposition) {
       const b = this.repere.base(d.x, d.z);

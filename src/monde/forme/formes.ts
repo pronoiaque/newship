@@ -55,6 +55,8 @@ import { Maille } from '../mondes/maille';
 import { type SolOurlet, plisOurlet } from '../mondes/ourlet';
 import { type OuvragesOurlet, batirOurlet } from '../mondes/ouvragesOurlet';
 import { planOsier } from './reliefOsier';
+import type { Batis } from '../batir/batis';
+import { batirOsier } from '../mondes/batisOsier';
 import { dirLatLon } from './repereCorps';
 import {
   coque,
@@ -142,11 +144,13 @@ export interface Forme {
   anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
   jets?: Jets | undefined;
+  /** Bâtiments à visiter : pièces, étages, portes (EVO-17). */
+  batis?: Batis | undefined;
   /** Ce qui est propre à Bobine, Pelote ou Fanal (EVO-12). */
   petit?: PetitCorps | undefined;
   /** École d'apesanteur du Fanal : barres où l'on se hale. */
   ecole?: Ecole | undefined;
-  /** Ce que l'on maille, quand des ouvrages fins s'y ajoutent au contact. */
+  /** Ce que l'on maille, quand des ouvrages fins ou des bâtiments s'y ajoutent au contact. */
   coque?: Forme | undefined;
   /** Lieux portés par un ouvrage, hors du sol. */
   ancres?: ReadonlyMap<string, Vec3> | undefined;
@@ -188,6 +192,9 @@ const lisse = (x: number): number => {
   const c = sat(x);
   return c * c * (3 - 2 * c);
 };
+
+const sansBatis = <F extends Forme>(f: F): F =>
+  Object.create(f, { batis: { value: undefined } }) as F;
 
 export { dirLatLon };
 
@@ -280,6 +287,7 @@ export class Ecorce implements Forme {
   /** Ce qui lève le sol en passant (l'onde d'Ourlet). */
   houle?: (d: Vec3, t: number) => number;
   anneauxEau?: AnneauxEau;
+  batis?: Batis;
   petit?: PetitCorps;
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
@@ -398,6 +406,11 @@ export class Ecorce implements Forme {
     }
   }
 
+  /** Sans ses bâtiments : ils ont leur propre dessin, le maillage du sol ne doit pas les voir. */
+  get coque(): Forme | undefined {
+    return this.batis && sansBatis(this);
+  }
+
   hauteur(d: Vec3, t: number): number {
     const h = this.hauteurSansCreusements(d, t);
     return this.creusements ? this.creusements.hauteur(d, h) : h;
@@ -467,31 +480,36 @@ export class Ecorce implements Forme {
     const d = r > 1e-6 ? scale(p, 1 / r) : v3(0, 1, 0);
     const h = this.hauteurSansCreusements(d, t);
     let s = r - (this.rayon + h);
-    s *=
-      this.facettes || this.solReflux || this.etoffe || this.p.style === 'feuillets'
-        ? this.pente(d, t, h, s)
-        : this.facteur * this.raccord(d);
+    if (this.facettes || this.solReflux || this.etoffe || this.p.style === 'feuillets')
+      s *= this.pente(d, t, h, s);
+    else s = this.raccord(d, t, r, h, s);
     if (this.solReflux) s = this.solReflux.serrer(s, d, r - this.rayon);
     if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
     if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
     if (this.croute) s = this.croute.creuser(s, r, d);
     // Seule la croûte fond : le Cœur reste dur sous les pieds.
     if (this.croute && r > this.rayon / 2) s = this.fondre(s, d, t);
+    if (this.batis) s = Math.min(s, this.batis.sdf(p, t));
     return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
   }
 
-  /** Raccord d'une terrasse au relief : plus raide, le champ y est divisé d'autant. */
-  private raccord(d: Vec3): number {
+  /**
+   * De la hauteur `s` au-dessus du sol à une distance sûre. Le talus d'une terrasse est plus raide que
+   * le relief : au-dessus de lui, on divise d'autant ; à côté, il est au moins aussi loin que son bord.
+   */
+  private raccord(d: Vec3, t: number, r: number, h: number, s: number): number {
+    let v = s * this.facteur;
     for (const a of this.aplats) {
-      const c = dot(d, a.dir);
-      if (c < 0.8) continue;
-      const ang = Math.acos(Math.min(1, c));
-      const bord = Math.min(ang - a.dedans, a.dehors - ang) / (a.dehors - a.dedans);
-      if (bord <= 0) continue;
-      const voulu = Math.min(1, 1 / Math.hypot(1, a.raide) / this.facteur);
-      return 1 - (1 - voulu) * lisse(bord / 0.12);
+      const k = 1 / Math.hypot(1, a.raide);
+      if (k >= this.facteur) continue;
+      const ang = Math.acos(Math.min(1, Math.max(-1, dot(d, a.dir))));
+      const ecart = Math.max(0, a.dedans - ang, ang - a.dehors);
+      // Au ras du sol, la pente sous les pieds : sinon on flotterait, et l'on buterait sur le bord.
+      const ici = ecart > 0.02 ? k : this.pente(d, t, h, s, k, 1);
+      const borne = Math.max(Math.abs(s) * ici, r * Math.sin(Math.min(Math.PI / 2, ecart)));
+      if (borne < Math.abs(v)) v = Math.sign(s) * borne;
     }
-    return 1;
+    return v;
   }
 
   haut(p: Vec3): Vec3 {
@@ -507,9 +525,15 @@ export class Ecorce implements Forme {
    * Facettes : au ras du sol, le champ est corrigé de la pente sous les pieds. Sans cela, on se
    * tiendrait à un demi-mètre au-dessus des plats.
    */
-  private pente(d: Vec3, t: number, h: number, s: number): number {
-    const facteur = this.solReflux?.facteur(d) ?? this.facteur;
-    if (Math.abs(s) > FACETTES.ras_m) return facteur;
+  private pente(
+    d: Vec3,
+    t: number,
+    h: number,
+    s: number,
+    facteur = this.solReflux?.facteur(d) ?? this.facteur,
+    ras: number = FACETTES.ras_m,
+  ): number {
+    if (Math.abs(s) > ras) return facteur;
     const e = 0.4 / this.rayon;
     const u = normalize(
       Math.abs(d.y) < 0.9 ? { x: d.z, y: 0, z: -d.x } : { x: 0, y: -d.z, z: d.y },
@@ -525,7 +549,7 @@ export class Ecorce implements Forme {
     const gu = un ? (H(u, e) - h) / 0.4 : (H(u, e) - H(u, -e)) / 0.8;
     const gv = un ? (H(v, e) - h) / 0.4 : (H(v, e) - H(v, -e)) / 0.8;
     const local = 1 / Math.sqrt(1 + gu * gu + gv * gv);
-    return local + (facteur - local) * lisse(Math.abs(s) / FACETTES.ras_m);
+    return local + (facteur - local) * lisse(Math.abs(s) / ras);
   }
 
   /** Donne une cavité au corps ; prépare la version dont le cristal ne fond jamais. */
@@ -607,6 +631,7 @@ export class Volume implements Forme {
   emetteur?: Emetteur;
   navette?: Fuseau;
   ouverture?: (t: number) => number;
+  batis?: Batis;
   graine?: Forme['graine'];
   ancres?: Forme['ancres'];
   sec?: Forme['sec'];
@@ -629,8 +654,14 @@ export class Volume implements Forme {
     while (this.pal.length < 2) this.pal.push(mix(this.pal[0]!, [1, 1, 1], 0.4));
   }
 
+  /** Sans ses bâtiments : ils ont leur propre dessin, le maillage du sol ne doit pas les voir. */
+  get coque(): Forme | undefined {
+    return this.batis && sansBatis(this);
+  }
+
   sdf(p: Vec3, t: number): number {
-    return this.champ(p, t);
+    const s = this.champ(p, t);
+    return this.batis ? Math.min(s, this.batis.sdf(p, t)) : s;
   }
 
   couleur(p: Vec3, n: Vec3): RGB {
@@ -893,6 +924,7 @@ export class Formes {
           const itineraires = couloirs('osier');
           e.exclureVegetation = (p) => v.sansVegetation(p) || c.sansVegetation(p) || itineraires(p);
           e.ajouter(bati, R + c.altitudeMax);
+          batirOsier(e, v);
         }
         if (d.id === 'lisiere') {
           const cite = lieux.get('li2');
