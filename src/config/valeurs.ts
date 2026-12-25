@@ -587,6 +587,26 @@ export const DIAPASON = {
   },
 } as const;
 
+// [harmonique] — lune de Diapason (EVO-08)
+export const HARMONIQUE = {
+  /** Poussière : période et durée du Chant, remontée (s), hauteur (m), grille et portée du dessin (m). */
+  poussiere: {
+    periode_s: 90,
+    chant_s: 12,
+    montee_s: 26,
+    haut_m: 9,
+    cellule_m: 9,
+    parCellule: 44,
+    vue_m: 46,
+  },
+  /** Écho inversé (ha3) : pas de la rosace, dalles (m), avance sur le pied et annonce du Chant (s). */
+  echo: { pas_m: 4, dalle_m: 1.3, avance_s: 0.8, annonce_s: 9 },
+  /** Diapason géant (ha4). */
+  fourche: { haut_m: 60, branches_m: 6, ecart_m: 16 },
+  /** Grotte du silence (ha6). */
+  grotte: { azimut: 2, profond_m: 7.5 },
+} as const;
+
 // [reflux] — les ruines qui remontent (EVO-10)
 export const REFLUX = {
   /** Hauteur d'une terrasse (m), part de la marche dans l'étage, champ de distance hors de la gorge. */

@@ -30,6 +30,7 @@ import { VueCendre } from './cendre';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
+import { VueHarmonique } from './harmonique';
 import { VueLueursChant } from './lueursChant';
 import { VueSoufflet } from './soufflet';
 import { VueJets, dessinerOuvrages } from './structures';
@@ -71,6 +72,7 @@ export class VueCorps {
   private versionVolume = '';
   private imposteur: Mesh | null = null;
   private lueurs: VueLueursChant | null = null;
+  private lune: VueHarmonique | null = null;
   private horloge = 0;
   private ouvrages: Mesh[] | null = null;
   private jets: VueJets | null = null;
@@ -214,6 +216,7 @@ export class VueCorps {
         pres && !this.masquee,
       );
     }
+    if (f.harmonique) (this.lune ??= new VueHarmonique(this.scene, f.harmonique, this.racine)).mettreAJour(camLocal, t); // prettier-ignore
     if (f.reflux) {
       this.souvenir!.t = t;
       const pres = dist < 5 * f.rayon;

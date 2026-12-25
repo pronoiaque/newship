@@ -9,6 +9,7 @@ import { Chant } from '../chant';
 import { ancresCavite, racinesDeLumiere } from '../mondes/diapason';
 import { Croute } from '../mondes/croute';
 import { Cavite } from '../mondes/cavite';
+import { type Harmonique, batirHarmonique } from '../mondes/harmonique';
 import { Facettes } from './facettes';
 import { Village } from '../village/village';
 import { planClaie } from '../village/plan';
@@ -121,6 +122,8 @@ export interface Forme {
   interne?: boolean;
   /** Ouvertures découpées dans les tuiles, habillées par leur propre maillage (Diapason). */
   trous?: Trous | undefined;
+  /** Poussière et Écho d'Harmonique (EVO-08). */
+  harmonique?: Harmonique;
   /** Verticale de repos en un point, quand elle n'est pas radiale (cavité de Diapason). */
   haut?(p: Vec3): Vec3;
   /** Hauteur du sol avant les creusements (écorces). */
@@ -236,6 +239,7 @@ export class Ecorce implements Forme {
   croute?: Croute;
   dure?: Forme;
   trous?: Trous;
+  harmonique?: Harmonique;
 
   constructor(
     readonly id: string,
@@ -1007,6 +1011,7 @@ export class Formes {
           habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);
         }
         if (d.id === 'diapason' || d.id === 'harmonique') e.facteur = FACETTES.facteur;
+        if (d.id === 'harmonique') batirHarmonique(e, d.mu, lieux, ev);
         if (d.id === 'diapason') {
           const { periode_s, fenetre_s } = d.mecanique;
           const c = new Croute(
