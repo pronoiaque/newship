@@ -59,8 +59,26 @@ Les deux façons montrent un lieu différent.
 
 ## Bobine
 
-La gravité filaire fonctionne déjà. Il reste à donner une matière aux fils (cuivre poli, feutre dans
-l'ombre), à modeler l'Écheveau (bo1) en nœud de 30 m et à creuser le Nœud premier (bo2).
+**Fait** (`src/monde/mondes/bobine.ts`, `src/rendu/petitsCorps.ts`, `src/rendu/materiaux/cuivre.ts`) :
+
+- Les cinq grands fils **se voient** : ils étaient solides, mais jamais dessinés. Cuivre poli torsadé au
+  soleil, feutre gris mat dans l'ombre.
+- **Écheveau (bo1)** : un nœud de trèfle de 30 m, d'une seule corde de 3 m, planté debout. On en fait le
+  tour à pied, tête en bas au passage.
+- **Nœud premier (bo2)** : une rampe à ciel ouvert, une salle de 18 m, le vieux nœud pendu au milieu.
+- **Chambre d'écheveau (bo5)** : au bout d'un couloir de 26 m ; trois fils s'y croisent, on tombe vers le
+  plus proche.
+- **Spirale (bo3)** : un cordon mène au pôle sud, d'où un fil monte jusqu'au grand fil, 54 m plus haut.
+- **Fil de rappel (bo4)** : un mât haubané ; le fil vibre et vise Osier.
+
+**Testé avec le vrai scaphandre** : aller-retour jusqu'à bo2 et jusqu'à bo5, tour de l'Écheveau, montée du
+pôle au grand fil.
+
+**Choix faits en codant** : la règle de pesanteur n'a pas changé (6 m autour d'un fil, tout ou rien). Un
+palier plat relie la rampe au tunnel : sans lui, une marche de deux mètres empêchait de ressortir. Quand
+Osier est couchée, le fil de rappel reste 8° au-dessus de l'horizon.
+
+**Reste** : on passe d'un grand fil à l'autre au jetpack seulement ; aucun son de fil qui vibre.
 
 ## Lieux
 
