@@ -318,7 +318,13 @@ export class VueCorps {
     }
     if (
       f.batis &&
-      (this.batis ??= new VueBatis(this.scene, f.batis, this.racine, f.reflux && nuancer(f.reflux)))
+      (this.batis ??= new VueBatis(
+        this.scene,
+        f.batis,
+        this.racine,
+        f.reflux && nuancer(f.reflux),
+        VueCorps.atelier && { file: VueCorps.atelier, corps: f.id },
+      ))
     )
       this.batis.mettreAJour(camLocal, t);
     if (f.cite) (this.cite ??= new VueCite(this.scene, f.cite, this.racine)).mettreAJour(camLocal, t); // prettier-ignore

@@ -26,13 +26,11 @@ export class Toile {
   dessins = 0;
 
   constructor(scene: Scene, nom: string, l: number, h: number, translucide = false) {
-    this.tex = new DynamicTexture(
-      `tex-${nom}`,
-      { width: l, height: h },
-      scene,
-      true,
-      Texture.TRILINEAR_SAMPLINGMODE,
-    );
+    // Canevas en mémoire ordinaire : sur la puce, l'envoi attendait qu'elle ait fini ses shaders, et le
+    // jeu se figeait plus d'une seconde à l'arrivée.
+    const toile = scene.getEngine().createCanvas(l, h) as HTMLCanvasElement;
+    toile.getContext('2d', { willReadFrequently: true });
+    this.tex = new DynamicTexture(`tex-${nom}`, toile, scene, true, Texture.TRILINEAR_SAMPLINGMODE);
     this.tex.anisotropicFilteringLevel = 8;
     this.tex.wrapU = this.tex.wrapV = Texture.CLAMP_ADDRESSMODE;
     this.mat = new StandardMaterial(`mat-${nom}`, scene);
