@@ -4,6 +4,7 @@ import { CARENE, JOUEUR } from '../../src/config/valeurs';
 import type { Universe } from '../../src/content/schema';
 import { poserLieux } from '../../src/jeu/lieux';
 import { PASSAGES, basCarene, surFace } from '../../src/monde/mondes/carene';
+import { ArbreBlocs } from '../../src/monde/forme/blocs';
 import { Monde } from '../../src/monde/monde';
 import { qRegard, qRot } from '../../src/physics/quat';
 import { type Vec3, dot, length, normalize, scale, sub, v3 } from '../../src/physics/vec3';
@@ -175,11 +176,22 @@ describe('Carène : la coque roule, pas la pesanteur', () => {
     expect(f.air!(v3(60, 0, 0), 0)).toBe(false);
   });
 
+  it('la poupe reste ouverte, même dessinée de loin', () => {
+    const arbre = new ArbreBlocs(f);
+    for (const n of [2, 3]) {
+      const { gonfle_m } = arbre.config(n);
+      for (const [x, y, z] of [[42, 0, -388], [34, 14, -388], [-48, 5, -375], [0, 26, -390]] as const)
+        expect(e.bois(v3(x, y, z)), `niveau ${n} ${x},${y},${z}`).toBeGreaterThan(gonfle_m ?? 0); // prettier-ignore
+    }
+  });
+
   it('la distance ne ment pas : jamais plus loin que la paroi', () => {
     let n = 0;
-    for (let i = 0; i < 4000; i++) {
+    for (let i = 0; i < 12000; i++) {
       const h = (k: number): number => ((Math.sin(i * 12.9 + k * 78.2) * 43758.5) % 1 + 1) % 1; // prettier-ignore
       const p = v3((h(1) - 0.5) * 340, (h(2) - 0.5) * 200, (h(3) - 0.5) * 850);
+      // Un point sur trois autour de la poupe, où la coque se referme.
+      if (i % 3 === 0) p.z = -360 - 60 * h(3);
       const s = f.sdf(p, 0);
       if (s < 1) continue;
       const u = normalize(v3(h(4) - 0.5, h(5) - 0.5, h(6) - 0.5));

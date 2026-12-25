@@ -318,8 +318,10 @@ export class Epave {
     const d = k0 > 0.02 ? versCoque(p) : -Y;
     if (d > 14) return d - 8;
     // Derrière la poupe, plus rien : on y approche sans que l'altimètre voie la coque trop près.
-    if (p.z < C.poupe_m - 2) return Math.max(C.poupe_m - p.z, d - 8);
-    if (d < -16) return Math.max(1.5, (1 - k0) * Y - 7);
+    // De loin, les parois sont épaissies : une borne trop prudente ici boucherait la poupe ouverte.
+    const creux = Math.min(6, -d / 2 - 6);
+    if (p.z < C.poupe_m - 2) return Math.max(C.poupe_m - p.z, d - 8, creux);
+    if (d < -16) return Math.max(1.5, (1 - k0) * Y - 7, creux);
     const a = (Math.atan2(p.y / Y, p.x / X) + TAU) % TAU;
     const echelle = Math.sqrt(Math.max(0.02, 1 - (p.z / Z) ** 2));
     const rho = Math.max(4, norme(X * Math.sin(a), Y * Math.cos(a)) * echelle);
