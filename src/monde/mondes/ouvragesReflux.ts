@@ -13,6 +13,7 @@ import { type Piece, type Pose, Mobiles, chute, hisse } from '../mobiles';
 import type { Rails } from '../rails';
 import { type Archive, creuserArchive, rayonnages } from './archiveReflux';
 import { dalleGravee, echafaudages } from './refluxChantiers';
+import { type DemeuresReflux, batirDemeures } from './refluxDemeures';
 import { type Pilier, ecartPilier, pilier } from './refluxPilier';
 import { Traces } from './refluxTraces';
 import { type Site, SolReflux } from './solReflux';
@@ -93,6 +94,8 @@ export class OuvragesReflux {
     /** Direction de l'étoile quand elle explose. */
     private readonly soleil: Vec3,
     rails: Rails,
+    /** Bibliothèque, maison, Tour et Chambre (EVO-17d). */
+    readonly demeures: DemeuresReflux,
   ) {
     for (const s of [sol.cite, sol.pont, sol.cirque, sol.horloge]) {
       const libres: Place[] = [];
@@ -100,7 +103,6 @@ export class OuvragesReflux {
         ['re1', 4],
         ['re2', 3],
         ['re4', 6],
-        ['re9', 5],
         ['re14', 3.6],
       ] as const) {
         // prettier-ignore
@@ -110,6 +112,8 @@ export class OuvragesReflux {
       this.prises.set(s, libres);
     }
     this.lieu14 = sol.pont.local(normalize(lieux.get('re14')!));
+    for (const [b, r] of [[demeures.biblio, 10], [demeures.maison, 7]] as const) this.prises.get(sol.cite)!.push({ ...sol.cite.local(normalize(b.pose.p)), r }); // prettier-ignore
+    this.pieces.push(...demeures.pieces);
     this.champ();
     this.cite();
     this.pont();
@@ -122,9 +126,10 @@ export class OuvragesReflux {
     this.mobiles = new Mobiles(this.pieces, R);
     this.fixes = new Structures(this.decors(), R);
     this.ancres.set('re2', sol.pont.pt(-40, 0));
+    for (const [id, p] of demeures.ancres) this.ancres.set(id, p);
     // Les empreintes en dernier : les pierres ont été posées sur le sol plein.
     for (const x of this.pieces) {
-      if (!x.trajets.length || ['bascule', 'porte', 'tombe'].includes(x.trajets[0]!.genre)) continue; // prettier-ignore
+      if (!x.trajets.length || x.site === 'repas' || ['bascule', 'porte', 'tombe'].includes(x.trajets[0]!.genre)) continue; // prettier-ignore
       sol.marquer({ p: x.depart.p, r: Math.max(x.demi.x, x.demi.z) * 1.05 + 0.4 });
     }
   }
@@ -133,6 +138,7 @@ export class OuvragesReflux {
   occupe(p: Vec3): boolean {
     const d = normalize(p);
     const s = this.sol;
+    if (this.demeures.occupe(p)) return true;
     if (ecartPilier(this.pilier, p) < 9 || length(sub(p, this.traces.centre)) < 12) return true;
     const a = (x: Site): number => x.angle(d) * this.R;
     if (a(s.cite) < 64 || a(s.cirque) < 60 || a(s.horloge) < 20 || s.dansGorge(d)) return true;
@@ -667,7 +673,8 @@ export function batirReflux(
   const fin = rails.duree;
   const vers = sub(rails.position('veilleuse', fin), rails.position(e.id, fin));
   const soleil = normalize(qRot(qConj(rails.rotation(e.id, fin)), vers));
-  const o = new OuvragesReflux(e.rayon, sol, (d) => e.hauteur(d, 0), lieux, entier, archive, soleil, rails); // prettier-ignore
+  const demeures = batirDemeures(e, sol, lieux);
+  const o = new OuvragesReflux(e.rayon, sol, (d) => e.hauteur(d, 0), lieux, entier, archive, soleil, rails, demeures); // prettier-ignore
   e.reflux = o;
   e.mobiles = o.mobiles;
   e.structures = o.fixes;

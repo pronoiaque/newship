@@ -51,6 +51,7 @@ class VueBati {
     parent: TransformNode,
     matieres: Record<Groupe, StandardMaterial>,
     tout: Record<Groupe, MaillageBati>,
+    nuancer?: (m: Mesh, b: Bati) => void,
   ) {
     const { p, q } = b.pose;
     const poser = (nom: string, mat: StandardMaterial): Mesh => {
@@ -60,6 +61,7 @@ class VueBati {
       m.material = mat;
       m.parent = parent;
       m.isPickable = false;
+      nuancer?.(m, b);
       return m;
     };
     for (const g of GROUPES) {
@@ -96,6 +98,8 @@ export class VueBatis {
     private readonly scene: Scene,
     private readonly batis: Batis,
     private readonly racine: TransformNode,
+    /** Appelé pour chaque dessin créé : l'astre y règle sa clarté de nuit (Reflux). */
+    private readonly nuancer?: (m: Mesh, b: Bati) => void,
   ) {
     const px = vannerie();
     const tex = (d: Uint8Array): RawTexture => {
@@ -131,7 +135,7 @@ export class VueBatis {
         if (!pres) continue;
         const tout = this.preparer(b, b.loin(cam) < BATIR.interieur_m);
         if (!tout) continue;
-        vue = new VueBati(this.scene, b, this.racine, this.matieres, tout);
+        vue = new VueBati(this.scene, b, this.racine, this.matieres, tout, this.nuancer);
         this.vues.set(b, vue);
       }
       vue.mettreAJour(cam, t, pres);

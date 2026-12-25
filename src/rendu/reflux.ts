@@ -19,14 +19,16 @@ import { type MatierePiece, type Piece, bouge, poseEn } from '../monde/mobiles';
 import type { Lampe, OuvragesReflux } from '../monde/mondes/ouvragesReflux';
 import { type Quat, qRot } from '../physics/quat';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
+import { FORMES } from './refluxFormes';
+import { choisirLampes, lampesDemeures } from './refluxDemeures';
 import { VueGravure } from './refluxGravure';
 import { VueTorrent } from './refluxTorrent';
 import { VueTraces } from './refluxTraces';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 
-export const TEINTES: Record<MatierePiece, string> = { craie: '#dcdcd6', dalle: '#c3b79f', sombre: '#3c4048', bois: '#a5835a', gravee: '#c3b79f' }; // prettier-ignore
+export const TEINTES: Record<MatierePiece, string> = { craie: '#dcdcd6', dalle: '#c3b79f', sombre: '#3c4048', bois: '#a5835a', gravee: '#c3b79f', rouleaux: '#efeadb', bol: '#cfe4e2' }; // prettier-ignore
 /** Chantier dont le centre sert de repère au dessin d'un groupe de pièces. */
-const REPERES: Record<string, 'cite' | 'pont' | 'cirque' | 'horloge'> = { champ: 'cirque', gravure: 'cirque', echafaud: 'pont' }; // prettier-ignore
+const REPERES: Record<string, 'cite' | 'pont' | 'cirque' | 'horloge'> = { champ: 'cirque', gravure: 'cirque', echafaud: 'pont', biblio: 'cite', repas: 'cite' }; // prettier-ignore
 /** Joints gris-bleu, sur le chanfrein. */
 const JOINT = Color3.FromHexString('#66707e');
 const BRUN = new Color3(0.13, 0.045, 0.02);
@@ -103,7 +105,7 @@ const vtmp = new Vector3();
 /** Sous terre, les lampes sont serrées : chacune brille moins. */
 const BAS = 0.16;
 /** Sinus de la hauteur d'étoile sous laquelle même le haut d'une tour est à l'ombre de l'astre. */
-const NUIT_SIN = -0.36;
+export const NUIT_SIN = -0.36;
 
 const GRAINS = 480;
 const PAR_DEPART = 26;
@@ -122,6 +124,7 @@ export class VueReflux {
   private readonly traces: VueTraces;
   private readonly dehors: Lampe[];
   private readonly dessous: Lampe[];
+  private readonly dedans: Lampe[];
   private avant = NaN;
   private allume = true;
 
@@ -150,11 +153,14 @@ export class VueReflux {
       const mat = new StandardMaterial(`mat-reflux-${nom}`, scene);
       mat.specularColor = Color3.Black();
       const mesh = poser(new Mesh(`reflux-${nom}`, scene), centre);
-      bloc(Color3.FromHexString(TEINTES[matiere]), matiere === 'dalle').applyToMesh(mesh);
+      (FORMES[matiere] ?? bloc)(
+        Color3.FromHexString(TEINTES[matiere]),
+        matiere === 'dalle',
+      ).applyToMesh(mesh);
       mesh.material = mat;
       new PluginLampes(mat, lampes);
       // Un chantier toujours du côté nuit : l'astre cache l'étoile à ses pierres.
-      if (dot(normalize(centre), o.versSoleil) < NUIT_SIN) this.dansLaNuit(mesh);
+      if (dot(normalize(centre), o.versSoleil) < NUIT_SIN) dansLaNuit(mesh);
       const tampon = new Float32Array(pieces.length * 16);
       const lot = { mesh, mat, pieces, centre, tampon };
       this.ecrireLot(lot, 0, null);
@@ -168,10 +174,11 @@ export class VueReflux {
       const mat = m.material as StandardMaterial;
       if (!mat.pluginManager?.getPlugin('Lampes')) new PluginLampes(mat, lampes);
       mat.emissiveColor.copyFrom(NUIT);
-      this.dansLaNuit(m);
+      dansLaNuit(m);
     }
     this.dehors = o.lampes(false);
     this.dessous = o.lampes(true);
+    this.dedans = lampesDemeures(o.demeures);
     const r = alea(hachage('reflux-poussiere'));
     this.hasard = Array.from({ length: PAR_DEPART * 3 }, r);
     const c = o.sol.cite.pt(0, 0);
@@ -207,14 +214,9 @@ export class VueReflux {
 
     const { torrent, pont } = o.sol;
     this.torrent = new VueTorrent(scene, torrent, parent, lampes, (x, z) => o.altitude(pont.dir(x, z)) - pont.h); // prettier-ignore
-    for (const m of this.torrent.meshes) this.dansLaNuit(m);
+    for (const m of this.torrent.meshes) dansLaNuit(m);
     this.traces = new VueTraces(scene, o.traces, o.traces.centre, parent);
     this.gravure = new VueGravure(scene, o.mobiles.pieces.find((x) => x.matiere === 'gravee')!, parent); // prettier-ignore
-  }
-
-  private dansLaNuit(m: Mesh): void {
-    for (const nom of ['soleil-proche', 'veilleuse-lumiere'])
-      m.getScene().getLightByName(nom)?.excludedMeshes.push(m);
   }
 
   /** Réécrit les instances ; `avant` : ne touche que celles qui ont bougé depuis. */
@@ -250,7 +252,7 @@ export class VueReflux {
     // Dehors, il y en a moins que le maximum ; dessous, on garde les plus proches.
     const lampes = sousTerre
       ? [...this.dessous].sort((a, b) => length(sub(a.p, cam)) - length(sub(b.p, cam)))
-      : this.dehors;
+      : choisirLampes(this.dehors, this.dedans, cam);
     this.lampes.fill(0);
     lampes.slice(0, LAMPES_MAX).forEach(({ p, force }, i) => {
       Vector3.TransformCoordinatesFromFloatsToRef(p.x, p.y, p.z, monde, vtmp);
@@ -334,6 +336,12 @@ export class VueReflux {
 
 /** Clarté propre de la craie : on devine le sol et les tours, même sans étoile. */
 export const NUIT = new Color3(0.2, 0.215, 0.265);
+
+/** L'étoile, cachée par l'astre, n'éclaire pas ce dessin. */
+export function dansLaNuit(m: Mesh): void {
+  for (const nom of ['soleil-proche', 'veilleuse-lumiere'])
+    m.getScene().getLightByName(nom)?.excludedMeshes.push(m);
+}
 
 /** Orientation dont le haut est `n`. */
 function repere(n: Vec3): Quat {
