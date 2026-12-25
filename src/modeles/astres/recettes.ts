@@ -1,4 +1,5 @@
 import type { Etabli } from '../objets/kit';
+import { PETITS_OBJETS } from './petits';
 
 /** Matières communes à tous les astres ; chaque astre leur donne ses couleurs. */
 export type Role = 'roche' | 'sombre' | 'clair' | 'accent' | 'lueur' | 'metal' | 'fil';
@@ -130,6 +131,7 @@ export const ASTRES = {
   borne_fil: { titre: 'Borne à fil d’or', solide: 0.22, faire: (e) => { e.tour('roche', [0, -0.25, 0], [[0.34, 0], [0.24, 0.5], [0.2, 1.1], [0.27, 1.2], [0.24, 1.34], [0.01, 1.4]], 9); for (const y of [0.35, 0.55, 0.62]) e.cerceau('lueur', [0, y, 0], 0.235, 0.018, 'y', 12, 4); e.cerceau('fil', [0, 0.8, 0], 0.22, 0.022, 'y', 12, 4); } },
   navette_pierre: { titre: 'Navette de pierre', solide: 0.5, faire: (e) => e.pose([0, 0.32, 0], { roulis: e.entre(-0.15, 0.15), lacet: e.entre(0, 6) }, () => { e.m.nappe('clair', 14, 10, (u, v) => { const x = (u - 0.5) * 2; const r = 0.34 * (1 - x * x) ** 0.8; const b = v * 2 * PI; return { x: x * 1.25, y: Math.sin(b) * r * 0.8, z: Math.cos(b) * r }; }, { boucleV: true }); e.boite('sombre', [0, 0.25, 0], [1, 0.08, 0.24]); e.tour('fil', [-0.4, 0.27, 0], [[0.05, 0], [0.12, 0.2], [0.12, 0.6], [0.05, 0.8]], 9, [1, 0, 0]); }) },
   cairn_voyageur: { titre: 'Cairn d’un Vannier', faire: (e) => { let y = -0.05; for (let i = 0; i < 6; i++) { const r = 0.4 * 0.8 ** i; const h = r * 0.42; e.boule(i % 2 ? 'roche' : 'sombre', [e.entre(-0.03, 0.03), y + h, e.entre(-0.03, 0.03)], [r, h, r * 0.9], 5, 0.1); y += h * 1.7; } e.tige('metal', [[0, y - 0.1, 0], [0.03, y + 0.55, 0]], 0.012, 4); e.m.nappe('accent', 5, 1, (u, v) => ({ x: 0.03 + u * 0.36, y: y + 0.5 - v * 0.2 - u * u * 0.05, z: 0.05 * Math.sin(u * 6) })); } },
+  ...PETITS_OBJETS,
 } satisfies Record<string, RecetteAstre>;
 
 export type NomAstre = keyof typeof ASTRES;

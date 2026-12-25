@@ -1103,6 +1103,47 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `CENDRE.puits.profond_m` | 34 |  |
 | `CENDRE.puits.thermometre_m` | 20 |  |
 
+### [petits] — EVO-12, Bobine, Pelote et Fanal
+
+Fiches : `docs/mondes/bourre.md` et `docs/mondes/pelote-fanal.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `PETITS.bobine.echeveau.grand_m` | 8.5 | tore de l'Écheveau |
+| `PETITS.bobine.echeveau.petit_m` | 4.8 | écart de la corde au tore |
+| `PETITS.bobine.echeveau.corde_m` | 1.5 | rayon de la corde |
+| `PETITS.bobine.echeveau.enfoui_m` | 5 | part sous terre |
+| `PETITS.bobine.montee_m` | 1 | rayon du fil qui monte du pôle |
+| `PETITS.bobine.salle_m` | 9 | demi-largeur de la salle de bo2 |
+| `PETITS.bobine.profond_m` | 9.5 |  |
+| `PETITS.bobine.rampe_m` | 21 |  |
+| `PETITS.bobine.couloir_m` | 26 | vers la Chambre (bo5) |
+| `PETITS.bobine.couloir_bas_m` | 11 | dénivelé |
+| `PETITS.bobine.chambre_m` | 12 | demi-largeur |
+| `PETITS.bobine.mat_m` | 9 | mât de bo4 |
+| `PETITS.bobine.rappel_m` | 34 | fil de rappel |
+| `PETITS.bobine.battement_m` | 0.14 |  |
+| `PETITS.bobine.vibration_hz` | 2.4 |  |
+| `PETITS.pelote.chemin_deg` | -42 | latitude où le pas suit le soleil |
+| `PETITS.pelote.chemin_demi_m` | 2.2 | demi-largeur |
+| `PETITS.pelote.chemin_fondu_m` | 16 | raccord au relief |
+| `PETITS.pelote.style_m` | 9 |  |
+| `PETITS.pelote.cadran_m` | 8 | cercle des pierres |
+| `PETITS.pelote.pas_deg` | 30 | d'une pierre à l'autre |
+| `PETITS.pelote.mine_m` | 8 |  |
+| `PETITS.pelote.crevasse_m` | 11 |  |
+| `PETITS.pelote.crepuscule` | 0.08 | sinus d'altitude du soleil où s'allument les lanternes |
+| `PETITS.fanal.allonge_m` | 1.35 | portée de la main |
+| `PETITS.fanal.elan_ms` | 3 | vitesse donnée par les bras |
+| `PETITS.fanal.traction` | 7 | réponse quand on tire (1/s) |
+| `PETITS.fanal.retenue` | 5 | réponse quand on tient (1/s) |
+| `PETITS.fanal.perches` | 10 |  |
+| `PETITS.fanal.helice_m` | 15 | rayon du parcours |
+| `PETITS.fanal.demi_m` | 32 | demi-hauteur du parcours |
+| `PETITS.fanal.tours` | 1.25 |  |
+| `PETITS.fanal.anneau_m` | 2.8 | rayon |
+| `PETITS.fanal.chenillard_s` | 5 | course de l'éclat |
+
 ## Registre des patchs
 
 | Patch | Date | Changement | Raison |
