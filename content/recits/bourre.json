@@ -13,7 +13,7 @@
       "variantes": [
         {
           "description": "Une clé de bois, une pelote, un bol fendu. Tout ce petit monde s’est ramassé dans la cuvette du bout. J’y glisse à mon tour, sur les fesses, sans pouvoir me retenir à grand-chose.",
-          "fragment": "Tu as perdu une bobine ? Cherche dans une pointe, jamais au milieu. Fuseau tourne si fort qu’il chasse tout vers ses deux bouts, les outils comme les gens. Le jour où il s’arrêterait, tu flotterais, et la bobine aussi. Nous ne l’arrêterons pas pour une bobine."
+          "fragment": "Tu as perdu une bobine ? Cherche dans une pointe, jamais au milieu. Fuseau tourne si fort qu’il chasse tout vers ses deux bouts, les outils comme les gens. C’est pour cela que tu tiens debout ici, et que quelqu’un d’autre tient debout à l’autre bout, la tête vers toi. Nous ne l’arrêterons pas pour une bobine."
         }
       ]
     },
@@ -54,7 +54,7 @@
       "voix": "carnet",
       "description": "Cette pointe est plus usée que l’autre. Le bois est creusé de traits fins, polis par le passage. Quand la lumière de l’étoile balaie la coupole, ils ressortent une seconde, puis s’effacent.",
       "titre": "Les traits de la pointe sud",
-      "fragment": "J’ai pris ces traits pour de l’usure. J’attends que la lumière repasse. Un rond au centre, d’autres ronds autour, chacun à sa distance, et un petit caillou à côté de certains. Je connais cette disposition. Je cherche Osier. Je le trouve sous mon talon. La pointe sud est une carte gravée, et je marche dessus.",
+      "fragment": "J’ai pris ces traits pour de l’usure. J’attends que la lumière repasse. Un rond au centre, d’autres autour, chacun à sa distance, et des lignes qui vont de l’un à l’autre. Je cherche Osier. Je le trouve sous mon talon. La pointe sud est une carte gravée, et je marche dessus. Une flèche grimpe le long de la paroi. La suite est plus haut.",
       "porte": [
         "K-fu4"
       ],
@@ -70,14 +70,14 @@
       "voix": "tisserand",
       "description": "Des clous de bronze sont plantés dans la paroi courbe, et des fils vont de l’un à l’autre. Sous chaque clou, une petite case. J’effleure un brin : trois clous plus loin, un autre remue.",
       "titre": "La case du passeur",
-      "fragment": "Un clou, c’est un monde. Un brin, c’est un vrai fil, dehors, qui va d’un monde au suivant. Regarde comme ils se rejoignent : d’où que tu partes, tu arrives partout. Et on s’y accroche, oui, on voyage avec. Pas à mains nues, tu y laisserais les doigts. La bonne prise s’apprend chez les gens de Dévidoir.",
+      "fragment": "Un clou, c’est un monde. Un brin, c’est un vrai fil, dehors, qui va d’un monde au suivant. Regarde comme ils se rejoignent : d’où que tu partes, tu arrives partout. Et on s’y accroche, oui, on voyage avec. Pas à mains nues, tu y laisserais les doigts. La bonne prise s’apprend sur Dévidoir, à la Salle des poulies.",
       "porte": [
         "F-CARTE-FILS"
       ],
       "variantes": [
         {
           "description": "La paroi est piquée de bronze du sol au plafond. Les brins font une toile à trous, où je retrouve l’ordre des mondes en partant de l’étoile. Un tiroir est resté ouvert.",
-          "fragment": "On me demande à quoi servent les fils du ciel. À tenir les mondes ensemble, d’abord. À passer de l’un à l’autre, ensuite. Suis les brins avec le doigt : tout se touche, aucun monde n’est au fond d’une impasse. Le voyageur s’accroche au fil et se retrouve chez le voisin. Pour le tour de main, demande à la Salle des poulies."
+          "fragment": "On me demande à quoi servent les fils du ciel. À tenir les mondes ensemble, d’abord. À passer de l’un à l’autre, ensuite. Suis les brins avec le doigt : tout se touche, aucun monde n’est au fond d’une impasse. Le voyageur s’accroche au fil et se retrouve chez le voisin. Il faut un outil et un tour de main. Demande à Dévidoir, à la Salle des poulies."
         }
       ]
     },
@@ -125,7 +125,7 @@
       "variantes": [
         {
           "description": "Je longe le tambour sans en voir le bout. Le fil part au-dessus de ma tête, énorme, et s’amincit en direction de Rouet. Des jetons de bois s’alignent sur l’étagère, du plus clair au plus foncé.",
-          "fragment": "Quatorze jetons, un par minute depuis le lever. À chaque jeton, le fil sorti de Dévidoir s’est rapproché de Rouet. Pose le quatorzième et regarde : il touche. Un apprenti a voulu sauter au treizième. Il lui manquait la longueur d’une rue. On l’a repêché, et on a peint le dernier jeton en noir."
+          "fragment": "Quatorze jetons, un par minute depuis le lever. À chaque jeton, le fil sorti de Dévidoir s’est rapproché de Rouet. Pose le quatorzième et regarde : il touche, et il ne lâche plus. Un apprenti a voulu sauter au treizième. Il lui manquait la longueur d’une rue. On l’a repêché, et on a peint le dernier jeton en noir."
         }
       ]
     },
@@ -345,7 +345,7 @@
     {
       "id": "ro3",
       "voix": "tisserand",
-      "description": "Une rosace de leviers, un par fil. Chaque fil sort par sa fente et disparaît dans le noir. Certains pendent, d’autres sont droits comme des règles. Au milieu, un nœud à hauteur de main.",
+      "description": "Une rosace d’anneaux, un par fil. Chaque fil sort par le sien et disparaît dans le noir. Certains pendent, d’autres sont droits comme des règles. Au milieu, un nœud à hauteur de main.",
       "titre": "Le nœud des départs",
       "fragment": "Pour partir d’ici. Choisis ton monde et trouve son fil. Attends qu’il soit tendu, raide d’un bout à l’autre : cela n’arrive pas à toute heure. À ce moment-là, à pied, approche-toi, accroche ton peigne au brin et tiens bon. Le fil te tire jusqu’au monde où il est attaché. Laisse ta machine, elle ne passe pas.",
       "porte": [
@@ -353,11 +353,11 @@
       ],
       "variantes": [
         {
-          "description": "Des fils partent vers tous les murs, chacun dans son anneau. Un levier, un petit dessin gravé, un monde. Je reconnais Dévidoir à son tambour. Devant chaque anneau, le sol est usé en demi-lune.",
+          "description": "Des fils partent vers tous les murs, chacun dans son anneau, avec un petit dessin gravé, un monde. Je reconnais Dévidoir à son tambour. Devant chaque anneau, le sol est usé en demi-lune.",
           "fragment": "Exemple, pour les lents, dont je suis. Je veux aller à Dévidoir. Avant la quatorzième minute, son fil n’arrive pas jusqu’ici : je m’assieds. À la quatorzième, il se tend. Je vais au fil, à pied, j’y accroche mon peigne, et il me tire jusqu’à Dévidoir. Pour un autre monde, même geste : son fil, à son heure."
         },
         {
-          "description": "La salle bourdonne. Une gravure montre un levier baissé et un fil qui pend, puis un levier levé et un fil bien droit. Le nœud du centre est poli par des centaines de mains.",
+          "description": "La salle bourdonne. Au mur, une gravure montre un voyageur assis devant un fil qui pend, puis le même, debout, devant un fil bien droit. Le nœud du centre est poli par des centaines de mains.",
           "fragment": "Mes trois départs ratés. Le premier, le fil était mou : j’ai pendu là, avec mon peigne. Le deuxième, il était tendu, et mon peigne sur mon lit. Le troisième, tout était bon, sauf le fil : je voulais Maille, j’ai eu Reflux. Alors regarde quel monde il relie, attends qu’il soit raide, accroche le peigne. Il te tirera jusqu’au bout."
         }
       ]

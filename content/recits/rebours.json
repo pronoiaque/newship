@@ -6,14 +6,14 @@
       "voix": "carnet",
       "description": "Un cirque de craie, criblé de trous à angles nets. La poussière rampe vers mes bottes. Un caillou tressaille, bondit et file droit dans le noir, sans un bruit. Un autre le suit. Je recule d’un pas.",
       "titre": "La dalle qui passe",
-      "fragment": "Une dalle monte devant moi, lentement. Dessus, un pont gravé vingt-deux fois, une fois par minute du matin. J’ai le temps de compter. D’abord des ponts en morceaux. À la quinzième minute, il est entier, et jusqu’à la dix-neuvième on peut y marcher. Après, le dessin perd ses pierres une à une. La dalle est déjà loin.",
+      "fragment": "Une dalle monte devant moi, lentement. Dessus, une gorge et un pont, gravés vingt-deux fois, une fois par minute depuis le lever. J’ai le temps de compter. D’abord des ponts en morceaux. À la quinzième minute, il est entier, et jusqu’à la dix-neuvième on peut y marcher. Après, il perd ses pierres une à une. La dalle est déjà loin.",
       "porte": [
         "F-REFLUX-PONT"
       ],
       "variantes": [
         {
           "description": "Rien ne tombe, ici. Les pierres quittent le sol d’un coup et s’en vont là-haut chercher leur place. Elles laissent leur moule dans la craie, propre comme le trou d’une dent. Ça sent le silex frotté.",
-          "fragment": "Je note vite, la dalle s’en va. À gauche, quinze traits et un pont qui se ferme. À droite, dix-neuf traits et le même pont qui se rouvre. Entre les deux, pas une fente. Un trait par minute depuis le lever, j’ai vérifié avec ceux de ce matin. Il faudra traverser entre ces deux heures-là, ou apprendre à voler sans la Nasse."
+          "fragment": "Je note vite, la dalle s’en va. À gauche, quinze traits, et les pierres d’un pont se rejoignent au-dessus d’une gorge. À droite, dix-neuf traits, et elles s’en vont. Entre les deux, pas une fente. Un trait par minute depuis le lever, j’ai vérifié. Il faudra traverser entre ces deux heures-là, ou apprendre à voler sans la Nasse."
         }
       ]
     },
@@ -29,7 +29,7 @@
       "variantes": [
         {
           "description": "L’air remonte de la gorge, sec et froid. Je pose la main sur la craie de la pile. Elle vibre un peu, vers le haut. Les joints sont si fins que mon ongle n’y entre pas.",
-          "fragment": "Les pierres du tablier ont toutes une marque au dos : un nœud de lecture, renversé. La même marque, haute comme trois Jonc, est taillée sur l’autre rive autour d’une porte. J’ai cherché un second chemin vers cette porte. Il n’y en a pas. Au bout du pont, c’est l’Archive, et à en croire l’enseigne, tout y est la tête en bas."
+          "fragment": "Les pierres du tablier ont toutes une marque au dos : un petit peigne, la tête en bas. La même marque, haute comme trois Jonc, est taillée sur l’autre rive autour d’une porte. J’ai cherché un second chemin vers cette porte. Il n’y en a pas. Au bout du pont, c’est une archive, et à en croire l’enseigne, tout y est inversé."
         }
       ]
     },
@@ -38,7 +38,7 @@
       "voix": "tisserand",
       "description": "Une salle ronde creusée dans la craie. Les rayonnages sont au plafond et les écheveaux pendent vers le haut. J’ai mal au cou, un peu mal au cœur aussi. Quelque part, une goutte remonte dans sa fissure.",
       "titre": "L’écheveau du plafond",
-      "fragment": "Ourdisse. Voici le troisième accord. J’ai noué cette mélodie de sa dernière note à la première. Joue-la en commençant par la fin, sinon la Graine restera sourde. Et tiens bien ton journal. Elle sait tout rejouer, mais elle n’y comprend rien. Il lui faut un témoin, quelqu’un de vivant, qui regarde et qui note. Ce que tu auras écrit, elle le mangera. Elle n’a pas d’autre pain.",
+      "fragment": "Ourdisse. Voici le troisième accord. J’ai noué cette mélodie à l’envers. Pour l’entendre juste, pars du dernier nœud et remonte au premier, sinon la Graine restera sourde. Et tiens bien ton journal. Elle sait tout rejouer, mais elle n’y comprend rien. Il lui faut un témoin, quelqu’un de vivant, qui regarde et qui note. Ce que tu auras écrit, elle le mangera. Elle n’a pas d’autre pain.",
       "porte": [
         "A-REBOURS",
         "V-TEMOIN"
@@ -87,7 +87,7 @@
       "voix": "carnet",
       "description": "Un cadran de pierre, couché, large comme la place de Claie. Le sable y remonte dans sa vasque. L’aiguille tourne dans le mauvais sens. Autour, des stèles, les unes debout, les autres à plat.",
       "titre": "Le cadran couché",
-      "fragment": "Un tour d’aiguille par minute, toujours en reculant. À chaque tour, une stèle se relève. J’ai ajouté celles qui restent couchées aux minutes passées depuis le lever : vingt-deux. Au bout de la rangée, la Veilleuse est gravée en train d’éclater. Des stèles pour les minutes, l’aiguille pour les secondes. Voilà donc le temps qu’il nous reste avant elle, au plus juste.",
+      "fragment": "Un tour d’aiguille par minute, toujours en reculant. À chaque tour, une stèle se relève. Combien de stèles encore couchées ? Autant que de minutes avant la fin de la rangée, où la Veilleuse est gravée en train d’éclater. Les stèles pour les minutes, l’aiguille pour les secondes. Voilà donc le temps qu’il nous reste avant elle, au plus juste.",
       "porte": [
         "F-REFLUX-HORLOGE"
       ],

@@ -372,7 +372,7 @@ export class Journal {
       f = ajuster(ctx, texte, px, PAGE.l, haut - 50, style);
       ecrire(ctx, f.lignes, PAGE.d, PAGE.haut + 48 + f.px, f.px);
     }
-    if (this.reversible(l)) this.legende(ctx, 'retourner le Peigne', 'peigne', 760, 742);
+    if (this.reversible(l)) this.legende(ctx, 'retourner le Peigne', 'peigne', 805, 742);
     this.legende(ctx, 'refermer', 'interagir', 1000, 742);
   }
 

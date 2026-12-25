@@ -14,7 +14,7 @@
       "variantes": [
         {
           "description": "Le givre a poussé sur la bouilloire comme une mousse blanche. Un crayon est resté planté dans la neige, mine en l’air, à côté d’une chaise pliante. Il manque une paire de moufles au crochet.",
-          "fragment": "Mes doigts gèlent, j’écris court. Cité givrée : dehors de la huitième à la treizième minute, pas une de plus. L’étoile, elle, s’arrête à la vingt-deuxième. J’ai la date, j’ai le matin. J’ai vérifié avec un autre crayon, comme si ça changeait quelque chose."
+          "fragment": "Mes doigts gèlent, j’écris court. À la huitième minute après le lever, la glace fond et la Cité sort. À la treizième, tout regèle, avec ceux qui sont dedans. Et la Veilleuse éclate à la vingt-deuxième. J’ai le matin, j’ai la minute. J’ai refait le calcul avec un autre crayon, comme si ça changeait quelque chose."
         }
       ]
     },
@@ -23,13 +23,13 @@
       "voix": "tisserand",
       "description": "Des tours de fil sortent de la glace, dégoulinantes. L’eau court dans les rues et emporte des plaques de givre grandes comme des portes. Contre un mur, une étagère de fil tendu. Une tablette y pend, à portée de main.",
       "titre": "La tablette du carrefour",
-      "fragment": "À qui arrive en ville et s’y perd : c’est normal. Prends la rue que tu veux, elles se rejoignent toutes en bas, devant la même salle. Tu ne peux pas te tromper de porte. Ton ombre l’aura passée avant toi, et l’aiguille du milieu fait pareil : d’abord son ombre, ensuite la pierre.",
+      "fragment": "À qui arrive en ville et s’y perd : c’est normal. Prends la rue que tu veux, elles se rejoignent toutes en bas, devant la même salle. Tu ne peux pas te tromper de porte. Au milieu se dresse une pierre pointue, et son ombre arrive avant elle. Ne cherche pas l’erreur. D’abord l’ombre, ensuite la pierre.",
       "porte": [
         "K-li2"
       ],
       "variantes": [
         {
-          "description": "Neuf tours, et pas un angle. La glace fond si vite que ça claque de tous les côtés. Je tourne trois fois dans des rues différentes, et trois fois je repasse devant la même étagère, avec sa tablette de fil gris.",
+          "description": "Neuf tours, et pas un angle. La glace fond si vite que ça claque de tous les côtés. Trois rues s’ouvrent devant moi, et toutes trois descendent. Une tablette de fil gris pend à leur croisement.",
           "fragment": "Tu cherches la salle ? Alors marche. On a tracé les rues en étoile pour qu’aucune ne mène ailleurs. Les visiteurs s’arrêtent souvent sur le seuil : au sol, une ombre s’allonge, et rien encore pour la faire. Attends un peu. L’objet vient après."
         }
       ]
@@ -39,7 +39,7 @@
       "voix": "vime",
       "description": "La salle est ronde, le toit percé. Une ombre fine barre le sol, bien nette. Je cherche l’aiguille qui la porte. Elle n’est pas encore debout. Au mur pendent des nœuds, et une page tenue par une boulette de résine.",
       "titre": "La page collée au mur",
-      "fragment": "L’ombre d’abord, l’aiguille ensuite. Ici la suite arrive avant le début. J’ai donc repris les nœuds du mur par la fin, et le charabia est devenu une phrase. Certains fils se lisent dans ce sens-là. Celui-ci dit : nous avons noué une Graine. Elle prend un système entier, étoile et mondes, et le refait depuis le début, encore et encore, jusqu’à le savoir par cœur.",
+      "fragment": "L’ombre d’abord, l’aiguille ensuite. Ici la suite arrive avant le début. J’ai donc repris les nœuds du mur par la fin, et le charabia est devenu une phrase. Certains fils se lisent dans ce sens-là. Celui-ci est des Tisserands : nous avons noué une Graine. Elle prend un système entier, étoile et mondes, et le refait depuis le début, encore et encore, jusqu’à le savoir par cœur.",
       "porte": [
         "F-REFLUX-SENS",
         "F-GRAINE-NATURE"
@@ -217,14 +217,14 @@
       "voix": "vime",
       "description": "Le sol se bombe sous mes bottes, puis retombe. Ça sent le soufre et la pierre chaude. La bouche siffle, crache une colonne de gaz, et se tait. Très haut, quelque chose brille et ne bouge pas.",
       "titre": "Le carnet sous la pierre",
-      "fragment": "Bouche numéro un. J’ai compté douze éruptions, assise à bonne distance. Entre deux, trois minutes. Toujours trois. Cette lune est plus ponctuelle que Jonc. Le sol gonfle juste avant : c’est le moment de se décider. Mon chapeau est parti à la quatrième. Il montait encore quand je l’ai perdu de vue.",
+      "fragment": "Bouche numéro un. J’ai compté douze éruptions depuis le lever, assise à bonne distance. Entre deux, trois minutes. Toujours trois. Cette lune est plus ponctuelle que Jonc. Le sol gonfle juste avant : c’est le moment de se décider. Mon chapeau est parti à la quatrième, tout droit vers la chose qui brille là-haut. Il montait encore.",
       "porte": [
         "F-ESCARBILLE-RYTHME"
       ],
       "variantes": [
         {
           "description": "Un grondement, un silence, puis la lune entière se racle la gorge. Des gravillons retombent en pluie autour de moi. Au bord de la bouche, une pierre plate tient un carnet fermé, avec une ficelle brûlée.",
-          "fragment": "Relevé d’Escarbille. Souffle au lever. Souffle à la troisième minute, à la sixième, à la neuvième. J’ai arrêté de noter, on a compris. Entre deux, on peut s’approcher et même s’asseoir au bord. Prévoir de ne plus y être quand ça repart. Ou d’y être exprès. Je n’ai pas encore choisi."
+          "fragment": "Relevé d’Escarbille. Souffle au lever. Souffle à la troisième minute, à la sixième, à la neuvième. J’ai arrêté de noter, on a compris. Entre deux, on peut s’asseoir au bord. Prévoir de ne plus y être quand ça repart. Ou d’y être exprès, et de monter avec, aussi haut que mon chapeau. Je n’ai pas encore choisi."
         }
       ]
     },

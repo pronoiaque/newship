@@ -13,7 +13,7 @@
       "variantes": [
         {
           "description": "Des dunes blanches, plissées comme un drap au réveil. Le bord de l’ombre est net, on dirait une couture. Là-haut, un bruit de corde qu’on tend. Je rentre la tête dans les épaules.",
-          "fragment": "Trois coutures rouges dans l’étoffe, chacune avec ses points. Un point par minute depuis le lever : six et demi, douze, dix-sept et demi. À côté de chaque couture, un ruban se décroche de l’anneau et s’abat sur les dunes. J’ai refait le compte à voix haute. Ça tombe à ces heures-là, et le reste du temps, je peux marcher sans regarder en l’air."
+          "fragment": "Trois coutures rouges dans l’étoffe, chacune avec ses points. Un point par minute depuis le lever : six et demi, douze, dix-sept et demi. À côté de chaque couture, un pan se décroche de l’anneau, tombe, et troue les dunes. Dans le trou, on a brodé une échelle. Ça écrase donc à ces heures-là, et juste après, ça ouvre."
         }
       ]
     },
@@ -22,7 +22,7 @@
       "voix": "carnet",
       "description": "Le sol s’arrête d’un coup. Un gouffre aux bords déchirés, des fils qui pendent dans le noir, longs comme des cordes de puits. D’en bas monte une odeur de laine et d’huile. Je teste un fil. Il tient.",
       "titre": "Croquis du puits",
-      "fragment": "Le pan de la douzième minute a percé juste. Je note ce que je vois en descendant : de l’étoffe, du feutre, encore de l’étoffe, et au fond un tunnel voûté. Par terre, des navettes cassées, des bouts de chaîne. Au loin, un claquement régulier que je connais de Claie. Des métiers à tisser. Le tunnel y va tout droit.",
+      "fragment": "Le pan de la douzième minute a crevé le sol ici même. Je note ce que je vois en descendant : de l’étoffe, du feutre, encore de l’étoffe, et au fond un tunnel voûté. Par terre, des navettes cassées, des bouts de chaîne. Au loin, un claquement régulier que je connais de Claie. Des métiers à tisser. Le tunnel y va tout droit.",
       "porte": [
         "K-ou2"
       ],
@@ -231,14 +231,14 @@
       "voix": "carnet",
       "description": "La porte est un hexagone dans un hexagone. Tout autour, de petites lampes rondes. L’ombre d’Ourlet monte sur la coque, me passe dessus, et le froid mord. Les six battants s’écartent.",
       "titre": "La note du sas",
-      "fragment": "J’ai compté à partir de l’instant où l’ombre d’Ourlet a touché la coque. Les battants s’ouvrent. À trente, les lampes pâlissent. À quarante secondes, clac, et ce clac-là couperait une botte. J’en ai la marque au talon. Prochaine ombre dans cinq minutes à peu près. Ne pas hésiter sur le seuil. Ne pas retourner chercher sa lanterne.",
+      "fragment": "J’ai compté à partir de l’instant où l’ombre d’Ourlet a touché la coque. Les battants s’ouvrent. À trente, les lampes pâlissent. À quarante secondes, clac, et ce clac-là couperait une botte. J’en ai la marque au talon. Trop tard pour cette fois. L’ombre revient à chaque tour de lune, toutes les cinq minutes. Ne pas hésiter sur le seuil. Ne pas retourner chercher sa lanterne.",
       "porte": [
         "K-ma2"
       ],
       "variantes": [
         {
           "description": "Six battants de métal pâle, minces comme des feuilles. Sur le cadre, une frise de quarante points, et une petite lumière qui saute de l’un au suivant. Derrière, un couloir. Devant, le noir complet.",
-          "fragment": "La lumière part du premier point quand la lune entre dans l’ombre de sa planète. Un point par seconde. Au quarantième, le sas se referme, sur du vide ou sur quelqu’un. J’ai glissé un brin d’osier pour voir. Il m’en reste la moitié. Donc : attendre l’ombre tout contre la porte, puis filer dès le premier point."
+          "fragment": "La lumière part du premier point quand la lune entre dans l’ombre de sa planète, toutes les cinq minutes. Un point par seconde. Au quarantième, le sas se referme, sur du vide ou sur quelqu’un. J’ai glissé un brin d’osier pour voir. Il m’en reste la moitié. Donc : attendre l’ombre tout contre la porte, puis filer dès le premier point."
         }
       ]
     },

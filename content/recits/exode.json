@@ -226,7 +226,7 @@
       "variantes": [
         {
           "description": "Des échelons tapissent le cylindre dans tous les sens. Ma lampe roule, hésite, repart de l’autre côté. Tout au fond, un rond de clarté blanche, très petit.",
-          "fragment": "Qui va voir la Dérive passe par ce puits, il n’y a pas d’autre porte. Quand il fait couloir, avance. Quand il fait gouffre, tiens les échelons. À la sortie, un fil, un seul, part de la Carène et va jusqu’à elle. Avant de t’y engager, tire dessus. Ça ne sert à rien. Nous le faisons tous."
+          "fragment": "Au bout de ce puits, il y a la Dérive, un morceau de notre monde que nous avons gardé en laisse. Il n’y a pas d’autre porte. Quand le puits fait couloir, avance. Quand il fait gouffre, tiens les échelons. À la sortie, un fil, un seul, part de la Carène et va jusqu’à elle. Dis-lui bonjour en passant. Nous le faisons tous."
         }
       ]
     },
@@ -251,14 +251,14 @@
       "voix": "tisserand",
       "description": "Des morceaux de mur, de colline, d’arbre, arrêtés en l’air tout autour de moi. J’en pousse un, il ne bouge pas. Une lumière blanche vient d’un seul côté et coupe mon ombre au couteau.",
       "titre": "Le nœud de l’instant",
-      "fragment": "Heure relevée : celle où notre étoile a éclaté. Il n’y en a pas eu d’autre depuis. Ce toit est en train de partir. Cette poussière est en train de voler. La lumière, là-bas, c’est l’explosion elle-même, arrêtée en plein élan. On peut y marcher. J’y ai fait quatre cents pas aujourd’hui, si le mot aujourd’hui convient.",
+      "fragment": "Heure relevée : celle où notre étoile a éclaté, la première, celle de chez nous. Il n’y en a pas eu d’autre depuis. Ce toit est en train de partir. Cette poussière est en train de voler. La lumière, là-bas, c’est l’explosion elle-même, arrêtée en plein élan. On peut y marcher. J’y ai fait quatre cents pas aujourd’hui, si le mot aujourd’hui convient.",
       "porte": [
         "F-DERIVE-FOSSILE"
       ],
       "variantes": [
         {
           "description": "Je grimpe de pierre en pierre, au-dessus de rien. Elles tiennent. Une goutte d’eau est suspendue à hauteur de mes yeux, un peu allongée. Je la contourne.",
-          "fragment": "Touche, si tu veux. Moi, je n’ose toujours pas. C’est l’instant où notre étoile est morte, tu comprends ? Il s’est arrêté là, tout entier, avec les pierres en l’air et le feu à mi-chemin. Et nous nous promenons dedans. Est-ce qu’on a le droit de marcher dans l’explosion de quelqu’un ? Je marche sur la pointe des pieds."
+          "fragment": "Touche, si tu veux. Moi, je n’ose toujours pas. C’est l’instant où notre étoile est morte, celle d’avant la Veilleuse, tu comprends ? Il s’est arrêté là, tout entier, avec les pierres en l’air et le feu à mi-chemin. Et nous nous promenons dedans. Est-ce qu’on a le droit de marcher dans l’explosion de quelqu’un ? Je marche sur la pointe des pieds."
         }
       ]
     },
@@ -267,14 +267,14 @@
       "voix": "tisserand",
       "description": "Une rue de maisons rondes, tressées, sur pilotis. Un toit flotte à un mètre au-dessus de ses murs. Je cherche des yeux ma propre porte, et il me faut un moment pour arrêter.",
       "titre": "La planche de la cuisine",
-      "fragment": "À faire avant la fête. Rempailler la chaise. Finir le panier de la voisine, anse double, elle y tient. Retresser le pont côté rivière avant qu’un petit passe au travers. Rentrer l’osier coupé ce matin. Cirer le toit. Demander qui a encore pris mon couteau à fendre.",
+      "fragment": "Chez nous, tout se tresse : les murs, les ponts, les lits des petits. À finir ce soir. Rempailler la chaise. Terminer le panier de la voisine, anse double, elle y tient. Retresser le pont côté rivière avant qu’un petit passe au travers. Rentrer l’osier coupé ce matin. Demander qui a encore pris mon couteau à fendre.",
       "porte": [
         "K-de2"
       ],
       "variantes": [
         {
           "description": "Des ponts de corde, des paniers aux fenêtres, une échelle de saule. J’ai grandi dans une rue pareille. Seules les portes sont trop hautes. Une pile de bols penche, arrêtée au milieu de sa chute.",
-          "fragment": "Étiquettes du cellier. Paniers à fruits, neufs. Paniers à fruits, à réparer. Nasse pour la rivière, fond à refaire. Corde de saule, trois tours. Berceau d’osier, prêté, rendu, reprêté. Résine pour le toit, ne pas goûter. Notre rue tresse pour toute la rive, alors rapportez les paniers. Quatrième maison, celle qui penche."
+          "fragment": "Étiquettes du cellier. Paniers à fruits, neufs. Paniers à fruits, à réparer. Nasse pour la rivière, fond à refaire. Corde de saule, trois tours. Berceau d’osier, prêté, rendu, reprêté. Notre rue tresse pour toute la rive, de mère en fille et d’oncle en neveu, alors rapportez les paniers. Quatrième maison, celle qui penche."
         }
       ]
     },
@@ -354,7 +354,7 @@
       "variantes": [
         {
           "description": "Un creux parfait, sans un caillou. Il fait doux, les étoiles sont claires. Autour, l’herbe est couchée en rond, à la mesure de corps très longs. Un cahier attend sur un linge plié.",
-          "fragment": "Compte du départ. Venus au creux : tous, sauf ceux de la place et l’équipage de l’arche. Corps restés dans l’herbe : aucun. Fils obtenus : un par personne, et chacun répond à son nom. On demandera un jour où sont passés les Tisserands. Pose la main sur un fil et attends qu’il vibre. C’est l’un de nous. Dis bonjour."
+          "fragment": "Compte du départ. Venus au creux : tous, sauf ceux de la place et l’équipage de l’arche. Corps restés dans l’herbe : aucun. Fils obtenus : un par personne, et chacun répond à son nom. On demandera un jour où sont passés les Tisserands. Approche-toi d’un fil et attends qu’il vibre. C’est l’un de nous. Dis bonjour."
         },
         {
           "description": "Le vent couche l’herbe d’un côté, puis de l’autre. Après tant de pierres immobiles, je reste un moment à la regarder faire. Au bord de la cuvette, un cahier, ouvert à la dernière page.",

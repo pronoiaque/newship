@@ -6,14 +6,14 @@
       "voix": "tisserand",
       "description": "Le surplomb me couvre de la tête aux pieds. En face, le canyon est plein d’une brume couleur de lait sale. Un banc court le long de la roche, creusé de places assises, trop hautes pour moi.",
       "titre": "Les traits au-dessus du banc",
-      "fragment": "Assieds-toi, tu as le temps. Pendant deux minutes, Soufflet rend son air et le lait descend. Pendant deux minutes, il reprend son air et le lait remonte. Puis cela recommence, dans cet ordre. Ne sors pas sur un coup de courage, sors sur un début d’expiration. Ceux qui ont usé ce banc sont tous rentrés souper.",
+      "fragment": "Assieds-toi, tu as le temps. Pendant deux minutes, Soufflet rend son air et le lait descend. Pendant deux minutes, il reprend son air et le lait remonte. Puis cela recommence. Ne descends jamais dessous : l’air y pèse assez pour écraser une marmite. Sors au début d’une expiration. Ceux qui ont usé ce banc sont tous rentrés souper.",
       "porte": [
         "F-SOUFFLET-CYCLE"
       ],
       "variantes": [
         {
           "description": "La roche avance au-dessus de moi comme une visière. Dehors, tout siffle, puis tout se tait. Des traits sont gravés au-dessus du banc, à hauteur de regard pour des gens bien plus grands.",
-          "fragment": "Pour tromper l’attente, nous avons gravé un trait par minute. Deux traits vers le bas : la planète expire. Deux traits vers le haut : elle inspire. Personne ici n’a jamais eu à en graver un cinquième. Après le quatrième, on reprend au premier. La petite classe dit que la montagne ronfle. C’est assez juste."
+          "fragment": "Pour tromper l’attente, un trait par minute. Deux traits vers le bas : la planète expire, la brume descend, tu peux sortir. Deux traits vers le haut : elle inspire, la brume remonte, et personne n’a survécu dessous. Sois assis avant. Après le quatrième trait, on reprend au premier. La petite classe dit que la montagne ronfle. C’est assez juste."
         }
       ]
     },
@@ -77,7 +77,7 @@
       "variantes": [
         {
           "description": "Sept arcs de pierre, posés sur des buttes au milieu de la plaine. L’argile garde des traces de genoux. Je passe la main sur un mur : lisse d’un côté, rugueux de l’autre.",
-          "fragment": "Le côté lisse est poncé par le sable. C’est aussi le plus épais, et il est tourné pareil dans les sept abris. J’attends que la planète inspire, un brin de lichen entre les doigts. Il file droit, du gros mur vers l’entrée. Je trace la flèche du vent sur mon croquis, hutte après hutte. Sept flèches, une seule direction."
+          "fragment": "Le côté lisse est poncé par le sable. C’est aussi le plus épais, et il est tourné pareil dans les sept abris. J’attends que la planète inspire, à l’intérieur, un brin de lichen au bout du bras. Il file droit, du gros mur vers l’entrée. Je trace la flèche du vent sur mon croquis. Sept flèches, une seule direction. En la remontant, on doit trouver d’où il vient."
         }
       ]
     },
@@ -86,14 +86,14 @@
       "voix": "tisserand",
       "description": "Douze lames de pierre tournent ensemble, plus hautes que des maisons. L’anneau qui les porte sort de terre à moitié. Quatre arcs s’y allument l’un après l’autre, et une perle de lumière court dessus.",
       "titre": "La gravure de l’anneau",
-      "fragment": "Suis la perle du doigt. Elle met longtemps à passer le premier arc, peu de temps le deuxième, longtemps le troisième, peu de temps le dernier. Puis elle repart. Les lames s’ouvrent et se ferment avec elle. Nous avons taillé les arcs à la mesure du souffle, un grand, un petit, un grand, un petit, pour nos camarades qui n’entendent pas.",
+      "fragment": "Suis la perle du doigt. Elle met longtemps à passer le premier arc : l’air sort, les lames sont ouvertes. Peu de temps au deuxième : plus rien ne bouge. Longtemps au troisième : l’air rentre. Peu de temps au dernier, et elle repart. Un grand, un petit, un grand, un petit. Nous l’avons gravé pour nos camarades qui n’entendent pas le souffle.",
       "porte": [
         "F-RYTHME"
       ],
       "variantes": [
         {
           "description": "Le sol tremble avant que les lames bougent. Elles s’écartent, l’air passe, mes manches claquent. Sur le bord de l’iris, une petite lumière avance, ralentit, repart. Quelqu’un de très grand a gravé des mots dessous.",
-          "fragment": "Réglage de l’anneau. Quatre temps, la discussion est close. L’air sort : compte long. La planète est vide : compte court. L’air rentre : long. Elle est pleine : court. La perle dit où on en est, les lames suivent. Si un jour elle s’attarde sur un petit arc, appelez-moi. Mettez-vous à l’abri d’abord, appelez-moi ensuite. Ourdisse."
+          "fragment": "Réglage de l’anneau, quatre temps. L’air sort : compte long. La planète est vide : compte court. L’air rentre : long. Elle est pleine : court. La perle dit où on en est, les lames suivent. Si un jour elle s’attarde sur un petit arc, appelez-moi. Mettez-vous à l’abri d’abord, appelez-moi ensuite. Ourdisse."
         }
       ]
     },

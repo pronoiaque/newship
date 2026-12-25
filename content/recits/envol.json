@@ -6,7 +6,7 @@
       "voix": "vannier",
       "description": "Sous la Hune, ça sent la cire et la poussière chaude. Des cordes luisantes dorment dans leurs casiers. Au milieu, sous une cloche de verre, la Navette d’ivoire. Le télescope vise la Veilleuse, œilleton usé par les cils.",
       "titre": "Le cahier de l’étagère",
-      "fragment": "Prêté : un peigne à fil, dents de cuivre. Quand on le passe le long d’une corde du ciel, il accroche à chaque nœud et ça fait des mots. Rendu : jamais. Vu au télescope, trois matins de suite : un point noir tout contre l’étoile. J’ai nettoyé la lentille. Il y est encore.",
+      "fragment": "Le peigne à fil, dents de cuivre : à toi, ne le rends pas. Passe-le le long d’une corde du ciel. Il accroche à chaque nœud, et ça fait des mots. Autre chose. Vu au télescope, trois matins de suite : un point noir qui vient frôler l’étoile. J’ai nettoyé la lentille. Il y est encore.",
       "porte": [
         "F-PEIGNE",
         "R-GRAINE"
@@ -14,7 +14,7 @@
       "variantes": [
         {
           "description": "La cloche de verre a une trace de doigts, à ma hauteur. Je ne me rappelle pas l’avoir faite aujourd’hui. Les cordes du musée luisent dans leurs casiers, et le télescope attend, tourné vers l’étoile.",
-          "fragment": "Inventaire de la Hune. Un peigne de cuivre, pour les cordes : il suit le fil, il bute sur les nœuds, et chaque nœud se lit. Un télescope, qui montre une saleté noire au bord de la Veilleuse. Essuyé deux fois. La saleté bouge toute seule. Ce n’est donc pas une saleté."
+          "fragment": "Inventaire de la Hune. Une navette d’ivoire, sous sa cloche, à ne pas toucher. Un peigne de cuivre, pour les cordes : il suit le fil, il bute sur les nœuds, et chaque nœud se lit. Un télescope, qui montre une saleté noire au bord de la Veilleuse. Essuyé deux fois. La saleté bouge toute seule. Ce n’est donc pas une saleté."
         }
       ]
     },
@@ -30,7 +30,7 @@
       "variantes": [
         {
           "description": "Ça sent le cuivre chaud et la résine fraîche. La toile de la Nasse claque par petits coups, la manche à air lui répond. Autour du piquet, l’amarre fait un gros nœud brun, lustré par les mains de Jonc.",
-          "fragment": "Pour le départ. Compte sur tes doigts, tu en as trois, c’est juste ce qu’il faut : première boucle, deuxième boucle, tour mort. Un coup sec, et l’amarre lâche. J’ai vu Jute en faire quatre, de boucles. Jute a passé la matinée au sol. À partir d’aujourd’hui, cette Nasse, c’est la tienne. Ramène-la. Jonc."
+          "fragment": "Pour l’amarre. Compte sur tes doigts, tu en as trois, c’est juste ce qu’il faut : première boucle, deuxième boucle, tour mort. Un coup sec sur le bout court, et tout lâche. J’ai vu Jute en faire quatre, de boucles. Jute a passé la matinée au sol. À partir d’aujourd’hui, cette Nasse, c’est la tienne. Ramène-la. Jonc."
         }
       ]
     },
