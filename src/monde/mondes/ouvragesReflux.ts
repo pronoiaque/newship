@@ -13,6 +13,8 @@ import { type Piece, type Pose, Mobiles, chute, hisse } from '../mobiles';
 import type { Rails } from '../rails';
 import { type Archive, creuserArchive, rayonnages } from './archiveReflux';
 import { dalleGravee, echafaudages } from './refluxChantiers';
+import { type Pilier, ecartPilier, pilier } from './refluxPilier';
+import { Traces } from './refluxTraces';
 import { type Site, SolReflux } from './solReflux';
 import { Chantier, Structures } from './structures';
 
@@ -68,11 +70,16 @@ export class OuvragesReflux {
   readonly mobiles: Mobiles;
   readonly fixes: Structures;
   readonly dalles: Dalle[] = [];
+  /** Les pas déjà faits de re5, et le Pilier de re15. */
+  readonly traces: Traces;
+  readonly pilier: Pilier;
   /** Dalles du tablier du Pont. */
   readonly tablier: Piece[] = [];
   readonly ancres = new Map<string, Vec3>();
   private readonly pieces: Piece[] = [];
   private readonly prises = new Map<Site, Place[]>();
+  /** re14, dans le plan du Pont. */
+  private lieu14?: { x: number; z: number };
 
   constructor(
     private readonly R: number,
@@ -85,6 +92,7 @@ export class OuvragesReflux {
     readonly archive: Archive,
     /** Direction de l'étoile quand elle explose. */
     private readonly soleil: Vec3,
+    rails: Rails,
   ) {
     for (const s of [sol.cite, sol.pont, sol.cirque, sol.horloge]) {
       const libres: Place[] = [];
@@ -93,6 +101,7 @@ export class OuvragesReflux {
         ['re2', 3],
         ['re4', 6],
         ['re9', 5],
+        ['re14', 3.6],
       ] as const) {
         // prettier-ignore
         const d = lieux.get(id);
@@ -100,17 +109,22 @@ export class OuvragesReflux {
       }
       this.prises.set(s, libres);
     }
+    this.lieu14 = sol.pont.local(normalize(lieux.get('re14')!));
     this.champ();
     this.cite();
     this.pont();
     this.horloge();
     this.pieces.push(...echafaudages(sol.pont, hauteur, entier[1]), dalleGravee(sol.cirque, hauteur)); // prettier-ignore
+    this.brulees();
+    this.traces = new Traces(normalize(lieux.get('re5')!), R, hauteur);
+    this.pilier = pilier(scale(lieux.get('re15')!, R), R, hauteur, rails);
+    this.pieces.push(...this.pilier.pieces);
     this.mobiles = new Mobiles(this.pieces, R);
     this.fixes = new Structures(this.decors(), R);
     this.ancres.set('re2', sol.pont.pt(-40, 0));
     // Les empreintes en dernier : les pierres ont été posées sur le sol plein.
     for (const x of this.pieces) {
-      if (!x.trajets.length || ['bascule', 'porte'].includes(x.trajets[0]!.genre)) continue; // prettier-ignore
+      if (!x.trajets.length || ['bascule', 'porte', 'tombe'].includes(x.trajets[0]!.genre)) continue; // prettier-ignore
       sol.marquer({ p: x.depart.p, r: Math.max(x.demi.x, x.demi.z) * 1.05 + 0.4 });
     }
   }
@@ -119,6 +133,7 @@ export class OuvragesReflux {
   occupe(p: Vec3): boolean {
     const d = normalize(p);
     const s = this.sol;
+    if (ecartPilier(this.pilier, p) < 9) return true;
     const a = (x: Site): number => x.angle(d) * this.R;
     if (a(s.cite) < 64 || a(s.cirque) < 60 || a(s.horloge) < 20 || s.dansGorge(d)) return true;
     if (a(s.pont) > 130) return false;
@@ -487,6 +502,23 @@ export class OuvragesReflux {
     });
   }
 
+  /** re14 : au pied du Pont, des blocs noircis, à demi enfouis. Le feu de la fin est déjà dessus. */
+  private brulees(): void {
+    const s = this.sol.pont;
+    const r = alea(hachage('reflux-brulees'));
+    const l = this.lieu14;
+    if (!l) return;
+    for (let k = 0; k < 6; k++) {
+      const a = 0.5 + (k / 6) * TOUR;
+      const [x, z] = [l.x + (2.9 + 0.7 * r()) * Math.cos(a), l.z + (2.9 + 0.7 * r()) * Math.sin(a)];
+      const demi = v3(0.35 + 0.35 * r(), 0.22 + 0.25 * r(), 0.3 + 0.3 * r());
+      const q = qMul(s.aplomb(x, z), qMul(qAxeAngle(v3(0, 1, 0), 6 * r()), qAxeAngle(v3(1, 0, 0), 0.5 * r() - 0.25))); // prettier-ignore
+      const d = s.dir(x, z);
+      const p = scale(d, this.R + this.hauteur(d) + demi.y * 0.35);
+      this.pieces.push({ site: 'pont', matiere: 'sombre', demi, depart: { p, q }, trajets: [] });
+    }
+  }
+
   // ------------------------------------------------------------------ re6, l'Horloge
 
   /**
@@ -635,7 +667,7 @@ export function batirReflux(
   const fin = rails.duree;
   const vers = sub(rails.position('veilleuse', fin), rails.position(e.id, fin));
   const soleil = normalize(qRot(qConj(rails.rotation(e.id, fin)), vers));
-  const o = new OuvragesReflux(e.rayon, sol, (d) => e.hauteur(d, 0), lieux, entier, archive, soleil); // prettier-ignore
+  const o = new OuvragesReflux(e.rayon, sol, (d) => e.hauteur(d, 0), lieux, entier, archive, soleil, rails); // prettier-ignore
   e.reflux = o;
   e.mobiles = o.mobiles;
   e.structures = o.fixes;

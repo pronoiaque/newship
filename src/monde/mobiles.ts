@@ -16,12 +16,14 @@ export interface Pose {
 /**
  * Comment une pièce va de `de` à `a`, de `t0` à `t1` :
  * - `chute` : une chute libre lue à l'envers. La pierre bondit, ralentit, puis glisse à sa place ;
+ * - `tombe` : une chute libre à l'endroit ;
  * - `hisse` : montée droite à vitesse constante, mise en route et arrêt doux ;
  * - `porte` : levée, transportée, reposée ;
  * - `bascule` : tourne autour d'un pied fixe.
  */
 export type Trajet = { t0: number; t1: number; de: Pose; a: Pose } & (
   | { genre: 'chute'; haut: Vec3; glisse: Vec3 }
+  | { genre: 'tombe'; haut: Vec3 }
   | { genre: 'hisse' }
   | { genre: 'porte'; haut: Vec3; leve_m: number }
   | { genre: 'bascule'; pied: Vec3 }
@@ -52,6 +54,12 @@ export function chute(de: Pose, a: Pose, haut: Vec3, t1: number, glisse: Vec3 = 
   return { genre: 'chute', t0: t1 - pose - vol, t1, de, a, haut, glisse };
 }
 
+/** Chute ordinaire de `de` jusqu'à `a`, à partir de `t0`. */
+export function tombe(de: Pose, a: Pose, haut: Vec3, t0: number): Trajet {
+  const H = Math.max(0.01, dot(sub(de.p, a.p), haut));
+  return { genre: 'tombe', t0, t1: t0 + Math.sqrt((2 * H) / REFLUX.chute_ms2), de, a, haut };
+}
+
 /** Montée droite à la vitesse de levage, à partir de `t0`. */
 export function hisse(de: Pose, a: Pose, t0: number): Trajet {
   const L = length(sub(a.p, de.p));
@@ -78,6 +86,16 @@ function enRoute(j: Trajet, t: number): Pose {
       return {
         p: add(haut, add(scale(cote, reste / vol), scale(j.haut, baisse))),
         q: qSlerp(j.a.q, j.de.q, reste / vol),
+      };
+    }
+    case 'tombe': {
+      const k = s / D;
+      const v = sub(j.a.p, j.de.p);
+      const bas = dot(v, j.haut);
+      const cote = sub(v, scale(j.haut, bas));
+      return {
+        p: add(j.de.p, add(scale(cote, k), scale(j.haut, bas * k * k))),
+        q: qSlerp(j.de.q, j.a.q, k),
       };
     }
     case 'hisse': {

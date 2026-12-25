@@ -591,7 +591,7 @@ export const REFLUX = {
     tour_deg: 128,
     facteur: 0.19,
     /** Clarté des parois, rapportée à celle des autres marches. */
-    clarte: 1.75,
+    clarte: 2.5,
   },
   /** Pont : rangs de deux dalles, longueur d'un rang, épaisseur, piles à ± (m). */
   pont: {
@@ -648,6 +648,32 @@ export const GRAVURE = {
   premiere_s: 10,
   pas_s: 60,
   passage_s: 26,
+} as const;
+export const TRACES = {
+  /** Les pas de re5 sont posés à l'entrée, oubliés à la sortie (m autour du lieu). */
+  entree_m: 45,
+  sortie_m: 60,
+  /** Longueur d'un pas, écart d'un pied à l'axe (m). */
+  pas_m: 0.72,
+  cote_m: 0.13,
+  /** Une trace s'efface à cette distance des pieds ; plus loin que `ecart_m`, un autre chemin. */
+  pied_m: 0.45,
+  ecart_m: 6,
+  fondu_s: 0.6,
+} as const;
+export const PILIER = {
+  /** Longueur visible, partie enfouie, côté (m). */
+  haut_m: 22,
+  racine_m: 3,
+  large_m: 2.2,
+  /** Pied, à côté et en retrait de re15 (m). */
+  cote_m: 7,
+  recul_m: 5,
+  /** Éclats qui tombent : nombre, place du plus haut (m), premier départ et intervalle (s). */
+  eclats: 12,
+  haut_eclat_m: 13,
+  premier_s: 45,
+  pas_s: 105,
 } as const;
 export const TORRENT = {
   /** Axe du lit, de la source au pied de la paroi ; profondeur de la gorge. */

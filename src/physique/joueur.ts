@@ -207,6 +207,7 @@ export class Joueur {
     else if (this.auSol) this.jetpack = Math.min(JOUEUR.jetpack_s, this.jetpack + dt * 2);
 
     let v = e.v;
+    if (this.auSol) forme?.reflux?.traces.suivre(e.p, t);
     // --- Sol qui bouge (dalles de Reflux) : on part avec lui, et l'on marche par rapport à lui ---
     const mobiles = forme?.mobiles;
     const porteur = this.auSol && mobiles ? this.porteur : null;

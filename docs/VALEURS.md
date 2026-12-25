@@ -1007,7 +1007,7 @@ Pièces mobiles, gorge et Pont, Cité, Archive, rougeoiement. Raisons : `docs/mo
 | `REFLUX.gorge.fondu_m` | 40 |
 | `REFLUX.gorge.tour_deg` | 128 |
 | `REFLUX.gorge.facteur` | 0.19 |
-| `REFLUX.gorge.clarte` | 1.75 |
+| `REFLUX.gorge.clarte` | 2.5 |
 | `REFLUX.pont.rangs` | 24 |
 | `REFLUX.pont.rang_m` | 2.56 |
 | `REFLUX.pont.depart_m` | -34 |
@@ -1082,6 +1082,29 @@ L'eau qui remonte la paroi de la gorge de Reflux. Raisons : `docs/mondes/reflux.
 | `GRAVURE.premiere_s` | 10 | premier passage |
 | `GRAVURE.pas_s` | 60 | un passage tous les |
 | `GRAVURE.passage_s` | 26 | durée d'un passage |
+
+### [traces et pilier] — EVO-10
+
+Pas à rebours (re5) et Pilier du temps (re15) de Reflux. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `TRACES.entree_m` | 45 | les pas sont posés à cette distance de re5 |
+| `TRACES.sortie_m` | 60 | ils sont oubliés |
+| `TRACES.pas_m` | 0.72 | longueur d'un pas |
+| `TRACES.cote_m` | 0.13 | écart d'un pied à l'axe |
+| `TRACES.pied_m` | 0.45 | une trace s'efface à cette distance des pieds |
+| `TRACES.ecart_m` | 6 | au-delà, les pas suivent un autre chemin |
+| `TRACES.fondu_s` | 0.6 | apparition et disparition |
+| `PILIER.haut_m` | 22 | longueur visible |
+| `PILIER.racine_m` | 3 | partie enfouie |
+| `PILIER.large_m` | 2.2 | côté |
+| `PILIER.cote_m` | 7 | pied à côté de re15 |
+| `PILIER.recul_m` | 5 | et en retrait |
+| `PILIER.eclats` | 12 | éclats qui tombent pendant la boucle |
+| `PILIER.haut_eclat_m` | 13 | place du plus haut, le long du pilier |
+| `PILIER.premier_s` | 45 | premier éclat |
+| `PILIER.pas_s` | 105 | un éclat tous les |
 
 ### [soufflet] — EVO-09
 

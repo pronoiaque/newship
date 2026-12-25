@@ -21,6 +21,7 @@ import { type Quat, qRot } from '../physics/quat';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
 import { VueGravure } from './refluxGravure';
 import { VueTorrent } from './refluxTorrent';
+import { VueTraces } from './refluxTraces';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 
 const TEINTES: Record<MatierePiece, string> = { craie: '#dcdcd6', dalle: '#c3b79f', sombre: '#3c4048', bois: '#a5835a', gravee: '#c3b79f' }; // prettier-ignore
@@ -118,6 +119,7 @@ export class VueReflux {
   private readonly hasard: number[];
   private readonly torrent: VueTorrent;
   private readonly gravure: VueGravure;
+  private readonly traces: VueTraces;
   private readonly dehors: Lampe[];
   private readonly dessous: Lampe[];
   private avant = NaN;
@@ -144,7 +146,7 @@ export class VueReflux {
     };
     for (const [nom, pieces] of cles) {
       const { site, matiere } = pieces[0]!;
-      const centre = o.sol[REPERES[site] ?? (site as 'cite' | 'pont' | 'horloge')].pt(0, 0);
+      const centre = site === 'pilier' ? o.pilier.pied : o.sol[REPERES[site] ?? (site as 'cite' | 'pont' | 'horloge')].pt(0, 0); // prettier-ignore
       const mat = new StandardMaterial(`mat-reflux-${nom}`, scene);
       mat.specularColor = Color3.Black();
       const mesh = poser(new Mesh(`reflux-${nom}`, scene), centre);
@@ -206,6 +208,7 @@ export class VueReflux {
     const { torrent, pont } = o.sol;
     this.torrent = new VueTorrent(scene, torrent, parent, lampes, (x, z) => o.altitude(pont.dir(x, z)) - pont.h); // prettier-ignore
     for (const m of this.torrent.meshes) this.dansLaNuit(m);
+    this.traces = new VueTraces(scene, o.traces, o.traces.centre, parent);
     this.gravure = new VueGravure(scene, o.mobiles.pieces.find((x) => x.matiere === 'gravee')!, parent); // prettier-ignore
   }
 
@@ -236,6 +239,7 @@ export class VueReflux {
         this.ombres,
         this.sable,
         this.gravure.mesh,
+        this.traces.mesh,
       ])
         // prettier-ignore
         m.setEnabled(visible);
@@ -266,6 +270,7 @@ export class VueReflux {
     this.annoncer(t);
     this.torrent.mettreAJour(t);
     this.gravure.mettreAJour(t);
+    this.traces.mettreAJour(t);
     this.avant = t;
   }
 

@@ -50,20 +50,16 @@ function graver(c: Ctx): void {
   c.fillStyle = c.strokeStyle = TRAIT;
   c.lineWidth = 9;
   c.strokeRect(34, 34, L - 68, H - 68);
-  pont(c, L / 2, 215, 470, true);
-  pont(c, 160, 500, 170, false);
-  pont(c, L - 160, 500, 170, false);
+  // De gauche à droite : le temps. Les deux nombres sont sous les deux passages d'un état à l'autre.
+  pont(c, 170, 235, 190, false);
+  pont(c, L / 2, 215, 400, true);
+  pont(c, L - 170, 235, 190, false);
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  c.font = '700 128px Georgia, serif';
-  c.fillText('15:00', L / 2 - 150 - 14, 455);
-  c.fillText('19:00', L / 2 + 150 + 14, 575);
-  // Du premier nombre au second : le temps pendant lequel on passe.
-  c.beginPath();
-  c.moveTo(L / 2 + 40, 455);
-  c.lineTo(L / 2 + 164, 455);
-  c.lineTo(L / 2 + 164, 500);
-  c.stroke();
+  c.font = '700 150px Georgia, serif';
+  c.fillText('15:00', 268, 520);
+  c.fillText('19:00', L - 268, 520);
+  c.fillRect(L / 2 - 28, 514, 56, 12);
 }
 
 export class VueGravure {
