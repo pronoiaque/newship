@@ -525,6 +525,8 @@ export const DIAPASON = {
   /** Soulèvement des ventres pendant le Chant (m) : au-delà, les objets posés flotteraient. */
   souleve_m: 0.3,
   /** Ouvrages de la surface. */
+  /** Champ d'arcs-en-ciel (di4) et Cénotaphe (di14). */
+  lieux: { prismes: 70, repos: 0.55, cadres: 7, cenotaphe_m: 7 },
   ouvrages: {
     /** Orgues : rangs (rayon m, tubes), ouverture (rad), hauteurs (m). */
     orguesRangs: [

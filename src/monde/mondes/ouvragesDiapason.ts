@@ -4,6 +4,7 @@ import { type Vec3, add, length, normalize, scale, sub } from '../../physics/vec
 import type { Chant } from '../chant';
 import { alea, hachage } from '../forme/bruit';
 import type { Gouffre } from './gouffre';
+import { cenotaphe, champPrismes } from './lieuxDiapason';
 import { Chantier, type Matiere, type Segment, Structures } from './structures';
 
 const O = DIAPASON.ouvrages;
@@ -13,6 +14,8 @@ const TOUR = 2 * Math.PI;
 export interface Lueur {
   figure: number | null;
   segments: Segment[];
+  /** Éclat gardé hors du Chant, s'il doit se lire en plein jour. */
+  repos?: number;
 }
 
 export class OuvragesDiapason {
@@ -34,10 +37,14 @@ export class OuvragesDiapason {
     const orgues = this.orgues(di1, di2);
     const salle = this.salle(di7);
     const { quais, tablier } = this.franchir(di6, gouffre);
+    const prismes = champPrismes(lieux.get('di4')!, R, sol);
+    this.lueurs.push(...prismes.lueurs);
     const quai = -DIAPASON.gouffre.large_m / 2 - 6;
     this.quai = scale(gouffre.dir(quai, 0), R + gouffre.h0 + 0.55);
     this.fixes = new Structures(
-      [orgues, salle, quais].map((c) => c.finir()),
+      [orgues, salle, quais, prismes.c, cenotaphe(lieux.get('di14')!, R, sol)].map((c) =>
+        c.finir(),
+      ),
       R,
     );
     this.pont = new Structures([tablier.finir()], R);

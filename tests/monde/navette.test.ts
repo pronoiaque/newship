@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import universe from '../../content/universe.json';
 import { JOUEUR, NAVETTE } from '../../src/config/valeurs';
 import type { Universe } from '../../src/content/schema';
+import { dirLatLon } from '../../src/monde/forme/formes';
 import { Monde } from '../../src/monde/monde';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../../src/physics/vec3';
 import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
@@ -141,6 +142,15 @@ describe('la Navette : d’un monde à l’autre', () => {
     expect(j.etat.corps).toBe('soufflet');
     expect(length(sub(j.etat.p, arrivee.pied))).toBeLessThan(4);
   }, 60_000);
+
+  it('du pied de la rampe, on rejoint à pied le Cénotaphe, puis on y tient debout', () => {
+    const lieu = universe.lieux.find((l) => l.id === 'di14')!.position as { lat: number; lon: number }; // prettier-ignore
+    const but = auSol('diapason', dirLatLon(lieu.lat, lieu.lon));
+    const j = new Joueur(monde, 'diapason', auSol('diapason', depart.pied));
+    aller(j, 285, 'diapason', but, 20);
+    expect(j.mort).toBeNull();
+    expect(length(sub(j.etat.p, but))).toBeLessThan(2);
+  });
 
   it('resté sur le quai, il voit partir la Navette et n’est pas emporté', () => {
     const j = new Joueur(monde, 'diapason', add(depart.quai, scale(normalize(depart.quai), 0.05)));
