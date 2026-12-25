@@ -269,7 +269,7 @@ export class VueCorps {
       if (this.blocs) {
         if (this.ombreOmbrelle) this.ombreOmbrelle.t = t;
         if (f.ombrelle) {
-          const vis = dist < 12000;
+          const vis = dist < 2400;
           if (vis)
             this.vueOmbrelle ??= new VueOmbrelle(this.scene, f.ombrelle, this.racine, this.lampes);
           this.vueOmbrelle?.mettreAJour(t, camLocal, vis);

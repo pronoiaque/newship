@@ -76,7 +76,7 @@ function pixels(wgsl: boolean): Record<string, string> {
   LET F trame = 0.88 + 0.12 * sin(pOm.x * 1.9 + sin(pOm.y * 1.4)) * sin(pOm.y * 1.9);
   LET V3 solOm = baseColor.rgb * trame;
   baseColor = V4(solOm * mix(0.65, 1.15, plein), baseColor.a);
-  feuOm = V3(1.0, 0.72, 0.32) * liseret * 1.9 + V3(1.0, 0.90, 0.72) * plein * 2.1 + solOm * V3(0.14, 0.15, 0.22) * (1.0 - plein);
+  feuOm = V3(1.0, 0.70, 0.30) * liseret * 1.6 + V3(1.0, 0.88, 0.68) * plein * 1.35 + solOm * V3(0.18, 0.20, 0.28) * (1.0 - plein);
 }`;
   return {
     CUSTOM_FRAGMENT_DEFINITIONS:

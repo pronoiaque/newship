@@ -34,9 +34,9 @@ const CORPS_VOILE = `
   LET F weave = (0.72 + 0.35 * fin.b) * (0.82 + 0.25 * gros.b);
   // Face étoile (−Z) : blanche incandescente ; face station (+Z) : pétale noir tissé, bordé d'un liseré blanc.
   LET F vueEtoile = smoothstep(4.0, -4.0, U.soleil.z);
-  LET V3 noire = V3(0.035, 0.032, 0.044) * weave;
-  LET V3 filtre = V3(0.95, 0.56, 0.28) * (0.04 + 0.14 * fin.b) * smoothstep(35.0, ${O.voileRayon_m.toFixed(1)}, r);
-  LET V3 rim = V3(1.0, 0.96, 0.88) * (bord * bord * 2.1 + liseretTrou * 2.6);
+  LET V3 noire = V3(0.006, 0.005, 0.009) * weave;
+  LET V3 filtre = V3(0.95, 0.56, 0.28) * (0.008 + 0.045 * fin.b) * smoothstep(78.0, ${O.voileRayon_m.toFixed(1)}, r);
+  LET V3 rim = V3(1.0, 0.96, 0.88) * (bord * bord * 2.2 + liseretTrou * 2.4);
   LET V3 faceJour = V3(1.0, 0.88, 0.72) * (0.95 + 0.35 * weave);
   LET V3 col = mix(noire + filtre + rim, faceJour, vueEtoile * 0.85);`;
 
@@ -183,11 +183,88 @@ function maillerCanal(dE: number): VertexData {
   for (let i = 0; i < N; i++) {
     const u0 = i / N;
     const u1 = (i + 1) / N;
-    seg.push({ a: pt(u0), b: pt(u1), ra: 85 * (1 - 0.55 * u0), rb: 85 * (1 - 0.55 * u1), matiere: 'lueur' }); // prettier-ignore
+    seg.push({ a: pt(u0), b: pt(u1), ra: 42 * (1 - 0.58 * u0), rb: 42 * (1 - 0.58 * u1), matiere: 'lueur' }); // prettier-ignore
   }
   const vd = tubes(seg, ORIGINE);
   vd.colors = null;
   return vd;
+}
+
+/** Shader volumétrique doux du rai de feu (om9) : fond sur les bords et le long de sa course. */
+function creerMatRai(scene: Scene): ShaderMaterial {
+  const wgsl = scene.getEngine().isWebGPU;
+  const src = wgsl
+    ? {
+        vertexSource: `attribute position: vec3f;
+attribute normal: vec3f;
+attribute uv: vec2f;
+uniform world: mat4x4f;
+uniform viewProjection: mat4x4f;
+varying vUv: vec2f;
+varying vNorm: vec3f;
+varying vMonde: vec3f;
+@vertex
+fn main(input: VertexInputs) -> FragmentInputs {
+  let m = uniforms.world * vec4f(vertexInputs.position, 1.0);
+  vertexOutputs.vUv = vertexInputs.uv;
+  vertexOutputs.vNorm = normalize((uniforms.world * vec4f(vertexInputs.normal, 0.0)).xyz);
+  vertexOutputs.vMonde = m.xyz;
+  vertexOutputs.position = uniforms.viewProjection * m;
+}`,
+        fragmentSource: `varying vUv: vec2f;
+varying vNorm: vec3f;
+varying vMonde: vec3f;
+uniform oeil: vec4f;
+@fragment
+fn main(input: FragmentInputs) -> FragmentOutputs {
+  let vue = normalize(uniforms.oeil.xyz - input.vMonde);
+  let bord = pow(abs(dot(normalize(input.vNorm), vue)), 1.6);
+  let longF = pow(clamp(input.vUv.y, 0.0, 1.0), 1.45);
+  let a = bord * longF * 0.42;
+  fragmentOutputs.color = vec4f(vec3f(1.0, 0.86, 0.54) * (1.2 + 0.9 * bord), a);
+}`,
+      }
+    : {
+        vertexSource: `precision highp float;
+attribute vec3 position;
+attribute vec3 normal;
+attribute vec2 uv;
+uniform mat4 world;
+uniform mat4 viewProjection;
+varying vec2 vUv;
+varying vec3 vNorm;
+varying vec3 vMonde;
+void main(void) {
+  vec4 m = world * vec4(position, 1.0);
+  vUv = uv;
+  vNorm = normalize(mat3(world) * normal);
+  vMonde = m.xyz;
+  gl_Position = viewProjection * m;
+}`,
+        fragmentSource: `precision highp float;
+varying vec2 vUv;
+varying vec3 vNorm;
+varying vec3 vMonde;
+uniform vec4 oeil;
+void main(void) {
+  vec3 vue = normalize(oeil.xyz - vMonde);
+  float bord = pow(abs(dot(normalize(vNorm), vue)), 1.6);
+  float longF = pow(clamp(vUv.y, 0.0, 1.0), 1.45);
+  float a = bord * longF * 0.42;
+  gl_FragColor = vec4(vec3(1.0, 0.86, 0.54) * (1.2 + 0.9 * bord), a);
+}`,
+      };
+  const mat = new ShaderMaterial('mat-ombrelle-rai', scene, src, {
+    attributes: ['position', 'normal', 'uv'],
+    uniforms: ['world', 'viewProjection', 'oeil'],
+    needAlphaBlending: true,
+    shaderLanguage: wgsl ? ShaderLanguage.WGSL : ShaderLanguage.GLSL,
+  });
+  mat.backFaceCulling = false;
+  mat.disableDepthWrite = true;
+  mat.alphaMode = 1; // additif
+  mat.setVector4('oeil', new Vector4(0, 0, 0, 0));
+  return mat;
 }
 
 /**
@@ -197,11 +274,12 @@ function maillerCanal(dE: number): VertexData {
 export class VueOmbrelle {
   private readonly groupe: TransformNode;
   private readonly voileMat: ShaderMaterial;
+  private readonly raiMat: ShaderMaterial;
   private readonly pendule: TransformNode;
   private readonly lampesMeshes: Mesh[] = [];
 
   constructor(
-    scene: Scene,
+    private readonly scene: Scene,
     private readonly om: Ombrelle,
     private readonly racine: TransformNode,
     private readonly lampes: Float32Array,
@@ -234,23 +312,17 @@ export class VueOmbrelle {
     armature.material = cordage;
     armature.isPickable = false;
 
-    // Rai de feu traversant la station depuis la déchirure de 9 m (om9).
+    // Rai de feu traversant la station depuis la déchirure de 9 m (om9), fondu en cône doux.
     const src = v3(0, O.dechirureDist_m, zVoile(O.dechirureDist_m));
     const dir = normalize(sub(src, v3(0, 0, -om.dE)));
     const raiLen = 190;
     const rai = CreateCylinder(
       'balises-ombrelle-rai',
-      { height: raiLen, diameterTop: 9, diameterBottom: 24, tessellation: 18, cap: 0 },
+      { height: raiLen, diameterTop: 9, diameterBottom: 26, tessellation: 24, cap: 0 },
       scene,
     );
-    const matRai = new StandardMaterial('mat-ombrelle-rai', scene);
-    matRai.disableLighting = true;
-    matRai.emissiveColor = new Color3(1.0, 0.86, 0.56);
-    matRai.alpha = 0.24;
-    matRai.alphaMode = 1; // additif
-    matRai.backFaceCulling = false;
-    matRai.disableDepthWrite = true;
-    rai.material = matRai;
+    this.raiMat = creerMatRai(scene);
+    rai.material = this.raiMat;
     rai.parent = this.groupe;
     const mid = add(src, scale(dir, raiLen / 2));
     rai.position.set(mid.x, mid.y, mid.z);
@@ -264,8 +336,10 @@ export class VueOmbrelle {
     // Canal de matière (om5) : filament rouge éruptif visible par le hublot de la nacelle.
     const matCanal = new StandardMaterial('mat-ombrelle-canal', scene);
     matCanal.disableLighting = true;
-    matCanal.emissiveColor = new Color3(1.0, 0.26, 0.12);
+    matCanal.emissiveColor = new Color3(0.95, 0.22, 0.08);
+    matCanal.alpha = 0.72;
     matCanal.backFaceCulling = false;
+    matCanal.disableDepthWrite = true;
     const canal = new Mesh('balises-ombrelle-canal', scene, this.groupe);
     maillerCanal(om.dE).applyToMesh(canal);
     canal.material = matCanal;
@@ -310,6 +384,8 @@ export class VueOmbrelle {
     this.groupe.setEnabled(visible);
     if (!visible) return;
     this.voileMat.setVector4('soleil', new Vector4(camLocal.x, camLocal.y, camLocal.z, t));
+    const o = this.scene.activeCamera?.globalPosition ?? Vector3.Zero();
+    this.raiMat.setVector4('oeil', new Vector4(o.x, o.y, o.z, 1));
     // Oscillation calme du pendule dans om14 (période 6 s).
     Quaternion.RotationAxisToRef(
       Vector3.RightReadOnly,

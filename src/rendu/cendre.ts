@@ -125,9 +125,9 @@ export class VueCendre {
 
     // Intérieur de la Mésange (A-24) : une veilleuse chaude posée près de la banquette.
     if (ouvrages.mesangeLampe) {
-      const m = CreateSphere('balises-mesange-lampe', { diameter: 0.42, segments: 10 }, scene);
+      const m = CreateSphere('balises-mesange-lampe', { diameter: 0.24, segments: 10 }, scene);
       m.position.copyFrom(v(ouvrages.mesangeLampe));
-      m.material = lueur('mat-mesange-lampe', '#ffc478', 1);
+      m.material = lueur('mat-mesange-lampe', '#ffb862', 1);
       m.parent = racine;
       m.isPickable = false;
       this.mesangeLampeMesh = m;
@@ -240,7 +240,7 @@ export class VueCendre {
       const p = this.mesangeLampePos;
       for (let k = 0; k < 3; k++)
         this.lampes[k] = p.x * w[k]! + p.y * w[4 + k]! + p.z * w[8 + k]! + w[12 + k]!;
-      this.lampes[3] = 2.6;
+      this.lampes[3] = 0.52;
     }
     // Effacement progressif des phrases, cairns et rampes à chaque passage d'aube.
     for (const e of this.ephemeres)
@@ -250,7 +250,7 @@ export class VueCendre {
     const c = normalize(cam);
     const vu = (c.x * Math.cos(theta) + c.z * Math.sin(theta) + sinus) / (2 * sinus);
     const j = Math.sqrt(Math.min(1, Math.max(0, vu)));
-    this.pierre.emissiveColor.set(0.8 + 0.6 * j, 0.7 + 0.25 * j, 0.68 - 0.02 * j);
+    this.pierre.emissiveColor.set(0.14 + 0.2 * j, 0.12 + 0.13 * j, 0.13 + 0.08 * j);
     const loin = length(sub(cam, scale(this.sol.puits!.axe, this.sol.rayon)));
     const k = pres && loin < 260 ? this.sol.pilier(t) : 0;
     this.feu.alpha = 0.42 * k * (0.93 + 0.07 * Math.sin(t * 17));
