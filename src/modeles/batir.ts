@@ -428,8 +428,11 @@ export function maillerBati(b: Bati): Groupes {
 export function* maillerParMorceaux(b: Bati): Generator<void, Groupes> {
   const { plan, prims, ouvertures, objets } = b.c;
   const out = Object.fromEntries(GROUPES.map((g) => [g, maillageVide()])) as Record<Groupe, MaillageBati>; // prettier-ignore
-  // Un bol est un petit cône : il ne couvre personne.
-  const toits = plan.elements.filter((e) => e.genre === 'toit' && !('r' in e && e.r < 1)).map((e) => e.nom); // prettier-ignore
+  // Un bol est un petit cône : il ne couvre personne. Une part de coupole (la conque de la Tour, sur
+  // Reflux) ne couvre pas les pièces d'en dessous.
+  const toits = plan.elements
+    .filter((e) => e.genre === 'toit' && !('a0' in e) && !('r' in e && e.r < 1))
+    .map((e) => e.nom);
   const couverts = prims.filter((p) => toits.some((n) => p.nom === n || p.nom.startsWith(`${n}.`)));
   const hauteurs = new Map<Prim, (q: Vec3) => number>();
   for (const p of couverts) hauteurs.set(p, dessousDe(p));
@@ -595,9 +598,12 @@ function battant(out: MaillageBati, porte: Porte, k: number): void {
       const p = bouger(c.ouvert!, k, x.p);
       return { ...x, p, n: normalize(sub(bouger(c.ouvert!, k, add(x.p, x.n)), p)) };
     });
-  // Lattes : la teinte alterne, on lit le sens du battant et la poignée.
+  // Lattes : la teinte alterne, on lit le sens du battant et la poignée. Debout si le battant est
+  // courbe ou en arche : ses facettes sont des bandes verticales.
+  const debout = c.battant.repere.genre === 'arc' || c.battant.contour.length > 4;
   mailler(c.battant, (s) => {
-    const y = centreDe(s).y - c.c.y;
+    const d = sub(centreDe(s), c.c);
+    const y = debout ? dot(d, c.u) : d.y;
     const latte = 0.86 + 0.14 * (Math.floor(y / 0.12 + 100) % 2);
     ranger(out, ici(s), () => teinte.map((x) => x * latte) as [number, number, number]);
   });

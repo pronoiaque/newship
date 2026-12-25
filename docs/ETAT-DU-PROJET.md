@@ -2,6 +2,19 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
+## Dernier jalon : des maisons sur trois astres, et des mains qui travaillent (2026-12-25)
+
+- **Osier** (17b) : trois maisons, l'atelier de Jonc, la cabane de Rotin, le Musée bas.
+- **Lisière** (17c) : la tour habitée et la Cité basse sous la glace, l'Observatoire à la porte de l'heure, une
+  maison de famille.
+- **Reflux** (17d) : la Bibliothèque des fins qui se rebâtit étage par étage, la Tour d'écoute, une maison, la
+  Chambre de lecture.
+- **Gestes** (18a, `docs/GESTES.md`) : la tresseuse et le porteur, objets en main.
+- En les réunissant : les sentiers refaits par 17b mettaient la tresseuse trop loin de son poste, et le village
+  refusait de se construire. Une voisine de même visage, déjà sur la place, a pris le poste.
+- Vus en WebGPU : tresseuse, porteur, atelier, musée, maison aux cinq bols, tour, Observatoire, Bibliothèque, Tour
+  d'écoute. Pas vus : les autres pièces, la nuit.
+
 ## Claie allégée, premier pas (2026-12-25)
 
 - 14,2 → 17,6 images par seconde sur actob (HD 520, WebGPU, Haut, 720p, village chargé, même protocole).
@@ -20,7 +33,7 @@
 - Cendre était juste : abri jusqu'à 12:00, contact à 12:21, engloutie à 15:00.
 - Les douze voix touchées ont été refaites (`generate-voices.ts --socle`), à écouter.
 
-## Dernier jalon : la Carène et la Dérive, 43 lieux critiques sur 43 (2026-12-25)
+## Jalon précédent : la Carène et la Dérive, 43 lieux critiques sur 43 (2026-12-25)
 
 - **Carène** (EVO-13, `docs/mondes/carene.md`) : la coque roule en 360 s, la pesanteur ne tourne pas.
   Épine, puits, 87 salles meublées, quai de poupe. Le vrai `Joueur` va de ca1 à ca14 en 616 s.

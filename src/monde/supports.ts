@@ -39,7 +39,7 @@ export interface Support {
   suit?: ((t: number) => Vec3) | undefined;
 }
 
-/** Objets choisis pour Osier, d'après l'indice du lieu ; ailleurs, tirage par l'identifiant. */
+/** Objets choisis pour Osier et la Tour de Reflux, d'après l'indice du lieu ; ailleurs, tirage par l'identifiant. */
 const CHOIX: Record<string, TypeSupport> = {
   os1: 'etagere',
   os2: 'noeud',
@@ -53,6 +53,8 @@ const CHOIX: Record<string, TypeSupport> = {
   os10: 'fresque',
   os11: 'inscription',
   os12: 'carnet',
+  // Au sommet de la Tour, une fresque dépasserait du bord de la conque.
+  re7: 'noeud',
 };
 
 export interface LieuAPlacer {

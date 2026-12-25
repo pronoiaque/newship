@@ -28,6 +28,7 @@ export class Portes {
 
   /** À chaque pas : une porte ne se referme sur personne. */
   garder(j: Joueur, t: number): void {
+    this.monde.formes.get(j.etat.corps)?.reflux?.demeures.approcher(j.etat.p, t);
     this.sur(j.etat.corps)?.garder(j.etat.p, JOUEUR.rayonCapsule, JOUEUR.hauteur, t);
   }
 

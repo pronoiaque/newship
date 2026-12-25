@@ -29,7 +29,7 @@ export type Trajet = { t0: number; t1: number; de: Pose; a: Pose } & (
   | { genre: 'bascule'; pied: Vec3 }
 );
 
-export type MatierePiece = 'craie' | 'dalle' | 'sombre' | 'bois' | 'gravee';
+export type MatierePiece = 'craie' | 'dalle' | 'sombre' | 'bois' | 'gravee' | 'rouleaux' | 'bol';
 
 export interface Piece {
   /** Groupe de dessin (un par chantier). */
@@ -79,8 +79,9 @@ export function tombe(
 
 /** Montée droite à la vitesse de levage, à partir de `t0`. */
 export function hisse(de: Pose, a: Pose, t0: number): Trajet {
-  const L = length(sub(a.p, de.p));
-  return { genre: 'hisse', t0, t1: t0 + L / REFLUX.levage_ms + REFLUX.elan_s, de, a };
+  const s = length(sub(a.p, de.p)) / REFLUX.levage_ms;
+  // Trop courte pour prendre toute sa vitesse, la pièce accélère puis ralentit aussitôt.
+  return { genre: 'hisse', t0, t1: t0 + s + Math.min(REFLUX.elan_s, s), de, a };
 }
 
 function enRoute(j: Trajet, t: number): Pose {
@@ -116,7 +117,7 @@ function enRoute(j: Trajet, t: number): Pose {
       };
     }
     case 'hisse': {
-      const e = REFLUX.elan_s;
+      const e = Math.min(REFLUX.elan_s, D / 2);
       const L = D - e;
       const x = s < e ? (s * s) / (2 * e) : s > D - e ? L - (D - s) ** 2 / (2 * e) : s - e / 2;
       return { p: vers(j.de.p, j.a.p, x / L), q: j.a.q };

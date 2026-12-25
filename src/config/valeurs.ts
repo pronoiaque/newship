@@ -893,6 +893,40 @@ export const BOURRE = {
   },
 } as const;
 
+// [demeures de reflux] — la Bibliothèque, la Tour d'écoute, la maison et la Chambre (EVO-17d).
+export const DEMEURES_REFLUX = {
+  biblio: {
+    /** Place, dans le plan de la Cité (m). */
+    x_m: -56,
+    z_m: -3,
+    /** Hauteur d'un étage (m), franchie en tant de marches ; sommet du fil. */
+    etage_m: 5.4,
+    hauteurs: 10,
+    fil_m: 15,
+    /** Aucun tas de pierres à moins de cet angle de l'entrée (degrés). */
+    devant_deg: 42,
+    /** L'étage du milieu, puis celui du début : premier instant, dernière pierre (s). */
+    milieu_s: [120, 760],
+    debut_s: [800, 1130],
+    /** Les marches se lèvent, de la plus haute à la plus basse, une toutes les `marche_s`. */
+    escalier_bas_s: 780,
+    escalier_haut_s: 1150,
+    marche_s: 3,
+  },
+  maison: {
+    x_m: 57,
+    z_m: -23,
+    /** Le repas remonte sur la table : premier et dernier objet (s). */
+    repas_debut_s: 90,
+    repas_fin_s: 1245,
+  },
+  tour: {
+    /** Une porte se ferme quand on arrive à cette distance (m), en tant de temps (s). */
+    claque_m: 2.6,
+    claque_s: 0.4,
+  },
+} as const;
+
 // [torrent] — Reflux, l'eau qui remonte la paroi et son bassin (EVO-10) ; plan du Pont, en mètres.
 export const ECHAFAUD = {
   /** Étages, bois de charpente et planche (m), largeur et profondeur (m), écart à l'axe du Pont (m). */

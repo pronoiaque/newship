@@ -184,7 +184,13 @@ describe('Reflux : les pièces mobiles', () => {
       // Le Pilier vieillit à l'endroit : ses éclats partent d'en haut.
       if (!j || j.genre === 'tombe') continue;
       const bas = Math.min(...coins(x, 0).map((p) => alt(p) - f.hauteur!(normalize(p), 0)));
-      expect(bas, `${x.site} ${j.t1}`).toBeLessThan(0.1);
+      // Près de la Bibliothèque, elles sont en tas : au sol, ou sur une autre.
+      const surUneAutre = x.site === 'biblio' && coins(x, 0, -0.03).some((p) => pieces.some((y) => {
+        const { p: c, q } = poseEn(y, 0);
+        const l = qRot({ x: -q.x, y: -q.y, z: -q.z, w: q.w }, sub(add(p, scale(normalize(p), -0.12)), c));
+        return y !== x && y.site === 'biblio' && Math.abs(l.x) < y.demi.x && Math.abs(l.y) < y.demi.y && Math.abs(l.z) < y.demi.z;
+      })); // prettier-ignore
+      if (!surUneAutre) expect(bas, `${x.site} ${j.t1}`).toBeLessThan(0.1);
       expect(alt(poseEn(x, 0).p) - f.hauteur!(normalize(j.de.p), 0)).toBeGreaterThan(-0.3);
     }
   });
