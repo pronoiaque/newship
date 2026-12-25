@@ -1007,6 +1007,59 @@ export const DECOR = {
   budgetMs: 2,
 } as const;
 
+// [petits] — Bobine, Pelote et Fanal (EVO-12, compléments).
+export const PETITS = {
+  bobine: {
+    /** Écheveau (bo1) : tresse sur un tore, rayons du tore, de la corde (m), part enfouie (m). */
+    echeveau: { grand_m: 8.5, petit_m: 4.8, corde_m: 1.5, enfoui_m: 5 },
+    /** Montée du pôle sud aux grands fils (m). */
+    montee_m: 1,
+    /** Nœud premier (bo2) : descente, profondeur, longueur de la rampe (m). */
+    salle_m: 9,
+    profond_m: 9.5,
+    rampe_m: 21,
+    /** Couloir vers la Chambre d'écheveau (bo5) : longueur, dénivelé (m). */
+    couloir_m: 26,
+    couloir_bas_m: 11,
+    chambre_m: 12,
+    /** Fil de rappel (bo4) : mât, fil (m), battement (m) et fréquence (Hz) de sa vibration. */
+    mat_m: 9,
+    rappel_m: 34,
+    battement_m: 0.14,
+    vibration_hz: 2.4,
+  },
+  pelote: {
+    /** Chemin du jour : à cette latitude, le pas de marche suit exactement le soleil. */
+    chemin_deg: -42,
+    chemin_demi_m: 2.2,
+    chemin_fondu_m: 16,
+    /** Cadran (pe3) : longueur du style, rayon du cercle des pierres (m), pas des pierres (°). */
+    style_m: 9,
+    cadran_m: 8,
+    pas_deg: 30,
+    /** Mine (pe2, pe6) et Crevasse (pe5) : profondeurs (m). */
+    mine_m: 8,
+    crevasse_m: 11,
+    /** Les lanternes de la Crevasse s'allument quand le soleil passe sous ce sinus d'altitude. */
+    crepuscule: 0.08,
+  },
+  fanal: {
+    /** Portée de la main autour du corps (m), vitesse donnée par les bras (m/s), réponses (1/s). */
+    allonge_m: 1.35,
+    elan_ms: 3,
+    traction: 7,
+    retenue: 5,
+    /** Parcours : perches, rayon de l'hélice, demi-hauteur (m), tours. */
+    perches: 10,
+    helice_m: 15,
+    demi_m: 32,
+    tours: 1.25,
+    anneau_m: 2.8,
+    /** Un éclat court d'anneau en anneau, du départ à l'arrivée (s). */
+    chenillard_s: 5,
+  },
+} as const;
+
 export const SOL = {
   /** Taille d'une répétition de la texture de détail, au plus près (m). */
   echelle_m: 2.5,

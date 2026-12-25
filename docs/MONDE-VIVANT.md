@@ -183,7 +183,7 @@ Les villageois d'ambiance reçoivent un profil tiré par seed : tempo, amplitude
 - **Emploi du temps de 22 min** pour chaque PNJ : une liste d'activités datées (ouvrir l'atelier, aller au puits, regarder le ciel à 15:00 quand Cendre est avalée, se réfugier à 20:00). Comme la boucle est déterministe, **le joueur apprend où trouver chacun**, et certaines rumeurs ne se disent qu'à un moment précis. Cela renforce le thème « le savoir est la seule progression ».
 - **Navigation des PNJ** sur un graphe de sentiers du village, construit avec le plan de masse, avec évitement local simple. Pas de navmesh générique.
 - **Dialogue** : le PNJ se tourne vers le joueur, le regarde (IK de la tête), fait des gestes de parole, et ses lèvres et son lichen suivent le babil. La caméra ne bascule pas : on reste à la première personne, avec un léger cadrage.
-- **Tisserands** : jamais vivants. On les voit en **statues de fil, fresques et projections** de filaments ivoire et cyan (shader procédural). Ils sont hauts, filiformes, couronnés de filaments, et tiennent toujours un fil.
+- **Tisserands** : jamais vivants. On les voit en **statues de fil, fresques et projections** de filaments ivoire et cyan (shader procédural). Ils sont hauts, filiformes, couronnés de filaments, et tiennent toujours un fil. Les projections sont les **Souvenances** (`LORE.md` §3.3).
 
 ---
 
