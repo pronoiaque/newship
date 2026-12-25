@@ -829,11 +829,11 @@ export class Jeu {
   /** Support de secret à portée de main. */
   private supportEnMain(): Support | null {
     const j = this.joueur.etat;
-    return supportAPortee(this.supports, j.corps, j.p, (s) =>
+    const portee = (s: Support): number =>
       this.monde.formes.get(s.corps)?.type === 'ecorce'
         ? SUPPORTS.portee_m
-        : SUPPORTS.porteeStructure_m,
-    );
+        : SUPPORTS.porteeStructure_m;
+    return supportAPortee(this.supports, j.corps, j.p, portee, this.horloge.t);
   }
 
   private regarde(p: Vec3): boolean {
@@ -1193,7 +1193,7 @@ export class Jeu {
     const pxParRad = this.engine.getRenderHeight() / this.camera.fov;
     this.vue.mettreAJour(t, oeil, this.camera, pxParRad, vaisseau);
     this.vueReperes.mettreAJour(this.epingles.toutes(), this.nacelles);
-    this.vueSupports.mettreAJour(this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps);
+    this.vueSupports.mettreAJour(this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps, t); // prettier-ignore
     const jv = this.joueur;
     this.habitants?.mettreAJour(
       this.enPause ? 0 : Math.min(0.1, this.engine.getDeltaTime() / 1000),

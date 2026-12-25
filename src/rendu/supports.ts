@@ -15,6 +15,9 @@ import type { VueCorps } from './vueCorps';
  * ensuite). Fabriqués à la première approche, cachés au loin.
  */
 interface Lot {
+  corpsId: string;
+  /** Un support porté par un sol qui bouge a son propre lot. */
+  suit: Support['suit'];
   supports: Support[];
   corps: Mesh | null;
   signes: Mesh | null;
@@ -34,8 +37,10 @@ export class VueSupports {
     private readonly lu: (lieu: string) => boolean,
   ) {
     for (const s of supports) {
-      let l = this.lots.get(s.corps);
-      if (!l) this.lots.set(s.corps, (l = { supports: [], corps: null, signes: null }));
+      const cle = s.suit ? `${s.corps}/${s.lieu}` : s.corps;
+      let l = this.lots.get(cle);
+      if (!l)
+        this.lots.set(cle, (l = { corpsId: s.corps, suit: s.suit, supports: [], corps: null, signes: null })); // prettier-ignore
       l.supports.push(s);
     }
     for (const t of TYPES_SUPPORT) this.modeles.set(t, modeleSupport(t));
@@ -53,30 +58,35 @@ export class VueSupports {
   }
 
   /** À chaque image : n'affiche que les supports du corps où l'on se trouve. */
-  mettreAJour(corpsProche: string | null): void {
-    for (const [id, l] of this.lots) {
-      const ici = id === corpsProche;
-      if (ici && !l.corps) this.construire(id, l);
-      l.corps?.setEnabled(ici);
-      l.signes?.setEnabled(ici);
+  mettreAJour(corpsProche: string | null, t: number): void {
+    for (const l of this.lots.values()) {
+      const ici = l.corpsId === corpsProche;
+      if (ici && !l.corps) this.construire(l);
+      for (const m of [l.corps, l.signes]) {
+        m?.setEnabled(ici);
+        if (!ici || !m || !l.suit) continue;
+        const [o, d] = [l.supports[0]!.p, l.suit(t)];
+        m.position.set(o.x + d.x, o.y + d.y, o.z + d.z);
+      }
     }
   }
 
   /** Un secret vient d'être lu : ses signes changent de couleur. */
   actualiser(corps: string): void {
-    const l = this.lots.get(corps);
-    if (!l?.signes) return;
-    l.signes.dispose();
-    l.signes = this.fusionner(corps, l.supports, true);
+    for (const l of this.lots.values()) {
+      if (l.corpsId !== corps || !l.signes) continue;
+      l.signes.dispose();
+      l.signes = this.fusionner(corps, l.supports, true);
+    }
   }
 
   toutActualiser(): void {
-    for (const id of this.lots.keys()) this.actualiser(id);
+    for (const id of new Set([...this.lots.values()].map((l) => l.corpsId))) this.actualiser(id);
   }
 
-  private construire(id: string, l: Lot): void {
-    l.corps = this.fusionner(id, l.supports, false);
-    l.signes = this.fusionner(id, l.supports, true);
+  private construire(l: Lot): void {
+    l.corps = this.fusionner(l.corpsId, l.supports, false);
+    l.signes = this.fusionner(l.corpsId, l.supports, true);
   }
 
   private fusionner(id: string, supports: readonly Support[], signes: boolean): Mesh {

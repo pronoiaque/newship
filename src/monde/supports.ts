@@ -33,6 +33,8 @@ export interface Support {
   face: Vec3;
   /** Accroché à une paroi (fresque) plutôt que posé au sol. */
   mural: boolean;
+  /** Sol qui s'en va avec lui (Île de cristal) : déplacement (m) à l'heure `t`. */
+  suit?: ((t: number) => Vec3) | undefined;
 }
 
 /** Objets choisis pour Osier, d'après l'indice du lieu ; ailleurs, tirage par l'identifiant. */
@@ -198,7 +200,10 @@ export function placerSupports(
   const out: Support[] = [];
   for (const l of lieux) {
     const f = l.observe ? undefined : forme(l.corps);
-    if (f && f.type !== 'etoile') out.push(placerSupport(f.sec ?? f, l));
+    if (!f || f.type === 'etoile') continue;
+    const s = placerSupport(f.sec ?? f, l);
+    s.suit = f.banquise?.ouvrages.portage(l.id);
+    out.push(s);
   }
   return out;
 }
@@ -209,12 +214,13 @@ export function supportAPortee(
   corps: string,
   p: Vec3,
   portee: (s: Support) => number,
+  t = 0,
 ): Support | null {
   let best: Support | null = null;
   let bd = Infinity;
   for (const s of supports) {
     if (s.corps !== corps) continue;
-    const d = length(sub(s.p, p));
+    const d = length(sub(s.suit ? add(s.p, s.suit(t)) : s.p, p));
     if (d < portee(s) && d < bd) {
       bd = d;
       best = s;
