@@ -1676,6 +1676,23 @@ export const PNJ = {
   appointJour: 0.3,
 } as const;
 
+// [gestes] — gestes écrits par code, objets en main (EVO-18, docs/GESTES.md).
+export const GESTES = {
+  /** Tendre les mains vers l'objet, puis le ramener à soi (s). */
+  prise_s: 1.2,
+  leve_s: 0.9,
+  /** Creux de la paume : distance au poignet, et décalage du côté de la paume (m). */
+  paume_m: 0.075,
+  paumeEpaisseur_m: 0.018,
+  /** Marge d'arrivée avant une étape, et plus court geste gardé quand on le coupe (s). */
+  avance_s: 1,
+  minimum_s: 12,
+  /** Un objet posé n'est plus dessiné au-delà (m). */
+  objetVisible_m: 90,
+  /** Foule lointaine : une pose toutes les tant d'images. */
+  paliersLoin: 30,
+} as const;
+
 // [diegese] — informations portées par des objets : bracelet, carnet, ruban, verrière, étiquettes.
 export const DIEGESE = {
   /** Oxygène restant (s) : l'alerte commence, puis presse (buée, tintement). */

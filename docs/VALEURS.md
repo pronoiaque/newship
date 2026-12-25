@@ -1429,6 +1429,21 @@ Demeures à plusieurs pièces, portes, échelles : `docs/BATIR.md`.
 | `BATIR.maillage_ms` | 3 | temps par image pour mailler une maison qui apparaît |
 | `BATIR.parTaille` | 40 | ni au-delà de tant de fois la taille de l'ouverture |
 
+### [gestes] — EVO-18
+
+Gestes écrits par code et objets en main : `docs/GESTES.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `GESTES.prise_s` | 1.2 | tendre les mains vers l'objet (s) |
+| `GESTES.leve_s` | 0.9 | le ramener à soi (s) |
+| `GESTES.paume_m` | 0.075 | du poignet au creux de la paume (m) |
+| `GESTES.paumeEpaisseur_m` | 0.018 | décalage du côté de la paume (m) |
+| `GESTES.avance_s` | 1 | marge d'arrivée avant une étape (s) |
+| `GESTES.minimum_s` | 12 | plus court geste gardé quand une scène le coupe (s) |
+| `GESTES.objetVisible_m` | 90 | portée d'affichage d'un objet posé (m) |
+| `GESTES.paliersLoin` | 30 | foule lointaine : une pose toutes les tant d'images |
+
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 
 Fiches : `docs/mondes/bourre.md` et `docs/mondes/pelote-fanal.md`.

@@ -60,6 +60,12 @@ const VUES: Record<string, Vue> = {
   poupe: { t: 40, corps: 'carene', de: [4, -80.9, -31], vers: [0, -90, -216], attente_s: 12 },
   coursive: { t: 1, corps: 'carene', de: [-0.35, -90, -270], vers: [-1, -89, -480], attente_s: 14 },
   derive: { t: 10, corps: 'derive', de: [3.2, -131, 2], vers: [30, -160, 25], attente_s: 12 },
+  tresseuse: { t: 100, corps: 'osier', de: [12.7, -98.2, 1.1], vers: [12.878, -97.953, 0.5], attente_s: 45 }, // prettier-ignore
+  musee: { t: 100, corps: 'osier', de: [18.355, -99.287, 1.5], vers: [18.86, -99.47, 1], attente_s: 9 }, // prettier-ignore
+  cinqbols: { t: 100, corps: 'osier', de: [24.6, -84.4, 2.9], vers: [23.285, -83.535, 2], attente_s: 9 }, // prettier-ignore
+  jonc: { t: 100, corps: 'osier', de: [29.75, -106.62, 1.7], vers: [29.2, -107.6, 1.2], attente_s: 8 }, // prettier-ignore
+  tour: { t: 60, corps: 'lisiere', de: [15.4, -119, 3], vers: [16.9, -121, 4], attente_s: 14 },
+  observatoire: { t: 60, corps: 'lisiere', de: [-40.3, 79.91, 2.8], vers: [-40.29, 82.2, 2.5], attente_s: 10 }, // prettier-ignore
   torrent: { t: 1000, corps: 'reflux', de: [46, 158, 6], vers: [52.1, 162.8, -10], attente_s: 8 },
   remous: { t: 100, corps: 'remous', de: [-43, -117, 4], vers: [-49.1, -124.2, 9], attente_s: 8 },
   cristal: { t: 100, corps: 'frimas', de: [4, 40, 7], vers: [5, 48.7, 6], attente_s: 8 },

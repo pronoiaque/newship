@@ -1,0 +1,1 @@
+{"etapes": [{"type": "poste", "habitant": "villageois_8", "lieu": "place_3", "de": 4, "a": 420, "geste": "tresser", "objet": {"id": "ebauche-place", "outil": "ebauche"}}, {"type": "portage", "habitant": "villageois_1", "depuis": "jardins", "vers": "place_1", "de": 20, "geste": "porter", "objet": {"id": "panier-jardins", "outil": "panier"}}]}
