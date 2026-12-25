@@ -110,16 +110,6 @@ describe('rails analytiques', () => {
       for (let t = a; t < b; t += 1) expect(v(t, c), `${c} à ${t}`).toBeLessThan(110);
   });
 
-  it('Maille : une éclipse toutes les 300 s, d’environ 40 s', () => {
-    const f = fenetres((t) => ev.mailleEclipsee(t));
-    expect(f.length).toBeGreaterThanOrEqual(4);
-    for (const [a, b] of f.filter(([a, b]) => a > 0 && b < D))
-      expect(Math.abs(b - a - 40)).toBeLessThanOrEqual(4);
-    const centres = f.filter(([a, b]) => a > 0 && b < D).map(([a, b]) => (a + b) / 2);
-    for (let i = 1; i < centres.length; i++)
-      expect(Math.abs(centres[i]! - centres[i - 1]! - 300)).toBeLessThanOrEqual(2);
-  });
-
   it('Grésil n’est éclairée qu’entre 600 et 720 s', () => {
     const f = fenetres((t) => ev.gresilEclaire(t));
     expect(f.length).toBe(1);

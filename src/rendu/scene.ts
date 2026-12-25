@@ -14,7 +14,6 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import { CreateCylinder } from '@babylonjs/core/Meshes/Builders/cylinderBuilder';
-import { CreateTube } from '@babylonjs/core/Meshes/Builders/tubeBuilder';
 import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder';
 import type { Camera } from '@babylonjs/core/Cameras/camera';
 import { ATMOSPHERES } from '../config/valeurs';
@@ -22,6 +21,7 @@ import { MateriauVeilleuse } from './materiaux/veilleuse';
 import type { Monde } from '../monde/monde';
 import { type Vec3, add, dot, length, normalize, scale, sub } from '../physics/vec3';
 import { type Quat, qConj, qRot } from '../physics/quat';
+import { boutsDuFil } from '../monde/mondes/bourre/horloge';
 import { VueCorps, budget } from './vueCorps';
 import { RELIEF } from '../config/valeurs';
 
@@ -83,7 +83,6 @@ export class VueSysteme {
   readonly ambiant: HemisphericLight;
   readonly lampe: SpotLight;
   private readonly atmos = new Map<string, Mesh>();
-  private readonly anneau: Mesh[] = [];
   private readonly fil: Mesh;
   private readonly brins: DynamicTexture;
   private readonly comete: Comete;
@@ -175,30 +174,6 @@ export class VueSysteme {
         s.parent = this.corps.get(d.id)!.racine;
         this.atmos.set(d.id, s);
       }
-    }
-
-    // --- Anneau d'Ourlet (4 pans ; trois tombent aux heures du lore) ---
-    const Ro = monde.rails.def('ourlet').rayon;
-    const ma = new StandardMaterial('mat-anneau', scene);
-    ma.diffuseColor = Color3.FromHexString('#e6d6b0');
-    ma.specularColor = Color3.Black();
-    ma.emissiveColor = new Color3(0.05, 0.045, 0.03);
-    for (let k = 0; k < 4; k++) {
-      const pts: Vector3[] = [];
-      for (let i = 0; i <= 24; i++) {
-        const a = ((k + i / 24) / 4) * Math.PI * 2;
-        pts.push(new Vector3(Math.cos(a) * Ro * 2.2, 0, Math.sin(a) * Ro * 2.2));
-      }
-      const tube = CreateTube(
-        `anneau-${k}`,
-        { path: pts, radius: Ro * 0.12, tessellation: 8 },
-        scene,
-      );
-      tube.scaling.y = 0.25;
-      tube.material = ma;
-      tube.parent = this.corps.get('ourlet')!.racine;
-      tube.isPickable = false;
-      this.anneau.push(tube);
     }
 
     // --- Fil de Dévidoir, queue de l'Errante ---
@@ -322,21 +297,15 @@ export class VueSysteme {
       v.mettreAJour(camLocal, t, pxParRad);
     }
 
-    // Anneau : les pans tombent aux heures du lore.
-    const chutes = m.ev.chutesOurlet(t);
-    this.anneau.forEach((a, i) => a.setEnabled(i >= chutes));
-
     // Fil de Dévidoir vers Rouet.
-    const pD = m.rails.position('devidoir', t);
-    const pR = m.rails.position('rouet', t);
-    const f = m.ev.filDevidoir(t);
-    const [bas, haut] = [sub(pD, cam), sub(add(pD, scale(sub(pR, pD), f)), cam)];
+    const { depart, bout } = boutsDuFil(m.rails, t);
+    const [bas, haut] = [sub(depart, cam), sub(bout, cam)];
     // Une corde de près, un trait encore visible de loin.
     const long = Math.max(1, length(sub(haut, bas)));
     const d = scale(sub(haut, bas), 1 / long);
     const u = Math.min(long, Math.max(0, -dot(bas, d)));
     const ecart = length(add(bas, scale(d, u)));
-    segment(this.fil, bas, haut, Math.min(1.2, 0.3 + ecart * 0.004));
+    segment(this.fil, bas, haut, Math.min(1.2, 0.5 + ecart * 0.004));
     this.brins.vScale = long / PAS_TORSADE_M;
 
     // Queue de l'Errante : à l'opposé de l'étoile, plus longue près du périhélie.

@@ -33,6 +33,8 @@ export interface Support {
   face: Vec3;
   /** Accroché à une paroi (fresque) plutôt que posé au sol. */
   mural: boolean;
+  /** Pièce tournante qui le porte (le moyeu de Rouet) ; il est alors sur son axe. */
+  groupe?: string;
 }
 
 /** Objets choisis pour Osier, d'après l'indice du lieu ; ailleurs, tirage par l'identifiant. */
@@ -156,7 +158,8 @@ export function placerSupport(forme: Forme, l: LieuAPlacer, t = 0): Support {
 
   // Objet posé : autour du lieu (plus loin si quelqu'un s'y tient), sur un sol plat et dégagé.
   let secours: { p: Vec3; note: number; dir: Vec3 } | null = null;
-  for (const rayon of l.personnage ? [2.2, 2.8, 3.4] : [1.4, 2, 2.8, 0])
+  const axe = forme.outil?.touche(l.p, t);
+  for (const rayon of axe ? [0] : l.personnage ? [2.2, 2.8, 3.4] : [1.4, 2, 2.8, 0])
     for (let k = 0; k < 12; k++) {
       const dir = horizontale(a0 + (k / 12) * 2 * Math.PI);
       const o = add(add(pied, scale(dir, rayon)), scale(haut, 1));
@@ -198,7 +201,9 @@ export function placerSupports(
   const out: Support[] = [];
   for (const l of lieux) {
     const f = l.observe ? undefined : forme(l.corps);
-    if (f && f.type !== 'etoile') out.push(placerSupport(f.sec ?? f, l));
+    if (!f || f.type === 'etoile') continue;
+    const groupe = f.outil?.touche(l.p, 0)?.site;
+    out.push({ ...placerSupport(f.sec ?? f, l), ...(groupe ? { groupe } : {}) });
   }
   return out;
 }

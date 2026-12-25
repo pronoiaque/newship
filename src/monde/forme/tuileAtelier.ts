@@ -4,6 +4,7 @@
  */
 import type { Monde } from '../monde';
 import { type CleTuile, type Maillage, construireTuile, surfaceNets } from './maillage';
+import { ArbreBlocs, type CleNiveau } from './blocs';
 import { mailleCavite } from './mailleCavite';
 import type { Vec3 } from '../../physics/vec3';
 
@@ -24,6 +25,20 @@ export interface DemandeCavite {
   corps: string;
   cavite: number;
   t: number;
+}
+
+/** Demande d'un bloc de volume (`forme.blocs`). */
+export interface DemandeBloc {
+  id: number;
+  corps: string;
+  bloc: CleNiveau;
+  t: number;
+}
+
+/** Bloc sans surface : rien à dessiner, mais la réponse compte. */
+export interface BlocVide {
+  id: number;
+  vide: true;
 }
 
 export interface TuileFabriquee extends Maillage {
@@ -60,6 +75,14 @@ export function fabriquerCavite(monde: Monde, d: DemandeCavite): TuileFabriquee 
   if (!forme) throw new Error(`Corps inconnu : ${d.corps}`);
   const s = forme.ouvragesCendre?.sculptures[d.cavite - forme.creusements!.cavites.length];
   const m = s ? surfaceNets(s, s.cellules, d.t) : mailleCavite(forme, d.cavite, d.t);
+  return { ...m, id: d.id, solLocal: attributSol(m.positions, m.centre, forme.rayon) };
+}
+
+export function fabriquerBloc(monde: Monde, d: DemandeBloc): TuileFabriquee | BlocVide {
+  const forme = monde.formes.get(d.corps);
+  if (!forme) throw new Error(`Corps inconnu : ${d.corps}`);
+  const m = new ArbreBlocs(forme).mailler(d.bloc, d.t);
+  if (!m) return { id: d.id, vide: true };
   return { ...m, id: d.id, solLocal: attributSol(m.positions, m.centre, forme.rayon) };
 }
 

@@ -7,7 +7,7 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import type { PointLight } from '@babylonjs/core/Lights/pointLight';
-import { CENDRE, RELIEF } from '../config/valeurs';
+import { CENDRE, OURLET, RELIEF } from '../config/valeurs';
 import type { Forme } from '../monde/forme/formes';
 import type { Croute } from '../monde/mondes/croute';
 import {
@@ -27,6 +27,7 @@ import { VueCoeur } from './cavite';
 import { PluginLisiere } from './materiaux/lisiere';
 import { PluginCendre } from './materiaux/cendre';
 import { VueCendre } from './cendre';
+import { VueBlocs } from './blocs';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
@@ -35,10 +36,15 @@ import { VueLueursChant } from './lueursChant';
 import { VueNavette, dessinerQuai } from './navette';
 import { VueSoufflet } from './soufflet';
 import { VueGraine } from './graine';
+import { PluginOurlet } from './materiaux/ourlet';
+import { VueOurlet } from './ourlet';
+import { VueMaille } from './maille';
 import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
 import { VuePetit } from './petitsCorps';
+import { VueOutil } from './bourre';
+import { VueFibres } from './fibres';
 import { NUIT, VueReflux } from './reflux';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
@@ -73,6 +79,11 @@ export class VueCorps {
   private readonly tuiles = new Map<string, Tuile>();
   private volume: Mesh | null = null;
   private versionVolume = '';
+  /** Volume dessiné par blocs, à plusieurs niveaux de détail (`forme.blocs`). */
+  private readonly blocs: VueBlocs | null = null;
+  /** Outil géant de la Bourre (EVO-12). */
+  private readonly outil: VueOutil | null = null;
+  private readonly fibres: VueFibres | null = null;
   private imposteur: Mesh | null = null;
   private lueurs: VueLueursChant | null = null;
   private lune: VueHarmonique | null = null;
@@ -92,6 +103,11 @@ export class VueCorps {
   /** Sol daté de Cendre (EVO-15), et ce qui y vit. */
   private readonly feuillets: PluginCendre | null = null;
   private cendre: VueCendre | null = null;
+  /** Étoffe d'Ourlet (EVO-11). */
+  private readonly etoffe: PluginOurlet | null = null;
+  private readonly anneau: VueOurlet | null = null;
+  /** Sas de Maille : douze lames mobiles. */
+  private sas: VueMaille | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
@@ -124,6 +140,7 @@ export class VueCorps {
     // Écorce : sol triplanaire à quatre matières (EVO-06 S1).
     if (forme.givre) this.aube = new PluginLisiere(this.materiau);
     else if (forme.epluche) this.feuillets = new PluginCendre(this.materiau);
+    else if (forme.etoffe) this.etoffe = new PluginOurlet(this.materiau, forme.etoffe);
     else if (forme.croute || forme.interne)
       this.cristal = forme.interne
         ? new PluginCavite(this.materiau)
@@ -140,8 +157,16 @@ export class VueCorps {
       this.dedans.racine.parent = this.racine;
       this.coeur = new VueCoeur(scene, forme.croute, this.racine);
     }
+    if (forme.ouvragesOurlet)
+      this.anneau = new VueOurlet(scene, forme.ouvragesOurlet, this.racine, this.materiau, (d) =>
+        forme.hauteur!(d, 0),
+      );
     if (forme.respirant) this.poumon = new VueSoufflet(scene, forme.respirant, this.racine);
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
+    if (forme.blocs) this.blocs = new VueBlocs(scene, forme, this.racine, this.materiau, mobile);
+    if (forme.outil) this.outil = new VueOutil(scene, forme.outil, this.racine);
+    const feu = forme.outil?.options.feu;
+    if (feu) this.fibres = new VueFibres(scene, feu, this.racine);
     if (forme.type === 'volume' && !forme.navette) {
       this.imposteur = CreateSphere(
         `imp-${forme.id}`,
@@ -188,10 +213,28 @@ export class VueCorps {
         this.imposteur?.setEnabled(!pres);
         return;
       }
+
+      if (this.outil) {
+        const montre = this.outil.mettreAJour(
+          t,
+          px > 8,
+          px > 200 ? 25 : px > 60 ? 12 : budget.restantMs,
+        );
+        this.imposteur?.setEnabled(!montre);
+        this.fibres?.mettreAJour(t, montre);
+        return;
+      }
+      if (this.blocs) {
+        const montre = px > 25 && this.blocs.mettreAJour(camLocal, t, pxParRad, VueCorps.atelier);
+        if (!montre) this.blocs.masquer();
+        this.imposteur?.setEnabled(!montre);
+        this.affichees = this.blocs.affiches;
+        return;
+      }
       const version = f.version?.(t) ?? '';
       if (px > 40 && (!this.volume || version !== this.versionVolume) && budget.restantMs > 0) {
         const t0 = performance.now();
-        const m = surfaceNets(f.coque ?? f, f.cellules ?? RELIEF.cellulesVolume, t);
+        const m = surfaceNets(f.coque ?? f.sec ?? f, f.cellules ?? RELIEF.cellulesVolume, t);
         this.volume?.dispose();
         this.volume = versMesh(`vol-${f.id}`, m, this.scene);
         this.volume.material = this.materiau;
@@ -199,6 +242,9 @@ export class VueCorps {
         this.versionVolume = version;
         budget.restantMs -= performance.now() - t0;
       }
+      if (f.maille && dist < 6 * f.rayon)
+        this.sas ??= new VueMaille(this.scene, f.maille, this.racine);
+      this.sas?.mettreAJour(t, dist < 6 * f.rayon);
       const proche = !!this.volume && px > 25;
       this.volume?.setEnabled(proche);
       this.imposteur?.setEnabled(!proche);
@@ -207,6 +253,8 @@ export class VueCorps {
     if (f.type !== 'ecorce') return;
     if (f.croute) this.chanter(f.croute, camLocal, t, pxParRad);
     if (this.aube && f.givre) this.aube.ciel = f.givre.ciel(t);
+    if (this.etoffe) this.etoffe.t = t;
+    this.anneau?.mettreAJour(t, camLocal, dist < 5 * f.rayon);
     if (this.feuillets && f.epluche) {
       this.feuillets.ciel = f.epluche.ciel(t);
       const pres = dist < 5 * f.rayon;
@@ -426,6 +474,12 @@ export class VueCorps {
   private ajouter(c: string, m: Maillage, solLocal: Float32Array): void {
     const mesh = versMesh(`tuile-${this.forme.id}-${c}`, m, this.scene);
     mesh.setVerticesData('solLocal', solLocal, false, 4);
+    if (this.etoffe) {
+      // L'onde lève les sommets : la boîte la contient.
+      const [b, h] = [mesh.getBoundingInfo().boundingBox, OURLET.onde.hauteur_m];
+      const marge = new Vector3(h, h, h);
+      mesh.setBoundingInfo(new BoundingInfo(b.minimum.subtract(marge), b.maximum.add(marge)));
+    }
     if (m.manteau) {
       mesh.setVerticesData('manteau', m.manteau, false, 4);
       // Le shader lève les sommets : la boîte englobante doit contenir l'état gelé.

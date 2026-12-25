@@ -348,7 +348,7 @@ Socle : sable qui file (bruit rose, 2 000 à 5 000 Hz, très bas). Ganse : treui
 
 ### Maille (metal)
 
-Sans air dehors. Le sas s'ouvre avec `evenements.mailleEclipsee(t)` : trois verrous, puis un souffle.
+Sans air dehors. Le sas s'ouvre avec `formes.get('maille').maille.sas.ouverture(t)` : trois verrous, puis un souffle.
 Dedans, tic-tac très lent de l'Observatoire, un coup toutes les 2 s.
 
 ### La Bourre : quatre outils, quatre bruits

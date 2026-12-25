@@ -348,6 +348,8 @@ export class ZoneCavite extends Zone {
   readonly bas: number;
   readonly haut: number;
   readonly emprise: { x0: number; x1: number; z0: number; z1: number };
+  /** Côté d'une cellule du maillage (m) : plus grand pour une vaste salle. */
+  cellule: number = CREUSEMENTS.cellule_m;
 
   constructor(
     readonly def: Cavite,

@@ -120,18 +120,6 @@ describe('formes procédurales (EVO-05)', () => {
     for (const i of m.indices) expect(i).toBeLessThan(nv);
   });
 
-  it('le sas de Maille ne s’ouvre que pendant l’éclipse', () => {
-    const f = monde.formes.get('maille')!;
-    let ouvert = -1;
-    let ferme = -1;
-    for (let t = 0; t < 1320 && (ouvert < 0 || ferme < 0); t += 1) {
-      if (monde.ev.mailleEclipsee(t)) ouvert = t;
-      else ferme = t;
-    }
-    expect(f.version!(ouvert)).toBe('ouvert');
-    expect(f.version!(ferme)).toBe('ferme');
-  });
-
   it('les îles de Frimas coulent à 1080 s', () => {
     const f = monde.formes.get('frimas')!;
     let max0 = -Infinity;
