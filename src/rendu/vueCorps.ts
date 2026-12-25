@@ -177,7 +177,11 @@ export class VueCorps {
       // Un volume se maille quand il couvre assez de pixels pour en valoir la peine.
       const px = (f.rayonEnglobant / Math.max(dist, 1)) * pxParRad;
       if (this.outil) {
-        const montre = this.outil.mettreAJour(t, px > 8, px > 200 ? 25 : budget.restantMs);
+        const montre = this.outil.mettreAJour(
+          t,
+          px > 8,
+          px > 200 ? 25 : px > 60 ? 12 : budget.restantMs,
+        );
         this.imposteur?.setEnabled(!montre);
         this.fibres?.mettreAJour(t, montre);
         return;
