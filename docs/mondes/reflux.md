@@ -3,12 +3,12 @@
 > Planète, R = 400 m, g = 9 m/s², à 28 000 m de la Veilleuse. 17 lieux, 5 critiques (re1, re2, re3,
 > re4, re6). Avec sa lune **Remous**, 9 lieux.
 
-**État : le mécanisme et les cinq lieux critiques sont dans le jeu.** Remous reste à faire.
+**État : le mécanisme, les cinq lieux critiques, le torrent, re5, re14, re15 et Remous sont dans le jeu.**
 
 ### Fait
 
-- **661 pièces mobiles** (`src/monde/mobiles.ts`) : une formule par trajet, aucune simulation. Un arbre
-  de boîtes par tranche de 30 s : 8 à 11 boîtes lues par question au lieu de 661.
+- **765 pièces mobiles** (`src/monde/mobiles.ts`) : une formule par trajet, aucune simulation. Un arbre
+  de boîtes par tranche de 30 s : 8 à 11 boîtes lues par question (mesuré à 661 pièces).
 - **Le joueur est porté** (`src/physique/joueur.ts`) : il part avec la pièce sous ses pieds, marche par
   rapport à elle et saute avec son élan. Une pierre lancée blesse au-delà de 12 m/s, tue au-delà de 20.
 - **Pont (re2)** : piles dès 5:00, arches dès 10:00, tablier dès 11:40. Entier de 15:00 à 19:00
@@ -17,6 +17,24 @@
   21:59.
 - **Champ de débris (re1)**, **Horloge (re6)**, **Archive (re3)** et sa galerie.
 - **Rougeoiement** du sol et des pierres dès 20:00 ; l'air s'y use jusqu'à trois fois plus vite.
+
+- **Torrent** : l'eau part d'une source au fond de la gorge, traverse le lit et **remonte la paroi** sur
+  20 m, jusqu'à un bassin. Rendu : l'eau d'Osier (`src/rendu/materiaux/eau.ts`), sans la modifier.
+- **Secret du torrent** : on entre dans la nappe par le pied, l'eau porte le corps jusqu'en haut. Le
+  bassin **défait ce que le corps a subi** : il rend l'air et referme les blessures. Rien ne le dit ; on
+  le découvre en suivant l'eau.
+- **La Nasse posée sur une pièce part avec elle** (`src/physique/vaisseau.ts`), même sans pilote. On en
+  décolle avec son élan. Une pierre lancée la projette et l'abîme, aux mêmes seuils qu'un choc.
+- **Échafaudages** : 84 bois rangés au fond de la gorge, dressés contre les piles de 19:00 à 19:30,
+  rendus après 20:00. On en descend d'étage en étage, sans se blesser.
+- **Heures du Pont** : une dalle gravée passe à cinq mètres de re1, à chaque minute.
+- **re5** : les pas du joueur sont déjà là, de ses pieds jusqu'au lieu. Ils s'effacent quand il marche
+  dessus ; s'il s'écarte de 6 m, ils suivent son nouveau chemin.
+- **re14** : sous le Pont, entre les piles, six blocs noircis.
+- **re15** : un monolithe noir de 22 m montre Remous au plus haut de sa course. Douze éclats s'en
+  détachent et tombent à l'endroit, un toutes les 105 s.
+- **Remous** (`src/monde/mondes/remous.ts`) : quatre zones rejouent leurs 30 s. Le tourbillon de galets
+  (rm1), le rocher qui tombe 44 fois (rm2), six instruments (rm3), cinq silhouettes (rm5).
 
 ### Choix faits en codant
 
@@ -39,16 +57,30 @@
   (`src/rendu/materiaux/lampes.ts`), sans lumière de scène : le sol, les pierres et les ouvrages la
   partagent.
 - **Le Pendule** a été replacé : le relief a changé sous lui.
+- **La cascade est dans l'autre rive**, en face de la Cité, à 34 m du Pont : on la voit de la tête du
+  Pont. Elle fait 20 m et non 30 : le bassin est dans une entaille du plateau.
+- **Le champ de distance est resserré près de l'eau** (`SolReflux.serrer`) : la pente sous les pieds ne
+  dit rien du mur d'à côté, et le champ y mentait.
+- **re14 est à (52,0 ; 161,6)** et non à (50 ; 158) : ce point tombe sur la paroi à 66°, où l'on ne tient
+  pas debout.
+- **Le Pilier est couché à la hauteur de Remous**, et non dressé : c'est ainsi qu'il la montre.
+- **Les pas de re5 gardent une lueur pâle** : sombres, on ne les voyait pas la nuit.
+- **Le rocher de rm2 remonte à reculons avant la fin des 30 s** : rien ne saute quand la zone recommence.
+  Debout dessus, on remonte avec lui jusqu'en haut de la tour. Il tombe avec la pesanteur de la lune.
+- **La Nasse se pose plus près du sol** : la borne d'échelle du champ passe de 0,5 à 0,4
+  (`Vaisseau.echelle`). Sur Reflux, elle flottait à un demi-mètre.
 
 ### Reste
 
-- Cascade montante, échafaudages de 19:00, heure du Pont gravée sur une dalle qui passe (re1).
-- Le vaisseau posé sur une pièce mobile n'est pas porté.
 - Le son enveloppé à l'envers.
-- Pilier du temps (re15), traces du joueur (re5), Ruines du début (re14) et autres lieux non critiques.
+- Aucune connaissance n'est attachée au secret du torrent : le journal ne le retient pas.
+- Remous : « on en sort à reculons » n'est pas joué. rm4, rm6, rm7, rm8 et rm9 n'ont rien de construit.
+- Les autres lieux non critiques de Reflux : re7 à re13, re16, re17.
+- Les silhouettes de rm5 sont des blocs empilés, assez raides.
+- La vidéo passée à l'envers (A-20) n'a pas été faite.
 - Mesurer le budget sur la GTX 960 et le S25 Ultra : la boucle des 16 lampes s'applique à tout le sol.
-- Dans le vide d'une rive à l'autre, la paroi de la gorge reste très sombre.
-- **Remous**.
+  Les 16 places sont prises dehors : une lampe de plus demanderait de changer le shader.
+- Loin des lampes, la gorge reste sombre, moins qu'avant : ses parois sont deux fois et demie plus claires.
 
 ## En deux secondes
 
@@ -104,8 +136,8 @@ rougeoiement final y devient la source principale.
 | ★ **re3**, Archive inversée | rotonde creusée, rayonnages au plafond | 293 m au-delà du Pont | l'accord à rebours, et le rôle du témoin |
 | **re15**, Pilier du temps | monolithe noir de 22 m, seul objet qui s'érode vers l'avant | plaine sud | il pointe vers Remous |
 
-Les **Ruines du début** (re14) sont à 887 m du Pont dont elles sont censées être le reste. Elles doivent
-passer juste dessous.
+Les **Ruines du début** (re14) étaient à 887 m du Pont dont elles sont le reste. Elles sont maintenant
+juste dessous.
 
 **Remous** reprend l'idée en petit : chaque zone rejoue ses 30 secondes. Un même rocher tombe 44 fois par
 boucle.
