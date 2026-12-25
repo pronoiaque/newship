@@ -39,19 +39,20 @@ const cleSommet = (x: number, y: number, z: number): string =>
 describe('maillage par blocs 16^3 (B8)', () => {
   it('tourne ses faces dans le même sens que les tuiles d’écorce : vues du dehors, pas du dedans', () => {
     /** Part des triangles dont l'ordre des sommets suit la normale. */
-    const suivent = (m: Maillage): number => {
+    const suivent = (m: Maillage, triangles = m.indices.length / 3): number => {
       const pt = (i: number): Vec3 => v3(m.positions[i * 3]!, m.positions[i * 3 + 1]!, m.positions[i * 3 + 2]!); // prettier-ignore
       let n = 0;
-      for (let i = 0; i < m.indices.length; i += 3) {
+      for (let i = 0; i < triangles * 3; i += 3) {
         const [a, b, c] = [m.indices[i]!, m.indices[i + 1]!, m.indices[i + 2]!];
         const g = cross(sub(pt(b), pt(a)), sub(pt(c), pt(a)));
         if (dot(g, v3(m.normales[a * 3]!, m.normales[a * 3 + 1]!, m.normales[a * 3 + 2]!)) > 0) n++;
       }
-      return n / (m.indices.length / 3);
+      return n / triangles;
     };
     const tuile = construireTuile(new Monde(u).formes.get('derive')!, { face: 0, niveau: 2, ix: 1, iy: 1 }, 24, 0); // prettier-ignore
     const bloc = maillerBloc(formeSphere(15), { ix: 1, iy: 0, iz: 0 }, 0, { cellules: 8, pas_m: 1.5 })!; // prettier-ignore
-    expect(suivent(tuile)).toBe(0);
+    // Le sol de la tuile d'abord ; sa jupe, ensuite, n'a pas de dehors.
+    expect(suivent(tuile, 24 * 24 * 2)).toBe(0);
     expect(suivent(bloc)).toBe(0);
   });
 

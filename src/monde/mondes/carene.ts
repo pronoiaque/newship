@@ -250,6 +250,12 @@ export class Epave {
     for (const s of [1, -1])
       for (const y of [16, 40, 64, 88]) this.outres.push(v3(3.9 * (y % 48 === 16 ? 1 : -1), s * y, 0)); // prettier-ignore
     this.outres.push(v3(5.2, 5.2, C.poupe_m - 2.2), v3(-5.2, -5.2, C.poupe_m - 2.2));
+    // Couronne du quai : la poupe tourne le dos à la Veilleuse, on s'y pose à la lueur des outres.
+    for (let k = 0; k < 8; k++) {
+      const a = (k + 0.5) * (TAU / 8);
+      const r = C.quaiRayon_m - 1.5;
+      this.outres.push(v3(r * Math.cos(a), r * Math.sin(a), C.poupe_m - 2.6));
+    }
     const incline = qRegard(v3(0, 0, 1), v3(1, 1, 0));
     for (const p of this.outres)
       out.push(
