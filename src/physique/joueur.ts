@@ -206,8 +206,14 @@ export class Joueur {
     // --- Sol qui bouge (dalles de Reflux) : on part avec lui, et l'on marche par rapport à lui ---
     const mobiles = forme?.reflux?.mobiles;
     const porteur = this.auSol && mobiles ? this.porteur : null;
+    // Murs de Frimas : le givre pousse droit vers le ciel, et l'on monte avec lui.
     const banquise = forme?.banquise;
-    const porte = porteur ? vitesseSol(porteur, e.p, t, dt, true) : v3();
+    const solPorte = (p: Vec3): Vec3 => banquise?.vitesse(p, t, dt) ?? v3();
+    const porte = porteur
+      ? vitesseSol(porteur, e.p, t, dt, true)
+      : this.auSol
+        ? solPorte(e.p)
+        : v3();
     if (porteur) {
       // Une pierre qui bondit sous les pieds frappe comme une chute.
       const choc = length(sub(porte, this.vSol));
@@ -301,7 +307,7 @@ export class Joueur {
           // Le point touché, avant que la capsule ne soit repoussée.
           const point = sub(centre, scale(nn, JOUEUR.rayonCapsule + d));
           const piece = mobiles?.touche(point, t);
-          vTouche = piece ? vitesseSol(piece, point, t, dt, false) : v3();
+          vTouche = piece ? vitesseSol(piece, point, t, dt, false) : solPorte(point);
           p = add(p, scale(nn, -d + 1e-4));
           const vn = dot(sub(v, vTouche), nn);
           if (vn < 0) {
