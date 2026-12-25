@@ -779,7 +779,7 @@ export class Formes {
         return new FormeFanal(R, d.palette, lieux);
       case 'balise': {
         const v = new Volume(d.id, R, R * 1.05, champBalise(R), d.palette, 72);
-        v.emission = [0.1, 0.11, 0.14];
+        v.emission = [0.3, 0.32, 0.38];
         v.ancres = ancresBalise(R);
         v.emetteur = new Emetteur(R, Number(d.mecanique.alignement_s));
         return v;
