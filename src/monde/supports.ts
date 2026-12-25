@@ -35,6 +35,8 @@ export interface Support {
   mural: boolean;
   /** Pièce tournante qui le porte (le moyeu de Rouet) ; il est alors sur son axe. */
   groupe?: string;
+  /** Sol qui s'en va avec lui (Île de cristal) : déplacement (m) à l'heure `t`. */
+  suit?: ((t: number) => Vec3) | undefined;
 }
 
 /** Objets choisis pour Osier, d'après l'indice du lieu ; ailleurs, tirage par l'identifiant. */
@@ -203,7 +205,8 @@ export function placerSupports(
     const f = l.observe ? undefined : forme(l.corps);
     if (!f || f.type === 'etoile') continue;
     const groupe = f.outil?.touche(l.p, 0)?.site;
-    out.push({ ...placerSupport(f.sec ?? f, l), ...(groupe ? { groupe } : {}) });
+    const suit = f.banquise?.ouvrages.portage(l.id);
+    out.push({ ...placerSupport(f.sec ?? f, l), suit, ...(groupe ? { groupe } : {}) });
   }
   return out;
 }
@@ -214,12 +217,13 @@ export function supportAPortee(
   corps: string,
   p: Vec3,
   portee: (s: Support) => number,
+  t = 0,
 ): Support | null {
   let best: Support | null = null;
   let bd = Infinity;
   for (const s of supports) {
     if (s.corps !== corps) continue;
-    const d = length(sub(s.p, p));
+    const d = length(sub(s.suit ? add(s.p, s.suit(t)) : s.p, p));
     if (d < portee(s) && d < bd) {
       bd = d;
       best = s;

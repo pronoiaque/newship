@@ -39,7 +39,8 @@ import {
   lireWav,
   prononcer,
 } from './voix/casting';
-import { listerRepliques } from './voix/repliques';
+import { lireFichiers } from './recits/lire';
+import { listerRecits, listerRepliques } from './voix/repliques';
 
 const racine = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { values: o } = parseArgs({
@@ -70,7 +71,17 @@ const jobs = entier('jobs', o.jobs);
 const casting = CastingSchema.parse(json(o.casting));
 const lexique = LexiqueSchema.parse(json(join(racine, 'content/voices/lexique.json')));
 const univers = UniverseSchema.parse(json(join(racine, 'content/universe.json')));
-const toutes = listerRepliques(univers, donneesPnj());
+const recits = listerRecits(lireFichiers());
+// Une voix nouvelle des récits (Vime) attend son réglage au casting sans bloquer les autres.
+const enAttente = recits.filter((r) => !casting.voix[r.voix]);
+const toutes = [
+  ...listerRepliques(univers, donneesPnj()),
+  ...recits.filter((r) => casting.voix[r.voix]),
+];
+if (enAttente.length)
+  console.warn(
+    `${enAttente.length} textes sans voix au casting : ${[...new Set(enAttente.map((r) => r.voix))].join(', ')}`,
+  );
 const noms = [...new Set(toutes.map((r) => r.voix))];
 const voulues = o.voix?.split(',') ?? noms;
 const inconnues = [

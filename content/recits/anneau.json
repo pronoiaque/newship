@@ -1,0 +1,422 @@
+{
+  "arc": "anneau",
+  "lieux": [
+    {
+      "id": "ou1",
+      "voix": "carnet",
+      "description": "Le sol plie sous mes bottes et garde le pli. De près, le sable a une trame. Au-dessus de ma tête, l’anneau barre tout le ciel. Il grince, puis il se tait, puis il grince un peu plus fort.",
+      "titre": "La tapisserie sous la crête",
+      "fragment": "Une tapisserie court sous la crête. L’anneau y est tissé vingt-deux fois, une par minute depuis le lever, et il perd ses morceaux en route. Un premier à six minutes et demie. Un deuxième à douze, tout rond. Un dernier à dix-sept et demie. Sous chacun, un trou dans le sol. À côté du trou, on a tissé un petit personnage qui court.",
+      "porte": [
+        "F-OURLET-CHUTES"
+      ],
+      "variantes": [
+        {
+          "description": "Des dunes blanches, plissées comme un drap au réveil. Le bord de l’ombre est net, on dirait une couture. Là-haut, un bruit de corde qu’on tend. Je rentre la tête dans les épaules.",
+          "fragment": "Trois coutures rouges dans l’étoffe, chacune avec ses points. Un point par minute depuis le lever : six et demi, douze, dix-sept et demi. À côté de chaque couture, un pan se décroche de l’anneau, tombe, et troue les dunes. Dans le trou, on a brodé une échelle. Ça écrase donc à ces heures-là, et juste après, ça ouvre."
+        }
+      ]
+    },
+    {
+      "id": "ou2",
+      "voix": "carnet",
+      "description": "Le sol s’arrête d’un coup. Un gouffre aux bords déchirés, des fils qui pendent dans le noir, longs comme des cordes de puits. Une rampe est taillée dans la paroi et tourne en descendant. D’en bas monte une odeur de laine et d’huile.",
+      "titre": "Croquis du puits",
+      "fragment": "Le pan de la douzième minute a crevé le sol ici même. Je note ce que je vois en descendant : de l’étoffe, du feutre, encore de l’étoffe, et au fond un tunnel voûté. Par terre, des navettes cassées, des bouts de chaîne. Au loin, un claquement régulier que je connais de Claie. Des métiers à tisser. Le tunnel y va tout droit.",
+      "porte": [
+        "K-ou2"
+      ],
+      "variantes": [
+        {
+          "description": "Des fibres retombent encore et me collent aux cils. Au milieu des dunes, un trou que je n’avais pas vu d’en haut. Les parois sont en tissu, épaisses, effilochées. Il en sort de l’air tiède.",
+          "fragment": "Pour le retrouver : c’est le deuxième trou, celui de la douzième minute. Descendre par la rampe. En bas, une galerie, des crochets au mur, une bobine à chaque crochet. À l’embranchement, une flèche brodée et un petit dessin de métier à tisser. J’écoute dans le sens de la flèche. Ça claque, loin, en cadence. Les ateliers sont par là."
+        }
+      ]
+    },
+    {
+      "id": "ou3",
+      "voix": "tisserand",
+      "description": "Une nef sous le sable, des métiers en file, plus hauts que des maisons. Les cadres montent et retombent tout seuls. Le nœud est attaché au premier montant, à côté d’une bassine noircie.",
+      "titre": "Le nœud du premier métier",
+      "fragment": "Ourdisse, à l’atelier. Les fils du cocon viennent de ces métiers. Froids, ils serrent tant qu’aucune lame n’y entre. J’en ai passé un au-dessus de la braise : il s’est allongé, il a bâillé, j’y ai glissé deux doigts. Pour desserrer le cocon entier autour de la Graine, il faudra mieux qu’une bassine. La Veilleuse fera l’affaire. Elle chauffe bien.",
+      "porte": [
+        "F-COCON"
+      ],
+      "variantes": [
+        {
+          "description": "Ça claque et ça souffle dans toute la galerie. Les métiers battent sans personne. Près d’une bouche d’air chaud, les fils tendus pendent, mous comme du linge. Ceux du fond, au frais, sont raides.",
+          "fragment": "On me reproche d’avoir enfermé la Graine. Touchez donc ce fil. Au frais, il est dur comme une corde gelée. Approchez une lampe : il se relâche, maille après maille. Le cocon est tissé comme celui-là. Que la Veilleuse le chauffe assez, et il s’ouvrira sans qu’on le force. Ourdisse, avec les doigts un peu brûlés."
+        }
+      ]
+    },
+    {
+      "id": "ou4",
+      "voix": "tisserand",
+      "description": "Un trou aux bords francs. Les fils pendants se balancent encore, et une rampe descend le long de la paroi. En travers, un lambeau de l’anneau, avec des signes brodés à l’or, assez gros pour être lus de loin.",
+      "titre": "Le lambeau brodé",
+      "fragment": "À l’équipe du matin. Le premier pan tombe à six minutes et demie, et il tombe là exprès. Sous ce carré d’étoffe, il y a la salle où nous rangeons les plans. Descendez par la rampe, le couloir est court. Les plans sont tendus sur des cadres. Ne les roulez pas, ne les repliez pas. Et essuyez-vous les pieds, la dernière fois c’était une honte.",
+      "porte": [
+        "K-ou4"
+      ],
+      "variantes": [
+        {
+          "description": "Le premier pan s’est planté ici. Il en reste un lest gros comme une grange et des rubans en vrac. Au bord du puits, une plaque tissée. Un coin garde la piqûre d’un compas.",
+          "fragment": "Vous qui dessinez, c’est votre porte. Six minutes et demie après le lever, le pan la défonce. Au fond, prenez à gauche : les cadres, les règles, les fils de couleur, et chaque plan à son clou. Remettez-les au bon clou. Si vous entendez des métiers à tisser, vous n’êtes pas chez nous, vous avez pris le puits d’après."
+        }
+      ]
+    },
+    {
+      "id": "ou5",
+      "voix": "tisserand",
+      "description": "Des cadres alignés, et dans chacun un dessin de fil. Sur le premier, un anneau, large, magnifique. Sur le suivant, il est plus étroit. Puis encore. Sur le dernier, un point noir.",
+      "titre": "Le plan tendu au mur",
+      "fragment": "Plan d’ensemble, de la main d’Ourdisse. Matière : l’ancien anneau, au complet, sans une chute. Travail : le rouler en corde, la corde en pelote, la pelote en nœud. Serrer. Serrer encore, jusqu’à ce qu’il n’ait presque plus de taille et toujours autant de poids. Nom de la pièce finie : la Graine. Prévoir des gants.",
+      "porte": [
+        "K-ou5"
+      ],
+      "variantes": [
+        {
+          "description": "L’air est sec et sent la craie de couture. Un plan occupe tout le mur, piqué d’épingles dorées. Des milliers de fils partent du bord et courent vers un seul nœud, au centre, minuscule.",
+          "fragment": "On me demande d’où vient tant de poids dans un si petit nœud. Suivez les fils du plan jusqu’au bord. Chacun est un ruban de l’ancien anneau, celui qui faisait le tour du ciel. Tous rentrent au centre, aucun n’en ressort. Voilà ce que pèse la Graine : un anneau complet, écrasé dans un nœud. Ourdisse, qui a mal aux poignets."
+        }
+      ]
+    },
+    {
+      "id": "ou6",
+      "voix": "tisserand",
+      "description": "Le troisième puits est le plus large. Un pan entier de l’anneau y a plongé. Par la déchirure, je vois un toit. Puis un autre. Une rue, avec ses lampes éteintes.",
+      "titre": "L’avis du troisième puits",
+      "fragment": "Avis à qui descend. Ce puits s’ouvre à dix-sept minutes et demie, et il donne sur la ville que les dunes ont recouverte. Visitez, mais tenez vos comptes. À la dix-neuvième minute, il faut avoir quitté la ville. Cela vous laisse une minute et demie. Regardez une rue, pas deux. Et ne touchez pas aux rideaux, ils sont vieux.",
+      "porte": [
+        "K-ou6"
+      ],
+      "variantes": [
+        {
+          "description": "Le dernier pan gît en travers du trou, grand comme un champ. Un souffle le soulève et le repose. En dessous, une ville. Au bord, des signes noués serré, d’une main pressée.",
+          "fragment": "Lisse, pour les visiteurs. Trois chutes, trois portes. Celle de dix-sept minutes et demie mène à notre cité enfouie. J’y ai laissé une corde et une heure limite : dehors avant la dix-neuvième minute. Je connais les gens. Ils diront encore une maison, encore un escalier. Comptez quatre-vingt-dix secondes et remontez, même si la porte d’en face est ouverte."
+        }
+      ]
+    },
+    {
+      "id": "ou7",
+      "voix": "tisserand",
+      "description": "Des rues étroites sous une voûte de tissu. Les façades sont brodées d’anneaux, un par maison. Sur la place, un mur nu, avec des trous d’épingles là où pendait quelque chose d’immense.",
+      "titre": "Le mur de la place",
+      "fragment": "Ourdisse. Ici, on me parle encore de l’anneau d’avant. Je sais, j’en ai noué la moitié. Nous n’avions rien fait d’aussi beau, et nous l’avons détissé nous-mêmes, rang par rang, pour avoir de quoi faire la Graine. Ne cherchez pas qui a commencé. J’ai tiré le premier fil. Il est venu facilement. J’aurais préféré qu’il résiste.",
+      "porte": [
+        "K-ou7"
+      ],
+      "variantes": [
+        {
+          "description": "Un balcon, une cour, un escalier qui finit dans le feutre. La ville a gardé ses rideaux. Au centre, une place ronde, et des nœuds à hauteur d’épaule tisserande, donc bien au-dessus de moi.",
+          "fragment": "Les enfants demandent où est passé le grand anneau. Je leur montre le point noir, là-haut. Il est là-dedans. Ce que nos mains ont fait de mieux, nous l’avons défait maille par maille et resserré dans la Graine. Ils demandent si c’était plus joli avant. Oui. C’était bien plus joli avant. Ourdisse."
+        }
+      ]
+    },
+    {
+      "id": "ou8",
+      "voix": "tisserand",
+      "description": "Des métiers plus grands que la Nasse, qui battent tout seuls. Un fil casse avec un bruit de fouet. La navette repasse, et le rang continue de travers. J’ai les doigts qui me démangent.",
+      "titre": "Le nœud de réparation",
+      "fragment": "À qui a des mains. Les métiers tournent toujours, et plus personne n’est là pour les servir. Un fil cassé le reste, sauf si tu le renoues. Alors renoue. Le métier prendra ton nœud et tissera dessus, solide, jusqu’à la vingt-deuxième minute. Après cela, je ne réponds de rien, ni du nœud, ni du métier. Renoue quand même.",
+      "porte": [
+        "K-ou8"
+      ],
+      "variantes": [
+        {
+          "description": "Le sol tremble à chaque coup de peigne. L’étoffe sort du métier, large comme une rue, et se perd dans le sable. À hauteur de main, un rang a sauté. Un vieux nœud pend à côté.",
+          "fragment": "Mode d’emploi. Le métier ne dort pas : donne-lui du fil et il tisse. Tu vois une casse, tu fais un nœud plat, tu tires, tu lâches. La réparation tiendra tant que cette journée tiendra. Quand la journée recommence, la casse recommence aussi, au même rang, à la même maille. Retiens où elle est. Tu iras plus vite la prochaine fois."
+        }
+      ]
+    },
+    {
+      "id": "ou9",
+      "voix": "vime",
+      "description": "Une bande d’ombre courbe posée sur les dunes. Dedans, il fait froid d’un coup. Des piquets d’osier sont plantés à la file, et le plus gros porte une planchette gravée au couteau.",
+      "titre": "La planchette aux piquets",
+      "fragment": "J’ai planté un piquet sous la petite lune, à chacun de ses passages. Douze piquets, et pas un hors de l’ombre de l’anneau. Maille vole donc au-dessus de cette bande, d’un bout à l’autre. Inutile de la chercher en l’air, avec cette lumière. Sa route est par terre, il suffit de la suivre. J’ai marché quatre heures pour comprendre un trait. Vime.",
+      "porte": [
+        "K-ou9"
+      ],
+      "variantes": [
+        {
+          "description": "Le soleil s’arrête net, et l’ombre commence, longue, un peu courbe. Je marche sur la limite, un pied au chaud, un pied au froid. Une planchette d’osier dépasse, gravée d’une écriture penchée.",
+          "fragment": "Vime, sans table à dessin. Le sol servira de table. J’ai relevé l’ombre de l’anneau. J’ai calculé la route de Maille. Posées l’une sur l’autre, elles se couvrent au pas près. Pour savoir où passe cette lune, on regarde donc la bande sombre sur les dunes. J’ai refait l’essai après le thé. Même résultat, thé froid."
+        }
+      ]
+    },
+    {
+      "id": "ou10",
+      "voix": "carnet",
+      "description": "Des colonnes d’étoffe durcie, serrées au bord du désert. J’en frappe une, elle sonne la pierre. Dans la plus grosse, on a creusé une étagère. Des objets y traînent, qui ne vont pas ensemble.",
+      "titre": "Ce qu’il y a dans la colonne creuse",
+      "fragment": "J’ai comparé les colonnes. Même pan d’anneau, même couture d’or, même accroc dans le coin, trente fois. Il est donc tombé trente fois, et il y a assez longtemps pour devenir pierre. Sur l’étagère, un sifflet, une sandale à six doigts. Rien de chez nous. La Graine a peut-être déjà rejoué cette journée, pour un autre témoin.",
+      "porte": [
+        "K-ou10",
+        "F-BOUCLES-ANCIENNES"
+      ],
+      "variantes": [
+        {
+          "description": "Le désert s’arrête contre une forêt de piliers blancs, hauts, plissés. C’est du tissu, pétrifié depuis longtemps. À l’abri, une planche calée dans les plis, et dessus un carnet dont les pages sont soudées.",
+          "fragment": "Sur la tranche du carnet, des bâtons par paquets de cinq. On comptait ses matins, ici. Les piliers racontent la même chose : toujours le même pan d’anneau, tombé, durci, retombé par-dessus. Ces boucles-là sont plus vieilles que la mienne. La Graine a peut-être eu d’autres témoins avant moi. Celui-ci s’est arrêté à quatre-vingt-trois."
+        }
+      ]
+    },
+    {
+      "id": "ou11",
+      "voix": "tisserand",
+      "description": "Un lac sans eau : du fil fondu, lisse, couleur de lait. L’anneau s’y reflète en entier. Je me penche, et mon visage passe devant. Un nœud pend au bord, retenu par un crochet de cuivre.",
+      "titre": "Le nœud de la rive",
+      "fragment": "Ne lève pas la tête, tu te ferais mal au cou. Regarde le lac. L’anneau s’y voit mieux qu’en l’air, et ses points faibles y font trois taches pâles. Elles glissent vers la rive au fil des minutes. Quand une tache touche le bord, un pan se décroche. La rive a ses encoches, une par minute. Tu peux donc lire l’heure de chaque chute avant qu’elle arrive.",
+      "porte": [
+        "K-ou11"
+      ],
+      "variantes": [
+        {
+          "description": "La surface est tiède, un peu collante, sans une ride. L’anneau y tremble à peine. Des pierres plates font le tour de la rive, marquées de traits réguliers. Un nœud trempe dans le blanc.",
+          "fragment": "Nous avons lissé ce lac pour surveiller l’anneau. Là où il va céder, le reflet s’éclaircit. Trois endroits, trois clartés. Suis-en une jusqu’à la rive et compte les traits de la pierre : c’est la minute où le pan tombera. J’y envoyais les enfants, ils adoraient annoncer la chute. Ils criaient trop tôt, exprès."
+        }
+      ]
+    },
+    {
+      "id": "ou12",
+      "voix": "tisserand",
+      "description": "Une fente dans un creux de l’étoffe, étroite, bordée d’un ourlet cousu main. Aucun pan n’est tombé par ici. L’ombre de l’anneau la couvre, et j’ai failli marcher dedans.",
+      "titre": "La couture de l’entrée",
+      "fragment": "Entrée de service. Celle-ci, c’est nous qui l’avons cousue, aucune chute n’y est pour rien. Elle est ouverte à toute heure, du lever à la fin. Cherchez-la dans l’ombre de l’anneau, nulle part ailleurs. Un long couloir, baissez la tête, puis les galeries et leurs métiers. Les gens pressés attendent que le ciel leur ouvre. Nous, nous passons par ici et nous arrivons avant.",
+      "porte": [
+        "F-OURLET-RACCOURCI"
+      ],
+      "variantes": [
+        {
+          "description": "Sur les dunes, un sifflement, toujours au même endroit. J’écarte un pli. Un puits étroit, propre, avec des barreaux de fil. L’ombre de l’anneau tombe pile dessus.",
+          "fragment": "Pour les retardataires et pour les malins. Vous n’avez pas besoin qu’un pan vous tombe sur la tête pour descendre aux métiers. Ce puits ne se referme pas. Repère : l’ombre de l’anneau, restez dedans, écoutez siffler. En bas, un tunnel, long, et vous débouchez dans les galeries, à la première minute ou à la dernière, comme il vous plaira."
+        }
+      ]
+    },
+    {
+      "id": "ou13",
+      "voix": "tisserand",
+      "description": "Elle est faite de fil, du front aux pieds, et elle file. Ses mains tirent, tordent, enroulent. Je dis bonjour. Elle me tend une bobine, la reprend, la pose sur l’étagère derrière elle.",
+      "titre": "Les bobines de la Fileuse",
+      "fragment": "Une bobine pour le froid, elle est serrée. Une bobine pour le tiède, elle résiste encore. Une bobine pour le chaud, tout contre la Veilleuse, et celle-là se dénoue. Le cocon fait pareil, tu entends ? Au plus près. Pas avant, pas à côté. Je l’ai dit ? Je le redis. Une bobine pour le froid, elle est serrée.",
+      "porte": [
+        "K-ou13"
+      ],
+      "variantes": [
+        {
+          "description": "Les étagères ploient sous les bobines. Au milieu, une silhouette de fil, la dernière à travailler ici. Sa voix sort de ses doigts, un froissement régulier. Elle ne lève pas la tête. Elle parle déjà.",
+          "fragment": "Tu viens pour le cocon. On vient toujours pour le cocon. Loin de l’étoile, n’y touche pas, tu te couperais. Attends qu’il rase la Veilleuse, là où elle brûle le plus. Alors il se dénoue comme un lacet. On s’en va toujours avant que j’aie fini. Donc je reprends. Tu viens pour le cocon. Loin de l’étoile, n’y touche pas."
+        }
+      ]
+    },
+    {
+      "id": "ma1",
+      "voix": "tisserand",
+      "description": "Une sphère de cercles emboîtés tourne au-dessus de moi sans bruit. Une perle noire glisse le long du plus grand. Au centre, une bille rouge, chaude quand j’approche la main. La perle s’en approche aussi.",
+      "titre": "L’arc aux deux crans",
+      "fragment": "Table de la Graine, tenue par Lisse. Passage au plus près de la Veilleuse, relevé tant de fois que je n’ose plus écrire combien. Le cocon se desserre à dix-neuf minutes. Il se resserre à vingt et une minutes et demie. Entre les deux, on entre. Avant, c’est un mur. Après aussi. Partez en avance, elle ne ralentit pour personne.",
+      "porte": [
+        "F-GRAINE-PERIASTRE"
+      ],
+      "variantes": [
+        {
+          "description": "Tout l’observatoire tient dans une machine, des arcs de fil ivoire hauts comme un saule. Quand la perle noire frôle la bille rouge, les arcs s’éclairent ensemble. Puis elle s’éloigne et ils s’éteignent.",
+          "fragment": "Il y a deux crans sur l’arc. Premier cran, dix-neuf minutes après le lever : la chaleur a fait son travail, le cocon de la Graine s’ouvre. Second cran, vingt et une minutes et demie : elle le referme elle-même, en pleine chaleur. Cela fait cent cinquante secondes pour l’atteindre et passer dedans. J’ai vérifié avec Ourdisse, puis sans Ourdisse. Même compte."
+        }
+      ]
+    },
+    {
+      "id": "ma2",
+      "voix": "carnet",
+      "description": "La porte est un hexagone dans un hexagone. Tout autour, de petites lampes rondes. L’ombre d’Ourlet monte sur la coque, me passe dessus, et le froid mord. Les six battants s’écartent.",
+      "titre": "La note du sas",
+      "fragment": "J’ai compté à partir de l’instant où l’ombre d’Ourlet a touché la coque. Les battants s’ouvrent. Passé trente, les lampes pâlissent. Vers quarante, clac, et ce clac-là couperait une botte. J’en ai la marque au talon. Le matin, il vient plus tôt. L’ombre revient à chaque tour de lune, toutes les cinq minutes. Ne pas hésiter sur le seuil. Ne pas retourner chercher sa lanterne.",
+      "porte": [
+        "K-ma2"
+      ],
+      "variantes": [
+        {
+          "description": "Six battants de métal pâle, minces comme des feuilles. Sur le cadre, une frise de quarante points, et une petite lumière qui saute de l’un au suivant. Derrière, un couloir. Devant, le noir complet.",
+          "fragment": "La lumière part du premier point quand la lune entre dans l’ombre de sa planète, toutes les cinq minutes. Un point par seconde. Vers le quarantième, parfois avant, le sas se referme, sur du vide ou sur quelqu’un. J’ai glissé un brin d’osier pour voir. Il m’en reste la moitié. Donc : attendre l’ombre tout contre la porte, puis filer dès le premier point."
+        }
+      ]
+    },
+    {
+      "id": "ma3",
+      "voix": "tisserand",
+      "description": "Des cellules à six côtés, du sol au plafond, aussi loin que porte ma lanterne. Toutes vides. Dans chacune, un creux long et étroit, la forme d’un dos.",
+      "titre": "Le nœud de l’alcôve",
+      "fragment": "Lisse, compte des cellules. Une cellule, un dormeur. Rangée haute, mille deux cents. Rangée basse, autant, plus les enfants, qui ont voulu être voisins. Je passe avec la lampe et j’écoute. Ça respire, partout. Ils dorment en attendant l’exode, et moi je compte. Quelqu’un ronfle dans la quarantième. J’ai noté le nom, pour lui dire un jour.",
+      "porte": [
+        "K-ma3"
+      ],
+      "variantes": [
+        {
+          "description": "Le couloir ressemble à un rayon dont on aurait pris le miel. Au bord de chaque alcôve, un petit nœud, à peine plus gros qu’un pois. Je passe la main. Ils sont tous différents.",
+          "fragment": "Ce nœud est un nom. Il y en a un par cellule, noué par qui s’y est couché, juste avant le sommeil. Défense de les retirer. Nous dormirons ici jusqu’au jour de l’exode, et ce jour-là chacun reprendra le sien. Si les cellules sont vides quand tu passes, c’est que nous sommes partis. Ne nous cherche pas sous les couvertures."
+        }
+      ]
+    },
+    {
+      "id": "ma4",
+      "voix": "carnet",
+      "description": "Des fils tendus d’un mur à l’autre, à toutes les hauteurs, avec des perles qui coulissent. Quand j’en frôle un, trois autres bougent pour corriger. La salle calcule encore.",
+      "titre": "Mes notes sur les fils tendus",
+      "fragment": "Toutes les perles descendent vers deux nœuds, au fond. Sur le premier, un soleil crevé : la Veilleuse, et sa fin, à la vingt-deuxième minute. Je m’y attendais. Le second vient juste après, sur le même fil, avec sa date à lui. Son dessin est une pousse, deux feuilles, une racine. Ils avaient donc prévu la mort de l’étoile, et le jour où quelque chose lèverait.",
+      "porte": [
+        "K-ma4"
+      ],
+      "variantes": [
+        {
+          "description": "J’entre dans un filet de fils, tous à un angle différent. Des perles y montent et y descendent lentement. Au sol, des calculs ratés, coupés aux ciseaux. Il y en a jusqu’à mes chevilles.",
+          "fragment": "Je ne comprends pas les équations, mais je sais lire une frise. Une étoile qui gonfle. Une étoile qui éclate, avec une date. Un blanc, minuscule. Puis un germe, avec une date aussi. Le même fil, la même main tranquille. Après l’explosion, ils attendaient une germination, et ils avaient déjà noté quand."
+        }
+      ]
+    },
+    {
+      "id": "ma5",
+      "voix": "tisserand",
+      "description": "Une lentille de fil, si fine que je la vois seulement quand je bouge. Elle vise la Veilleuse. Un point de lumière se promène sur le mur d’en face. À côté, une étagère de chiffons doux et de cales.",
+      "titre": "La fiche d’entretien",
+      "fragment": "Entretien. Un chiffon sec, jamais de salive. La lentille prend la lumière de la Veilleuse, la ramasse et l’envoie en un point, sur le cocon de la Graine. La chaleur du passage suffirait, dit Ourdisse. J’aime mieux aider un peu. Des fils bien chauds, et ça s’ouvre sans forcer. Ne mettez pas la main dans le rayon. J’ai mis la main dans le rayon.",
+      "porte": [
+        "K-ma5"
+      ],
+      "variantes": [
+        {
+          "description": "Il fait chaud d’un seul côté de la pièce. Un disque de fils croisés, grand comme une voile, tourne d’un cheveu et s’arrête. Sur l’étagère, des cales numérotées et un carreau fendu.",
+          "fragment": "Cales une à six : pour garder l’étoile au centre du disque. Cales sept à douze : pour garder la tache de lumière sur le cocon, quand la Graine passe. Il faut les deux, sinon on chauffe le vide. Tout l’éclat de la Veilleuse sur quelques mailles, et elles se détendent plus vite. Le carreau fendu, c’était un essai. Il était à moi."
+        }
+      ]
+    },
+    {
+      "id": "ma6",
+      "voix": "tisserand",
+      "description": "Des couches tissées, suspendues par quatre. Elles sont ouvertes, les bords rabattus. Près de l’entrée, un grand tableau de nœuds. Je fais glisser le Peigne sur la première ligne.",
+      "titre": "L’appel du dernier matin",
+      "fragment": "Lisse, appel du dernier matin. Rang un, parti dans la Graine. Rang deux, parti. Rang trois, parti en chantant, faux. J’ai coché jusqu’en bas, puis j’ai recommencé, parce qu’il me restait un nom sans marque. J’ai vérifié la couche : fermée. On y dort, ou on fait semblant. J’ai laissé la case vide et une lampe allumée.",
+      "porte": [
+        "K-ma6"
+      ],
+      "variantes": [
+        {
+          "description": "Le dortoir est immense et sent la laine froide. Je marche entre les couches ouvertes. Une couverture est pliée, la suivante en boule. Au mur, une liste, et un seul trou dans la liste.",
+          "fragment": "On a réveillé tout le monde à la même heure. Ils se sont levés, ils sont entrés dans la Graine, en file, avec des bousculades d’enfants. Je tenais la porte et je comptais les têtes. Il en manquait une. J’ai recompté. Il en manquait toujours une. Au dortoir, une couche ne s’était pas ouverte. J’ai fermé la liste avec ce trou. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "ma7",
+      "voix": "tisserand",
+      "description": "Une seule couche est fermée, cousue de l’intérieur, à points serrés. Il y a une forme dessous, très mince. Je retiens mon souffle pour écouter le sien. Sur le rabat, des nœuds.",
+      "titre": "La couture de la dernière couche",
+      "fragment": "C’est Trame. N’ouvrez pas. J’ai entendu l’appel, j’ai entendu Lisse recompter. Je ne dors pas, je refuse. Je n’entrerai pas dans la Graine tant qu’on ne m’aura pas dit ce qu’elle prendra, et à qui. On m’a promis une réponse pour demain. J’ai cousu ma couche en attendant. Est-ce que c’est demain ?",
+      "porte": [
+        "K-ma7"
+      ],
+      "variantes": [
+        {
+          "description": "Au fond du dortoir, une couche close. Une lampe éteinte est posée à côté. Le tissu se soulève à peine. Des nœuds courent le long de la couture, petits, irréguliers.",
+          "fragment": "À Lisse, qui a laissé la lampe. Merci. Non, je ne viens pas. Tous les autres sont dans la Graine, et je leur souhaite d’y avoir chaud. Moi, j’avais dit non au début, je ne vais pas dire oui à la porte. Est-ce que j’ai peur ? Oui. Est-ce que j’ai tort ? Peut-être. Il fallait bien que quelqu’un reste dehors. Trame."
+        }
+      ]
+    },
+    {
+      "id": "ga1",
+      "voix": "tisserand",
+      "description": "Des câbles gros comme des troncs sortent du sol et filent vers l’anneau. Ils chantent, très bas. J’y pose la paume. C’est tendu, rugueux, et ça bouge d’un rien, vers l’avant, vers l’arrière.",
+      "titre": "Le nœud d’avertissement",
+      "fragment": "Aux grimpeurs. Tant que l’anneau tire dessus, ne montez pas sur les câbles, vous y laisseriez vos gants. Quand un pan se décroche, le câble rentre d’un coup dans la lune. Écartez-vous. Puis il s’arrête, court, tranquille. C’est là. Juste après la chute, accrochez-vous et remontez. N’attendez pas qu’il se retende.",
+      "porte": [
+        "F-GANSE-TREUIL"
+      ],
+      "variantes": [
+        {
+          "description": "La lune est percée de trous, et de chaque trou part un câble. Au bord du plus proche, la roche est polie par le frottement. Un nœud rouge pend à hauteur de main.",
+          "fragment": "J’ai perdu une botte pour écrire ceci. Un pan de l’anneau tombe : les câbles se rembobinent, vite, avec un bruit de toile déchirée. Compte trois respirations. Quand ça ne court plus, saute dessus et grimpe, la voie est bonne pour un moment. Avant la chute, ça tire trop. Longtemps après, aussi. Ma botte est au fond du trou, si tu la trouves."
+        }
+      ]
+    },
+    {
+      "id": "ga2",
+      "voix": "tisserand",
+      "description": "Un tambour haut comme une colline tourne d’un cran, s’arrête, gémit, tourne d’un cran. La vibration me remonte dans les dents. Un nœud est passé au levier du frein.",
+      "titre": "Le nœud du frein",
+      "fragment": "Ne touchez pas au frein. Je le mets en premier parce qu’on le lit en premier. Ce treuil porte l’anneau, tout l’anneau. Il fatigue, il lâche un pan de temps en temps, et cela fait un trou dans les dunes. Arrêtez-le, et vous n’aurez plus de petites chutes. Vous en aurez une seule, le ciel entier, d’un bord à l’autre.",
+      "porte": [
+        "K-ga2"
+      ],
+      "variantes": [
+        {
+          "description": "Des roues dentées, des câbles, une chaleur de forge. Tout peine, rien ne casse. Entre deux crans, le silence dure un peu trop, et je me surprends à pousser avec les épaules.",
+          "fragment": "Relève de nuit. Le treuil gémit, c’est bon signe. S’il se tait, courez. On croit que l’anneau flotte. Il pend. Chaque pan est au bout d’un câble, et tous les câbles finissent sur ce tambour. Un cran saute, un pan tombe. Que le tambour cède, et Ourlet reçoit l’anneau complet sur la tête, en une fois. J’ai graissé l’axe. Graissez l’axe."
+        }
+      ]
+    },
+    {
+      "id": "ga3",
+      "voix": "tisserand",
+      "description": "Celui-là est plus gros que tous les autres réunis. Il part droit vers l’anneau et s’y enfonce, là où l’étoffe est la plus épaisse. Des barreaux de fil dépassent, tous les deux pas. Une plaque, au pied.",
+      "titre": "La plaque du câble maître",
+      "fragment": "Câble maître. Les autres s’attachent au bord de l’anneau. Lui va plus loin : il perce la bordure et finit au milieu de l’étoffe, dans la chambre du fond. Remontez-le jusqu’au bout et vous serez à l’intérieur. Choisissez l’instant qui suit une chute, quand il est au repos. Baissez la tête en passant la bordure. Tout le monde oublie.",
+      "porte": [
+        "K-ga3"
+      ],
+      "variantes": [
+        {
+          "description": "Le câble maître ronfle comme un gros chat. À sa base, la pierre est creusée par des pieds, beaucoup de pieds. On montait ici tous les jours. Une inscription fait le tour, en nœuds larges.",
+          "fragment": "Service de l’intérieur. Prenez le gros. Montez, ne regardez pas Ourlet, elle tourne et vous aussi. En haut, le câble ne s’arrête pas à l’étoffe, il passe au travers, par une manche cousue. Suivez-le dans la manche. Quand vous aurez du tissu de tous les côtés et plus de ciel du tout, vous y serez. Laissez vos crochets à l’entrée, ça file les mailles."
+        }
+      ]
+    },
+    {
+      "id": "ga4",
+      "voix": "carnet",
+      "description": "Du tissu partout, au-dessus, en dessous, épais comme de la mousse. La lumière y passe en jaune. Des bobines sont rangées dans les plis, par centaines. Tous les casiers du fond sont vides.",
+      "titre": "Le registre des casiers",
+      "fragment": "Sur chaque casier vide, un point noir dans un cocon : la Graine s’est servie. Sur les casiers pleins, la même marque, en pointillé, et à côté une petite pousse. J’ai fait le tour. Le registre n’en prévoit aucune autre, et ce fil-ci est déjà promis. Le jour où elle germera, elle prendra tout. J’ai caressé une bobine. Elle était très douce.",
+      "porte": [
+        "K-ga4"
+      ],
+      "variantes": [
+        {
+          "description": "L’intérieur de l’anneau bruisse comme un grenier à foin. Je marche entre des rouleaux plus hauts que moi. Un registre est cousu à la paroi, page après page, avec du fil qui a dû être rouge.",
+          "fragment": "À gauche, les réserves de fil, barrées ligne après ligne. À droite, une seule ligne : l’anneau, et rien dessous. En face, un dessin. La Graine germe, ses racines descendent dans l’anneau et le tirent à elles jusqu’au dernier brin. Ils savaient ce qu’il lui faudrait pour lever, et ce qu’il resterait ensuite. Dans la marge, un seul mot : « suffisant »."
+        }
+      ]
+    },
+    {
+      "id": "ga5",
+      "voix": "carnet",
+      "description": "Une cabine étroite, trois leviers de fil tressé et un siège trop haut pour moi. Par l’ouverture, le tambour et tout l’anneau. Un des leviers est plus usé que les autres.",
+      "titre": "Essais sur les leviers",
+      "fragment": "Levier de gauche : rien, ou alors loin d’ici. Levier de droite : une lampe. Celui du milieu, je l’ai poussé d’un cran et le treuil a changé de voix. Sur le cadran, les trois chutes ont glissé ensemble vers le lever, d’une minute pile. J’ai voulu aller plus loin, il bute. Une minute d’avance, donc, pas deux. Je connais des nœuds qui se font en moins que ça.",
+      "porte": [
+        "K-ga5"
+      ],
+      "variantes": [
+        {
+          "description": "Ça sent la corde chaude. Devant le siège, un cadran de fil avec trois perles rouges, et un levier à deux positions. Le dossier garde la forme d’un dos très long. Je m’assieds au bord.",
+          "fragment": "Levier en arrière : les trois perles rouges sont à leur place, une par chute. Levier en avant : le tambour accélère, les perles avancent toutes d’un trait, et un trait vaut une minute. Je n’ai pas trouvé comment les retarder. Mais si un puits s’ouvre trop tard pour moi, je sais maintenant où venir le presser un peu."
+        }
+      ]
+    },
+    {
+      "id": "ga6",
+      "voix": "tisserand",
+      "description": "Des noms sont tissés dans le câble, brin par brin, sur toute la longueur que j’éclaire. Quand je pose la main, il est moins froid que le reste. Il vibre, et la vibration hésite sous mes doigts.",
+      "titre": "Les noms du câble",
+      "fragment": "Lisse. Je nomme ceux du câble. Il cédait, nous n’avions plus de fil. L’équipe de l’anneau en a parlé le temps d’un repas. Puis ils ont posé leurs mains dessus, tous, et ils se sont laissé filer, les doigts, les bras, la couronne. Le câble a cessé de grincer. Il tient par eux, depuis. Je lis leurs noms à voix haute quand je passe.",
+      "porte": [
+        "K-ga6"
+      ],
+      "variantes": [
+        {
+          "description": "Autour du câble, une passerelle étroite, usée par les visites. Les brins sont de mille ivoires différents. Dans chacun court un petit nœud, jamais le même. Une fleur de laine est accrochée là. Elle a pâli.",
+          "fragment": "Tu tiens le câble ? Alors tu nous tiens la main. Nous étions les tisserands de l’anneau. Quand il a commencé à rompre, il fallait du fil, et il ne restait que nous. On se défait doucement, ça ne fait pas mal, ça chatouille un peu. Nous serrons toujours. Lis un nom ou deux avant de partir. Celui du haut était très drôle."
+        }
+      ]
+    }
+  ]
+}

@@ -9,6 +9,7 @@ import {
   LISIERE,
   REFLUX,
   SOUFFLET,
+  TORRENT,
 } from '../config/valeurs';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import type { Monde } from '../monde/monde';
@@ -18,7 +19,8 @@ import { type Piece, vitesseSol } from '../monde/mobiles';
 import { gradient } from '../monde/forme/sdf';
 import type { Ecole } from '../monde/mondes/fanal';
 import { PeauAuSoleil } from '../monde/mondes/cendre';
-import { type EtatMobile, changerDominant, graviteLocale } from './repere';
+import { Nageur } from '../monde/mondes/refluxTorrent';
+import { type EtatMobile, changerDominant, graviteLocale, traduire } from './repere';
 import { qConj, qIdentite, qRot } from '../physics/quat';
 
 export interface CommandesJoueur {
@@ -75,13 +77,13 @@ export class Joueur {
   /** 0 = indemne, 1 = mort. */
   blessure = 0;
   mort: string | null = null;
-  dansFluide = false;
   givre = 0;
   /** Écrasement sous la nappe de Soufflet : 0 à l'aise, 1 mort. */
   pression = 0;
   /** Dose de plein soleil (Cendre) : 1 = mort. */
   brulure = 0;
   private readonly peau = new PeauAuSoleil();
+  private readonly nage = new Nageur();
   gravite: Vec3 = v3();
   /** Solide ajouté au relief (la Nasse posée) : distance signée, ou Infinity. */
   obstacle: ((corps: string, p: Vec3) => number) | null = null;
@@ -152,13 +154,24 @@ export class Joueur {
     return m.phase === 'jour' && m.depuis > LISIERE.fonte_s ? LISIERE.semelles : 1;
   }
 
+  /** Navette : on passe la porte en marchant, sans que ni la verticale ni le pas ne bronchent. */
+  private passerLaPorte(de: string, verticale: Vec3, t: number): void {
+    const tourne = (d: Vec3): Vec3 => traduire(this.monde, de, this.etat.corps, d, t);
+    this.haut = tourne(verticale);
+    this.cap = tourne(this.cap);
+    this.normaleSol = tourne(this.normaleSol);
+  }
+
   pas(dt: number, t: number, c: CommandesJoueur): void {
     if (this.mort) return;
     const m = this.monde;
     const e = this.etat;
+    const de = e.corps;
     if (changerDominant(m, e, t)) {
       // La verticale est réexprimée dans le nouveau repère : on repart de la radiale.
+      const verticale = this.haut;
       this.haut = normalize(e.p);
+      if (de === 'navette' || e.corps === 'navette') this.passerLaPorte(de, verticale, t);
       this.traversee = null;
       this.cap = normalize(plan(this.cap, this.haut));
     }
@@ -218,14 +231,24 @@ export class Joueur {
     else if (this.auSol) this.jetpack = Math.min(JOUEUR.jetpack_s, this.jetpack + dt * 2);
 
     let v = e.v;
+    if (this.auSol) forme?.reflux?.traces.suivre(e.p, t);
     // --- Sol qui bouge (dalles de Reflux) : on part avec lui, et l'on marche par rapport à lui ---
-    const mobiles = forme?.reflux?.mobiles ?? forme?.outil;
+    const mobiles = forme?.mobiles ?? forme?.outil;
     const porteur = this.auSol && mobiles ? this.porteur : null;
     let porte = porteur ? vitesseSol(porteur, e.p, t, dt, true) : v3();
-    // Onde de plis (Ourlet) : le sol lève le marcheur, puis se dérobe plus vite qu'il ne tombe.
+    // Onde de plis (Ourlet), murs de Frimas : le sol lève le marcheur droit vers le ciel.
     const etoffe = forme?.etoffe;
-    if (this.auSol && !porteur) porte = etoffe?.elan(e.p, t, dt) ?? porte;
-    if (this.auSol && !porteur && dot(sub(this.vSol, porte), this.haut) > lg * dt * 1.02) {
+    const banquise = forme?.banquise;
+    const solPorte = (p: Vec3): Vec3 =>
+      etoffe?.elan(p, t, dt) ?? banquise?.vitesse(p, t, dt) ?? v3();
+    if (this.auSol && !porteur) porte = solPorte(e.p);
+    // Derrière l'onde, l'étoffe se dérobe plus vite qu'il ne tombe.
+    if (
+      etoffe &&
+      this.auSol &&
+      !porteur &&
+      dot(sub(this.vSol, porte), this.haut) > lg * dt * 1.02
+    ) {
       this.auSol = false;
       porte = v3();
     }
@@ -276,23 +299,31 @@ export class Joueur {
       this.auSol = false;
     }
 
-    // --- Atmosphère et fluide (océan de Frimas : non portant, freine et givre) ---
+    // --- Torrent de Reflux : la nappe porte le corps, et son bassin défait ce qu'il a subi ---
+    const torrent = forme?.reflux?.sol.torrent;
+    const flot = torrent ? this.nage.pas(torrent, e.p, e.v, dt) : null;
+    if (flot) {
+      v = flot;
+      this.auSol = false;
+    }
+
+    // --- Atmosphère, et froid de Frimas : la visière givre, une faille tue ---
     const atm = ATMOSPHERES[e.corps];
-    const rp = length(e.p);
-    this.dansFluide = !!forme?.fluide && rp < forme.fluide.rayon && forme.sdf(e.p, t) > 0;
-    if (this.dansFluide && forme?.fluide) {
-      v = scale(v, Math.exp(-forme.fluide.viscosite * dt));
-      v = add(v, scale(g, -0.85 * dt));
-      if (forme.fluide.givrant) this.givre = Math.min(1, this.givre + dt / 60);
-    } else this.givre = Math.max(0, this.givre - dt / 30);
+    const froid = this.abri ? undefined : banquise?.froid(e.p, t);
+    this.givre =
+      froid && this.givre < froid.part
+        ? Math.min(froid.part, this.givre + dt / froid.temps_s)
+        : Math.max(froid?.part ?? 0, this.givre - dt / 30);
     const respirable =
       this.abri ||
+      !!forme?.navette?.dedans(e.p) ||
       (!!atm?.respirable &&
         forme !== undefined &&
         forme.sdf(e.p, t) < atm.epaisseurR * forme.rayon);
     this.o2 = respirable
       ? Math.min(JOUEUR.o2_s, this.o2 + dt * 30)
       : Math.max(0, this.o2 - dt * this.usureAir(forme, t));
+    if (torrent?.baigne(e.p, t)) this.rajeunir(dt);
     if (this.o2 <= 0) this.mort = 'asphyxie';
     if (this.givre >= 1) this.mort = 'givre';
     const noye = !this.abri && (forme?.respirant?.respiration.profondeur(this.oeil(), t) ?? 0) > 0;
@@ -333,7 +364,7 @@ export class Joueur {
           // Le point touché, avant que la capsule ne soit repoussée.
           const point = sub(centre, scale(nn, JOUEUR.rayonCapsule + d));
           const piece = mobiles?.touche(point, t);
-          vTouche = piece ? vitesseSol(piece, point, t, dt, false) : (etoffe?.elan(point, t, dt) ?? v3()); // prettier-ignore
+          vTouche = piece ? vitesseSol(piece, point, t, dt, false) : solPorte(point);
           p = add(p, scale(nn, -d + 1e-4));
           const vn = dot(sub(v, vTouche), nn);
           if (vn < 0) {
@@ -452,6 +483,13 @@ export class Joueur {
       return false;
     }
     return true;
+  }
+
+  /** L'eau qui va à rebours rend l'air respiré, les jets brûlés, et referme les blessures. */
+  private rajeunir(dt: number): void {
+    this.o2 = Math.min(JOUEUR.o2_s, this.o2 + TORRENT.air * dt);
+    this.jetpack = Math.min(JOUEUR.jetpack_s, this.jetpack + dt * 2);
+    this.blessure = Math.max(0, this.blessure - TORRENT.soin * dt);
   }
 
   /**

@@ -1,0 +1,24 @@
+{
+  "id": "liane",
+  "repliques": [
+    { "texte": "Je mets un caillou dans ma poche pour chaque bonjour. Allez, dis-le, il m’en manque un !", "quand": "matin" },
+    { "texte": "C’est aujourd’hui que tu voles ! J’ai prévenu les poissons. Ils s’en fichent un peu.", "quand": "matin" },
+    { "texte": "Je garde un nid. Enfin, un panier avec des plumes. Enfin, des plumes.", "quand": "apres-midi" },
+    { "texte": "J’ai fabriqué une Nasse dans une coquille de noix. Elle vole très bien vers le bas.", "quand": "apres-midi" },
+    { "texte": "Les poissons-rubans sont tous au fond. J’ai chanté, j’ai tapé dans l’eau, ils veulent pas remonter.", "quand": "rouge" },
+    { "texte": "Regarde mes mains, elles sont toutes rouges ! Et les tiennes aussi ! Et ton nez !", "quand": "rouge" },
+    { "texte": "Tu me portes ? C’est pas que j’ai peur. C’est pour voir le ciel de plus haut.", "quand": "rouge" },
+    { "texte": "Comment tu savais ce que j’allais dire ? Attends, je pense à un animal. Oh ! Encore ! Un autre !", "sait": ["F-BOUCLE"] },
+    { "texte": "Tu me serres la main trop fort. On va quelque part ?", "quand": "rouge", "sait": ["F-BOUCLE"] },
+    { "texte": "Chante-le moins vite. Encore moins vite. Oh ! On dirait mon air, mais qui dort debout.", "sait": ["K-bu8"] },
+    { "texte": "Le puits t’a parlé, à toi aussi ! Avec des vrais mots ? C’est pas juste. Moi, il me fait que des la la la.", "sait": ["F-NAVETTE-IVOIRE"] },
+    { "texte": "Un monde entier qui chante ? Tu m’emmènes. Je prends ma couverture et deux tartines.", "sait": ["F-DIAPASON-CHANT"] },
+    { "texte": "C’est quoi, ce jeu où on compte en respirant ? Tu m’apprends ? Je gagne tout le temps, je te préviens.", "sait": ["K-bu4"] },
+    { "texte": "Pourquoi tu me regardes comme ça ? J’ai encore de la confiture ?", "sait": ["K-bu9"] },
+    { "texte": "Encore toi ! On dit que c’est la première fois, d’accord ? Bonjour, moi c’est Liane.", "fois": 2 },
+    { "texte": "Bon, je te le montre, mais c’est secret. Ce caillou, c’est Jonc quand il boude. Tourne-le. Là, tu vois ses sourcils ?", "fois": 4 },
+    { "texte": "Je te fais un bracelet. Il manque un brin, alors tu reviens demain et je le finis sur ton bras.", "fois": 6 },
+    { "texte": "Raphia dit que je coupe la parole. C’est pas vrai. Je dis la suite avant." },
+    { "texte": "Mon record sous l’eau, c’est cinquante. Bon, je compte vite." }
+  ]
+}

@@ -14,18 +14,19 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | --- | --- | --- |
 | Osier et Claie | vivant, à compléter | 2 / 2 |
 | Lisière, Escarbille | faits, à compléter | 5 / 5 |
-| Diapason | jouable, sprint 3 à faire | 5 / 5 atteignables, le Cœur à habiller |
+| Diapason | fait, à compléter | 5 / 5 |
 | Soufflet | jouable, fin à faire | 4 / 4, porte de so3 fermée |
-| Reflux | jouable, fin à faire | 5 / 5 |
+| Reflux, Remous | faits, à compléter | 5 / 5 |
 | Cendre | jouable, fin à faire | aucun |
 | Ourlet, Maille | jouables, fonds de puits et sons à finir | 5 / 5 |
 | La Bourre (4 astéroïdes) | jouable, sons et fil à chevaucher | 9 / 9 |
 | Carène, Dérive | forme simple | 0 / 6 |
 | La Graine | jouable, éclairage et son à finir | 2 / 2 |
-| Frimas, Grésil, Balise | forme simple | aucun |
+| Frimas, Grésil, Balise | jouables, à alléger | aucun |
 | Ombrelle | forme simple | aucun |
 | Bobine, Pelote, Fanal | jouables | aucun |
-| Harmonique, Navette, Bulle, Remous, Ganse, Errante | forme simple et objets | aucun |
+| Harmonique, Navette | jouables | aucun |
+| Bulle, Ganse, Errante | forme simple et objets | aucun |
 
 « Forme simple » : l'astre existe, on s'y pose, ses lieux se lisent, mais ils n'ont ni leur vraie forme ni
 leur mécanisme complet. **37 lieux critiques sur 43 sont habillés ou jouables ; il en reste 6.**
@@ -62,6 +63,9 @@ leur mécanisme complet. **37 lieux critiques sur 43 sont habillés ou jouables 
       où les fiches en visent 70 à 130. Pistes, dans l'ordre : compter par famille (`?banc`), fusionner les
       objets lointains, regrouper les matériaux, couper plus tôt ce qui est caché.
       _Fini quand_ : moins de 150 au sol en réglage Moyen sur les six astres faits.
+      Mesuré le 2026-12-25 sur actob (HD 520, WebGPU, Haut, 1280×720, serveur de développement) : Claie 5,6 i/s,
+      Reflux 11, Diapason 12, Frimas 16, Remous 26, Harmonique 32. **Claie d'abord** : elle tournait à 41 i/s
+      avant le village et ses habitants. Frimas dépasse aussi son budget de triangles (297 000 à 422 000).
 - [ ] **T-2** · P1 · S · _Olivier_ — **Mesurer sur la GTX 960 (pcob)** : `?banc=lisiere`, puis Claie, la
       rivière, Soufflet. Rien n'y a été mesuré depuis la mi-décembre.
 - [ ] **T-3** · P1 · S · _Olivier_ — **Mesurer sur le S25** : chauffe, fluidité, commandes tactiles.
@@ -91,7 +95,7 @@ Le but : qu'un joueur puisse **finir l'histoire** en ne faisant que des gestes d
       0,3 s mange les notes brèves. Vibration de la manette à essayer sur une vraie manette.
 - [ ] **J-2** · P1 · S · _moi_ — **Porte de so3** (Soufflet) : l'ouvrir quand on bat le bon rythme. C'est
       la première utilisation de J-1 : `new Ecoute(['A-SOUFFLE'])` est prêt et testé.
-- [ ] **J-3** _(brique prête : `src/jeu/peigne.ts`, à brancher)_ · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
+- [x] **J-3** _(branché en M5)_ · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
       l'envers, le Peigne doit offrir l'autre sens une fois `F-REFLUX-SENS` connu.
 - [ ] **J-4** · P2 · S · _moi_ — **Voyage par fil** : trajet continu fait entre Dévidoir et Rouet. Restent
       Carène–Dérive et Frimas–Grésil : leur fil n'est pas encore dessiné dans le ciel.
@@ -123,7 +127,7 @@ Le code ne contient aucune réflexion de l'environnement : l'eau ne prend que la
 ### 5.2 Ce qui manque au ciel et à l'air
 
 - [ ] **N-7** _(ciel fait ; reste l'ombre dessinée au sol)_ · P2 · M — **Nuages d'Osier** : il n'y en a aucun. Leur ombre doit glisser sur les collines.
-- [ ] **N-8** · P2 · M — **Aurores de Frimas** : elles portent le mécanisme de l'astre (§6.5).
+- [x] **N-8** — **Aurores de Frimas** : elles portent le mécanisme de l'astre (§6.5).
 - [x] **N-9** · P2 · M — **La Veilleuse** : granulation, taches, arches ; la voir gonfler et vieillir.
 - [ ] **N-10** · P3 · S — **Neige et givre** qui tombent (Lisière la nuit, Frimas).
 - [ ] **N-11** · P3 · S — **Poussière** : sable qui file sur Ourlet, craie sur Reflux.
@@ -139,7 +143,7 @@ Le code ne contient aucune réflexion de l'environnement : l'eau ne prend que la
 ### 5.4 Un secret par cours d'eau
 
 - [x] **Osier** — la rivière coule en rond : on plonge en aval, on ressort à la source.
-- [ ] **N-16** · P2 · M — **Reflux** : le torrent monte ; le suivre mène au bassin du haut.
+- [x] **N-16** — **Reflux** : le torrent monte ; le suivre mène au bassin du haut.
 - [ ] **N-17** · P3 · S — **Lisière** : le ruisseau de fonte n'existe qu'à l'aube, et dessine une entrée.
 - [ ] **N-18** · P3 · S — **Soufflet** : les fleuves de brume coulent vers la porte du lac (so7).
 - [ ] **N-19** · P3 · S — **Frimas** : le courant sous la glace mène aux sphères noires (fr7).
@@ -163,12 +167,12 @@ vrai joueur atteint chaque lieu critique dans sa fenêtre.
 - [ ] **A-3** · M — **Cœur** (di3), Cavité (di9), Racines (di10), Chambre d'écoute (di11) : leur vraie forme.
 - [ ] **A-4** · S — **Brèche du pôle** (di12) : fissure permanente, sortie de secours de la cavité.
 - [ ] **A-5** · S — **Prisonnier du cristal** (di8) : silhouette à 3 m sous la surface, une main levée.
-- [ ] **A-6** · M — Géodes chantantes (di5), Champ d'arcs-en-ciel (di4), Miroir (di13), Cénotaphe (di14).
-- [ ] **A-7** · S — Objets sur la face interne : elle est vide.
-- [ ] **A-8** · M — **Harmonique** : poussière qui flotte 78 s et retombe d'un bloc ; Écho inversé (ha3),
+- [ ] **A-6** · M — Géodes chantantes (di5), Miroir (di13), arc-en-ciel réel de 42°. _Faits_ : di4, di14.
+- [x] **A-7** — Objets sur la face interne : 961, la tête en bas.
+- [x] **A-8** — **Harmonique** : poussière qui flotte 78 s et retombe d'un bloc ; Écho inversé (ha3),
       Grotte du silence (ha6), Diapason géant (ha4).
-- [ ] **A-9** · M — **Navette** : fuseau creux, atelier, hublot. On monte sur un monde, on descend sur un
-      autre (5:00 et 16:00).
+- [x] **A-9** — **Navette** : fuseau creux, atelier, hublot. On monte sur un monde, on descend sur un autre
+      (5:00 et 16:00). Reste : le Pilote ne connaît pas les deux quais.
 
 **Soufflet** (EVO-09) — P2
 
@@ -181,13 +185,14 @@ vrai joueur atteint chaque lieu critique dans sa fenêtre.
 
 **Reflux** (EVO-10) — P2
 
-- [ ] **A-15** · M — **Cascade montante** de 20 m (avec N-16).
-- [ ] **A-16** · S — Échafaudages de 19:00 ; heure du Pont gravée sur une dalle.
-- [ ] **A-17** · S — Traces de pas déjà là, qui s'effacent sous le joueur (re5) ; re14, re15.
-- [ ] **A-18** · S — Paroi de la gorge trop sombre.
-- [ ] **A-19** · M — Vaisseau posé sur une pièce mobile : il n'est pas porté.
+- [x] **A-15** — **Cascade montante** de 20 m (avec N-16).
+- [x] **A-16** — Échafaudages de 19:00 ; heure du Pont gravée sur une dalle.
+- [x] **A-17** — Traces de pas déjà là, qui s'effacent sous le joueur (re5) ; re14, re15.
+- [x] **A-18** — Paroi de la gorge trop sombre.
+- [x] **A-19** — Vaisseau posé sur une pièce mobile : il est porté.
 - [ ] **A-20** · S — La « vidéo à l'envers » : filmer 10 s, inverser, elle doit paraître normale.
-- [ ] **A-21** · M — **Remous** : chaque zone rejoue ses 30 secondes, un rocher tombe 44 fois.
+- [x] **A-21** — **Remous** : chaque zone rejoue ses 30 secondes, un rocher tombe 44 fois.
+- [ ] **A-21b** · P3 · S — Remous : en sortir à reculons ; rm4, rm6 à rm9 n'ont rien de construit.
 
 **Cendre** (EVO-15) — P3
 
@@ -241,10 +246,12 @@ Fiche : `docs/mondes/carene.md`.
 - [ ] **A-42b** · P2 · S — **Finir la Graine** : supports et petits objets presque noirs à l'intérieur ;
       309 000 triangles à tous les préréglages (180 000 visés en Moyen) ; le Métier ne joue pas encore les
       accords au passage des astres.
-- [ ] **A-43** · P3 · L — **Frimas** (EVO-16, `frimas.md`) : trois rideaux d'aurore qui dressent des murs
+- [x] **A-43** — **Frimas** (EVO-16, `frimas.md`) : trois rideaux d'aurore qui dressent des murs
       de givre toutes les 4 min ; Île de cristal qui sombre à 18:00 ; Station de glace portée par un mur.
-- [ ] **A-44** · P3 · S — **Grésil**, **Balise**, **Errante** : fresques en lumière rasante ; station qui
-      pivote et émet à 20:30 ; chevauchée de la queue vers 10:00.
+- [x] **A-44** — **Grésil**, **Balise** : fresques en lumière rasante ; station qui pivote et émet à 20:30.
+- [ ] **A-44b** · P3 · S — **Errante** : chevauchée de la queue vers 10:00.
+- [ ] **A-43b** · P2 · S — Finir Frimas : alléger ; noms et indices de fr7 et fr9, voix de `K-fr3` (ils parlent
+      encore d'océan) ; décor propre de gs3 à gs5.
 - [ ] **A-45** · P3 · M — **L'Ombrelle** (EVO-15, `ombrelle.md`) : voile de 240 m, ombre qui passe de 55 à
       14 m. Demande la brique des ombres (A-28).
 

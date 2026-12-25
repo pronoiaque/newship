@@ -58,7 +58,7 @@ export class Structures {
   }
 }
 
-function distance(p: Vec3, g: Segment): number {
+export function distance(p: Vec3, g: Segment): number {
   const ab = sub(g.b, g.a);
   const ap = sub(p, g.a);
   const k = Math.min(1, Math.max(0, dot(ap, ab) / Math.max(dot(ab, ab), 1e-9)));

@@ -272,7 +272,8 @@ rayon nominal). Le radar, le mini-globe et l'altimètre lisent tous cette même 
 - **Reflux** : chaque élément reconstructible a une **courbe d'assemblage** `a(t)` ; sa collision
   n'existe qu'à partir de `a ≥ 1` (Pont entier de 15:00 à 19:00).
 - **Frimas** : l'« océan » est une surface **non portante** (on s'enfonce, givrage) ; les îles sont des
-  volumes SDF dont la hauteur suit `t` (elles coulent à 18:00).
+  volumes SDF dont la hauteur suit `t` (elles coulent à 18:00). *Remplacé par EVO-16 : banquise solide
+  et murs d'aurore, voir `mondes/frimas.md`.*
 - **Rouet** : la roue est un repère tournant propre ; l'entrée s'aligne toutes les 60 s par
   construction de la rotation.
 

@@ -1,0 +1,25 @@
+{
+  "id": "rotin",
+  "repliques": [
+    { "texte": "La jambe me lance. Vent d’est avant midi. Ou alors c’est la soupe d’hier.", "quand": "matin" },
+    { "texte": "Pour un premier jour, fais donc le tour d’Osier. On ne connaît pas sa maison tant qu’on ne l’a pas vue par le toit.", "quand": "matin" },
+    { "texte": "Je dessine Soufflet depuis ce matin. Le temps de tremper la plume, il a changé de taille.", "quand": "apres-midi" },
+    { "texte": "Je repasse mes vieux tracés. Ici, j’avais écrit « danger ». J’ai oublié lequel, alors je contourne.", "quand": "apres-midi" },
+    { "texte": "Des ciels rouges, j’en ai traversé. Toujours en coque, jamais sur une chaise. J’aimais mieux la coque.", "quand": "rouge" },
+    { "texte": "Si tu décolles par ce temps, garde la Veilleuse dans le dos. C’est le seul conseil qui me reste.", "quand": "rouge" },
+    { "texte": "J’ai allumé la lanterne de la fenêtre. Avec cette lumière, une coque qui rentre pourrait rater la maison.", "quand": "rouge" },
+    { "texte": "Tu as enjambé la latte pourrie sans baisser les yeux. Il faut un an de visites pour apprendre cette latte.", "sait": ["F-BOUCLE"] },
+    { "texte": "Vime calculait déjà sur ma nappe, avec la pointe du couteau. Tu souris. Tu as vu d’autres nappes ?", "sait": ["F-VIME-CARNET"] },
+    { "texte": "Tu as dit « Vime » et tu as baissé la voix. Garde la suite pour demain, veux-tu ? Le couvert est déjà mis.", "sait": ["F-VIME-MESANGE"] },
+    { "texte": "Elle a choisi, tu dis ? Alors oui, c’est bien elle. Personne ne l’a jamais assise où elle ne voulait pas.", "sait": ["V-VIME"] },
+    { "texte": "Tu as vu ma petite fleur, sur le Fanal. Tout le monde a gravé son nom, moi j’avais de la place. Pas un mot à Jonc.", "sait": ["K-fa2"] },
+    { "texte": "Ton doigt continue mes lignes au-delà du papier. Recommence, moins vite. Je vais chercher une plume.", "sait": ["F-CARTE-FILS"] },
+    { "texte": "Six semaines pour dessiner cet anneau, et toi tu me donnes l’heure où il casse. Tu aurais pu passer plus tôt.", "sait": ["F-OURLET-CHUTES"] },
+    { "texte": "Une feuille plus grande ? La mienne s’arrête à la tour qui clignote. Qu’est-ce que tu comptes mettre derrière ?", "sait": ["V-CONFINS"] },
+    { "texte": "Encore là. Bien. Tiens-moi ce coin de carte, il rebique.", "fois": 2 },
+    { "texte": "Tu tournes autour d’une question depuis un moment. Pose-toi, coupe les gaz, on regardera la casse après.", "fois": 4 },
+    { "texte": "Le bol bleu, c’est le sien. Prends-le, va. Il s’abîme à ne pas servir.", "fois": 6 },
+    { "texte": "J’ai rendu ma place de pilote le jour où j’ai salué une chèvre en croyant saluer Jonc." },
+    { "texte": "De près, je n’y vois plus. De loin, je vois tout. Dommage, c’est de près qu’on dessine." }
+  ]
+}

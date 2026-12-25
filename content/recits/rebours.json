@@ -1,0 +1,423 @@
+{
+  "arc": "rebours",
+  "lieux": [
+    {
+      "id": "re1",
+      "voix": "carnet",
+      "description": "Un cirque de craie, criblé de trous à angles nets. La poussière rampe vers mes bottes. Un caillou tressaille, bondit et file droit dans le noir, sans un bruit. Un autre le suit. Je recule d’un pas.",
+      "titre": "La dalle qui passe",
+      "fragment": "Une dalle monte devant moi, lentement. Dessus, une gorge et un pont, gravés vingt-deux fois, une fois par minute depuis le lever. J’ai le temps de compter. D’abord des ponts en morceaux. À la quinzième minute, il est entier, et jusqu’à la dix-neuvième on peut y marcher. Après, il perd ses pierres une à une. La dalle est déjà loin.",
+      "porte": [
+        "F-REFLUX-PONT"
+      ],
+      "variantes": [
+        {
+          "description": "Rien ne tombe, ici. Les pierres quittent le sol d’un coup et s’en vont là-haut chercher leur place. Elles laissent leur moule dans la craie, propre comme le trou d’une dent. Ça sent le silex frotté.",
+          "fragment": "Je note vite, la dalle s’en va. À gauche, quinze traits, et les pierres d’un pont se rejoignent au-dessus d’une gorge. À droite, dix-neuf traits, et elles s’en vont. Entre les deux, pas une fente. Un trait par minute depuis le lever, j’ai vérifié. Il faudra traverser entre ces deux heures-là, ou apprendre à voler sans la Nasse."
+        }
+      ]
+    },
+    {
+      "id": "re2",
+      "voix": "carnet",
+      "description": "La gorge est si noire que ma lanterne n’en touche pas le fond. Des lampes pâles brûlent sur les deux rives. Les pierres du pont savent où aller, sans mortier ni maçon. Il faut juste leur laisser le temps.",
+      "titre": "Croquis du bord de la gorge",
+      "fragment": "Croquis. De mon côté, la rampe. En face, une porte dans la paroi, juste au bout du tablier, et rien d’autre, ni rue ni escalier. Au-dessus de la porte, un rayonnage gravé la tête en bas, chargé de pelotes de fil écrit. Des archives, donc, et rangées à l’envers. Tout ce pont pour aller y lire. J’écris sur mon plan : l’Archive inversée.",
+      "porte": [
+        "K-re2"
+      ],
+      "variantes": [
+        {
+          "description": "L’air remonte de la gorge, sec et froid. Je pose la main sur la craie de la pile. Elle vibre un peu, vers le haut. Les joints sont si fins que mon ongle n’y entre pas.",
+          "fragment": "Les pierres du tablier ont toutes une marque au dos : un petit peigne, la tête en bas. La même marque, haute comme trois Jonc, est taillée sur l’autre rive autour d’une porte. J’ai cherché un second chemin vers cette porte. Il n’y en a pas. Au bout du pont, c’est une archive, et à en croire l’enseigne, tout y est inversé."
+        }
+      ]
+    },
+    {
+      "id": "re3",
+      "voix": "tisserand",
+      "description": "Une salle ronde creusée dans la craie. Les rayonnages sont au plafond et les écheveaux pendent vers le haut. J’ai mal au cou, un peu mal au cœur aussi. Quelque part, une goutte remonte dans sa fissure.",
+      "titre": "L’écheveau du plafond",
+      "fragment": "Ourdisse. Voici le troisième accord. J’ai noué cette mélodie à l’envers. Pour l’entendre juste, pars du dernier nœud et remonte au premier, sinon la Graine restera sourde. Et tiens bien ton journal. Elle sait tout rejouer, mais elle n’y comprend rien. Il lui faut un témoin, quelqu’un de vivant, qui regarde et qui note. Ce que tu auras écrit, elle le mangera. Elle n’a pas d’autre pain.",
+      "porte": [
+        "A-REBOURS",
+        "V-TEMOIN"
+      ],
+      "variantes": [
+        {
+          "description": "Mes pas sonnent avant que je pose le pied. Des milliers de nœuds dorment sur des étagères accrochées au plafond, étiquettes retournées. Une seule pelote pend assez bas pour ma main. Elle a servi plus que les autres.",
+          "fragment": "Trois accords, et voici le dernier. Qui chante cette mélodie telle qu’elle est nouée ne chante rien : prends-la par la queue et remonte jusqu’à sa tête. Trame demande pourquoi il faut un témoin. Parce que la Graine a faim. Le fil ne lui suffit pas. Elle se nourrit d’un journal, rempli par quelqu’un qui a vu et compris. Sans lui, elle jeûne. Ourdisse."
+        }
+      ]
+    },
+    {
+      "id": "re4",
+      "voix": "carnet",
+      "description": "Des tours à moitié faites, des rues éclairées par des lampes froides. Un pan de mur glisse à ma hauteur, me dépasse et se cale au deuxième étage. Personne aux fenêtres. Les fenêtres elles-mêmes arrivent une à une.",
+      "titre": "Les entailles de l’entrée",
+      "fragment": "À l’entrée, vingt-deux entailles, une par minute depuis le lever. À chacune, la ville est dessinée un peu plus haute. À la vingt et unième, il lui manque encore un toit. À la vingt-deuxième, il ne manque rien, et le même coup de burin raye tout le dessin, la ville, le ciel et la marge. Finie et rayée à la même minute. Personne n’a dû y dormir.",
+      "porte": [
+        "K-re4"
+      ],
+      "variantes": [
+        {
+          "description": "La craie craque partout, doucement, à l’envers : le bruit enfle, puis s’arrête net. J’évite les creux du sol, d’où une pierre peut partir. Sur un linteau, des signes accrochent ma lanterne.",
+          "fragment": "Je suis la frise du linteau avec le doigt. Même ville, minute après minute. Une tour gagne un étage, une autre son escalier. La dernière pierre se pose à vingt-deux minutes, et la frise s’arrête là, noire, brûlée dans l’épaisseur. J’ai cherché la suite derrière le mur. Il n’y en a pas, ni pour la ville, ni pour le ciel qu’on voyait au-dessus."
+        }
+      ]
+    },
+    {
+      "id": "re5",
+      "voix": "carnet",
+      "description": "Des traces de pas traversent la poussière. La semelle gauche a une pièce en losange, cousue de travers. Je lève ma botte gauche. Même losange, même couture. Je n’ai pourtant jamais mis les pieds ici.",
+      "titre": "La dalle aux empreintes",
+      "fragment": "Sur la dalle, une silhouette marche, et ses empreintes sont gravées devant elle. J’ai voulu tricher. Je décide d’aller au rocher plat : les traces y vont. Je change d’avis et je coupe à droite. Elles coupaient déjà à droite, je les avais mal regardées. Chaque pas que je pose efface sa marque. Derrière moi, la poussière est lisse.",
+      "porte": [
+        "K-re5"
+      ],
+      "variantes": [
+        {
+          "description": "La poussière est fine comme de la farine. Une piste la traverse, toute fraîche, avec une longue glissade au milieu. Au bout, une dalle gravée. Je la regarde au lieu de regarder mes pieds, et c’est là que je glisse.",
+          "fragment": "Deux pieds gravés, puis une flèche qui va des traces vers la jambe. J’ai mis un moment à l’admettre. Cette piste est la mienne, et je ne l’ai pas encore faite. Elle hésite devant la dalle : j’hésite devant la dalle. Elle repart vers la gorge, alors je sais où je serai dans une minute. Mes bottes reprennent les marques une à une."
+        }
+      ]
+    },
+    {
+      "id": "re6",
+      "voix": "carnet",
+      "description": "Un cadran de pierre, couché, large comme la place de Claie. Le sable y remonte dans sa vasque. L’aiguille tourne dans le mauvais sens. Autour, des stèles, les unes debout, les autres à plat.",
+      "titre": "Le cadran couché",
+      "fragment": "Un tour d’aiguille par minute, toujours en reculant. À chaque tour, une stèle se relève. Combien de stèles encore couchées ? Autant que de minutes avant la fin de la rangée, où la Veilleuse est gravée en train d’éclater. Les stèles pour les minutes, l’aiguille pour les secondes. Voilà donc le temps qu’il nous reste avant elle, au plus juste.",
+      "porte": [
+        "F-REFLUX-HORLOGE"
+      ],
+      "variantes": [
+        {
+          "description": "Le sable monte. Je mets la main au travers, il me chatouille la paume et continue vers le haut. L’aiguille est longue comme la Nasse et fait un petit vent en passant. Elle va à reculons.",
+          "fragment": "Au pied de l’aiguille, une étoile ouverte, avec ses éclats. Toutes les graduations se comptent à partir d’elle. Les minutes se lisent aux stèles encore couchées, les secondes à l’aiguille. Quand la dernière stèle sera debout et que l’aiguille touchera l’étoile gravée, la vraie éclatera. J’ai réglé mon sablier là-dessus. Il a fallu le retourner."
+        }
+      ]
+    },
+    {
+      "id": "re7",
+      "voix": "carnet",
+      "description": "En haut de la tour, un pavillon de pierre s’ouvre vers le ciel. J’y colle l’oreille. Mon propre « aïe ! » me parvient, très net. Ensuite seulement je me cogne le front, et je crie.",
+      "titre": "Le pavillon de pierre",
+      "fragment": "Sous les petits bruits, il y en a un grand. Il commence par une traîne, un roulement lointain qui n’en finit pas d’arriver. Il enfle, il se ramasse en un seul coup. Puis rien. Au bord du pavillon, on a gravé la Veilleuse qui éclate, et les ondes rentrent vers elle. C’est elle que j’entends, de très loin, l’écho d’abord et l’explosion ensuite.",
+      "porte": [
+        "K-re7"
+      ],
+      "variantes": [
+        {
+          "description": "Un escalier tourne jusqu’à une conque taillée dans la craie. Le vent n’y entre pas, il en sort. J’entends une pierre heurter une marche. Je me retourne. Rien. Puis la pierre se décroche et heurte la marche.",
+          "fragment": "Quatre bruits sont gravés autour de la conque, du plus proche au plus lointain. Un pas. Une pierre. Un pont. Le dernier est une étoile qui se déchire. Je le cherche longtemps, et je le trouve tout au fond, faible, dans le mauvais sens : le grondement au début, le choc à la fin. D’après l’horloge, la Veilleuse ne l’a pas encore poussé."
+        }
+      ]
+    },
+    {
+      "id": "re8",
+      "voix": "carnet",
+      "description": "Un jardin en terrasses, sans un souffle. Les tiges sont grises, cassantes, et pourtant ça sent la sève. Un pétale se décolle du sol, hésite le long de la tige et reprend sa place dans la fleur.",
+      "titre": "L’herbier retourné",
+      "fragment": "J’ai dessiné la même fleur trois fois, dans l’ordre où je l’ai vue. D’abord sèche, la tête contre terre. Puis ouverte, bleue, un peu fripée. Puis en bouton, vert, serré, sans une ride. Alfa va croire que j’ai mélangé les pages. Mais non. Les plantes d’ici commencent mortes, traversent leur floraison et finissent toutes neuves.",
+      "porte": [
+        "K-re8"
+      ],
+      "variantes": [
+        {
+          "description": "Les allées sont couvertes de feuilles mortes, sauf que le tas diminue. Elles remontent aux branches par deux, par trois. J’en retiens une entre les doigts. Elle tire un peu, et elle verdit.",
+          "fragment": "Pour l’herbier d’Alfa : une fleur, cueillie fanée. Dans ma main, les bords se sont défripés, la couleur est montée, puis les pétales se sont refermés l’un sur l’autre. J’ai cueilli une morte et je tiens un bouton. Encore un peu et ce sera une pousse. Je ne sais pas quoi écrire sur l’étiquette, ni dans quel sens la coller."
+        }
+      ]
+    },
+    {
+      "id": "re9",
+      "voix": "tisserand",
+      "description": "Les alvéoles montent jusqu’au plafond, pleines de fils blancs enroulés serré. Chaque rouleau a son étiquette. Au bout de la dernière rangée, trois étiquettes côte à côte. La troisième a été grattée jusqu’à la craie.",
+      "titre": "Le rayon des fins",
+      "fragment": "Lisse, catalogue des fins. Nous les avons écrites avant qu’elles arrivent, pour que personne ne dise : je ne savais pas. Première fin : Semer. Deuxième : Dénouer. Troisième : le rouleau manque, l’étiquette est grattée. Il y était quand j’ai compté, hier. J’ai demandé à tout le monde. On m’a conseillé de compter mieux.",
+      "porte": [
+        "K-re9"
+      ],
+      "variantes": [
+        {
+          "description": "Ça sent la craie et la laine froide. Je passe la main sur des milliers de rouleaux, et une lueur suit mes doigts. Vers le fond, elle s’interrompt : une alvéole vide, longue comme mon bras.",
+          "fragment": "On m’a confié le rangement des fins, une par alvéole. Dans celle-ci, Semer : beaucoup de fil, beaucoup de reprises. Dans celle-là, Dénouer : court, noué d’une traite. La suivante en contenait une autre, écrite comme les deux premières. On l’a vidée, puis on a frotté le nom. J’ai laissé le trou bien en vue. Qu’on me pose la question, au moins."
+        }
+      ]
+    },
+    {
+      "id": "re10",
+      "voix": "carnet",
+      "description": "Des grues de fil et de craie, hautes, muettes. Elles prennent un bloc déjà taillé et le rendent à la carrière. Un burin va et vient contre une pierre brute, et la pierre grossit.",
+      "titre": "Le bas-relief des maçons",
+      "fragment": "Sur le bas-relief, des maçons autour du pont entier. Je suis l’ordre des scènes : ils enlèvent la clé, puis les dalles, puis les piles, et ils s’en vont. Leur chantier est daté d’après le pont. Ici, la suite fabrique le début. Si je trouve le pont debout à la quinzième minute, c’est que quelqu’un, plus tard, l’aura démonté pierre par pierre.",
+      "porte": [
+        "K-re10"
+      ],
+      "variantes": [
+        {
+          "description": "Un chantier sans poussière. Les copeaux de craie sautent du sol et se recollent sous les ciseaux. Des cordes pendent, tendues par une charge qui n’est pas encore là. Sur un bloc, des dessins de tailleur.",
+          "fragment": "Consignes aux tailleurs, en images. Trouver le pont debout. En retirer la dernière pierre. La rendre à la carrière. Recommencer jusqu’à la gorge vide. Une main gravée montre plus tard, et de ce plus tard, une ligne revient tenir le pont de maintenant. J’ai relu trois fois. Ceux qui le déferont tout à l’heure sont ses bâtisseurs."
+        }
+      ]
+    },
+    {
+      "id": "re11",
+      "voix": "carnet",
+      "description": "Une terrasse nue, au bord du cirque. D’en bas me parviennent des chocs qui enflent et se coupent. Les lampes du pont et celles de la cité se suivent dans le noir, sur une seule ligne.",
+      "titre": "La table d’orientation",
+      "fragment": "La table montre le paysage d’un seul trait, sans lever le burin. Le pont y fait des boucles couchées. Puis un blanc. Puis les tours, grosses ou minces, serrées par groupes. J’ai déjà vu cette allure-là le long des fils. Des boucles, un blanc, des nœuds : ça se lit. De près, c’étaient des pierres. D’ici, le pont et la cité sont les mots d’une même phrase.",
+      "porte": [
+        "K-re11"
+      ],
+      "variantes": [
+        {
+          "description": "Le parapet a un creux, juste à la hauteur du menton. J’y pose le mien. Dans le cadre, il ne reste que le pont d’un côté, la cité de l’autre, et leur lueur de craie.",
+          "fragment": "Une ligne gravée court sous le parapet. Elle a la forme exacte de ce que je vois au-dessus : arches, vide, tours. Et cette ligne est de l’écriture, d’un bout à l’autre. Le pont ouvre la phrase, la cité la termine. Les tours qui manquent encore sont les derniers mots. Ils n’arriveront qu’à la vingt-deuxième minute, et je n’aurai pas le temps de les lire."
+        }
+      ]
+    },
+    {
+      "id": "re12",
+      "voix": "tisserand",
+      "description": "Le pupitre pivote sur un axe, comme une meule. Un seul nœud est tendu au milieu, usé des deux côtés. Par terre, deux creux dans la craie : on a lu ici debout, d’un bord puis de l’autre.",
+      "titre": "Le nœud du pupitre",
+      "fragment": "Lis-moi à l’endroit, je dis : le fil garde ceux qu’il tient. Tourne le pupitre et lis-moi à rebours. Je dis : le fil perd ceux qu’il tient. C’est le même nœud, noué par la même main, et je n’ai menti dans aucun sens. Chez nous, une parole lue d’un seul côté compte pour une demi-parole. Demande toujours à voir l’autre.",
+      "porte": [
+        "K-re12"
+      ],
+      "variantes": [
+        {
+          "description": "Une petite chambre, un siège de chaque côté du pupitre. Le nœud est à hauteur d’yeux. Quand je me penche à gauche, il brille. À droite, il s’éteint. Le bois porte deux marques de coudes.",
+          "fragment": "Leçon de Lisse aux plus jeunes. Prenez ce nœud. Dans un sens, il dit : nous avons bien fait. Lisez-le à rebours, il dit : nous avons mal fait. Ne cherchez pas lequel des deux est faux. La main qui l’a noué pensait les deux, la même nuit. Tous nos textes ont un envers qui les contredit. Lisez-le avant de me répondre."
+        }
+      ]
+    },
+    {
+      "id": "re13",
+      "voix": "tisserand",
+      "description": "Sous l’Archive, l’air ne bouge plus du tout. Des centaines de fils pendent du mur, tranchés à la même hauteur. Au sol, une paire de ciseaux gris, ouverte, sans un grain de poussière.",
+      "titre": "Le brin oublié",
+      "fragment": "J’ai regardé les bouts. Un fil usé s’effiloche, ceux-ci sont nets. Les lames sont passées sans trembler, et toujours sur la même fin, la troisième. Les deux autres n’ont rien. On a oublié un brin, dans l’angle, long comme un doigt. J’y lis un mot, sans son début ni sa suite : « …transmettre… ». Je le laisse où il est. Je n’ai dit à personne qu’il restait.",
+      "porte": [
+        "K-re13",
+        "R-TROISIEME"
+      ],
+      "variantes": [
+        {
+          "description": "Les marches s’arrêtent dans une crypte basse. Les fils du mur sont éteints, coupés court, et ma lanterne leur fait des ombres de cils. Dans un coin, un reste de brin accroche la lumière.",
+          "fragment": "Pour qui voudra réparer. N’accusez ni l’âge ni l’humidité. Semer est intact, Dénouer aussi. Seule la troisième fin a été coupée, nœud après nœud, par une main qui savait lire et qui voulait qu’on n’en parle plus. Il reste un bout collé au mur par la cire : « …transmettre… ». Quoi, et à qui, c’était sur le morceau d’après."
+        }
+      ]
+    },
+    {
+      "id": "re14",
+      "voix": "carnet",
+      "description": "Des blocs renversés, noircis d’un côté. Je frotte, et la suie me reste au bout des doigts. Ça sent le four. Autour, le sol est froid. Pas de cendre, pas de bois, rien qui ait pu brûler.",
+      "titre": "Relevé des ruines",
+      "fragment": "Au lever, les ruines du pont sont déjà brûlées. Toutes les faces cuites regardent le même côté du ciel, celui où passe la Veilleuse. Pour noircir un pont entier d’aussi loin, il faut une étoile qui éclate. La nôtre est pourtant là, d’un seul morceau. Mais sur Reflux, les pierres tombent vers le haut, et la brûlure arrive avant le feu. Le feu est pour plus tard.",
+      "porte": [
+        "K-re14"
+      ],
+      "variantes": [
+        {
+          "description": "Un chaos de craie et de joints fondus : voilà ce que le pont est au réveil. Une goutte de pierre vitrifiée pend sous un bloc. Elle est dure, froide, et l’étoile s’y reflète en rouge.",
+          "fragment": "Je dessine les brûlures avant qu’elles changent. À la première minute du jour, elles sont franches, profondes. Ensuite la craie blanchit, elle guérit. Je remonte donc jusqu’à la blessure : une lumière assez forte pour fondre un pont, venue d’un seul côté. Je lève les yeux vers la Veilleuse. C’est son explosion, et Reflux en porte la marque d’avance."
+        }
+      ]
+    },
+    {
+      "id": "re15",
+      "voix": "carnet",
+      "description": "Un monolithe noir sort de la plaine, penché comme un saule après la tempête. Autour, les pierres vont et viennent. Lui, il s’effrite : un éclat se détache, et l’éclat tombe. Vers le bas.",
+      "titre": "La face abritée du pilier",
+      "fragment": "J’ai posé un caillou sur le rebord : il y reste. J’ai fait le tour : mes empreintes viennent après mes pas, comme à la maison. Tout Reflux recule, et le pilier avance avec moi, une seconde après l’autre. Il est bien le seul. Sa tête est taillée en biseau. J’ai suivi l’angle avec le bras tendu. Au bout de mon doigt, il y a la petite lune, Remous.",
+      "porte": [
+        "F-REFLUX-PILIER"
+      ],
+      "variantes": [
+        {
+          "description": "La pierre est noire, grenue, froide d’un seul côté. Des signes courent sur la face à l’abri du vent. Je m’y adosse une minute. Pour la première fois sur cette planète, mon ventre se dénoue.",
+          "fragment": "Trois dessins. Un éclat qui remonte vers son mur. Une fleur qui rentre dans son bouton. Puis le pilier, avec un grain de sable qui tombe à son pied. Dans toute la frise, il n’y a que lui qui vieillisse dans le bon sens. À ma hauteur, une encoche de visée traverse la pierre. J’y mets l’œil et je trouve Remous, la lune de Reflux, pile au milieu."
+        }
+      ]
+    },
+    {
+      "id": "re16",
+      "voix": "vannier",
+      "description": "Je monte dix marches et je me retrouve dix marches plus bas. J’essaie en courant, c’est pire. Dans une niche, une étagère en osier, tressée comme chez nous, avec un bocal de résine et un mot.",
+      "titre": "Le mot du palier",
+      "fragment": "À qui passera : arrête de grimper, descends. C’est en descendant qu’on monte, j’y ai laissé une matinée et mes genoux. Au bout, tu sors au pied du grand pilier noir. Rien n’y tombe, rien n’y saute, on n’y prend pas de caillou dans la figure. Pose ton panier là et attends que le pont soit debout. Je te laisse de la résine. Rends le bocal.",
+      "porte": [
+        "K-re16"
+      ],
+      "variantes": [
+        {
+          "description": "Les marches glissent sous mes bottes, toujours vers le bas. Dans le mur, une étagère d’osier tient par trois clous de cuivre. Un gobelet, une pelote de ficelle, une carte pliée. Du travail de Vannier, et vieux.",
+          "fragment": "Inventaire du palier. Un gobelet. De la ficelle. Une carte, fausse. Tu vas attendre, parce que le pont ne se presse pour personne, alors autant choisir l’endroit. Prends l’escalier à contresens, il te mène au pied du pilier noir. Là, les pierres restent par terre, comme des pierres honnêtes. J’y ai fait la sieste sans rien recevoir sur le crâne."
+        }
+      ]
+    },
+    {
+      "id": "re17",
+      "voix": "tisserand",
+      "description": "La porte est entrouverte, mais de l’autre côté. J’entends le loquet avant de le toucher. Des nœuds courent sur tout le cadre, et l’air qui passe dessous sent la laine chauffée.",
+      "titre": "Le linteau de la porte",
+      "fragment": "Ourdisse, à l’élève qui court. Tu veux prendre le Chant par la queue, et tu ne l’as jamais entendu. Comment sauras-tu que tu le retournes ? Va d’abord l’écouter dans son sens, jusqu’à le fredonner sans y penser. Reviens ensuite le lire à rebours. J’ai fait l’erreur avant toi. J’ai chanté du bruit pendant trois jours, avec beaucoup de conviction.",
+      "porte": [
+        "K-re17"
+      ],
+      "variantes": [
+        {
+          "description": "Un cadre de fils ivoire dans un mur de craie. Je pousse, rien. Je tire, rien. Je m’éloigne, et la porte bâille derrière moi. Le linteau est couvert de nœuds, pour les gens têtus, je suppose.",
+          "fragment": "On me demande pourquoi cette porte s’ouvre dans le dos. C’est pour ralentir les gens. Sur une étoffe, on apprend l’endroit avant de reconnaître l’envers. Avec le Chant, pareil. Que l’oreille le reçoive d’abord comme il fut chanté. Ensuite, qu’on le reprenne de la fin au début, et il s’ouvrira. Ourdisse, qui passe cette porte en sifflotant."
+        }
+      ]
+    },
+    {
+      "id": "rm1",
+      "voix": "tisserand",
+      "description": "Un rocher bascule, roule, s’arrête contre un autre. La poussière retombe. Puis le rocher est de nouveau en haut, et il bascule. Même bruit, même nuage. Une borne de fil ivoire marque le bord du cercle.",
+      "titre": "La borne du cercle",
+      "fragment": "Halte, toi qui marches. Au-delà de la borne, trente secondes tournent en rond, et la lune est pleine de cercles pareils. Si tu es déjà dedans, ne va pas droit devant : tu reviendrais au départ avec le rocher. Regarde le milieu et recule. Un talon, puis l’autre, sans te retourner. Le cercle ne laisse passer que les dos.",
+      "porte": [
+        "F-REMOUS-BOUCLE"
+      ],
+      "variantes": [
+        {
+          "description": "La poussière de Remous dessine des ronds. Dans chacun, le même tourbillon se lève, penche, se couche et recommence. Je compte entre mes dents. J’arrive toujours au même nombre.",
+          "fragment": "Compte avec moi : à trente secondes, le tourbillon se relève, et tout ce qu’il a pris avec lui recommence. Il y en a partout sur cette lune. Nous avons cherché la sortie longtemps. Elle est dans ton dos. Qui avance revient au début, qui marche à reculons se retrouve dehors. Pas d’élan, pas de saut. Garde les yeux sur le tourbillon jusqu’au dernier pas."
+        }
+      ]
+    },
+    {
+      "id": "rm2",
+      "voix": "carnet",
+      "description": "Une étagère tisserande, de guingois, au bord d’un cercle. Un rocher tombe derrière. Le gobelet du haut tremble, glisse, se casse. Je me baisse pour ramasser les morceaux. Le gobelet est sur l’étagère.",
+      "titre": "L’étagère qui se remplit",
+      "fragment": "Essais. Je prends le gobelet : au tour suivant, ma main est vide. Je raye la planche au clou : plus de rayure. Je lis les trois nœuds gravés dessous : ceux-là, je les sais encore. Rien ne passe d’un tour à l’autre, sauf ce que j’ai dans la tête. Et si une journée entière tournait ainsi, ce serait la même machine, en plus grand.",
+      "porte": [
+        "K-rm2"
+      ],
+      "variantes": [
+        {
+          "description": "Je connais ce rocher. Il va heurter le gros, perdre un éclat et s’immobiliser. Voilà. Sur l’étagère à côté, les objets sursautent tous ensemble, puis reprennent leur place pour le choc suivant.",
+          "fragment": "J’ai rempli mes poches à l’étagère, et mes poches se sont vidées au tour d’après. J’ai écrit sur la planche, la planche est redevenue propre. Au quatrième rocher, je savais dans quel ordre tout tombe, et cela, le cercle ne me l’a pas repris. La grande boucle, celle qui me ramène au hamac, doit marcher pareil : j’en sors les mains vides, en sachant mieux."
+        }
+      ]
+    },
+    {
+      "id": "rm3",
+      "voix": "tisserand",
+      "description": "Des instruments en cercle, tournés vers un carré de sol nu. Des pinces, des tendeurs, un siège. Au milieu, la poussière sursaute toutes les trente secondes. Un nœud pend à la poignée du plus gros tendeur.",
+      "titre": "Le nœud du tendeur",
+      "fragment": "Ourdisse, établi de Remous. Serrage du matin : douze secondes, le tour a lâché. Serrage du soir : trente, et il tient. Je m’arrête là. La Graine devra retenir bien davantage, et je préfère rater ici, sur une lune vide, avec un caillou. Trame dit que je joue. Je réponds que je fais mes gammes. Nous avons raison tous les deux.",
+      "porte": [
+        "K-rm3"
+      ],
+      "variantes": [
+        {
+          "description": "Les fils de mesure vibrent encore entre les montants. Une odeur de métal frotté, et le froid. Au sol, des cercles tracés au compas, barrés, retracés un peu plus larges.",
+          "fragment": "Avant la Graine, des petites boucles pour apprendre. Nous avons pris cette lune parce qu’elle ne gêne personne. Dans chaque cercle, je noue un tour, je le règle, je regarde s’il recommence bien. Dix secondes, vingt, trente. Le rocher est un bon élève, il retombe toujours au même endroit. Quand ceux-ci tiendront sans moi, nous nouerons la vraie. Ourdisse."
+        }
+      ]
+    },
+    {
+      "id": "rm4",
+      "voix": "tisserand",
+      "description": "Un fil tendu entre deux piquets, nœud après nœud. Les premiers sont espacés. Ensuite, le même nœud revient, encore et encore, serré contre le précédent, jusqu’au bout du fil. Je passe le Peigne lentement.",
+      "titre": "Le fil des essais",
+      "fragment": "Lisse, journal des essais. Neuvième essai : trois volontaires, un cercle de trente secondes. Il s’est fermé sur eux et nous ne savons pas le rouvrir. Neuvième essai, une heure plus tard : ils se saluent, ils sourient, ils se saluent. Neuvième essai, un an après. Je les appelle par leur nom. Ils n’ont pas encore entendu. J’ai cessé de changer la date.",
+      "porte": [
+        "K-rm4"
+      ],
+      "variantes": [
+        {
+          "description": "Le journal est noué au piquet, à l’abri d’une pierre. Le fil est gris, sauf à un endroit où des doigts l’ont tenu souvent. Derrière, un rocher tombe, puis tombe.",
+          "fragment": "Lisse. Je note ce qu’on m’a demandé de ne pas noter. Les premiers cercles n’étaient pas vides. Des nôtres y sont entrés pour voir, et le tour s’est refermé. Trente secondes, puis les mêmes trente. Ils n’ont ni faim ni sommeil. Ils ne savent pas. Je leur parle depuis le bord. À chaque tour, c’est la première fois. Pour eux, ce soir-là n’aura pas de lendemain."
+        }
+      ]
+    },
+    {
+      "id": "rm5",
+      "voix": "carnet",
+      "description": "Cinq silhouettes hautes, en rond, sans visage, une couronne de fils autour de la tête. L’une tend un fil à l’autre. L’autre ouvre la main. Le fil n’arrive pas. L’une tend un fil à l’autre.",
+      "titre": "Ce que j’ai vu au bord du cercle",
+      "fragment": "Un seul brin ferme leur cercle, au ras du sol. J’ai passé un doigt dessous et j’ai tiré un peu. Le geste s’est arrêté. La silhouette au fil a tourné la tête vers moi, pour la première fois. Puis son bras est devenu clair, et j’ai vu les pierres au travers. J’ai lâché. Elle a repris sa place, et elle a tendu le fil.",
+      "porte": [
+        "K-rm5"
+      ],
+      "variantes": [
+        {
+          "description": "Je reste au bord du cercle. Dedans, une silhouette noue, une autre tient, les trois dernières se penchent pour voir. Trente secondes. Les mains repartent du début. Leurs couronnes sont presque transparentes. Je n’ose pas tousser.",
+          "fragment": "À côté, un autre cercle, vide. Le brin qui le fermait a été coupé, une lame de fil est encore plantée là. Le sol garde la place de deux pieds, et aucune trace qui en parte. On a donc déjà brisé une de ces boucles. Personne n’en est sorti, il n’y avait plus personne. Je regarde les cinq autres. J’ai déjà la main sur leur brin. Je la retire."
+        }
+      ]
+    },
+    {
+      "id": "rm6",
+      "voix": "tisserand",
+      "description": "Deux cercles se frôlent sans se toucher. Entre eux, une bande de sol calme, à peine plus large que mes épaules, et une fente dans la roche. Une étagère de fil tient à l’entrée, avec une lampe éteinte.",
+      "titre": "La consigne de l’étagère",
+      "fragment": "Matériel pour le centre : une corde, une lampe, des genoux solides. N’entre dans aucun cercle, passe entre les deux. Celui de gauche et celui de droite ne recommencent pas ensemble, et la roche a cédé là où ils tirent chacun de leur côté. La faille descend jusqu’au milieu de la lune. Rentre les coudes. Remets la lampe en remontant.",
+      "porte": [
+        "K-rm6"
+      ],
+      "variantes": [
+        {
+          "description": "À gauche, un caillou tombe. À droite, un autre l’imite, un peu en retard. Au milieu, une fissure d’où sort un air parfaitement égal. Sur l’étagère, des pelotes, des crochets, un gant bien trop long pour moi.",
+          "fragment": "Rangement de l’équipe du fond. Gants en haut, pelotes en bas. Rappel pour les distraits : le sol s’est fendu entre les deux boucles, et c’est notre porte. Un pas à gauche, tu recommences. Un pas à droite aussi. Tout droit, tu descends, et au bout de la faille tu es au centre de Remous. Un gant manque. Il recommence sans doute quelque part."
+        }
+      ]
+    },
+    {
+      "id": "rm7",
+      "voix": "carnet",
+      "description": "Plus un bruit. Des grains de poussière sont suspendus à hauteur de mon nez, et aucun ne descend. Au milieu de la salle, un éclat noir, gros comme le poing, pris dans des fils ivoire.",
+      "titre": "Page écrite au centre",
+      "fragment": "J’ai lâché mon crayon. Il est resté où je l’ai lâché. J’ai agité ma lanterne, et son ombre est restée sur le mur. Autour de l’éclat, une étiquette nouée : « Graine, un morceau. Ne pas rapprocher du reste. » Dehors, les cercles recommencent sans fin. Ici, rien ne recommence, parce que rien ne passe. Ce bout de caillou tient une seconde et ne la lâche plus.",
+      "porte": [
+        "K-rm7"
+      ],
+      "variantes": [
+        {
+          "description": "La faille débouche dans une salle ronde. Une goutte est arrêtée à mi-chute, parfaitement lisse. Je la contourne. Au centre, sur un socle, quelque chose de noir avale la lueur de ma lanterne.",
+          "fragment": "J’essaie de noter l’heure, mais mon sablier ne coule plus. La chose du socle est un fragment, avec une cassure nette d’un côté. La forme entière est dessinée dessous : un point noir dans un cocon de fils, et un seul nom, la Graine. Il lui manque exactement ce bout-là. Je l’écarte de la main. La goutte, là-bas, n’a toujours pas fini de tomber."
+        }
+      ]
+    },
+    {
+      "id": "rm8",
+      "voix": "tisserand",
+      "description": "Une plaque haute comme une porte, couverte de nœuds si serrés qu’on dirait du cuir. Pas de poignée. Au pied, un petit tas de fils gris, des bouts de couronnes. Je n’y touche pas.",
+      "titre": "La plaque du Sceau",
+      "fragment": "Trame. Je scelle ce lieu et je veux qu’on sache ce qu’il y a dessous. On a essayé la Graine ici. Des nôtres tournent encore dans les cercles. D’autres se sont éteints quand nous avons voulu les en sortir. Personne ne pourra dire que le prix était inconnu. Nous l’avons compté, puis nous sommes remontés tisser la grande. Ai-je protesté assez fort ?",
+      "porte": [
+        "V-GRAINE-ESSAI"
+      ],
+      "variantes": [
+        {
+          "description": "Le Sceau est froid. Des bandes de nœuds s’y croisent, chacune d’une main différente. L’une d’elles s’arrête au milieu, reprend, s’arrête encore. Autour, la poussière forme des ronds. Aucun ne vient jusqu’ici.",
+          "fragment": "Lisse. Fin des essais de Remous. Résultat : la Graine sait tenir une boucle. Coût : onze des nôtres, huit qui tournent, trois qui se sont effacés. Ourdisse a relu cette ligne sans un mot. Trame a demandé ce que coûterait une boucle plus grande. Personne n’a répondu, et le travail continue. Trame a posé le Sceau, j’y ajoute mon nœud. Nous savions. Je tiens à ce que ce soit noué."
+        }
+      ]
+    },
+    {
+      "id": "rm9",
+      "voix": "vime",
+      "description": "D’ici, Reflux pend au-dessus de ma tête, et ses tours poussent vers moi. Une longue-vue est sanglée au parapet avec de la ficelle d’osier. Sous la sangle, une page pliée en quatre.",
+      "titre": "La page sous la sangle",
+      "fragment": "J’ai cru que le pilier noir de Reflux visait cette lune. Erreur, et elle est de moi. Vu de la vigie, sa pointe passe à côté et continue. J’ai prolongé la ligne à la règle, puis à la longue-vue. Elle finit sur le point noir aux fils blancs, celui que les nœuds appellent la Graine. Remous était seulement sur le chemin. J’ai refait le calcul. J’ai froid.",
+      "porte": [
+        "K-rm9"
+      ],
+      "variantes": [
+        {
+          "description": "La vigie est un balcon sans toit. Reflux remplit le ciel, la tête en bas, et le pilier noir y fait une écharde. Un trait de craie barre le parapet. Au bout du trait, une page sous une pierre.",
+          "fragment": "Trois points sur une ligne. Le premier, le pilier. Le deuxième, moi, sur ce balcon. Pour le troisième, je n’attendais rien. J’ai pointé la longue-vue : un rond noir, un cocon de fils, la Graine. Le pilier la montre du doigt, et il faut monter jusqu’ici pour voir quoi. Vérifié trois fois, avec trois règles. La troisième était un manche de cuillère. Vime."
+        }
+      ]
+    }
+  ]
+}

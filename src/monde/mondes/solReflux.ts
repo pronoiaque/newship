@@ -8,6 +8,7 @@ import { type Vec3, add, dot, length, normalize, scale } from '../../physics/vec
 import { type Quat, qRegard } from '../../physics/quat';
 import type { Bruit } from '../forme/bruit';
 import { RepereCombe } from '../village/repere';
+import { Torrent } from './refluxTorrent';
 
 const G = REFLUX.gorge;
 const DEG = Math.PI / 180;
@@ -92,6 +93,8 @@ export class SolReflux {
   readonly pont: Site;
   readonly cirque: Site;
   readonly horloge: Site;
+  /** L'eau qui remonte la paroi, en face de la Cité. */
+  readonly torrent: Torrent;
   private readonly cosPont: number;
   private readonly empreintes = new Map<number, Empreinte[]>();
 
@@ -106,6 +109,7 @@ export class SolReflux {
     this.cite = new Site(re4, R, h0);
     const l = new RepereCombe(re2, R).local(re4);
     this.pont = new Site(re2, R, h0, Math.atan2(l.z, l.x) + G.tour_deg * DEG);
+    this.torrent = new Torrent(this.pont);
     this.cirque = new Site(re1, R, brut(re1));
     const c = new RepereCombe(re6, R).dir(0, -REFLUX.horloge.ecart_m);
     this.horloge = new Site(c, R, brut(re6));
@@ -147,10 +151,48 @@ export class SolReflux {
       const plat =
         lisse((G.plateauX_m + G.fondu_m - Math.abs(x)) / G.fondu_m) *
         lisse((G.plateauZ_m + G.fondu_m - Math.abs(z)) / G.fondu_m);
-      if (plat) h = entre(h, this.pont.h + G.marche_m * lisse((x - 2) / 26), plat);
-      h = entre(h, this.pont.h - G.profond_m, this.vide(x, z));
+      if (plat) h = entre(h, this.rive(x), plat);
+      h = this.gorge(x, z, h);
     }
     return this.empreintes.size ? h - this.creux(d, h) : h;
+  }
+
+  /** Les deux rives : l'autre domine. */
+  private rive(x: number): number {
+    return this.pont.h + G.marche_m * lisse((x - 2) / 26);
+  }
+
+  /** La gorge, puis le torrent, creusés dans `h`. */
+  private gorge(x: number, z: number, h: number): number {
+    const v = entre(h, this.pont.h - G.profond_m, this.vide(x, z));
+    return this.pont.h + this.torrent.creuser(x, z, v - this.pont.h);
+  }
+
+  /**
+   * Champ `s` d'un point au ras d'une paroi du torrent. La pente sous les pieds n'y dit rien du mur
+   * d'à côté : on le cherche dans huit directions. `y` : altitude du point.
+   */
+  serrer(s: number, d: Vec3, y: number): number {
+    if (s <= 0 || s > 2 || dot(d, this.pont.n) < this.cosPont) return s;
+    const { x, z } = this.pont.local(d);
+    if (!this.torrent.pres(x, z)) return s;
+    let min = s;
+    for (let i = 0; i < 8; i++) {
+      const [c, q] = [Math.cos((i * Math.PI) / 4), Math.sin((i * Math.PI) / 4)];
+      let avant = 0;
+      let bas = y - this.gorge(x, z, this.rive(x));
+      for (const r of [0.35, 0.8, 1.5, 2.3]) {
+        if (avant >= min) break;
+        const e = y - this.gorge(x + c * r, z + q * r, this.rive(x + c * r));
+        // Le mur coupe l'horizontale entre ces deux points ; penché, il est un peu plus près.
+        if (e < 0 && bas > 0) {
+          min = Math.min(min, 0.86 * (avant + ((r - avant) * bas) / (bas - e)));
+          break;
+        }
+        [avant, bas] = [r, e];
+      }
+    }
+    return min;
   }
 
   /** Part creusée de la gorge, de 0 à 1. */
@@ -165,6 +207,7 @@ export class SolReflux {
     if (dot(d, this.pont.n) > this.cosPont) {
       const { x, z } = this.pont.local(d);
       if (Math.abs(x) < G.large_m / 2 + 5 && Math.abs(z) < G.long_m + 5) return G.facteur;
+      if (this.torrent.pres(x, z)) return G.facteur;
     }
     return REFLUX.facteur;
   }
@@ -184,7 +227,8 @@ export class SolReflux {
     const tache = 0.5 + 0.5 * Math.sin(p.x * 0.031 + 2 * Math.sin(p.y * 0.023)) * Math.sin(p.z * 0.027 + p.y * 0.019); // prettier-ignore
     const plat = 0.56 + 0.1 * tache;
     const mur = lisse((pente - 0.06) / 0.25);
-    const m = 0.42 + 0.26 * lit;
+    // Au fond de la gorge, aucune étoile : la craie de ses parois y est plus claire.
+    const m = (0.42 + 0.26 * lit) * (this.dansGorge(normalize(p)) ? G.clarte : 1);
     return [
       entre(plat * 1.0, m * 0.86, mur),
       entre(plat * 0.985, m * 0.93, mur),

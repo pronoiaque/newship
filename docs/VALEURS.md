@@ -204,6 +204,7 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.bille.phase_deg` | 0 |
 | `RAILS.bille.incl_deg` | 0 |
 | `ORIENTATION_DEG.osier` | -133 |
+| `ORIENTATION_DEG.gresil` | 60 |
 | `ROTATION_PROPRE_S.pelote` | 120 |
 | `ROTATION_PROPRE_S.fuseau` | 30 | Culbute bout sur bout (EVO-12) |
 | `ROTATION_PROPRE_S.rouet` | 60 |
@@ -383,7 +384,7 @@ EVO-07. Le manteau de givre suit l'heure solaire du lieu ; formule partagée ent
 | `ATMOSPHERES.frimas.echelle` | 80 |
 | `ATMOSPHERES.frimas.trainee` | 0.5 |
 | `ATMOSPHERES.frimas.respirable` | false |
-| `ATMOSPHERES.frimas.couleur` | #bfe0f5 |
+| `ATMOSPHERES.frimas.couleur` | #35618f |
 | `ATMOSPHERES.frimas.givrante` | true |
 
 ## [relief]
@@ -649,8 +650,8 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | `ETALONNAGE.ourlet.teinte` | 40 |
 | `ETALONNAGE.ourlet.densite` | 4 |
 | `ETALONNAGE.ourlet.exposition` | 1.05 |
-| `ETALONNAGE.frimas.saturation` | -12 |
-| `ETALONNAGE.frimas.teinte` | 200 |
+| `ETALONNAGE.frimas.saturation` | 4 |
+| `ETALONNAGE.frimas.teinte` | 210 |
 | `ETALONNAGE.frimas.densite` | 14 |
 | `ETALONNAGE.frimas.exposition` | 1.1 |
 
@@ -871,6 +872,22 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `PNJ.appointNuit` | 0.05 |
 | `PNJ.appointJour` | 0.3 |
 
+## [recits]
+
+| Clé | Valeur | Rôle |
+|---|---|---|
+| `RECITS.apresMidi_s` | 600 | les habitants changent de propos |
+| `RECITS.rouge_s` | 1140 | le ciel rougit, les villageois rentrent |
+| `RECITS.descriptionMin` | 20 | mots |
+| `RECITS.descriptionMax` | 45 | mots |
+| `RECITS.fragmentMin` | 25 | mots |
+| `RECITS.fragmentMax` | 70 | mots |
+| `RECITS.descriptionCar` | 300 | caractères, page gauche du carnet |
+| `RECITS.fragmentCar` | 460 | caractères, page droite |
+| `RECITS.titreCar` | 44 | caractères, une ligne |
+| `RECITS.repliqueCar` | 170 | caractères, ruban de parole |
+| `RECITS.finCar` | 420 | caractères, une page de fin |
+
 ## [voix]
 
 | Clé | Valeur |
@@ -984,6 +1001,84 @@ Le Chant, la croûte à deux faces, la cavité. Figures et seuils : `docs/mondes
 | `DIAPASON.ouvrages.salle_m` | 31 |
 | `DIAPASON.gouffre.large_m` | 48 |
 | `DIAPASON.gouffre.profond_m` | 28 |
+| `DIAPASON.breche.large_m` | 3 |
+| `DIAPASON.breche.long_m` | 10 |
+| `DIAPASON.breche.levre_m` | 4 |
+| `DIAPASON.breche.margelle_m` | 12 |
+| `DIAPASON.breche.plat_m` | 16 |
+| `DIAPASON.breche.fondu_m` | 24 |
+| `DIAPASON.breche.vue_m` | 60 |
+| `DIAPASON.prisonnier.pas_m` | 6 |
+| `DIAPASON.prisonnier.pan_m` | 3.2 |
+| `DIAPASON.prisonnier.fond_m` | 3 |
+| `DIAPASON.objets.essais` | 9000 |
+| `DIAPASON.objets.dur` | 0.86 |
+| `DIAPASON.objets.ras` | 0.12 |
+| `DIAPASON.objets.penteMin` | 0.9 |
+| `DIAPASON.objets.case_m` | 6 |
+| `DIAPASON.objets.marge_m` | 2 |
+| `DIAPASON.cavite.cannelures` | 16 |
+| `DIAPASON.cavite.cannelure_m` | 1 |
+| `DIAPASON.cavite.facteurCoeur` | 0.9 |
+| `DIAPASON.cavite.perle_m` | 3.4 |
+| `DIAPASON.cavite.oculus_m` | 7 |
+| `DIAPASON.cavite.oculusHaut_m` | 7.5 |
+| `DIAPASON.cavite.gradins` | 5 |
+| `DIAPASON.cavite.gradin_m` | 2.8 |
+| `DIAPASON.cavite.scene_m` | 5 |
+| `DIAPASON.cavite.penteGradins` | 0.3 |
+| `DIAPASON.cavite.fondBreche_m` | -20 |
+| `DIAPASON.cavite.piedRacine_m` | 3 |
+| `DIAPASON.cavite.brume` | 0.0013 |
+| `DIAPASON.lieux.prismes` | 70 |
+| `DIAPASON.lieux.repos` | 0.55 |
+| `DIAPASON.lieux.cadres` | 7 |
+| `DIAPASON.lieux.cenotaphe_m` | 7 |
+
+### [harmonique] — EVO-08
+
+Poussière, Écho inversé, Diapason géant, Grotte du silence.
+
+| Clé | Valeur |
+|---|---|
+| `HARMONIQUE.poussiere.periode_s` | 90 |
+| `HARMONIQUE.poussiere.chant_s` | 12 |
+| `HARMONIQUE.poussiere.montee_s` | 26 |
+| `HARMONIQUE.poussiere.haut_m` | 9 |
+| `HARMONIQUE.poussiere.cellule_m` | 9 |
+| `HARMONIQUE.poussiere.parCellule` | 44 |
+| `HARMONIQUE.poussiere.vue_m` | 46 |
+| `HARMONIQUE.echo.pas_m` | 4 |
+| `HARMONIQUE.echo.dalle_m` | 1.3 |
+| `HARMONIQUE.echo.avance_s` | 0.8 |
+| `HARMONIQUE.echo.annonce_s` | 9 |
+| `HARMONIQUE.fourche.haut_m` | 60 |
+| `HARMONIQUE.fourche.branches_m` | 6 |
+| `HARMONIQUE.fourche.ecart_m` | 16 |
+| `HARMONIQUE.grotte.azimut` | 2 |
+| `HARMONIQUE.grotte.profond_m` | 7.5 |
+
+### [navette] — EVO-08
+
+Fuseau, quais, escales. Les horaires sont dans `NAVETTE.escales` : 288 → 342 s et 945 → 1015 s.
+
+| Clé | Valeur |
+|---|---|
+| `NAVETTE.coque.x` | 24 |
+| `NAVETTE.coque.y` | 18 |
+| `NAVETTE.coque.z` | 112 |
+| `NAVETTE.epaisseur_m` | 1 |
+| `NAVETTE.sol_m` | -6 |
+| `NAVETTE.gravite` | 6 |
+| `NAVETTE.porte.demi_m` | 2.5 |
+| `NAVETTE.porte.haut_m` | 4.5 |
+| `NAVETTE.porte.course_s` | 3 |
+| `NAVETTE.quai.long_m` | 12 |
+| `NAVETTE.quai.large_m` | 5 |
+| `NAVETTE.quai.pente_deg` | 24 |
+| `NAVETTE.quai.recul_m` | 12 |
+| `NAVETTE.quai.garde_m` | 1.5 |
+| `NAVETTE.quai.sec_m` | 1.5 |
 
 ### [reflux] — EVO-10
 
@@ -1012,6 +1107,7 @@ Pièces mobiles, gorge et Pont, Cité, Archive, rougeoiement. Raisons : `docs/mo
 | `REFLUX.gorge.fondu_m` | 40 |
 | `REFLUX.gorge.tour_deg` | 128 |
 | `REFLUX.gorge.facteur` | 0.19 |
+| `REFLUX.gorge.clarte` | 2.5 |
 | `REFLUX.pont.rangs` | 24 |
 | `REFLUX.pont.rang_m` | 2.56 |
 | `REFLUX.pont.depart_m` | -34 |
@@ -1072,6 +1168,90 @@ Les outils géants de la ceinture, tournés comme du bois. Choix et mesures : `d
 | `BOURRE.quenouille.brulure` | 0.35 |
 | `BOURRE.quenouille.pesanteur_ms2` | 1.7 |
 
+### [torrent] — EVO-10
+
+L'eau qui remonte la paroi de la gorge de Reflux. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `TORRENT.lit_m` | 1.1 | demi-largeur du lit |
+| `TORRENT.fond_m` | 30 | profondeur de la gorge |
+| `TORRENT.vasque_m` | 3.6 | vasque au pied de la paroi |
+| `TORRENT.creux_m` | 0.95 | profondeur du lit |
+| `TORRENT.berge` | 0.6 | pente des berges |
+| `TORRENT.z_m` | 34 | milieu de la nappe, dans le plan du Pont |
+| `TORRENT.demi_m` | 3.2 | demi-largeur de la nappe |
+| `TORRENT.haut_m` | 20.2 | hauteur remontée |
+| `TORRENT.pente` | 3.7 | paroi |
+| `TORRENT.flanc` | 2.9 | flancs de la gouttière et du bassin |
+| `TORRENT.levre_x_m` | 31.5 | arête du haut |
+| `TORRENT.bassin_x_m` | 42 | centre du bassin |
+| `TORRENT.bassin_m` | 8 | rayon du bassin |
+| `TORRENT.prise_m` | 1.4 | l'eau prend le corps à cette distance |
+| `TORRENT.porte_ms` | 4 | vitesse de l'eau qui porte |
+| `TORRENT.air` | 40 | air rendu, en secondes par seconde |
+| `TORRENT.soin` | 0.12 | blessure effacée par seconde |
+
+### [chantiers] — EVO-10
+
+Échafaudages de 19:00 et dalle gravée de Reflux. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `ECHAFAUD.etages` | 6 | étages, du fond de la gorge au tablier |
+| `ECHAFAUD.bois_m` | 0.2 | côté des poteaux et des traverses |
+| `ECHAFAUD.planche_m` | 0.1 | épaisseur d'un plancher |
+| `ECHAFAUD.large_m` | 4.8 | largeur |
+| `ECHAFAUD.profond_m` | 1.6 | d'un rang de poteaux à l'autre |
+| `ECHAFAUD.recul_m` | 3 | premier rang, depuis l'axe du Pont |
+| `ECHAFAUD.pied_m` | 0.4 | les premiers poteaux s'enfoncent d'autant |
+| `ECHAFAUD.plancher_m` | 2.4 | longueur d'un plancher |
+| `ECHAFAUD.depot_z_m` | -19 | premier rang du dépôt, au fond de la gorge |
+| `ECHAFAUD.pas_s` | 0.25 | un départ tous les |
+| `ECHAFAUD.trajet_s` | 9 | trajet d'un bois |
+| `ECHAFAUD.fin_s` | 1200 | ils repartent (20:00) |
+| `GRAVURE.z_m` | 5 | la dalle passe à cette distance de re1 |
+| `GRAVURE.course_m` | 13 | de part et d'autre |
+| `GRAVURE.leve_m` | 0.8 | levée |
+| `GRAVURE.premiere_s` | 10 | premier passage |
+| `GRAVURE.pas_s` | 60 | un passage tous les |
+| `GRAVURE.passage_s` | 26 | durée d'un passage |
+
+### [traces et pilier] — EVO-10
+
+Pas à rebours (re5) et Pilier du temps (re15) de Reflux. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `TRACES.entree_m` | 45 | les pas sont posés à cette distance de re5 |
+| `TRACES.sortie_m` | 60 | ils sont oubliés |
+| `TRACES.pas_m` | 0.72 | longueur d'un pas |
+| `TRACES.cote_m` | 0.13 | écart d'un pied à l'axe |
+| `TRACES.pied_m` | 0.45 | une trace s'efface à cette distance des pieds |
+| `TRACES.ecart_m` | 6 | au-delà, les pas suivent un autre chemin |
+| `TRACES.fondu_s` | 0.6 | apparition et disparition |
+| `PILIER.haut_m` | 22 | longueur visible |
+| `PILIER.racine_m` | 3 | partie enfouie |
+| `PILIER.large_m` | 2.2 | côté |
+| `PILIER.cote_m` | 7 | pied à côté de re15 |
+| `PILIER.recul_m` | 5 | et en retrait |
+| `PILIER.eclats` | 12 | éclats qui tombent pendant la boucle |
+| `PILIER.haut_eclat_m` | 13 | place du plus haut, le long du pilier |
+| `PILIER.premier_s` | 45 | premier éclat |
+| `PILIER.pas_s` | 105 | un éclat tous les |
+
+### [remous] — EVO-10
+
+Zones de 30 secondes de Remous. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `REMOUS.zone_m` | 11.5 | rayon d'une zone |
+| `REMOUS.galets` | 44 | galets qui tournent à rm1 |
+| `REMOUS.assises` | 6 | assises de la tour de rm2 |
+| `REMOUS.depart_s` | 8 | le rocher se met à glisser |
+| `REMOUS.retour_s` | 27 | il est de nouveau en haut |
+
 ### [soufflet] — EVO-09
 
 La respiration, les gorges, la Valve du nord. Choix et mesures : `docs/mondes/soufflet.md`.
@@ -1125,6 +1305,86 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `CENDRE.puits.rayon_m` | 3 |  |
 | `CENDRE.puits.profond_m` | 34 |  |
 | `CENDRE.puits.thermometre_m` | 20 |  |
+
+### [frimas] — EVO-16
+
+| Clé | Valeur |
+| --- | --- |
+| `FRIMAS.tour_s` | 720 |
+| `FRIMAS.rideaux` | 3 |
+| `FRIMAS.monte_s` | 20 |
+| `FRIMAS.tient_s` | 60 |
+| `FRIMAS.baisse_s` | 40 |
+| `FRIMAS.murMin_m` | 10 |
+| `FRIMAS.murMax_m` | 25 |
+| `FRIMAS.salle_m` | 135 |
+| `FRIMAS.murBase` | 1.5 |
+| `FRIMAS.murParVitesse` | 5 |
+| `FRIMAS.plaque_m` | 58 |
+| `FRIMAS.crete_m` | 4.5 |
+| `FRIMAS.creteDemi_m` | 10 |
+| `FRIMAS.houle_m` | 7 |
+| `FRIMAS.failleDemi_m` | 2 |
+| `FRIMAS.failleTard_m` | 1.5 |
+| `FRIMAS.faillePente` | 12 |
+| `FRIMAS.fente_s` | 45 |
+| `FRIMAS.facteur` | 0.5 |
+| `FRIMAS.ras_m` | 3 |
+| `FRIMAS.visiere` | 0.4 |
+| `FRIMAS.visiere_s` | 90 |
+| `FRIMAS.gouffre_s` | 30 |
+| `FRIMAS.gouffre_m` | 3 |
+| `FRIMAS.ile.rayon_m` | 30 |
+| `FRIMAS.ile.jeu_m` | 0.5 |
+| `FRIMAS.ile.enfonce_m` | 40 |
+| `FRIMAS.ile.enfonce_s` | 20 |
+| `FRIMAS.ile.puits_m` | 46 |
+| `FRIMAS.station.haut_m` | 22 |
+| `FRIMAS.station.rayon_m` | 10 |
+| `FRIMAS.station.petit_m` | 7.5 |
+| `FRIMAS.station.plat_m` | 6 |
+| `FRIMAS.station.talus_m` | 30 |
+| `FRIMAS.cimetiere.graines` | 30 |
+| `FRIMAS.cimetiere.talus_m` | 7 |
+| `FRIMAS.noeud.rayon_m` | 30 |
+| `FRIMAS.noeud.haut_m` | 19 |
+| `FRIMAS.aiguilles` | 44 |
+| `FRIMAS.aiguilleMin_m` | 5 |
+| `FRIMAS.aiguilleMax_m` | 18 |
+| `FRIMAS.rideauBas_m` | 28 |
+| `FRIMAS.rideauHaut_m` | 210 |
+
+### [gresil] — EVO-16
+
+| Clé | Valeur |
+| --- | --- |
+| `GRESIL.steles` | 5 |
+| `GRESIL.large_m` | 5 |
+| `GRESIL.haut_m` | 4 |
+| `GRESIL.epais_m` | 0.6 |
+| `GRESIL.pas_m` | 6.4 |
+| `GRESIL.retrait_m` | 2.4 |
+| `GRESIL.rase_deg` | 3 |
+| `GRESIL.rasePas_deg` | 2 |
+| `GRESIL.angles_deg.0` | 0.5 |
+| `GRESIL.angles_deg.1` | 3 |
+| `GRESIL.angles_deg.2` | 11 |
+| `GRESIL.angles_deg.3` | 17 |
+| `GRESIL.fondu_s` | 6 |
+
+### [balise] — EVO-16
+
+| Clé | Valeur |
+| --- | --- |
+| `BALISE.ecart_deg` | 110 |
+| `BALISE.tour` | 0.17 |
+| `BALISE.creux` | 0.11 |
+| `BALISE.demi` | 0.72 |
+| `BALISE.anneau` | 0.82 |
+| `BALISE.section` | 0.075 |
+| `BALISE.annonce_s` | 60 |
+| `BALISE.montee_s` | 3 |
+| `BALISE.faisceau_m` | 9000 |
 
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 

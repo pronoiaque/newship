@@ -2,7 +2,21 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : Ourlet, l'anneau qui tombe (2026-12-25)
+## Dernier jalon : quatre lots menés en parallèle (2026-12-25)
+
+- **Reflux et Remous** (EVO-10) : un torrent qui remonte et porte le joueur, des échafaudages à 19:00, des
+  pas déjà là qui s'effacent ; sur Remous, le même rocher tombe 44 fois. La Nasse suit une dalle mobile.
+- **Frimas, Grésil, la Balise** (EVO-16) : trois rideaux d'aurore dressent des murs de givre qui portent le
+  joueur ; l'Île de cristal sombre à 18:00 ; des fresques ne s'allument que de 10:00 à 12:00.
+- **Diapason, Harmonique, la Navette** (EVO-08) : le Cœur, une Brèche où l'on marche sur la paroi, une
+  poussière qui retombe d'un bloc, un fuseau de 224 m qui accoste à deux quais.
+- **Récits** (M5) : 1 290 textes, 262 lieux, trois fins ; lecture à rebours sur Reflux (J-3).
+- Corrigé à l'intégration : la face interne de Diapason passait avant le sol dans la file des tuiles ; la
+  Brèche restait bouchée tant que le relief fin n'était pas arrivé.
+- Vus en WebGPU : torrent, Remous, Frimas, Grésil, Balise, Brèche, Harmonique. **Non vus en WebGPU** :
+  l'intérieur de la Navette et le Cœur. Nouveaux textes sans voix. Vitesses mesurées : T-1.
+
+## Jalon précédent : Ourlet, l'anneau qui tombe (2026-12-25)
 
 - **Ourlet** (EVO-11, `docs/mondes/ourlet.md`) : sol d'étoffe plissée, anneau suspendu en douze pans qui
   fait une vraie ombre. Trois pans tombent à 6:30, 12:00 et 17:30 : 15 s de chute, une onde qui soulève le
@@ -385,7 +399,7 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 - `src/rendu/` : scène, tuiles des corps, cockpit. `src/ui/` : HUD, casque, carte, journal, menu.
 - `src/audio/` : drone, souffle, chant, babil, Web Speech, voix enregistrées, musique.
 - `src/engine/` : moteur WebGPU/WebGL2, scaling adaptatif, origine flottante (socle M1).
-- `tools/` : validateur de l'univers, squelettes `generate-voices.ts` et `generate-content.ts`.
+- `src/recits/` : textes des lieux et des fins. `tools/` : validateur de l'univers, contrôle des récits, voix.
 
 ## Écarts et dettes connus
 
@@ -396,8 +410,8 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
   `docs/AMBIANCES-SONORES.md` §9 (S-8). La mélodie de Claie vient de `src/jeu/accords.ts` : Osier la
   joue au réveil, Reflux à l'envers, Soufflet sur son rythme. Le Chant et les carillons sont en ré.
   Restent : les autres mondes, un motif de supernova, le Métier. Coût à mesurer sur mobile.
-- **Dialogues longs** : `tools/generate-content.ts` est un squelette (EVO-03) ; le jeu utilise
-  les indices et textes de `universe.json`.
+- **Récits (M5)** : 262 lieux, dix fichiers d'habitants et trois fins sont écrits (`docs/RECITS.md`). Restent à
+  enregistrer (`docs/VOIX.md`) ; les fins se lisent dans le carnet, leurs scènes ne sont pas encore jouées dans le monde.
 - Le bundle reste lourd (Babylon par chemins profonds) : passe d'allègement à faire.
 - WebGPU : erreur bénigne « Destroyed texture … used in a submit » quand le scaling automatique
   change la résolution avec le pipeline de post-traitement (absente au banc, scaling figé).

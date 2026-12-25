@@ -69,6 +69,10 @@ de compétences : **seulement du savoir**.
 |---|---|
 | ![Lisière](docs/img/lisiere.jpg) | ![Voyage par fil](docs/img/fil.jpg) |
 
+| 🌌 **Frimas** : l'Île de cristal sous l'aurore | 🌑 **Frimas** : le Cimetière de graines |
+|---|---|
+| ![Île de cristal](docs/img/cristal.jpg) | ![Cimetière de graines](docs/img/cimetiere.jpg) |
+
 | 🧶 **Bobine** : l'Écheveau et ses fils de cuivre | 🏮 **Fanal** : une école d'apesanteur |
 |---|---|
 | ![Bobine](docs/img/bobine.jpg) | ![Fanal](docs/img/fanal.jpg) |
@@ -149,19 +153,20 @@ menu **F1**, ajoutent les autres.
 | 🛸 | **M2** Rails orbitaux, vaisseau, cockpit, relief SDF, T.16000M | ✅ livré |
 | 👨‍🚀 | **M3** Scaphandre, marche sur relief, grottes | ✅ livré |
 | ⏳ | **M4** Boucle, supernova, journal | ✅ livré |
-| 📜 | **M5** Contenu narratif | ✅ livré, voix enregistrées |
+| 📜 | **M5** Contenu narratif : 262 lieux, dix habitants, trois fins | ✅ écrit, voix à compléter |
 | 📱 | **M6** Mobile, audio adaptatif, PWA | ✅ livré |
 | 🏘️ | **EVO-06** Monde vivant : la Claie, ses habitants, ses sentiers, ses objets | ✅ livré |
 | 🌅 | **EVO-07** Lisière et Escarbille : une aube que l'on suit à pied | ✅ livré |
-| 🎼 | **EVO-08** Diapason : la poussière dessine les passages | 🔧 jouable, le Cœur à habiller |
+| 🎼 | **EVO-08** Diapason, Harmonique, la Navette : la poussière dessine les passages | ✅ livré |
 | 🌬️ | **EVO-09** Soufflet : une marée de brume qui respire | 🔧 jouable, une porte à ouvrir |
-| ⏪ | **EVO-10** Reflux : des ruines qui remontent | 🔧 jouable, finitions |
+| ⏪ | **EVO-10** Reflux et Remous : des ruines qui remontent, 30 secondes qui recommencent | ✅ livré |
 | 🔥 | **EVO-15** Cendre : une nuit à suivre en courant | 🔧 jouable, finitions |
 | 🧶 | **EVO-12** La Bourre et les petits corps : quatre outils géants, une école d'apesanteur | ✅ livré |
 | 🌰 | **EVO-14** La Graine : trois accords à jouer, une boucle tissée sous tes yeux | 🔧 jouable, finitions |
 | 🧵 | **EVO-11** Ourlet et Maille : un anneau d'étoffe qui tombe du ciel, un sas qui n'ouvre qu'à l'ombre | 🔧 jouable, finitions |
 | ⚓ | **EVO-13** Carène et Dérive | 🔧 en cours |
-| 🌌 | **EVO-15 et 16** L'Ombrelle, Frimas et les Confins | ⏳ à faire |
+| ❄️ | **EVO-16** Frimas et les Confins : l'aurore dresse des murs de givre | 🔧 jouable, à alléger |
+| 🌌 | **EVO-15** L'Ombrelle | ⏳ à faire |
 
 **37 des 43 lieux du chemin critique** ont déjà leur vraie forme. Le détail est dans
 [`TACHES-RESTANTES.md`](docs/TACHES-RESTANTES.md).

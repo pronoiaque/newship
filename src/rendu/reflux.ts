@@ -16,19 +16,24 @@ import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { REFLUX } from '../config/valeurs';
 import { alea, hachage } from '../monde/forme/bruit';
 import { type MatierePiece, type Piece, bouge, poseEn } from '../monde/mobiles';
-import type { OuvragesReflux } from '../monde/mondes/ouvragesReflux';
+import type { Lampe, OuvragesReflux } from '../monde/mondes/ouvragesReflux';
 import { type Quat, qRot } from '../physics/quat';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
+import { VueGravure } from './refluxGravure';
+import { VueTorrent } from './refluxTorrent';
+import { VueTraces } from './refluxTraces';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 
-const TEINTES: Record<MatierePiece, string> = { craie: '#dcdcd6', dalle: '#c3b79f', sombre: '#3c4048' }; // prettier-ignore
+export const TEINTES: Record<MatierePiece, string> = { craie: '#dcdcd6', dalle: '#c3b79f', sombre: '#3c4048', bois: '#a5835a', gravee: '#c3b79f' }; // prettier-ignore
+/** Chantier dont le centre sert de repère au dessin d'un groupe de pièces. */
+const REPERES: Record<string, 'cite' | 'pont' | 'cirque' | 'horloge'> = { champ: 'cirque', gravure: 'cirque', echafaud: 'pont' }; // prettier-ignore
 /** Joints gris-bleu, sur le chanfrein. */
 const JOINT = Color3.FromHexString('#66707e');
 const BRUN = new Color3(0.13, 0.045, 0.02);
 const ORANGE = new Color3(0.85, 0.3, 0.07);
 
 /** Bloc de demi-côté 1, chanfreiné : faces claires, arêtes de la couleur du joint. */
-function bloc(teinte: Color3, grave: boolean): VertexData {
+export function bloc(teinte: Color3, grave: boolean): VertexData {
   const pos: number[] = [];
   const nor: number[] = [];
   const col: number[] = [];
@@ -84,7 +89,7 @@ interface Lot {
 }
 
 /** Une instance : échelle, orientation, place. */
-function ecrire(t: Float32Array, i: number, s: Vec3, q: Quat, p: Vec3): void {
+export function ecrire(t: Float32Array, i: number, s: Vec3, q: Quat, p: Vec3): void {
   Matrix.ComposeToRef(
     new Vector3(s.x, s.y, s.z),
     new Quaternion(q.x, q.y, q.z, q.w),
@@ -112,8 +117,11 @@ export class VueReflux {
   private readonly tGrains = new Float32Array(GRAINS * 16);
   private readonly tOmbres = new Float32Array(OMBRES * 16);
   private readonly hasard: number[];
-  private readonly dehors: Vec3[];
-  private readonly dessous: Vec3[];
+  private readonly torrent: VueTorrent;
+  private readonly gravure: VueGravure;
+  private readonly traces: VueTraces;
+  private readonly dehors: Lampe[];
+  private readonly dessous: Lampe[];
   private avant = NaN;
   private allume = true;
 
@@ -138,7 +146,7 @@ export class VueReflux {
     };
     for (const [nom, pieces] of cles) {
       const { site, matiere } = pieces[0]!;
-      const centre = o.sol[site === 'champ' ? 'cirque' : (site as 'cite' | 'pont' | 'horloge')].pt(0, 0); // prettier-ignore
+      const centre = site === 'pilier' ? o.pilier.pied : o.sol[REPERES[site] ?? (site as 'cite' | 'pont' | 'horloge')].pt(0, 0); // prettier-ignore
       const mat = new StandardMaterial(`mat-reflux-${nom}`, scene);
       mat.specularColor = Color3.Black();
       const mesh = poser(new Mesh(`reflux-${nom}`, scene), centre);
@@ -156,7 +164,7 @@ export class VueReflux {
       this.lots.push(lot);
     }
     for (const m of ouvrages) {
-      if (!/ouvrage-(cite|pont)-mat$/.test(m.name)) continue;
+      if (!/ouvrage-(cite|pont|torrent)-mat$/.test(m.name)) continue;
       const mat = m.material as StandardMaterial;
       if (!mat.pluginManager?.getPlugin('Lampes')) new PluginLampes(mat, lampes);
       mat.emissiveColor.copyFrom(NUIT);
@@ -196,6 +204,12 @@ export class VueReflux {
     this.sable.rotationQuaternion = new Quaternion(q.x, q.y, q.z, q.w);
     this.sable.bakeTransformIntoVertices(Matrix.Translation(0, 0.5, 0));
     this.sable.material = matSable;
+
+    const { torrent, pont } = o.sol;
+    this.torrent = new VueTorrent(scene, torrent, parent, lampes, (x, z) => o.altitude(pont.dir(x, z)) - pont.h); // prettier-ignore
+    for (const m of this.torrent.meshes) this.dansLaNuit(m);
+    this.traces = new VueTraces(scene, o.traces, o.traces.centre, parent);
+    this.gravure = new VueGravure(scene, o.mobiles.pieces.find((x) => x.matiere === 'gravee')!, parent); // prettier-ignore
   }
 
   private dansLaNuit(m: Mesh): void {
@@ -219,19 +233,28 @@ export class VueReflux {
   mettreAJour(t: number, visible: boolean, cam: Vec3, sousTerre: boolean): void {
     if (visible !== this.allume) {
       this.allume = visible;
-      for (const m of [...this.lots.map((l) => l.mesh), this.grains, this.ombres, this.sable])
+      for (const m of [
+        ...this.lots.map((l) => l.mesh),
+        this.grains,
+        this.ombres,
+        this.sable,
+        this.gravure.mesh,
+        this.traces.mesh,
+      ])
+        // prettier-ignore
         m.setEnabled(visible);
+      this.torrent.montrer(visible);
       this.avant = NaN;
     }
     const monde = this.parent.getWorldMatrix();
     // Dehors, il y en a moins que le maximum ; dessous, on garde les plus proches.
     const lampes = sousTerre
-      ? [...this.dessous].sort((a, b) => length(sub(a, cam)) - length(sub(b, cam)))
+      ? [...this.dessous].sort((a, b) => length(sub(a.p, cam)) - length(sub(b.p, cam)))
       : this.dehors;
     this.lampes.fill(0);
-    lampes.slice(0, LAMPES_MAX).forEach((p, i) => {
+    lampes.slice(0, LAMPES_MAX).forEach(({ p, force }, i) => {
       Vector3.TransformCoordinatesFromFloatsToRef(p.x, p.y, p.z, monde, vtmp);
-      this.lampes.set([vtmp.x, vtmp.y, vtmp.z, visible ? (sousTerre ? BAS : 1) : 0], i * 4);
+      this.lampes.set([vtmp.x, vtmp.y, vtmp.z, visible ? force * (sousTerre ? BAS : 1) : 0], i * 4);
     });
     if (!visible || t === this.avant) return;
     const avant = Number.isNaN(this.avant) ? null : this.avant;
@@ -245,6 +268,9 @@ export class VueReflux {
       e.addToRef(NUIT, e);
     }
     this.annoncer(t);
+    this.torrent.mettreAJour(t);
+    this.gravure.mettreAJour(t);
+    this.traces.mettreAJour(t);
     this.avant = t;
   }
 
@@ -257,7 +283,13 @@ export class VueReflux {
     let s = 0;
     for (const x of this.o.mobiles.pieces) {
       const j = x.trajets[0];
-      if (!j || j.genre === 'bascule' || t < j.t0 - REFLUX.annonce_s || t > j.t0 + 0.25) continue;
+      if (
+        !j ||
+        (j.genre !== 'chute' && j.genre !== 'hisse') ||
+        t < j.t0 - REFLUX.annonce_s ||
+        t > j.t0 + 0.25
+      )
+        continue;
       const k = Math.min(1, 1 - (j.t0 - t) / REFLUX.annonce_s);
       const haut = normalize(j.de.p);
       const q = this.o.sol.cite.aplomb(0, 0);

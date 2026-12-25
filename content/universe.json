@@ -4705,8 +4705,8 @@
    "nom": "Les Ruines du début",
    "indice": "Ce qui reste du pont à 00:00.",
    "position": {
-    "lat": -22.1,
-    "lon": -75.0
+    "lat": 52.0,
+    "lon": 161.6
    },
    "interieur": false,
    "requis": [],

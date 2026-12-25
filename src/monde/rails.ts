@@ -14,6 +14,8 @@ import {
 } from '../physics/vec3';
 import { culbute, tambour } from './mondes/bourre/horloge';
 import { type Quat, qAxeAngle, qIdentite } from '../physics/quat';
+import { rotationBalise } from './mondes/balise';
+import type { Amarres } from './mondes/amarres';
 
 const DEG = Math.PI / 180;
 const UP: Vec3 = { x: 0, y: 1, z: 0 };
@@ -76,6 +78,8 @@ export class Rails {
   private baliseDir: Vec3 | null = null;
   private cache = new Map<number, Map<string, Vec3>>();
   readonly R0: number;
+  /** Escales de la Navette (EVO-08), connues une fois le relief dressé. */
+  amarres: Amarres | null = null;
 
   constructor(
     defs: readonly BodyDef[],
@@ -114,6 +118,11 @@ export class Rails {
         incl: d.rail.incl_deg * DEG,
       });
     }
+  }
+
+  amarrer(a: Amarres): void {
+    this.amarres = a;
+    this.cache.clear();
   }
 
   def(id: string): BodyDef {
@@ -187,6 +196,10 @@ export class Rails {
       const angle = k === 0 ? 0 : Math.PI * (k - 1 + lisse(frac / 1.5));
       return qAxeAngle({ x: 1, y: 0, z: 0 }, angle);
     }
+    if (id === 'balise')
+      return rotationBalise(this.position(id, t), t, Number(d.mecanique.alignement_s));
+    if (id === 'navette' && this.amarres)
+      return this.amarres.rotation(t, (x) => this.rotation(x, t));
     const o = ORIENTATION_DEG[id];
     return o === undefined ? qIdentite() : qAxeAngle(UP, o * DEG);
   }
@@ -281,7 +294,7 @@ export class Rails {
           const mini = r.marge * (1 + 0.5 * Math.sin((th - th0) / 2) ** 2);
           if (lr < mini) p = add(pc, scale(lr > 1e-6 ? scale(rel, 1 / lr) : perp, mini));
         }
-        return p;
+        return this.amarres?.position(t, p, P, (x) => this.rotation(x, t)) ?? p;
       }
       case 'maille': {
         // Éclipse synodique : une par période du lore (300 s), centrée à mi-période.

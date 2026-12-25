@@ -153,13 +153,6 @@ export class DecorAstres {
     }
     const rayonVue = DECOR.rayonVue_m * Math.sqrt(densite);
     const dir = normalize(vue.camLocal);
-    // Les îles de Frimas coulent : ce qu'elles portent descend avec elles.
-    if (f.fluide && t > this.prochainFluide) {
-      const bouge = Math.abs(this.monde.ev.ilesFrimas(t) - this.monde.ev.ilesFrimas(t - 1)) > 1e-6;
-      this.prochainFluide = t + 0.5;
-      if (bouge) this.cache.clear();
-      if (bouge) this.cle = '';
-    } else if (t < this.prochainFluide - 2) this.prochainFluide = t;
     const cle = `${cleC(celluleDe(dir, f.rayon, DECOR.cellule_m))}@${densite}`;
     if (cle !== this.cle) {
       this.cle = cle;
@@ -225,6 +218,8 @@ export class DecorAstres {
   }
 
   private exclusions(f: Forme): (p: Vec3, r: number) => boolean {
+    // La Navette est meublée à la main, et l'on doit pouvoir y passer.
+    if (f.navette) return () => true;
     const village = f.id === 'osier' ? this.monde.formes.village : null;
     const libre = degager(
       this.lieux.filter((l) => l.corps === f.id).map((l) => l.p),

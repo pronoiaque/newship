@@ -9,7 +9,9 @@ import {
   directionCube,
   directionTuile,
 } from '../../src/monde/forme/maillage';
-import { length, normalize, scale } from '../../src/physics/vec3';
+import { NAVETTE } from '../../src/config/valeurs';
+import { qRot } from '../../src/physics/quat';
+import { add, length, scale, v3 } from '../../src/physics/vec3';
 import { Bruit } from '../../src/monde/forme/bruit';
 import { fonduSoi } from '../../src/monde/champ';
 
@@ -118,25 +120,6 @@ describe('formes procédurales (EVO-05)', () => {
     for (const i of m.indices) expect(i).toBeLessThan(nv);
   });
 
-  it('les îles de Frimas coulent à 1080 s', () => {
-    const f = monde.formes.get('frimas')!;
-    let max0 = -Infinity;
-    let max1 = -Infinity;
-    for (let i = 0; i < 400; i++) {
-      // Hors banquise polaire : seules les îles comptent.
-      const d = normalize({
-        x: Math.sin(i * 1.3),
-        y: Math.cos(i * 0.7) * 0.4,
-        z: Math.cos(i * 2.1),
-      });
-      if (Math.abs(d.y) > 0.7) continue;
-      max0 = Math.max(max0, f.hauteur!(d, 0));
-      max1 = Math.max(max1, f.hauteur!(d, 1200));
-    }
-    expect(max1).toBeLessThan(max0);
-    expect(f.fluide).toBeDefined();
-  });
-
   it('gravité 1/r dans la zone d’influence, fondue entre 10 R et 15 R', () => {
     expect(fonduSoi(5, 1)).toBe(1);
     expect(fonduSoi(16, 1)).toBe(0);
@@ -175,8 +158,13 @@ describe('formes procédurales (EVO-05)', () => {
           [0, 0, 1],
           [0, 0, -1],
         ] as const) {
-          const r = d.rayon * 1.05;
-          const dom = monde.champ.dominant({ x: c.x + x * r, y: c.y + y * r, z: c.z + z * r }, t);
+          // La Navette est un fuseau : ce qui est posé dessus touche sa coque, pas une sphère.
+          const { x: a, y: b, z: l } = NAVETTE.coque;
+          const o =
+            id === 'navette'
+              ? qRot(monde.rails.rotation(id, t), v3(x * (a + 0.5), y * (b + 0.5), z * (l + 0.5)))
+              : scale({ x, y, z }, d.rayon * 1.05);
+          const dom = monde.champ.dominant(add(c, o), t);
           if (dom !== id && !monde.rails.def(dom).parents.includes(id))
             fautes.push(`${id} → ${dom} à ${t} s`);
         }

@@ -1,5 +1,7 @@
 import type { Universe } from '../content/schema';
+import { Peigne, estNoeudInverse, peutLireARebours } from '../jeu/peigne';
 import type { Savoir } from '../jeu/savoir';
+import type { TexteRecit, VoixRecit } from '../recits/recits';
 import {
   type Ctx,
   TEINTES,
@@ -29,6 +31,28 @@ interface Choix {
   options: readonly { id: string; nom: string }[];
   suite: (id: string) => void;
 }
+
+/** Le récit d'un lieu, prêt à lire. `fragment` vide : il manque un savoir, on n'a que l'indice. */
+export interface Lecture extends TexteRecit {
+  lieu: string;
+  corps: string;
+  nom: string;
+  titre: string;
+  voix: VoixRecit;
+  indice: string;
+}
+
+/** Sous le nom de l'objet : de quelle main vient le texte. */
+const MAINS: Record<VoixRecit, string> = {
+  vannier: 'de la main d’un Vannier',
+  tisserand: 'noué par les Tisserands, lu au Peigne',
+  vime: 'de la main de Vime',
+  carnet: 'ce que j’en comprends',
+};
+
+/** La ponctuation haute ne passe pas seule à la ligne. */
+const insecables = (t: string): string =>
+  t.replace(/ ([?!:;»–—])/g, '\u00a0$1').replace(/« /g, '«\u00a0');
 
 const GESTES: readonly [string, Geste][] = [
   ['Marcher', 'deplacer'],
@@ -72,12 +96,19 @@ export class Journal {
   private page = 0;
   private rang = 0;
   private choix: Choix | null = null;
+  private lecture: Lecture | null = null;
+  private apresLecture: (() => void) | null = null;
+  /** Le carnet était déjà ouvert : refermer la lecture y ramène. */
+  private lectureInterne = false;
+  readonly peigne = new Peigne();
 
   constructor(
     private readonly u: Universe,
     private readonly savoir: Savoir,
     private readonly legendes: Pick<Legendes, 'touches' | 'signature'>,
     private readonly lire: (textes: string[]) => void,
+    /** Récit d'un lieu déjà visité, relu depuis sa ligne du carnet. */
+    private readonly recit: (lieu: string) => Lecture | null = () => null,
   ) {
     // Ce que les boucles passées ont laissé.
     for (const e of savoir
@@ -94,7 +125,17 @@ export class Journal {
       this.repondre(o.id);
       return this.visible;
     }
+    if (this.lecture && this.visible) {
+      this.lectureInterne = false;
+      this.refermer();
+      return this.visible;
+    }
     this.visible = !this.visible;
+    // Une lecture mise de côté (en vol) attend à l'ouverture.
+    if (this.visible && this.lecture) {
+      this.neuf = false;
+      return true;
+    }
     if (this.visible) {
       if (this.neuf) this.page = 0;
       this.neuf = false;
@@ -135,10 +176,61 @@ export class Journal {
     c?.suite(id);
   }
 
-  /** Valide l'option choisie (touche « interagir »). */
+  /** Valide l'option choisie ; referme une lecture, ou ouvre celle du lieu choisi (« interagir »). */
   valider(): void {
     const o = this.choix?.options[this.rang];
-    if (o) this.repondre(o.id);
+    if (o) return this.repondre(o.id);
+    if (this.choix) return;
+    if (this.lecture) return this.refermer();
+    const l = this.lieuxDeLaPage()[this.rang];
+    const r = l && this.savoir.aVisite(l.id) ? this.recit(l.id) : null;
+    if (r) {
+      this.ouvrir(r);
+      this.lectureInterne = true;
+    }
+  }
+
+  /**
+   * Ouvre la double page d'un lieu : à gauche ce qu'on voit, à droite ce que porte l'objet.
+   * `montrer` faux : la page attend que le joueur ouvre son carnet. `suite` : une fois refermée.
+   */
+  ouvrir(l: Lecture, montrer = true, suite: (() => void) | null = null): void {
+    this.lecture = l;
+    this.apresLecture = suite;
+    this.lectureInterne = false;
+    this.peigne.reinitialiser();
+    if (montrer) this.visible = true;
+    else this.neuf = true;
+  }
+
+  get enLecture(): boolean {
+    return this.lecture !== null && this.visible;
+  }
+
+  private refermer(): void {
+    const suite = this.apresLecture;
+    this.lecture = null;
+    this.apresLecture = null;
+    this.visible = this.lectureInterne;
+    this.lectureInterne = false;
+    suite?.();
+  }
+
+  /** Passe le Peigne dans l'autre sens (J-3) ; sans effet tant que le savoir manque. */
+  retourner(): boolean {
+    if (!this.enLecture || !this.reversible(this.lecture!)) return false;
+    return this.peigne.basculer(this.saitRebours());
+  }
+
+  private readonly saitRebours = (): boolean => peutLireARebours((id) => this.savoir.connait(id));
+
+  /** Seuls les nœuds tisserands de Reflux sont tissés à l'envers. */
+  private noueALEnvers(l: Lecture): boolean {
+    return l.voix === 'tisserand' && l.fragment !== '' && estNoeudInverse(l.corps);
+  }
+
+  private reversible(l: Lecture): boolean {
+    return this.noueALEnvers(l) && this.saitRebours();
   }
 
   /** Tourne les pages (dx) ou change de ligne (dy). */
@@ -148,6 +240,7 @@ export class Journal {
       this.rang = (this.rang + dy + n) % n;
       return;
     }
+    if (this.lecture) return;
     if (dx) {
       const n = this.pages().length;
       this.page = Math.max(0, Math.min(n - 1, this.page + dx));
@@ -165,7 +258,8 @@ export class Journal {
       this.page,
       this.rang,
       this.numero,
-      this.choix?.titre ?? '',
+      this.choix ? this.choix.titre + this.choix.texte : '',
+      this.lecture ? this.lecture.lieu + this.peigne.sens + this.lecture.fragment : '',
       this.savoir.connus().length,
       this.savoir.boucles,
       echelle,
@@ -221,6 +315,7 @@ export class Journal {
     }
     if (this.choix) return this.dessinerChoix(ctx, this.choix, echelle);
     if (apercu) return this.dessinerApercu(ctx, echelle, encre);
+    if (this.lecture) return this.dessinerLecture(ctx, this.lecture, echelle);
     const p = this.pages();
     const id = p[this.page] ?? 'notes';
     if (id === 'notes') {
@@ -234,7 +329,51 @@ export class Journal {
     ctx.textAlign = 'center';
     ctx.fillText(`${this.page + 1} / ${p.length}`, 256, 748);
     this.legende(ctx, 'tourner', 'pages', 1000, 742);
-    if (this.lieuxDeLaPage().length > 1) this.legende(ctx, 'choisir', 'lignes', 760, 742);
+    const lieux = this.lieuxDeLaPage();
+    if (lieux.length > 1) this.legende(ctx, 'choisir', 'lignes', 760, 742);
+    const l = lieux[this.rang];
+    if (l && this.savoir.aVisite(l.id) && this.recit(l.id))
+      this.legende(ctx, 'relire', 'interagir', 470, 742);
+  }
+
+  private dessinerLecture(ctx: Ctx, l: Lecture, echelle: number): void {
+    const px = 30 * echelle;
+    const haut = PAGE.bas - PAGE.haut;
+    this.titre(ctx, l.nom, PAGE.g, 34);
+    ctx.fillStyle = TEINTES.encre;
+    let f = ajuster(ctx, insecables(l.description), px, PAGE.l, haut);
+    ecrire(ctx, f.lignes, PAGE.g, PAGE.haut + 20 + f.px, f.px);
+
+    if (!l.fragment) {
+      ctx.fillStyle = TEINTES.encrePale;
+      f = ajuster(ctx, insecables(`« ${l.indice} »`), px, PAGE.l, haut * 0.6, 'italic');
+      const y = ecrire(ctx, f.lignes, PAGE.d, PAGE.haut + 20 + f.px, f.px);
+      ctx.fillStyle = TEINTES.ambre;
+      f = ajuster(ctx, 'Il manque quelque chose pour comprendre.', px, PAGE.l, haut * 0.3);
+      ecrire(ctx, f.lignes, PAGE.d, y + 16 + f.px, f.px);
+    } else {
+      const inverse = this.noueALEnvers(l);
+      const lu = inverse
+        ? this.peigne.lire(l.fragment, l.corps, this.saitRebours())
+        : { texte: l.fragment, lisible: true };
+      this.titre(ctx, l.titre, PAGE.d, 34);
+      ctx.fillStyle = lu.lisible ? TEINTES.encrePale : TEINTES.ambre;
+      const main = !inverse
+        ? MAINS[l.voix]
+        : lu.lisible
+          ? 'noué à l’envers, lu à rebours'
+          : 'le Peigne accroche : rien ne se suit';
+      f = ajuster(ctx, main, 22 * echelle, PAGE.l, 34, 'italic');
+      ctx.fillText(f.lignes[0] ?? '', PAGE.d, PAGE.haut + 18);
+      ctx.fillStyle = l.voix === 'tisserand' ? TEINTES.bleu : TEINTES.encre;
+      const style = l.voix === 'vime' ? 'italic' : '';
+      // Illisible, le texte garde ses espaces ordinaires : on voit un fil, pas une phrase.
+      const texte = lu.lisible ? insecables(lu.texte) : lu.texte;
+      f = ajuster(ctx, texte, px, PAGE.l, haut - 50, style);
+      ecrire(ctx, f.lignes, PAGE.d, PAGE.haut + 48 + f.px, f.px);
+    }
+    if (this.reversible(l)) this.legende(ctx, 'retourner le Peigne', 'peigne', 805, 742);
+    this.legende(ctx, 'refermer', 'interagir', 1000, 742);
   }
 
   /** « touches + mot », aligné à droite. */

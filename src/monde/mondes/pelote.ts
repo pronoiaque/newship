@@ -243,7 +243,7 @@ export function habillerPelote(e: Ecorce, lieux: ReadonlyMap<string, Vec3>, rail
   const R = e.rayon;
   const lieu = (id: string): Vec3 => normalize(lieux.get(id)!);
   const [pe1, pe2, pe3, pe4, pe5] = ['pe1', 'pe2', 'pe3', 'pe4', 'pe5'].map(lieu) as [Vec3, Vec3, Vec3, Vec3, Vec3]; // prettier-ignore
-  const chemin = new Chemin(R, (d) => e.hauteurAvantModelage(d, 0));
+  const chemin = new Chemin(R, (d) => e.hauteurAvantModelage(d));
   e.modeleur = (d, h) => chemin.modeler(d, h);
   const nu = (d: Vec3): number => e.hauteurSansCreusements(d, 0);
   const sites = {} as { pe6: Vec3; pe5: Vec3 };

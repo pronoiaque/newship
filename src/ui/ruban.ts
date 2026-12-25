@@ -17,8 +17,10 @@ export function paginer(ctx: Ctx, texte: string, echelle: number): string[] {
   const lignes = couper(ctx, texte, RUBAN_PX.l - 150);
   const parPage = Math.max(2, Math.floor(205 / (DIEGESE.rubanPolice_px * echelle * 1.25)));
   const pages: string[] = [];
-  for (let i = 0; i < lignes.length; i += parPage)
-    pages.push(lignes.slice(i, i + parPage).join(' '));
+  // Lignes réparties également : jamais un mot seul sur le dernier ruban.
+  const n = Math.ceil(lignes.length / parPage);
+  const debut = (i: number): number => Math.ceil((i * lignes.length) / n);
+  for (let i = 0; i < n; i++) pages.push(lignes.slice(debut(i), debut(i + 1)).join(' '));
   return pages.length ? pages : [''];
 }
 

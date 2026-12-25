@@ -6,6 +6,10 @@ import { DIAPASON } from '../../config/valeurs';
 import { type Vec3, add, length, normalize, scale } from '../../physics/vec3';
 import { Chant, profondeurVentre } from '../chant';
 import { Facettes } from '../forme/facettes';
+import type { Breche } from './breche';
+import type { ObjetsCavite } from './objetsCavite';
+import type { Prisonnier } from './prisonnier';
+import { rayonCoeur } from './cavite';
 import type { Structures } from './structures';
 
 const lisse = (x: number): number => {
@@ -23,6 +27,14 @@ export class Croute {
 
   /** Là où la surface est creusée, la face interne descend d'autant. */
   renflement: (d: Vec3) => number = () => 0;
+  /** Sols aplanis de la cavité : hauteur voulue à la place de `h`. */
+  amenager: (d: Vec3, h: number) => number = (_d, h) => h;
+  /** Fissure permanente du pôle (di12). */
+  breche: Breche | null = null;
+  /** Le Prisonnier du cristal (di8), sous son pan de quartz. */
+  prisonnier: Prisonnier | null = null;
+  /** Objets posés sur la face interne. */
+  objets: ObjetsCavite | null = null;
 
   constructor(
     readonly R: number,
@@ -33,7 +45,10 @@ export class Croute {
 
   /** Hauteur de la face interne, comptée depuis le rayon nominal (négative). */
   interne(d: Vec3): number {
-    return -DIAPASON.croute_m - this.bosses.hauteur(scale(d, this.R)) - this.renflement(d);
+    return this.amenager(
+      d,
+      -DIAPASON.croute_m - this.bosses.hauteur(scale(d, this.R)) - this.renflement(d),
+    );
   }
 
   /** Rayons des deux faces dans une direction. */
@@ -52,6 +67,7 @@ export class Croute {
   altitude(p: Vec3): number {
     const r = Math.max(length(p), 1e-6);
     if (r < DIAPASON.coeur_m + DIAPASON.porteeCoeur_m) return r - DIAPASON.coeur_m;
+    if (this.breche?.dans(p)) return Math.max(0, this.breche.sdf(r, scale(p, 1 / r)) ?? 0);
     const f = this.faces(scale(p, 1 / r));
     return r > (f.dedans + f.dehors) / 2 ? r - f.dehors : f.dedans - r;
   }
@@ -60,6 +76,7 @@ export class Croute {
   haut(p: Vec3): Vec3 {
     const n = normalize(p);
     if (length(p) < DIAPASON.coeur_m + DIAPASON.porteeCoeur_m) return n;
+    if (this.breche?.dans(p)) return normalize(scale(this.gravite(p, 9 * this.R), -1));
     const f = this.faces(n);
     return length(p) < (f.dedans + f.dehors) / 2 ? scale(n, -1) : n;
   }
@@ -67,12 +84,21 @@ export class Croute {
   /** Vide de la cavité retiré du plein `s`, puis le Cœur ajouté. */
   creuser(s: number, r: number, d: Vec3): number {
     // Loin sous la surface, la borne grossière suffit : les bosses ne sont pas calculées.
+    if (r > this.R + 40) return s;
+    const perce = this.breche?.sdf(r, d) ?? null;
+    if (perce !== null) return r > this.R / 2 ? perce : Math.min(perce, this.coeur(r, d));
     if (r > this.R + 2) return s;
     const plus = this.renflement(d);
     const fond = this.R - DIAPASON.croute_m - DIAPASON.bosses_m - 3 - plus;
     const raide = plus > 0 ? 0.45 : 0.8;
     const vide = (r < fond - 6 ? fond - r : this.R + this.interne(d) - r) * raide;
-    return Math.min(Math.max(s, vide), r - DIAPASON.coeur_m);
+    return Math.min(Math.max(s, vide), this.coeur(r, d));
+  }
+
+  /** Le Cœur et ses cannelures. */
+  private coeur(r: number, d: Vec3): number {
+    if (r > DIAPASON.coeur_m + 6) return r - DIAPASON.coeur_m;
+    return (r - rayonCoeur(d)) * DIAPASON.cavite.facteurCoeur;
   }
 
   /** Le ventre ouvert retiré du plein. */
@@ -80,7 +106,7 @@ export class Croute {
     // Près de la surface comprise : la capsule touche le sol par son bord, pas par son centre.
     if (s > 2) return s;
     const f = this.chant.ouverte(t);
-    return f ? Math.max(s, profondeurVentre(d, f, this.R) * 0.6) : s;
+    return f && !this.breche?.scellee(d) ? Math.max(s, profondeurVentre(d, f, this.R) * 0.6) : s;
   }
 
   /**
@@ -88,6 +114,11 @@ export class Croute {
    * Cœur et le long des Racines.
    */
   gravite(p: Vec3, mu: number): Vec3 {
+    const g = this.pesanteur(p, mu);
+    return this.breche?.gravite(p, g, mu / this.R, DIAPASON.graviteInterne) ?? g;
+  }
+
+  private pesanteur(p: Vec3, mu: number): Vec3 {
     const r = Math.max(length(p), 1e-3);
     const n = scale(p, 1 / r);
     const G = DIAPASON.graviteInterne;
@@ -110,9 +141,14 @@ export class Croute {
         y: s({ ...p, y: p.y + h }) - s({ ...p, y: p.y - h }),
         z: s({ ...p, z: p.z + h }) - s({ ...p, z: p.z - h }),
       });
+      // Au ras du Cœur, c'est lui qui porte : sinon on reste coincé au pied des Racines.
+      const pied = lisse((r - DIAPASON.coeur_m - 0.5) / DIAPASON.cavite.piedRacine_m);
       const k =
-        1 -
-        lisse((fil - DIAPASON.racineTenue_m) / (DIAPASON.racinePortee_m - DIAPASON.racineTenue_m));
+        pied *
+        (1 -
+          lisse(
+            (fil - DIAPASON.racineTenue_m) / (DIAPASON.racinePortee_m - DIAPASON.racineTenue_m),
+          ));
       g = add(scale(g, 1 - k), scale(vers, -G * k));
     }
     return g;

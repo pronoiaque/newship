@@ -1,0 +1,25 @@
+{
+  "id": "clisse",
+  "repliques": [
+    { "texte": "Bonjour, mon brin. J’ai mis l’eau à chauffer, puis j’ai oublié pourquoi. Tu boiras bien quelque chose ?", "quand": "matin" },
+    { "texte": "J’ouvre les volets de la Hune un par un. À mon âge, une fenêtre, c’est déjà de l’exercice.", "quand": "matin" },
+    { "texte": "J’ai recollé trois étiquettes depuis le déjeuner. Deux disent « corde », la troisième dit « corde, sans doute ».", "quand": "apres-midi" },
+    { "texte": "Je voulais ranger la réserve. J’y ai retrouvé ma toupie de petite fille, alors la réserve attendra.", "quand": "apres-midi" },
+    { "texte": "Ce rouge, sur les vitrines… Je les ai couvertes d’un drap. Je ne sais pas de quoi je les protège.", "quand": "rouge" },
+    { "texte": "Viens près de moi. Mes yeux voient mal le ciel, mais mes joues me disent qu’il a changé.", "quand": "rouge" },
+    { "texte": "Avant l’orage, ma mère rentrait les paniers. Ce soir, je ne saurais pas quoi rentrer d’abord.", "quand": "rouge" },
+    { "texte": "Tu as tendu la main pour rattraper ma tasse. Elle n’avait pas encore glissé, mon brin.", "sait": ["F-BOUCLE"] },
+    { "texte": "Tu me dis au revoir bien doucement, pour quelqu’un qui habite à trois ponts d’ici.", "quand": "rouge", "sait": ["F-BOUCLE"] },
+    { "texte": "Devant mes vitrines, tu remues les lèvres. Soixante ans que j’y passe le chiffon, moi, sans bouger les lèvres. Qu’est-ce que ça raconte ?", "sait": ["K-os9"] },
+    { "texte": "Tu fais le tour de la cloche de verre et tu gardes tes mains dans le dos. Elle ne mord pas, ma Navette. Si ?", "sait": ["K-os12"] },
+    { "texte": "Cet air que tu fredonnes, redis-le. Ma grand-mère avait la même note, juste avant d’oublier la suite.", "sait": ["A-CRISTAL"] },
+    { "texte": "Trois airs, l’un derrière l’autre, et tu siffles ça en essuyant tes pieds. Assieds-toi. Non, c’est moi qui m’assieds.", "sait": ["A-CRISTAL", "A-SOUFFLE", "A-REBOURS"] },
+    { "texte": "Tu dis bonjour aux vitrines, maintenant ? Je vais m’y mettre aussi. J’espère qu’elles ne m’en veulent pas, pour le plumeau.", "sait": ["V-EXODE"] },
+    { "texte": "Ce que je voudrais qu’on garde de Claie ? L’odeur des paniers mouillés. Quelle question. Tu fais du rangement ?", "sait": ["V-CHOIX"] },
+    { "texte": "Encore toi ? Tant mieux. J’avais retrouvé le nom que je cherchais tout à l’heure, et je viens de le reperdre.", "fois": 2 },
+    { "texte": "Ou bien je suis devenue passionnante, ou bien tu n’oses pas partir. Dans les deux cas, reprends un biscuit.", "fois": 4 },
+    { "texte": "Ce tabouret est à toi, maintenant. J’écrirai ton nom dessous, pour que la Doyenne d’après ne le jette pas.", "fois": 6 },
+    { "texte": "Chaque Doyenne ajoute une perle au collier. La plus vieille vient de Mère Vergette. C’est un noyau de prune." },
+    { "texte": "On m’apporte tout ce qu’on déterre. J’ai onze cailloux, une dent et la cuillère de Jonc." }
+  ]
+}

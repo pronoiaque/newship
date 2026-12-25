@@ -68,15 +68,19 @@ export function racinesDeLumiere(c: Croute): Structures {
   return new Structures(ouvrages, c.R);
 }
 
-/** Lieux de la cavité : ils n'ont pas de latitude dans le contenu, la croûte les cache. */
+/** di10 : au pied de la première Racine, juste hors de sa pesanteur, là où ses filets s'étalent. */
 export function ancresCavite(c: Croute): Map<string, Vec3> {
   const [lat, lon] = PIEDS_RACINES[0]!;
-  return new Map([
-    // Le Cœur, entre deux Racines.
-    ['di3', scale(dirLatLon(24, -60), DIAPASON.coeur_m)],
-    // À quelques pas de l'endroit où la Faille vous dépose.
-    ['di9', c.poserDedans(dirLatLon(2, -106.6), 0)],
-    ['di10', c.poserDedans(dirLatLon(lat - 1.7, lon - 0.6), 0)],
-    ['di11', c.poserDedans(dirLatLon(-24, -78), 0)],
-  ]);
+  const n = dirLatLon(lat, lon);
+  const est = normalize(cross(n, { x: 0, y: 1, z: 0 }));
+  const nord = cross(est, n);
+  let mieux = { p: n, loin: 0 };
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * 2 * Math.PI;
+    const u = add(scale(est, 12.5 * Math.cos(a)), scale(nord, 12.5 * Math.sin(a)));
+    const p = c.poserDedans(normalize(add(scale(n, c.R), u)), 0);
+    const loin = c.racines!.aPortee(scale(p, 1 - 1 / c.R), 20);
+    if (loin > mieux.loin) mieux = { p, loin };
+  }
+  return new Map([['di10', mieux.p]]);
 }

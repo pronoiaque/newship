@@ -1,0 +1,24 @@
+{
+  "id": "alfa",
+  "repliques": [
+    { "texte": "Marche au bord du sentier. À cette heure, les pousses s’étirent, et elles prennent toute la place.", "quand": "matin" },
+    { "texte": "J’ai recueilli un fond de rosée. Goûte. Celle-ci vient du vieux saule, elle a un goût de cave.", "quand": "matin" },
+    { "texte": "J’avais planté la menthe ici. Elle est partie s’installer là-bas. On se retrouve pour la tisane.", "quand": "apres-midi" },
+    { "texte": "Écoute les ruches, elles ont baissé d’un ton. C’est l’heure où elles font leurs comptes.", "quand": "apres-midi" },
+    { "texte": "Les fleurs se ferment dans le désordre. Les bleues d’abord. Les bleues ne se ferment jamais.", "quand": "rouge" },
+    { "texte": "Ton lichen se hérisse. Le mien aussi. Viens, on va s’asseoir dans l’herbe et respirer par le nez.", "quand": "rouge" },
+    { "texte": "J’arrose quand même. Elles ont soif, et je me vois mal leur expliquer le ciel.", "quand": "rouge" },
+    { "texte": "Tu me demandes si ma bouture a pris. Je l’ai mise en terre à l’instant, derrière la haie, sans le dire.", "sait": ["F-BOUCLE"] },
+    { "texte": "Semés, nos saules ? Voilà pourquoi ils se tiennent en rang. Ils attendent qu’on vienne les voir.", "sait": ["F-SAULES-TISSES"] },
+    { "texte": "Tu regardes mon lichen, puis le tien. Tu as retrouvé sa famille, là-haut ? Elle se porte bien ?", "sait": ["K-so11"] },
+    { "texte": "Grosse comment, cette graine ? Montre avec les bras. Oh. Il me faudra un plus grand arrosoir.", "sait": ["F-GRAINE-SAULE"] },
+    { "texte": "Une fleur qui fane vers le bouton… Et l’abeille, alors ? Elle rapporte le pollen ?", "sait": ["K-re8"] },
+    { "texte": "Tu as la mine d’un arbre qu’on saigne pour sa sève. Assieds-toi. Je vais te faire de l’écorce amère.", "sait": ["V-TEMOIN"] },
+    { "texte": "Ce que devient la graine, une fois la plante levée ? On gratte la terre et on trouve la peau, toute vide. Pourquoi ?", "sait": ["V-CHOIX"] },
+    { "texte": "Tu peux rester. Tu fais moins de bruit que les chèvres, et tu manges moins de semis.", "fois": 2 },
+    { "texte": "J’ai glissé un brin de sauge dans ta poche, tout à l’heure. C’est pour le sommeil. Tu as des nuits de retard.", "fois": 4 },
+    { "texte": "Celle-ci ne pousse que là, sous cette pierre. Elle n’a pas de nom. Je peux lui donner le tien ?", "fois": 6 },
+    { "texte": "Cette racine guérit la toux. Sa voisine la donne. J’y ai mis un ruban, depuis l’histoire de Rotin." },
+    { "texte": "À quoi sert cette herbe ? Elle fait de l’ombre à une fourmi. Tous les jours, la même fourmi." }
+  ]
+}

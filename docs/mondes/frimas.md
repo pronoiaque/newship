@@ -3,11 +3,9 @@
 > Géante de glace, R = 600 m, g = 12 m/s², à 38 000 m de la Veilleuse. 10 lieux, aucun critique ; arc de
 > la fin secrète. Avec **Grésil**, la **Balise** et l'**Errante** (voir les petits corps du plan).
 
-**Aujourd'hui dans le code** : un océan non portant, des îles flottantes qui coulent à 18:00 et une
-banquise polaire. C'est le seul relief daté du jeu. **C'est aussi la ressemblance la plus forte avec
-Outer Wilds** : géante, océan, îles errantes, tempête permanente. Cette fiche propose de garder les noms,
-les horaires et les secrets, et de changer le monde. Elle revient sur une décision validée (Q-REL-13) :
-l'accord d'Olivier est nécessaire.
+**État : fait** (EVO-16, tâches A-43 et A-44 sans l'Errante). L'océan non portant et les îles flottantes
+ont disparu du code. Olivier a donné son accord au changement de monde (retour sur Q-REL-13). Ce qui a
+été décidé en codant, et ce qui reste, est à la fin de cette fiche.
 
 ## En deux secondes
 
@@ -99,3 +97,41 @@ rideaux, une pour le givre d'altitude, jamais davantage. CPU : 3 ms.
 - Vue de l'espace, la planète est un labyrinthe, pas un océan.
 - On anticipe un mur en regardant le ciel, dès le deuxième passage.
 - Personne ne cite Outer Wilds.
+
+## Choix faits en codant
+
+- **Les murs ont une place fixe.** Un mur de 25 m qui courrait avec le rideau à 5,2 m/s et tiendrait 60 s
+  ferait plus de 300 m d'épaisseur : une colline, pas un labyrinthe. Le tracé suit donc les bords de grandes salles
+  de 135 m, avec des brèches, et c'est la **hauteur** qui suit le rideau. Vu de l'espace, le labyrinthe est
+  toujours lisible.
+- **Hauteur bornée par la vitesse du rideau** : 5 m de mur par m/s. Près des pôles magnétiques le rideau
+  est lent, le front serait trop raide ; les murs y sont bas. Pente mesurée au plus raide : 59,7°.
+- **Demi-base de 1,5 fois la hauteur** (37 m pour un mur de 25 m) et non 46 m en tout : la montée du front
+  s'ajoute à la pente du flanc, il fallait de la marge sous 60°.
+- **Le rideau passe à la vingtième seconde** : on voit le givre se lever devant l'aurore, puis elle est
+  au-dessus quand il est debout.
+- **Failles en coin**, de 4 m de large au plus et 24 m de fond, sans eau. En dessous de 3 m, le froid tue
+  en 30 s : on ne reste pas coincé.
+- **Le froid en surface ne tue pas** : la visière se prend à 40 % en 90 s, et se dégage à l'abri. Mourir au
+  bout de 90 s aurait interdit d'attendre un mur, qui passe toutes les 240 s.
+- **« Un mur vous porte sans code spécial »** : presque. Sans rien, le scaphandre glissait de 4 à 5 m de
+  côté. Il reçoit donc la vitesse du sol, comme sur les dalles de Reflux ; la Nasse posée aussi.
+- **fr4, fr5 et fr6** n'avaient pas de position : la Station est à −6° de latitude et 63° de longitude, à
+  190 m de l’Île de cristal. Son ascenseur est un mur de givre fait pour elle, qui touche le plancher.
+- **fr9** : les trois rideaux ne se croisent qu'aux pôles. La coupole tressée se dresse donc au passage de
+  chaque rideau. Les noms de fr7 et fr9 ne changent pas.
+- **L'air** est bleu nuit et non blanc : sinon l'aurore, qui annonce le mur, se perdait dans le ciel.
+- **Grésil tournée de 60°** : l'étoile restait 40° sous l'horizon des Fresques pendant tout le « jour ».
+  Elle passe maintenant de 6 à 13° au-dessus. Les lieux n'ont pas bougé sur la lune.
+- **La Balise** pivote de 110° depuis le réveil. Elle montre la Graine par un bout et émet par l'autre.
+
+## Reste
+
+- **K-fr3** dit encore « Les îles flottent tant qu'il fait doux » : la voix est enregistrée. À corriger avec
+  l'audio, comme l'indice de fr7 (« une mer grise ») et celui de fr9 (« un vortex »).
+- **Les sphères de fr7** ne se voient pas dans les fentes après 18:00, et l'eau noire n'y suinte pas.
+- **Sons** : ni le crissement d'un mur qui pousse, ni la glace qui travaille.
+- **Le voile de givre** de la haute atmosphère et l'alourdissement de la Nasse ne sont pas dessinés.
+- **L'Errante** (dernière part de A-44) n'est pas commencée.
+- **gs3 à gs5** n'ont pas de décor propre ; **ba2 à ba5** ont une place dans la tour, pas de mobilier.
+- **Images par seconde** : non mesurées sur une vraie carte graphique.

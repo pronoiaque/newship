@@ -115,10 +115,12 @@ export const RAILS: Record<string, Rail> = {
 
 /**
  * Orientation fixe (° autour de +Y) des corps sans rotation propre : Osier est tourné pour que
- * le réveil au Hamac (lon −98,1°) se fasse au matin, l'étoile à ~35° au-dessus de l'horizon.
+ * le réveil au Hamac (lon −98,1°) se fasse au matin, l'étoile à ~35° au-dessus de l'horizon ; Grésil,
+ * pour que l'étoile, de 10:00 à 12:00, passe au ras de l'horizon des Fresques (gs2).
  */
 export const ORIENTATION_DEG: Record<string, number> = {
   osier: -133,
+  gresil: 60,
 };
 
 /** Rotation propre (s par tour, autour de l'axe +Y local). Lisière est réglée sur l'étoile. */
@@ -507,7 +509,7 @@ export const ATMOSPHERES: Record<string, Atmosphere> = {
     echelle: 80,
     trainee: 0.5,
     respirable: false,
-    couleur: '#bfe0f5',
+    couleur: '#35618f',
     givrante: true,
   },
 };
@@ -613,6 +615,8 @@ export const DIAPASON = {
   /** Soulèvement des ventres pendant le Chant (m) : au-delà, les objets posés flotteraient. */
   souleve_m: 0.3,
   /** Ouvrages de la surface. */
+  /** Champ d'arcs-en-ciel (di4) et Cénotaphe (di14). */
+  lieux: { prismes: 70, repos: 0.55, cadres: 7, cenotaphe_m: 7 },
   ouvrages: {
     /** Orgues : rangs (rayon m, tubes), ouverture (rad), hauteurs (m). */
     orguesRangs: [
@@ -642,6 +646,76 @@ export const DIAPASON = {
     marge_m: 4,
     facteur: 0.3,
   },
+  /** Brèche du pôle : largeur, demi-longueur, arrondi des lèvres, quartz qui ne fond pas, sol plat (m). */
+  breche: {
+    large_m: 3,
+    long_m: 10,
+    levre_m: 4,
+    margelle_m: 12,
+    plat_m: 16,
+    fondu_m: 24,
+    vue_m: 60,
+  },
+  /** Prisonnier (di8) : distance à la stèle, rayon du pan de quartz, profondeur du corps (m). */
+  prisonnier: { pas_m: 6, pan_m: 3.2, fond_m: 3 },
+  /** Objets de la face interne : tirages, seuil du sol qui ne s'ouvre jamais, part des dessins au ras du sol ailleurs. */
+  objets: { essais: 9000, dur: 0.86, ras: 0.12, penteMin: 0.9, case_m: 6, marge_m: 2 },
+  /** Cavité : Cœur à cannelures, Oculus (di9), Chambre d'écoute (di11), fond de la Brèche. */
+  cavite: {
+    cannelures: 16,
+    cannelure_m: 1,
+    facteurCoeur: 0.9,
+    perle_m: 3.4,
+    oculus_m: 7,
+    oculusHaut_m: 7.5,
+    gradins: 5,
+    gradin_m: 2.8,
+    scene_m: 5,
+    penteGradins: 0.3,
+    fondBreche_m: -20,
+    piedRacine_m: 3,
+    /** Densité de l'air vu de l'intérieur (1/m). */
+    brume: 0.0013,
+  },
+} as const;
+
+// [navette] — le fuseau, ses quais et ses escales (EVO-08)
+export const NAVETTE = {
+  /** Demi-axes du fuseau et épaisseur de la coque (m). */
+  coque: { x: 24, y: 18, z: 112 },
+  epaisseur_m: 1,
+  /** Hauteur du sol et place des deux cloisons, dans le repère du fuseau (m). */
+  sol_m: -6,
+  cloisons_m: [-34, 34],
+  /** Pesanteur à bord (m/s²), constante. */
+  gravite: 6,
+  porte: { demi_m: 2.5, haut_m: 4.5, course_s: 3 },
+  quai: { long_m: 12, large_m: 5, pente_deg: 24, recul_m: 12, garde_m: 1.5, sec_m: 1.5 },
+  /** `tour_deg` : plus petit écart de longitude entre la route et le quai, pour tourner sans saut. */
+  escales: [
+    { corps: 'diapason', lieu: 'di14', tour_deg: -180, passage: 300, arrive: 288, part: 342, approche: 100, envol: 130 }, // prettier-ignore
+    { corps: 'soufflet', lieu: 'so15', tour_deg: -30, passage: 960, arrive: 945, part: 1015, approche: 130, envol: 240 }, // prettier-ignore
+  ],
+} as const;
+
+// [harmonique] — lune de Diapason (EVO-08)
+export const HARMONIQUE = {
+  /** Poussière : période et durée du Chant, remontée (s), hauteur (m), grille et portée du dessin (m). */
+  poussiere: {
+    periode_s: 90,
+    chant_s: 12,
+    montee_s: 26,
+    haut_m: 9,
+    cellule_m: 9,
+    parCellule: 44,
+    vue_m: 46,
+  },
+  /** Écho inversé (ha3) : pas de la rosace, dalles (m), avance sur le pied et annonce du Chant (s). */
+  echo: { pas_m: 4, dalle_m: 1.3, avance_s: 0.8, annonce_s: 9 },
+  /** Diapason géant (ha4). */
+  fourche: { haut_m: 60, branches_m: 6, ecart_m: 16 },
+  /** Grotte du silence (ha6). */
+  grotte: { azimut: 2, profond_m: 7.5 },
 } as const;
 
 // [reflux] — les ruines qui remontent (EVO-10)
@@ -678,6 +752,8 @@ export const REFLUX = {
     /** Angle entre la direction de la Cité et l'axe du Pont. */
     tour_deg: 128,
     facteur: 0.19,
+    /** Clarté des parois, rapportée à celle des autres marches. */
+    clarte: 2.5,
   },
   /** Pont : rangs de deux dalles, longueur d'un rang, épaisseur, piles à ± (m). */
   pont: {
@@ -757,6 +833,99 @@ export const BOURRE = {
   },
 } as const;
 
+// [torrent] — Reflux, l'eau qui remonte la paroi et son bassin (EVO-10) ; plan du Pont, en mètres.
+export const ECHAFAUD = {
+  /** Étages, bois de charpente et planche (m), largeur et profondeur (m), écart à l'axe du Pont (m). */
+  etages: 6,
+  bois_m: 0.2,
+  planche_m: 0.1,
+  large_m: 4.8,
+  profond_m: 1.6,
+  recul_m: 3,
+  /** Les premiers poteaux s'enfoncent d'autant (m). */
+  pied_m: 0.4,
+  plancher_m: 2.4,
+  /** Dépôt au fond de la gorge : premier rang. */
+  depot_z_m: -19,
+  /** Un bois tous les `pas_s`, porté en `trajet_s` ; ils repartent à `fin_s`. */
+  pas_s: 0.25,
+  trajet_s: 9,
+  fin_s: 1200,
+} as const;
+export const GRAVURE = {
+  /** Dalle dressée : demi-côtés, passage devant re1, demi-course, levée (m). */
+  demi_m: [1.7, 1.15, 0.22] as readonly [number, number, number],
+  z_m: 5,
+  course_m: 13,
+  leve_m: 0.8,
+  /** Premier passage, intervalle et durée (s). */
+  premiere_s: 10,
+  pas_s: 60,
+  passage_s: 26,
+} as const;
+export const TRACES = {
+  /** Les pas de re5 sont posés à l'entrée, oubliés à la sortie (m autour du lieu). */
+  entree_m: 45,
+  sortie_m: 60,
+  /** Longueur d'un pas, écart d'un pied à l'axe (m). */
+  pas_m: 0.72,
+  cote_m: 0.13,
+  /** Une trace s'efface à cette distance des pieds ; plus loin que `ecart_m`, un autre chemin. */
+  pied_m: 0.45,
+  ecart_m: 6,
+  fondu_s: 0.6,
+} as const;
+export const PILIER = {
+  /** Longueur visible, partie enfouie, côté (m). */
+  haut_m: 22,
+  racine_m: 3,
+  large_m: 2.2,
+  /** Pied, à côté et en retrait de re15 (m). */
+  cote_m: 7,
+  recul_m: 5,
+  /** Éclats qui tombent : nombre, place du plus haut (m), premier départ et intervalle (s). */
+  eclats: 12,
+  haut_eclat_m: 13,
+  premier_s: 45,
+  pas_s: 105,
+} as const;
+export const REMOUS = {
+  /** Rayon d'une zone (m) ; période : `mecanique.duree_micro_boucle_s` de l'univers. */
+  zone_m: 11.5,
+  galets: 44,
+  /** rm2 : pied de la tour (x, z), assises, départ du rocher et heure où il est remonté (s). */
+  tour: [-9, -3] as readonly [number, number],
+  assises: 6,
+  depart_s: 8,
+  retour_s: 27,
+} as const;
+export const TORRENT = {
+  /** Axe du lit, de la source au pied de la paroi ; profondeur de la gorge. */
+  lit: [[-14, 21], [-7, 26], [2, 25.5], [11, 31], [21.5, 34]] as readonly (readonly [number, number])[], // prettier-ignore
+  fond_m: 30,
+  /** Demi-largeur et creux du lit, rayon de la vasque du pied, pente des berges. */
+  lit_m: 1.1,
+  vasque_m: 3.6,
+  creux_m: 0.95,
+  berge: 0.6,
+  /** Nappe : milieu, demi-largeur, hauteur, pente de la paroi et de ses flancs, arête du haut. */
+  z_m: 34,
+  demi_m: 3.2,
+  haut_m: 20.2,
+  pente: 3.7,
+  flanc: 2.9,
+  levre_x_m: 31.5,
+  /** Bassin du haut : centre et rayon. */
+  bassin_x_m: 42,
+  bassin_m: 8,
+  /** L'eau prend le corps à cette distance (m) et le porte à cette vitesse (m/s). */
+  prise_m: 1.4,
+  porte_ms: 4,
+  /** Dans le bassin : air rendu (s par seconde), blessure effacée (part par seconde). */
+  air: 40,
+  soin: 0.12,
+} as const;
+
 // [soufflet] — la respiration, sa nappe de brume, les gorges et leurs lieux (EVO-09).
 export const SOUFFLET = {
   /** Quatre temps, deux longs, deux brefs (s) : expiration, poumon vide, inspiration, plein. */
@@ -792,6 +961,93 @@ export const SOUFFLET = {
   butte: { corniche_m: 34, abris_m: 35, valve_m: 34, refuge_m: 36, pente: 0.5 },
   /** Valve du nord : rayon de l'anneau, hauteur de l'axe, recul derrière le lieu (m). */
   valve: { lames: 12, rayon_m: 16, axe_m: 9.2, recul_m: 13, ouverture_deg: 78, repos_deg: 2 },
+} as const;
+
+// [frimas] — les aurores qui dressent des murs, la banquise et ses lieux (EVO-16).
+export const FRIMAS = {
+  /** Tour complet d'un rideau (s), nombre de rideaux : un passage toutes les 240 s. */
+  tour_s: 720,
+  rideaux: 3,
+  /** Au passage, le givre monte, tient, puis s'affaisse (s). */
+  monte_s: 20,
+  tient_s: 60,
+  baisse_s: 40,
+  /** Murs : hauteurs extrêmes, côté d'une salle du labyrinthe (m), demi-base par mètre de haut. */
+  murMin_m: 10,
+  murMax_m: 25,
+  salle_m: 135,
+  murBase: 1.5,
+  /** Hauteur permise par m/s de vitesse du rideau : près des pôles, le front serait trop raide. */
+  murParVitesse: 5,
+  /** Plaques de banquise, crêtes de compression (m). */
+  plaque_m: 58,
+  crete_m: 4.5,
+  creteDemi_m: 10,
+  /** Longues ondulations de la banquise (m). */
+  houle_m: 7,
+  /** Failles : demi-largeur en haut (m), pente des parois. Elles se ferment en coin. */
+  failleDemi_m: 2,
+  failleTard_m: 1.5,
+  faillePente: 12,
+  /** À partir de 18:00, les fentes nouvelles s'ouvrent en ce temps (s). */
+  fente_s: 45,
+  /** Champ de distance : sûr partout, puis exact au ras du sol (m). */
+  facteur: 0.5,
+  ras_m: 3,
+  /** Le froid : visière prise en surface (part, s), et mortel au fond d'une faille (s, m). */
+  visiere: 0.4,
+  visiere_s: 90,
+  gouffre_s: 30,
+  gouffre_m: 3,
+  /** Île de cristal : rayon du morceau qui cède, jeu, enfoncement (m) et sa durée (s), puits (m). */
+  ile: { rayon_m: 30, jeu_m: 0.5, enfonce_m: 40, enfonce_s: 20, puits_m: 46 },
+  /** Station : hauteur du plancher, rayon des coupoles, dessus et talus de l'ascenseur de givre (m). */
+  station: { haut_m: 22, rayon_m: 10, petit_m: 7.5, plat_m: 6, talus_m: 30 },
+  /** Cimetière : sphères, talus de l'amphithéâtre (m). */
+  cimetiere: { graines: 30, talus_m: 7 },
+  /** Nœud d'aurores : coupole tressée, rayon et hauteur (m). */
+  noeud: { rayon_m: 30, haut_m: 19 },
+  /** Pôle chantant : aiguilles, hauteurs (m). */
+  aiguilles: 44,
+  aiguilleMin_m: 5,
+  aiguilleMax_m: 18,
+  /** Rideaux : bas et haut au-dessus du sol (m). */
+  rideauBas_m: 28,
+  rideauHaut_m: 210,
+} as const;
+
+// [gresil] — fresques de lumière rasante (EVO-16)
+export const GRESIL = {
+  /** Stèles : nombre, largeur, hauteur, épaisseur (m), pas le long de la file et en retrait (m). */
+  steles: 5,
+  large_m: 5,
+  haut_m: 4,
+  epais_m: 0.6,
+  pas_m: 6.4,
+  retrait_m: 2.4,
+  /** Angle (°) entre la pierre et la lumière, à 11:00 : première stèle, puis écart d'une à l'autre. */
+  rase_deg: 3,
+  rasePas_deg: 2,
+  /** Les traits s'allument entre ces angles (°) : trop à plat, rien ; trop de face, plus d'ombre. */
+  angles_deg: [0.5, 3, 11, 17],
+  /** Lever et tomber de la lumière sur les traits (s). */
+  fondu_s: 6,
+} as const;
+
+// [balise] — la tour annulaire qui se tourne vers la Graine (EVO-16)
+export const BALISE = {
+  /** Écart (°) entre l'axe et la Graine au réveil. */
+  ecart_deg: 110,
+  /** Tour creuse : rayons et demi-longueur ; anneau : rayon et section, en parts du rayon. */
+  tour: 0.17,
+  creux: 0.11,
+  demi: 0.72,
+  anneau: 0.82,
+  section: 0.075,
+  /** Avant l'émission, la bouche rougeoie (s) ; puis le faisceau s'établit (s). */
+  annonce_s: 60,
+  montee_s: 3,
+  faisceau_m: 9000,
 } as const;
 
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)
@@ -1129,7 +1385,7 @@ export const ETALONNAGE: Record<
   soufflet: { saturation: 8, teinte: 35, densite: 20, exposition: 0.95 },
   reflux: { saturation: -10, teinte: 210, densite: 6, exposition: 1 },
   ourlet: { saturation: -4, teinte: 40, densite: 4, exposition: 1.05 },
-  frimas: { saturation: -12, teinte: 200, densite: 14, exposition: 1.1 },
+  frimas: { saturation: 4, teinte: 210, densite: 14, exposition: 1.1 },
 };
 
 // [assets] — budgets par catégorie (EVO-06 §8, docs/blender/PROMPT-PCOB.md).
@@ -1422,6 +1678,24 @@ export const MUSIQUE = {
   /** Près des Tours de fil de Lisière (m), part gardée (−12 dB). */
   harpes_m: 160,
   presHarpes: 0.25,
+} as const;
+
+// [recits] — textes des lieux et dialogues (content/recits/, content/dialogues/).
+export const RECITS = {
+  /** Heures (s) où les habitants changent de propos ; `rouge_s` = retour des villageois. */
+  apresMidi_s: 600,
+  rouge_s: 1140,
+  /** Longueurs admises (mots), contrôlées par `npm run check:recits`. */
+  descriptionMin: 20,
+  descriptionMax: 45,
+  fragmentMin: 25,
+  fragmentMax: 70,
+  /** Place réelle (caractères) : une page du carnet, son titre, le ruban de parole, une page de fin. */
+  descriptionCar: 300,
+  fragmentCar: 460,
+  titreCar: 44,
+  repliqueCar: 170,
+  finCar: 420,
 } as const;
 
 /** [graine] — EVO-14 : le cocon qui se desserre, ce qu'il y a dedans, le Seuil et le Métier. */

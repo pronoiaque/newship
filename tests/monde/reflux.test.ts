@@ -149,8 +149,8 @@ describe('Reflux : les pièces mobiles', () => {
       const { p, q } = j.a;
       let tenue = false;
       // Un point juste hors de la pièce, sur n'importe quelle face, est dans un appui ou dans le roc.
-      for (let a = -1; a <= 1 && !tenue; a += 0.25)
-        for (let b = -1; b <= 1 && !tenue; b += 0.25)
+      for (let a = -1; a <= 1 && !tenue; a += 0.125)
+        for (let b = -1; b <= 1 && !tenue; b += 0.125)
           for (const [k, s] of [
             [0, 1],
             [0, -1],
@@ -181,7 +181,8 @@ describe('Reflux : les pièces mobiles', () => {
   it('avant leur départ, elles reposent au sol', () => {
     for (const x of pieces) {
       const j = x.trajets[0];
-      if (!j) continue;
+      // Le Pilier vieillit à l'endroit : ses éclats partent d'en haut.
+      if (!j || j.genre === 'tombe') continue;
       const bas = Math.min(...coins(x, 0).map((p) => alt(p) - f.hauteur!(normalize(p), 0)));
       expect(bas, `${x.site} ${j.t1}`).toBeLessThan(0.1);
       expect(alt(poseEn(x, 0).p) - f.hauteur!(normalize(j.de.p), 0)).toBeGreaterThan(-0.3);

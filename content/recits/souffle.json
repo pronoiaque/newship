@@ -1,0 +1,423 @@
+{
+  "arc": "souffle",
+  "lieux": [
+    {
+      "id": "so1",
+      "voix": "tisserand",
+      "description": "Le surplomb me couvre de la tête aux pieds. En face, le canyon est plein d’une brume couleur de lait sale. Un banc court le long de la roche, creusé de places assises, trop hautes pour moi.",
+      "titre": "Les traits au-dessus du banc",
+      "fragment": "Assieds-toi, tu as le temps. Pendant deux minutes, Soufflet rend son air et le lait descend. Pendant deux minutes, il reprend son air et le lait remonte. Puis cela recommence. Ne descends jamais dessous : l’air y pèse assez pour écraser une marmite. Sors au début d’une expiration. Ceux qui ont usé ce banc sont tous rentrés souper.",
+      "porte": [
+        "F-SOUFFLET-CYCLE"
+      ],
+      "variantes": [
+        {
+          "description": "La roche avance au-dessus de moi comme une visière. Dehors, tout siffle, puis tout se tait. Des traits sont gravés au-dessus du banc, à hauteur de regard pour des gens bien plus grands.",
+          "fragment": "Pour tromper l’attente, un trait par minute. Deux traits vers le bas : la planète expire, la brume descend, tu peux sortir. Deux traits vers le haut : elle inspire, la brume remonte, et personne n’a survécu dessous. Sois assis avant. Après le quatrième trait, on reprend au premier. La petite classe dit que la montagne ronfle. C’est assez juste."
+        }
+      ]
+    },
+    {
+      "id": "so2",
+      "voix": "tisserand",
+      "description": "Les soufflets montent plus haut que tout le reste, plis de fil ivoire serrés les uns sur les autres. Quand ils s’ouvrent, le sol penche un peu. Au pied, des casiers débordent de cordelettes.",
+      "titre": "Les casiers de livraison",
+      "fragment": "Lisse, registre des livraisons. Attendu de Diapason : du fil neuf pour le grand pli. La Navette frôle Diapason à la cinquième minute du matin, on la charge au passage. Elle nous frôle à la seizième. Entre les deux, inutile de guetter. Les enfants étaient dehors avec des lanternes dès la dixième. Ils ont eu froid six minutes.",
+      "porte": [
+        "F-NAVETTE-HORAIRE"
+      ],
+      "variantes": [
+        {
+          "description": "Un pli énorme se ferme au-dessus de moi, sans se presser, et l’air sort en grondant. La poussière saute sur les étagères. Chaque casier a son étiquette nouée, et beaucoup sont vides.",
+          "fragment": "Rappel aux équipes des plis. Le fil neuf vient de Diapason par la Navette. Elle passe là-bas à la cinquième minute, au plus près. Si elle est partie sans notre colis, il n’y en aura pas d’autre aujourd’hui. Chez nous, elle passe à la seizième. J’ai onze ans de registre sous les yeux : pas une minute d’avance, pas une de retard. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "so3",
+      "voix": "tisserand",
+      "description": "Les parois montent en tuyaux d’orgue, et la gorge entière souffle dedans. La brume se retire devant moi, palier après palier. Des bornes luisent le long de la voie. En bas, il y a une porte.",
+      "titre": "La gravure des tuyaux",
+      "fragment": "Des trois accords, voici le deuxième, et c’est cette gorge qui le joue. N’y cherche pas de note, il n’y a que des durées. Un souffle long, un silence bref, un souffle long, un silence bref. La planète expire, attend, inspire, attend. Écoute un tour entier. Puis rends-lui son rythme avec ce que tu as pour souffler.",
+      "porte": [
+        "A-SOUFFLE"
+      ],
+      "variantes": [
+        {
+          "description": "Je descends derrière la brume, qui laisse du sel sur les marches. Les tuyaux de pierre s’allument et s’éteignent sur les deux parois. Le son passe par mes bottes avant d’arriver à mes oreilles.",
+          "fragment": "On nous réclamait un deuxième accord. Nous avons apporté des voix, des cordes, une cloche. Le canyon, lui, respirait : long, bref, long, bref. Nous avons remporté la cloche. L’accord, c’est ce rythme-là, sans mélodie. L’air sort longtemps, courte pause, l’air rentre longtemps, courte pause. Souffle avec la pierre et tu l’auras joué."
+        }
+      ]
+    },
+    {
+      "id": "so4",
+      "voix": "carnet",
+      "description": "Rien que du brouillard ocre jusqu’à l’horizon, plat, épais, avec des pointes de roche qui dépassent. Il avance sans bruit sur la pierre. J’ai l’impression d’attendre un bateau.",
+      "titre": "Le carnet de la marée",
+      "fragment": "Je plante mon bâton au bord et j’attends. La brume lâche la poignée, puis le milieu, puis le bâton tout entier. Au loin, les grands soufflets se ferment à la même allure. Quand ils se rouvrent, elle revient lécher mes bottes. Je recommence deux fois, pour le plaisir. C’est une mer, avec ses marées, et ce sont eux qui la font bouger.",
+      "porte": [
+        "K-so4"
+      ],
+      "variantes": [
+        {
+          "description": "Sur le rocher, une ligne de sel. En dessous, la pierre est nue. Au-dessus, de petits lichens d’argent. La brume clapote un peu plus bas, ocre, tiède, avec une odeur de cave.",
+          "fragment": "Le sel s’arrête à mon épaule, tout autour du rocher : la brume monte jusque-là, jamais plus haut. Je la regarde redescendre, découvrir un palier, puis un autre. Un long grincement arrive des soufflets, chaque fois au moment où elle change de sens. Haute, basse, haute. Je pourrais ouvrir un port."
+        }
+      ]
+    },
+    {
+      "id": "so5",
+      "voix": "carnet",
+      "description": "Des murets ronds se serrent sur les buttes, à demi mangés par l’argile. Les entrées sont étroites, on s’y glisse de profil. Dedans, le sol est tassé par des gens qui ont beaucoup attendu.",
+      "titre": "Le croquis des abris",
+      "fragment": "Je dessine les sept huttes. Sept dos ronds et épais, sept entrées de l’autre côté, toutes orientées pareil. Quand la planète inspire, je m’accroupis dans la première : le vent cogne sur le dos de pierre et rien ne m’atteint. Je n’ai pas besoin de girouette. Pour savoir d’où il vient, je regarde où les huttes montrent le dos.",
+      "porte": [
+        "K-so5"
+      ],
+      "variantes": [
+        {
+          "description": "Sept arcs de pierre, posés sur des buttes au milieu de la plaine. L’argile garde des traces de genoux. Je passe la main sur un mur : lisse d’un côté, rugueux de l’autre.",
+          "fragment": "Le côté lisse est poncé par le sable. C’est aussi le plus épais, et il est tourné pareil dans les sept abris. J’attends que la planète inspire, à l’intérieur, un brin de lichen au bout du bras. Il file droit, du gros mur vers l’entrée. Je trace la flèche du vent sur mon croquis. Sept flèches, une seule direction. En la remontant, on doit trouver d’où il vient."
+        }
+      ]
+    },
+    {
+      "id": "so6",
+      "voix": "tisserand",
+      "description": "Douze lames de pierre tournent ensemble, plus hautes que des maisons. L’anneau qui les porte sort de terre à moitié. Quatre arcs s’y allument l’un après l’autre, et une perle de lumière court dessus.",
+      "titre": "La gravure de l’anneau",
+      "fragment": "Suis la perle du doigt. Elle met longtemps à passer le premier arc : l’air sort, les lames sont ouvertes. Peu de temps au deuxième : plus rien ne bouge. Longtemps au troisième : l’air rentre. Peu de temps au dernier, et elle repart. Un grand, un petit, un grand, un petit. Nous l’avons gravé pour nos camarades qui n’entendent pas le souffle.",
+      "porte": [
+        "F-RYTHME"
+      ],
+      "variantes": [
+        {
+          "description": "Le sol tremble avant que les lames bougent. Elles s’écartent, l’air passe, mes manches claquent. Sur le bord de l’iris, une petite lumière avance, ralentit, repart. Quelqu’un de très grand a gravé des mots dessous.",
+          "fragment": "Réglage de l’anneau, quatre temps. L’air sort : compte long. La planète est vide : compte court. L’air rentre : long. Elle est pleine : court. La perle dit où on en est, les lames suivent. Si un jour elle s’attarde sur un petit arc, appelez-moi. Mettez-vous à l’abri d’abord, appelez-moi ensuite. Ourdisse."
+        }
+      ]
+    },
+    {
+      "id": "so7",
+      "voix": "tisserand",
+      "description": "Le lac est rond, gris, sans une ride. Puis il baisse. La vase luit, des galets roulent vers le milieu avec un bruit de dents. Un fil descend dans le creux, noué à la hauteur de la berge.",
+      "titre": "Le nœud de la berge",
+      "fragment": "Quand la planète expire, le lac se vide, et la porte du fond s’ouvre seule : c’est l’eau qui la tenait fermée. Tu as deux minutes. Descends dès que la vase paraît, tu admireras au retour. Si l’eau te touche les chevilles pendant que tu cherches encore, remonte. Elle a déjà repoussé le battant.",
+      "porte": [
+        "K-so7"
+      ],
+      "variantes": [
+        {
+          "description": "Une odeur de fer monte de l’eau. Le bord recule sous mes yeux et laisse des flaques rondes. Tout au fond, sous la surface qui baisse, je devine une forme trop droite pour être un rocher.",
+          "fragment": "Ronde du lac. Fond à sec, battant ouvert, visite faite. Cent vingt secondes entre la première vase et le retour de l’eau, pas une de plus. J’ai laissé un gant. La porte est au plus bas, et le lac la referme de tout son poids en revenant. Prochaine ronde à la prochaine expiration. Envoyer quelqu’un qui tient à ses gants."
+        }
+      ]
+    },
+    {
+      "id": "so8",
+      "voix": "tisserand",
+      "description": "La chambre se gonfle et se creuse autour de moi, lentement. Les parois sont de fil, tièdes, couvertes de buée. Sur un pupitre, des cordelettes sont reliées en carnet. Mes oreilles se bouchent, puis se débouchent.",
+      "titre": "Le carnet de Lisse",
+      "fragment": "Je tiens le compte, c’est mon métier. Chaque souffle, une seconde de plus. On croit que ces plis tirent de l’air. L’air, c’est ce qui fait du bruit. Ce qu’ils ramènent, goutte à goutte, c’est du temps. J’ai collé l’oreille à la paroi jusqu’à l’entendre tomber de notre côté. Une seconde. Je l’ai inscrite. Lisse.",
+      "porte": [
+        "K-so8"
+      ],
+      "variantes": [
+        {
+          "description": "Il fait chaud comme sous une couverture. Les parois s’écartent, hésitent, reviennent. J’attends mon tour de respirer, sans l’avoir décidé. Un carnet de fils noués est posé là, ouvert vers la fin.",
+          "fragment": "Floche demande pourquoi la journée paraît plus longue ici. Parce que ces soufflets ne pompent pas que de l’air, Floche. Ils vont chercher du temps, et chaque respiration nous en laisse une seconde. Mille respirations, mille secondes. Floche a voulu savoir ce qu’on en ferait. J’ai répondu : grandir, pour commencer. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "so9",
+      "voix": "carnet",
+      "description": "Entre deux canyons, le vent tourne sur place, en colonne rousse. Des grains de sable y montent sans se presser et ne redescendent pas. Au pied, une pierre dressée porte une flèche, pointe en l’air.",
+      "titre": "La pierre à la flèche",
+      "fragment": "Sous la flèche, une coque pointue, dessinée sans flamme ni moteur. J’essaie. Je glisse la Nasse dans la colonne et je coupe tout. Le réacteur se tait, et nous montons quand même, la brume, les pics, puis le ciel presque noir. L’aiguille du carburant n’a pas bougé d’un poil. Jonc va vouloir recompter.",
+      "porte": [
+        "K-so9"
+      ],
+      "variantes": [
+        {
+          "description": "Ma manche se lève toute seule quand je m’approche. Le tourbillon ne se déplace pas, il ronronne, planté là depuis assez longtemps pour avoir creusé un rond dans la pierre. On a gravé quelque chose au bord.",
+          "fragment": "Trois coques gravées : une au sol, une à mi-hauteur, une parmi les étoiles. Pas une ne crache de feu. Je pousse la Nasse dans le vent, moteur éteint, et elle se laisse porter comme un panier au bout d’une poulie, jusque là où l’air devient mince. Prix du voyage : pas une goutte de carburant."
+        }
+      ]
+    },
+    {
+      "id": "so10",
+      "voix": "tisserand",
+      "description": "Les maisons tiennent aux pics par trois ou quatre fils. Les portes ouvrent sur le vide, et je cherche l’escalier un bon moment avant de comprendre. Entre les seuils courent des passerelles fines comme le doigt.",
+      "titre": "Le linteau de la maison haute",
+      "fragment": "Règle de la maison. On entre par le fil, on sort par le fil. La tempête passe dessous, laissez-la passer. Ma grand-mère est née sur ce pic, elle y a élevé quatre enfants, et ses pieds n’ont pas connu la terre. Les miens non plus. Le plus jeune demande à quoi ça ressemble, le sol. Nous avons répondu : c’est sale.",
+      "porte": [
+        "K-so10"
+      ],
+      "variantes": [
+        {
+          "description": "Un bol de fil est resté sur un rebord de fenêtre. Plus bas, très bas, la brume cache le pied des montagnes. Le village entier bouge un peu, comme du linge, et le linteau grince.",
+          "fragment": "Ici vivent trois familles et un courant d’air. Nous dormons au-dessus du mauvais temps, nous y mangeons aussi, et quand un bol tombe, on en refait un. Personne n’est jamais descendu chercher un bol. Les visiteurs regardent nos pieds. Oui, ils sont doux. Ils n’ont marché que sur du fil."
+        }
+      ]
+    },
+    {
+      "id": "so11",
+      "voix": "carnet",
+      "description": "Des lichens d’argent couvrent la roche en rosettes épaisses. Ils frissonnent quand je me penche, et pourtant l’air est immobile. Une pierre plate dépasse au milieu, gravée.",
+      "titre": "La pierre des boutures",
+      "fragment": "Je pose mon bras à côté des rosettes. Même argent, même dessin, même frisson au même moment. Les leurs sont larges comme des assiettes, les miennes en sont des miettes. Sur la pierre, une main très longue détache un brin et le tend vers une petite planète couverte de saules. Vers chez moi. J’en ai la peau qui remue.",
+      "porte": [
+        "K-so11"
+      ],
+      "variantes": [
+        {
+          "description": "L’odeur me surprend : ça sent le cou de ma mère, la peau chauffée au soleil. La roche entière est argentée. Au bord, des coupes nettes, anciennes, déjà recousues par de jeunes pousses.",
+          "fragment": "On a prélevé des boutures, bien droites, au couteau. Un trait gravé part de la pierre et finit au milieu de trois saules. Donc ils viennent d’ici, ceux de mes bras et de tout le village. Je décolle un peu d’argent de mon poignet, je le pose contre la souche. Il s’accroche. Au bout d’un moment, je ne sais plus lequel est à moi."
+        }
+      ]
+    },
+    {
+      "id": "so12",
+      "voix": "carnet",
+      "description": "Au plus bas du canyon, la pierre est noire, polie, luisante de sel. Ma visière craque à petits coups, même à marée basse. Une fresque couvre la paroi, peinte vite, d’une seule couleur.",
+      "titre": "La fresque du fond",
+      "fragment": "Un grand Tisserand fouille la roche. Il tient un fil où il fait un nœud par seconde, du moins il le croit. J’en compte cent. Dans la marge, on a peint les vraies secondes : cent vingt, et la brume qui revient avec la dernière. Plus bas, il est allongé dessous, tout plat. Les autres ont ajouté des lampes, une chacun.",
+      "porte": [
+        "K-so12"
+      ],
+      "variantes": [
+        {
+          "description": "Il ne faut pas rester. Le poids de l’air me rentre les épaules et le moindre bruit s’écrase. Sur la paroi, des silhouettes à couronne, de gauche à droite, et des petits traits au-dessus.",
+          "fragment": "Première image : il descend, il compte sur ses longs doigts. Deuxième : il cherche encore, ses doigts ont du retard sur les traits peints au-dessus de lui. La brume n’en a pas. Troisième : ses fils aplatis contre la pierre, comme une fleur dans un livre. À côté, on a repeint le bon compte, en gros, pour les suivants."
+        }
+      ]
+    },
+    {
+      "id": "so13",
+      "voix": "tisserand",
+      "description": "Tout autour, le vent arrache des plaques d’argile. Ici, une poussière fine, bien plate, où mes pas sont les seuls. Un fil vertical traverse le calme, noué à hauteur d’épaule.",
+      "titre": "Le nœud du calme",
+      "fragment": "Tu arrives en courant, je suppose. Reprends haleine. La planète va inspirer, tout va hurler autour, et rien n’entrera dans le cercle. J’y ai passé onze inspirations avec mon registre sur les genoux, sans qu’une page se tourne. Garde le fil contre ton dos. Le vent fait un mur tout autour : ne va pas y passer la tête. Lisse.",
+      "porte": [
+        "K-so13"
+      ],
+      "variantes": [
+        {
+          "description": "Un rideau de sable tourne à quelques pas. Il fait un bruit de meule, et je m’entends pourtant respirer. Au centre, un brin de fil monte tout droit, sans trembler.",
+          "fragment": "La planète a pris son air et j’étais dehors, loin des abris, un panier au bras. Le vent s’est refermé en rond. Au milieu, mon panier n’a pas frémi. Alors j’ai mangé mes galettes. À l’expiration, j’ai repris ma route avec le panier vide. Si l’inspiration te surprend, ne cours pas vers le bord. Cours vers le milieu."
+        }
+      ]
+    },
+    {
+      "id": "so14",
+      "voix": "tisserand",
+      "description": "Des centaines de fils sont tendus en travers du passage. Le vent les fait siffler, chacun à sa hauteur, et par moments on jurerait une conversation. Une stèle en tient les bouts.",
+      "titre": "Le fil de Trame",
+      "fragment": "Moi, Trame, je m’oppose, et je le noue là où le vent le répétera. La Graine aura un témoin, soit. Mais qui décidera, au bout du compte ? Elle ? Que le témoin dise oui, qu’il dise non, qu’il hésite un an s’il lui faut un an. Et qu’elle attende. Choisir pour quelqu’un, est-ce que ce n’est pas déjà le faire taire ?",
+      "porte": [
+        "K-so14"
+      ],
+      "variantes": [
+        {
+          "description": "Quand le vent tombe, tous les fils se taisent d’un coup et je baisse la voix. Puis un premier sifflement repart, tout au fond, repris par les autres. La pierre tremble sous ma main.",
+          "fragment": "On me répète : Trame, la Graine sera juste. Peut-être. Une balance aussi est juste, et on ne lui demande pas où l’on veut aller. Le témoin aura une bouche. Qu’on le laisse s’en servir, pour refuser, pour se tromper. Si la Graine répond à sa place, je ne noue plus rien. Le vent peut siffler ça aussi longtemps qu’il voudra."
+        }
+      ]
+    },
+    {
+      "id": "so15",
+      "voix": "tisserand",
+      "description": "Le quai avance dans le vide, nu, balayé par le vent. Les anneaux d’amarrage sont usés du même côté. Au bout, une banquette, et devant elle, la marque de pieds très longs.",
+      "titre": "Le carnet du quai",
+      "fragment": "Consigne du quai. La Navette se pose à la seizième minute et repart aussitôt. Elle n’appelle pas, elle n’attend pas. À la quinzième, on range les jeux et on se met sur la pierre blanche, son paquet dans les bras. À la dix-septième, on agite la main. Duite et moi avons déjà trois fois agité la main. Demain, on part plus tôt. Lisse.",
+      "porte": [
+        "K-so15"
+      ],
+      "variantes": [
+        {
+          "description": "La montagne finit en plateforme, bien plate, au ras du ciel. Une pierre blanche marque le milieu. Il n’y a personne et je me tiens pourtant sur le côté, pour laisser la place.",
+          "fragment": "Floche part aujourd’hui. Nous étions sur le quai bien avant l’heure. À la seizième minute, la Navette a touché la pierre sans un bruit, et Floche a sauté dedans au lieu de m’embrasser. Le temps de lever la main, le quai était vide. Qui veut monter doit être là quand elle se pose. Pour les embrassades, prévoir avant. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "so16",
+      "voix": "tisserand",
+      "description": "La valve maîtresse ne bouge pas. Son contrepoids pend au-dessus d’une cale de pierre, large comme une table. L’axe est propre, graissé, prêt à servir. Un nœud énorme retient l’ensemble.",
+      "titre": "Le nœud du contrepoids",
+      "fragment": "Pousse la cale sous l’axe et la planète retient son souffle. Plus de vent, et la brume reste où elle est. C’est pour les réparations. N’aie pas peur d’oublier la cale : je l’ai taillée pour ne tenir qu’une journée. Au matin suivant, elle sera par terre, et Soufflet respirera sans toi. Ourdisse.",
+      "porte": [
+        "K-so16"
+      ],
+      "variantes": [
+        {
+          "description": "Un battant rond, grand comme la place du village, attend entre deux piliers. Je pousse le contrepoids du bout du doigt : il oscille longtemps, sans un grincement. Tout ici est fait pour s’arrêter, ou pour repartir.",
+          "fragment": "Essai de blocage. Battant calé : tout se fige, la brume, les colonnes, le bruit. On entendait nos propres fils. Nous avons gardé la planète muette jusqu’au soir. La cale est taillée pour céder avec la journée : au réveil, elle était par terre et ça soufflait. Recalée, même chose. On peut arrêter Soufflet pour un jour. Jamais pour deux."
+        }
+      ]
+    },
+    {
+      "id": "so17",
+      "voix": "tisserand",
+      "description": "Les parois ont la couleur d’un vieux clou. Des traits y sont incisés sur toute la longueur, des ronds, des courbes, un semis de points. Un fil pend de l’un d’eux, avec un nœud gros comme le poing.",
+      "titre": "La légende de la grande carte",
+      "fragment": "Pour lire ce mur. Le cercle où tu poses la main, c’est la course de Soufflet. Le grand cercle, plus loin dehors, c’est celle de Reflux. Entre les deux, tous ces points : la Bourre. C’est là qu’on va quand le fil manque. On prend une brassée, on la note, on en laisse pour les autres. Nous n’avons pas d’autre grenier.",
+      "porte": [
+        "K-so17",
+        "F-BOURRE-CARTE"
+      ],
+      "variantes": [
+        {
+          "description": "Le canyon rougeoie du haut en bas. Des cercles s’emboîtent sur la roche, plus grands que des places de village. J’en suis un du doigt jusqu’à une grappe de petits trous, d’où pend un fil noué.",
+          "fragment": "Inventaire, au pied de la carte. Réserve de fil : une seule, la Bourre. Où : passé la course de Soufflet, avant celle de Reflux. État : quatre gros cailloux et beaucoup de peluche. Sorties : trop, comme toujours. Un enfant a encore dessiné une figure sur Reflux. Elle fait la moue. J’ai laissé la figure. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "bu1",
+      "voix": "tisserand",
+      "description": "La paroi s’enfonce sous ma main et revient, irisée, souple, tiède comme un flanc de bête. La lune entière se balance. Une petite étagère est cousue au bord, pleine de ficelles de deux longueurs.",
+      "titre": "Les ficelles de niveau",
+      "fragment": "Pour les visiteurs. Soufflet expire : la maison grimpe, inutile de sauter après. Soufflet inspire : elle redescend. Guette la fin de l’inspiration, quand son ventre touche presque la brume. C’est là qu’on entre, d’un pas. Un pas, pas un élan. La toile a de la mémoire, et Chas y a laissé la forme de son front.",
+      "porte": [
+        "F-BULLE-MONTEE"
+      ],
+      "variantes": [
+        {
+          "description": "De loin, on dirait une bulle de savon qui aurait pris du poids. De près, c’est une toile, avec des coutures. Mes bottes y font des creux. Au bord de l’ouverture, une étagère et des ficelles.",
+          "fragment": "Ficelle longue : la planète vient d’expirer, Bulle est tout en haut, va te promener. Ficelle courte : la planète a pris son air, Bulle est au ras de la brume, entre maintenant. Cannetille a voulu entrer sur une longue. On a repêché Cannetille un souffle plus tard, sans une égratignure. Sans un mot non plus, ce qui est rare."
+        }
+      ]
+    },
+    {
+      "id": "bu2",
+      "voix": "tisserand",
+      "description": "C’est creux, tiède, doré, et ça sent la laine. Le sol est mou. Des cordons descendent du plafond et se rejoignent autour d’un foyer éteint, sous une grande ouverture froncée.",
+      "titre": "La broderie du foyer",
+      "fragment": "Maison sans adresse. L’air chaud la porte, la toile garde l’air chaud, et nous tirons les cordons. On y a monté des lits, une marmite, puis la tante de Duite avec tous ses tapis. Au début, on disait « le ballon ». Maintenant on dit « chez nous », et on regarde par le trou quel pays passe dessous.",
+      "porte": [
+        "K-bu2"
+      ],
+      "variantes": [
+        {
+          "description": "Tout est courbe, même les étagères. Mes pas ne font pas de bruit, mais ils font bouger les lampes. Des lettres brodées courent autour du foyer, avec une faute, reprise au fil d’une autre couleur.",
+          "fragment": "On m’avait commandé une lune. J’ai cousu un ballon, c’est plus vite fait et on y a chaud. De la toile, un col froncé, de l’air tiède dedans. Il vole avec trente personnes, leurs lits et leurs querelles. Vu d’en bas, on s’y trompe. Essuyez vos pieds avant d’entrer, c’est une couture à moi que vous piétinez. Ourdisse."
+        }
+      ]
+    },
+    {
+      "id": "bu3",
+      "voix": "tisserand",
+      "description": "Des berceaux de fil pendent à hauteur de mes yeux, et se balancent ensemble au moindre pas. Une moufle à longs doigts sèche encore sur une corde. Contre le montant de la porte, des nœuds, étagés.",
+      "titre": "Le registre des tailles",
+      "fragment": "Tailles du jour, contre le montant. Duite, trois nœuds. Chas, trois nœuds et demi, sur la pointe des pieds. Floche refuse. Dehors, la tempête tape. Ici, elle berce. Aucun des onze n’a connu le vent autrement qu’à travers la toile. Cannetille l’appelle « le monsieur qui balaie ». Je note tout, même le monsieur. Lisse.",
+      "porte": [
+        "K-bu3"
+      ],
+      "variantes": [
+        {
+          "description": "Il y a onze berceaux. Le plus petit est raccommodé en trois endroits. La lumière passe à travers la toile, rousse, douce, et dessine des plis sur le sol. Je marche sur les bords.",
+          "fragment": "Nuit calme dedans, tempête dessous. Onze berceaux, onze dormeurs, j’ai compté deux fois. Cannetille parle en dormant. Chas a perdu une dent : elle est nouée ici, à la date. Ils auront grandi dans cette toile sans savoir ce que pèse l’air du fond. Je leur souhaite de trouver ça ennuyeux. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "bu4",
+      "voix": "tisserand",
+      "description": "Des toupies, des anneaux, un cerceau de fil encore tendu entre deux piquets. Je le frôle et il sonne. Par terre, des cases dessinées à la craie, usées au milieu par des pieds nus.",
+      "titre": "La règle du saute-souffle",
+      "fragment": "Règle du saute-souffle, dictée par Floche. Quand la planète expire, on saute de case en case en comptant tout haut. Quand elle s’arrête, on s’arrête. Si ton compte est faux, tu fais le rocher. Personne n’aime faire le rocher. Au bout d’un mois, tous comptent juste, même les yeux fermés. Ils croient que c’est un jeu. Lisse.",
+      "porte": [
+        "K-bu4"
+      ],
+      "variantes": [
+        {
+          "description": "Une poupée à couronne est assise contre le mur, les bras tendus. Autour d’elle, des cases à la craie, une pile de galets, un sifflet de fil. Il suffirait de s’asseoir pour être de la partie.",
+          "fragment": "Depuis l’accident de la Fosse, on leur apprend à compter le souffle. Les leçons les endormaient, alors j’ai dessiné des cases. Un saut par seconde, tant que la planète souffle. Une seconde de trop et la brume t’a mangé, tu te couches par terre. Duite fait très bien le mort. Duite compte aussi très bien, maintenant. Je respire mieux. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "bu5",
+      "voix": "carnet",
+      "description": "La toile est si fine ici que la Veilleuse passe au travers, rouge, énorme, un peu floue. Autour de la lucarne, des peintures d’enfants se chevauchent, pâles, avec des traces de doigts.",
+      "titre": "Les peintures de la lucarne",
+      "fragment": "Un enfant a tracé le contour de l’étoile à travers la toile, tel qu’il le voyait. Je pose la main dessus : tout le rond tient sous ma paume, couleur de beurre. Celle d’aujourd’hui déborde la lucarne et tire sur la braise. C’est pourtant la même fenêtre. Sous le dessin, une ligne nouée : « Elle est petite, comme nous. »",
+      "porte": [
+        "K-bu5"
+      ],
+      "variantes": [
+        {
+          "description": "Il faut grimper sur un coffre pour regarder dehors. La lumière rouge me chauffe le nez à travers la membrane. On a peint tout autour, en couches, et les plus vieux dessins sont en bas.",
+          "fragment": "Des bonshommes à couronne se tiennent par la main sous une étoile minuscule, jaune vif. Je crois d’abord que l’artiste manquait de place. Mais toutes les fresques sont d’accord, et l’une a sa légende : « La Veilleuse, taille exacte, mesurée au pouce. » Je tends le pouce. La vraie dépasse de partout. Elle a pris de l’âge."
+        }
+      ]
+    },
+    {
+      "id": "bu6",
+      "voix": "tisserand",
+      "description": "Des sacs de pierre pendent en grappe sous le plancher, chacun au bout d’une corde tendue. Tout grince quand Bulle change de hauteur. Une lame est accrochée à un clou, bien en vue.",
+      "titre": "L’avis au-dessus de la lame",
+      "fragment": "En cas de danger seulement. Tu coupes la corde maîtresse, les pierres tombent, et la maison bondit plus haut que l’air. Dehors, ce sera noir et plein d’étoiles. Tu auras une minute. Ensuite la toile refroidit et nous redescendons. Profites-en pour regarder, ou pour partir. Ferme la lucarne avant. Nous avons perdu une marmite.",
+      "porte": [
+        "K-bu6"
+      ],
+      "variantes": [
+        {
+          "description": "Une trappe, une grappe de sacs, une odeur de corde mouillée. J’en pousse un du pied : il revient lentement, avec tout son poids. Des nœuds serrés font une liste le long de la poutre.",
+          "fragment": "Coupures du lest. La première, pour échapper à un orage. La deuxième, par accident, Chas et la lame. La troisième, parce que tout le monde voulait revoir les étoiles sans brume devant. Chaque fois, Bulle saute hors de l’air, y reste soixante secondes, comptées par Chas, puis retombe. Prévoir des pierres de rechange. Et cacher la lame."
+        }
+      ]
+    },
+    {
+      "id": "bu7",
+      "voix": "tisserand",
+      "description": "Ça sent la farine et l’écorce. Des sachets de toile pendent par centaines, gonflés de graines duveteuses. J’en ouvre un : c’est du saule, je reconnaîtrais ce duvet les yeux fermés.",
+      "titre": "L’étiquette des sachets",
+      "fragment": "Saule à fil, de chez nous. Semé sur Osier, la petite planète verte, une graine par pas. Ne jetez pas les branches : on fend, on peigne la fibre, on tord, et voilà du bon fil. Là-bas, il n’y avait que des joncs et de la boue. J’ai revu la colline ce printemps. Les arbres m’arrivent à la taille. Un jour, il faudra lever la tête.",
+      "porte": [
+        "K-bu7",
+        "F-SAULES-TISSES"
+      ],
+      "variantes": [
+        {
+          "description": "Du duvet flotte dans la lumière et se pose sur mes manches. Des sachets pleins d’un côté, des sachets vides de l’autre, pliés, gardés quand même. J’éternue, et tout le grenier s’envole.",
+          "fragment": "Compte du grenier. Quatre cents sachets pleins, soixante vides. Les vides sont sur Osier, si l’on peut dire : nous y avons mis chaque graine en terre, à la main. Le saule est notre plante à fil, sa fibre vaut celle de la Bourre et sent meilleur. Si nous ne revenons pas la couper, elle fera au moins de l’ombre à quelqu’un. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "bu8",
+      "voix": "tisserand",
+      "description": "La chambre est petite, ronde, presque noire. Un fil la traverse d’un mur à l’autre et chante tout bas. Je connais cet air. Au village, on le fredonne sans savoir d’où il vient.",
+      "titre": "Le carnet de garde",
+      "fragment": "Pour qui prend la garde de nuit. Le chant du fil n’est pas une invention à moi. C’est le deuxième accord, celui que souffle la planète, ralenti jusqu’à ce qu’il ne réveille plus personne. Chante-le sans te presser. Duite dort à la troisième reprise. Cannetille tient jusqu’à la neuvième, par fierté. Ne finis pas avant. Lisse.",
+      "porte": [
+        "K-bu8"
+      ],
+      "variantes": [
+        {
+          "description": "Je baisse la voix, et je ne parle pourtant à personne. Des coussins sont rangés en cercle autour d’un fil tendu. Il vibre lentement, et mes paupières pèsent. Il y a un carnet sous le dernier coussin.",
+          "fragment": "On me reproche d’avoir pris un accord pour endormir des enfants. Je l’ai seulement chanté plus lentement. À sa vraie vitesse, le deuxième ouvre une porte. À celle-ci, il ferme des yeux. Chas a réclamé des paroles. Il n’y en a pas, alors Chas en invente, avec des poissons dedans. Demain, on y ajoute une grenouille. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "bu9",
+      "voix": "tisserand",
+      "description": "Un bureau minuscule, sous la pente de la toile, et un tabouret trop haut. Des fils noués débordent des casiers, tous datés. Un dernier nœud pend au-dessus, seul, plus lâche que les autres.",
+      "titre": "Le dernier nœud du journal",
+      "fragment": "Dernière entrée. Les berceaux sont vides, la marmite est rangée. Onze noms, onze présents. On me demande encore qui sera le témoin. J’avais préparé une réponse savante. Et puis Duite a posé la main sur mon ouvrage, sans demander la permission, pour savoir ce que c’était. Alors voilà, je l’écris. Ce sera un enfant. Lisse.",
+      "porte": [
+        "K-bu9"
+      ],
+      "variantes": [
+        {
+          "description": "Je m’assois, mes pieds ne touchent pas le sol. Le bureau est couvert de petites entailles, de taches, d’un dessin de poisson. Tout est plié, noué, daté. Il n’y a qu’un fil qui ne soit pas rangé.",
+          "fragment": "Je ferme le journal. Pour témoin, les uns voulaient quelqu’un de sage, les autres quelqu’un de solide. J’ai passé ma vie à noter ce que disent les sages. Qui pose la question d’après ? Qui recommence onze fois un jeu perdu, en riant ? Notre témoin sera un enfant. Je laisse le tabouret. Il est trop haut, mais ils grimpent toujours. Lisse."
+        }
+      ]
+    }
+  ]
+}

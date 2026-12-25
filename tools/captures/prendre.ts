@@ -54,6 +54,21 @@ const VUES: Record<string, Vue> = {
   ourlet: { t: 724, corps: 'ourlet', de: [-5, 108, 6], vers: [-5, 88.2, 90], attente_s: 12 },
   puits: { t: 790, corps: 'ourlet', de: [-5, 101, 45], vers: [-5, 88.2, -15], attente_s: 12 },
   lisiere: { t: 60, corps: 'lisiere', de: [14.5, -80, 3], vers: [22.8, -76.1, 24] },
+  torrent: { t: 1000, corps: 'reflux', de: [46, 158, 6], vers: [52.1, 162.8, -10], attente_s: 8 },
+  remous: { t: 100, corps: 'remous', de: [-43, -117, 4], vers: [-49.1, -124.2, 9], attente_s: 8 },
+  cristal: { t: 100, corps: 'frimas', de: [4, 40, 7], vers: [5, 48.7, 6], attente_s: 8 },
+  aurores: { t: 100, corps: 'frimas', de: [66, 30, 4], vers: [71.5, 35.7, 22], attente_s: 8 },
+  cimetiere: { t: 100, corps: 'frimas', de: [57, 100, 6], vers: [61.5, 102.9, 3], attente_s: 8 },
+  fresques: { t: 690, corps: 'gresil', de: [30.3, 166, 3], vers: [30.3, 170.1, 1], attente_s: 8 },
+  balise: { t: 1000, corps: 'balise', de: [20, 60, 70], vers: [0, 60, 0], attente_s: 8 },
+  breche: {
+    t: 100,
+    corps: 'diapason',
+    de: [-71.6, -49.5, 9],
+    vers: [-72.6, -51.6, -9],
+    attente_s: 20,
+  },
+  echo: { t: 100, corps: 'harmonique', de: [54, -88, 5], vers: [62.6, -92.5, 9], attente_s: 8 },
 };
 
 const args = process.argv.slice(2);
@@ -134,10 +149,24 @@ const webgpu = args.includes('--webgpu');
 const navigateur = await chromium.launch({
   channel: 'chrome',
   headless: false,
-  args: ['--ignore-gpu-blocklist', ...(webgpu ? ['--enable-unsafe-webgpu'] : ['--use-angle=gl'])],
+  args: [
+    '--ignore-gpu-blocklist',
+    // Écran éteint : la synchronisation verticale ferait tomber le jeu à une image par seconde.
+    '--disable-gpu-vsync',
+    '--disable-frame-rate-limit',
+    // Sous Linux, sans Vulkan, Chrome sert un WebGPU logiciel (voir tools/banc/lancer.ts).
+    ...(webgpu
+      ? ['--enable-unsafe-webgpu', '--enable-features=Vulkan', '--use-angle=vulkan']
+      : ['--use-angle=gl']),
+  ],
 });
 const page = await navigateur.newPage({ viewport: { width: 1280, height: 720 } });
 page.setDefaultTimeout(60_000);
+// Une erreur de la page (shader refusé, exception) ne doit pas passer pour une photo sombre.
+const erreurs = new Map<string, number>();
+const noter = (t: string): unknown => erreurs.set(t, (erreurs.get(t) ?? 0) + 1);
+page.on('pageerror', (e) => noter(e.message));
+page.on('console', (m) => m.type() === 'error' && noter(m.text()));
 // tsx entoure les fonctions nommées de `__name`, que la page ne connaît pas.
 await page.addInitScript('globalThis.__name = (f) => f;');
 const base = new URL(opt('url', 'http://localhost:5173/'));
@@ -159,3 +188,4 @@ for (const nom of noms) {
   console.log(`${nom}.jpg`);
 }
 await navigateur.close();
+for (const [t, n] of erreurs) console.error(`erreur de page ×${n} : ${t.slice(0, 400)}`);

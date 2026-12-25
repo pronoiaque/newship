@@ -14,7 +14,8 @@ import {
   lireWav,
   prononcer,
 } from '../../tools/voix/casting';
-import { listerRepliques } from '../../tools/voix/repliques';
+import { lireFichiers } from '../../tools/recits/lire';
+import { listerRecits, listerRepliques } from '../../tools/voix/repliques';
 
 const json = (f: string): unknown =>
   JSON.parse(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'));
@@ -49,6 +50,33 @@ describe('inventaire des répliques', () => {
   it('le journal peut lire chaque lieu et chaque savoir', () => {
     for (const t of [...u.lieux.map((l) => l.nom), ...u.connaissances.map((c) => c.texte)])
       expect(cles.has(cleReplique('journal', t))).toBe(true);
+  });
+});
+
+describe('voix enregistrées et voix à venir', () => {
+  const index = (json('public/voix/index.json') as { repliques: Record<string, unknown> })
+    .repliques;
+  const aVenir = listerRecits(lireFichiers());
+
+  it('le socle est enregistré en entier : une voix qui manque est un oubli', () => {
+    expect(repliques.filter((r) => !(r.cle in index)).map((r) => r.texte)).toEqual([]);
+  });
+
+  it('tout enregistrement appartient à l’inventaire', () => {
+    const connues = new Set([...repliques, ...aVenir].map((r) => r.cle));
+    expect(Object.keys(index).filter((c) => !connues.has(c))).toEqual([]);
+  });
+
+  it('les récits à enregistrer ont une voix au casting, sauf Vime, encore sans voix', () => {
+    const sans = new Set(aVenir.map((r) => r.voix).filter((v) => !casting.voix[v]));
+    expect([...sans].filter((v) => v !== 'vime')).toEqual([]);
+  });
+
+  it('aucun récit ne contient un mot que Piper épellerait', () => {
+    const suspects = aVenir
+      .flatMap((r) => r.texte.match(/[\p{L}]{2,}/gu) ?? [])
+      .filter((m) => !/[aeiouyàâäéèêëîïôöùûüœæ]/i.test(m));
+    expect(suspects).toEqual([]);
   });
 });
 

@@ -4,7 +4,7 @@
  * tranches de temps évite de toutes les tester à chaque pas.
  */
 import { REFLUX } from '../config/valeurs';
-import { type Quat, qAxeAngle, qConj, qMul, qRot, qSlerp } from '../physics/quat';
+import { type Quat, qAxeAngle, qConj, qMul, qNorm, qRot, qSlerp } from '../physics/quat';
 import { type Vec3, add, dot, length, scale, sub, v3 } from '../physics/vec3';
 import { sdBoite } from './forme/sdf';
 
@@ -16,18 +16,20 @@ export interface Pose {
 /**
  * Comment une pièce va de `de` à `a`, de `t0` à `t1` :
  * - `chute` : une chute libre lue à l'envers. La pierre bondit, ralentit, puis glisse à sa place ;
+ * - `tombe` : une chute libre à l'endroit ;
  * - `hisse` : montée droite à vitesse constante, mise en route et arrêt doux ;
  * - `porte` : levée, transportée, reposée ;
  * - `bascule` : tourne autour d'un pied fixe.
  */
 export type Trajet = { t0: number; t1: number; de: Pose; a: Pose } & (
   | { genre: 'chute'; haut: Vec3; glisse: Vec3 }
+  | { genre: 'tombe'; haut: Vec3 }
   | { genre: 'hisse' }
   | { genre: 'porte'; haut: Vec3; leve_m: number }
   | { genre: 'bascule'; pied: Vec3 }
 );
 
-export type MatierePiece = 'craie' | 'dalle' | 'sombre';
+export type MatierePiece = 'craie' | 'dalle' | 'sombre' | 'bois' | 'gravee';
 
 export interface Piece {
   /** Groupe de dessin (un par chantier). */
@@ -39,17 +41,40 @@ export interface Piece {
   trajets: Trajet[];
   /** Aiguille : tours par seconde autour de `axe`, qui passe par `centre` ; elle s'arrête à `fin`. */
   tourne?: { centre: Vec3; axe: Vec3; hz: number; fin?: number };
+  /** Micro-boucle (Remous) : tout recommence au bout de tant de secondes. */
+  periode?: number;
 }
 
 const doux = (k: number): number => k * k * (3 - 2 * k);
 const vers = (a: Vec3, b: Vec3, k: number): Vec3 => add(a, scale(sub(b, a), k));
 
 /** Chute de `a` jusqu'à `de`, lue à l'envers : la pierre est en place à `t1`. */
-export function chute(de: Pose, a: Pose, haut: Vec3, t1: number, glisse: Vec3 = v3()): Trajet {
+export function chute(
+  de: Pose,
+  a: Pose,
+  haut: Vec3,
+  t1: number,
+  glisse: Vec3 = v3(),
+  g: number = REFLUX.chute_ms2,
+): Trajet {
+  // prettier-ignore
   const H = Math.max(0.01, dot(sub(a.p, de.p), haut));
-  const vol = Math.sqrt((2 * H) / REFLUX.chute_ms2);
+  const vol = Math.sqrt((2 * H) / g);
   const pose = length(glisse) > 0 ? REFLUX.glisse_s : 0;
   return { genre: 'chute', t0: t1 - pose - vol, t1, de, a, haut, glisse };
+}
+
+/** Chute ordinaire de `de` jusqu'à `a`, à partir de `t0`. */
+export function tombe(
+  de: Pose,
+  a: Pose,
+  haut: Vec3,
+  t0: number,
+  g: number = REFLUX.chute_ms2,
+): Trajet {
+  // prettier-ignore
+  const H = Math.max(0.01, dot(sub(de.p, a.p), haut));
+  return { genre: 'tombe', t0, t1: t0 + Math.sqrt((2 * H) / g), de, a, haut };
 }
 
 /** Montée droite à la vitesse de levage, à partir de `t0`. */
@@ -80,6 +105,16 @@ function enRoute(j: Trajet, t: number): Pose {
         q: qSlerp(j.a.q, j.de.q, reste / vol),
       };
     }
+    case 'tombe': {
+      const k = s / D;
+      const v = sub(j.a.p, j.de.p);
+      const bas = dot(v, j.haut);
+      const cote = sub(v, scale(j.haut, bas));
+      return {
+        p: add(j.de.p, add(scale(cote, k), scale(j.haut, bas * k * k))),
+        q: qSlerp(j.de.q, j.a.q, k),
+      };
+    }
     case 'hisse': {
       const e = REFLUX.elan_s;
       const L = D - e;
@@ -104,7 +139,8 @@ function enRoute(j: Trajet, t: number): Pose {
 }
 
 /** Pose d'une pièce à l'instant `t` : formule fermée. */
-export function poseEn(x: Piece, t: number): Pose {
+export function poseEn(x: Piece, heure: number): Pose {
+  const t = x.periode ? heure % x.periode : heure;
   if (x.tourne) {
     const { centre, axe, hz, fin = Infinity } = x.tourne;
     const r = qAxeAngle(axe, 2 * Math.PI * ((hz * Math.min(t, fin)) % 1));
@@ -121,7 +157,7 @@ export function poseEn(x: Piece, t: number): Pose {
 
 /** La pièce bouge-t-elle entre `a` et `b` ? */
 export const bouge = (x: Piece, a: number, b: number): boolean =>
-  !!x.tourne || x.trajets.some((j) => j.t0 < b && j.t1 > a);
+  !!x.tourne || !!x.periode || x.trajets.some((j) => j.t0 < b && j.t1 > a);
 
 /** Nœud de l'index : boîte alignée sur les axes, deux enfants ou une poignée de pièces. */
 interface Noeud {
@@ -200,7 +236,8 @@ export class Mobiles {
         inclure(poseEn(x, b).p, r);
         // En route : des points assez serrés, et de quoi couvrir l'écart entre deux.
         for (const j of x.trajets) {
-          const [t0, t1] = [Math.max(a, j.t0), Math.min(b, j.t1)];
+          // Une micro-boucle passe par tous ses trajets.
+          const [t0, t1] = x.periode ? [j.t0, j.t1] : [Math.max(a, j.t0), Math.min(b, j.t1)];
           if (t0 >= t1) continue;
           const n = Math.ceil((t1 - t0) / PAS);
           let avant = poseEn(x, t0).p;
@@ -265,9 +302,9 @@ export class Mobiles {
     return this.chercher(p, t, Infinity).s;
   }
 
-  /** Pièce que touche `p`, ou null. */
-  touche(p: Vec3, t: number): Piece | null {
-    const { i } = this.chercher(p, t, CONTACT);
+  /** Pièce que touche `p` (ou une boule de rayon `r` autour de lui), ou null. */
+  touche(p: Vec3, t: number, r = 0): Piece | null {
+    const { i } = this.chercher(p, t, r + CONTACT);
     return i < 0 ? null : this.pieces[i]!;
   }
 }
@@ -285,6 +322,18 @@ export function vitesseSol(x: Piece, p: Vec3, t: number, dt: number, debut: bool
   const [a, b] = debut ? [poseEn(x, avant), poseEn(x, t)] : [poseEn(x, t), poseEn(x, avant)];
   const autre = add(b.p, qRot(b.q, qRot(qConj(a.q), sub(p, a.p))));
   return scale(sub(autre, p), (debut ? 1 : -1) / dt);
+}
+
+/**
+ * Emporte un corps posé sur la pièce (la Nasse) : place et orientation à `t`, d'après celles de
+ * `t - dt`. La pièce et lui ne font qu'un bloc ; null si elle ne bouge pas.
+ */
+export function emporter(x: Piece, corps: Pose, t: number, dt: number): Pose | null {
+  const avant = Math.max(0, t - dt);
+  if (dt <= 0 || !bouge(x, avant, t)) return null;
+  const [a, b] = [poseEn(x, avant), poseEn(x, t)];
+  const tour = qMul(b.q, qConj(a.q));
+  return { p: add(b.p, qRot(tour, sub(corps.p, a.p))), q: qNorm(qMul(tour, corps.q)) };
 }
 
 /** Distance d'un point à la boîte d'un nœud. */
