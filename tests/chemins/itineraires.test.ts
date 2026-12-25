@@ -12,6 +12,7 @@ import { Monde } from '../../src/monde/monde';
 import { placerSupports, supportAPortee } from '../../src/monde/supports';
 import { Joueur } from '../../src/physique/joueur';
 import { add, length, normalize, scale, sub } from '../../src/physics/vec3';
+import { aller, noeudDevant } from '../monde/visite';
 
 const u = universe as unknown as Universe;
 const monde = new Monde(u);
@@ -63,6 +64,12 @@ describe('itinéraires (EVO-06 S5)', () => {
       expect(s.etat, `arrêté au point ${s.avancement.join(' / ')}`).toBe('arrive');
       expect(j.blessure).toBe(0);
       expect(o2).toBeGreaterThan(JOUEUR.o2_s * 0.25);
+      // Le secret d'une demeure est derrière la porte : on finit le chemin par l'intérieur.
+      const dedans = monde.formes
+        .get(it.corps)!
+        .batis?.tous.find((b) => b.c.plan.secrets?.some((x) => x.lieu === it.lieu));
+      if (dedans)
+        aller(dedans, j, 'entree.av', noeudDevant(dedans, supports.find((x) => x.lieu === it.lieu)!), t); // prettier-ignore
       if (it.lieu)
         expect(supportAPortee(supports, it.corps, j.etat.p, () => SUPPORTS.portee_m)?.lieu).toBe(
           it.lieu,

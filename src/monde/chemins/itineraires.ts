@@ -82,6 +82,9 @@ const longueur = (pts: readonly Vec3[]): number =>
 
 /** Point d'où l'on lit un support : devant lui, au sol. */
 export function devant(forme: Forme, s: Support): Vec3 {
+  // Dans une demeure, l'itinéraire s'arrête à la porte.
+  const seuil = forme.batis?.seuil(s.lieu);
+  if (seuil) return seuil;
   const up = normalize(s.p);
   for (const d of [1.1, 1.5, 0.8, 1.9, 2.3]) {
     const e = new Explorateur(forme, s.p, { pas: 0.5 });

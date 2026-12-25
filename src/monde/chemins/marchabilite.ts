@@ -126,7 +126,8 @@ export class Marchabilite {
         this.dirs[col * 3 + 1] = d.y;
         this.dirs[col * 3 + 2] = d.z;
         const ht = solAt(x, z);
-        const candidats = [ht];
+        // Au sol, ni maison ni talus ; ce qui passe au-dessus (la Hune) reste.
+        const candidats = village.bati(x, z) ? [] : [ht];
         for (const pp of plan.get(cle2(i, j)) ?? []) {
           // Rayon descendant le long de la verticale, de hMax à hMin (primitive convexe).
           let h = pp.hMax + 0.01;

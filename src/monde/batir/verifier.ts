@@ -27,6 +27,10 @@ export function verifier(plan: Plan): string[] {
   for (const e of plan.elements) {
     if (e.genre === 'mur' || e.genre === 'murCourbe')
       for (const o of e.ouvertures ?? []) {
+        // Hors du mur, on verrait un cadre sans trou.
+        const long = e.genre === 'mur' ? Math.hypot(e.a[0] - e.de[0], e.a[1] - e.de[1]) : (Math.abs(e.a1 - e.a0) * Math.PI * e.r) / 180; // prettier-ignore
+        const u = e.genre === 'murCourbe' && o.a !== undefined ? ((o.a - e.a0) * Math.PI * e.r) / 180 : (o.u ?? 0); // prettier-ignore
+        if (u < o.l / 2 - 0.01 || u > long - o.l / 2 + 0.01) out.push(`${o.nom} : l’ouverture sort du mur`); // prettier-ignore
         if (!o.porte && (o.bas > 0.45 || o.croisillons)) continue;
         if (o.l < 2 * R + 0.25) out.push(`${o.nom} : ${o.l} m de large, trop étroit pour passer`);
         if (vannier && o.porte && o.h < 1.5) out.push(`${o.nom} : une porte de Vannier fait au moins 1,5 m`); // prettier-ignore
