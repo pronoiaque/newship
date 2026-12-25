@@ -27,6 +27,7 @@ import { VueCoeur } from './cavite';
 import { PluginLisiere } from './materiaux/lisiere';
 import { PluginCendre } from './materiaux/cendre';
 import { VueCendre } from './cendre';
+import { VueBlocs } from './blocs';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
@@ -37,6 +38,8 @@ import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
 import { VuePetit } from './petitsCorps';
+import { VueOutil } from './bourre';
+import { VueFibres } from './fibres';
 import { NUIT, VueReflux } from './reflux';
 import { VueBatis } from './batir';
 
@@ -72,6 +75,11 @@ export class VueCorps {
   private readonly tuiles = new Map<string, Tuile>();
   private volume: Mesh | null = null;
   private versionVolume = '';
+  /** Volume dessiné par blocs, à plusieurs niveaux de détail (`forme.blocs`). */
+  private readonly blocs: VueBlocs | null = null;
+  /** Outil géant de la Bourre (EVO-12). */
+  private readonly outil: VueOutil | null = null;
+  private readonly fibres: VueFibres | null = null;
   private imposteur: Mesh | null = null;
   private lueurs: VueLueursChant | null = null;
   private horloge = 0;
@@ -139,6 +147,10 @@ export class VueCorps {
     }
     if (forme.respirant) this.poumon = new VueSoufflet(scene, forme.respirant, this.racine);
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
+    if (forme.blocs) this.blocs = new VueBlocs(scene, forme, this.racine, this.materiau, mobile);
+    if (forme.outil) this.outil = new VueOutil(scene, forme.outil, this.racine);
+    const feu = forme.outil?.options.feu;
+    if (feu) this.fibres = new VueFibres(scene, feu, this.racine);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(
         `imp-${forme.id}`,
@@ -182,6 +194,24 @@ export class VueCorps {
         if (pres) this.graine ??= new VueGraine(this.scene, f.graine, this.racine);
         this.graine?.mettreAJour(t, camLocal, pres);
         this.imposteur?.setEnabled(!pres);
+        return;
+      }
+
+      if (this.outil) {
+        const montre = this.outil.mettreAJour(
+          t,
+          px > 8,
+          px > 200 ? 25 : px > 60 ? 12 : budget.restantMs,
+        );
+        this.imposteur?.setEnabled(!montre);
+        this.fibres?.mettreAJour(t, montre);
+        return;
+      }
+      if (this.blocs) {
+        const montre = px > 25 && this.blocs.mettreAJour(camLocal, t, pxParRad, VueCorps.atelier);
+        if (!montre) this.blocs.masquer();
+        this.imposteur?.setEnabled(!montre);
+        this.affichees = this.blocs.affiches;
         return;
       }
       const version = f.version?.(t) ?? '';

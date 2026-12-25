@@ -6,8 +6,10 @@
 import type { Universe } from '../../content/schema';
 import { Monde } from '../monde';
 import {
+  type DemandeBloc,
   type DemandeCavite,
   type DemandeTuile,
+  fabriquerBloc,
   fabriquerCavite,
   fabriquerTuile,
   transferables,
@@ -16,7 +18,9 @@ import {
 declare const self: DedicatedWorkerGlobalScope;
 let monde: Monde | null = null;
 
-self.onmessage = (e: MessageEvent<{ univers: Universe } | DemandeTuile | DemandeCavite>) => {
+type Demande = DemandeTuile | DemandeCavite | DemandeBloc;
+
+self.onmessage = (e: MessageEvent<{ univers: Universe } | Demande>) => {
   const d = e.data;
   if ('univers' in d) {
     monde = new Monde(d.univers);
@@ -24,6 +28,11 @@ self.onmessage = (e: MessageEvent<{ univers: Universe } | DemandeTuile | Demande
   }
   if (!monde) return;
   try {
+    if ('bloc' in d) {
+      const b = fabriquerBloc(monde, d);
+      self.postMessage(b, 'vide' in b ? [] : transferables(b));
+      return;
+    }
     const t = 'cavite' in d ? fabriquerCavite(monde, d) : fabriquerTuile(monde, d);
     self.postMessage(t, transferables(t));
   } catch (err) {

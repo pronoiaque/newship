@@ -204,7 +204,7 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.bille.incl_deg` | 0 |
 | `ORIENTATION_DEG.osier` | -133 |
 | `ROTATION_PROPRE_S.pelote` | 120 |
-| `ROTATION_PROPRE_S.fuseau` | 20 |
+| `ROTATION_PROPRE_S.fuseau` | 30 | Culbute bout sur bout (EVO-12) |
 | `ROTATION_PROPRE_S.rouet` | 60 |
 
 ## [lisiere]
@@ -400,6 +400,10 @@ EVO-07. Le manteau de givre suit l'heure solaire du lieu ; formule partagée ent
 | `RELIEF.tuilesMaxMobile` | 200 |
 | `RELIEF.horizonCreux_rad` | 0.4 |
 | `RELIEF.cellulesVolume` | 56 |
+| `BLOCS.tolerancePxPC` | 9 |
+| `BLOCS.tolerancePxMobile` | 18 |
+| `BLOCS.enVolMax` | 4 |
+| `BLOCS.oubli_images` | 600 |
 
 ## [creusements]
 
@@ -1032,6 +1036,40 @@ Pièces mobiles, gorge et Pont, Cité, Archive, rougeoiement. Raisons : `docs/mo
 | `REFLUX.rougeoiement.front_s` | 75 |
 | `REFLUX.rougeoiement.montee_s` | 65 |
 | `REFLUX.usureAir` | 3 |
+
+### [bourre] — EVO-12
+
+Les outils géants de la ceinture, tournés comme du bois. Choix et mesures : `docs/mondes/bourre.md`.
+
+| Clé | Valeur |
+|---|---|
+| `BOURRE.fuseau.long_m` | 117 |
+| `BOURRE.fuseau.rayon_m` | 44 |
+| `BOURRE.fuseau.paroi_m` | 3 |
+| `BOURRE.fuseau.pointe_m` | 86 |
+| `BOURRE.fuseau.anneaux` | 7 |
+| `BOURRE.devidoir.rayon_m` | 40 |
+| `BOURRE.devidoir.demi_m` | 18 |
+| `BOURRE.devidoir.joue_m` | 46 |
+| `BOURRE.devidoir.tours` | 6 |
+| `BOURRE.devidoir.tour_s` | 140 |
+| `BOURRE.devidoir.fil_m` | 0.5 |
+| `BOURRE.devidoir.noyau_m` | 16 |
+| `BOURRE.devidoir.fil_ms` | 1.8 |
+| `BOURRE.rouet.jante_m` | 112.8 |
+| `BOURRE.rouet.demi_m` | 8 |
+| `BOURRE.rouet.dedans_ms2` | 3 |
+| `BOURRE.rouet.moyeu_m` | 22 |
+| `BOURRE.rouet.noeud_m` | 8 |
+| `BOURRE.rouet.patin_m` | 1.8 |
+| `BOURRE.quenouille.masse_m` | 38 |
+| `BOURRE.quenouille.manteau_m` | 2 |
+| `BOURRE.quenouille.enfonce_m` | 0.9 |
+| `BOURRE.quenouille.feu_ms` | 0.8 |
+| `BOURRE.quenouille.arc_m` | 45 |
+| `BOURRE.quenouille.souffle_m` | 4 |
+| `BOURRE.quenouille.brulure` | 0.35 |
+| `BOURRE.quenouille.pesanteur_ms2` | 1.7 |
 
 ### [soufflet] — EVO-09
 

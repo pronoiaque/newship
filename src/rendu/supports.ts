@@ -1,6 +1,9 @@
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+import { angleGroupe } from '../monde/mondes/bourre/outil';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { SUPPORTS } from '../config/valeurs';
@@ -15,6 +18,10 @@ import type { VueCorps } from './vueCorps';
  * ensuite). Fabriqués à la première approche, cachés au loin.
  */
 interface Lot {
+  id: string;
+  /** Pièce tournante qui porte ces supports. */
+  groupe: string | undefined;
+  noeud: TransformNode | null;
   supports: Support[];
   corps: Mesh | null;
   signes: Mesh | null;
@@ -34,8 +41,12 @@ export class VueSupports {
     private readonly lu: (lieu: string) => boolean,
   ) {
     for (const s of supports) {
-      let l = this.lots.get(s.corps);
-      if (!l) this.lots.set(s.corps, (l = { supports: [], corps: null, signes: null }));
+      const cle = s.groupe ? `${s.corps}/${s.groupe}` : s.corps;
+      let l = this.lots.get(cle);
+      if (!l) {
+        l = { id: s.corps, groupe: s.groupe, noeud: null, supports: [], corps: null, signes: null };
+        this.lots.set(cle, l);
+      }
       l.supports.push(s);
     }
     for (const t of TYPES_SUPPORT) this.modeles.set(t, modeleSupport(t));
@@ -53,10 +64,11 @@ export class VueSupports {
   }
 
   /** À chaque image : n'affiche que les supports du corps où l'on se trouve. */
-  mettreAJour(corpsProche: string | null): void {
-    for (const [id, l] of this.lots) {
-      const ici = id === corpsProche;
-      if (ici && !l.corps) this.construire(id, l);
+  mettreAJour(corpsProche: string | null, t = 0): void {
+    for (const l of this.lots.values()) {
+      const ici = l.id === corpsProche;
+      if (ici && !l.corps) this.construire(l);
+      if (ici && l.noeud) this.tourner(l, t);
       l.corps?.setEnabled(ici);
       l.signes?.setEnabled(ici);
     }
@@ -64,22 +76,40 @@ export class VueSupports {
 
   /** Un secret vient d'être lu : ses signes changent de couleur. */
   actualiser(corps: string): void {
-    const l = this.lots.get(corps);
-    if (!l?.signes) return;
-    l.signes.dispose();
-    l.signes = this.fusionner(corps, l.supports, true);
+    for (const l of this.lots.values()) {
+      if (l.id !== corps || !l.signes) continue;
+      l.signes.dispose();
+      l.signes = this.fusionner(l, true);
+    }
   }
 
   toutActualiser(): void {
-    for (const id of this.lots.keys()) this.actualiser(id);
+    for (const id of new Set([...this.lots.values()].map((l) => l.id))) this.actualiser(id);
   }
 
-  private construire(id: string, l: Lot): void {
-    l.corps = this.fusionner(id, l.supports, false);
-    l.signes = this.fusionner(id, l.supports, true);
+  private construire(l: Lot): void {
+    if (l.groupe) {
+      l.noeud = new TransformNode(`supports-${l.id}-${l.groupe}`, this.scene);
+      l.noeud.parent = this.corps.get(l.id)!.racine;
+      l.noeud.rotationQuaternion = Quaternion.Identity();
+    }
+    l.corps = this.fusionner(l, false);
+    l.signes = this.fusionner(l, true);
   }
 
-  private fusionner(id: string, supports: readonly Support[], signes: boolean): Mesh {
+  /** Les supports du moyeu de Rouet ne tournent pas avec la roue. */
+  private tourner(l: Lot, t: number): void {
+    const g = this.corps.get(l.id)?.forme.outil?.groupes.find((x) => x.nom === l.groupe);
+    if (g)
+      Quaternion.RotationAxisToRef(
+        Vector3.UpReadOnly,
+        angleGroupe(g, t),
+        l.noeud!.rotationQuaternion!,
+      );
+  }
+
+  private fusionner(l: Lot, signes: boolean): Mesh {
+    const { id, supports } = l;
     const pos: number[] = [];
     const nor: number[] = [];
     const col: number[] = [];
@@ -117,7 +147,7 @@ export class VueSupports {
     vd.applyToMesh(mesh);
     mesh.position.set(o.x, o.y, o.z);
     mesh.material = signes ? this.lueur : this.matiere;
-    mesh.parent = this.corps.get(id)!.racine;
+    mesh.parent = l.noeud ?? this.corps.get(id)!.racine;
     mesh.isPickable = false;
     return mesh;
   }

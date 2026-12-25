@@ -22,6 +22,7 @@ import { MateriauVeilleuse } from './materiaux/veilleuse';
 import type { Monde } from '../monde/monde';
 import { type Vec3, add, dot, length, normalize, scale, sub } from '../physics/vec3';
 import { type Quat, qConj, qRot } from '../physics/quat';
+import { boutsDuFil } from '../monde/mondes/bourre/horloge';
 import { VueCorps, budget } from './vueCorps';
 import { RELIEF } from '../config/valeurs';
 
@@ -327,16 +328,14 @@ export class VueSysteme {
     this.anneau.forEach((a, i) => a.setEnabled(i >= chutes));
 
     // Fil de Dévidoir vers Rouet.
-    const pD = m.rails.position('devidoir', t);
-    const pR = m.rails.position('rouet', t);
-    const f = m.ev.filDevidoir(t);
-    const [bas, haut] = [sub(pD, cam), sub(add(pD, scale(sub(pR, pD), f)), cam)];
+    const { depart, bout } = boutsDuFil(m.rails, t);
+    const [bas, haut] = [sub(depart, cam), sub(bout, cam)];
     // Une corde de près, un trait encore visible de loin.
     const long = Math.max(1, length(sub(haut, bas)));
     const d = scale(sub(haut, bas), 1 / long);
     const u = Math.min(long, Math.max(0, -dot(bas, d)));
     const ecart = length(add(bas, scale(d, u)));
-    segment(this.fil, bas, haut, Math.min(1.2, 0.3 + ecart * 0.004));
+    segment(this.fil, bas, haut, Math.min(1.2, 0.5 + ecart * 0.004));
     this.brins.vScale = long / PAS_TORSADE_M;
 
     // Queue de l'Errante : à l'opposé de l'étoile, plus longue près du périhélie.
