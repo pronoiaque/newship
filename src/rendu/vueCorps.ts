@@ -32,6 +32,7 @@ import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
 import { VueHarmonique } from './harmonique';
 import { VueLueursChant } from './lueursChant';
+import { VueNavette, dessinerQuai } from './navette';
 import { VueSoufflet } from './soufflet';
 import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
@@ -73,6 +74,8 @@ export class VueCorps {
   private imposteur: Mesh | null = null;
   private lueurs: VueLueursChant | null = null;
   private lune: VueHarmonique | null = null;
+  private fuseau: VueNavette | null = null;
+  private quai: Mesh[] | null = null;
   private horloge = 0;
   private ouvrages: Mesh[] | null = null;
   private jets: VueJets | null = null;
@@ -132,7 +135,7 @@ export class VueCorps {
     }
     if (forme.respirant) this.poumon = new VueSoufflet(scene, forme.respirant, this.racine);
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
-    if (forme.type === 'volume') {
+    if (forme.type === 'volume' && !forme.navette) {
       this.imposteur = CreateSphere(
         `imp-${forme.id}`,
         { diameter: forme.rayon * 1.6, segments: 12 },
@@ -163,6 +166,7 @@ export class VueCorps {
     this.camLocal = camLocal;
     const dist = length(camLocal);
     const f = this.forme;
+    if (f.navette) return (this.fuseau ??= new VueNavette(this.scene, f.navette, this.racine)).mettreAJour(f.navette, f.ouverture!(t)); // prettier-ignore
     if (f.type === 'volume') {
       // Un volume se maille quand il couvre assez de pixels pour en valoir la peine.
       const px = (f.rayonEnglobant / Math.max(dist, 1)) * pxParRad;
@@ -215,6 +219,10 @@ export class VueCorps {
         t,
         pres && !this.masquee,
       );
+    }
+    if (f.amarre) {
+      if (dist < 5 * f.rayon) this.quai ??= dessinerQuai(this.scene, f.amarre, this.racine);
+      for (const m of this.quai ?? []) m.setEnabled(dist < 5 * f.rayon && !this.masquee);
     }
     if (f.harmonique) (this.lune ??= new VueHarmonique(this.scene, f.harmonique, this.racine)).mettreAJour(camLocal, t); // prettier-ignore
     if (f.reflux) {

@@ -587,6 +587,25 @@ export const DIAPASON = {
   },
 } as const;
 
+// [navette] — le fuseau, ses quais et ses escales (EVO-08)
+export const NAVETTE = {
+  /** Demi-axes du fuseau et épaisseur de la coque (m). */
+  coque: { x: 24, y: 18, z: 112 },
+  epaisseur_m: 1,
+  /** Hauteur du sol et place des deux cloisons, dans le repère du fuseau (m). */
+  sol_m: -6,
+  cloisons_m: [-34, 34],
+  /** Pesanteur à bord (m/s²), constante. */
+  gravite: 6,
+  porte: { demi_m: 2.5, haut_m: 4.5, course_s: 3 },
+  quai: { long_m: 12, large_m: 5, pente_deg: 24, recul_m: 12, garde_m: 1.5, sec_m: 1.5 },
+  /** `tour_deg` : plus petit écart de longitude entre la route et le quai, pour tourner sans saut. */
+  escales: [
+    { corps: 'diapason', lieu: 'di14', tour_deg: -180, passage: 300, arrive: 288, part: 342, approche: 100, envol: 130 }, // prettier-ignore
+    { corps: 'soufflet', lieu: 'so15', tour_deg: -30, passage: 960, arrive: 945, part: 1015, approche: 130, envol: 240 }, // prettier-ignore
+  ],
+} as const;
+
 // [harmonique] — lune de Diapason (EVO-08)
 export const HARMONIQUE = {
   /** Poussière : période et durée du Chant, remontée (s), hauteur (m), grille et portée du dessin (m). */

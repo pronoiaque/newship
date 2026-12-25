@@ -225,6 +225,8 @@ export class DecorAstres {
   }
 
   private exclusions(f: Forme): (p: Vec3, r: number) => boolean {
+    // La Navette est meublée à la main, et l'on doit pouvoir y passer.
+    if (f.navette) return () => true;
     const village = f.id === 'osier' ? this.monde.formes.village : null;
     const libre = degager(
       this.lieux.filter((l) => l.corps === f.id).map((l) => l.p),

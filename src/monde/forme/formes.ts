@@ -9,6 +9,8 @@ import { Chant } from '../chant';
 import { ancresCavite, racinesDeLumiere } from '../mondes/diapason';
 import { Croute } from '../mondes/croute';
 import { Cavite } from '../mondes/cavite';
+import { type Amarre, amarrer } from '../mondes/amarres';
+import { Fuseau } from '../mondes/navette';
 import { type Harmonique, batirHarmonique } from '../mondes/harmonique';
 import { Facettes } from './facettes';
 import { Village } from '../village/village';
@@ -124,6 +126,11 @@ export interface Forme {
   trous?: Trous | undefined;
   /** Poussière et Écho d'Harmonique (EVO-08). */
   harmonique?: Harmonique;
+  /** Le fuseau de la Navette, et le quai où elle accoste (EVO-08). */
+  navette?: Fuseau | undefined;
+  /** Ouverture de sa porte, de 0 à 1. */
+  ouverture?(t: number): number;
+  amarre?: Amarre | undefined;
   /** Verticale de repos en un point, quand elle n'est pas radiale (cavité de Diapason). */
   haut?(p: Vec3): Vec3;
   /** Hauteur du sol avant les creusements (écorces). */
@@ -240,6 +247,7 @@ export class Ecorce implements Forme {
   dure?: Forme;
   trous?: Trous;
   harmonique?: Harmonique;
+  amarre?: Amarre;
 
   constructor(
     readonly id: string,
@@ -274,6 +282,11 @@ export class Ecorce implements Forme {
   }
 
   /** Ajoute de la matière au champ (fils de Bobine…), présente à la fois au rendu et au contact. */
+  completer(sdf: (p: Vec3, t: number) => number, englobant: number): void {
+    const avant = this.extraSdf;
+    this.ajouter(avant ? (p, t) => Math.min(avant(p, t), sdf(p, t)) : sdf, englobant);
+  }
+
   ajouter(sdf: (p: Vec3, t: number) => number, englobant: number): void {
     this.extraSdf = sdf;
     (this as { rayonEnglobant: number }).rayonEnglobant = Math.max(this.rayonEnglobant, englobant);
@@ -555,6 +568,9 @@ export class Volume implements Forme {
   graviteLocale?: Forme['graviteLocale'];
   version?: Forme['version'];
   emission?: RGB;
+  navette?: Fuseau;
+  ouverture?: (t: number) => number;
+  ancres?: Forme['ancres'];
 
   constructor(
     readonly id: string,
@@ -618,6 +634,7 @@ export class Formes {
     for (const d of defs) this.m.set(d.id, this.fabriquer(d, lieuxParCorps.get(d.id) ?? [], lieux));
     const diapason = this.m.get('diapason');
     if (diapason instanceof Ecorce) this.interne = new FaceInterne(ID_INTERNE, diapason);
+    amarrer(this, rails, lieux);
   }
 
   /** Face interne de Diapason : à part, ce n'est pas un corps. */
@@ -751,19 +768,11 @@ export class Formes {
         return v;
       }
       case 'navette': {
-        const v = new Volume(
-          d.id,
-          R,
-          R * 1.05,
-          (p) => {
-            const ext = sdEllipsoide(p, { x: R * 0.35, y: R * 0.28, z: R });
-            const interieur = sdEllipsoide(p, { x: R * 0.35 - 7, y: R * 0.28 - 7, z: R - 7 });
-            const porte = sdBoite({ x: p.x, y: p.y + R * 0.2, z: p.z }, { x: 6, y: 8, z: 10 });
-            return soustraction(soustraction(ext, interieur), porte);
-          },
-          d.palette,
-          60,
-        );
+        const fuseau = new Fuseau();
+        const v = new Volume(d.id, R, R, (p, t) => { const a = this.rails.amarres; return Math.min(fuseau.sdf(p, a?.ouverture(t) ?? 0), a?.voisin(p, t, this.rails, this) ?? Infinity); }, d.palette, 60); // prettier-ignore
+        v.navette = fuseau;
+        v.ouverture = (t) => this.rails.amarres?.ouverture(t) ?? 0;
+        v.ancres = fuseau.ancres;
         v.emission = [0.06, 0.06, 0.05];
         return v;
       }

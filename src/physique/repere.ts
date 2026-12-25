@@ -1,5 +1,6 @@
 import { type Vec3, add, length, normalize, scale, sub } from '../physics/vec3';
 import { type Quat, qConj, qMul, qRot } from '../physics/quat';
+import { PESANTEUR_BORD } from '../monde/mondes/navette';
 import type { Monde } from '../monde/monde';
 
 /**
@@ -43,6 +44,7 @@ export function orientationMonde(m: Monde, e: EtatMobile, t: number): Quat {
  * bougent : on retire leur accélération, ce qui laisse la gravité propre et les marées).
  */
 export function graviteLocale(m: Monde, e: EtatMobile, t: number): Vec3 {
+  if (m.formes.get(e.corps)?.navette?.dedans(e.p)) return PESANTEUR_BORD;
   const w = versMonde(m, e.corps, e.p, t);
   const g = m.champ.en(w, t);
   const aRep = m.rails.acceleration(e.corps, t);
@@ -66,6 +68,11 @@ export function changerDominant(m: Monde, e: EtatMobile, t: number): boolean {
   e.v = qRot(qConj(m.rails.rotation(dom, t)), sub(vw, entr));
   e.q = qMul(qConj(m.rails.rotation(dom, t)), qw);
   return true;
+}
+
+/** Une direction du repère de `de`, dite dans celui de `vers`. */
+export function traduire(m: Monde, de: string, vers: string, d: Vec3, t: number): Vec3 {
+  return qRot(qConj(m.rails.rotation(vers, t)), qRot(m.rails.rotation(de, t), d));
 }
 
 /** Altitude au-dessus de la surface (distance signée à la forme). */

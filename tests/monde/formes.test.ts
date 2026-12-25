@@ -9,7 +9,9 @@ import {
   directionCube,
   directionTuile,
 } from '../../src/monde/forme/maillage';
-import { length, normalize, scale } from '../../src/physics/vec3';
+import { NAVETTE } from '../../src/config/valeurs';
+import { qRot } from '../../src/physics/quat';
+import { add, length, normalize, scale, v3 } from '../../src/physics/vec3';
 import { Bruit } from '../../src/monde/forme/bruit';
 import { fonduSoi } from '../../src/monde/champ';
 
@@ -187,8 +189,13 @@ describe('formes procédurales (EVO-05)', () => {
           [0, 0, 1],
           [0, 0, -1],
         ] as const) {
-          const r = d.rayon * 1.05;
-          const dom = monde.champ.dominant({ x: c.x + x * r, y: c.y + y * r, z: c.z + z * r }, t);
+          // La Navette est un fuseau : ce qui est posé dessus touche sa coque, pas une sphère.
+          const { x: a, y: b, z: l } = NAVETTE.coque;
+          const o =
+            id === 'navette'
+              ? qRot(monde.rails.rotation(id, t), v3(x * (a + 0.5), y * (b + 0.5), z * (l + 0.5)))
+              : scale({ x, y, z }, d.rayon * 1.05);
+          const dom = monde.champ.dominant(add(c, o), t);
           if (dom !== id && !monde.rails.def(dom).parents.includes(id))
             fautes.push(`${id} → ${dom} à ${t} s`);
         }

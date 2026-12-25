@@ -1,3 +1,4 @@
+import { aBord } from './mondes/amarres';
 import { CHAMPS, SOI } from '../config/valeurs';
 import { type Vec3, add, length, scale, sub, v3 } from '../physics/vec3';
 import { qConj, qRot } from '../physics/quat';
@@ -38,7 +39,8 @@ export class Champ {
     let apesanteur = 1;
     for (const id of this.rails.ids) {
       const d = this.rails.def(id);
-      if (!this.rails.visible(id, t)) continue;
+      if (!this.rails.visible(id, t) || (id === 'navette' && this.rails.amarres?.auRas(t)))
+        continue;
       const c = this.rails.position(id, t);
       const rel = sub(p, c);
       const r = Math.max(length(rel), 1);
@@ -84,12 +86,14 @@ export class Champ {
    *    (distance / rayon de la zone) ; puis on descend vers ses satellites, niveau par niveau.
    */
   dominant(p: Vec3, t: number): string {
+    if (aBord(this.rails, this.formes, p, t)) return 'navette';
     const zones: { id: string; x: number }[] = [];
     let sol: string | null = null;
     let rayonSol = 0;
     for (const id of this.rails.ids) {
       const d = this.rails.def(id);
       if (d.type === 'etoile' || !this.rails.visible(id, t)) continue;
+      if (id === 'navette' && this.rails.amarres?.auRas(t)) continue;
       const gravitant = d.loi !== 'aucune';
       let soi = rayonSoi(
         gravitant ? d.rayon : (this.formes.get(id)?.rayonEnglobant ?? d.rayon),
