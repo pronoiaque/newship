@@ -150,3 +150,6 @@ sections, avec portes et occultation. CPU : 3 ms sur la Carène, 1,5 sur la Dér
 - Chargement : en arrivant d'un coup au milieu des salles (téléportation), la charpente fine met de dix à
   quarante secondes à se mailler, et l'on voit flotter les meubles en attendant.
 - Occultation entre sections : seule la distance écarte les meubles.
+- Budget dépassé : dans la coursive, au préréglage moyen, la scène entière compte 298 appels et
+  792 000 triangles (une image toutes les 32 à 46 ms, machine chargée) ; dehors, environ 200 appels et 500 000.
+- WebGPU n'a été vu qu'en rendu logiciel, et de l'extérieur : l'intérieur chargé reste à regarder.
