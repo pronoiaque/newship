@@ -979,6 +979,84 @@ Le Chant, la croûte à deux faces, la cavité. Figures et seuils : `docs/mondes
 | `DIAPASON.ouvrages.salle_m` | 31 |
 | `DIAPASON.gouffre.large_m` | 48 |
 | `DIAPASON.gouffre.profond_m` | 28 |
+| `DIAPASON.breche.large_m` | 3 |
+| `DIAPASON.breche.long_m` | 10 |
+| `DIAPASON.breche.levre_m` | 4 |
+| `DIAPASON.breche.margelle_m` | 12 |
+| `DIAPASON.breche.plat_m` | 16 |
+| `DIAPASON.breche.fondu_m` | 24 |
+| `DIAPASON.breche.vue_m` | 60 |
+| `DIAPASON.prisonnier.pas_m` | 6 |
+| `DIAPASON.prisonnier.pan_m` | 3.2 |
+| `DIAPASON.prisonnier.fond_m` | 3 |
+| `DIAPASON.objets.essais` | 9000 |
+| `DIAPASON.objets.dur` | 0.86 |
+| `DIAPASON.objets.ras` | 0.12 |
+| `DIAPASON.objets.penteMin` | 0.9 |
+| `DIAPASON.objets.case_m` | 6 |
+| `DIAPASON.objets.marge_m` | 2 |
+| `DIAPASON.cavite.cannelures` | 16 |
+| `DIAPASON.cavite.cannelure_m` | 1 |
+| `DIAPASON.cavite.facteurCoeur` | 0.9 |
+| `DIAPASON.cavite.perle_m` | 3.4 |
+| `DIAPASON.cavite.oculus_m` | 7 |
+| `DIAPASON.cavite.oculusHaut_m` | 7.5 |
+| `DIAPASON.cavite.gradins` | 5 |
+| `DIAPASON.cavite.gradin_m` | 2.8 |
+| `DIAPASON.cavite.scene_m` | 5 |
+| `DIAPASON.cavite.penteGradins` | 0.3 |
+| `DIAPASON.cavite.fondBreche_m` | -20 |
+| `DIAPASON.cavite.piedRacine_m` | 3 |
+| `DIAPASON.cavite.brume` | 0.0013 |
+| `DIAPASON.lieux.prismes` | 70 |
+| `DIAPASON.lieux.repos` | 0.55 |
+| `DIAPASON.lieux.cadres` | 7 |
+| `DIAPASON.lieux.cenotaphe_m` | 7 |
+
+### [harmonique] — EVO-08
+
+Poussière, Écho inversé, Diapason géant, Grotte du silence.
+
+| Clé | Valeur |
+|---|---|
+| `HARMONIQUE.poussiere.periode_s` | 90 |
+| `HARMONIQUE.poussiere.chant_s` | 12 |
+| `HARMONIQUE.poussiere.montee_s` | 26 |
+| `HARMONIQUE.poussiere.haut_m` | 9 |
+| `HARMONIQUE.poussiere.cellule_m` | 9 |
+| `HARMONIQUE.poussiere.parCellule` | 44 |
+| `HARMONIQUE.poussiere.vue_m` | 46 |
+| `HARMONIQUE.echo.pas_m` | 4 |
+| `HARMONIQUE.echo.dalle_m` | 1.3 |
+| `HARMONIQUE.echo.avance_s` | 0.8 |
+| `HARMONIQUE.echo.annonce_s` | 9 |
+| `HARMONIQUE.fourche.haut_m` | 60 |
+| `HARMONIQUE.fourche.branches_m` | 6 |
+| `HARMONIQUE.fourche.ecart_m` | 16 |
+| `HARMONIQUE.grotte.azimut` | 2 |
+| `HARMONIQUE.grotte.profond_m` | 7.5 |
+
+### [navette] — EVO-08
+
+Fuseau, quais, escales. Les horaires sont dans `NAVETTE.escales` : 288 → 342 s et 945 → 1015 s.
+
+| Clé | Valeur |
+|---|---|
+| `NAVETTE.coque.x` | 24 |
+| `NAVETTE.coque.y` | 18 |
+| `NAVETTE.coque.z` | 112 |
+| `NAVETTE.epaisseur_m` | 1 |
+| `NAVETTE.sol_m` | -6 |
+| `NAVETTE.gravite` | 6 |
+| `NAVETTE.porte.demi_m` | 2.5 |
+| `NAVETTE.porte.haut_m` | 4.5 |
+| `NAVETTE.porte.course_s` | 3 |
+| `NAVETTE.quai.long_m` | 12 |
+| `NAVETTE.quai.large_m` | 5 |
+| `NAVETTE.quai.pente_deg` | 24 |
+| `NAVETTE.quai.recul_m` | 12 |
+| `NAVETTE.quai.garde_m` | 1.5 |
+| `NAVETTE.quai.sec_m` | 1.5 |
 
 ### [reflux] — EVO-10
 
