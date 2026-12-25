@@ -103,7 +103,11 @@ const RAMPE_PTS: readonly Vec3[] = Array.from({ length: 10 }, (_, i) => {
   const u = i / 9;
   const a = 0.08 + u * 2.02;
   const r = 16.5;
-  return v3(r * Math.cos(a), r * Math.sin(a), O.nacelle_m + (O.etageHaut_m - O.nacelle_m) * u + 1.0);
+  return v3(
+    r * Math.cos(a),
+    r * Math.sin(a),
+    O.nacelle_m + (O.etageHaut_m - O.nacelle_m) * u + 1.0,
+  );
 });
 
 /** Points de la rampe reliant la nacelle principale (z = 156) à la chambre basse (z = 164). */
@@ -268,7 +272,10 @@ export class Ombrelle {
     }
 
     // Mât central jusqu'au moyeu de la voile, avec colliers de cordage.
-    d = Math.min(d, capsule(p, 0, 0, -O.voileFleche_m + 1, 0, 0, O.etageHaut_m + 1.5, O.matRayon_m));
+    d = Math.min(
+      d,
+      capsule(p, 0, 0, -O.voileFleche_m + 1, 0, 0, O.etageHaut_m + 1.5, O.matRayon_m),
+    );
     if (r < 6 && p.z > 10 && p.z < 146) {
       const k = Math.round(p.z / 24);
       if (k >= 1 && k <= 6) d = Math.min(d, cylZ(p, 0, 0, k * 24, 4.1, 0.9));
@@ -287,9 +294,7 @@ export class Ombrelle {
     const dz = p.z - z0;
     const rad = r - O.voileRayon_m;
     let s =
-      rad <= 0
-        ? Math.abs(dz) - O.toileEpais_m * 0.5
-        : Math.hypot(rad, dz) - O.toileEpais_m * 0.5;
+      rad <= 0 ? Math.abs(dz) - O.toileEpais_m * 0.5 : Math.hypot(rad, dz) - O.toileEpais_m * 0.5;
     // Déchirure circulaire de 9 m (om9).
     const dTrou = Math.hypot(p.x, p.y - O.dechirureDist_m) - O.dechirureRayon_m;
     s = Math.max(s, -dTrou);
@@ -297,7 +302,7 @@ export class Ombrelle {
     if (Math.abs(dz) < 4 && r <= O.voileRayon_m + 2) {
       const pas = TAU / O.nervures;
       const a = Math.atan2(p.y, p.x) - pas / 2;
-      const da = (((a + pas / 2) % pas) + pas) % pas - pas / 2;
+      const da = ((((a + pas / 2) % pas) + pas) % pas) - pas / 2;
       const perp = r * Math.abs(Math.sin(da));
       const nervure = Math.hypot(perp, dz - 0.65) - 0.7;
       s = Math.min(s, nervure);
@@ -317,13 +322,9 @@ export class Ombrelle {
   gravite(p: Vec3): Vec3 {
     const r = Math.hypot(p.x, p.y);
     const wNacelle =
-      (1 - lisse((r - 58) / 14)) *
-      lisse((p.z - 138) / 6) *
-      (1 - lisse((p.z - 168) / 10));
+      (1 - lisse((r - 58) / 14)) * lisse((p.z - 138) / 6) * (1 - lisse((p.z - 168) / 10));
     const wVoile =
-      (1 - lisse((r - 122) / 18)) *
-      lisse((p.z + 18) / 8) *
-      (1 - lisse((p.z - 144) / 8));
+      (1 - lisse((r - 122) / 18)) * lisse((p.z + 18) / 8) * (1 - lisse((p.z - 144) / 8));
     const compense = 1.025;
     const g = compense * Math.max(wNacelle, wVoile) + (O.graviteNacelle_ms2 - compense) * wNacelle;
     return v3(0, 0, g);

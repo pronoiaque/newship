@@ -16,11 +16,7 @@ import { ParticleSystem } from '@babylonjs/core/Particles/particleSystem';
 import { CENDRE, JOUEUR } from '../config/valeurs';
 import { type Maillage, surfaceNets } from '../monde/forme/maillage';
 import { type SolCendre, longueurOmbreJoueur } from '../monde/mondes/cendre';
-import type {
-  EphemereCendre,
-  OuvragesCendre,
-  Sculpture,
-} from '../monde/mondes/cendreOuvrages';
+import type { EphemereCendre, OuvragesCendre, Sculpture } from '../monde/mondes/cendreOuvrages';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub } from '../physics/vec3';
 import type { AtelierTuiles } from './atelierTuiles';
 import { versMesh } from './maillageBabylon';
@@ -262,7 +258,8 @@ export class VueCendre {
     this.projeterOmbre(cam, theta, sinus, pres);
     // Mur de feu : apparaît dès 10:00, touche la face du jour à 12:20-12:21, engloutit à 15:00.
     const fin = this.sol.etatFin(t);
-    const forceMur = pres && fin.phase !== 'engloutie' ? Math.min(1, Math.max(0, (t - 580) / 140)) : 0;
+    const forceMur =
+      pres && fin.phase !== 'engloutie' ? Math.min(1, Math.max(0, (t - 580) / 140)) : 0;
     this.murFeu.setEnabled(forceMur > 0.01);
     if (forceMur > 0.01) {
       const axe = { x: Math.cos(theta), y: 0, z: Math.sin(theta) };
@@ -416,7 +413,8 @@ export class VueCendre {
     const solR = r - 0.98;
     this.ombreJoueur.position.copyFrom(v(scale(h, solR)));
     this.ombreJoueur.scaling.set(0.65, 1, L);
-    this.matOmbre.alpha = 0.52 * Math.min(1, Math.max(0, (sinEl + sinus) / Math.max(0.1, sinus * 1.4)));
+    this.matOmbre.alpha =
+      0.52 * Math.min(1, Math.max(0, (sinEl + sinus) / Math.max(0.1, sinus * 1.4)));
     this.ombreJoueur.setEnabled(true);
   }
 }

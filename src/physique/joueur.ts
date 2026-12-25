@@ -458,7 +458,10 @@ export class Joueur {
       this.mort ??= 'soleil';
     } else if (forme?.epluche) {
       const buste = add(p, scale(this.haut, JOUEUR.hauteur * 0.7));
-      if (forme.epluche.etatFin(t).phase === 'engloutie' || forme.epluche.distanceMur(buste, t) <= 0) {
+      if (
+        forme.epluche.etatFin(t).phase === 'engloutie' ||
+        forme.epluche.distanceMur(buste, t) <= 0
+      ) {
         this.brulure = 1;
         this.mort ??= 'soleil';
       } else if (!this.abri) {

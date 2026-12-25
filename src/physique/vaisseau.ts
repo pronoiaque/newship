@@ -266,7 +266,11 @@ export class Vaisseau {
   /** Échauffement hors du cône d'ombre de l'Ombrelle ou dans le mur de feu de Cendre. */
   private chauffer(dt: number, t: number): boolean {
     const forme = this.monde.formes.get(this.etat.corps);
-    if (forme?.epluche && (forme.epluche.etatFin(t).phase === 'engloutie' || forme.epluche.distanceMur(this.etat.p, t) <= 0)) {
+    if (
+      forme?.epluche &&
+      (forme.epluche.etatFin(t).phase === 'engloutie' ||
+        forme.epluche.distanceMur(this.etat.p, t) <= 0)
+    ) {
       this.chaleur = 1;
       this.detruire(t, 0);
       return true;

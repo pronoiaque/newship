@@ -850,10 +850,7 @@ export class Formes {
       }
       case 'ombrelle': {
         const om = new Ombrelle(this.rails);
-        return habillerOmbrelle(
-          new Volume(d.id, R, 185, (p) => om.sdf(p), d.palette),
-          om,
-        );
+        return habillerOmbrelle(new Volume(d.id, R, 185, (p) => om.sdf(p), d.palette), om);
       }
       case 'carene': {
         const e = new Epave(tourCarene(d.mecanique));

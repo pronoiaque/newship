@@ -287,12 +287,17 @@ export class VueOmbrelle {
     this.groupe = new TransformNode('ombrelle-ouvrages', scene);
     this.groupe.parent = racine;
     const wgsl = scene.getEngine().isWebGPU;
-    this.voileMat = new ShaderMaterial('mat-voile-ombrelle', scene, SHADER_VOILE[wgsl ? 'wgsl' : 'glsl'], {
-      attributes: ['position', 'normal'],
-      uniforms: ['world', 'viewProjection', 'soleil'],
-      samplers: ['trameO'],
-      shaderLanguage: wgsl ? ShaderLanguage.WGSL : ShaderLanguage.GLSL,
-    });
+    this.voileMat = new ShaderMaterial(
+      'mat-voile-ombrelle',
+      scene,
+      SHADER_VOILE[wgsl ? 'wgsl' : 'glsl'],
+      {
+        attributes: ['position', 'normal'],
+        uniforms: ['world', 'viewProjection', 'soleil'],
+        samplers: ['trameO'],
+        shaderLanguage: wgsl ? ShaderLanguage.WGSL : ShaderLanguage.GLSL,
+      },
+    );
     this.voileMat.backFaceCulling = false;
     this.voileMat.setTexture('trameO', textureTrame(scene));
     this.voileMat.setVector4('soleil', new Vector4(0, 0, 100, 0));
