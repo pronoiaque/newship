@@ -212,7 +212,7 @@
     {
       "id": "di14",
       "voix": "tisserand",
-      "description": "Une chambre blanche et vide, sans tombe. Des noms descendent le long du mur, un nœud par nom, un fil par famille. Je passe la main dessous sans les toucher. Un carnet est posé au sol, au pied du dernier.",
+      "description": "Des cadres en demi-cercle, et des cordelettes qui pendent : un nom par cordelette, noué. Au milieu brûle un point de lumière, sans tombe autour. Je passe la main dessous sans rien toucher. Un carnet est posé au pied du dernier cadre.",
       "titre": "Le carnet des noms",
       "fragment": "Lisse, pour les compositeurs. Ils ont écrit le Chant quand personne n’avait encore tracé la Graine. Je pose la date de chacun : tous sont partis avant l’exode, le plus jeune d’une saison à peine. Ils ont fait la clé, ils n’ont pas vu la porte. Le dernier nom renvoie ailleurs. J’ai noué dessous : voir station d’écoute, sur la lune de Diapason.",
       "porte": [
@@ -221,8 +221,8 @@
       ],
       "variantes": [
         {
-          "description": "Ça ne sent rien, ici, pas même la poussière. Des nœuds en colonnes, tous différents, tous serrés de la même main. Il n’y a rien derrière le mur. Je sonde du doigt : plein. Le carnet, lui, est mince.",
-          "fragment": "Ne les cherche pas derrière le mur. Ils sont morts là-bas, avant l’exode, et nous avons emporté leur Chant sans eux. Aucun n’a su qu’on en ferait l’entrée d’une Graine. Je leur aurais montré, volontiers. Pour le nom du bas, suivre le renvoi : station d’écoute, lune Harmonique. Le reste de la ligne est usé. Lisse."
+          "description": "Les cordelettes ne balancent pas, même quand la plaine tremble. Des nœuds tous différents, tous serrés de la même main. Je cherche une tombe sous les cadres. Rien, du cristal plein. Le carnet, lui, est mince.",
+          "fragment": "Ne les cherche pas sous les cadres. Ils sont morts là-bas, avant l’exode, et nous avons emporté leur Chant sans eux. Aucun n’a su qu’on en ferait l’entrée d’une Graine. Je leur aurais montré, volontiers. Pour le nom du bas, suivre le renvoi : station d’écoute, lune Harmonique. Le reste de la ligne est usé. Lisse."
         }
       ]
     },
