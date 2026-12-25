@@ -165,7 +165,7 @@
       ],
       "fenetre_lore_s": null,
       "fenetre_reelle_s": null,
-      "cadence": "Chant de 12 s toutes les 90 s",
+      "cadence": "Ouverte à la figure 0 du Chant (t % 270 ∈ [0, 12]) et aux derniers Chants (1080+ s)",
       "acces": "Tomber dans la Faille du Chant pendant une fenêtre ouverte.",
       "ecart": null
     },
