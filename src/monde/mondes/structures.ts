@@ -106,27 +106,45 @@ export class Chantier {
   }
 
   /** Cercle d'axe `n`, en `k` segments. */
-  cercle(c: Vec3, n: Vec3, rayon: number, r: number, k: number, m: Matiere = 'mat'): void {
+  cercle(
+    c: Vec3,
+    n: Vec3,
+    rayon: number,
+    r: number,
+    k: number,
+    m: Matiere = 'mat',
+    libre: (a: Vec3, b: Vec3) => boolean = () => true,
+  ): void {
     const [u, v] = base(n);
     const q = (i: number): Vec3 => {
       const a = (i / k) * 2 * Math.PI;
       return add(c, add(scale(u, rayon * Math.cos(a)), scale(v, rayon * Math.sin(a))));
     };
-    for (let i = 0; i < k; i++) this.fil(q(i), q(i + 1), r, m);
+    for (let i = 0; i < k; i++) if (libre(q(i), q(i + 1))) this.fil(q(i), q(i + 1), r, m);
   }
 
   /** Tour en hyperboloïde : deux nappes de fils droits qui se croisent et la pincent à mi-hauteur. */
-  tour(x: number, z: number, hauteur: number, bas: number, haut: number, fils: number): void {
+  tour(
+    x: number,
+    z: number,
+    hauteur: number,
+    bas: number,
+    haut: number,
+    fils: number,
+    torsion = 2.2,
+    libre: (a: Vec3, b: Vec3) => boolean = () => true,
+  ): void {
     const pied = this.pt(x, z, -0.4);
     const n = normalize(pied);
     const [u, v] = base(n);
     const q = (a: number, r: number, h: number): Vec3 =>
       add(pied, add(scale(n, h), add(scale(u, r * Math.cos(a)), scale(v, r * Math.sin(a)))));
-    const torsion = 2.2;
     for (let i = 0; i < fils; i++) {
       const a = (i / fils) * 2 * Math.PI;
-      for (const s of [-1, 1])
-        this.fil(q(a, bas, 0), q(a + s * torsion, haut, hauteur), 0.15, 'fil', 0.09);
+      for (const s of [-1, 1]) {
+        const [p0, p1] = [q(a, bas, 0), q(a + s * torsion, haut, hauteur)];
+        if (libre(p0, p1)) this.fil(p0, p1, 0.15, 'fil', 0.09);
+      }
     }
     // Rayon de la nappe à la hauteur relative k : la corde passe plus près de l'axe que ses bouts.
     const nappe = (k: number): number =>
@@ -134,14 +152,10 @@ export class Chantier {
         ((1 - k) * bas) ** 2 + (k * haut) ** 2 + 2 * k * (1 - k) * bas * haut * Math.cos(torsion),
       );
     for (const k of [0.3, 0.55, 0.8])
-      this.cercle(add(pied, scale(n, hauteur * k)), n, nappe(k), 0.13, fils);
-    this.cercle(add(pied, scale(n, hauteur)), n, haut, 0.24, fils);
-    this.fil(
-      add(pied, scale(n, hauteur * 0.55)),
-      add(pied, scale(n, hauteur * 0.55 + 0.9)),
-      0.4,
-      'lueur',
-    );
+      this.cercle(add(pied, scale(n, hauteur * k)), n, nappe(k), 0.13, fils, 'mat', libre);
+    this.cercle(add(pied, scale(n, hauteur)), n, haut, 0.24, fils, 'mat', libre);
+    const [l0, l1] = [0, 0.9].map((h) => add(pied, scale(n, hauteur * 0.55 + h))) as [Vec3, Vec3];
+    if (libre(l0, l1)) this.fil(l0, l1, 0.4, 'lueur');
   }
 
   finir(): Ouvrage {

@@ -1387,6 +1387,32 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `BALISE.montee_s` | 3 |
 | `BALISE.faisceau_m` | 9000 |
 
+### [lisiere-cite] — EVO-17c
+
+La Cité givrée et ses demeures : `docs/mondes/lisiere.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `LISIERE_CITE.tour.rayon_m` | 6.1 | axe du mur du dehors |
+| `LISIERE_CITE.tour.mur_m` | 0.5 | son épaisseur : la roche du puits s'arrête dedans |
+| `LISIERE_CITE.tour.coeur_m` | 4.2 | mur du cœur, autour des pièces |
+| `LISIERE_CITE.tour.etage_m` | 6 | d'un étage au suivant ; le quatrième est au ras de la glace |
+| `LISIERE_CITE.tour.balcon_m` | 8.2 | bord du balcon |
+| `LISIERE_CITE.tour.passerelle_m` | 1.7 | largeur de la passerelle |
+| `LISIERE_CITE.tour.belvedere_m` | 2.6 | rayon du belvédère de la tour voisine |
+| `LISIERE_CITE.tour.plat_m` | 9.5 | sol plat autour de l'axe |
+| `LISIERE_CITE.tour.raccord_m` | 5 | raccord avec la rue |
+| `LISIERE_CITE.chemise_m` | 6.65 | glace vue par les fenêtres : distance à l'axe |
+| `LISIERE_CITE.observatoire.rayon_m` | 8 | coupole de li9 |
+| `LISIERE_CITE.observatoire.tambour_m` | 3.2 | hauteur de son mur |
+| `LISIERE_CITE.observatoire.voute_m` | 5 | flèche de ses deux moitiés de voûte |
+| `LISIERE_CITE.observatoire.anneau_m` | 8.55 | anneau tournant qui porte la porte |
+| `LISIERE_CITE.maison.cellule_m` | 3.5 | rayon d'une alvéole |
+| `LISIERE_CITE.maison.mur_m` | 3.1 | hauteur des murs |
+| `LISIERE_CITE.maison.seuil_m` | 0.4 | hauteur du seuil : le joueur la monte tout juste |
+| `LISIERE_CITE.maison.x_m` | 21 | place depuis li2, vers li3 |
+| `LISIERE_CITE.maison.z_m` | -17 | place depuis li2, de côté |
+
 ### [batir] — EVO-17
 
 Demeures à plusieurs pièces, portes, échelles : `docs/BATIR.md`.

@@ -428,7 +428,8 @@ export function maillerBati(b: Bati): Groupes {
 export function* maillerParMorceaux(b: Bati): Generator<void, Groupes> {
   const { plan, prims, ouvertures, objets } = b.c;
   const out = Object.fromEntries(GROUPES.map((g) => [g, maillageVide()])) as Record<Groupe, MaillageBati>; // prettier-ignore
-  const toits = plan.elements.filter((e) => e.genre === 'toit').map((e) => e.nom);
+  // Un bol est un petit cône : il ne couvre personne.
+  const toits = plan.elements.filter((e) => e.genre === 'toit' && !('r' in e && e.r < 1)).map((e) => e.nom); // prettier-ignore
   const couverts = prims.filter((p) => toits.some((n) => p.nom === n || p.nom.startsWith(`${n}.`)));
   const hauteurs = new Map<Prim, (q: Vec3) => number>();
   for (const p of couverts) hauteurs.set(p, dessousDe(p));

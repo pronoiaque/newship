@@ -45,7 +45,7 @@ signal : quand la bague déborde, l'étoile est malade.
 |---|---|---|
 | 0:00 | Le Mausolée de verre et la Crevasse chaude viennent de quitter le jour, encore tièdes | li12 et li10 sont accessibles sans risque de froid jusqu'à 2:00 environ |
 | 2:40 → 7:32 | L'aube est sur la Bande du crépuscule (li5) | on y apprend la règle, à l'air vivable |
-| 4:26 → 10:50 | Le soir passe sur l'Observatoire (li9) | sa coupole s'ouvre pendant le passage |
+| 4:26 → 10:50 | Le soir passe sur l'Observatoire (li9) | sa porte glisse du côté du jour au côté de la nuit (EVO-17c) |
 | **8:02 → 13:04** | **L'aube est sur la Cité givrée (li2)** : 26 m de glace fondent, neuf tours sortent | la ville se parcourt ; avant, ses rues sont pleines de glace ; après, elles brûlent |
 | 10:26 → 16:18 | L'aube atteint le Camp de Vime (li1, position corrigée) | avant 10:26, on y va dans le froid, avec une réserve d'air qui baisse deux fois plus vite |
 | 9:54 → 16:46 | L'aube est sur la Dernière borne (li13) | |
@@ -72,7 +72,7 @@ annonçait 8:00 et 13:00 pour la Cité : le texte de Vime reste juste.
 | ★ **li2**, Cité givrée | neuf tours en hyperboloïde, faites de fils tendus, de 18 à 35 m ; rues en étoile | par les terrasses, pendant la fonte | toutes les rues convergent vers une dalle qui désigne li3 |
 | ★ **li3**, Chambre des plis | salle ronde de 14 m, toit percé, une aiguille de pierre au centre | 356 m depuis la Cité, en avance sur l'aube | l'ombre se dessine avant que l'aiguille ne se dresse : lire à rebours |
 | **li7**, Tours de fil | cinq harpes de 40 m, cordes de 2 cm | base libre, sommet au jetpack | leur note monte avec la température |
-| **li9**, Observatoire du terminateur | coupole de 16 m sur rail circulaire, à demi dans l'ombre | porte face au soir | Lisière lue comme une horloge |
+| **li9**, Observatoire du terminateur | coupole de 16 m en deux moitiés, jour et nuit, dans un anneau tournant | porte face au soir jusqu'à 4:26, à l'opposé après 10:50 | Lisière lue comme une horloge |
 | **li12**, Mausolée de verre | silhouettes de fil, debout dans une plaque transparente de 6 m | corniche | ceux qui ont refusé la Graine |
 
 **Escarbille.** Sept bouches : une grande, la Bouche-catapulte, et six en ligne (es3) ; basalte en colonnes hexagonales de 1 à 9 m. Toutes les
@@ -124,3 +124,49 @@ La dichotomie de τ ajoute environ 10 % au coût d'une tuile, une seule fois.
 - Depuis l'orbite, à 64 px, les trois zones se distinguent en niveaux de gris.
 - Accéléré de 7:30 à 13:30 depuis la terrasse haute : la ville sort de la glace sans saut ni fissure.
 - Personne ne doit pouvoir confondre une capture de Lisière avec une colline d'Osier.
+
+## EVO-17c : la Cité que l'on habite
+
+### Fait
+
+- **La tour habitée** (`cite-tour`, première tour de li2) : cinq niveaux tous les 6 m, reliés par une
+  rampe hélicoïdale : la salle commune, le réfectoire, le dortoir, l'atelier et la salle de veille. Au
+  réveil, son dernier étage dépasse d'une glace de 24 m. On y entre à pied par le glacier et un
+  débarcadère, face au Camp de Vime. Une passerelle va du troisième étage à la tour voisine.
+- **La Cité basse** (`cite-basse`, li11) : trois salles sous la rue, sur 20,7 m de descente : une table
+  mise dont un siège est resté repoussé, un métier arrêté en plein ouvrage, une salle de malles jamais
+  parties. On y descend au sec par la tour, à toute heure.
+- **L'Observatoire du terminateur** (`observatoire`, li9) : deux moitiés sans porte entre elles, un
+  cadran au sol côté jour, quatre couches côté nuit. L'unique porte est dans un anneau qui tourne.
+- **La maison aux quatre alvéoles** (`maison-alveoles`, sur la place de li2) : salle où l'on mange,
+  chambre des parents, chambre des enfants, pièce de l'ouvrage. Les choses des enfants sont les seules à
+  la taille du joueur ; la toise porte leurs traits.
+
+Le code : `src/monde/mondes/lisiere{Cite,Tour,Mobilier,Maison,Observatoire}.ts`, `src/rendu/lisiereCite.ts`.
+Les tests : `tests/monde/lisiereCite.test.ts` et `lisiereDemeures.test.ts`, avec le vrai `Joueur`.
+
+### Choix faits en codant
+
+- **La glace ne revient jamais sur li2 dans la boucle.** Mesuré à la tour : 24 m jusque vers 8:20,
+  19,8 m à 9:10, 11,3 m à 10:00, 3,1 m à 10:50, rien à 11:30. « Avant que le givre ne referme » est donc
+  lu comme la fenêtre de la fiche, qui se ferme à 13:00 (780 s) : le test aller-retour s'y tient.
+  En courant, du haut de la tour à li11 : 34 s ; aller et retour : 69 s.
+- **La tour garde sa tiédeur** : la glace l'entoure sans entrer. C'est un puits sec, au dessin comme au
+  contact. Une chemise de glace, vue par les fenêtres, descend avec la fonte.
+- La première tour passe de 34 à 24 m de treillis et s'élargit à 8,6 m au pied, pour tenir une vraie tour
+  dedans. Un fil qui barrerait une porte ou la passerelle n'est pas tendu.
+- **La porte de l'Observatoire suit le soleil, pas une horloge** : son angle est la part du disque passée
+  sous l'horizon. Mesuré : 0° jusqu'à 4:26, 19° à 5:00, 95° à 7:40, 180° à 10:50. Entre les deux, elle est
+  devant un mur plein. Le test entre côté jour à 1:00, nulle part à 7:40, côté nuit à 12:40.
+- L'ancienne demi-coupole de fils et son rail sont retirés : la nouvelle prend leur place. li9 est devant
+  la porte du jour, à 13 m de l'axe : son récit se lit à toute heure, et son moulin reste au vent.
+- **La maison dort sous la glace** jusque vers 11:50 : on la découvre avec la fonte.
+
+### Reste
+
+- Triangles : tour 211 000, Cité basse 105 000, maison 75 000, Observatoire 58 000. C'est bien au-dessus du
+  repère de 40 000 par bâtiment de `docs/BATIR.md` : les grands murs ronds sont découpés pour leur lumière
+  peinte. L'intérieur n'est dessiné que de près ; un maillage plus lâche des murs reste à faire.
+- La cadence sur une vraie carte graphique n'est pas mesurée.
+- La glace vue par les fenêtres est une surface peinte, sans épaisseur.
+- Les bornes du récit de li9, sur la plaine, ne sont pas posées : seules les encoches du rail le sont.

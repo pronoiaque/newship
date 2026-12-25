@@ -8,6 +8,9 @@ import type {
   Tranchee,
 } from '../forme/creusements';
 
+/** Sol de la Cité basse, sous la rue de li2 (m). */
+export const CITE_BASSE_M = 21;
+
 const lerp = (a: number, b: number, u: number): number => a + (b - a) * u;
 
 /** Direction à la fraction `u` du grand cercle de `a` à `b`. */
@@ -133,7 +136,7 @@ export function planLisiere(
       const ecart = 9 * bouts * Math.sin(i * 0.9);
       return normalize(add(arc(de, vers, u), scale(lateral, ecart / c.R)));
     });
-    const basse = c.sol(vers) - 21;
+    const basse = c.sol(vers) - CITE_BASSE_M;
     const ys = dirs.map((d, i) =>
       i === 0 ? fond : Math.min(lerp(fond, basse, i / n), c.sol(d) - 11),
     );
