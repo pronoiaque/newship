@@ -55,10 +55,10 @@ mais c'est bien un **réchauffement** : la phrase du lore (« tant qu'il fait do
 | **fr3**, l'Île de cristal | bloc penché de 70 m, échoué dans la banquise | avant 18:00 | il tient tant qu'il fait froid |
 | **fr4**, Station de glace | trois coupoles suspendues à 22 m du sol | portée par un mur d'aurore | elle écoutait au-delà du système |
 | **fr8**, Cimetière de graines | 30 sphères sombres dans un amphithéâtre de glace | 283 m depuis fr2 | toutes les Graines ne germent pas |
-| **fr9**, à renommer « Nœud d'aurores » | les trois rideaux se croisent, le givre y forme une coupole tressée de 60 m | à l'arrivée d'un rideau | un fil vers Grésil |
+| **fr9**, le Nœud d'aurores | les trois rideaux se croisent, le givre y forme une coupole tressée de 60 m | à l'arrivée d'un rideau | un fil vers Grésil |
 | **fr10**, Pôle chantant | forêt d'aiguilles creuses de 5 à 18 m | pied sec | le Chant, une octave plus bas |
 
-fr7 deviendrait « la Banquise aux sphères ».
+**fr7** est la Banquise aux sphères.
 
 ## Air, lumière, dangers
 
@@ -119,7 +119,7 @@ rideaux, une pour le givre d'altitude, jamais davantage. CPU : 3 ms.
 - **fr4, fr5 et fr6** n'avaient pas de position : la Station est à −6° de latitude et 63° de longitude, à
   190 m de l’Île de cristal. Son ascenseur est un mur de givre fait pour elle, qui touche le plancher.
 - **fr9** : les trois rideaux ne se croisent qu'aux pôles. La coupole tressée se dresse donc au passage de
-  chaque rideau. Les noms de fr7 et fr9 ne changent pas.
+  chaque rideau.
 - **L'air** est bleu nuit et non blanc : sinon l'aurore, qui annonce le mur, se perdait dans le ciel.
 - **Grésil tournée de 60°** : l'étoile restait 40° sous l'horizon des Fresques pendant tout le « jour ».
   Elle passe maintenant de 6 à 13° au-dessus. Les lieux n'ont pas bougé sur la lune.
@@ -127,8 +127,6 @@ rideaux, une pour le givre d'altitude, jamais davantage. CPU : 3 ms.
 
 ## Reste
 
-- **K-fr3** dit encore « Les îles flottent tant qu'il fait doux » : la voix est enregistrée. À corriger avec
-  l'audio, comme l'indice de fr7 (« une mer grise ») et celui de fr9 (« un vortex »).
 - **Les sphères de fr7** ne se voient pas dans les fentes après 18:00, et l'eau noire n'y suinte pas.
 - **Sons** : ni le crissement d'un mur qui pousse, ni la glace qui travaille.
 - **Le voile de givre** de la haute atmosphère et l'alourdissement de la Nasse ne sont pas dessinés.

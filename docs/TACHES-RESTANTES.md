@@ -226,7 +226,7 @@ Fiche : `docs/mondes/bourre.md`.
 - [x] **A-37, A-38** — **Bobine, Pelote, Fanal** (`pelote-fanal.md`).
 - [ ] **A-33b** · P2 · M — **Finir la Bourre** : chevaucher le Bout du fil (dv3) ; les sons ; la vibration de
       Dévidoir, qui se voit mais ne se sent pas ; une Nasse posée dans la goulotte est traversée par le
-      chariot ; K-ro4 (« la pesanteur est celle d'Osier ») est inexact. Budget de dessin non mesuré à part.
+      chariot. Budget de dessin non mesuré à part.
 
 Dépend de : J-4 (voyage par fil).
 
@@ -251,8 +251,7 @@ Fiche : `docs/mondes/carene.md`.
       de givre toutes les 4 min ; Île de cristal qui sombre à 18:00 ; Station de glace portée par un mur.
 - [x] **A-44** — **Grésil**, **Balise** : fresques en lumière rasante ; station qui pivote et émet à 20:30.
 - [ ] **A-44b** · P3 · S — **Errante** : chevauchée de la queue vers 10:00.
-- [ ] **A-43b** · P2 · S — Finir Frimas : alléger ; noms et indices de fr7 et fr9, voix de `K-fr3` (ils parlent
-      encore d'océan) ; décor propre de gs3 à gs5.
+- [ ] **A-43b** · P2 · S — Finir Frimas : alléger ; décor propre de gs3 à gs5.
 - [ ] **A-45** · P3 · M — **L'Ombrelle** (EVO-15, `ombrelle.md`) : voile de 240 m, ombre qui passe de 55 à
       14 m. Demande la brique des ombres (A-28).
 

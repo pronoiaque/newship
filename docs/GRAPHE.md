@@ -484,6 +484,7 @@ flowchart LR
   rm1 -.-> F_REMOUS_BOUCLE
   rm2["La Zone qui se répète"]:::lieu
   F_REMOUS_BOUCLE --> rm2
+  F_BOUCLE --> rm2
   rm2 -.-> K_rm2
   rm3["Le Banc d'essai"]:::lieu
   K_rm2 --> rm3
@@ -527,6 +528,7 @@ flowchart LR
   R_TROISIEME["R-TROISIEME"]:::fait
   V_GRAINE_ESSAI["V-GRAINE-ESSAI"]:::cle
   V_TEMOIN["V-TEMOIN"]:::cle
+  F_BOUCLE["⇢ F-BOUCLE"]:::ext
 ```
 
 ## L'Anneau
@@ -559,6 +561,7 @@ flowchart LR
   K_ou6 --> ou7
   ou8["Les Métiers géants"]:::lieu
   F_COCON --> ou8
+  F_BOUCLE --> ou8
   ou9["L'Ombre de l'anneau"]:::lieu
   ou9 -.-> K_ou9
   ou10["L'Orée du désert"]:::lieu
@@ -620,6 +623,7 @@ flowchart LR
   K_ou4["K-ou4"]:::fait
   K_ou6["K-ou6"]:::fait
   K_ou9["K-ou9"]:::fait
+  F_BOUCLE["⇢ F-BOUCLE"]:::ext
 ```
 
 ## L'Exode
@@ -763,6 +767,7 @@ flowchart LR
   F_PEIGNE --> qu5
   qu6["Le Fil d'allumage"]:::lieu
   K_qu4 --> qu6
+  F_BOUCLE --> qu6
   ro1["★ La Roue"]:::crit
   ro1 -.-> F_ROUET_ALIGN
   ro2["★ Le Moyeu du Rouet"]:::crit
@@ -797,6 +802,7 @@ flowchart LR
   K_qu4["K-qu4"]:::fait
   K_ro2["K-ro2"]:::fait
   V_VOYAGE_FIL["V-VOYAGE-FIL"]:::cle
+  F_BOUCLE["⇢ F-BOUCLE"]:::ext
 ```
 
 ## Les Confins
@@ -824,12 +830,12 @@ flowchart LR
   K_fr5 --> fr6
   F_PEIGNE --> fr6
   fr6 -.-> F_REPONSE
-  fr7["L'Océan de neige fondue"]:::lieu
+  fr7["La Banquise aux sphères"]:::lieu
   F_FRIMAS_GIVRE --> fr7
   fr7 -.-> K_fr7
   fr8["Le Cimetière de graines"]:::lieu
   K_fr7 --> fr8
-  fr9["La Tempête bleue"]:::lieu
+  fr9["Le Nœud d'aurores"]:::lieu
   F_FRIMAS_GIVRE --> fr9
   fr10["Le Pôle chantant"]:::lieu
   fr10 -.-> F_CHANT_GRAVE
@@ -938,6 +944,7 @@ flowchart LR
   om8 -.-> K_om8
   om9["La Voile déchirée"]:::lieu
   F_OMBRELLE_OMBRE --> om9
+  F_BOUCLE --> om9
   om9 -.-> K_om9
   om10["La Chapelle de la lumière"]:::lieu
   K_om8 --> om10
@@ -982,6 +989,7 @@ flowchart LR
   R_OMBRELLE_1["R-OMBRELLE-1"]:::fait
   V_COEUR["V-COEUR"]:::cle
   V_DEBAT["⇢ V-DEBAT"]:::cle
+  F_BOUCLE["⇢ F-BOUCLE"]:::ext
 ```
 
 ## La Graine

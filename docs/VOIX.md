@@ -82,7 +82,8 @@ npx tsx tools/generate-voices.ts --piper piper --modeles ~/piper            # to
 npx tsx tools/assets/credits.ts --ecrire                                    # crédits des modèles
 ```
 
-`--voix clisse,jonc` limite aux voix nommées. L'essai écrit dans `assets-sources/voix-essai/` (ignoré
+`--voix clisse,jonc` limite aux voix nommées, `--socle` laisse de côté les récits encore à enregistrer (à
+utiliser après une retouche de texte). L'essai écrit dans `assets-sources/voix-essai/` (ignoré
 par git) sans contrôle de licence. La génération pour le jeu s'arrête tant que l'auteur, l'URL et la
 licence de chaque modèle ne sont pas renseignés dans `casting.json` (liste blanche des assets).
 
@@ -108,5 +109,6 @@ réplique et non par arc : à ce volume, l'arc n'apporte rien. Pas encore de duc
 - La qualité de la prononciation des noms inventés : le lexique peut ne pas suffire pour certaines voix.
 - La durée réelle des voix des récits, une fois générées (≈ 3 h 50 attendues).
 - La voix de Vime : `casting.json` n'en a pas. Ses notes restent en babil tant qu'elle n'est pas choisie.
+- Les douze répliques refaites le 2026-12-25 (textes corrigés), pas encore écoutées par l'auteur.
 - Le stockage hors ligne : la limite de cache des navigateurs mobiles devrait laisser passer
   60 Mo plus les assets, mais c'est à tester sur la tablette cible.
