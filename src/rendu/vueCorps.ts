@@ -32,9 +32,11 @@ import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
 import { VueLueursChant } from './lueursChant';
 import { VueSoufflet } from './soufflet';
+import { VueGraine } from './graine';
 import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
+import { VuePetit } from './petitsCorps';
 import { NUIT, VueReflux } from './reflux';
 import { VueBatis } from './batir';
 
@@ -79,6 +81,8 @@ export class VueCorps {
   /** Ruines qui remontent, et rougeoiement du sol (Reflux). */
   private ruines: VueReflux | null = null;
   private readonly souvenir: PluginReflux | null = null;
+  /** Cordes, lanternes et anneaux de Bobine, Pelote et Fanal (EVO-12). */
+  private petit: VuePetit | null = null;
   private readonly lampes = new Float32Array(LAMPES_MAX * 4);
   /** Sol daté de Lisière (EVO-07). */
   private readonly aube: PluginLisiere | null = null;
@@ -91,6 +95,8 @@ export class VueCorps {
   private readonly coeur: VueCoeur | null = null;
   /** Nappe de brume et Valve de Soufflet (EVO-09). */
   private readonly poumon: VueSoufflet | null = null;
+  /** Cocon et Métier (EVO-14). */
+  private graine: VueGraine | null = null;
   /** Tuiles cachées : la caméra est de l'autre côté de la croûte. */
   private masquee = false;
   /** Nombre de tuiles affichées (debug). */
@@ -125,6 +131,7 @@ export class VueCorps {
       new PluginLampes(this.materiau, this.lampes);
       this.materiau.emissiveColor = NUIT.clone();
     }
+    if (forme.petit) new PluginLampes(this.materiau, this.lampes);
     if (forme.croute && interne) {
       this.dedans = new VueCorps(scene, interne, palette, mobile);
       this.dedans.racine.parent = this.racine;
@@ -139,7 +146,9 @@ export class VueCorps {
         scene,
       );
       const m = new StandardMaterial(`mimp-${forme.id}`, scene);
-      m.diffuseColor = Color3.FromHexString(palette[0] ?? '#888888');
+      m.diffuseColor = Color3.FromHexString(
+        (forme.graine && palette[1]) || (palette[0] ?? '#888888'),
+      );
       m.specularColor = Color3.Black();
       if (forme.emission) m.emissiveColor = new Color3(...forme.emission).scale(2);
       this.imposteur.material = m;
@@ -163,13 +172,22 @@ export class VueCorps {
     this.camLocal = camLocal;
     const dist = length(camLocal);
     const f = this.forme;
+    if (f.petit && dist < 20 * f.rayon)
+      (this.petit ??= new VuePetit(this.scene, f.petit, this.racine, this.lampes)).mettreAJour(camLocal, t); // prettier-ignore
     if (f.type === 'volume') {
       // Un volume se maille quand il couvre assez de pixels pour en valoir la peine.
       const px = (f.rayonEnglobant / Math.max(dist, 1)) * pxParRad;
+      if (f.graine) {
+        const pres = px > 25;
+        if (pres) this.graine ??= new VueGraine(this.scene, f.graine, this.racine);
+        this.graine?.mettreAJour(t, camLocal, pres);
+        this.imposteur?.setEnabled(!pres);
+        return;
+      }
       const version = f.version?.(t) ?? '';
       if (px > 40 && (!this.volume || version !== this.versionVolume) && budget.restantMs > 0) {
         const t0 = performance.now();
-        const m = surfaceNets(f, f.cellules ?? RELIEF.cellulesVolume, t);
+        const m = surfaceNets(f.coque ?? f, f.cellules ?? RELIEF.cellulesVolume, t);
         this.volume?.dispose();
         this.volume = versMesh(`vol-${f.id}`, m, this.scene);
         this.volume.material = this.materiau;
@@ -203,8 +221,10 @@ export class VueCorps {
       this.batis.mettreAJour(camLocal, t);
     if (f.structures) {
       const pres = dist < 5 * f.rayon;
-      if (pres && !this.ouvrages)
+      if (pres && !this.ouvrages) {
         this.ouvrages = dessinerOuvrages(this.scene, f.structures.ouvrages, this.racine);
+        if (f.petit) new PluginLampes(this.ouvrages[0]!.material as StandardMaterial, this.lampes);
+      }
       for (const m of this.ouvrages ?? []) m.setEnabled(pres);
       if (pres && f.jets && !this.jets) this.jets = new VueJets(this.scene, f.jets, this.racine);
       this.jets?.mettreAJour(t, pres);

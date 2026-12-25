@@ -69,6 +69,10 @@ de compétences : **seulement du savoir**.
 |---|---|
 | ![Lisière](docs/img/lisiere.jpg) | ![Voyage par fil](docs/img/fil.jpg) |
 
+| 🧶 **Bobine** : l'Écheveau et ses fils de cuivre | 🏮 **Fanal** : une école d'apesanteur |
+|---|---|
+| ![Bobine](docs/img/bobine.jpg) | ![Fanal](docs/img/fanal.jpg) |
+
 | ☀️ **La Veilleuse**, deux minutes avant la fin | ⌨️ Toutes les commandes se règlent (**F1**) |
 |---|---|
 | ![Veilleuse](docs/img/veilleuse.jpg) | ![Commandes](docs/img/commandes.jpg) |
@@ -145,10 +149,12 @@ menu **F1**, ajoutent les autres.
 | 🌬️ | **EVO-09** Soufflet : une marée de brume qui respire | 🔧 jouable, une porte à ouvrir |
 | ⏪ | **EVO-10** Reflux : des ruines qui remontent | 🔧 jouable, finitions |
 | 🔥 | **EVO-15** Cendre : une nuit à suivre en courant | 🔧 jouable, finitions |
-| 🧵 | **EVO-11 à 14** Ourlet, la Bourre, Carène et Dérive, la Graine | ⏳ à faire |
+| 🏮 | **EVO-12** Bobine, Pelote et Fanal : fils de cuivre et école d'apesanteur | ✅ livré |
+| 🌰 | **EVO-14** La Graine : trois accords à jouer, une boucle tissée sous tes yeux | 🔧 jouable, finitions |
+| 🧵 | **EVO-11 à 13** Ourlet, la Bourre, Carène et Dérive | 🔧 en cours |
 | 🌌 | **EVO-15 et 16** L'Ombrelle, Frimas et les Confins | ⏳ à faire |
 
-**21 des 43 lieux du chemin critique** ont déjà leur vraie forme. Le détail est dans
+**23 des 43 lieux du chemin critique** ont déjà leur vraie forme. Le détail est dans
 [`TACHES-RESTANTES.md`](docs/TACHES-RESTANTES.md).
 
 ## 📚 Documentation

@@ -1103,6 +1103,102 @@ Demeures à plusieurs pièces, portes, échelles : `docs/BATIR.md`.
 | `BATIR.maillage_ms` | 3 | temps par image pour mailler une maison qui apparaît |
 | `BATIR.parTaille` | 40 | ni au-delà de tant de fois la taille de l'ouverture |
 
+### [petits] — EVO-12, Bobine, Pelote et Fanal
+
+Fiches : `docs/mondes/bourre.md` et `docs/mondes/pelote-fanal.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `PETITS.bobine.echeveau.grand_m` | 8.5 | tore de l'Écheveau |
+| `PETITS.bobine.echeveau.petit_m` | 4.8 | écart de la corde au tore |
+| `PETITS.bobine.echeveau.corde_m` | 1.5 | rayon de la corde |
+| `PETITS.bobine.echeveau.enfoui_m` | 5 | part sous terre |
+| `PETITS.bobine.montee_m` | 1 | rayon du fil qui monte du pôle |
+| `PETITS.bobine.salle_m` | 9 | demi-largeur de la salle de bo2 |
+| `PETITS.bobine.profond_m` | 9.5 |  |
+| `PETITS.bobine.rampe_m` | 21 |  |
+| `PETITS.bobine.couloir_m` | 26 | vers la Chambre (bo5) |
+| `PETITS.bobine.couloir_bas_m` | 11 | dénivelé |
+| `PETITS.bobine.chambre_m` | 12 | demi-largeur |
+| `PETITS.bobine.mat_m` | 9 | mât de bo4 |
+| `PETITS.bobine.rappel_m` | 34 | fil de rappel |
+| `PETITS.bobine.battement_m` | 0.14 |  |
+| `PETITS.bobine.vibration_hz` | 2.4 |  |
+| `PETITS.pelote.chemin_deg` | -42 | latitude où le pas suit le soleil |
+| `PETITS.pelote.chemin_demi_m` | 2.2 | demi-largeur |
+| `PETITS.pelote.chemin_fondu_m` | 16 | raccord au relief |
+| `PETITS.pelote.style_m` | 9 |  |
+| `PETITS.pelote.cadran_m` | 8 | cercle des pierres |
+| `PETITS.pelote.pas_deg` | 30 | d'une pierre à l'autre |
+| `PETITS.pelote.mine_m` | 8 |  |
+| `PETITS.pelote.crevasse_m` | 11 |  |
+| `PETITS.pelote.crepuscule` | 0.08 | sinus d'altitude du soleil où s'allument les lanternes |
+| `PETITS.fanal.allonge_m` | 1.35 | portée de la main |
+| `PETITS.fanal.elan_ms` | 3 | vitesse donnée par les bras |
+| `PETITS.fanal.traction` | 7 | réponse quand on tire (1/s) |
+| `PETITS.fanal.retenue` | 5 | réponse quand on tient (1/s) |
+| `PETITS.fanal.perches` | 10 |  |
+| `PETITS.fanal.helice_m` | 15 | rayon du parcours |
+| `PETITS.fanal.demi_m` | 32 | demi-hauteur du parcours |
+| `PETITS.fanal.tours` | 1.25 |  |
+| `PETITS.fanal.anneau_m` | 2.8 | rayon |
+| `PETITS.fanal.chenillard_s` | 5 | course de l'éclat |
+
+### [graine] — EVO-14
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `GRAINE.anneaux` | 60 | 48 sangles et 12 cordes |
+| `GRAINE.sangles` | 48 | anneaux plats, côte à côte |
+| `GRAINE.paroi_m` | 57 | face interne, immobile |
+| `GRAINE.epaisseurFermee_m` | 0.9 | brins serrés |
+| `GRAINE.epaisseurOuverte_m` | 1.2 | brins gonflés par la chaleur |
+| `GRAINE.fente_m` | 0.3 | entre deux sangles desserrées ; des fils de trame la traversent |
+| `GRAINE.arrondi_m` | 0.05 | bord des sangles |
+| `GRAINE.passageFerme_m` | 0.4 | Seuil noué |
+| `GRAINE.passageOuvert_m` | 8 | Seuil ouvert, de 19:00 à 21:30 |
+| `GRAINE.detente_s` | 15 | desserrage, à partir de 19:00 |
+| `GRAINE.serrage_s` | 10 | serrage, terminé à 21:30 |
+| `GRAINE.vague` | 0.6 | part du geste qui passe d’un pôle à l’autre |
+| `GRAINE.corde_m` | 0.3 | rayon des cordes |
+| `GRAINE.lacheCorde_m` | 0.1 | soulèvement des cordes |
+| `GRAINE.bourrelet_m` | 0.6 | raccord adouci au pied des cordes |
+| `GRAINE.gravite_ms2` | 2 | à la paroi ; nulle au centre |
+| `GRAINE.voile.anneaux` | 10 | coupole sous le Seuil |
+| `GRAINE.voile.rayon_m` | 12 |  |
+| `GRAINE.voile.haut_m` | 8 |  |
+| `GRAINE.voile.epaisseur_m` | 0.3 |  |
+| `GRAINE.voile.leve_m` | 3.2 | jour ouvert au ras de la paroi |
+| `GRAINE.voile.leve_s` | 6 | durée de la levée |
+| `GRAINE.metier.rayon_m` | 20 | cadre de 40 m |
+| `GRAINE.metier.demi_m` | 6.9 | demi-hauteur |
+| `GRAINE.metier.balcon_m` | 24 | balcon circulaire |
+| `GRAINE.metier.avance_ms` | 0.01 | 1 cm de tissu par seconde |
+| `GRAINE.metier.pas_s` | 3 | un point de tissu |
+| `GRAINE.metier.fil_m` | 0.05 | rayon d’un fil |
+| `GRAINE.passerelle.depart_deg` | 17.5 | depuis l’axe du Seuil |
+| `GRAINE.passerelle.pente_deg` | 28 | constante |
+| `GRAINE.passerelle.sommet_m` | 24 |  |
+| `GRAINE.passerelle.large_m` | 1.1 | demi-largeur |
+| `GRAINE.passerelle.garde_m` | 0.75 | garde-fil |
+| `GRAINE.ouie_m` | 16 | le Seuil entend le cornet |
+
+### [cornet] — J-1
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `CORNET.levres_s` | 1.6 | le cornet reste aux lèvres après un son |
+| `CORNET.repos` | 2.4 |  |
+| `CORNET.regardParNote_rad` | 0.12 | regard pour une note |
+| `CORNET.calage_s` | 0.25 |  |
+| `CORNET.calage_parS` | 1.5 |  |
+| `CORNET.glisse_parS` | 8 |  |
+| `CORNET.justesse_cents` | 45 |  |
+| `CORNET.note_s` | 0.3 | plus brève, c’est un passage |
+| `CORNET.breve_s` | 0.06 | plus bref, ce n’est rien |
+| `CORNET.oubliRythme_s` | 2.5 | silence qui remet le rythme à zéro |
+| `CORNET.oubliMelodie_s` | 10 | silence qui remet la mélodie à zéro |
+
 ## Registre des patchs
 
 | Patch | Date | Changement | Raison |

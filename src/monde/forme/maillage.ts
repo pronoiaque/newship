@@ -322,8 +322,7 @@ function decouper(m: Maillage, garde: (p: Vec3) => number, debutJupes: number): 
  * Surface nets : maillage d'une forme quelconque (grottes, structures, corps non sphériques)
  * dans le cube [-B, B]³ découpé en n³ cellules.
  */
-export function surfaceNets(entiere: Forme, n: number, t: number): Maillage {
-  const forme = entiere.nu ?? entiere;
+export function surfaceNets(forme: Forme, n: number, t: number): Maillage {
   const B = forme.rayonEnglobant * 1.02;
   const h = (2 * B) / n;
   const N1 = n + 1;
@@ -424,6 +423,7 @@ export function surfaceNets(entiere: Forme, n: number, t: number): Maillage {
 function quad(idx: number[], q: number[], sens: boolean): void {
   if (q.some((x) => x < 0)) return;
   const [a, b, c, d] = q as [number, number, number, number];
-  if (sens) idx.push(a, b, c, a, c, d);
-  else idx.push(a, c, b, a, d, c);
+  // Même sens que les tuiles d'écorce : Babylon écarte l'autre face.
+  if (sens) idx.push(a, c, b, a, d, c);
+  else idx.push(a, b, c, a, c, d);
 }

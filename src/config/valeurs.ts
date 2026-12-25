@@ -912,6 +912,59 @@ export const DECOR = {
   budgetMs: 2,
 } as const;
 
+// [petits] — Bobine, Pelote et Fanal (EVO-12, compléments).
+export const PETITS = {
+  bobine: {
+    /** Écheveau (bo1) : tresse sur un tore, rayons du tore, de la corde (m), part enfouie (m). */
+    echeveau: { grand_m: 8.5, petit_m: 4.8, corde_m: 1.5, enfoui_m: 5 },
+    /** Montée du pôle sud aux grands fils (m). */
+    montee_m: 1,
+    /** Nœud premier (bo2) : descente, profondeur, longueur de la rampe (m). */
+    salle_m: 9,
+    profond_m: 9.5,
+    rampe_m: 21,
+    /** Couloir vers la Chambre d'écheveau (bo5) : longueur, dénivelé (m). */
+    couloir_m: 26,
+    couloir_bas_m: 11,
+    chambre_m: 12,
+    /** Fil de rappel (bo4) : mât, fil (m), battement (m) et fréquence (Hz) de sa vibration. */
+    mat_m: 9,
+    rappel_m: 34,
+    battement_m: 0.14,
+    vibration_hz: 2.4,
+  },
+  pelote: {
+    /** Chemin du jour : à cette latitude, le pas de marche suit exactement le soleil. */
+    chemin_deg: -42,
+    chemin_demi_m: 2.2,
+    chemin_fondu_m: 16,
+    /** Cadran (pe3) : longueur du style, rayon du cercle des pierres (m), pas des pierres (°). */
+    style_m: 9,
+    cadran_m: 8,
+    pas_deg: 30,
+    /** Mine (pe2, pe6) et Crevasse (pe5) : profondeurs (m). */
+    mine_m: 8,
+    crevasse_m: 11,
+    /** Les lanternes de la Crevasse s'allument quand le soleil passe sous ce sinus d'altitude. */
+    crepuscule: 0.08,
+  },
+  fanal: {
+    /** Portée de la main autour du corps (m), vitesse donnée par les bras (m/s), réponses (1/s). */
+    allonge_m: 1.35,
+    elan_ms: 3,
+    traction: 7,
+    retenue: 5,
+    /** Parcours : perches, rayon de l'hélice, demi-hauteur (m), tours. */
+    perches: 10,
+    helice_m: 15,
+    demi_m: 32,
+    tours: 1.25,
+    anneau_m: 2.8,
+    /** Un éclat court d'anneau en anneau, du départ à l'arrivée (s). */
+    chenillard_s: 5,
+  },
+} as const;
+
 export const SOL = {
   /** Taille d'une répétition de la texture de détail, au plus près (m). */
   echelle_m: 2.5,
@@ -1248,4 +1301,62 @@ export const MUSIQUE = {
   /** Près des Tours de fil de Lisière (m), part gardée (−12 dB). */
   harpes_m: 160,
   presHarpes: 0.25,
+} as const;
+
+/** [graine] — EVO-14 : le cocon qui se desserre, ce qu'il y a dedans, le Seuil et le Métier. */
+export const GRAINE = {
+  /** Anneaux du cocon : des sangles côte à côte, et des cordes nouées par-dessus. */
+  anneaux: 60,
+  sangles: 48,
+  /** Face interne du cocon (m) : elle ne bouge jamais. L'épaisseur, elle, gonfle à la chaleur. */
+  paroi_m: 57,
+  epaisseurFermee_m: 0.9,
+  epaisseurOuverte_m: 1.2,
+  /** Fente entre deux sangles desserrées, tendue de fils de trame, et arrondi de leurs bords (m). */
+  fente_m: 0.3,
+  arrondi_m: 0.05,
+  /** Diamètre du passage au Seuil : noué, puis grand ouvert. */
+  passageFerme_m: 0.4,
+  passageOuvert_m: 8,
+  /** Desserrage à 19:00, serrage avant 21:30, et part de l'un à gagner tous les brins (s). */
+  detente_s: 15,
+  serrage_s: 10,
+  vague: 0.6,
+  /** Cordes : rayon, de combien elles se soulèvent, bourrelet à leur pied (m). */
+  corde_m: 0.3,
+  lacheCorde_m: 0.1,
+  bourrelet_m: 0.6,
+  /** Pesanteur interne à la paroi (m/s²), nulle au centre. */
+  gravite_ms2: 2,
+  /** Voile du Seuil : une coupole d'anneaux, qui se lève de `leve_m` en `leve_s`. */
+  voile: { anneaux: 10, rayon_m: 12, haut_m: 8, epaisseur_m: 0.3, leve_m: 3.2, leve_s: 6 },
+  /** Le Métier : rayon du cadre, demi-hauteur, balcon, avance du tissu. */
+  metier: { rayon_m: 20, demi_m: 6.9, balcon_m: 24, avance_ms: 0.01, pas_s: 3, fil_m: 0.05 },
+  /** Passerelles : départ (° depuis le Seuil), pente, rayon du sommet, demi-largeur, garde-fil. */
+  passerelle: { depart_deg: 17.5, pente_deg: 28, sommet_m: 24, large_m: 1.1, garde_m: 0.75 },
+  /** Le Seuil entend le cornet jusque-là (m). */
+  ouie_m: 16,
+} as const;
+
+/** [cornet] — jouer du cornet d'écoute (J-1) : justesse, tenue, silences. */
+export const CORNET = {
+  /** Le cornet reste aux lèvres après le dernier son (s) : on règle la note suivante en silence. */
+  levres_s: 1.6,
+  /** Hauteur de départ, entre deux notes : on accorde d'abord. */
+  repos: 2.4,
+  /** Regard (rad) pour monter d'une note. */
+  regardParNote_rad: 0.12,
+  /** Main immobile ce temps (s), la note se cale sur la plus proche, à cette vitesse (notes/s). */
+  calage_s: 0.25,
+  calage_parS: 1.5,
+  /** Vitesse du glissé après une poussée (notes/s). */
+  glisse_parS: 8,
+  /** Écart admis (centièmes de demi-ton). */
+  justesse_cents: 45,
+  /** Une note tenue ce temps compte, même liée à la suivante (s) ; plus brève, c'est un passage. */
+  note_s: 0.3,
+  breve_s: 0.06,
+  /** Silence qui remet à zéro le rythme, puis la mélodie (s). */
+  oubliRythme_s: 2.5,
+  oubliMelodie_s: 10,
 } as const;

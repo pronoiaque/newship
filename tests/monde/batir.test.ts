@@ -242,7 +242,7 @@ describe('la maison témoin', () => {
   it('le maillage du sol ignore la maison', () => {
     const c = maison.versCorps(v3(0, 0.1, 3.8));
     expect(osier.sdf(c, 0)).toBeLessThan(0);
-    expect(osier.nu!.sdf(c, 0)).toBeGreaterThan(0);
+    expect(osier.coque!.sdf(c, 0)).toBeGreaterThan(0);
   });
 });
 

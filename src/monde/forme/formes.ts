@@ -1,4 +1,4 @@
-import { ATMOSPHERES, CHAMPS, type Atmosphere } from '../../config/valeurs';
+import { ATMOSPHERES, type Atmosphere } from '../../config/valeurs';
 import type { BodyDef } from '../../world/systemDef';
 import { type Vec3, dot, length, normalize, scale, sub, v3 } from '../../physics/vec3';
 import type { Rails } from '../rails';
@@ -33,6 +33,11 @@ import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
+import { habillerBobine } from '../mondes/bobine';
+import { habillerPelote } from '../mondes/pelote';
+import { type Ecole, FormeFanal } from '../mondes/fanal';
+import type { PetitCorps } from '../mondes/petitsCorps';
+import { type OuvragesGraine, habillerGraine } from '../mondes/ouvragesGraine';
 import { planOsier } from './reliefOsier';
 import type { Batis } from '../batir/batis';
 import { batirOsier } from '../mondes/batisOsier';
@@ -49,7 +54,6 @@ import {
   soustraction,
   union,
   rotX,
-  rotY,
   gradient,
 } from './sdf';
 
@@ -100,14 +104,20 @@ export interface Forme {
   reflux?: OuvragesReflux | undefined;
   /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
   respirant?: OuvragesSoufflet | undefined;
+  /** Cocon, voile du Seuil et Métier de la Graine. */
+  graine?: OuvragesGraine | undefined;
   /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
   anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
   jets?: Jets | undefined;
   /** Bâtiments à visiter : pièces, étages, portes (EVO-17). */
   batis?: Batis | undefined;
-  /** Le même corps sans ses bâtiments : ce que l'on maille. */
-  nu?: Forme | undefined;
+  /** Ce qui est propre à Bobine, Pelote ou Fanal (EVO-12). */
+  petit?: PetitCorps | undefined;
+  /** École d'apesanteur du Fanal : barres où l'on se hale. */
+  ecole?: Ecole | undefined;
+  /** Ce que l'on maille, quand des ouvrages fins ou des bâtiments s'y ajoutent au contact. */
+  coque?: Forme | undefined;
   /** Lieux portés par un ouvrage, hors du sol. */
   ancres?: ReadonlyMap<string, Vec3> | undefined;
   /** Le même sol sans son manteau : là où l'on pose ce qui ne bouge pas. */
@@ -229,6 +239,7 @@ export class Ecorce implements Forme {
   respirant?: OuvragesSoufflet;
   anneauxEau?: AnneauxEau;
   batis?: Batis;
+  petit?: PetitCorps;
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
   creusements?: Creusements;
@@ -347,7 +358,7 @@ export class Ecorce implements Forme {
   }
 
   /** Sans ses bâtiments : ils ont leur propre dessin, le maillage du sol ne doit pas les voir. */
-  get nu(): Forme | undefined {
+  get coque(): Forme | undefined {
     return this.batis && sansBatis(this);
   }
 
@@ -562,6 +573,10 @@ export class Volume implements Forme {
   version?: Forme['version'];
   emission?: RGB;
   batis?: Batis;
+  graine?: Forme['graine'];
+  ancres?: Forme['ancres'];
+  sec?: Forme['sec'];
+  exclureVegetation?: Forme['exclureVegetation'];
 
   constructor(
     readonly id: string,
@@ -576,7 +591,7 @@ export class Volume implements Forme {
   }
 
   /** Sans ses bâtiments : ils ont leur propre dessin, le maillage du sol ne doit pas les voir. */
-  get nu(): Forme | undefined {
+  get coque(): Forme | undefined {
     return this.batis && sansBatis(this);
   }
 
@@ -802,22 +817,7 @@ export class Formes {
           60,
         );
       case 'fanal':
-        return new Volume(
-          d.id,
-          R,
-          R * 1.2,
-          (p) => {
-            const cage = coque(sdCylindre(p, R * 0.8, R * 0.9), 3);
-            const anneaux = Math.min(
-              sdTore({ x: p.x, y: p.y - R * 0.5, z: p.z }, R * 0.85, 2),
-              sdTore({ x: p.x, y: p.y + R * 0.5, z: p.z }, R * 0.85, 2),
-            );
-            const ouverture = sdBoite(p, { x: R * 2, y: R * 0.35, z: R * 0.3 });
-            return union(soustraction(cage, ouverture), anneaux);
-          },
-          d.palette,
-          56,
-        );
+        return new FormeFanal(R, d.palette, lieux);
       case 'balise': {
         const v = new Volume(
           d.id,
@@ -908,28 +908,9 @@ export class Formes {
         return v;
       }
       case 'graine': {
-        const v = new Volume(
-          d.id,
-          R,
-          R * 1.1,
-          (p, t) => {
-            let s = coque(sdSphere(p, R * 0.92), 7);
-            if (ev.coconOuvert(t))
-              s = soustraction(s, sdCylindre(rotX(p, Math.PI / 2), R * 0.3, R * 1.2));
-            const B = Math.sin(p.x * 0.3) * Math.sin(p.y * 0.3) * Math.sin(p.z * 0.3) * 2;
-            const coeur = sdSphere(p, 7);
-            const sol = sdBoite(
-              { x: p.x, y: p.y + R * 0.55, z: p.z },
-              { x: R * 0.5, y: 3, z: R * 0.5 },
-              1,
-            );
-            return union(union(s + B, coeur), sol);
-          },
-          ['#140c24', '#5b3c9a'],
-          64,
-        );
-        v.version = (t) => (ev.coconOuvert(t) ? 'ouvert' : 'ferme');
-        v.emission = [0.12, 0.06, 0.22];
+        const v = new Volume(d.id, R, R * 1.05, () => 0, ['#efe6cf', '#cbb894']);
+        v.emission = [0.06, 0.045, 0.09];
+        habillerGraine(v, this.rails, ev);
         return v;
       }
       default: {
@@ -1060,26 +1041,8 @@ export class Formes {
           e.exclureVegetation = (p) => o.occupe(p);
           e.evider(c);
         }
-        if (d.id === 'bobine') {
-          // Fils enroulés autour du noyau : matière (rendu + contact) et gravité filaire.
-          const fils = [0, 1, 2, 3, 4].map((i) => ({ incl: 0.35 + i * 0.55, rot: i * 1.2 }));
-          const rf = R * 1.45;
-          const sdFils = (p: Vec3): number => {
-            let s = Infinity;
-            for (const f of fils) s = Math.min(s, sdTore(rotX(rotY(p, f.rot), f.incl), rf, 2.5));
-            return s;
-          };
-          e.ajouter((p) => sdFils(p), rf + 4);
-          e.graviteLocale = (p, _t, mu) => {
-            const df = sdFils(p);
-            const r = Math.max(length(p), 1);
-            if (df < CHAMPS.bobineRayonFil) {
-              const n = gradient(sdFils, p, 0.1);
-              return scale(n, -mu / R);
-            }
-            return scale(p, -mu / (r * r));
-          };
-        }
+        if (d.id === 'bobine') habillerBobine(e, lieux, this.rails);
+        if (d.id === 'pelote') habillerPelote(e, lieux, this.rails);
         return e;
       }
     }

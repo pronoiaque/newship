@@ -27,6 +27,8 @@ import type { Habitant } from '../pnj/habitants';
 import { GESTES, type Support, placerSupports, supportAPortee } from '../monde/supports';
 import { ascenseursDe } from '../monde/chemins/passages';
 import { Epingles } from './epingles';
+import { SeuilGraine } from './seuil';
+import { vibrer } from '../entrees/vibration';
 import { Nacelle } from './nacelle';
 import { VoyageFil, filDepuis } from './voyageFil';
 import { COULEURS_EPINGLE } from '../modeles/reperes';
@@ -189,6 +191,9 @@ export class Jeu {
   private commandes = commandesNeutres();
   vueExterne = false;
   private cornet = false;
+  /** Le cornet joué (J-1), et le Seuil de la Graine qui l'écoute. */
+  private readonly seuil: SeuilGraine;
+  private souffle = false;
   private readonly sonMondes = new SonMondes();
   /** Froid et chaleur ressentis dans la combinaison, de 0 à 1 (Lisière, Frimas). */
   private climat: Climat = { froid: 0, chaud: 0, pression: 0, soleil: 0 };
@@ -250,6 +255,7 @@ export class Jeu {
     this.vue = new VueSysteme(scene, this.monde, mobile);
     this.nuages = new NuagesOsier(scene);
     this.nuages.mesh.parent = this.vue.corps.get('osier')!.racine;
+    this.seuil = new SeuilGraine(this.monde.formes.get('graine')!.graine!);
     this.supports = placerSupports(this.lieux, (c) => this.monde.formes.get(c));
     this.vueSupports = new VueSupports(scene, this.vue.corps, this.supports, (l) =>
       this.savoir.aVisite(l),
@@ -387,6 +393,7 @@ export class Jeu {
     this.fil.annuler();
     for (const m of this.monuments.tous) m.reinitialiser();
     this.portes.reinitialiser();
+    this.seuil.reinitialiser(this.savoir.boucles);
     this.camVaisseau.reinitialiser();
     this.corps.reinitialiser();
     this.equiper(this.joueur);
@@ -574,6 +581,7 @@ export class Jeu {
       s.action();
     }
     if (!bloque && !this.enPause) {
+      this.jouerDuCornet(Math.min(0.1, this.engine.getDeltaTime() / 1000));
       const vitesse = GAME_SPEED_PRESETS[this.options.vitesseIdx]!.valeur;
       const r = this.pas.advance(this.engine.getDeltaTime() / 1000, vitesse);
       for (let i = 0; i < r.steps; i++) this.pasPhysique(this.pas.h, i === 0);
@@ -785,6 +793,10 @@ export class Jeu {
       }
       const { corps, p } = this.joueur.etat;
       if (this.nacelles.some((n) => n.occupee)) return;
+      if (this.peutSouffler()) {
+        this.souffle = true;
+        return;
+      }
       this.agi = true;
       if (this.nacelles.some((n) => n.agir(corps, p))) {
         this.corps.tendre('prendre', null);
@@ -882,6 +894,14 @@ export class Jeu {
       };
     const porte = this.passager.aBord ? null : this.portes.offre(this.joueur, this.horloge.t);
     if (porte) return { ...porte, noeud: this.ancrer(corps, porte.p) };
+    if (this.cornet && this.seuil.entend(corps, p, this.horloge.t))
+      return this.seuil.cornet.auxLevres
+        ? null
+        : {
+            nom: 'Le voile du Seuil',
+            texte: 'souffler dans le cornet',
+            noeud: this.ancrer(corps, add(p, scale(this.joueur.cap, 1.5))),
+          };
     const s = this.supportEnMain();
     if (h && noeud && !(s && this.regarde(s.p))) return { nom: h.nom, texte: 'parler', noeud };
     if (!s) return null;
@@ -951,10 +971,42 @@ export class Jeu {
     return c;
   }
 
+  /** Cornet en main, la touche d'action souffle : au Seuil toujours, ailleurs si rien n'est à portée. */
+  private peutSouffler(): boolean {
+    const { corps, p } = this.joueur.etat;
+    if (!this.cornet || this.mode !== 'combinaison' || this.passager.aBord) return false;
+    if (this.seuil.entend(corps, p, this.horloge.t)) return true;
+    const pris = this.nacelles.some((n) => n.offre(corps, p)) || this.commandeEnMain();
+    return !pris && !this.supportEnMain() && !this.interlocuteur();
+  }
+
+  /** Une image du cornet : le geste, ce que le Seuil en entend, ce qu'il répond. */
+  private jouerDuCornet(dt: number): void {
+    const e = this.entrees;
+    const { corps, p } = this.joueur.etat;
+    const t = this.horloge.t;
+    if (!e.enfoncee('interagir') || !this.cornet || this.mode !== 'combinaison')
+      this.souffle = false;
+    if (!this.cornet) this.seuil.cornet.poser();
+    const r = this.seuil.pas(
+      dt,
+      t,
+      { souffle: this.souffle, regard: -e.axes.regardY, pousse: e.axes.avant },
+      this.seuil.entend(corps, p, t),
+    );
+    vibrer(r.secousse);
+    // Le témoin est dans l'étoffe : une place par seconde.
+    this.monde.formes.get('graine')!.graine!.tissu.noter(t, this.positionMonde());
+    if (r.reussis.length) this.audio.carillon();
+    if (r.ouvre) this.decouvrir(this.lieux.find((l) => l.id === 'gr1')!);
+  }
+
   private commandesJoueur(): CommandesJoueur {
     const ax = this.entrees.axes;
     const e = this.entrees;
     const auSol = this.joueur.auSol;
+    // Le cornet aux lèvres, le regard et les pas règlent la note.
+    if (this.seuil.cornet.auxLevres) return commandesJoueurNeutres();
     return {
       deplacement: { x: ax.lateral, y: ax.avant },
       courir: e.enfoncee('courir'),
@@ -1535,6 +1587,7 @@ export class Jeu {
         essence: v.carburant < VAISSEAU.carburant_s * DIEGESE.essenceBasse,
       },
       signaux: this.cornet ? this.ecouter(oeil, q) : null,
+      joue: this.seuil.joue,
       joueur: this.positionMonde(),
       trajectoire: this.trajectoire,
       connu: (id) =>
@@ -1572,14 +1625,16 @@ export class Jeu {
     const etat = m.formes.get('diapason')?.croute?.chant.etat(t);
     const voix = etat ? (etat.actif ? 1 : 0.35 * etat.frisson) : 0;
     const chant = voix * Math.max(0, 1 - dDiap / 8000);
+    // Le cornet joué emprunte la voix du Chant, à la hauteur soufflée (Do 4 = 1).
+    const { hz } = this.seuil.cornet;
     this.audio.mettreAJour(
       t / this.horloge.duree,
       this.mode === 'vaisseau'
         ? v.intensitePoussee
         : length(this.entrees.axes.vertical ? v3(0, 1, 0) : v3()) * 0.3,
-      chant,
+      hz ? 1 : chant,
       dansAtm ? 0.5 : 0,
-      etat ? (etat.actif ? etat.figure : etat.suivante).note : 1,
+      hz ? hz / 261.63 : etat ? (etat.actif ? etat.figure : etat.suivante).note : 1,
     );
     // La combe de Claie est centrée sur le Hamac.
     const place = this.lieux.find((l) => l.id === this.univers.boucle.reveil.lieu)!;

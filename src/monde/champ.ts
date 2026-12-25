@@ -36,6 +36,8 @@ export class Champ {
   en(p: Vec3, t: number): Vec3 {
     let acc = v3();
     let apesanteur = 1;
+    /** Ce que ressent le Fanal sur son orbite : on tombe avec lui. */
+    let chute = v3();
     for (const id of this.rails.ids) {
       const d = this.rails.def(id);
       if (!this.rails.visible(id, t)) continue;
@@ -48,6 +50,14 @@ export class Champ {
           apesanteur,
           lisse((r - CHAMPS.fanalRayonApesanteur * 0.5) / (CHAMPS.fanalRayonApesanteur * 0.5)),
         );
+        if (apesanteur < 1) chute = scale(this.rails.acceleration(id, t), 1 - apesanteur);
+        continue;
+      }
+      // La Graine est creuse : dedans, elle tire vers sa paroi.
+      const creux = this.formes.get(id)?.graine;
+      if (creux && r < d.rayon) {
+        const q = this.rails.rotation(id, t);
+        acc = add(acc, qRot(q, creux.gravite(qRot(qConj(q), rel), d.mu)));
         continue;
       }
       if (d.loi === '1/r2' && d.mu > 0) {
@@ -72,7 +82,7 @@ export class Champ {
       if (d.loi === 'aucune' || mu <= 0) continue;
       acc = add(acc, scale(rel, (-mu / (r * r)) * f));
     }
-    return scale(acc, apesanteur);
+    return add(scale(acc, apesanteur), chute);
   }
 
   /**

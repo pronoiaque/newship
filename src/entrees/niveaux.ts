@@ -14,14 +14,17 @@ export const NOMS_NIVEAUX_COMMANDES: Record<NiveauCommandes, string> = {
 };
 
 export const AIDE_NIVEAUX: Record<NiveauCommandes, string> = {
-  basique: 'Marcher, agir, piloter : de quoi partir.',
-  simple: 'En plus : carte, carnet, cornet, repères, roulis, pose aidée, vue du dehors.',
+  basique: 'Marcher, agir, écouter au cornet, piloter : de quoi aller au bout.',
+  simple: 'En plus : carte, carnet, repères, roulis, pose aidée, vue du dehors.',
   complet: 'Tout, avec le Quêteur, le Peigne et les réglages fins.',
 };
 
-/** Actions qui arrivent avec chaque niveau ; les autres sont là dès le début. */
+/**
+ * Actions qui arrivent avec chaque niveau ; les autres sont là dès le début. Le cornet en est : on ne
+ * finit pas le jeu sans lui (les trois accords du Seuil).
+ */
 const ARRIVEES: Record<Exclude<NiveauCommandes, 'basique'>, readonly Action[]> = {
-  simple: ['carte', 'journal', 'cornet', 'enregistreur', 'roulisG', 'roulisD', 'assistance', 'vue'],
+  simple: ['carte', 'journal', 'enregistreur', 'roulisG', 'roulisD', 'assistance', 'vue'],
   complet: [
     'peigne',
     'verrou',
