@@ -184,6 +184,10 @@ export function dessinerLit(
   mp.specularPower = 50;
   pierre.material = mp;
   pierre.receiveShadows = true;
+  // Le long de toute la rivière : toujours dessinés. Sinon Babylon reprend les 1 800 boîtes à chaque
+  // image, car l'origine flottante déplace le corps.
+  pierre.alwaysSelectAsActiveMesh = true;
+  pierre.doNotSyncBoundingInfo = true;
   for (const m of [lit, pierre]) {
     m.parent = racine;
     m.isPickable = false;

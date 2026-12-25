@@ -521,6 +521,7 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | `RENDU.ombreBiais` | 0.0008 |
 | `RENDU.ombreBiaisNormal` | 0.02 |
 | `RENDU.ombreCascadesRelief` | 1 |
+| `RENDU.ombreAngleMin` | 0.012 |
 | `RENDU.exposition` | 1.05 |
 | `RENDU.contraste` | 1.12 |
 | `RENDU.vignette` | 1.4 |
