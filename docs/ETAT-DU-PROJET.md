@@ -20,6 +20,12 @@
 - Arrivée : les maisons sont maillées dans les Workers (`src/modeles/batirAtelier.ts`), avec l'ancien maillage par
   morceaux en secours. Une `DynamicTexture` se crée avec un canevas `willReadFrequently` : sinon son envoi
   attend la puce, jusqu'à 1,8 s.
+- **Shaders** (`src/engine/etalerShaders.ts`) : un objet jamais dessiné attend son tour, un shader par image.
+  Jamais un objet déjà visible : Babylon le dessinerait avec son ancien shader, et si l'ordre des lumières vient
+  de changer, WebGPU refuse l'image entière (écran noir, vu et corrigé).
+- **Limite de lumières** (`src/engine/limiteLumieres.ts`) : le chargeur glTF de Babylon la portait à 21 sur tous
+  les matériaux à chaque modèle chargé, et tous les shaders étaient refaits. Pour la changer, passer par
+  `limiterLumieres` ; sinon, si la valeur égale le nombre de lumières de la scène, elle est ignorée.
 - 14,2 → 17,6 images par seconde sur actob (HD 520, WebGPU, Haut, 720p, village chargé, même protocole).
 - Dans chaque clip, 173 pistes sur 195 ne bougent jamais : elles ne sont plus rejouées (`src/rendu/pistes.ts`),
   sauf si un autre clip les change. 9 360 animations en cours, puis 2 639.

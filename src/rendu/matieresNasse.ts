@@ -1,3 +1,4 @@
+import { limiterLumieres } from '../engine/limiteLumieres';
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
@@ -85,7 +86,7 @@ export class MatieresNasse {
     const creer = (nom: Groupe): PBRMaterial => {
       const m = new PBRMaterial(`nasse-${nom}`, scene);
       m.albedoColor = Color3.White();
-      m.maxSimultaneousLights = 5;
+      limiterLumieres(m, 5);
       m.metallicTexture = surface;
       m.metallic = 1;
       m.roughness = 1;
@@ -118,7 +119,7 @@ export class MatieresNasse {
       x.albedoColor = lineaire(m);
       x.roughness = rugosite;
       x.metallic = metal;
-      x.maxSimultaneousLights = 5;
+      limiterLumieres(x, 5);
       if (tresse) {
         x.albedoTexture = this.groupes.tresse.albedoTexture;
         x.bumpTexture = this.groupes.tresse.bumpTexture;

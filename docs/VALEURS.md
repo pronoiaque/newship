@@ -726,6 +726,7 @@ Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabil
 | `VILLAGE.lod1_m` | 40 | bascule LOD0 → LOD1 (distance d'un secteur) |
 | `VILLAGE.lod2_m` | 100 | bascule LOD1 → LOD2 |
 | `VILLAGE.majLod_images` | 12 | rafraîchissement des niveaux (images) |
+| `VILLAGE.fusion_ms` | 30 | temps par image pour fusionner le décor à l'arrivée |
 | `VILLAGE.visibleJusqua_m` | 3000 | au-delà, le village n'est plus tenu à jour |
 | `VILLAGE.budgetDrawCalls` | 120 | budget de draw calls du village (hors ombres) |
 | `VILLAGE.eauVitesse_ms` | 0.35 | vitesse du courant |

@@ -1637,6 +1637,8 @@ export const VILLAGE = {
   lod1_m: 30,
   lod2_m: 100,
   majLod_images: 12,
+  /** Temps par image pour fusionner le décor du village à l'arrivée. */
+  fusion_ms: 30,
   /** Au-delà, le village n'est plus tenu à jour (on le voit depuis l'orbite comme le relief). */
   visibleJusqua_m: 3000,
   /** Budget de draw calls du village (prefabs + eau), hors ombres. */
