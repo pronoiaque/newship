@@ -242,6 +242,10 @@ export class AccordRebours {
 /** État combiné au Seuil de la Graine : il s'ouvre quand les trois accords ont été joués. */
 export class SeuilAccords {
   private readonly valides = new Set<IdAccord>();
+
+  /** `requis` : les accords attendus ici (la porte so3 de Soufflet n'en attend qu'un). */
+  constructor(readonly requis: readonly IdAccord[] = ['A-CRISTAL', 'A-SOUFFLE', 'A-REBOURS']) {}
+
   readonly cristal = new AccordCristal();
   readonly souffle = new AccordSouffle();
   readonly rebours = new AccordRebours();
@@ -255,11 +259,11 @@ export class SeuilAccords {
   }
 
   get tousJoues(): boolean {
-    return this.valides.size === 3;
+    return this.requis.every((id) => this.valides.has(id));
   }
 
   manquants(): IdAccord[] {
-    return (['A-CRISTAL', 'A-SOUFFLE', 'A-REBOURS'] as const).filter((id) => !this.valides.has(id));
+    return this.requis.filter((id) => !this.valides.has(id));
   }
 
   reinitialiser(): void {

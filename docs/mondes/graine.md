@@ -2,8 +2,9 @@
 
 > Anomalie, R = 60 m, g = 6 m/s², sur une orbite très allongée. 6 lieux, 2 critiques (gr1, gr2).
 
-**Aujourd'hui dans le code** : une coque de 55 m percée d'un trou entre 19:00 et 21:30, un petit cœur et
-une dalle. L'intérieur subit 25 m/s² près du centre. Tout ce qui suit est proposé.
+**Aujourd'hui dans le jeu** : le cocon qui s'ouvre et se referme, la pesanteur vers la paroi, les trois
+accords au cornet, le Métier et ses passerelles, et les lieux de la paroi en formes simples. Le détail est
+dans « Fait », ce qui s'écarte de la proposition dans « Choix faits en codant ».
 
 ## En deux secondes
 
@@ -68,9 +69,6 @@ main**, et chaque pan de tissu correspond à une minute vécue.
 - Trajet du joueur : une position enregistrée par seconde.
 - `graviteLocale` remplace la loi en 1/r² à l'intérieur.
 
-**Limite actuelle** : `version()` bascule la coque d'« ouvert » à « fermé » en une image. Les anneaux
-instanciés suppriment ce saut et le remaillage de 0,8 s qui l'accompagne.
-
 ## Budget
 
 350 000 triangles et 60 draw calls en Haut, 180 000 et 45 en Moyen. Tubes à six côtés, quatre de loin.
@@ -88,3 +86,53 @@ CPU : 2 ms.
 - On reconnaît le système solaire dans le tissu **sans qu'on le dise**.
 - La fermeture de 21:30 paraît volontaire.
 - Aucun testeur ne cite un autre jeu en découvrant l'intérieur.
+
+## Fait
+
+- **Cocon** (`src/monde/mondes/graine.ts`, `ouvragesGraine.ts`, `src/rendu/graine.ts`) : 60 anneaux, en
+  instances fines. Le Seuil passe de 0,4 m à 8 m en quinze secondes à partir de 19:00, puis se noue dans
+  les dix secondes qui précèdent 21:30. Ni bascule ni remaillage : seules les matrices changent, et le
+  contact lit les mêmes anneaux.
+- **Pesanteur** : nulle au centre, 2 m/s² à la paroi, vers la paroi. On entre à pied par le Seuil, on se
+  retourne, on marche partout sur la face interne.
+- **Trois accords** (`src/jeu/cornet.ts`, `src/jeu/seuil.ts`) : cornet en main, on tient la touche d'action
+  pour souffler. Le regard règle la note ; avant et arrière montent ou descendent d'une note. Le voile du
+  Seuil se lève quand les trois accords sont joués, dans n'importe quel ordre.
+- **Métier** (`src/monde/mondes/tissu.ts`) : un fil par astre depuis `Rails`, un peigne qui monte d'un
+  centimètre par seconde, le fil vert du témoin. Trois passerelles de fil et un balcon. Le nœud de gr2
+  propose les fins, comme avant.
+- **gr3 à gr6** (`chambresGraine.ts`) : voûte aux vingt rosaces, dont une s'éclaire par boucle vécue ;
+  œillet du Fil d'au-delà, qu'on suit des yeux sur 340 m dehors ; brins épais où passe une lueur lente,
+  sous des fuseaux ; grand nœud de trèfle.
+
+## Choix faits en codant
+
+- **48 sangles et 12 cordes**, au lieu de 60 tores inclinés au hasard : ces tores ne ferment pas une
+  sphère. Les sangles sont parallèles et se touchent ; les cordes obliques les nouent.
+- **La face interne ne bouge jamais** (57 m). Le cocon gonfle vers l'extérieur : ce qui est posé dedans
+  reste posé.
+- **Les fentes sont tendues d'une trame** visible, un fil tous les 60 cm. Sans elle, on rebondissait d'une
+  fente à l'autre : au sol 16 % du temps seulement en courant. La lumière passe, le marcheur aussi.
+- **Deux portes, deux causes** : la chaleur ouvre le cocon à 19:00 ; les accords lèvent un voile de dix
+  anneaux, juste dessous. On joue donc debout dans un sas, à l'abri.
+- **Trois bandes du voile répondent**, une par accord, et gardent l'or de ce qu'elles ont reconnu. Une
+  fausse note n'annule rien.
+- **Aucun savoir n'est exigé pour jouer** les accords : qui les connaît par cœur peut les jouer. gr1 et gr2
+  gardent leurs `requis` pour ce qu'ils révèlent.
+- **gr1 est derrière le voile**, hors de portée de main tant qu'il est baissé.
+- **Passerelles à pente constante (28°), sommet arrondi** : à 0,8 m/s², une crête nette envoyait le coureur
+  à trois mètres du sol.
+- **Un point de tissu toutes les trois secondes**, et des perles à la place exacte de chaque astre.
+- **Tomber du balcon ne blesse pas** : 9,7 m/s à l'arrivée, sous le seuil de 12.
+
+## Reste
+
+- Une voix propre au cornet : il emprunte celle du Chant, dont l'attaque (0,3 s) mange les notes brèves.
+- Le Métier ne joue pas encore les trois accords au passage des astres.
+- Au niveau de commandes « Basique », le cornet n'existe pas : le bracelet le dit, mais on ne peut pas finir.
+- Dedans, supports et petits objets restent presque noirs sans lampe.
+- Budget : 309 000 triangles dedans, 369 000 au ras du Seuil, dehors (mesurés), et le même maillage à tous
+  les préréglages. C'est la cible du Haut, pas les 180 000 du Moyen ; le tissu en prend 97 000 à 20:15.
+- gr3 à gr6 sont des formes simples.
+- La porte so3 de Soufflet peut reprendre `Ecoute(['A-SOUFFLE'])` ; elle n'a pas été touchée.
+- Acceptation visuelle par un testeur : à faire.
