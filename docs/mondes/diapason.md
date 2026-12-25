@@ -5,7 +5,17 @@
 
 **Dans le code (sprint 1)** : facettes, figures du Chant, croûte à deux faces, traversée, cavité, Cœur,
 six Racines, note propre à chaque figure. **Sprint 2** : Orgues, Salle des diapasons, gouffre et Pont de
-prismes. **Reste (sprint 3)** : Brèche, Prisonnier, géodes, objets de la cavité, Harmonique.
+prismes. **Sprint 3** : Cœur, Cavité, Racines, Chambre d'écoute, Brèche du pôle, Prisonnier, objets
+de la face interne, Harmonique, Navette et ses quais, Champ d'arcs-en-ciel, Cénotaphe.
+
+**Reste** :
+
+- **Géodes chantantes** (di5) et **Miroir de quartz** (di13) : aucune forme propre. di5 demande de creuser,
+  di13 un disque poli qui reflète, donc un rendu à lui.
+- L'arc-en-ciel réel de 42° autour du point opposé à l'étoile (di4).
+- Rien n'a été vu en **WebGPU** ni sur une vraie carte graphique : seulement en WebGL2 logiciel. Le budget
+  d'images par seconde n'est donc pas mesuré.
+- Le Pilote ne connaît pas les quais : la Nasse se pose à côté, à la main.
 
 ### Choix faits en codant
 
@@ -28,6 +38,29 @@ prismes. **Reste (sprint 3)** : Brèche, Prisonnier, géodes, objets de la cavit
   clignote pendant ses trois dernières secondes.
 - **Une couleur par figure** : bleu, violet, or, vert, rouge. La fourche qui chante s'allume en plein ;
   celle du Chant suivant luit entre-temps. Les aiguilles du Pont portent le violet de la leur.
+
+#### Sprint 3
+
+- **La Brèche se marche.** Dans la fissure (3 m de large, 23 m de haut en bas), la pesanteur suit la paroi :
+  on y entre debout et l'on ressort debout, dans les deux sens, en moins d'une minute, sans jetpack.
+- **Le Cœur ne tourne plus** : ses cannelures sont dessinées et touchées au même endroit.
+- **Le Cœur ne fond plus pendant le Chant.** Deux départs sur soixante y mouraient « pris dans le cristal ».
+- **La pesanteur d'une Racine s'efface à son pied**, sinon on restait collé entre elle et le Cœur.
+- di10 est placé à 12,5 m du pied d'une Racine : plus près, on glissait dessus.
+- **Le Prisonnier** se voit par un pan de quartz clair, au fond d'une petite fosse. Il est à 3 m sous la
+  surface ; sa main levée s'arrête à 1,05 m du pan.
+- **961 objets sur la face interne**, sept modèles. Les solides ne sont posés que là où aucune figure n'ouvre :
+  aucun ne reste en l'air quand le sol fond.
+- **Harmonique** : on saute plus de trois fois plus haut entre deux Chants. À l'Écho inversé (ha3), la dalle
+  s'allume **avant** le pas : un écho de lumière, puisque le son n'est pas de ce lot.
+- **La Navette accoste vraiment.** La fiche la faisait passer à 800 m : on ne pouvait pas y monter à pied.
+  Elle se range à un quai près de di14 (288 → 342 s) puis de so15 (945 → 1015 s), au plus près à 5:00 et 16:00
+  exactement. Sa route en huit ne change pas ailleurs. Vitesse relative : 63 m/s au plus.
+- **À quai, l'astre l'emporte** : le fuseau ne tire plus ceux qui attendent. À bord, 6 m/s² vers le sol et de l'air.
+- **Sur Soufflet, la brume couvre le pied de la rampe jusqu'à 16:18 environ.** Le quai reste au-dessus : on
+  attend à la porte que la vallée se vide. Il est donc haut de 16 m, avec 55 m de rampe.
+- Les quais cherchent seuls leur place sur le relief (24 azimuts). Celui de Diapason finit à 55 m de di14.
+- **Champ d'arcs-en-ciel** : cinq couleurs, celles des cinq figures, plutôt qu'une réfraction calculée.
 
 ## En deux secondes
 
@@ -134,6 +167,9 @@ moitié ensuite (déjà codé dans `Champ`) : la poussière flotte 78 s et retom
 - `src/monde/mondes/croute.ts` : les deux faces, la pesanteur, l'ouverture des ventres.
 - `src/monde/mondes/diapason.ts` : Racines et lieux de la cavité. `src/rendu/cavite.ts` : le Cœur.
 - `src/monde/mondes/ouvragesDiapason.ts` : Orgues, fourches, Pont. `src/rendu/lueursChant.ts` : lueurs.
+- `src/monde/mondes/cavite.ts`, `breche.ts`, `prisonnier.ts`, `objetsCavite.ts`, `lieuxDiapason.ts` : le
+  sprint 3, chacun avec son dessin du même nom dans `src/rendu/`, sauf le dernier (ouvrages communs).
+- `src/monde/mondes/navette.ts` (le fuseau) et `amarres.ts` (quais, escales, route). `harmonique.ts` : la lune.
 - **Sol traversable** : `Joueur.traverser` et `Croute.ouvrir`. `Forme.dure` est le même corps sans Chant.
 - **Face interne** : `FaceInterne`, une écorce retournée, sans élimination par l'horizon.
 - La gravité actuelle atteint 36 m/s² à 100 m du centre : `Croute.gravite` la remplace.
@@ -151,6 +187,9 @@ de 0,1 ms pour les figures.
 - Le vrai `Joueur`, lâché dans di2 à 4:30, atteint la face interne avant la fin du Chant ; lâché à 4:38,
   il est pris.
 - Sur une ligne de poussière, il ne s'enfonce jamais de plus de 5 cm.
+- Le vrai `Joueur` va de di2 au Cœur (di3) puis ressort par la Brèche (di12), vivant, sur un seul réservoir.
+- Il embarque à 5:00 sur Diapason, voyage onze minutes debout et descend sur Soufflet après 16:20.
+- La coque ne touche jamais le sol ; la porte ne s'ouvre qu'à quai.
 - La pesanteur reste sous 10 m/s² partout dans la cavité.
 
 ## Acceptation visuelle

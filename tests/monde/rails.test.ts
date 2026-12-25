@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import universe from '../../content/universe.json';
 import type { Universe } from '../../src/content/schema';
 import { Monde } from '../../src/monde/monde';
-import { distance, length, sub } from '../../src/physics/vec3';
+import { NAVETTE } from '../../src/config/valeurs';
+import { qRot } from '../../src/physics/quat';
+import { add, distance, length, normalize, sub } from '../../src/physics/vec3';
 
 /**
  * Tests « lore » (EVO-04 §5) : les rails tiennent les rendez-vous de universe.json à ±2 s,
@@ -80,15 +82,32 @@ describe('rails analytiques', () => {
     expect(Math.abs(tS - 960)).toBeLessThanOrEqual(2);
   });
 
-  it('la Navette ne traverse jamais Diapason ni Soufflet', () => {
-    for (let t = 0; t < D; t += 1) {
-      expect(distance(rails.position('navette', t), rails.position('diapason', t))).toBeGreaterThan(
-        800,
-      );
-      expect(distance(rails.position('navette', t), rails.position('soufflet', t))).toBeGreaterThan(
-        1000,
-      );
+  it('la Navette accoste sans jamais entamer le sol de Diapason ni de Soufflet', () => {
+    for (const corps of ['diapason', 'soufflet']) {
+      const f = monde.formes.get(corps)!;
+      let garde = Infinity;
+      for (let t = 0; t < D; t += 1) {
+        const [c, p, q] = [rails.position(corps, t), rails.position('navette', t), rails.rotation('navette', t)]; // prettier-ignore
+        if (distance(c, p) > f.rayon + 250) continue;
+        for (let z = -105; z <= 105; z += 15) {
+          const ventre = -NAVETTE.coque.y * Math.sqrt(1 - (z / NAVETTE.coque.z) ** 2);
+          const w = sub(add(p, qRot(q, { x: 0, y: ventre, z })), c);
+          garde = Math.min(garde, length(w) - f.rayon - f.hauteur!(normalize(w), t));
+        }
+      }
+      expect(garde, corps).toBeGreaterThan(1);
+      expect(garde, corps).toBeLessThan(30);
     }
+  });
+
+  it('sa route est douce : ni saut, ni à-coup', () => {
+    const v = (t: number, c: string): number => distance(sub(rails.position('navette', t + 0.5), rails.position(c, t + 0.5)), sub(rails.position('navette', t - 0.5), rails.position(c, t - 0.5))); // prettier-ignore
+    for (const [c, a, b] of [
+      ['diapason', 185, 475],
+      ['soufflet', 812, 1258],
+    ] as const)
+      // prettier-ignore
+      for (let t = a; t < b; t += 1) expect(v(t, c), `${c} à ${t}`).toBeLessThan(110);
   });
 
   it('Grésil n’est éclairée qu’entre 600 et 720 s', () => {

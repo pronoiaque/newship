@@ -34,7 +34,9 @@ import { VueBalise, VueGresil } from './confins';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
+import { VueHarmonique } from './harmonique';
 import { VueLueursChant } from './lueursChant';
+import { VueNavette, dessinerQuai } from './navette';
 import { VueSoufflet } from './soufflet';
 import { VueGraine } from './graine';
 import { PluginOurlet } from './materiaux/ourlet';
@@ -88,6 +90,9 @@ export class VueCorps {
   private readonly fibres: VueFibres | null = null;
   private imposteur: Mesh | null = null;
   private lueurs: VueLueursChant | null = null;
+  private lune: VueHarmonique | null = null;
+  private fuseau: VueNavette | null = null;
+  private quai: Mesh[] | null = null;
   private horloge = 0;
   private ouvrages: Mesh[] | null = null;
   private jets: VueJets | null = null;
@@ -175,7 +180,7 @@ export class VueCorps {
     const feu = forme.outil?.options.feu;
     if (feu) this.fibres = new VueFibres(scene, feu, this.racine);
     if (forme.emetteur) this.faisceau = new VueBalise(scene, forme.emetteur, this.racine);
-    if (forme.type === 'volume') {
+    if (forme.type === 'volume' && !forme.navette) {
       this.imposteur = CreateSphere(
         `imp-${forme.id}`,
         { diameter: forme.rayon * 1.6, segments: 12 },
@@ -208,6 +213,7 @@ export class VueCorps {
     this.camLocal = camLocal;
     const dist = length(camLocal);
     const f = this.forme;
+    if (f.navette) return (this.fuseau ??= new VueNavette(this.scene, f.navette, this.racine)).mettreAJour(f.navette, f.ouverture!(t)); // prettier-ignore
     if (f.petit && dist < 20 * f.rayon)
       (this.petit ??= new VuePetit(this.scene, f.petit, this.racine, this.lampes)).mettreAJour(camLocal, t); // prettier-ignore
     if (f.type === 'volume') {
@@ -306,6 +312,11 @@ export class VueCorps {
     }
     if (f.remous)
       (this.boucles ??= new VueRemous(this.scene, f.remous, this.racine)).mettreAJour(t, dist < 5 * f.rayon); // prettier-ignore
+    if (f.amarre) {
+      if (dist < 5 * f.rayon) this.quai ??= dessinerQuai(this.scene, f.amarre, this.racine);
+      for (const m of this.quai ?? []) m.setEnabled(dist < 5 * f.rayon && !this.masquee);
+    }
+    if (f.harmonique) (this.lune ??= new VueHarmonique(this.scene, f.harmonique, this.racine)).mettreAJour(camLocal, t); // prettier-ignore
     if (f.reflux) {
       this.souvenir!.t = t;
       const pres = dist < 5 * f.rayon;
@@ -452,7 +463,8 @@ export class VueCorps {
     if (!this.dedans) return;
     const cavite = croute.dansCavite(cam);
     const pres = length(cam) < 3 * croute.R;
-    const montrer = cavite || (pres && (e.actif || croute.altitude(cam) < 0));
+    const montrer =
+      cavite || (pres && (e.actif || croute.altitude(cam) < 0 || !!croute.breche?.proche(cam)));
     this.dedans.setEnabled(montrer);
     this.dedans.cristal?.chanter(e, t);
     if (montrer) this.dedans.mettreAJour(cam, t, pxParRad);

@@ -20,7 +20,7 @@ import { gradient } from '../monde/forme/sdf';
 import type { Ecole } from '../monde/mondes/fanal';
 import { PeauAuSoleil } from '../monde/mondes/cendre';
 import { Nageur } from '../monde/mondes/refluxTorrent';
-import { type EtatMobile, changerDominant, graviteLocale } from './repere';
+import { type EtatMobile, changerDominant, graviteLocale, traduire } from './repere';
 import { qConj, qIdentite, qRot } from '../physics/quat';
 
 export interface CommandesJoueur {
@@ -154,13 +154,24 @@ export class Joueur {
     return m.phase === 'jour' && m.depuis > LISIERE.fonte_s ? LISIERE.semelles : 1;
   }
 
+  /** Navette : on passe la porte en marchant, sans que ni la verticale ni le pas ne bronchent. */
+  private passerLaPorte(de: string, verticale: Vec3, t: number): void {
+    const tourne = (d: Vec3): Vec3 => traduire(this.monde, de, this.etat.corps, d, t);
+    this.haut = tourne(verticale);
+    this.cap = tourne(this.cap);
+    this.normaleSol = tourne(this.normaleSol);
+  }
+
   pas(dt: number, t: number, c: CommandesJoueur): void {
     if (this.mort) return;
     const m = this.monde;
     const e = this.etat;
+    const de = e.corps;
     if (changerDominant(m, e, t)) {
       // La verticale est réexprimée dans le nouveau repère : on repart de la radiale.
+      const verticale = this.haut;
       this.haut = normalize(e.p);
+      if (de === 'navette' || e.corps === 'navette') this.passerLaPorte(de, verticale, t);
       this.traversee = null;
       this.cap = normalize(plan(this.cap, this.haut));
     }
@@ -305,6 +316,7 @@ export class Joueur {
         : Math.max(froid?.part ?? 0, this.givre - dt / 30);
     const respirable =
       this.abri ||
+      !!forme?.navette?.dedans(e.p) ||
       (!!atm?.respirable &&
         forme !== undefined &&
         forme.sdf(e.p, t) < atm.epaisseurR * forme.rayon);

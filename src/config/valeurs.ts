@@ -615,6 +615,8 @@ export const DIAPASON = {
   /** Soulèvement des ventres pendant le Chant (m) : au-delà, les objets posés flotteraient. */
   souleve_m: 0.3,
   /** Ouvrages de la surface. */
+  /** Champ d'arcs-en-ciel (di4) et Cénotaphe (di14). */
+  lieux: { prismes: 70, repos: 0.55, cadres: 7, cenotaphe_m: 7 },
   ouvrages: {
     /** Orgues : rangs (rayon m, tubes), ouverture (rad), hauteurs (m). */
     orguesRangs: [
@@ -644,6 +646,76 @@ export const DIAPASON = {
     marge_m: 4,
     facteur: 0.3,
   },
+  /** Brèche du pôle : largeur, demi-longueur, arrondi des lèvres, quartz qui ne fond pas, sol plat (m). */
+  breche: {
+    large_m: 3,
+    long_m: 10,
+    levre_m: 4,
+    margelle_m: 12,
+    plat_m: 16,
+    fondu_m: 24,
+    vue_m: 60,
+  },
+  /** Prisonnier (di8) : distance à la stèle, rayon du pan de quartz, profondeur du corps (m). */
+  prisonnier: { pas_m: 6, pan_m: 3.2, fond_m: 3 },
+  /** Objets de la face interne : tirages, seuil du sol qui ne s'ouvre jamais, part des dessins au ras du sol ailleurs. */
+  objets: { essais: 9000, dur: 0.86, ras: 0.12, penteMin: 0.9, case_m: 6, marge_m: 2 },
+  /** Cavité : Cœur à cannelures, Oculus (di9), Chambre d'écoute (di11), fond de la Brèche. */
+  cavite: {
+    cannelures: 16,
+    cannelure_m: 1,
+    facteurCoeur: 0.9,
+    perle_m: 3.4,
+    oculus_m: 7,
+    oculusHaut_m: 7.5,
+    gradins: 5,
+    gradin_m: 2.8,
+    scene_m: 5,
+    penteGradins: 0.3,
+    fondBreche_m: -20,
+    piedRacine_m: 3,
+    /** Densité de l'air vu de l'intérieur (1/m). */
+    brume: 0.0013,
+  },
+} as const;
+
+// [navette] — le fuseau, ses quais et ses escales (EVO-08)
+export const NAVETTE = {
+  /** Demi-axes du fuseau et épaisseur de la coque (m). */
+  coque: { x: 24, y: 18, z: 112 },
+  epaisseur_m: 1,
+  /** Hauteur du sol et place des deux cloisons, dans le repère du fuseau (m). */
+  sol_m: -6,
+  cloisons_m: [-34, 34],
+  /** Pesanteur à bord (m/s²), constante. */
+  gravite: 6,
+  porte: { demi_m: 2.5, haut_m: 4.5, course_s: 3 },
+  quai: { long_m: 12, large_m: 5, pente_deg: 24, recul_m: 12, garde_m: 1.5, sec_m: 1.5 },
+  /** `tour_deg` : plus petit écart de longitude entre la route et le quai, pour tourner sans saut. */
+  escales: [
+    { corps: 'diapason', lieu: 'di14', tour_deg: -180, passage: 300, arrive: 288, part: 342, approche: 100, envol: 130 }, // prettier-ignore
+    { corps: 'soufflet', lieu: 'so15', tour_deg: -30, passage: 960, arrive: 945, part: 1015, approche: 130, envol: 240 }, // prettier-ignore
+  ],
+} as const;
+
+// [harmonique] — lune de Diapason (EVO-08)
+export const HARMONIQUE = {
+  /** Poussière : période et durée du Chant, remontée (s), hauteur (m), grille et portée du dessin (m). */
+  poussiere: {
+    periode_s: 90,
+    chant_s: 12,
+    montee_s: 26,
+    haut_m: 9,
+    cellule_m: 9,
+    parCellule: 44,
+    vue_m: 46,
+  },
+  /** Écho inversé (ha3) : pas de la rosace, dalles (m), avance sur le pied et annonce du Chant (s). */
+  echo: { pas_m: 4, dalle_m: 1.3, avance_s: 0.8, annonce_s: 9 },
+  /** Diapason géant (ha4). */
+  fourche: { haut_m: 60, branches_m: 6, ecart_m: 16 },
+  /** Grotte du silence (ha6). */
+  grotte: { azimut: 2, profond_m: 7.5 },
 } as const;
 
 // [reflux] — les ruines qui remontent (EVO-10)

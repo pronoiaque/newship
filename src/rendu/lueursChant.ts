@@ -17,6 +17,10 @@ const BLANC = Color3.FromHexString('#e8f4ff');
 
 /** Éclat (0 à 1) d'une fourche : elle répond au Chant en cours et annonce le suivant. */
 export function eclat(l: Lueur, e: EtatChant): number {
+  return Math.max(l.repos ?? 0, reponse(l, e));
+}
+
+function reponse(l: Lueur, e: EtatChant): number {
   const F = DIAPASON.figures;
   if (l.figure === null) return e.actif ? 1 : 0.08 + 0.5 * e.frisson;
   if (e.actif) return e.figure === F[l.figure] ? 1 : 0.14;

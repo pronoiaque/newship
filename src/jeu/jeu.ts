@@ -99,6 +99,7 @@ import { DecorAstres } from '../rendu/decor';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
 import { VueCorps } from '../rendu/vueCorps';
 import { Brume } from '../rendu/brume';
+import { airCavite } from '../rendu/cavite';
 import { noyer } from '../rendu/soufflet';
 import type { Climat } from '../rendu/diegese/visiere';
 import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
@@ -1439,6 +1440,7 @@ export class Jeu {
     this.brume.mettreAJour(corpsCourant, rayonCourant, etatCiel, qRot(q, v3(0, 0, 1)), jour);
     const souffles = m.formes.get(corpsCourant)?.respirant;
     if (souffles) noyer(this.scene, souffles.respiration.profondeur(qRot(qConj(m.rails.rotation(corpsCourant, t)), sub(oeil, pCorps)), t), jour); // prettier-ignore
+    if (corpsCourant === 'diapason') airCavite(this.scene, m.formes.get('diapason')!.croute!, sub(oeil, pCorps)); // prettier-ignore
     this.habitants?.eclairer(jour);
     this.interfaceFrame(oeil, q);
   }

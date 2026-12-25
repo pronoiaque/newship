@@ -9,6 +9,10 @@ import { CENDRE, DIAPASON, FACETTES, LISIERE, VILLAGE } from '../../config/valeu
 import { Chant } from '../chant';
 import { ancresCavite, racinesDeLumiere } from '../mondes/diapason';
 import { Croute } from '../mondes/croute';
+import { Cavite } from '../mondes/cavite';
+import { type Amarre, amarrer } from '../mondes/amarres';
+import { Fuseau } from '../mondes/navette';
+import { type Harmonique, batirHarmonique } from '../mondes/harmonique';
 import { Facettes } from './facettes';
 import { Village } from '../village/village';
 import { planClaie } from '../village/plan';
@@ -64,6 +68,12 @@ import {
 } from './sdf';
 
 export type RGB = [number, number, number];
+
+/** Trous des tuiles : écart (m) au trou, négatif là où la tuile disparaît. */
+export interface Trous {
+  touche(d: Vec3, demiAngle: number): boolean;
+  percee(p: Vec3, interne: boolean): number;
+}
 
 /**
  * Forme d'un corps (EVO-05) : **source unique** du rendu, des collisions, de la pose des lieux
@@ -148,6 +158,15 @@ export interface Forme {
   dure?: Forme | undefined;
   /** Écorce vue du dedans : les normales regardent le centre. */
   interne?: boolean;
+  /** Ouvertures découpées dans les tuiles, habillées par leur propre maillage (Diapason). */
+  trous?: Trous | undefined;
+  /** Poussière et Écho d'Harmonique (EVO-08). */
+  harmonique?: Harmonique;
+  /** Le fuseau de la Navette, et le quai où elle accoste (EVO-08). */
+  navette?: Fuseau | undefined;
+  /** Ouverture de sa porte, de 0 à 1. */
+  ouverture?(t: number): number;
+  amarre?: Amarre | undefined;
   /** Verticale de repos en un point, quand elle n'est pas radiale (cavité de Diapason). */
   haut?(p: Vec3): Vec3;
   /** Hauteur du sol avant les creusements (écorces). */
@@ -269,6 +288,9 @@ export class Ecorce implements Forme {
   private readonly facettes: Facettes | null;
   croute?: Croute;
   dure?: Forme;
+  trous?: Trous;
+  harmonique?: Harmonique;
+  amarre?: Amarre;
 
   constructor(
     readonly id: string,
@@ -299,6 +321,11 @@ export class Ecorce implements Forme {
   }
 
   /** Ajoute de la matière au champ (fils de Bobine…), présente à la fois au rendu et au contact. */
+  completer(sdf: (p: Vec3, t: number) => number, englobant: number): void {
+    const avant = this.extraSdf;
+    this.ajouter(avant ? (p, t) => Math.min(avant(p, t), sdf(p, t)) : sdf, englobant);
+  }
+
   ajouter(sdf: (p: Vec3, t: number) => number, englobant: number): void {
     this.extraSdf = sdf;
     (this as { rayonEnglobant: number }).rayonEnglobant = Math.max(this.rayonEnglobant, englobant);
@@ -447,7 +474,9 @@ export class Ecorce implements Forme {
     if (this.solReflux) s = this.solReflux.serrer(s, d, r - this.rayon);
     if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
     if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
-    if (this.croute) s = this.fondre(this.croute.creuser(s, r, d), d, t);
+    if (this.croute) s = this.croute.creuser(s, r, d);
+    // Seule la croûte fond : le Cœur reste dur sous les pieds.
+    if (this.croute && r > this.rayon / 2) s = this.fondre(s, d, t);
     return this.extraSdf ? Math.min(s, this.extraSdf(p, t)) : s;
   }
 
@@ -551,6 +580,10 @@ export class FaceInterne implements Forme {
     this.rayonEnglobant = hote.rayon;
   }
 
+  get trous(): Trous | undefined {
+    return this.hote.trous;
+  }
+
   hauteur(d: Vec3): number {
     return this.hote.croute!.interne(d);
   }
@@ -572,6 +605,8 @@ export class Volume implements Forme {
   version?: Forme['version'];
   emission?: RGB;
   emetteur?: Emetteur;
+  navette?: Fuseau;
+  ouverture?: (t: number) => number;
   graine?: Forme['graine'];
   ancres?: Forme['ancres'];
   sec?: Forme['sec'];
@@ -644,6 +679,7 @@ export class Formes {
     for (const d of defs) this.m.set(d.id, this.fabriquer(d, lieuxParCorps.get(d.id) ?? [], lieux));
     const diapason = this.m.get('diapason');
     if (diapason instanceof Ecorce) this.interne = new FaceInterne(ID_INTERNE, diapason);
+    amarrer(this, rails, lieux);
   }
 
   /** Face interne de Diapason : à part, ce n'est pas un corps. */
@@ -724,19 +760,11 @@ export class Formes {
         return v;
       }
       case 'navette': {
-        const v = new Volume(
-          d.id,
-          R,
-          R * 1.05,
-          (p) => {
-            const ext = sdEllipsoide(p, { x: R * 0.35, y: R * 0.28, z: R });
-            const interieur = sdEllipsoide(p, { x: R * 0.35 - 7, y: R * 0.28 - 7, z: R - 7 });
-            const porte = sdBoite({ x: p.x, y: p.y + R * 0.2, z: p.z }, { x: 6, y: 8, z: 10 });
-            return soustraction(soustraction(ext, interieur), porte);
-          },
-          d.palette,
-          60,
-        );
+        const fuseau = new Fuseau();
+        const v = new Volume(d.id, R, R, (p, t) => { const a = this.rails.amarres; return Math.min(fuseau.sdf(p, a?.ouverture(t) ?? 0), a?.voisin(p, t, this.rails, this) ?? Infinity); }, d.palette, 60); // prettier-ignore
+        v.navette = fuseau;
+        v.ouverture = (t) => this.rails.amarres?.ouverture(t) ?? 0;
+        v.ancres = fuseau.ancres;
         v.emission = [0.06, 0.06, 0.05];
         return v;
       }
@@ -937,6 +965,7 @@ export class Formes {
           habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);
         }
         if (d.id === 'diapason' || d.id === 'harmonique') e.facteur = FACETTES.facteur;
+        if (d.id === 'harmonique') batirHarmonique(e, d.mu, lieux, ev);
         if (d.id === 'diapason') {
           const { periode_s, fenetre_s } = d.mecanique;
           const c = new Croute(
@@ -951,10 +980,12 @@ export class Formes {
           const pont = DIAPASON.figures[DIAPASON.ouvrages.pontFigure];
           const g = new Gouffre(R, di6, di7, e.hauteurAvantModelage(di6), pont);
           e.gouffre = g;
-          e.modeleur = (dir, h) => g.modeler(dir, h);
           c.renflement = (dir) => g.renflement(dir);
+          const [di8, di12] = ['di8', 'di12'].map((id) => normalize(lieux.get(id)!)) as [Vec3, Vec3]; // prettier-ignore
+          const cavite = new Cavite(c, di8, di12, (dir) => e.hauteurAvantModelage(dir));
+          e.modeleur = (dir, h) => cavite.modelerDehors(dir, g.modeler(dir, h));
           c.racines = racinesDeLumiere(c);
-          e.ancres = ancresCavite(c);
+          e.ancres = cavite.ancres(ancresCavite(c));
           const o = new OuvragesDiapason(
             R,
             (dir) => e.hauteurSansCreusements(dir, 0),
@@ -963,13 +994,15 @@ export class Formes {
             g,
           );
           e.ancres.set('di6', o.quai);
-          e.structures = new Structures([...c.racines.ouvrages, ...o.fixes.ouvrages], R);
+          const dedans = new Structures(cavite.ouvrages(), R);
+          e.structures = new Structures([...c.racines.ouvrages, ...o.fixes.ouvrages, ...dedans.ouvrages], R); // prettier-ignore
           e.chantants = o;
           e.ajouter(
-            (p, t) => Math.min(c.racines!.sdf(p), o.sdf(p, t)),
+            (p, t) => Math.min(c.racines!.sdf(p), o.sdf(p, t), cavite.sdf(p, dedans)),
             Math.max(e.rayonEnglobant, R + o.fixes.altitudeMax + 1),
           );
-          e.exclureVegetation = (p) => o.occupe(p);
+          e.exclureVegetation = (p) => o.occupe(p) || cavite.nu(normalize(p));
+          e.trous = cavite;
           e.evider(c);
         }
         if (d.id === 'bobine') habillerBobine(e, lieux, this.rails);
