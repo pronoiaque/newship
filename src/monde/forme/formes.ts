@@ -31,6 +31,7 @@ import { Structures } from '../mondes/structures';
 import type { Mobiles } from '../mobiles';
 import { SolReflux, terrasses } from '../mondes/solReflux';
 import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
+import { type OuvragesRemous, batirRemous } from '../mondes/remous';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
@@ -97,6 +98,7 @@ export interface Forme {
   gouffre?: Gouffre | undefined;
   /** Ruines qui remontent, et leur sol (Reflux). */
   reflux?: OuvragesReflux | undefined;
+  remous?: OuvragesRemous | undefined;
   /** Pièces mobiles qui portent ce qui s'y pose (Reflux, Remous). */
   mobiles?: Mobiles | undefined;
   /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
@@ -219,6 +221,7 @@ export class Ecorce implements Forme {
   ancres?: Map<string, Vec3>;
   gouffre?: Gouffre;
   reflux?: OuvragesReflux;
+  remous?: OuvragesRemous;
   solReflux?: SolReflux;
   mobiles?: Mobiles;
   respirant?: OuvragesSoufflet;
@@ -991,6 +994,7 @@ export class Formes {
           e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5 || c.sansVegetation(p);
         }
         if (d.id === 'reflux') batirReflux(e, d.mecanique, lieux, this.rails);
+        if (d.id === 'remous') batirRemous(e, d.mecanique, lieux, d.mu / R);
         if (d.id === 'soufflet') {
           const { periode_s } = d.mecanique;
           habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);

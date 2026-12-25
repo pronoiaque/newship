@@ -52,8 +52,9 @@ export class VueTraces {
   ) {
     const mat = new StandardMaterial('mat-reflux-traces', scene);
     mat.disableLighting = true;
-    mat.emissiveColor = new Color3(0.03, 0.03, 0.035);
-    mat.alpha = 0.62;
+    // Reflux est souvent dans la nuit : une trace garde une lueur pâle.
+    mat.emissiveColor = new Color3(0.42, 0.66, 0.8);
+    mat.alpha = 0.6;
     mat.backFaceCulling = false;
     mat.disableDepthWrite = true;
     mat.zOffset = -2;

@@ -1106,6 +1106,18 @@ Pas à rebours (re5) et Pilier du temps (re15) de Reflux. Raisons : `docs/mondes
 | `PILIER.premier_s` | 45 | premier éclat |
 | `PILIER.pas_s` | 105 | un éclat tous les |
 
+### [remous] — EVO-10
+
+Zones de 30 secondes de Remous. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `REMOUS.zone_m` | 11.5 | rayon d'une zone |
+| `REMOUS.galets` | 44 | galets qui tournent à rm1 |
+| `REMOUS.assises` | 6 | assises de la tour de rm2 |
+| `REMOUS.depart_s` | 8 | le rocher se met à glisser |
+| `REMOUS.retour_s` | 27 | il est de nouveau en haut |
+
 ### [soufflet] — EVO-09
 
 La respiration, les gorges, la Valve du nord. Choix et mesures : `docs/mondes/soufflet.md`.

@@ -39,6 +39,8 @@ export interface Piece {
   /** Pose avant le premier trajet. */
   depart: Pose;
   trajets: Trajet[];
+  /** Micro-boucle (Remous) : tout recommence au bout de tant de secondes. */
+  periode?: number;
   /** Aiguille : tours par seconde autour de `axe`, qui passe par `centre`. */
   tourne?: { centre: Vec3; axe: Vec3; hz: number };
 }
@@ -47,17 +49,32 @@ const doux = (k: number): number => k * k * (3 - 2 * k);
 const vers = (a: Vec3, b: Vec3, k: number): Vec3 => add(a, scale(sub(b, a), k));
 
 /** Chute de `a` jusqu'à `de`, lue à l'envers : la pierre est en place à `t1`. */
-export function chute(de: Pose, a: Pose, haut: Vec3, t1: number, glisse: Vec3 = v3()): Trajet {
+export function chute(
+  de: Pose,
+  a: Pose,
+  haut: Vec3,
+  t1: number,
+  glisse: Vec3 = v3(),
+  g: number = REFLUX.chute_ms2,
+): Trajet {
+  // prettier-ignore
   const H = Math.max(0.01, dot(sub(a.p, de.p), haut));
-  const vol = Math.sqrt((2 * H) / REFLUX.chute_ms2);
+  const vol = Math.sqrt((2 * H) / g);
   const pose = length(glisse) > 0 ? REFLUX.glisse_s : 0;
   return { genre: 'chute', t0: t1 - pose - vol, t1, de, a, haut, glisse };
 }
 
 /** Chute ordinaire de `de` jusqu'à `a`, à partir de `t0`. */
-export function tombe(de: Pose, a: Pose, haut: Vec3, t0: number): Trajet {
+export function tombe(
+  de: Pose,
+  a: Pose,
+  haut: Vec3,
+  t0: number,
+  g: number = REFLUX.chute_ms2,
+): Trajet {
+  // prettier-ignore
   const H = Math.max(0.01, dot(sub(de.p, a.p), haut));
-  return { genre: 'tombe', t0, t1: t0 + Math.sqrt((2 * H) / REFLUX.chute_ms2), de, a, haut };
+  return { genre: 'tombe', t0, t1: t0 + Math.sqrt((2 * H) / g), de, a, haut };
 }
 
 /** Montée droite à la vitesse de levage, à partir de `t0`. */
@@ -122,7 +139,8 @@ function enRoute(j: Trajet, t: number): Pose {
 }
 
 /** Pose d'une pièce à l'instant `t` : formule fermée. */
-export function poseEn(x: Piece, t: number): Pose {
+export function poseEn(x: Piece, heure: number): Pose {
+  const t = x.periode ? heure % x.periode : heure;
   if (x.tourne) {
     const { centre, axe, hz } = x.tourne;
     const r = qAxeAngle(axe, 2 * Math.PI * ((hz * t) % 1));
@@ -139,7 +157,7 @@ export function poseEn(x: Piece, t: number): Pose {
 
 /** La pièce bouge-t-elle entre `a` et `b` ? */
 export const bouge = (x: Piece, a: number, b: number): boolean =>
-  !!x.tourne || x.trajets.some((j) => j.t0 < b && j.t1 > a);
+  !!x.tourne || !!x.periode || x.trajets.some((j) => j.t0 < b && j.t1 > a);
 
 /** Nœud de l'index : boîte alignée sur les axes, deux enfants ou une poignée de pièces. */
 interface Noeud {
@@ -218,7 +236,8 @@ export class Mobiles {
         inclure(poseEn(x, b).p, r);
         // En route : des points assez serrés, et de quoi couvrir l'écart entre deux.
         for (const j of x.trajets) {
-          const [t0, t1] = [Math.max(a, j.t0), Math.min(b, j.t1)];
+          // Une micro-boucle passe par tous ses trajets.
+          const [t0, t1] = x.periode ? [j.t0, j.t1] : [Math.max(a, j.t0), Math.min(b, j.t1)];
           if (t0 >= t1) continue;
           const n = Math.ceil((t1 - t0) / PAS);
           let avant = poseEn(x, t0).p;

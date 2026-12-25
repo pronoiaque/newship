@@ -24,7 +24,7 @@ import { VueTorrent } from './refluxTorrent';
 import { VueTraces } from './refluxTraces';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 
-const TEINTES: Record<MatierePiece, string> = { craie: '#dcdcd6', dalle: '#c3b79f', sombre: '#3c4048', bois: '#a5835a', gravee: '#c3b79f' }; // prettier-ignore
+export const TEINTES: Record<MatierePiece, string> = { craie: '#dcdcd6', dalle: '#c3b79f', sombre: '#3c4048', bois: '#a5835a', gravee: '#c3b79f' }; // prettier-ignore
 /** Chantier dont le centre sert de repère au dessin d'un groupe de pièces. */
 const REPERES: Record<string, 'cite' | 'pont' | 'cirque' | 'horloge'> = { champ: 'cirque', gravure: 'cirque', echafaud: 'pont' }; // prettier-ignore
 /** Joints gris-bleu, sur le chanfrein. */
@@ -33,7 +33,7 @@ const BRUN = new Color3(0.13, 0.045, 0.02);
 const ORANGE = new Color3(0.85, 0.3, 0.07);
 
 /** Bloc de demi-côté 1, chanfreiné : faces claires, arêtes de la couleur du joint. */
-function bloc(teinte: Color3, grave: boolean): VertexData {
+export function bloc(teinte: Color3, grave: boolean): VertexData {
   const pos: number[] = [];
   const nor: number[] = [];
   const col: number[] = [];
@@ -89,7 +89,7 @@ interface Lot {
 }
 
 /** Une instance : échelle, orientation, place. */
-function ecrire(t: Float32Array, i: number, s: Vec3, q: Quat, p: Vec3): void {
+export function ecrire(t: Float32Array, i: number, s: Vec3, q: Quat, p: Vec3): void {
   Matrix.ComposeToRef(
     new Vector3(s.x, s.y, s.z),
     new Quaternion(q.x, q.y, q.z, q.w),

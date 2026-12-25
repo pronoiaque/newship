@@ -133,7 +133,7 @@ export class OuvragesReflux {
   occupe(p: Vec3): boolean {
     const d = normalize(p);
     const s = this.sol;
-    if (ecartPilier(this.pilier, p) < 9) return true;
+    if (ecartPilier(this.pilier, p) < 9 || length(sub(p, this.traces.centre)) < 12) return true;
     const a = (x: Site): number => x.angle(d) * this.R;
     if (a(s.cite) < 64 || a(s.cirque) < 60 || a(s.horloge) < 20 || s.dansGorge(d)) return true;
     if (a(s.pont) > 130) return false;

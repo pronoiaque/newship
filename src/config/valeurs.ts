@@ -675,6 +675,16 @@ export const PILIER = {
   premier_s: 45,
   pas_s: 105,
 } as const;
+export const REMOUS = {
+  /** Rayon d'une zone (m) ; période : `mecanique.duree_micro_boucle_s` de l'univers. */
+  zone_m: 11.5,
+  galets: 44,
+  /** rm2 : pied de la tour (x, z), assises, départ du rocher et heure où il est remonté (s). */
+  tour: [-9, -3] as readonly [number, number],
+  assises: 6,
+  depart_s: 8,
+  retour_s: 27,
+} as const;
 export const TORRENT = {
   /** Axe du lit, de la source au pied de la paroi ; profondeur de la gorge. */
   lit: [[-14, 21], [-7, 26], [2, 25.5], [11, 31], [21.5, 34]] as readonly (readonly [number, number])[], // prettier-ignore
