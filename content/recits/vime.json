@@ -6,7 +6,7 @@
       "voix": "vime",
       "description": "La toile de tente est raide comme une planche. Dedans, un bol, une couverture pliée en quatre, une bouilloire prise dans la glace. Tout est rangé. Vime comptait repartir d’ici, et vite.",
       "titre": "Les notes du camp",
-      "fragment": "La Cité sort de la glace huit minutes après le lever, et la glace la reprend à la treizième. Arriver avant, attendre, ne pas traîner. Au dos : la fin de la Veilleuse, calculée quatre fois. Toujours le même matin, toujours la vingt-deuxième minute. Je connais donc l’heure. J’aurais préféré me tromper.",
+      "fragment": "La Cité sort de la glace huit minutes après le lever. À la treizième, le plein jour la prend et ses rues brûlent. Arriver entre les deux, ne pas traîner. Au dos : la fin de la Veilleuse, calculée quatre fois. Toujours le même matin, toujours la vingt-deuxième minute. Je connais donc l’heure. J’aurais préféré me tromper.",
       "porte": [
         "F-LISIERE-FENETRE",
         "F-VIME-CALCUL"
@@ -14,7 +14,7 @@
       "variantes": [
         {
           "description": "Le givre a poussé sur la bouilloire comme une mousse blanche. Un crayon est resté planté dans la neige, mine en l’air, à côté d’une chaise pliante. Il manque une paire de moufles au crochet.",
-          "fragment": "Mes doigts gèlent, j’écris court. À la huitième minute après le lever, la glace fond et la Cité sort. À la treizième, tout regèle, avec ceux qui sont dedans. Et la Veilleuse éclate à la vingt-deuxième. J’ai le matin, j’ai la minute. J’ai refait le calcul avec un autre crayon, comme si ça changeait quelque chose."
+          "fragment": "Mes doigts gèlent, j’écris court. À la huitième minute après le lever, la glace fond et la Cité sort. À la treizième, le plein jour arrive et les rues brûlent, avec ceux qui sont dedans. Et la Veilleuse éclate à la vingt-deuxième. J’ai le matin, j’ai la minute. J’ai refait le calcul avec un autre crayon, comme si ça changeait quelque chose."
         }
       ]
     },
@@ -79,7 +79,7 @@
       "variantes": [
         {
           "description": "Une étroite bague de boue tiède, entre la fournaise et la neige. Des ruisseaux y naissent sous mes yeux. Le vent sent l’argile mouillée. Je m’appuie sur un piquet taillé en pointe, couvert de petites encoches régulières.",
-          "fragment": "Pour qui lira. Le bon air n’est pas un lieu, c’est une bande, et elle marche. Une encoche par minute, un degré par encoche, environ. Elle grignote la face gelée et abandonne derrière elle ce qui va brûler. J’ai posé mon sac au mauvais endroit, il y a perdu une sangle. Neuve."
+          "fragment": "Pour qui lira. Le bon air tient dans une bande, et elle marche. Une encoche par minute, un degré par encoche, environ. Elle grignote la face gelée et abandonne derrière elle ce qui va brûler. J’ai posé mon sac au mauvais endroit, il y a perdu une sangle. Neuve."
         }
       ]
     },
@@ -159,7 +159,7 @@
       "variantes": [
         {
           "description": "Un souffle régulier monte de la crevasse et fait claquer ma toile. Je me penche. Les parois rougeoient encore un peu, puis tout devient noir. À l’entrée, un feuillet noirci pend au bout d’une ficelle.",
-          "fragment": "J’ai raté l’heure de la Cité, là-haut. La glace avait tout repris. J’ai donc boudé, puis j’ai suivi le courant d’air. Le boyau part de la face brûlée et passe sous le gel. Il débouche dans les caves de la ville. À toute heure, donc. J’aurais pu le trouver avant de perdre deux orteils."
+          "fragment": "J’ai raté l’heure de la Cité, là-haut. Le plein jour était dessus, les rues fumaient. J’ai donc boudé, puis j’ai suivi le courant d’air. Le boyau part de la face brûlée et passe sous la ville. Il débouche dans les caves, au frais. À toute heure, donc. J’aurais pu le trouver avant de perdre deux orteils."
         }
       ]
     },
@@ -217,7 +217,7 @@
       "voix": "vime",
       "description": "Le sol se bombe sous mes bottes, puis retombe. Ça sent le soufre et la pierre chaude. La bouche siffle, crache une colonne de gaz, et se tait. Très haut, quelque chose brille et ne bouge pas.",
       "titre": "Le carnet sous la pierre",
-      "fragment": "Bouche numéro un. J’ai compté douze éruptions depuis le lever, assise à bonne distance. Entre deux, trois minutes. Toujours trois. Cette lune est plus ponctuelle que Jonc. Le sol gonfle juste avant : c’est le moment de se décider. Mon chapeau est parti à la quatrième, tout droit vers la chose qui brille là-haut. Il montait encore.",
+      "fragment": "Bouche numéro un. J’ai compté sept éruptions depuis le lever, assise à bonne distance. Entre deux, trois minutes. Toujours trois. Cette lune est plus ponctuelle que Jonc. Le sol gonfle juste avant : c’est le moment de se décider. Mon chapeau est parti à la quatrième, tout droit vers la chose qui brille là-haut. Il montait encore.",
       "porte": [
         "F-ESCARBILLE-RYTHME"
       ],
@@ -329,7 +329,7 @@
       "voix": "carnet",
       "description": "Une coque d’osier noircie, couchée sur le flanc, à demi prise dans l’ardoise. Sur le nez, une mésange peinte, bleue et jaune, qui cloque. La toile cirée a fondu en larmes le long des membrures.",
       "titre": "La coque peinte",
-      "fragment": "Sous l’oiseau, une rangée de petits dessins. À chaque monde, deux traits : une flèche qui descend, une flèche qui monte. Osier, Pelote, Lisière, Escarbille, toujours les deux. Le dernier dessin est un rond gris qui fume. Une seule flèche, vers le bas. Il reste de la place à côté, et le pot de peinture est posé dessous, plein.",
+      "fragment": "Sous l’oiseau, une longue rangée de petits dessins. À chaque monde, deux traits : une flèche qui descend, une flèche qui monte. Lisière, Quenouille, Ourlet, Remous, toujours les deux. Le dernier dessin est un rond gris qui fume. Une seule flèche, vers le bas. Il reste de la place à côté, et le pot de peinture est posé dessous, plein.",
       "porte": [
         "F-VIME-MESANGE"
       ],
@@ -400,7 +400,7 @@
       "variantes": [
         {
           "description": "Ici, je peux enfin poser les mains sur le sol. Il est noir, à peine chaud. L’étoile gronde de l’autre côté de la voûte. La paroi est couverte d’un long dessin, gravé d’un trait pressé.",
-          "fragment": "Le dessin se suit en marchant. Un soleil énorme passe et repasse au-dessus du sillon, douze fois. Onze fois, l’ombre tient. À la douzième minute, le feu entre et remplit tout. Tout au bout, une silhouette lit une pierre debout, la dernière de la rangée. Le graveur a compté large : le temps d’y aller et de lire, pas celui de flâner."
+          "fragment": "Le dessin se suit en marchant. Douze cases, une par minute depuis le lever. Dans les onze premières, un soleil énorme ronge le bord du sillon et l’ombre tient. À la douzième, le feu entre et remplit tout. Tout au bout, une silhouette lit une pierre debout, la dernière de la rangée. Le graveur a compté large : le temps d’y aller et de lire, pas celui de flâner."
         }
       ]
     },

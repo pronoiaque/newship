@@ -4,7 +4,7 @@
     {
       "id": "gr1",
       "voix": "carnet",
-      "description": "Les fils du cocon craquent de chaleur et s’écartent à peine, de la largeur d’une main. Derrière, une lueur violette bat lentement. J’ai mon cornet contre la poitrine et mon carnet ouvert à la page des accords.",
+      "description": "Les fils du cocon craquent de chaleur et s’écartent à peine, de la largeur d’une main. Derrière, une lueur violette bat lentement. J’ai mon cornet contre la poitrine et mon carnet ouvert.",
       "titre": "Ma page du Seuil",
       "fragment": "Je joue la note de cristal, et un premier cercle de fils se relâche. Je joue le souffle de Soufflet, un deuxième cède. Puis la mélodie de l’Archive, de la fin vers le début. Silence. J’ai dû me tromper. Alors les trois accords me reviennent ensemble, justes, joués de l’intérieur. Le passage s’ouvre, exactement à ma taille. La Graine attendait un témoin, et elle me fait entrer.",
       "porte": [
@@ -16,7 +16,7 @@
           "fragment": "Cristal, souffle, rebours. J’ai noté l’ordre sur ma manche, de peur de l’oublier. Au premier accord, les fils frémissent. Au deuxième, ils se penchent. Au troisième, ils reprennent les trois à la suite, sans une fausse note, et s’écartent. Un brin me touche la main, celle qui tient le carnet. Il s’y attarde. On vérifie que je suis bien le témoin, puis on me laisse passer."
         },
         {
-          "description": "De près, le cocon bruisse comme une forêt. Chaque anneau de fil tourne un peu, hésite, revient. Je relis mes trois lignes d’accords. J’ai la bouche sèche, ce qui n’aide pas pour jouer du cornet.",
+          "description": "De près, le cocon bruisse comme une forêt. Chaque anneau de fil tourne un peu, hésite, revient. Je relis mes notes. J’ai la bouche sèche, ce qui n’aide pas pour jouer du cornet.",
           "fragment": "À recopier au propre. La note tenue : les fils répondent. La respiration de Soufflet, bien en mesure : ils répondent plus fort. L’air de l’Archive, retourné : le cocon entier se met au ton de mon cornet. Le Chant est juste. Les anneaux s’ouvrent l’un après l’autre, et deux mots courent le long du plus proche, tout frais noués : « Entre, témoin. »"
         }
       ]
@@ -53,7 +53,7 @@
       "variantes": [
         {
           "description": "Des enfants dessinés d’un seul fil, côte à côte. Pas un ne me ressemble. Je cherche des écailles, je trouve des écailles. Sous chaque paire de pieds, ou de nageoires, court une ligne nouée.",
-          "fragment": "Aucun de ces enfants n’a vu la Veilleuse. Chacun a eu sa Graine, sous un autre ciel, et son matin qui recommençait. Le plus rapide a choisi au bout de quatre journées. Le plus lent en a voulu neuf cents, il aimait bien son matin. Leurs fils sont arrivés jusqu’à nous, l’un après l’autre, avec un nœud au bout. Tous en ont un. Aucun n’est resté ouvert."
+          "fragment": "Ces enfants-là n’ont pas connu la Veilleuse. Chacun a eu sa Graine, sous un autre ciel, et son matin qui recommençait. Le plus rapide a choisi au bout de quatre journées. Le plus lent en a voulu neuf cents, il aimait bien son matin. Leurs fils sont arrivés jusqu’à nous, l’un après l’autre, avec un nœud au bout. Tous en ont un. Aucun n’est resté ouvert."
         }
       ]
     },
@@ -85,7 +85,7 @@
       "variantes": [
         {
           "description": "De l’intérieur, le cocon ressemble à une grande corbeille retournée. Il y fait bon. Je pose l’oreille contre un brin et j’entends quelque chose de lent, qui monte et qui redescend. Des mots sont cousus tout près.",
-          "fragment": "Qui a filé ce cocon ? Personne. Nous nous sommes allongés en rond, une nuit, et nous avons laissé nos mains devenir longues. Le plus bavard s’est tu en dernier. Depuis, nous dormons, et ce que tu prends pour une lumière dans le fil est l’un de nous qui se retourne. Si tu t’appuies, appuie-toi franchement. Les chatouilles réveillent."
+          "fragment": "Qui a filé ce cocon ? Les métiers ont donné les premiers rangs. Le reste, c’est nous. Nous nous sommes allongés en rond, une nuit, et nous avons laissé nos mains devenir longues. Depuis, nous dormons, et ce que tu prends pour une lumière dans le fil est l’un de nous qui se retourne. Si tu t’appuies, appuie-toi franchement. Les chatouilles réveillent."
         }
       ]
     },
@@ -100,7 +100,7 @@
       ],
       "variantes": [
         {
-          "description": "Des brins verts retombent en rideau autour d’un nœud. L’un d’eux me frôle la joue et je pense à la soupe de la place. Ce fil-là sent l’osier mouillé. Rien d’autre, ici, ne sent quelque chose.",
+          "description": "Des brins verts retombent en rideau autour d’un nœud. L’un d’eux me frôle la joue et je pense à la soupe de la place. Ce fil-là sent l’osier mouillé.",
           "fragment": "Tout Claie est là, brin par brin. Rotin, Sisal, Alfa, Chanvre. Au bout de la rangée, un nœud dit : « la dame aux bottes trouées ». C’est ainsi que je l’appelle dans mon journal, faute d’avoir demandé son nom. La Graine n’en sait pas plus que moi. Tout ce qu’elle connaît du village, elle l’a lu par-dessus mon épaule. Demain, je demanderai."
         }
       ]

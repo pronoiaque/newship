@@ -246,14 +246,14 @@
       "voix": "tisserand",
       "description": "La valve maîtresse ne bouge pas. Son contrepoids pend au-dessus d’une cale de pierre, large comme une table. L’axe est propre, graissé, prêt à servir. Un nœud énorme retient l’ensemble.",
       "titre": "Le nœud du contrepoids",
-      "fragment": "Pousse la cale sous l’axe et la planète retient son souffle. Plus de vent, et la brume reste où elle est. C’est pour les réparations. N’aie pas peur d’oublier la cale : elle ne tient que la journée. Quand le matin revient, elle est par terre, et Soufflet respire. Je n’ai pas trouvé pourquoi. Cela m’agace. Ourdisse.",
+      "fragment": "Pousse la cale sous l’axe et la planète retient son souffle. Plus de vent, et la brume reste où elle est. C’est pour les réparations. N’aie pas peur d’oublier la cale : je l’ai taillée pour ne tenir qu’une journée. Au matin suivant, elle sera par terre, et Soufflet respirera sans toi. Ourdisse.",
       "porte": [
         "K-so16"
       ],
       "variantes": [
         {
           "description": "Un battant rond, grand comme la place du village, attend entre deux piliers. Je pousse le contrepoids du bout du doigt : il oscille longtemps, sans un grincement. Tout ici est fait pour s’arrêter, ou pour repartir.",
-          "fragment": "Essai de blocage. Battant calé : tout se fige, la brume, les colonnes, le bruit. On entendait nos propres fils. Nous avons gardé la planète muette jusqu’au soir. Au réveil, la cale était à sa place, au sol, et ça soufflait. Recalée. Même chose au réveil suivant. On peut donc arrêter Soufflet pour un jour. Jamais pour deux."
+          "fragment": "Essai de blocage. Battant calé : tout se fige, la brume, les colonnes, le bruit. On entendait nos propres fils. Nous avons gardé la planète muette jusqu’au soir. La cale est taillée pour céder avec la journée : au réveil, elle était par terre et ça soufflait. Recalée, même chose. On peut arrêter Soufflet pour un jour. Jamais pour deux."
         }
       ]
     },

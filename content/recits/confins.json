@@ -93,7 +93,7 @@
       "variantes": [
         {
           "description": "Dans la salle, tout est au même endroit depuis longtemps, sauf ce nœud, tourné vers la porte. Il est rêche, d’un fil presque roux. Aucune main d’ici ne l’a serré. À côté, on a commencé une traduction, plusieurs fois.",
-          "fragment": "Quatrième essai, le plus sûr. « Bonjour, ceux du fil. » Ensuite vient un mot que je ne sais pas, sans doute leur nom. « Votre Graine est arrivée chez nous. Les anciens en ont peur, les petits lui font des grimaces. Notre soleil est loin du vôtre. Y en a-t-il encore d’autres comme nous ? » Leur fil est fait d’une plante qui ne pousse sur aucun de nos mondes. Lisse."
+          "fragment": "Quatrième essai, le plus sûr. « Bonjour, ceux du fil. » Ensuite vient un mot que je ne sais pas, sans doute leur nom. « Votre Graine est arrivée chez nous. Les anciens en ont peur, les petits lui font des grimaces. Notre ciel est loin du vôtre. Y en a-t-il encore d’autres comme nous ? » Leur fil est fait d’une plante qui ne pousse sur aucun de nos mondes. Lisse."
         }
       ]
     },
@@ -311,7 +311,7 @@
       "voix": "tisserand",
       "description": "Une couche étroite, creusée par un seul corps, face à la fenêtre. Dehors, rien. Sur l’étagère, une tasse, une lampe, un fil roux enroulé autour d’un clou d’ivoire. La personne qui veillait ici est partie sans sa tasse.",
       "titre": "Les affaires de la veille",
-      "fragment": "Lisse, pour qui aura suivi le fil roux jusqu’ici. Là-bas, il y a une Graine, un peuple, et pas de témoin encore. Quand l’un des leurs la touchera, il ne saura rien, comme toi le premier matin. Toi, tu sais. Le fil est tendu, le berceau prend un journal entier. J’en ai parlé au conseil. Trame a demandé qu’on n’en parle plus. J’ai laissé la lampe.",
+      "fragment": "Lisse, pour qui aura suivi le fil roux jusqu’ici. Là-bas, il y a une Graine, un peuple, et pas de témoin encore. Quand l’un des leurs la touchera, il ne saura rien de ce qui l’attend. Toi, tu sais. Le fil est tendu, le berceau prend un journal entier. J’en ai parlé au conseil. Trame a demandé qu’on n’en parle plus. J’ai laissé la lampe.",
       "porte": [
         "V-CONFINS"
       ],

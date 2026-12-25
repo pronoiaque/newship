@@ -125,7 +125,7 @@
       "variantes": [
         {
           "description": "Le dortoir est dans l’ombre, bas de plafond. D’un côté, les couvertures sont pliées en trois, de l’autre en quatre. Une ligne de fil les sépare. Je l’enjambe, puis je reviens lire son nœud.",
-          "fragment": "Ma mère siégeait au conseil de l’arche. Elle rentrait le soir sans voix, à force. Oui, non, et le troisième qui comptait les oui et les non. J’ai pris un poste ici pour ne plus entendre ça. Nous sommes huit. Quatre disent oui, quatre disent non, et le chat dort au milieu. J’ai écrit à ma mère. Elle a répondu : « Bienvenue. »"
+          "fragment": "Ma mère gardait la porte du conseil de l’arche. Elle rentrait le soir sans voix, à force. Oui, non, et le troisième qui comptait les oui et les non. J’ai pris un poste ici pour ne plus entendre ça. Nous sommes huit. Quatre disent oui, quatre disent non, et le chat dort au milieu. J’ai écrit à ma mère. Elle a répondu : « Bienvenue. »"
         }
       ]
     },
@@ -148,7 +148,7 @@
     {
       "id": "om10",
       "voix": "tisserand",
-      "description": "Une pièce ronde, sans meuble. Un seul trou dans le mur laisse passer un rayon, fin comme une aiguille, qui tombe sur une dalle creusée par des fronts. Je parle bas sans l’avoir décidé.",
+      "description": "Une pièce ronde, sans meuble. Un seul trou dans le mur laisse passer un rayon, fin comme une aiguille, qui tombe sur une dalle creusée par des fronts. Je parle bas, sans savoir pour qui.",
       "titre": "La prière gravée",
       "fragment": "Lumière, nous t’avons dit merci à chaque réveil. Nous t’avons tenue dans nos fils, nous t’avons donnée à nos enfants comme premier mot. Demain, nous ouvrirons le canal, et nous te boirons. Le vote est clos. Je ne viens pas demander la permission, tu ne la donnerais pas. Je viens m’agenouiller ce soir, pendant que j’ose encore. J’ai voté oui.",
       "porte": [
@@ -196,7 +196,7 @@
     {
       "id": "om13",
       "voix": "tisserand",
-      "description": "Sur l’étagère du fond, un seul fil, à l’écart des autres. Il a été tranché net, puis renoué. Le nœud est double, trop serré, de ceux qu’on fait avec les mains qui tremblent. J’en ai déjà vu un pareil, derrière les leviers.",
+      "description": "Sur l’étagère du fond, un seul fil, à l’écart des autres. Il a été tranché net, puis renoué. Le nœud est double, trop serré, de ceux qu’on fait avec les mains qui tremblent. Un marteau traîne à côté.",
       "titre": "Le fil renoué de Trame",
       "fragment": "Trame. J’ai dit non au conseil. J’étais là pour fermer le canal, et j’avais déjà coupé ce fil. Puis j’ai passé une nuit ici, à écouter ceux qui attendent que ça germe. Au matin, j’ai renoué. J’ai mis la barre dans les leviers et serré la corde. Contre qui ? Contre moi. Je me connais, j’aurais dit non une troisième fois.",
       "porte": [
@@ -333,7 +333,7 @@
       ],
       "variantes": [
         {
-          "description": "L’ombre de Cendre me passe dessus et la coque refroidit d’un coup. Je connais l’heure où cette planète disparaît, alors je ne traîne pas. Une couronne de lumière tremble autour du disque noir.",
+          "description": "L’ombre de Cendre me passe dessus et la coque refroidit d’un coup. Je profite du frais, crayon en main, sans la quitter des yeux. Une couronne de lumière tremble autour du disque noir.",
           "fragment": "Croquis de l’éclipse. Un rond noir : Cendre. Un anneau clair autour : ce qui dépasse de la Veilleuse. En travers de l’anneau, un trait d’encre, net, qui grossit et maigrit par endroits. Je croyais à une fêlure dans ma vitre. Je bouge la tête, il reste avec l’étoile. De la matière monte là-dedans, en paquets. Cendre s’écarte, tout redevient rouge, et le trait s’efface."
         }
       ]

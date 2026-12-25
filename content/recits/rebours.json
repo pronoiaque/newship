@@ -46,7 +46,7 @@
       "variantes": [
         {
           "description": "Mes pas sonnent avant que je pose le pied. Des milliers de nœuds dorment sur des étagères accrochées au plafond, étiquettes retournées. Une seule pelote pend assez bas pour ma main. Elle a servi plus que les autres.",
-          "fragment": "Trois accords, et voici le dernier. Qui chante cette mélodie telle qu’elle est nouée ne chante rien : prends-la par la queue et remonte jusqu’à sa tête. Trame demande pourquoi il faut un témoin. Parce que la Graine a faim. La lumière et le fil ne lui suffisent pas. Elle se nourrit d’un journal, rempli par quelqu’un qui a vu et compris. Sans lui, elle jeûne. Ourdisse."
+          "fragment": "Trois accords, et voici le dernier. Qui chante cette mélodie telle qu’elle est nouée ne chante rien : prends-la par la queue et remonte jusqu’à sa tête. Trame demande pourquoi il faut un témoin. Parce que la Graine a faim. Le fil ne lui suffit pas. Elle se nourrit d’un journal, rempli par quelqu’un qui a vu et compris. Sans lui, elle jeûne. Ourdisse."
         }
       ]
     },
@@ -296,7 +296,7 @@
       "voix": "carnet",
       "description": "Une étagère tisserande, de guingois, au bord d’un cercle. Un rocher tombe derrière. Le gobelet du haut tremble, glisse, se casse. Je me baisse pour ramasser les morceaux. Le gobelet est sur l’étagère.",
       "titre": "L’étagère qui se remplit",
-      "fragment": "Essais. Je prends le gobelet : au tour suivant, ma main est vide. Je raye la planche au clou : plus de rayure. Je lis les trois nœuds gravés dessous : ceux-là, je les sais encore. Trente secondes ici, vingt-deux minutes pour ma journée entière : la même machine, en plus grand. Rien ne passe d’un tour à l’autre, sauf ce que j’ai dans la tête.",
+      "fragment": "Essais. Je prends le gobelet : au tour suivant, ma main est vide. Je raye la planche au clou : plus de rayure. Je lis les trois nœuds gravés dessous : ceux-là, je les sais encore. Rien ne passe d’un tour à l’autre, sauf ce que j’ai dans la tête. Et si une journée entière tournait ainsi, ce serait la même machine, en plus grand.",
       "porte": [
         "K-rm2"
       ],
@@ -344,14 +344,14 @@
       "voix": "carnet",
       "description": "Trois silhouettes hautes, sans visage, une couronne de fils autour de la tête. L’une tend un fil à l’autre. L’autre ouvre la main. Le fil n’arrive pas. L’une tend un fil à l’autre.",
       "titre": "Ce que j’ai vu au bord du cercle",
-      "fragment": "Un seul brin ferme leur cercle, au ras du sol. J’ai passé le Peigne dessous et j’ai tiré un peu. Le geste s’est arrêté. La silhouette au fil a tourné la tête vers moi, pour la première fois. Puis son bras est devenu clair, et j’ai vu les pierres au travers. J’ai lâché. Elle a repris sa place, et elle a tendu le fil.",
+      "fragment": "Un seul brin ferme leur cercle, au ras du sol. J’ai passé un doigt dessous et j’ai tiré un peu. Le geste s’est arrêté. La silhouette au fil a tourné la tête vers moi, pour la première fois. Puis son bras est devenu clair, et j’ai vu les pierres au travers. J’ai lâché. Elle a repris sa place, et elle a tendu le fil.",
       "porte": [
         "K-rm5"
       ],
       "variantes": [
         {
           "description": "Je reste au bord du cercle. Dedans, une silhouette noue, une autre tient, la troisième se penche pour voir. Trente secondes. Les mains repartent du début. Leurs couronnes sont presque transparentes. Je n’ose pas tousser.",
-          "fragment": "À côté, un autre cercle, vide. Le brin qui le fermait a été coupé, une lame de fil est encore plantée là. Le sol garde la place de deux pieds, et aucune trace qui en parte. On a donc déjà brisé une de ces boucles. Personne n’en est sorti, il n’y avait plus personne. Je regarde les trois autres. J’ai mon Peigne à la main. Je le range."
+          "fragment": "À côté, un autre cercle, vide. Le brin qui le fermait a été coupé, une lame de fil est encore plantée là. Le sol garde la place de deux pieds, et aucune trace qui en parte. On a donc déjà brisé une de ces boucles. Personne n’en est sorti, il n’y avait plus personne. Je regarde les trois autres. J’ai déjà la main sur leur brin. Je la retire."
         }
       ]
     },
@@ -376,7 +376,7 @@
       "voix": "carnet",
       "description": "Plus un bruit. Des grains de poussière sont suspendus à hauteur de mon nez, et aucun ne descend. Au milieu de la salle, un éclat noir, gros comme le poing, pris dans des fils ivoire.",
       "titre": "Page écrite au centre",
-      "fragment": "J’ai lâché mon crayon. Il est resté où je l’ai lâché. J’ai agité ma lanterne, et son ombre ne m’a pas suivi. Autour de l’éclat, une étiquette nouée : « Graine, un morceau. Ne pas rapprocher du reste. » Dehors, les cercles recommencent sans fin. Ici, rien ne recommence, parce que rien ne passe. Ce bout de caillou tient une seconde et ne la lâche plus.",
+      "fragment": "J’ai lâché mon crayon. Il est resté où je l’ai lâché. J’ai agité ma lanterne, et son ombre est restée sur le mur. Autour de l’éclat, une étiquette nouée : « Graine, un morceau. Ne pas rapprocher du reste. » Dehors, les cercles recommencent sans fin. Ici, rien ne recommence, parce que rien ne passe. Ce bout de caillou tient une seconde et ne la lâche plus.",
       "porte": [
         "K-rm7"
       ],
@@ -399,7 +399,7 @@
       "variantes": [
         {
           "description": "Le Sceau est froid. Des bandes de nœuds s’y croisent, chacune d’une main différente. L’une d’elles s’arrête au milieu, reprend, s’arrête encore. Autour, la poussière forme des ronds. Aucun ne vient jusqu’ici.",
-          "fragment": "Lisse. Fin des essais de Remous. Résultat : la Graine sait tenir une boucle. Coût : onze des nôtres, huit qui tournent, trois qui se sont effacés. Ourdisse a relu cette ligne sans un mot. Trame a demandé ce que coûterait une boucle plus grande. Personne n’a répondu, et le travail continue. J’appose le Sceau. Nous savions. Je tiens à ce que ce soit noué."
+          "fragment": "Lisse. Fin des essais de Remous. Résultat : la Graine sait tenir une boucle. Coût : onze des nôtres, huit qui tournent, trois qui se sont effacés. Ourdisse a relu cette ligne sans un mot. Trame a demandé ce que coûterait une boucle plus grande. Personne n’a répondu, et le travail continue. Trame a posé le Sceau, j’y ajoute mon nœud. Nous savions. Je tiens à ce que ce soit noué."
         }
       ]
     },

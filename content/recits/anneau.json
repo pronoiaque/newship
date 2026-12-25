@@ -45,7 +45,7 @@
       "variantes": [
         {
           "description": "Ça claque et ça souffle dans toute la galerie. Les métiers battent sans personne. Près d’une bouche d’air chaud, les fils tendus pendent, mous comme du linge. Ceux du fond, au frais, sont raides.",
-          "fragment": "On me reproche d’avoir enfermé la Graine. Touchez donc ce fil. Au frais, il est dur comme une corde gelée. Approchez une lampe : il se relâche, maille après maille. Le cocon est fait de celui-là, d’un bout à l’autre. Que la Veilleuse le chauffe assez, et il s’ouvrira sans qu’on le force. Ourdisse, avec les doigts un peu brûlés."
+          "fragment": "On me reproche d’avoir enfermé la Graine. Touchez donc ce fil. Au frais, il est dur comme une corde gelée. Approchez une lampe : il se relâche, maille après maille. Le cocon est tissé comme celui-là. Que la Veilleuse le chauffe assez, et il s’ouvrira sans qu’on le force. Ourdisse, avec les doigts un peu brûlés."
         }
       ]
     },
@@ -118,7 +118,7 @@
       "voix": "tisserand",
       "description": "Des métiers plus grands que la Nasse, qui battent tout seuls. Un fil casse avec un bruit de fouet. La navette repasse, et le rang continue de travers. J’ai les doigts qui me démangent.",
       "titre": "Le nœud de réparation",
-      "fragment": "À qui a des mains. Les métiers tournent toujours, et plus personne n’est là pour les servir. Un fil cassé le reste, sauf si tu le renoues. Alors renoue. Le métier prendra ton nœud et tissera dessus, solide, jusqu’à la vingt-deuxième minute. Au réveil d’après, tu retrouveras la casse au même endroit. Ne le prends pas mal. Renoue.",
+      "fragment": "À qui a des mains. Les métiers tournent toujours, et plus personne n’est là pour les servir. Un fil cassé le reste, sauf si tu le renoues. Alors renoue. Le métier prendra ton nœud et tissera dessus, solide, jusqu’à la vingt-deuxième minute. Après cela, je ne réponds de rien, ni du nœud, ni du métier. Renoue quand même.",
       "porte": [
         "K-ou8"
       ],
@@ -150,7 +150,7 @@
       "voix": "carnet",
       "description": "Des colonnes d’étoffe durcie, serrées au bord du désert. J’en frappe une, elle sonne la pierre. Dans la plus grosse, on a creusé une étagère. Des objets y traînent, qui ne vont pas ensemble.",
       "titre": "Ce qu’il y a dans la colonne creuse",
-      "fragment": "J’ai comparé les colonnes. Même pan d’anneau, même couture d’or, même accroc dans le coin, trente fois. Il est donc tombé trente fois, et il y a assez longtemps pour devenir pierre. Ma première boucle est bien plus jeune. Sur l’étagère, un sifflet, une sandale à six doigts. Rien de chez nous. La Graine a peut-être déjà rejoué cette journée, pour un autre témoin.",
+      "fragment": "J’ai comparé les colonnes. Même pan d’anneau, même couture d’or, même accroc dans le coin, trente fois. Il est donc tombé trente fois, et il y a assez longtemps pour devenir pierre. Sur l’étagère, un sifflet, une sandale à six doigts. Rien de chez nous. La Graine a peut-être déjà rejoué cette journée, pour un autre témoin.",
       "porte": [
         "K-ou10",
         "F-BOUCLES-ANCIENNES"
@@ -158,7 +158,7 @@
       "variantes": [
         {
           "description": "Le désert s’arrête contre une forêt de piliers blancs, hauts, plissés. C’est du tissu, pétrifié depuis longtemps. À l’abri, une planche calée dans les plis, et dessus un carnet dont les pages sont soudées.",
-          "fragment": "Sur la tranche du carnet, des bâtons par paquets de cinq. On comptait ses matins, ici. Les piliers sont au même compte : toujours le même pan d’anneau, tombé, durci, retombé par-dessus. Ces boucles-là sont plus vieilles que la mienne. La Graine a peut-être eu d’autres témoins avant moi. Celui-ci s’est arrêté à quatre-vingt-trois."
+          "fragment": "Sur la tranche du carnet, des bâtons par paquets de cinq. On comptait ses matins, ici. Les piliers racontent la même chose : toujours le même pan d’anneau, tombé, durci, retombé par-dessus. Ces boucles-là sont plus vieilles que la mienne. La Graine a peut-être eu d’autres témoins avant moi. Celui-ci s’est arrêté à quatre-vingt-trois."
         }
       ]
     },
@@ -222,7 +222,7 @@
       "variantes": [
         {
           "description": "Tout l’observatoire tient dans une machine, des arcs de fil ivoire hauts comme un saule. Quand la perle noire frôle la bille rouge, les arcs s’éclairent ensemble. Puis elle s’éloigne et ils s’éteignent.",
-          "fragment": "Il y a deux crans sur l’arc. Premier cran, dix-neuf minutes après le lever : la chaleur a fait son travail, le cocon de la Graine s’ouvre. Second cran, vingt et une minutes et demie : il refroidit, il se ferme. Cela fait cent cinquante secondes pour l’atteindre et passer dedans. J’ai vérifié avec Ourdisse, puis sans Ourdisse. Même compte."
+          "fragment": "Il y a deux crans sur l’arc. Premier cran, dix-neuf minutes après le lever : la chaleur a fait son travail, le cocon de la Graine s’ouvre. Second cran, vingt et une minutes et demie : elle le referme elle-même, en pleine chaleur. Cela fait cent cinquante secondes pour l’atteindre et passer dedans. J’ai vérifié avec Ourdisse, puis sans Ourdisse. Même compte."
         }
       ]
     },
@@ -375,7 +375,7 @@
       "voix": "carnet",
       "description": "Du tissu partout, au-dessus, en dessous, épais comme de la mousse. La lumière y passe en jaune. Des bobines sont rangées dans les plis, par centaines. Tous les casiers du fond sont vides.",
       "titre": "Le registre des casiers",
-      "fragment": "Sur chaque casier vide, un point noir dans un cocon : la Graine s’est servie. Sur les casiers pleins, la même marque, en pointillé, et à côté une petite pousse. J’ai fait le tour. Il n’y a pas d’autre réserve, le dernier fil est ici, et il est déjà promis. Le jour où elle germera, elle prendra tout. J’ai caressé une bobine. Elle était très douce.",
+      "fragment": "Sur chaque casier vide, un point noir dans un cocon : la Graine s’est servie. Sur les casiers pleins, la même marque, en pointillé, et à côté une petite pousse. J’ai fait le tour. Le registre n’en prévoit aucune autre, et ce fil-ci est déjà promis. Le jour où elle germera, elle prendra tout. J’ai caressé une bobine. Elle était très douce.",
       "porte": [
         "K-ga4"
       ],
