@@ -20,6 +20,7 @@ import type {
 import { type Etape, type Habitant, donneesPnj, vitesseMarche } from './habitants';
 import { type PointSentier, type Reseau, versPoint } from './reseau';
 import { type EtatHabitant, Routines } from './routine';
+import { type OuvrageSuivi, construireOuvrages } from './metiers/suivi';
 
 export type EtapeSource = EtapeGeste & { source: Extract<Source, 'scene' | 'metier'> };
 
@@ -151,6 +152,8 @@ export class Journees {
   readonly objets: ObjetSuivi[] = [];
   /** Sièges posés pour toute la boucle (repère du corps céleste). */
   readonly sieges: { outil: string; echelle: number; place: Repere }[] = [];
+  /** Ouvrages évolutifs des métiers (EVO-18b) : établis posés ou objets tenus qui avancent. */
+  readonly ouvrages: OuvrageSuivi[] = [];
 
   constructor(
     private readonly reseau: Reseau,
@@ -246,6 +249,19 @@ export class Journees {
       }
     }
     for (const o of this.objets) o.tenues.sort((x, y) => x.pris - y.pris);
+    this.ouvrages = construireOuvrages({
+      segments: this.segments,
+      habitants: this.habitants,
+      repere: (id, t) => this.repere(parId.get(id)!, t),
+      solLocal: (p) => {
+        const l0 = this.village.repere.local(normalize(p));
+        const sol = this.village.sol(l0.x, l0.z);
+        const h = Math.hypot(p.x, p.y, p.z) - this.village.rayon;
+        return Math.abs(sol - h) < 0.25
+          ? { monde: versPoint(this.village, [l0.x, l0.z, sol]) }
+          : null;
+      },
+    });
   }
 
   private asseoir(h: Habitant, outil: string, place: Repere): void {
