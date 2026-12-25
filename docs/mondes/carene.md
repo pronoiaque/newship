@@ -151,5 +151,5 @@ sections, avec portes et occultation. CPU : 3 ms sur la Carène, 1,5 sur la Dér
   quarante secondes à se mailler, et l'on voit flotter les meubles en attendant.
 - Occultation entre sections : seule la distance écarte les meubles.
 - Budget dépassé : dans la coursive, au préréglage moyen, la scène entière compte 298 appels et
-  792 000 triangles (une image toutes les 32 à 46 ms, machine chargée) ; dehors, environ 200 appels et 500 000.
-- WebGPU n'a été vu qu'en rendu logiciel, et de l'extérieur : l'intérieur chargé reste à regarder.
+  781 000 triangles (22 ms par image en 960×600, machine calme) ; dehors, environ 210 appels et 520 000.
+- WebGPU n'a été vu qu'en rendu logiciel (coursive et quai, images justes) : sa vitesse reste à mesurer.
