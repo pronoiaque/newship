@@ -1,3 +1,4 @@
+import type { MaterialDefines } from '@babylonjs/core/Materials/materialDefines';
 import { MaterialPluginBase } from '@babylonjs/core/Materials/materialPluginBase';
 import { ShaderLanguage } from '@babylonjs/core/Materials/shaderLanguage';
 import type { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
@@ -9,7 +10,7 @@ import { codeJour, jourVersPixels } from './sol';
  * le jour qui entre (`codeJour`) : dans les salles, l'étoile ne passe pas au travers des parois.
  * `vSolLocal.w` porte la lueur propre des boîtes (outres, voyants).
  */
-function pixels(wgsl: boolean, lueurs: boolean): Record<string, string> {
+function pixels(wgsl: boolean): Record<string, string> {
   const [f1, f3] = wgsl ? ['let ', 'let '] : ['float ', 'vec3 '];
   const V2 = wgsl ? 'vec2f' : 'vec2';
   const p = wgsl ? 'fragmentInputs.vSolLocal' : 'vSolLocal';
@@ -70,24 +71,34 @@ float boisLent(vec2 p) {
   tonB *= mix(1.0, (0.55 + 0.9 * veineB) * (0.25 + 0.75 * fenteB), finB);
   ${couleur}
 }`,
-    ...(lueurs
-      ? {
-          CUSTOM_FRAGMENT_BEFORE_FOG: wgsl
-            ? `color = vec4f(color.rgb + fragmentInputs.vColor.rgb * fragmentInputs.vSolLocal.w, color.a);`
-            : `color.rgb += vColor.rgb * vSolLocal.w;`,
-        }
-      : {}),
+    CUSTOM_FRAGMENT_BEFORE_FOG: `
+#ifdef BOIS_LUEURS
+${
+  wgsl
+    ? 'color = vec4f(color.rgb + fragmentInputs.vColor.rgb * fragmentInputs.vSolLocal.w, color.a);'
+    : 'color.rgb += vColor.rgb * vSolLocal.w;'
+}
+#endif
+`,
     ...codeJour(wgsl),
   };
 }
 
 export class PluginBois extends MaterialPluginBase {
-  /** `lueurs` : `solLocal.w` est une lueur propre (boîtes), pas une altitude (blocs). */
+  /**
+   * `lueurs` : `solLocal.w` est une lueur propre (boîtes), pas une altitude (blocs). Passe par un
+   * `#define` : Babylon partage le shader de deux matériaux aux mêmes defines, même si leur code diffère.
+   */
   constructor(
     materiau: StandardMaterial,
     private readonly lueurs: boolean,
   ) {
-    super(materiau, 'Bois', 200, {}, true, true, true);
+    super(materiau, 'Bois', 200, { BOIS_LUEURS: false }, true, false, true);
+    this._enable(true);
+  }
+
+  override prepareDefines(defines: MaterialDefines): void {
+    defines.BOIS_LUEURS = this.lueurs;
   }
 
   override getClassName(): string {
@@ -116,6 +127,6 @@ export class PluginBois extends MaterialPluginBase {
           (wgsl ? 'vertexOutputs.vSolLocal = vertexInputs.solLocal;' : 'vSolLocal = solLocal;') +
           jourVersPixels(wgsl),
       };
-    return type === 'fragment' ? pixels(wgsl, this.lueurs) : null;
+    return type === 'fragment' ? pixels(wgsl) : null;
   }
 }
