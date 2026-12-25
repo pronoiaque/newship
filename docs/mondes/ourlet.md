@@ -15,6 +15,9 @@ passerelle et l'Observatoire. Valeurs : `OURLET` et `MAILLE` dans `src/config/va
 - ou11 (lac de fibres), et la fente qui s'entrouvre sous la tache de lumière.
 - Maille : ma3 à ma7 ne sont que des points sur le noyau. Ganse n'a pas été touchée.
 - Les sons (corde, claquement, impact, sas).
+- Maille est sombre au-dedans : la passerelle n'est qu'une silhouette entre ses lanternes. Et elle ne se
+  dessine à l'endroit qu'avec la correction de `surfaceNets`, qui arrive par `main`.
+- **Budget d'image non tenu sur la machine de mesure**, voir plus bas.
 - `K-ma2` annonce un sas ouvert 40 s : il l'est de 32 à 46 s. Le texte est à assouplir.
 
 ### Choix faits en codant
@@ -40,6 +43,10 @@ passerelle et l'Observatoire. Valeurs : `OURLET` et `MAILLE` dans `src/config/va
   fois ; l'iris est fait de douze lames, instances d'une même pièce, que le contact suit au centimètre.
 - **Sas ouvert à 2:17, 7:14, 12:11 et 17:10**, pendant 32, 38, 39 et 46 s, délai de 5 s compris.
 - L'Observatoire est posé sur le noyau, au bout de la passerelle, et non au centre : on y marche.
+- **Images autour de la chute de 12:00** (WebGL 2, 800 × 600, machine partagée et chargée) : 29 à 31 ms au
+  calme, 27 ms pendant la chute, 31 ms autour de l'impact. Pire image : 62 ms au calme, 86 ms à l'impact,
+  90 ms après. Les 25 ms visées ne sont donc pas démontrées. Les matériaux de la chute sont compilés dès
+  l'approche ; avant cela, la pire image était à 134 ms, à 12:00 pile.
 - On peut rester enfermé dans Maille : la fenêtre suivante est 5 min plus tard, on ressort au jetpack.
 
 ## En deux secondes

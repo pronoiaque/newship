@@ -736,7 +736,8 @@ export class Formes {
         v.structures = m.structures;
         v.ancres = m.ancres;
         v.maille = m;
-        v.emission = [0.05, 0.07, 0.09];
+        // Dedans, aucun soleil : la coque luit juste assez pour qu'on y marche.
+        v.emission = [0.12, 0.16, 0.2];
         return v;
       }
       case 'navette': {

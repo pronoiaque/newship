@@ -103,7 +103,7 @@ export class Maille {
     const poser = (lat: number, lon: number): Vec3 => scale(this.dir(lat, lon), N);
     this.ancres = new Map([
       // Sur la passerelle, hors de portée de qui marche sur l'iris fermé.
-      ['ma2', this.point(M.passerelle.rayon_m, 0.6, M.palier_m - 0.6 * M.passerelle.rayon_m * M.passerelle.pente + 0.42)], // prettier-ignore
+      ['ma2', this.point(M.passerelle.rayon_m, 0.45, M.palier_m - 0.45 * M.passerelle.rayon_m * M.passerelle.pente + 0.42)], // prettier-ignore
       ['ma1', descente.at(-1)!],
       ['ma3', poser(20, 200)],
       ['ma4', poser(-10, 80)],

@@ -423,7 +423,6 @@ export function surfaceNets(forme: Forme, n: number, t: number): Maillage {
 function quad(idx: number[], q: number[], sens: boolean): void {
   if (q.some((x) => x < 0)) return;
   const [a, b, c, d] = q as [number, number, number, number];
-  // Même sens que les tuiles d'écorce : Babylon écarte l'autre face.
-  if (sens) idx.push(a, c, b, a, d, c);
-  else idx.push(a, b, c, a, c, d);
+  if (sens) idx.push(a, b, c, a, c, d);
+  else idx.push(a, c, b, a, d, c);
 }

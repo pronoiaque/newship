@@ -87,7 +87,9 @@ describe('maillage par blocs 16^3 (B8)', () => {
 
   it('CacheBlocs : budget, invalidation zonale et remaillage sur changement de version (Maille)', () => {
     const monde = new Monde(u);
-    const maille = monde.formes.get('maille')!;
+    // Maille elle-même ne se remaille plus (son sas est mobile) : on lui prête une version datée.
+    const maille = Object.create(monde.formes.get('maille')!) as Forme;
+    maille.version = (t) => (t < 100 ? 'avant' : 'après');
     const cache = new CacheBlocs({ cellules: 8, pas_m: 12 });
     const t0 = 0;
     const foyer = v3(0, 0, 0);

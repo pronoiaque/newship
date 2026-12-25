@@ -3,20 +3,10 @@ import universe from '../../content/universe.json';
 import { MAILLE } from '../../src/config/valeurs';
 import type { Universe } from '../../src/content/schema';
 import { lieuAPortee, poserLieux } from '../../src/jeu/lieux';
-import { surfaceNets } from '../../src/monde/forme/maillage';
 import { AnneauOurlet } from '../../src/monde/mondes/anneauOurlet';
 import { mailleALOmbre } from '../../src/monde/mondes/maille';
 import { Monde } from '../../src/monde/monde';
-import {
-  type Vec3,
-  cross,
-  distance,
-  dot,
-  length,
-  normalize,
-  scale,
-  sub,
-} from '../../src/physics/vec3';
+import { type Vec3, distance, dot, length, normalize, scale, sub } from '../../src/physics/vec3';
 import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
 import { lame } from '../../src/rendu/maille';
 
@@ -85,18 +75,6 @@ describe('Maille : le sas à l’ombre', () => {
     expect(f.sec!.sdf(p, 0)).toBeGreaterThan(5);
     expect(f.sdf(p, 0)).toBeLessThan(0);
     expect(f.sdf(p, sas.fenetres[1]![0] + 5)).toBeGreaterThan(2);
-  });
-
-  it('la coque se dessine par le dehors : faces avant de Babylon vers le vide', () => {
-    const { positions: P, normales: N, indices: I } = surfaceNets(f.sec!, 72, 0);
-    let dehors = 0;
-    const pt = (A: Float32Array, i: number): Vec3 => ({ x: A[3 * i]!, y: A[3 * i + 1]!, z: A[3 * i + 2]! }); // prettier-ignore
-    for (let i = 0; i < I.length; i += 3) {
-      const a = pt(P, I[i]!);
-      const c = cross(sub(pt(P, I[i + 1]!), a), sub(pt(P, I[i + 2]!), a));
-      if (dot(c, pt(N, I[i]!)) < 0) dehors++;
-    }
-    expect(dehors / (I.length / 3)).toBeGreaterThan(0.95);
   });
 
   it('les lames dessinées sont celles que l’on touche', () => {

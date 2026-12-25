@@ -388,6 +388,9 @@ export class VueOurlet {
       poussiere.alwaysSelectAsActiveMesh = true;
       poussiere.material = poudre.clone(`mat-poussiere-${id}`);
       poussiere.thinInstanceSetBuffer('matrix', new Float32Array(16 * GRAINS), 16, false);
+      // Compilés dès l'approche : sinon la première image de la chute les attendrait.
+      for (const m of [gros, cable, bandes, poussiere])
+        m.material?.forceCompilation(m, undefined, { useInstances: m.hasThinInstances });
       return {
         puits,
         bouchon,
