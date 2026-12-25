@@ -1,0 +1,430 @@
+{
+  "arc": "exode",
+  "lieux": [
+    {
+      "id": "ca1",
+      "voix": "tisserand",
+      "description": "Une côte de bois noir, haute comme une falaise, puis une autre. L’épave roule au-dessus du vide, lentement. Je pose la main sur un bordé. Il craque, et très loin à l’intérieur, des choses dévalent.",
+      "titre": "Gravé sur la membrure",
+      "fragment": "Avant d’embarquer, oublie le bas. À bord, il ne reste pas longtemps à la même place. Compte trois minutes : ton plancher se dresse, te lâche, et c’est ailleurs qu’on marche. Trois minutes encore, et ça recommence. Cloue ton lit, attache ton bol. Et ne te moque pas du voisin du plafond, tu y seras bientôt.",
+      "porte": [
+        "F-CARENE-ROULIS"
+      ],
+      "variantes": [
+        {
+          "description": "Par une fente de la coque, j’aperçois des tables clouées au sol, d’autres aux murs, d’autres là-haut. Une inscription court le long de la membrure, à moitié mangée par le givre.",
+          "fragment": "Consigne de coque. Toutes les trois minutes, la pesanteur change de côté. C’est voulu, personne n’a bu. À l’appel, assieds-toi, laisse la pièce finir de tourner, puis lève-toi sur ce qui est devenu le sol. La soupe se sert juste après. Juste avant, c’est à tes risques."
+        }
+      ]
+    },
+    {
+      "id": "ca2",
+      "voix": "tisserand",
+      "description": "Le sas est tordu, bloqué à moitié. Je passe de profil. Des crochets très hauts, pour des manteaux sans épaules. Dessous, une étagère couverte de petits nœuds, tous de la même main.",
+      "titre": "Le registre du sas",
+      "fragment": "Registre du bord. Montés dans la Carène : un nœud par personne, ligne du haut. Descendus ici : un nœud par personne, ligne du bas. Aucun des nôtres n’est arrivé autrement que par ce sas. J’ai compté deux fois les lignes. Je n’aime pas la différence. Je la note.",
+      "porte": [
+        "K-ca2"
+      ],
+      "variantes": [
+        {
+          "description": "La porte a cédé vers l’intérieur. Une glace fine couvre le seuil, sans une trace de pas. Derrière, un couloir étroit où pendent des étiquettes, par centaines, chacune au bout de son fil.",
+          "fragment": "Premier jour, neuvième heure. Amarrage mauvais, le sas a plié. La Carène a fait ce qu’on lui demandait : tout notre peuple est monté dedans, ceux qui restent en descendent ici. L’endroit n’a pas de nom. J’ai laissé la case vide. J’ai fermé l’arche à clé. On m’a demandé pourquoi. Par habitude."
+        }
+      ]
+    },
+    {
+      "id": "ca3",
+      "voix": "tisserand",
+      "description": "Des rangées de sièges très hauts, tous tournés du même côté. Devant eux, une vitre, et derrière la vitre, rien, pas même une étoile faible. Un nœud pend au premier dossier.",
+      "titre": "Le nœud du premier dossier",
+      "fragment": "Pourquoi tourne-t-on encore les sièges de ce côté ? Notre étoile a éclaté derrière nous. Nous avons filé, et depuis, combien de nuits ? J’ai cessé de demander. On ne la voit même plus, tellement c’est loin. Je m’assieds quand même. Je regarde sa place. Si je tourne la tête, qui saura encore où c’était ?",
+      "porte": [
+        "K-ca3"
+      ],
+      "variantes": [
+        {
+          "description": "Le pont penche. Les sièges, eux, tiennent bon, cloués face à l’arrière de l’arche. J’essaie celui du milieu. On y est trop haut, et on y regarde du noir.",
+          "fragment": "On voulait que je guide l’arche. J’ai demandé vers où. Loin d’elle, m’a-t-on dit. Mais notre étoile est morte, est-ce qu’on fuit une morte ? Sa dernière lumière, oui. Elle nous a couru après si longtemps que je m’étais fait à sa compagnie. Ce soir, plus rien à la vitre. C’est donc ça, être loin ?"
+        }
+      ]
+    },
+    {
+      "id": "ca4",
+      "voix": "tisserand",
+      "description": "Des berceaux du sol au plafond, et encore sur les côtés. Chacun est tressé pour un corps très long. Quand l’arche roule, ils se balancent tous ensemble, vides, et la charpente gémit.",
+      "titre": "L’ardoise de la cale sept",
+      "fragment": "Cale sept, ronde de nuit. Dormeurs : quatre cent douze. Réveils par erreur : un, pour demander si on arrivait. On a dit non, on a bordé, tout s’est rendormi. Ajout, bien plus tard : le modèle du berceau est recopié pour les cellules de Maille. Ils ont dormi la traversée là-dedans, ils ne veulent rien d’autre.",
+      "porte": [
+        "K-ca4"
+      ],
+      "variantes": [
+        {
+          "description": "Ma lampe roule entre deux rangs de nacelles et je mets longtemps à la rattraper. Dans chaque fond, l’osier a gardé un creux, long, étroit, couché sur le côté.",
+          "fragment": "Entre à voix basse. Ils dorment, tous, cale après cale, et ils dormiront jusqu’à l’arrivée. Si l’un d’eux parle, n’écoute pas, ce sont ses affaires. Moi je veille et je resserre les liens. À Maille, on couchera les gens dans les mêmes berceaux. J’ai demandé à y dormir, pour changer. On m’a donné une lampe neuve."
+        }
+      ]
+    },
+    {
+      "id": "ca5",
+      "voix": "tisserand",
+      "description": "Trois sièges se font face, cloués au plancher. Le premier a les accoudoirs tachés de résine. Le deuxième est tourné un peu vers la porte. Devant le troisième, une tablette et une étagère de comptes rendus.",
+      "titre": "Le procès-verbal de Lisse",
+      "fragment": "Troisième nuit de séance. Ourdisse veut la Graine et montre ses mains, prêtes. Trame n’en veut pas, ni grande ni petite, et demande qui la paiera. Personne ne cède, alors on me regarde. J’écris donc : la Graine sera tissée. Mais le témoin choisira la fin, pas nous. Ourdisse a soupiré. Trame aussi. J’ai noté deux soupirs.",
+      "porte": [
+        "V-DEBAT"
+      ],
+      "variantes": [
+        {
+          "description": "La salle est petite pour tant de dégâts. Un gobelet cabossé, un clou tordu, la marque d’un poing dans l’accoudoir d’un siège. Les deux autres sont intacts. Ils sont seulement plus usés.",
+          "fragment": "Voix comptées. Pour la Graine : Ourdisse. Contre : Trame. Reste la mienne, et j’ai demandé une nuit. Au matin, j’ai donné le métier à Ourdisse, et le dernier mot au témoin, qui n’est pas né. Il choisira, lui, ce qu’on en fait. Trame m’a demandé si j’appelais ça trancher. J’ai répondu oui. Mon nœud est mal serré."
+        },
+        {
+          "description": "Je m’assieds sur chaque siège, à tour de rôle. Du premier, on voit bien les deux autres. Du deuxième, on voit surtout la porte. Du troisième, la tablette, et trois noms gravés au bord.",
+          "fragment": "« Donnez-moi du fil et je vous la noue, cette Graine. » Ourdisse, debout. « Et qui demandera au témoin s’il veut bien ? » Trame, qui refuse. Un long silence, que je n’ai pas su mesurer. Puis moi, Lisse : qu’on la tisse, et que le témoin choisisse à notre place. Séance levée. La soupe était froide."
+        }
+      ]
+    },
+    {
+      "id": "ca6",
+      "voix": "tisserand",
+      "description": "Des pots alignés sous une lampe éteinte. Dedans, des troncs gris et secs, penchés tous du même côté. Je ramasse une feuille. Longue, dentelée. J’en ai balayé des milliers devant ma porte.",
+      "titre": "Le cahier du jardin",
+      "fragment": "Boutures prises chez nous, au bord de la rivière, la veille du départ. Saules : vingt. Arrosage : ma ration, un jour sur deux. Ils poussent de travers, ils cherchent le soleil d’avant. J’ai dit au conseil qu’ils allaient bien. J’ai menti pour six d’entre eux.",
+      "porte": [
+        "K-ca6"
+      ],
+      "variantes": [
+        {
+          "description": "La terre des pots est noire, craquelée, d’un grain que je ne connais pas. Les saules sont morts debout. Un arrosoir à très long col est cloué au mur, pour ne pas rouler.",
+          "fragment": "Pot neuf. Le saule de la cour de ma mère, embarqué avec sa motte. Il est né là-bas, comme moi, sous l’autre étoile. Les plus petits ont déjà oublié le mot. Un saule, je leur dis, il y en avait partout chez nous. Ils touchent l’écorce et repartent en courant. Si celui-ci tient jusqu’à l’arrivée, je le mettrai près de l’eau."
+        }
+      ]
+    },
+    {
+      "id": "ca7",
+      "voix": "carnet",
+      "description": "Un cylindre haut comme une grange, cerclé de cuivre, éteint depuis très longtemps. De la suie dans les ailettes. Un nœud de service pend à la vanne. J’entre dans le conduit principal sans me baisser.",
+      "titre": "Le nœud de la vanne",
+      "fragment": "Je connais cette machine. La bague fendue, les six ailettes, la vanne qui coince au quart de tour : Jonc jure contre la même tous les matins. La sienne tient dans ses bras. Ici, il pourrait y pendre son hamac. Celle de la Nasse a été faite sur ce dessin, en tout petit, jusqu’au défaut de la vanne.",
+      "porte": [
+        "K-ca7"
+      ],
+      "variantes": [
+        {
+          "description": "Du cuivre, de la toile roussie, des boulons plus gros que ma tête. Ma main part toute seule vers la gauche, à la recherche d’une manette. Je mets un moment à me demander pourquoi.",
+          "fragment": "La manette est bien à gauche. Le nœud de la vanne donne l’ordre d’allumage : chauffer, deux coups, attendre la toux, ouvrir. Je fais ces gestes-là dans la Nasse, dans cet ordre-là. Je recule pour tout voir. Mêmes cercles, mêmes coudes. Mon réacteur est celui-ci, réduit à la taille d’un panier."
+        }
+      ]
+    },
+    {
+      "id": "ca8",
+      "voix": "tisserand",
+      "description": "Un trou dans la coque, large comme notre place. Les bords sont pliés vers l’intérieur. Les étoiles y passent lentement, puis un gros caillou pâle, puis encore des étoiles.",
+      "titre": "Le constat d’avarie",
+      "fragment": "Avarie, cent douzième jour. Un morceau de la Dérive a traversé la coque. Nous la traînons derrière nous depuis le départ, et quand l’arche freine, elle ne freine pas. On m’a proposé de la détacher. J’ai mis la proposition aux voix. Personne n’a levé la main, même pas celui qui proposait.",
+      "porte": [
+        "K-ca8"
+      ],
+      "variantes": [
+        {
+          "description": "Le vide commence là, sans barrière. Des poutres plus épaisses que nos saules ont cassé net. Un éclat de pierre claire est resté fiché dans le bois, avec un reste d’herbe dessus.",
+          "fragment": "Pierre retirée du flanc : quarante coudées, de l’herbe d’un côté. Elle vient de la Dérive, qui fait la route avec nous au bout de sa longe. Réparation : on condamne la cale, on laisse le trou. Trame vient s’y asseoir et dit que la pierre sent encore le talus. J’ai vérifié. Je ne l’inscris pas au registre."
+        }
+      ]
+    },
+    {
+      "id": "ca9",
+      "voix": "tisserand",
+      "description": "Des fils pliés montent jusqu’au plafond, serrés comme des draps dans une armoire. L’air est sec et sent la laine. Mon Peigne frémit avant que je touche quoi que ce soit.",
+      "titre": "Le nœud du lutrin",
+      "fragment": "Nos mots pour dire la fin. Un pour le repas, un pour la pluie, un pour l’ami qui déménage. Un pour l’étoile, ajouté tard. J’en compte vingt-deux, chacun avec son nœud et son sens. Passe ton peigne sur tous, dans l’ordre : il butera moins sur nos autres textes. Le vingt-deuxième est court. On ne l’a pas encore employé.",
+      "porte": [
+        "K-ca9",
+        "F-LANGUE"
+      ],
+      "variantes": [
+        {
+          "description": "Je tire un fil au hasard et trois étagères bougent. Des milliers de textes noués, rangés par épaisseur. Au bout de l’allée, un lutrin, et dessus, un nœud énorme déplié en éventail.",
+          "fragment": "Aux apprentis lecteurs. Vous trébuchez sur nos textes parce que vous n’avez qu’un mot pour « fin ». Nous en avons vingt-deux. Celui du pain, celui du deuil, celui de la laine qu’on coupe. Ce nœud les montre tous, avec leur sens. Peignez-le lentement, jusqu’au bout. Votre peigne s’en souviendra, et le reste se lira mieux."
+        }
+      ]
+    },
+    {
+      "id": "ca10",
+      "voix": "tisserand",
+      "description": "Des plans partout, épinglés, corrigés, recollés, jusque sur le plafond. De la résine sur le drap. Au-dessus du lit étroit, un seul dessin encadré : un nœud rond, et une petite silhouette à côté.",
+      "titre": "Le croquis au-dessus du lit",
+      "fragment": "Bon. J’ai mis un verrou à la Graine, un vrai, au plus profond. Pas de témoin, pas de germination : elle attend. On me dit que c’est cruel pour lui. Écoute, un outil de cette taille qui se lancerait tout seul, sans personne pour crier stop, ça ne sort pas de mon atelier. Tiens-moi la lampe, je resserre encore d’un tour.",
+      "porte": [
+        "K-ca10"
+      ],
+      "variantes": [
+        {
+          "description": "Un atelier avec un lit dedans. Copeaux de fil, compas, trois lampes. Sur l’étagère, des dizaines de petits nœuds ronds, et chacun est traversé d’une épingle.",
+          "fragment": "Prends-en un. Sans l’épingle, il ne part pas, essaie. Dans la Graine, l’épingle, c’est le témoin. J’ai vu un métier lancé sans main dessus : il a mangé la toile, puis le banc. Alors j’ai prévu une place pour quelqu’un, et rien ne germe tant qu’elle est vide. Trame appelle ça un piège. C’est un garde-fou. J’en mets à tous mes escaliers."
+        }
+      ]
+    },
+    {
+      "id": "ca11",
+      "voix": "tisserand",
+      "description": "Des bouts de fil par terre, jusqu’aux chevilles. Aux murs, des nœuds auxquels il manque toujours une partie, la même. Une paire de ciseaux est pendue à un clou, bien en évidence.",
+      "titre": "L’aveu près des ciseaux",
+      "fragment": "C’est moi. Autant l’écrire. Il y avait trois fins, j’ai coupé les fils de la dernière, partout où je les ai trouvés. Deux, n’est-ce pas déjà trop pour une seule tête ? J’ai pensé au témoin, à ses nuits, et j’ai voulu lui retirer ce poids-là. Et maintenant je me demande : est-ce que je l’ai retiré, ou seulement caché ?",
+      "porte": [
+        "K-ca11"
+      ],
+      "variantes": [
+        {
+          "description": "Les ciseaux sont ouverts sur la table. Il y a des chutes de fil sur le lit, dans la lampe, dans une chaussure. Un seul mur est resté nu. On l’a frotté longtemps.",
+          "fragment": "Tu cherches la troisième fin ? Je l’ai coupée. Laisse les bouts où ils sont, veux-tu ? Elle était plus lourde que les autres, et le témoin aurait dû choisir sans personne à qui parler. J’ai eu peur pour lui. Est-ce que j’avais le droit ? Ourdisse dit que non. Lisse n’a rien dit. J’aurais préféré une dispute."
+        }
+      ]
+    },
+    {
+      "id": "ca12",
+      "voix": "tisserand",
+      "description": "Un fil unique fait le tour de la chambre, remonte, redescend, passe sous le lit. Des nœuds tous les pouces. Je cherche où il s’arrête. Je trouve un tabouret, et une tasse retournée.",
+      "titre": "La dernière page du journal",
+      "fragment": "Consigne pour le témoin, cinquième version. La première disait : qu’il choisisse. Rayée, on choisit mal ce qu’on ignore. La troisième disait : qu’on lui explique l’essentiel. Rayée, qui trierait ? Je garde celle-ci. Lui montrer tout, même ce dont nous avons honte. Ensuite, lui laisser le choix, et sortir de la pièce.",
+      "porte": [
+        "K-ca12"
+      ],
+      "variantes": [
+        {
+          "description": "La pièce est nue, à part le fil qui court le long des murs, en lignes régulières, jour après jour. Vers la fin, les nœuds sont plus petits et plus serrés.",
+          "fragment": "Trois cent quatrième jour. Ourdisse voudrait souffler au témoin la bonne réponse. Trame voudrait lui taire les mauvaises. J’ai refusé les deux avant midi. Il saura tout ce que nous savons, nos fautes avec. Après quoi il choisira. Cela suppose que je n’oublie rien. J’ai donc retrouvé, page deux, une erreur de date."
+        }
+      ]
+    },
+    {
+      "id": "ca13",
+      "voix": "tisserand",
+      "description": "La figure de proue regarde droit devant, tressée de fil ivoire, haute comme la Hune. À ses pieds, une étagère d’atelier, des gouges, et des modèles réduits auxquels il manque un bras.",
+      "titre": "Les notes du sculpteur",
+      "fragment": "Commande du conseil, pour l’avant de l’arche. J’avais proposé un grand Tisserand, le bras levé. Refusé. On veut un enfant, et une navette d’ivoire entre ses mains. L’enfant de qui ? On ne sait pas, me dit Ourdisse, c’est le témoin, il n’est pas encore né, commence donc par la navette. J’ai commencé par la navette.",
+      "porte": [
+        "K-ca13"
+      ],
+      "variantes": [
+        {
+          "description": "De près, la figure est piquetée par la poussière du voyage. Des joues rondes, un visage sans traits, et deux mains refermées sur un objet long, plus brillant que le reste.",
+          "fragment": "Modèle numéro six, accepté. Un enfant debout, la navette d’ivoire contre lui. Trame a voulu le voir trois fois. Pourquoi si jeune ? Et s’il a froid, là, devant ? J’ai répondu que je sculptais ce qu’on m’avait dit : il y aura un témoin, gardez-lui la place à l’avant. Trame a laissé une écharpe. Je l’ai tressée avec le reste."
+        }
+      ]
+    },
+    {
+      "id": "ca14",
+      "voix": "tisserand",
+      "description": "Un puits rond traverse l’arche de part en part. Par moments, c’est un gouffre. Puis l’arche roule, et le gouffre se couche en couloir. De l’autre côté, une lueur blanche qui ne tremble pas.",
+      "titre": "Le mode d’emploi du puits",
+      "fragment": "Chemin de la Dérive. Attends que le puits se couche, puis traverse, à pied, sans courir. Au bout, il y a le fil d’amarre. Au bout du fil, il y a la Dérive, ce qui reste de chez nous. Nous l’avons attachée là pour ne pas la perdre. Reviens avant que le puits se redresse. Sinon, attends, il se recouchera.",
+      "porte": [
+        "F-CARENE-DERIVE"
+      ],
+      "variantes": [
+        {
+          "description": "Des échelons tapissent le cylindre dans tous les sens. Ma lampe roule, hésite, repart de l’autre côté. Tout au fond, un rond de clarté blanche, très petit.",
+          "fragment": "Au bout de ce puits, il y a un fil, et au bout du fil, la Dérive, un morceau de notre monde que nous avons gardé en laisse. Quand le puits fait couloir, avance. Quand il fait gouffre, tiens les échelons. Il n’y a pas d’autre porte. Dis-lui bonjour en passant. Nous le faisons tous."
+        }
+      ]
+    },
+    {
+      "id": "ca15",
+      "voix": "tisserand",
+      "description": "Douze lits tirés au carré. Des sangles, une cuvette, des fioles collées à leur planche. Sur l’étagère, des bobines très fines, et pas deux nouées de la même façon.",
+      "titre": "Les bobines de l’infirmerie",
+      "fragment": "Deux centième jour. Décès pendant le sommeil : quatre. Deux cent unième jour : un, le plus petit. Total depuis le départ : trente et un. J’ai noué leurs noms, leurs voix, ce qu’on m’a raconté d’eux, une bobine chacun. Ourdisse leur a trouvé une place dans la Graine. J’ai demandé laquelle. Au milieu.",
+      "porte": [
+        "K-ca15"
+      ],
+      "variantes": [
+        {
+          "description": "L’infirmerie est silencieuse. Les draps sont pliés au pied des lits. Sur l’étagère, une rangée de bobines, un signe sur chacune, et une place vide au bout.",
+          "fragment": "Donne-moi ces bobines. Toutes, oui. Je sais bien ce que c’est, ceux de la traversée, ceux qu’on n’a pas pu réveiller. Je ne vais pas les laisser sur une planche. Leurs chansons, leurs recettes, leur façon de râler le matin, je tisse ça dans la Graine, brin par brin. Elle sera plus lourde. Tant mieux, elle tiendra mieux."
+        }
+      ]
+    },
+    {
+      "id": "de1",
+      "voix": "tisserand",
+      "description": "Des morceaux de mur, de colline, d’arbre, arrêtés en l’air tout autour de moi. J’en pousse un, il ne bouge pas. Une lumière blanche vient d’un seul côté et coupe mon ombre au couteau.",
+      "titre": "Le nœud de l’instant",
+      "fragment": "Heure relevée : celle où notre étoile a éclaté, la première, celle de chez nous. Il n’y en a pas eu d’autre depuis. Ce toit est en train de partir. Cette poussière est en train de voler. La lumière, là-bas, c’est l’explosion elle-même, arrêtée en plein élan. On peut y marcher. J’y ai fait quatre cents pas aujourd’hui, si le mot aujourd’hui convient.",
+      "porte": [
+        "F-DERIVE-FOSSILE"
+      ],
+      "variantes": [
+        {
+          "description": "Je grimpe de pierre en pierre, au-dessus de rien. Elles tiennent. Une goutte d’eau est suspendue à hauteur de mes yeux, un peu allongée. Je la contourne.",
+          "fragment": "Touche, si tu veux. Moi, je n’ose toujours pas. C’est l’instant où notre étoile est morte, celle d’avant la Veilleuse, tu comprends ? Il s’est arrêté là, tout entier, avec les pierres en l’air et le feu à mi-chemin. Et nous nous promenons dedans. Est-ce qu’on a le droit de marcher dans l’explosion de quelqu’un ? Je marche sur la pointe des pieds."
+        }
+      ]
+    },
+    {
+      "id": "de2",
+      "voix": "tisserand",
+      "description": "Une rue de maisons rondes, tressées, sur pilotis. Un toit flotte à un mètre au-dessus de ses murs. Je cherche des yeux ma propre porte, et il me faut un moment pour arrêter.",
+      "titre": "La planche de la cuisine",
+      "fragment": "Chez nous, tout se tresse : les murs, les ponts, les lits des petits. À finir ce soir. Rempailler la chaise. Terminer le panier de la voisine, anse double, elle y tient. Retresser le pont côté rivière avant qu’un petit passe au travers. Rentrer l’osier coupé ce matin. Demander qui a encore pris mon couteau à fendre.",
+      "porte": [
+        "K-de2"
+      ],
+      "variantes": [
+        {
+          "description": "Des ponts de corde, des paniers aux fenêtres, une échelle de saule. J’ai grandi dans une rue pareille. Seules les portes sont trop hautes. Une pile de bols penche, arrêtée au milieu de sa chute.",
+          "fragment": "Étiquettes du cellier. Paniers à fruits, neufs. Paniers à fruits, à réparer. Nasse pour la rivière, fond à refaire. Corde de saule, trois tours. Berceau d’osier, prêté, rendu, reprêté. Notre rue tresse pour toute la rive, de mère en fille et d’oncle en neveu, alors rapportez les paniers. Quatrième maison, celle qui penche."
+        }
+      ]
+    },
+    {
+      "id": "de3",
+      "voix": "tisserand",
+      "description": "Un mur blanc, du sol jusqu’au ciel. Il bourdonne et chauffe ma visière. Je lève la main sans toucher. On y devine des plis arrêtés, ceux d’un drap qu’on secoue.",
+      "titre": "La plaque du mur blanc",
+      "fragment": "Approche, il tient, c’est du bon travail. Cette lumière venait tout brûler. Notre première Graine l’a prise au vol et l’a bloquée ici, net. Depuis, elle nous sert de mur, et le reste du feu pousse derrière sans passer. J’ai sauvé un village et une colline. Je visais la planète. Avec plus de fil, je l’avais.",
+      "porte": [
+        "K-de3"
+      ],
+      "variantes": [
+        {
+          "description": "La lumière forme une falaise. Dans son dos, si elle en a un, je n’ose pas imaginer. Du mien, il y a les maisons, un talus, trois arbres, tout un petit pays éclairé de face.",
+          "fragment": "Mesures. Du mur à la première maison : cent pas. Épaisseur du mur : inconnue. Nature : la lumière de l’étoile, arrêtée par la première Graine. Usage : il retient tout ce qui vient derrière. Sauvés de ce côté-ci : quatorze maisons, une école, un talus. De l’autre côté : je n’ai pas de colonne pour ça."
+        }
+      ]
+    },
+    {
+      "id": "de4",
+      "voix": "carnet",
+      "description": "Des tables basses, des fils de couleur, des dessins épinglés par dizaines, les plus petits tout en bas. Un courant d’air a soulevé les feuilles. Elles sont restées levées.",
+      "titre": "Les dessins de la classe",
+      "fragment": "Une maison, une rivière, une bête à six pattes qui est peut-être une table. Et dans chaque coin de ciel, une boule bleue avec des rayons. Leur soleil était bleu. Chanvre me l’a assez répété : une étoile naît bleue et rougit en vieillissant. La nôtre est vieille. La leur avait encore toute la vie devant elle.",
+      "porte": [
+        "K-de4"
+      ],
+      "variantes": [
+        {
+          "description": "Des tabourets minuscules, hauts sur pattes. Je m’assieds par terre, les genoux au menton, pour voir les dessins depuis la bonne hauteur. Au tableau, une leçon s’arrête au milieu d’un signe.",
+          "fragment": "Chez nous, pour dessiner l’étoile, on use le crayon rouge. La Veilleuse est vieille, elle a la couleur des braises. Ici, c’est le bleu qui est usé jusqu’au bois. Trente dessins, trente soleils bleus. Une étoile de ce bleu-là est toute jeune. Elle n’aurait pas dû mourir avant ces enfants, ni avant leurs petits-enfants."
+        }
+      ]
+    },
+    {
+      "id": "de5",
+      "voix": "tisserand",
+      "description": "Un métier de douze pas de haut, monté de travers. Un pied est calé par une chaise, un autre par des livres. La toile se gonfle sous un vent qui ne souffle plus.",
+      "titre": "Gravé sur le montant",
+      "fragment": "Pas le temps de faire joli. Monté à la tombée du jour, avec la charpente de l’école et les cordes du pont. Tout le monde tisse, ceux qui savent montrent aux autres. L’étoile ne passera pas la nuit. Je crie les rangs pour qu’on garde la cadence. Et voilà, avant l’aube : notre première Graine. Il y a une manche de chemise dedans. Elle tient.",
+      "porte": [
+        "K-de5"
+      ],
+      "variantes": [
+        {
+          "description": "La peinture du cadre a cloqué. Des navettes jonchent le sol, des outils d’atelier et des jouets mélangés. Sur le banc, il y avait bien plus de monde que de places.",
+          "fragment": "Dernière nuit, heure par heure. Au coucher : le métier est debout. À minuit : la moitié des rangs, deux nœuds faux, on ne défait pas. Avant l’aube : l’étoile change de couleur, Ourdisse serre le dernier fil. La première Graine est faite. Durée du travail : une nuit. Durée qu’il aurait fallu : dix ans. Mains présentes : deux cents."
+        }
+      ]
+    },
+    {
+      "id": "de6",
+      "voix": "tisserand",
+      "description": "Des statues sur la place, une centaine, grandes et petites, le visage levé. Plusieurs se tiennent par la main. L’une d’elles a son panier au bras. Je baisse la voix, alors que je ne parlais pas.",
+      "titre": "Le nœud de la place",
+      "fragment": "Nous, ceux de la place, on vous regarde partir. Vous entrez dans le fil l’un après l’autre, et c’est du beau travail. Mais on tient à nos mains, à nos genoux qui grincent. On a tous dit non, chacun pour soi, et on reste. Il y a de la soupe pour ce soir. Allez, filez. Et fermez le portail, la chèvre sort.",
+      "porte": [
+        "K-de6"
+      ],
+      "variantes": [
+        {
+          "description": "Je passe entre les statues en m’excusant. Des visages sans traits, tendus vers la même lumière. Au bout de la rangée, un banc avec une place libre. Je reste debout.",
+          "fragment": "J’étais là pour les convaincre. Devenir fil, être sauvés, j’avais appris tout ça par cœur. Ils ont hoché la tête, poliment, le panier au bras. Non merci. Ils voulaient finir avec leurs mains à eux. Et c’est moi qui ai demandé s’il restait une place sur le banc. Pourquoi n’ai-je pas osé m’y asseoir ?"
+        }
+      ]
+    },
+    {
+      "id": "de7",
+      "voix": "tisserand",
+      "description": "L’herbe est tressée en nattes, mouillée de rosée. Un vrai vent, des insectes. Au milieu, une cuvette si ronde et si lisse que je n’ose pas y mettre le pied. Au bord, un cahier de fil.",
+      "titre": "Le cahier du bord du creux",
+      "fragment": "Je note la manière. On s’allonge au bord du creux. On donne un cheveu à la Graine, puis un doigt, et on se laisse tisser. On devient fil. Cela ne fait pas mal, cela tire un peu. Ainsi nous quittons notre étoile avant qu’elle éclate. Je passe en dernier, avec ce cahier. Si un fil te parle un jour, réponds-lui. Nous sommes toujours dedans.",
+      "porte": [
+        "V-EXODE"
+      ],
+      "variantes": [
+        {
+          "description": "Un creux parfait, sans un caillou. Il fait doux, les étoiles sont claires. Autour, l’herbe est couchée en rond, à la mesure de corps très longs. Un cahier attend sur un linge plié.",
+          "fragment": "Compte du départ. Venus au creux : tous, sauf ceux de la place et ceux que l’arche emporte, éveillés ou endormis. Corps restés dans l’herbe : aucun. Fils obtenus : un par personne, et chacun répond à son nom. On demandera un jour où sont passés les Tisserands. Approche-toi d’un fil et attends qu’il vibre. C’est l’un de nous. Dis bonjour."
+        },
+        {
+          "description": "Le vent couche l’herbe d’un côté, puis de l’autre. Après tant de pierres immobiles, je reste un moment à la regarder faire. Au bord de la cuvette, un cahier, ouvert à la dernière page.",
+          "fragment": "Allez, je passe devant, regardez comme c’est simple. Je tiens le bout, tu tires, je me dévide. Plus de genoux, plus de mal de dos. Nos corps sont trop lents pour fuir cette étoile. Le fil, lui, arrivera. Et quand on fera sonner une corde dans mille ans, ce sera encore nous, en train de discuter. Viens, donne ta main. Tire."
+        }
+      ]
+    },
+    {
+      "id": "de8",
+      "voix": "tisserand",
+      "description": "Un atelier d’une seule pièce. Un billot, une serpe, un tabouret bas, des moules en bois pour les fonds ronds. Sur la table, un repas à peine commencé et une pelote dans l’assiette.",
+      "titre": "Le carnet de commandes",
+      "fragment": "Ourdisse, vannerie. Paniers à pain, à linge, à chat. Je répare tant que le fond tient. Pas de paniers carrés, le coin finit toujours par lâcher. Commandes en cours : douze. Ajout de ce soir : tout est repoussé, prévenir les clients. Le conseil me demande de quoi emporter tout le monde. Je commence par le fond, comme d’habitude.",
+      "porte": [
+        "K-de8"
+      ],
+      "variantes": [
+        {
+          "description": "La maison sent l’écorce. Des brins trempent dans un baquet, et l’eau n’a pas une ride. Sur l’étagère, une file de paniers, du plus maladroit au plus beau, puis un tout petit, fermé.",
+          "fragment": "Mon premier panier, gardé pour rire : il penche, ma mère y mettait ses oignons. Le quarantième, celui-là, je le signe. J’en ai tressé toute ma vie, je pensais finir avec. Et au bout, ce petit rond sans ouverture. L’idée m’est venue en ratant une anse. Le conseil l’a appelé Graine. Moi, je l’ai rangé avec les paniers."
+        }
+      ]
+    },
+    {
+      "id": "de9",
+      "voix": "carnet",
+      "description": "À l’écart des maisons, un piquet tout simple, et un fil attaché dessus. Il monte, il dépasse la lumière arrêtée, il continue. J’ai mal au cou avant d’en voir la fin.",
+      "titre": "Relevé du fil d’origine",
+      "fragment": "Je relève la direction, bras tendu, un œil fermé. Le fil laisse la Veilleuse derrière lui, il laisse Frimas, il sort de la carte de Rotin. Dans la marge, Rotin a écrit un seul mot pour tout ce qui reste : Confins. C’est par là qu’il passe. Et il ne s’y arrête pas, il s’en va hors du système, vers des étoiles sans nom.",
+      "porte": [
+        "K-de9"
+      ],
+      "variantes": [
+        {
+          "description": "Un nœud d’amarrage très vieux, refait plusieurs fois. Le fil qui en part est plus fin que les autres, d’un blanc un peu vert. Dans sa direction, il n’y a que la nuit.",
+          "fragment": "Je colle mon casque contre le fil. Rien, puis un choc léger, très espacé. Je vise le long du brin. Tout au bord du système, une petite lumière s’allume et s’éteint : une tour, au ras des Confins. Le fil va jusqu’à elle, puis il sort. Je n’ai pas de mot pour ce qu’il y a après. J’écris : dehors."
+        }
+      ]
+    },
+    {
+      "id": "de10",
+      "voix": "tisserand",
+      "description": "Une fente dans le sol, et là, sur quelques pas, tout bouge. Une tuile tombe. Elle met si longtemps que je peux m’asseoir à côté d’elle et lui tenir compagnie.",
+      "titre": "Le nœud de la fissure",
+      "fragment": "Ça fuit. Je connais mes nœuds, celui-là fatigue. La lumière arrêtée repart par la fente, un filet, rien de grave. J’ai resserré, ça tiendra jusqu’à ce que la Graine germe. Ce jour-là, elle tirera tout le fil à elle, le bouclier lâchera d’un coup, et la Dérive brûlera. Je l’ai dit à Trame. J’ai regardé ailleurs en le disant.",
+      "porte": [
+        "K-de10"
+      ],
+      "variantes": [
+        {
+          "description": "Le silence s’arrête au bord de la fissure. Dedans, un grésillement, de la poussière qui retombe pour de bon. La lumière y coule, épaisse, plus lente que du miel.",
+          "fragment": "Tu vois la tuile ? Elle descend. Le mur de lumière s’use, et on me répond qu’il tiendra jusqu’à la germination. Jusqu’à, tu as entendu ? Et après, quand la Graine s’ouvrira ? La rue, l’école, le banc, tout finira de brûler. Ils le savaient en la dessinant. Qui va prévenir les statues ? J’ai marché jusqu’à la place. Je n’ai rien dit."
+        }
+      ]
+    },
+    {
+      "id": "de11",
+      "voix": "tisserand",
+      "description": "Des portraits en fil. Une créature à quatre bras et un filet. Une autre sans yeux, qui rit. Des plumes, des carapaces, des mains palmées. Le dernier cadre montre une couronne de filaments.",
+      "titre": "La notice du musée",
+      "fragment": "Notice, salle unique. Ces peuples ont vécu avant nous. Nous pensions que la Graine était notre idée. Puis on a retrouvé ces portraits, et avec eux une liste de réfugiés : nos propres familles, recueillies autrefois par une Graine que nous n’avions pas nouée. Ourdisse a relu la notice trois fois, puis a demandé qui l’avait faite. Case vide.",
+      "porte": [
+        "K-de11"
+      ],
+      "variantes": [
+        {
+          "description": "Les cadres vont du plus pâle au plus net. Dans chacun, des gens que je n’ai jamais vus, et tous ont un fil à la main. Au bout de la rangée, un clou ne porte rien.",
+          "fragment": "Regarde leurs mains. Ils tenaient un fil, bien avant nous. Une Graine nous a ouvert la porte, autrefois, une autre que la nôtre, déjà vieille. Lequel de ces visages l’avait nouée pour des inconnus ? On nous a accueillis, et personne ne nous a dit ce que ça leur avait coûté. J’ai planté un clou au bout de la rangée. Pour qui ?"
+        }
+      ]
+    }
+  ]
+}

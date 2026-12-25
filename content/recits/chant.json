@@ -1,0 +1,422 @@
+{
+  "arc": "chant",
+  "lieux": [
+    {
+      "id": "di1",
+      "voix": "tisserand",
+      "description": "Des tubes de quartz hauts comme des clochers, creux, serrés les uns contre les autres. Le vent passe dedans et ça ronfle jusque dans mes bottes. Au pied du plus gros, une étagère de cristal, avec une tablette usée.",
+      "titre": "La tablette des nouveaux",
+      "fragment": "Pour les nouveaux. D’un début de Chant au suivant, compte une minute et demie. Le Chant, lui, dure douze secondes. Pendant ces douze-là, le sol nu devient mou comme de l’eau, et on passe au travers. À la treizième, il est redevenu pierre, que tu aies fini ou non. Ici, sous les orgues, il ne s’ouvre jamais. Tu peux poser tes affaires.",
+      "porte": [
+        "F-DIAPASON-CHANT"
+      ],
+      "variantes": [
+        {
+          "description": "Le sol tremble, une note monte, énorme, et la poussière file se ranger en lignes. Puis plus rien, que le vent dans les colonnes. Je suis au bord d’une étagère taillée dans le quartz, pleine de tablettes.",
+          "fragment": "Horaire des passages. Un Chant toutes les quatre-vingt-dix secondes, jour et nuit. Douze secondes de Chant, comptées par trois personnes différentes. Tant qu’il dure, la croûte se traverse, là où la poussière s’est écartée. Ensuite elle se referme, et elle ne prévient pas. Si tu hésites, attends le suivant. Il n’est jamais loin."
+        }
+      ]
+    },
+    {
+      "id": "di2",
+      "voix": "tisserand",
+      "description": "Une cuvette immense, polie, sans un grain de poussière. Tout autour, un bourrelet sombre marque la limite. Sous mes pieds, dans l’épaisseur du cristal, une lueur va et vient. Des signes sont gravés sur la dernière marche.",
+      "titre": "La gravure du bord",
+      "fragment": "Tu regardes tes pieds et tu te demandes où tu vas tomber, au prochain Chant. Regarde mieux. Après la croûte, il n’y a plus de roche. Il y a la place d’un ciel entier, creusé dans la planète, et il y fait grand jour. La première fois, j’ai fermé les yeux. J’ai manqué le plus beau. Garde-les ouverts.",
+      "porte": [
+        "K-di2"
+      ],
+      "variantes": [
+        {
+          "description": "Le sol est si lisse que je me vois dedans. Quand la note enfle, le cristal s’éclaircit, et j’aperçois du vide dessous, beaucoup de vide. Je recule jusqu’à la bordure de poussière, là où une phrase est gravée.",
+          "fragment": "Demande souvent entendue ici : c’est profond ? Réponse : la croûte est mince, quelques pas à peine. Ce qui vient après est grand. Diapason est une coquille, et l’intérieur est clair d’un bord à l’autre. Tu verras un horizon qui remonte au lieu de descendre. Prends un chapeau, la lumière tape."
+        }
+      ]
+    },
+    {
+      "id": "di3",
+      "voix": "tisserand",
+      "description": "La sphère de quartz emplit tout. Je n’entends plus mes pas, ni mon souffle, seulement cette note, droite, qui ne reprend jamais haleine. Dans une cannelure, une étagère vibre si fort que son contenu paraît flou.",
+      "titre": "La niche de la note",
+      "fragment": "Tu l’entends depuis que tu es là, et tu cherches peut-être la suite. Il n’y en a pas. Une seule note, tenue, ni plus haut ni plus bas. C’est le premier des trois accords, et il tient tout entier là-dedans. Règle ton cornet dessus, garde-la en tête et emporte-la. Le Cœur ne s’en apercevra pas.",
+      "porte": [
+        "A-CRISTAL"
+      ],
+      "variantes": [
+        {
+          "description": "Une note, et rien d’autre. Elle était là avant que j’arrive et elle n’a pas bougé d’un cheveu. Le quartz est tiède. Je glisse la main dans une niche où quelques lames de cristal bourdonnent ensemble.",
+          "fragment": "On vient de loin chercher l’accord de cristal, et on demande la partition. La voici : une note. Tiens-la sans trembler, aussi longtemps que tu peux. Le Cœur la tient depuis plus longtemps que toi. Des trois accords, c’est celui qu’on apprend d’abord. Les deux autres bougent. Celui-ci reste, et le tien doit lui ressembler exactement."
+        }
+      ]
+    },
+    {
+      "id": "di4",
+      "voix": "tisserand",
+      "description": "Partout, la lumière se casse et s’étale. J’ai une manche verte, une botte orange. Quand je bouge, un son change quelque part. Sur une étagère basse, des lames de cristal sont rangées du rouge au violet.",
+      "titre": "Les lames de couleur",
+      "fragment": "Abécédaire du champ. Lame rouge : la note la plus grave. Lame orange, un cran plus haut. Et ainsi de suite jusqu’au violet, qui fait grincer les dents. Mets une lame devant l’œil, puis tape-la du doigt : c’est la même chose, deux fois. Ce champ est une page. Commence par le bord rouge et chante ce que tu vois.",
+      "porte": [
+        "K-di4"
+      ],
+      "variantes": [
+        {
+          "description": "Des arcs-en-ciel par terre, sur les pierres, dans mes mains. Je passe d’une tache bleue à une tache jaune, et le bourdonnement baisse d’un coup. Une étagère porte des lames colorées, chacune avec un petit marteau.",
+          "fragment": "Exercice. Marche sur le jaune et écoute. Marche sur le bleu et écoute encore. Le bleu est plus haut, tu le retrouveras plus haut partout sur Diapason. Nous n’avions pas de fil pour écrire aussi grand. Nous avons posé des couleurs, une par note, et la planète dit le texte au soleil. Les fautes se voient de très loin."
+        }
+      ]
+    },
+    {
+      "id": "di5",
+      "voix": "tisserand",
+      "description": "Le cristal a fait des bulles, assez grandes pour y entrer en se courbant. Des aiguilles partout. Dès que je respire, des voix répondent, serrées, toutes proches. Je me retourne. Une étiquette nouée pend à l’entrée.",
+      "titre": "La bulle numéro quatre",
+      "fragment": "Bulle quatre, reprise du matin. Dix voix, une seule prise. On se tient face aux aiguilles, on chante le Chant du début à la fin, et le cristal garde tout. Il garde vraiment tout. Dans la bulle trois, on entend un éternuement, et le rire qui suit. Nous l’avons laissée. Celle-ci est la bonne.",
+      "porte": [
+        "K-di5"
+      ],
+      "variantes": [
+        {
+          "description": "Je colle l’oreille à la paroi. Un chœur, très bas, hésite, reprend au même endroit, puis s’envole. Il n’y a que moi dans la géode. Les aiguilles tremblent en même temps que les voix. Un fil est noué autour de la plus longue.",
+          "fragment": "À toi qui écoutes. Ce ne sont pas des fantômes. Nous étions dix, serrés, avec les genoux contre le quartz, à répéter le Chant. Le cristal retient ce qu’on lui chante, il n’a pas d’autre loisir. La troisième voix à gauche, celle qui part trop tôt, c’est la mienne. Après toutes ces reprises, elle part encore trop tôt."
+        }
+      ]
+    },
+    {
+      "id": "di6",
+      "voix": "carnet",
+      "description": "Un gouffre me coupe la route, avec un moignon de cristal sur chaque rive. Entre les deux, de l’air. Des aiguilles violettes luisent sur les quais. Je cherche un pont, et je trouve seulement l’endroit où il devrait être.",
+      "titre": "Mes essais au bord du gouffre",
+      "fragment": "Premier caillou : il tombe tout droit. J’attends. Le sol se met à chanter, et le vide se remplit de lumière, d’une rive à l’autre. Deuxième caillou : il roule dessus, il rebondit, il fait du bruit. Puis le Chant s’arrête. La lumière aussi, et le caillou finit comme le premier. Donc : partir à la première note, courir, et être en face avant la dernière.",
+      "porte": [
+        "K-di6"
+      ],
+      "variantes": [
+        {
+          "description": "Le vide respire une odeur de pierre froide. De l’autre côté, je vois des tours en forme de fourche. Un pont y menait, il en reste deux bouts qui se regardent. Je m’arrête juste avant le bord.",
+          "fragment": "J’ai posé ma lanterne sur le pont pendant que la planète chantait. Elle tenait très bien, sur du verre de toutes les couleurs. À la fin du Chant, le verre a clignoté, et j’ai rattrapé la lanterne par la ficelle. Dessous, il n’y avait plus rien. Je note : on traverse pendant la musique, jamais après."
+        }
+      ]
+    },
+    {
+      "id": "di7",
+      "voix": "tisserand",
+      "description": "Douze fourches de cristal, en cercle, plus hautes que la Hune. L’une d’elles vibre encore, toute allumée, et l’air fait des vagues contre ma visière. Sur son pied, une longue inscription tourne en spirale.",
+      "titre": "La leçon au pied de la fourche",
+      "fragment": "Pour accorder un cornet. Choisis la fourche qui tient sa note, et joue la tienne. Écoute ce qui revient. L’écho tremble : tu n’y es pas. Monte ou descends un peu. S’il tremble plus vite, tu t’éloignes, repars dans l’autre sens. S’il ralentit, continue. Quand il ne tremble plus du tout, ne touche plus à rien. Vous dites la même chose.",
+      "porte": [
+        "F-ACCORDAGE"
+      ],
+      "variantes": [
+        {
+          "description": "Je parle, et douze fourches me répondent, chacune à sa façon. Une seule garde le son, longtemps, bien droit. Je pose mon cornet contre elle et mes doigts fourmillent. Le socle est couvert de signes, usés à hauteur de main.",
+          "fragment": "On apprend ici à suivre l’écho. Tu envoies ta note vers une note tenue, elle te revient avec un battement. Ce battement mesure ton erreur. Rapide, tu es loin. Lent, tu approches. Tourne ton réglage tout doucement, jusqu’à ce que l’écho revienne lisse. Certains y mettent la matinée. Moi, j’y ai mis trois jours et un mal de tête."
+        }
+      ]
+    },
+    {
+      "id": "di8",
+      "voix": "tisserand",
+      "description": "Une silhouette sous mes pieds, dans l’épaisseur du cristal. Longue, mince, une main levée vers la surface. Il lui manquait trois mètres. Une petite étagère a été posée juste au-dessus, avec des lampes éteintes et une tablette.",
+      "titre": "La tablette des trois camarades",
+      "fragment": "Nous étions quatre à traverser. Trois sont passés dès la première seconde. Notre camarade avait oublié sa bobine et a fait demi-tour. On criait le compte depuis le bord : neuf, dix, onze, douze. Le cristal est redevenu dur. La main montait encore. Nous venons parler ici, un peu, à chaque Chant. Il paraît que le cristal porte bien la voix.",
+      "porte": [
+        "K-di8"
+      ],
+      "variantes": [
+        {
+          "description": "Je crois voir mon reflet, mais il ne bouge pas quand je bouge. C’est quelqu’un, dans la croûte, les filaments déployés autour de la tête, pris en plein geste. Des objets sont rangés sur une étagère, à l’aplomb.",
+          "fragment": "Laisse la lampe allumée, s’il te plaît. Pour qui demande : ce n’est pas une statue. C’est quelqu’un de chez nous, qui remontait par ici et qui a cru avoir encore le temps. Le Chant s’est arrêté à la douzième seconde, comme toujours. Il manquait deux brasses. À chaque Chant, nous regardons si la main a bougé."
+        }
+      ]
+    },
+    {
+      "id": "di9",
+      "voix": "tisserand",
+      "description": "Le sol se relève de tous les côtés et se referme au-dessus de ma tête. Au milieu, un soleil de quartz, rouge et doux. J’ai chaud d’un seul côté, tout comme dehors. Une dalle est gravée à mes pieds.",
+      "titre": "La signature sous le soleil",
+      "fragment": "Ourdisse, pour la maquette. Je l’ai faite d’après l’original, en la regardant par un trou d’épingle. Même rouge, même lenteur, mêmes rides au bord. Quand la grande pâlit, dehors, la petite pâlit aussi. J’ai seulement triché sur la taille. Celle-ci tient dans une planète, et on peut s’en approcher sans perdre ses filaments.",
+      "porte": [
+        "K-di9"
+      ],
+      "variantes": [
+        {
+          "description": "Je lève la main devant ce petit soleil, comme je le fais sur la rampe d’envol, le matin. Même couleur entre mes doigts. Même tremblement. Il est accroché à rien, au centre d’un ciel fait de pierre.",
+          "fragment": "Il faisait noir dans la coquille, et on réclamait une lampe à Ourdisse. J’ai préféré mettre une étoile. Pas n’importe laquelle, la nôtre, celle que tu vois en sortant. Je l’ai recopiée en quartz, réduite, jusqu’à la moindre ride. Les apprentis viennent la dessiner. Avec la vraie, ils se brûlaient les yeux."
+        }
+      ]
+    },
+    {
+      "id": "di10",
+      "voix": "tisserand",
+      "description": "Des filaments partent du sol et filent vers le centre, larges comme des chemins. Un frisson les parcourt, toujours dans le même sens. J’y pose le pied, et la note me monte dans la jambe. Une bague gravée entoure le plus gros.",
+      "titre": "La bague du plus gros filament",
+      "fragment": "Conduite principale. Ne pas s’asseoir dessus pendant le Chant. Ce que le Cœur chante descend par ici, traverse la croûte et saute sur le fil de la Navette. Là-haut, elle le reçoit avec un petit retard, et toute sa coque se met à fredonner. Si tu coupes cette racine pour gagner de la place, c’est une lune entière que tu rends sourde.",
+      "porte": [
+        "K-di10"
+      ],
+      "variantes": [
+        {
+          "description": "Ça ressemble aux racines d’un saule, en lumière. Je suis l’une d’elles des yeux : elle vient du Cœur, perce la croûte et continue dehors. Contre mon oreille, elle bourdonne très fort.",
+          "fragment": "Essai du jour. L’un de nous se tenait au Cœur, un autre dans la Navette, loin dehors, avec un gobelet collé à la paroi. Au Chant, celui du gobelet a levé le bras. Il avait la note, pure, arrivée tout du long par les filaments. Nous avons recommencé dix fois, surtout pour le plaisir de lever le bras."
+        }
+      ]
+    },
+    {
+      "id": "di11",
+      "voix": "tisserand",
+      "description": "Des gradins de cristal montent en rond, et tous les sièges regardent en haut. Je chuchote, et mon chuchotement fait le tour de la salle avant de revenir. Sur le premier rang, un cahier de fil est resté ouvert.",
+      "titre": "Le cahier d’Ourdisse",
+      "fragment": "Séance houleuse. On m’a demandé ce que le Chant pouvait casser. J’ai répondu : rien, j’ai essayé. On m’a demandé contre qui il servirait. Contre personne. Il entre dans une serrure, il tourne, et ce qui était fermé s’ouvre. Mon métier, c’est de faire des portes, avec de quoi les ouvrir. Si vous voulez des lances, voyez ailleurs. Ourdisse.",
+      "porte": [
+        "K-di11"
+      ],
+      "variantes": [
+        {
+          "description": "Je choisis une place au milieu. L’oreille se remplit toute seule, d’un son lointain qui vient d’en haut. Des filaments de couronne sont restés accrochés à un dossier. Un cahier pend au bout d’un fil.",
+          "fragment": "Ourdisse, réponse à l’inquiet du troisième rang. Oui, le Chant est puissant. Oui, il fait fondre une croûte. Mais regarde-la après : pas une fêlure, elle s’est écartée, puis refermée. Une arme laisse un trou. Le Chant laisse un passage. J’ai repris toutes les notes une par une : elles ouvrent, et elles ne savent faire que ça."
+        }
+      ]
+    },
+    {
+      "id": "di12",
+      "voix": "tisserand",
+      "description": "Tout en haut de la planète, le cristal est fendu. La fissure est plus large que mes épaules, et une clarté rose en sort. J’attends le Chant pour voir. Il passe. La fente ne change pas.",
+      "titre": "Les excuses du pôle",
+      "fragment": "Toutes nos excuses pour la fêlure. Le jour des essais, on a frappé trop fort. On a voulu la reboucher, et le cristal n’a rien voulu savoir. Elle reste donc ouverte, pendant le Chant, entre les Chants, tout le temps. Descends par là si tu n’aimes pas compter. Ça ne se fait pas, mais tout le monde le fait.",
+      "porte": [
+        "F-DIAPASON-POLE"
+      ],
+      "variantes": [
+        {
+          "description": "Ici, la poussière ne dessine plus rien, elle tombe dans une fente et on ne la revoit pas. L’air qui remonte est tiède et sent la craie. Une rangée de signes suit le bord, un peu de travers.",
+          "fragment": "Entrée du pôle. Pas d’horaire. Partout ailleurs, il te faut le Chant pour passer la croûte. Ici, la croûte est cassée depuis longtemps, et un trou reste un trou, même dans le silence. Les musiciens disent que c’est une honte. Ils sont passés par là ce matin, les bras chargés, sans attendre la mesure."
+        }
+      ]
+    },
+    {
+      "id": "di13",
+      "voix": "tisserand",
+      "description": "Une plaque de quartz, haute comme une maison, sans une rayure. Je me place devant. Elle montre bien la plaine derrière moi, mais sans les orgues, sans les couleurs. Je n’y suis pas non plus.",
+      "titre": "La légende du miroir",
+      "fragment": "Ne cherche pas ton visage. Ce miroir a gardé la première image qu’il a reçue, le jour où nous avons posé le pied ici. Regarde bien. Pas une note. Pas une lueur. De la roche grise, et le vent qui n’avait rien pour siffler. Nous avons failli repartir. Moi, Lisse, j’ai écrit « rien » dans la colonne, et j’ai souligné.",
+      "porte": [
+        "K-di13"
+      ],
+      "variantes": [
+        {
+          "description": "Je fais signe au miroir, qui ne me rend rien. Dedans, la même colline que dans mon dos, mais grise, éteinte, avec un sol de poussière. J’entends les orgues derrière moi. Dans l’image, il n’y a pas d’orgues.",
+          "fragment": "Cette plaque a pris son image avant nous, et elle n’en a pas changé. Aucune colonne, aucun pont, aucun éclat dans la pierre. Rien n’y a jamais bougé, rien n’y a jamais crié. Le Chant, nous l’avons apporté. Les plus jeunes croient que Diapason est née en chantant. Envoyez-les ici."
+        }
+      ]
+    },
+    {
+      "id": "di14",
+      "voix": "tisserand",
+      "description": "Des cadres en demi-cercle, et des cordelettes qui pendent : un nom par cordelette, noué. Au milieu brûle un point de lumière, sans tombe autour. Je passe la main dessous sans rien toucher. Un carnet est posé au pied du dernier cadre.",
+      "titre": "Le carnet des noms",
+      "fragment": "Lisse, pour les compositeurs. Ils ont écrit le Chant quand personne n’avait encore tracé la Graine. Je pose la date de chacun : tous sont partis avant l’exode, le plus jeune d’une saison à peine. Ils ont fait la clé, ils n’ont pas vu la porte. Le dernier nom renvoie ailleurs. J’ai noué dessous : voir station d’écoute, sur la lune de Diapason.",
+      "porte": [
+        "K-di14",
+        "R-STATION"
+      ],
+      "variantes": [
+        {
+          "description": "Les cordelettes ne balancent pas, même quand la plaine tremble. Des nœuds tous différents, tous serrés de la même main. Je cherche une tombe sous les cadres. Rien, du cristal plein. Le carnet, lui, est mince.",
+          "fragment": "Ne les cherche pas sous les cadres. Ils sont morts là-bas, avant l’exode, et nous avons emporté leur Chant sans eux. Aucun n’a su qu’on en ferait l’entrée d’une Graine. Je leur aurais montré, volontiers. Pour le nom du bas, suivre le renvoi : station d’écoute, lune Harmonique. Le reste de la ligne est usé. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "ha1",
+      "voix": "tisserand",
+      "description": "La poussière flotte à hauteur de genou. Je fais un pas, j’en fais trois sans le vouloir. Puis Diapason se met à chanter, tout retombe d’un bloc, et mes bras pèsent. Une dalle est plantée là, enfoncée de travers.",
+      "titre": "L’avis de la plaine",
+      "fragment": "Avis aux porteurs. Quand Diapason chante, ta charge pèse le double, et toi aussi. Pose tout avant la première note, plie les genoux, attends. Quand le Chant se tait, tu ne pèses plus que la moitié de toi-même, jusqu’au suivant. C’est là qu’on déménage les armoires. Cette dalle était droite, avant qu’on oublie la consigne.",
+      "porte": [
+        "F-HARMONIQUE-POULS"
+      ],
+      "variantes": [
+        {
+          "description": "Mes bottes touchent à peine le sol. C’est agréable, et ça ne dure pas : une note arrive du ciel, et la lune me tire vers elle de toutes ses forces. Je finis à quatre pattes devant une inscription.",
+          "fragment": "Si tu lis ceci le nez dans la poussière, c’est que Diapason chante. Ne te débats pas, tu pèses deux fois ton poids, et ça passera avec la dernière note. Ensuite, tu pèseras deux fois moins que d’habitude, longtemps, jusqu’au prochain Chant. Profites-en pour te relever avec dignité."
+        }
+      ]
+    },
+    {
+      "id": "ha2",
+      "voix": "vannier",
+      "description": "Des empreintes de bottes, bien nettes, très loin les unes des autres. Je pose les pieds dedans et je n’arrive pas à la suivante, même en courant. Sur un rocher, des lignes gravées au couteau, à la mode de chez nous.",
+      "titre": "Le concours gravé au couteau",
+      "fragment": "Concours de saut, une seule inscription : Jute. Premier essai, juste après le Chant : par-dessus le rocher. Deuxième : par-dessus la colline. Troisième, avec élan : la lune était grande comme une galette sous mes bottes, et elle continuait de rapetisser. J’ai eu le temps de choisir mon dîner. Record gardé. Ne pas battre sans corde.",
+      "porte": [
+        "K-ha2"
+      ],
+      "variantes": [
+        {
+          "description": "Un pas, puis rien sur trente mètres, puis un autre pas. La piste traverse la plaine à grands coups. Entre deux empreintes, la poussière est intacte. Au départ, un rocher porte des encoches et une écriture que je connais.",
+          "fragment": "Signé Jute, qui revient de loin. Méthode : attendre que la planète d’à côté se taise, plier, pousser. On monte. On monte encore. À un moment, on se demande si on va redescendre, et la lune se le demande aussi. Elle a fini par me reprendre, de justesse. Si le Chant reprend pendant que tu es en l’air, tu rentres plus vite que prévu."
+        }
+      ]
+    },
+    {
+      "id": "ha3",
+      "voix": "tisserand",
+      "description": "Je claque des doigts et j’entends le claquement avant de sentir mes doigts. Je recommence, pareil. Dans le creux du rocher, une étagère à deux rangées, les mêmes objets en haut et en bas, un peu décalés.",
+      "titre": "L’étiquette du casier double",
+      "fragment": "On l’appelait la Petite. Un soir, nous avons écouté le Chant depuis ici. Il venait de Diapason, et la lune le renvoyait, mais à côté : jamais en même temps, toujours d’un pas trop tôt ou trop tard. Deux voix au lieu d’une. Quelqu’un a dit que c’était une faute. Un autre a dit que c’était une harmonique. Le nom est resté.",
+      "porte": [
+        "K-ha3"
+      ],
+      "variantes": [
+        {
+          "description": "Ma propre voix me répond, et je n’ai encore rien dit. Je ferme la bouche. Trop tard, visiblement. Une étagère creusée dans la pierre porte des coupelles qui tintent deux par deux, jamais ensemble.",
+          "fragment": "Pose une coupelle en haut, une en bas. Attends le Chant. Celle du haut répond à Diapason. Celle du bas répond à la lune, et elle ne tombe pas au même moment. La lune rend le Chant décalé, à chaque fois du même écart. On a voulu corriger. Puis on a trouvé que ça faisait joli, à deux, et on a baptisé la lune d’après ça."
+        }
+      ]
+    },
+    {
+      "id": "ha4",
+      "voix": "tisserand",
+      "description": "Une fourche de cristal, plantée si profond que le sol a fait des plis autour. Le sommet se perd dans la poussière qui flotte. J’y colle mon gant : elle frémit, tout bas, sans arrêt. Le manche est gravé.",
+      "titre": "La consigne sur le manche",
+      "fragment": "Ourdisse, à qui voudrait la nettoyer. N’y touche pas. On l’a sortie une fois, pour lui refaire une pointe. Le temps de la poser par terre, Diapason tout entier chantait faux, là-bas, les ponts pendaient et les orgues gémissaient. On a couru. C’est d’ici qu’elle prend sa note, la grande. Tu peux l’épousseter, à la rigueur.",
+      "porte": [
+        "K-ha4"
+      ],
+      "variantes": [
+        {
+          "description": "Il faut deux bonds pour en faire le tour. Les branches montent, parallèles, vers Diapason qui remplit la moitié du ciel. Quand la planète chante, la fourche commence un rien avant elle. Des signes descendent le long du manche.",
+          "fragment": "Grosse fourche, petite lune, je sais, tout le monde rit. Mais une planète s’accorde de l’extérieur, comme une harpe. La fourche donne le ton, Diapason suit. Enlève-la, et le Chant glisse un peu à chaque reprise, jusqu’à ne plus rien ouvrir. J’ai mis du cristal épais. Et je passe la voir. Ourdisse."
+        }
+      ]
+    },
+    {
+      "id": "ha5",
+      "voix": "tisserand",
+      "description": "La coupole n’a pas une fêlure. Dedans, des cornets de toutes tailles sortent du mur, tournés chacun vers un morceau de ciel. J’approche l’oreille du plus petit : un vent lointain. Trois casiers sont plus usés que les autres.",
+      "titre": "Les trois casiers",
+      "fragment": "Lisse, inventaire de l’écoute. Un cornet par monde, et une chaise, parce que les nuits sont longues. On entend tout, d’ici, même les soupirs de l’étoile. Trois sons sont mis à part, chacun dans son casier. Le premier s’appelle Cristal. Le deuxième s’appelle Souffle. Le troisième s’appelle Rebours. Ensemble, ils font le Chant. Prière de ne pas mélanger.",
+      "porte": [
+        "K-ha5"
+      ],
+      "variantes": [
+        {
+          "description": "Un silence de bibliothèque, avec plein de petits bruits dedans : un craquement, un sifflement, une cloche très loin. Chaque cornet du mur écoute un endroit différent. Sous la fenêtre, trois casiers portent un nom noué.",
+          "fragment": "Aide-mémoire pour la relève. Le grand cornet est pour Ourlet, il grince. Le tordu est pour Lisière. Aucun monde ne fait un bruit sans qu’on le sache ici. Pour le Chant, n’ouvre que les trois casiers du bas : accord de cristal, accord de souffle, accord à rebours. Il n’y en a pas de quatrième, ne cherche pas. J’ai cherché. Lisse."
+        }
+      ]
+    },
+    {
+      "id": "ha6",
+      "voix": "tisserand",
+      "description": "Dès l’entrée, le son s’arrête. Plus de Chant, plus de pas, plus de souffle. J’ouvre la bouche et rien n’en sort. Sur la paroi, le Peigne tressaille au bout de ma main, là où je ne vois aucun fil.",
+      "titre": "Le fil qu’on n’entend pas",
+      "fragment": "Ailleurs, le bruit me couvre. Ici, tu peux me lire. On raconte que la Navette avance toute seule, bien sage sur sa route. C’est faux. À chaque virage, une volonté la tourne. À chaque mise à quai, une main la retient. J’ai demandé si je pouvais le dire. On m’a répondu : pas trop fort. Alors je le noue. Quelqu’un la pilote.",
+      "porte": [
+        "K-ha6"
+      ],
+      "variantes": [
+        {
+          "description": "Le silence est si épais que je m’entends réfléchir. Mes doigts trouvent un fil avant mes yeux, mince, couleur de roche, tendu au ras du mur. Le Peigne s’y accroche sans un bruit.",
+          "fragment": "Question posée au conseil : qui conduit la Navette ? Réponse officielle : son fil la guide, il n’y a personne. Je note ici ce que je sais. J’ai voyagé dedans. Elle a pris un virage plus doucement pour un enfant qui avait mal au cœur. Un fil ne fait pas ça. Il y a quelqu’un aux commandes, et on préfère n’en rien dire. Je cache ce nœud là où personne ne parle."
+        }
+      ]
+    },
+    {
+      "id": "ha7",
+      "voix": "tisserand",
+      "description": "Un cratère si rond qu’il a l’air tourné sur un tour. Je descends la pente, et la moindre pierre qui roule gronde comme un orage. Le Chant arrive de Diapason et repart d’ici trois fois plus gros. Une dalle porte de longues lignes.",
+      "titre": "Les plaintes des voisins",
+      "fragment": "Reçu de Soufflet, par la Navette. Votre Chant nous parvient en pleine tempête, et nos bols dansent sur l’étagère. Vous êtes à l’autre bout du ciel, comment faites-vous ? Réponse : nous avons creusé un cratère en forme de pavillon. Il prend le Chant et il le souffle au loin. Nous sommes contents que ça marche. Attachez vos bols.",
+      "porte": [
+        "K-ha7"
+      ],
+      "variantes": [
+        {
+          "description": "Au centre, je dis mon nom à voix basse, et la pente entière le crie vers les étoiles. Je n’ose plus rien dire. Les bords sont polis, réguliers, comme ceux du cornet que je porte à la ceinture.",
+          "fragment": "Réglage du grand pavillon. Nous avons creusé, poli, écouté, repoli. Au premier essai, le Chant sortait du cratère et mourait à mi-chemin. Au cinquième, un message est arrivé de Soufflet : ils l’avaient, faible mais juste, par-dessus leur vent. Nous avons dansé. Par ici, danser fait un bruit terrible, et ils l’ont eu aussi."
+        }
+      ]
+    },
+    {
+      "id": "na1",
+      "voix": "tisserand",
+      "description": "Un métier à tisser occupe toute la salle. Ses fils traversent la coque, à gauche vers un monde, à droite vers l’autre. Le plancher ronronne. Sur le montant, là où l’on pose la main, le cristal est gravé.",
+      "titre": "La leçon du métier",
+      "fragment": "Première leçon d’Ourdisse. Sur un métier, tu tends d’abord la chaîne, puis la navette passe et repasse dessus. Ici, pareil. Un fil part de Diapason, un autre de Soufflet, il y en a ainsi de monde en monde. Et toi, où es-tu ? Dans la navette. Elle suit le fil, elle va d’un bord à l’autre, et elle ne se perd pas.",
+      "porte": [
+        "F-LIENS"
+      ],
+      "variantes": [
+        {
+          "description": "De près, je comprends les trous dans les murs : les fils entrent d’un côté, sortent de l’autre, et vont se perdre au loin, chacun vers une planète. Toute cette lune glisse dessus. Je lis le montant.",
+          "fragment": "On me dit : Ourdisse, ta lune ne tourne autour de rien. Exact. Elle ne tombe pas, elle ne flotte pas, elle roule sur son fil. Il est noué à un monde par chaque bout, et tous les mondes ont le leur. J’ai fait les coutures. Il fallait bien quelque chose qui passe dessus pour porter les gens et le pain."
+        }
+      ]
+    },
+    {
+      "id": "na2",
+      "voix": "tisserand",
+      "description": "Un siège étroit devant une vitre. Personne dedans, et le coussin est creusé. Un fil sort du mur, traverse la cabine, ressort de l’autre côté. Il fait office de gouvernail. Il bouge un peu, tout seul, dans le virage.",
+      "titre": "Le gouvernail",
+      "fragment": "Tu regardes le siège. Je n’y suis plus. Au début, je tenais le fil à deux mains. Puis je l’ai tenu si longtemps que je ne savais plus où finissaient mes doigts. Un matin, le siège était vide, et la Navette tournait quand même. C’était moi. Je suis dedans, de Diapason à Soufflet. Quand elle penche, c’est que je me retourne.",
+      "porte": [
+        "K-na2"
+      ],
+      "variantes": [
+        {
+          "description": "Le fil du gouvernail est tiède, au contraire de tous les autres. Je le frôle et la lune entière frémit. Sur le siège, une paire de gants à longs doigts, posés à plat, vides.",
+          "fragment": "Assieds-toi, le siège ne me sert plus. J’ai piloté avec les mains, puis avec les bras. Le fil me prenait un peu à chaque voyage, et je le laissais faire, je pilotais mieux. À la fin, il n’est resté que les gants. Je ne suis pas à plaindre. Je sens les deux mondes, un à chaque bout. Tu chatouilles, par contre."
+        }
+      ]
+    },
+    {
+      "id": "na3",
+      "voix": "tisserand",
+      "description": "Des bobines jusqu’au plafond, sanglées par six. Le fil est blanc, neuf, et sent la sève. Aucune n’a été entamée. Un crochet attend près de la trappe, et un bon de livraison est gravé sur une plaque.",
+      "titre": "Le bon de livraison",
+      "fragment": "Chargement : trente bobines, fil neuf, première qualité. Destination : Ourlet. Motif : l’anneau perd ses mailles, il faut le reprendre avant qu’il ne tombe. Une équipe attend sur place avec les aiguilles. À remettre en main propre. En bas de la plaque, la case « reçu » est restée lisse.",
+      "porte": [
+        "K-na3"
+      ],
+      "variantes": [
+        {
+          "description": "Je tire sur un brin : il ne casse pas, il me coupe presque le gant. Du fil jamais servi, en quantité. Entre les bobines, des patrons sont roulés, avec un grand cercle déchiré dessiné dessus. Une plaque dresse la liste.",
+          "fragment": "Rappel au quai. Ces bobines ne sont pas pour les rideaux. Elles vont à Ourlet, pour raccommoder l’anneau, côté usé. On nous en demande trente ce voyage, et trente au prochain. L’étoffe se défait plus vite qu’on ne la reprise, dit le chef d’équipe. Embarquer aussi des aiguilles longues, et de quoi manger pour douze."
+        }
+      ]
+    },
+    {
+      "id": "na4",
+      "voix": "carnet",
+      "description": "Une fenêtre ronde, avec Diapason d’un côté et l’ocre de Soufflet de l’autre. Des points de couleur ont été posés sur la vitre, un par un, pour suivre la route. Une étagère de plaquettes court dessous.",
+      "titre": "La vitre et la plaquette",
+      "fragment": "Je relie les points avec le doigt. La route monte, croise, redescend, croise encore : un huit, couché. Puis je baisse les yeux. Sur l’étagère, une plaquette porte le même dessin, exactement, croisement compris. C’est un mot tisserand, avec des images autour pour les petits : deux mains qui se tiennent, une corde entre deux bateaux. Lien. Cette lune écrit « lien » en grand, tous les jours.",
+      "porte": [
+        "K-na4"
+      ],
+      "variantes": [
+        {
+          "description": "La lune vire doucement, et les deux mondes échangent leur place derrière la vitre. Sur l’étagère, des plaquettes à apprendre, un signe sur chacune. Un trait de peinture suit la trajectoire à même le verre.",
+          "fragment": "Le trait sur la vitre fait deux boucles, une autour de chaque monde, et se croise au milieu. J’ai d’abord cru à un nœud raté. Mais une des plaquettes a la même forme, et sous le signe, des images pour les petits : deux mains qui se tiennent. « Lien. » Je regarde encore la vitre. Leur route n’est pas la plus courte, et je crois savoir pourquoi."
+        }
+      ]
+    },
+    {
+      "id": "na5",
+      "voix": "tisserand",
+      "description": "Un fil pend du plafond, tout en petits nœuds serrés, par paquets : des nombres. Il se balance d’un côté, puis de l’autre, au rythme des virages. Au milieu exact, un nœud est teint en rouge.",
+      "titre": "Le fil des chiffres",
+      "fragment": "Tenue de route. Première boucle du huit, rien à signaler. Seconde boucle, rien. Au milieu, là où la route se recoupe, attention : la Navette lâche presque son fil. C’est l’endroit pour qui descend à la Bourre. Mets-toi à la trappe, attends le croisement, saute droit devant. Avant ou après, tu sautes dans le vide. Nous avons perdu deux sacs comme ça.",
+      "porte": [
+        "F-NAVETTE-SAUT"
+      ],
+      "variantes": [
+        {
+          "description": "Je compte les nœuds : une montée, une descente, les mêmes à l’envers. Au centre, un nœud double, rouge, plus usé que tout le reste. La coque a un petit hoquet quand nous passons le milieu.",
+          "fragment": "Compte du voyage, au croisement. Passagers descendus en marche : trois, tous pour la Bourre. On ne s’y arrête pas, on y passe au plus près, au moment où le huit se croise. Ils ont pris leur élan et sauté. Bras levés à l’arrivée, donc tout va bien. Au retour, même endroit, même saut. Fermer la trappe derrière soi, on gèle."
+        }
+      ]
+    }
+  ]
+}

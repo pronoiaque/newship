@@ -385,7 +385,7 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 - `src/rendu/` : scène, tuiles des corps, cockpit. `src/ui/` : HUD, casque, carte, journal, menu.
 - `src/audio/` : drone, souffle, chant, babil, Web Speech, voix enregistrées, musique.
 - `src/engine/` : moteur WebGPU/WebGL2, scaling adaptatif, origine flottante (socle M1).
-- `tools/` : validateur de l'univers, squelettes `generate-voices.ts` et `generate-content.ts`.
+- `src/recits/` : textes des lieux et des fins. `tools/` : validateur de l'univers, contrôle des récits, voix.
 
 ## Écarts et dettes connus
 
@@ -396,8 +396,8 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
   `docs/AMBIANCES-SONORES.md` §9 (S-8). La mélodie de Claie vient de `src/jeu/accords.ts` : Osier la
   joue au réveil, Reflux à l'envers, Soufflet sur son rythme. Le Chant et les carillons sont en ré.
   Restent : les autres mondes, un motif de supernova, le Métier. Coût à mesurer sur mobile.
-- **Dialogues longs** : `tools/generate-content.ts` est un squelette (EVO-03) ; le jeu utilise
-  les indices et textes de `universe.json`.
+- **Récits (M5)** : 262 lieux, dix fichiers d'habitants et trois fins sont écrits (`docs/RECITS.md`). Restent à
+  enregistrer (`docs/VOIX.md`) ; les fins se lisent dans le carnet, leurs scènes ne sont pas encore jouées dans le monde.
 - Le bundle reste lourd (Babylon par chemins profonds) : passe d'allègement à faire.
 - WebGPU : erreur bénigne « Destroyed texture … used in a submit » quand le scaling automatique
   change la résolution avec le pipeline de post-traitement (absente au banc, scaling figé).

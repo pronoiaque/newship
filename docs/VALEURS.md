@@ -871,6 +871,22 @@ Informations portées par des objets (bracelet, carnet, ruban, verrière, étiqu
 | `PNJ.appointNuit` | 0.05 |
 | `PNJ.appointJour` | 0.3 |
 
+## [recits]
+
+| Clé | Valeur | Rôle |
+|---|---|---|
+| `RECITS.apresMidi_s` | 600 | les habitants changent de propos |
+| `RECITS.rouge_s` | 1140 | le ciel rougit, les villageois rentrent |
+| `RECITS.descriptionMin` | 20 | mots |
+| `RECITS.descriptionMax` | 45 | mots |
+| `RECITS.fragmentMin` | 25 | mots |
+| `RECITS.fragmentMax` | 70 | mots |
+| `RECITS.descriptionCar` | 300 | caractères, page gauche du carnet |
+| `RECITS.fragmentCar` | 460 | caractères, page droite |
+| `RECITS.titreCar` | 44 | caractères, une ligne |
+| `RECITS.repliqueCar` | 170 | caractères, ruban de parole |
+| `RECITS.finCar` | 420 | caractères, une page de fin |
+
 ## [voix]
 
 | Clé | Valeur |

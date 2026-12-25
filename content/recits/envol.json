@@ -1,0 +1,423 @@
+{
+  "arc": "envol",
+  "lieux": [
+    {
+      "id": "os1",
+      "voix": "vannier",
+      "description": "Sous la Hune, ça sent la cire et la poussière chaude. Des cordes luisantes dorment dans leurs casiers. Au milieu, sous une cloche de verre, la Navette d’ivoire. Le télescope vise la Veilleuse, œilleton usé par les cils.",
+      "titre": "Le cahier de l’étagère",
+      "fragment": "Le peigne à fil, dents de cuivre : à toi, ne le rends pas. Passe-le le long d’une corde du ciel. Il accroche à chaque nœud, et ça fait des mots. Autre chose. Vu au télescope, trois matins de suite : un point noir qui vient frôler l’étoile. J’ai nettoyé la lentille. Il y est encore.",
+      "porte": [
+        "F-PEIGNE",
+        "R-GRAINE"
+      ],
+      "variantes": [
+        {
+          "description": "La cloche de verre a une trace de doigts, à ma hauteur. Je ne me rappelle pas l’avoir faite aujourd’hui. Les cordes du musée luisent dans leurs casiers, et le télescope attend, tourné vers l’étoile.",
+          "fragment": "Inventaire de la Hune. Une navette d’ivoire, sous sa cloche, à ne pas toucher. Un peigne de cuivre, pour les cordes : il suit le fil, il bute sur les nœuds, et chaque nœud se lit. Un télescope, qui montre une saleté noire au bord de la Veilleuse. Essuyé deux fois. La saleté bouge toute seule. Ce n’est donc pas une saleté."
+        }
+      ]
+    },
+    {
+      "id": "os2",
+      "voix": "vannier",
+      "description": "La rampe craque sous mes pas, tressée serrée, luisante de résine. Au bout, la Nasse tire sur son amarre. Elle a trois rustines neuves, et une vieille que Jonc refuse de changer. Le nœud m’arrive à hauteur du nez.",
+      "titre": "L’étiquette de l’amarre",
+      "fragment": "C’est Jonc qui écrit, donc lis. Une boucle, une deuxième par-dessus, un tour mort autour du piquet. Tu tires le bout court et l’amarre s’en va toute seule. Si tu dois forcer, tu as fait un nœud à linge, recommence. Le siège est réglé pour tes jambes et pour celles de personne d’autre. La Nasse est à toi.",
+      "porte": [
+        "F-NOEUD-ENVOL"
+      ],
+      "variantes": [
+        {
+          "description": "Ça sent le cuivre chaud et la résine fraîche. La toile de la Nasse claque par petits coups, la manche à air lui répond. Autour du piquet, l’amarre fait un gros nœud brun, lustré par les mains de Jonc.",
+          "fragment": "Pour refaire le nœud, compte sur tes doigts, tu en as trois, c’est juste ce qu’il faut : première boucle, deuxième boucle, tour mort. Pour partir : un coup sec sur le bout court, et tout lâche. J’ai vu Jute en faire quatre, de boucles. Jute a passé la matinée au sol. À partir d’aujourd’hui, cette Nasse, c’est la tienne. Ramène-la. Jonc."
+        }
+      ]
+    },
+    {
+      "id": "os3",
+      "voix": "tisserand",
+      "description": "La margelle est froide, couverte de mousse. Je parle dedans. L’eau garde ma voix un moment, puis en rend une autre, plus basse. Un fil pâle descend le long de la paroi et disparaît dans le noir.",
+      "titre": "Le nœud sous la margelle",
+      "fragment": "Nous avons laissé la navette là où une main finirait par la trouver. Petite, en ivoire, sans mode d’emploi. À qui la touchera, nous devons au moins cet avis : tu n’oublieras pas. Ni ce qui est bon à garder, ni le reste. J’aurais voulu nouer ceci plus près d’elle. Il n’y avait qu’un puits.",
+      "porte": [
+        "F-NAVETTE-IVOIRE"
+      ],
+      "variantes": [
+        {
+          "description": "Le seau est percé, la corde est neuve. Quand je me penche, un murmure monte de l’eau, trop bas pour être une grenouille. Quelque chose brille contre les pierres, entre deux touffes de fougère.",
+          "fragment": "Question posée ici, parce que ça résonne : que garde une main qui s’est posée sur la navette d’ivoire ? Les autres ont répondu : tout. J’ai fait répéter. Tout ce qu’elle vivra ensuite, et pour longtemps. Alors je noue une demande pour elle. Souviens-toi aussi des choses qui font rire."
+        }
+      ]
+    },
+    {
+      "id": "os4",
+      "voix": "vannier",
+      "description": "Des lanternes vertes pendent entre les maisons-paniers. Ça sent la soupe et l’osier mouillé. Au milieu de la place, la fontaine porte une margelle gravée, polie par des générations de derrières.",
+      "titre": "La margelle de la fontaine",
+      "fragment": "Ici s’arrêtèrent Mère Vergette, ses sept neveux et une chèvre. Une corde du ciel était tombée dans la nuit. Ils l’ont suivie onze jours sans savoir ce qu’il y avait au bout. Au bout, il y avait de l’eau et des saules. La chèvre s’est couchée, on a bâti Claie autour d’elle. Cela fait trois cents ans cette année.",
+      "porte": [
+        "K-os4"
+      ],
+      "variantes": [
+        {
+          "description": "Deux enfants jouent à chat perché sur les bancs tressés. Une vieille lanterne goutte dans la fontaine et l’eau en devient verte. Je m’assois sur la margelle, et je sens des lettres sous mes doigts.",
+          "fragment": "Cette pierre est celle des trois cents ans. Celle des cent ans est perdue, celle des deux cents cale une armoire. Claie fut fondée par des marcheurs qui longeaient une corde du ciel, tombée en travers des collines. Elle luisait, ils avaient de bonnes jambes. Prière de ne pas attacher de chèvre à la pierre."
+        }
+      ]
+    },
+    {
+      "id": "os5",
+      "voix": "carnet",
+      "description": "Les troncs sont gros comme des maisons et se suivent, droits comme les piquets d’une clôture. L’ombre est verte, la mousse boit le bruit de mes pas. Entre deux racines, un nœud pâle dépasse.",
+      "titre": "Le nœud entre les racines",
+      "fragment": "Les racines ne plongent pas. Elles courent toutes dans le même sens et s’enroulent autour d’un fil enterré, du même ivoire que les cordes du ciel. Il brille là où elles le tètent. Un jeune saule, trois pas à côté, est resté maigre comme une canne. Les géants, eux, suivent la ligne jusqu’en haut de la combe.",
+      "porte": [
+        "K-os5"
+      ],
+      "variantes": [
+        {
+          "description": "Il pleut des feuilles minces, une par une. J’avance d’un saule géant au suivant sans jamais avoir à tourner. Ma botte bute sur une bosse dure, lisse, trop claire pour être une racine.",
+          "fragment": "Je gratte la mousse autour du nœud. Le fil continue sous la terre, ivoire, tendu, et il bat doucement. À chaque battement, les feuilles remuent au-dessus de moi, puis sur l’arbre d’après, puis plus loin. Toute la rangée boit à la même ficelle. Je rebouche le trou à deux mains, par politesse."
+        }
+      ]
+    },
+    {
+      "id": "os6",
+      "voix": "vannier",
+      "description": "L’établi disparaît sous les copeaux de cuivre. Un pot de résine fait des bulles sur le feu, lentement. Des outils pendent au mur, chacun dans son contour dessiné au charbon. Il manque le marteau, et le contour du marteau.",
+      "titre": "Le carnet d’atelier de Jonc",
+      "fragment": "Réacteur de la Nasse, pour qui demandera. Les tuyères, c’est du chaudron. Le berceau, c’est moi. Le cœur, non. Il vient de Pelote, un morceau d’un seul tenant remonté par les mineurs, sans soudure ni coup de marteau. Du travail de Tisserand. J’ai voulu en faire un pareil. Ça a donné une passoire, elle sert encore.",
+      "porte": [
+        "K-os6"
+      ],
+      "variantes": [
+        {
+          "description": "Une bouilloire siffle, ou bien c’est la soupape posée à côté. Le tablier brûlé de Jonc pend à la porte. Sur l’établi, un carnet taché de résine s’ouvre tout seul à la même page.",
+          "fragment": "Démonté, graissé, remonté. Il me reste une vis. Le gros œuf de cuivre du milieu, je n’y touche pas, il n’est pas de chez nous. Les Tisserands l’ont fait, Pelote l’a gardé, un mineur me l’a échangé contre deux jambons. Sans lui, la Nasse est un panier à linge. Avec lui, elle tousse et elle vole."
+        }
+      ]
+    },
+    {
+      "id": "os7",
+      "voix": "vannier",
+      "description": "Le pollen me chatouille le nez. Il monte en colonnes dorées au-dessus de la colline, s’arrête, retombe en pluie. L’herbe est couchée en ronds. Au milieu, un poteau penche, gravé de haut en bas.",
+      "titre": "Le poteau aux encoches",
+      "fragment": "Quarante encoches, une par seconde. Pose le doigt en bas quand la brise se lève et monte sans te presser. À la dernière, elle se lève de nouveau. Mets-toi dans la colonne de pollen : elle a soulevé la charrette de Rotin, elle soulèvera bien ta coque. Les pilotes pressés partent à vingt. On les retrouve dans la haie.",
+      "porte": [
+        "F-BRISES"
+      ],
+      "variantes": [
+        {
+          "description": "Mon chapeau s’envole, reste un instant suspendu dans une colonne d’or, puis me revient. L’air sent le miel et la poussière. Sur le poteau, on a gravé un avis, puis un autre par-dessus.",
+          "fragment": "Avis aux pilotes. Là où le pollen grimpe, l’air grimpe aussi. Il pousse, il cesse, et il repousse quarante secondes après la fois d’avant. Place ton panier dessous et laisse la colline faire la moitié du décollage. Avis aux autres : ne plus étendre de linge ici. On cherche encore deux draps et une culotte."
+        }
+      ]
+    },
+    {
+      "id": "os8",
+      "voix": "vannier",
+      "description": "Il y a des cartes jusqu’au plafond, punaisées les unes sur les autres. Ça sent l’encre et le pain oublié. Deux bols sur la table. Dans un coin de la plus grande carte, un point rouge, entouré, sans légende.",
+      "titre": "Le carnet de relevés de Rotin",
+      "fragment": "Relevé des cordes du ciel, vues de mon toit, par temps clair. La première va sur Bobine, un enfant la trouverait. La deuxième se cache derrière la colline. La troisième m’a coûté un an : elle vise entre deux planètes, là où il n’y a rien. Rien, sauf la Bourre. Je l’ai repassée à l’encre. Elle n’a pas bougé.",
+      "porte": [
+        "K-os8"
+      ],
+      "variantes": [
+        {
+          "description": "La cabane penche, les cartes pendent droit, et c’est la cabane que je crois. Un compas est resté ouvert sur la table. Rotin a tiré des traits fins depuis Osier, dans tous les sens, à la règle.",
+          "fragment": "Pour qui reprendra mes cartes. Les traits fins sont les cordes du ciel qu’on voit d’Osier. J’ai tracé tout ce que mes yeux permettent. Suis celle du haut avec la règle : elle sort de la feuille, traverse ma table et tombe pile sur la Bourre, chez les cailloux de fibres. Pourquoi là ? J’ai demandé aux cailloux. J’attends."
+        }
+      ]
+    },
+    {
+      "id": "os9",
+      "voix": "carnet",
+      "description": "On descend sous les racines, tête baissée. Il fait frais, ça sent la terre. Des bouts de fil ivoire reposent sous verre, chacun avec son étiquette, d’une belle écriture très sûre d’elle.",
+      "titre": "Les étiquettes du Musée bas",
+      "fragment": "« Corde à linge ancienne. » Je passe le Peigne : c’est une lettre, on y demande pardon. « Ficelle à saucisson. » C’est une dispute. « Lacet. » Un poème, assez long. Au dernier casier, une étiquette d’une autre main : « Trouvé sur une lune lointaine, près de fresques qui ne se voient qu’au jour. »",
+      "porte": [
+        "K-os9",
+        "R-FRESQUES"
+      ],
+      "variantes": [
+        {
+          "description": "Une racine traverse le plafond et sert de portemanteau. Sous les vitres, des morceaux de fil, courts, pâles, bien alignés. Une pancarte prie de ne rien toucher, une autre de ne rien croire.",
+          "fragment": "Douze bouts de fil, douze usages proposés : bride, mèche, lacet. Le Peigne accroche sur tous. La bride raconte une journée de pluie. La mèche compte des gens et s’arrête au milieu d’un nom. Ça n’a jamais rien attaché. Au dos d’un carton, je trouve : « Lune très loin d’ici. Fresques. Venir de jour, sinon on ne voit rien. »"
+        }
+      ]
+    },
+    {
+      "id": "os10",
+      "voix": "carnet",
+      "description": "La falaise est coupée net, rousse et grise, en tranches fines. De l’eau suinte entre les couches. Tout en bas, l’argile dessine des bosses régulières, qui ne ressemblent ni à des racines ni à des coquilles.",
+      "titre": "La tranche d’argile",
+      "fragment": "En haut, une croûte mince avec des tessons, des clous, un manche de cuillère. Tous les Vanniers tiennent dans l’épaisseur de ma main. Je descends l’échelle, longtemps. Au pied, changés en pierre, des nœuds. Le Peigne accroche encore sur l’un d’eux. Entre eux et la première cuillère, il y a toute la falaise.",
+      "porte": [
+        "K-os10"
+      ],
+      "variantes": [
+        {
+          "description": "Une échelle descend le long de l’argile, barreau après barreau, avec une planche pour les fatigués. Le vent sent la pluie. Plus je descends, plus la terre est dure sous mes doigts, et plus elle est froide.",
+          "fragment": "Je compte les couches au pouce. Une seule pour nous : de la suie, un hameçon, un panier brûlé. Dessous, j’en compte quatre-vingts, et je perds le fil. C’est là qu’il est, justement, le fil. Pétrifié, noué de la même façon que les cordes du ciel. Les Tisserands sont passés ici quatre-vingts couches avant mes ancêtres."
+        }
+      ]
+    },
+    {
+      "id": "os11",
+      "voix": "vannier",
+      "description": "L’eau glisse sans bruit, couleur de thé. Les pierres du gué sont tièdes. Une feuille passe devant moi, puis une autre, avec le même trou au même endroit. Je crois bien que c’est la même.",
+      "titre": "La planche du gué",
+      "fragment": "Ne demande pas où est l’aval. Mon bouchon part à gauche et revient par la droite, sans avoir viré. On a tendu une corde toute droite vers le moulin : elle s’est rattachée à son propre piquet. Sous le gué, il y a un nœud gros comme un four. L’espace s’enroule autour et l’eau suit l’espace. On pêche dessus, on ne creuse pas.",
+      "porte": [
+        "K-os11"
+      ],
+      "variantes": [
+        {
+          "description": "Un pêcheur a laissé sa canne coincée entre deux pierres. Le bouchon s’éloigne sur l’eau lente, je le suis des yeux, et je dois me retourner pour le voir arriver.",
+          "fragment": "Règlement du gué. Barque perdue : attendre, elle repassera. Marcheur perdu : pareil. La rivière tourne autour d’un nœud enfoui sous la grosse pierre, et l’eau va droit, c’est l’endroit qui est tordu. Le géomètre est parti tout droit avec sa chaîne. Il s’est rejoint par-derrière. Il s’est présenté."
+        }
+      ]
+    },
+    {
+      "id": "os12",
+      "voix": "carnet",
+      "description": "Le hamac se balance encore, la toile a gardé la forme de mon dos. Au-dessus, le grand saule laisse passer la lumière par ses trous habituels. Un carillon de coquilles hésite, puis sonne.",
+      "titre": "La page du réveil",
+      "fragment": "Je me réveille, je ne réfléchis pas, je cours à la Hune. Tout s’est remis en place : la poussière sur la cloche, les bols, la rustine que j’avais arrachée. Je glisse la main sous le verre. La Navette d’ivoire a la chaleur d’un œuf qu’on vient de ramasser. C’était pareil au réveil d’avant. Et à celui d’avant.",
+      "porte": [
+        "K-os12"
+      ],
+      "variantes": [
+        {
+          "description": "Une fourmi traverse la corde du hamac, toujours la même corde. Il fait doux. En bas, le village commence sa journée avec un bruit de seaux, et je sais lequel va se renverser.",
+          "fragment": "Expérience. Réveil, ascenseur, musée, sans saluer personne. Le verre de la cloche est froid, le socle aussi. La Navette d’ivoire, dessous, est tiède. Au réveil suivant, je cours plus vite : tiède. Au suivant, je traîne exprès : tiède. La matinée recommence à neuf pour tout le monde. Elle, elle n’a pas eu le temps de refroidir."
+        }
+      ]
+    },
+    {
+      "id": "pe1",
+      "voix": "vannier",
+      "description": "Trois cabanes d’osier se serrent contre le roc, haubanées de partout. L’ombre leur passe dessus à toute vitesse. Au fond de la plus grande, une étagère : des cahiers, une théière, une seule tasse.",
+      "titre": "Les cahiers de Sisal",
+      "fragment": "Cahier neuf, le quatorzième. Passages : deux de plus. Ce que c’est : je ne sais pas. J’avais mis « oiseau », il n’y a pas d’oiseau sur Pelote. J’avais mis « poussière dans l’œil », j’ai changé d’œil. Je veille, je fais ma croix, je bois mon thé. Un jour, quelqu’un de malin lira tout ça. Qu’il monte m’expliquer. Sisal.",
+      "porte": [
+        "K-pe1"
+      ],
+      "variantes": [
+        {
+          "description": "La porte s’ouvre avec le pied, le loquet est cassé. Dedans, un lit étroit, une fenêtre immense. Des cahiers tapissent le mur jusqu’au toit, et le dernier sert de dessous de théière.",
+          "fragment": "Colonne de gauche : ce qui passe devant ma lune. Colonne de droite : ce que c’est. La gauche est pleine depuis des années. À droite, j’ai « non », « pas un nuage », « demander à Chanvre », « Chanvre ne sait pas ». Si tu me relaies, continue à gauche. À droite, écris petit, il reste de la place, hélas. Sisal."
+        }
+      ]
+    },
+    {
+      "id": "pe2",
+      "voix": "vannier",
+      "description": "Le puits de mine est étayé en osier, ce qui ne rassure qu’à moitié. Des plaques rousses brillent dans la roche. J’en frappe une du doigt, et le son dure, dure, presque une voix.",
+      "titre": "Le carnet du chef mineur",
+      "fragment": "On dit cuivre, parce qu’on est pressés. Le cuivre se trouve en veines. Ici, ce sont des plaques arrondies, moulées pour des doigts plus longs que les nôtres. Garance en a fait une louche. La louche a frôlé une corde du ciel. Depuis, elle marmonne des bouts de phrases, la nuit, loin de toute corde. On l’a mise dehors.",
+      "porte": [
+        "K-pe2"
+      ],
+      "variantes": [
+        {
+          "description": "Des paniers de débris attendent la remontée, triés par taille. Rien n’a l’air cassé au hasard : les bords sont ronds, doux au toucher. Un casque pend à l’entrée, avec une fleur dessus.",
+          "fragment": "Consigne : ne plus poser les paniers contre les cordes du ciel. La corde raconte, le métal retient, et après il rabâche. Hier, un clou nous a récité tout un bonjour en langue de nœuds. Je le dis aux jeunes, ce n’est pas du minerai. Les Tisserands l’ont mélangé, coulé, poli. Prix au panier : inchangé."
+        }
+      ]
+    },
+    {
+      "id": "pe3",
+      "voix": "vannier",
+      "description": "La Veilleuse se lève, je pose mon sac, elle se couche. Autour du cadran, l’ombre tourne à la vitesse d’un chien qui cherche sa place. Deux sabliers attendent sur une petite étagère, sous un auvent.",
+      "titre": "Les sabliers du cadran",
+      "fragment": "Mode d’emploi. Le grand sablier, c’est une journée d’ici, nuit comprise. Deux minutes. Le petit, c’est le jour tout seul : une minute, après tu ne vois plus tes pieds. Alors pars à l’aube, garde l’étoile sur la même joue et ne t’arrête pas pour tes lacets. Moi, je me suis arrêté une fois. J’ai la bosse. Rotin.",
+      "porte": [
+        "F-PELOTE-JOUR"
+      ],
+      "variantes": [
+        {
+          "description": "Il fait jour, il fait nuit, il fait jour. Le cadran est taillé dans le roc et son aiguille d’osier vibre un peu. Mon ombre file sur la pierre sans m’attendre.",
+          "fragment": "Emploi du temps de la lune. Lever, déjeuner, coucher : une minute. Nuit : une minute. Et on remet ça. J’ai arrêté de dire bonjour, je ne faisais plus que ça. Pour aller d’un rocher à l’autre, pars avec le bord du jour et avance à son pas. Si ton ombre s’allonge, tu traînes. Si tu ne la vois plus, assieds-toi. Sisal."
+        }
+      ]
+    },
+    {
+      "id": "pe4",
+      "voix": "vannier",
+      "description": "Une lunette de laiton vise le ciel, le pied calé avec un caillou. Dessous, un gros registre, fermé par une cordelette toute en nœuds. Des croix dépassent jusque dans les marges.",
+      "titre": "Le registre à la cordelette",
+      "fragment": "Une ligne par veille, une colonne par heure. Je croyais trouver des croix partout. Elles sont toutes dans la même colonne, l’une sous l’autre, de la première page à la dernière. À côté, mon mot à moi : « noir, rond, revient ». J’ai essayé de veiller à d’autres heures, pour être honnête. Rien. J’ai très bien dormi. Sisal.",
+      "porte": [
+        "K-pe4"
+      ],
+      "variantes": [
+        {
+          "description": "Le siège est un panier retourné, creusé au bon endroit. L’œilleton de la lunette sent le thé. Sur le registre, une main a serré des dizaines de petits nœuds, bien égaux, le long d’une cordelette.",
+          "fragment": "Une croix par passage, un nœud par croix, comme ça si le cahier brûle il me reste la ficelle. C’est une chose noire et ronde. Elle passe, elle s’en va, elle revient. J’ai mis toutes mes pages d’horaires l’une sur l’autre, devant la lampe : les croix se recouvrent, on n’en voit plus qu’une. Je connais des gens moins ponctuels. Sisal."
+        }
+      ]
+    },
+    {
+      "id": "pe5",
+      "voix": "vannier",
+      "description": "La crevasse avale la lumière d’un coup. Des lanternes vertes s’y enfoncent de loin en loin, pendues à des pitons. Ça sent la mousse et la pierre froide. Au fond, ça luit d’une autre couleur.",
+      "titre": "Le carnet de descente",
+      "fragment": "Dernière lanterne, plus de corde. Et pourtant il y en a une, là, qui n’est pas à nous. Elle sort du roc, tendue à bloc, et file par la fente tout droit vers Osier. J’ai mis la joue dessus, elle tire des deux côtés. À la lunette, de là-haut, on voit l’autre bout : il rentre dans nos collines. Un point de couture, quoi. Un grand.",
+      "porte": [
+        "K-pe5"
+      ],
+      "variantes": [
+        {
+          "description": "Les pitons sont plantés tous les trois mètres, puis tous les deux, puis très près : on devine où la peur est venue. Un carnet de toile cirée se balance au dernier.",
+          "fragment": "Au fond, la lune est percée. Un fil passe par le trou, fait trois tours dans la roche, un nœud d’arrêt, et repart vers Osier qu’on aperçoit par la fente. Ma mère faisait pareil avec mes boutons. Je comprends mieux pourquoi Pelote ne s’est jamais sauvée. J’ai vérifié que le nœud tenait. Avec les yeux."
+        }
+      ]
+    },
+    {
+      "id": "pe6",
+      "voix": "vannier",
+      "description": "La galerie débouche dans une cavité ronde et lisse, sans un coup de pioche. Au centre, un creux garde la forme de ce qu’on en a retiré. Ma voix y revient avec un petit retard.",
+      "titre": "Le carnet du dernier palier",
+      "fragment": "Pour Jonc, avec la pièce. Elle était logée à l’arrière d’une coque en ivoire, longue, pointue aux deux bouts. Une navette de Tisserands, si tu veux mon avis, et ceci la poussait. Attention, ça écoute : dès qu’une corde du ciel passe à côté, ça grésille et ça tremble. Mets ça dans ta Nasse, et ta Nasse entendra les cordes.",
+      "porte": [
+        "K-pe6"
+      ],
+      "variantes": [
+        {
+          "description": "Une coque fine comme une coquille est prise dans la roche, ouverte, vide. Je pourrais m’y allonger deux fois en longueur. À l’arrière, un berceau de métal roux n’a plus rien à porter.",
+          "fragment": "Jonc demande à quoi servait son œuf de cuivre. Réponse : à pousser la navette des Tisserands qui est là, dans le mur, pas un panier. Jonc demande si c’est grave que ça grésille près des cordes du ciel. Réponse : non, ça les entend. Quand ton réacteur parle, arrête de taper dessus et tends l’oreille. Jambons bien reçus."
+        }
+      ]
+    },
+    {
+      "id": "fa1",
+      "voix": "vannier",
+      "description": "Plus rien ne pèse. Mon cahier flotte, ma lanterne flotte, mon estomac hésite. Au milieu du Fanal, une flamme brûle dans sa cage de brins. Des perches et des anneaux montent autour, jusqu’au toit.",
+      "titre": "Le manuel de l’école",
+      "fragment": "Leçon une. Nager ne sert à rien, tout le monde essaie. Ta combinaison porte un jetpack : un petit coup pour partir, le même coup en face pour t’arrêter. Vise une perche, pousse, laisse glisser, attrape. Leçon deux : la même chose, sans crier. Quand tu iras d’anneau en anneau jusqu’en haut, l’école est finie.",
+      "porte": [
+        "F-EVA"
+      ],
+      "variantes": [
+        {
+          "description": "Une cage d’osier, cabossée à hauteur de casque, et une flamme dedans qui éclaire mes gants. Je lâche la perche pour voir, et je m’éloigne tout doucement sans avoir rien décidé.",
+          "fragment": "Registre des élèves. Jonc : trois séances, a percuté la cage. Rotin : une séance, a évité la cage et percuté l’instructeur. À retenir : ici, on ne tombe pas et on ne nage pas. Entre deux perches, seul le jetpack te mène quelque part. Un coup bref pour y aller, un coup bref dans l’autre sens pour y rester. Casque propre exigé au retour."
+        }
+      ]
+    },
+    {
+      "id": "fa2",
+      "voix": "carnet",
+      "description": "La nacelle est en vieil osier verni, rayée par des boucles de ceinture. Des noms courent tout le long du bord, chacun d’une main différente. Je les lis en tournant, sans lâcher la rambarde.",
+      "titre": "Le bord de la nacelle",
+      "fragment": "Chaque pilote a gravé son nom et deux dates, un départ, un retour. Rotin a dessiné une petite fleur entre les siennes. Vient le nom de Vime. La date du départ est nette, elle a dix ans. À la place du retour, le bois est gratté au couteau, puis poncé. Du bout du doigt, je sens qu’il y avait des chiffres.",
+      "porte": [
+        "K-fa2"
+      ],
+      "variantes": [
+        {
+          "description": "Le bois craque quand Osier passe devant l’étoile et que l’ombre arrive. Il y a deux places assises, un crochet pour le casse-croûte, et une foule de noms gravés à la pointe.",
+          "fragment": "Vime appuyait fort. Son nom est le plus profond du bord, avec un départ vieux de dix ans. Une autre date suivait. On l’a effacée à la lame, longuement : il reste un creux clair où mon ongle se perd. Prévue, puis reprise ? Écrite trop tôt ? Tous les autres ont leurs deux dates. Certains ont même ajouté leur déjeuner."
+        }
+      ]
+    },
+    {
+      "id": "fa3",
+      "voix": "vannier",
+      "description": "L’antenne est une longue hampe qui enfile six cercles, de plus en plus petits. Elle tourne le dos à Osier et regarde dehors, au-delà d’Ourlet. À son pied, une boîte à engrenages laisse pendre une cordelette nouée.",
+      "titre": "La cordelette de l’antenne",
+      "fragment": "La machine fait un nœud à chaque signal reçu. J’ai mesuré l’écart : vingt-deux minutes. Le suivant : vingt-deux minutes. J’ai changé de montre. Ça vient des Confins, où personne n’habite, que je sache. Soit c’est une pendule, soit c’est quelqu’un de très patient. J’ai répondu bonjour. Pas de nœud en plus.",
+      "porte": [
+        "K-fa3"
+      ],
+      "variantes": [
+        {
+          "description": "Un petit marteau attend, levé, au-dessus d’une boîte à engrenages. La cordelette qui en sort flotte derrière l’antenne sur toute sa longueur. Je la fais glisser entre mes doigts : les nœuds sont espacés pareil.",
+          "fragment": "Pour la relève. Le bruit vient du bord du système, des Confins, pile dans l’axe de la perche. Un battement, puis plus rien pendant vingt-deux minutes. C’est la bonne durée pour une sieste : je noue la cordelette à mon orteil et elle me réveille. Je n’ai jamais manqué un signal. Il n’a jamais manqué mon orteil."
+        }
+      ]
+    },
+    {
+      "id": "bo1",
+      "voix": "vannier",
+      "description": "J’ai trois horizons, et ils ne sont pas d’accord. Une seule corde énorme se noue au-dessus de ma tête, ou peut-être sous mes pieds. Ma lanterne pend de travers, bien droite de son point de vue.",
+      "titre": "Le graffiti de l’Écheveau",
+      "fragment": "Jute, premier passage. J’ai lâché ma gourde, elle est tombée de côté et s’est collée à une corde du ciel. J’ai sauté pour la reprendre, même trajet, même corde. Le bas, ici, c’est la corde la plus proche. Dessus, dessous, autour, on a toujours les pieds vers elle. Le reste de la lune ne s’en mêle pas. Gourde récupérée.",
+      "porte": [
+        "F-GRAV-FIL"
+      ],
+      "variantes": [
+        {
+          "description": "Un caillou passe devant mon nez, change d’avis et part vers la gauche. La corde se dresse, se croise avec elle-même, plus haute que la Hune. Une paroi, qui était un sol tout à l’heure, porte des lettres gravées.",
+          "fragment": "Avis à qui a mal au cœur : c’est normal, vise ailleurs que mes bottes. Choisis une corde du ciel et dis-toi que c’est par terre. Elle est d’accord, elle t’attire. Passe à une autre, et par terre change avec toi. Rotin m’a fait la conversation la tête en bas, sans perdre son chapeau. Il était debout sur son fil, moi sur le mien."
+        }
+      ]
+    },
+    {
+      "id": "bo2",
+      "voix": "tisserand",
+      "description": "Le nœud pend au milieu d’une salle ronde, gris, gros comme une maison. Une rampe à ciel ouvert y descend, ou y monte. En me penchant, je vois passer la Veilleuse dans l’ouverture, toute petite.",
+      "titre": "Le brin du dessous",
+      "fragment": "Moi, Lisse, je tiens le compte. On me demande qui a serré ce nœud. Il l’était déjà quand la Veilleuse n’était encore qu’un nuage froid. De ce brin, Trame l’a regardée prendre, comme on regarde prendre un feu. Elle a fumé longtemps. Puis elle a donné sa première lumière, et le nœud l’a reçue.",
+      "porte": [
+        "K-bo2"
+      ],
+      "variantes": [
+        {
+          "description": "Tous les fils de Bobine finissent par passer ici. Ils plongent dans le nœud et ressortent plus pâles. Je pose la main dessus. C’est lisse, usé, froid comme un galet au fond d’un puits.",
+          "fragment": "Lisse, pour mémoire. On me demande l’âge du nœud. Je réponds : comptez l’âge de l’étoile, puis remontez encore. Il a attendu serré, dans le noir, sans rien pour l’éclairer. La première lumière qu’il a reçue de la Veilleuse, c’était aussi la première qu’elle donnait."
+        }
+      ]
+    },
+    {
+      "id": "bo3",
+      "voix": "tisserand",
+      "description": "Le fil part du sol et tourne autour de la lune, un tour après l’autre, jusque derrière l’horizon. Il est large ici comme un sentier de chèvre. À l’endroit où il commence, un nœud plat, usé par des pieds.",
+      "titre": "Le nœud du départ",
+      "fragment": "On envoie ici les apprentis qui ont le vertige. Pose le pied, marche. Tu passeras le ventre de la lune, tu te retrouveras de l’autre côté, sous ceux que tu as quittés, et tu n’auras rien senti. Le fil te garde contre lui d’un pôle à l’autre. Personne n’est encore tombé. Arrivé en haut, on fait signe. C’est l’usage.",
+      "porte": [
+        "K-bo3"
+      ],
+      "variantes": [
+        {
+          "description": "Rien ne pousse sur Bobine, et il n’y a pas un bruit. Seulement ce fil qui s’enroule vers le pôle, pâle, avec des marques de pas très longs. Je pose les miens dedans, il m’en faut deux.",
+          "fragment": "J’ai compté mes pas du sud jusqu’au nord. Quatre mille, et pas un pour me rattraper. À mi-chemin, je me suis dit que je marchais la tête en bas. En bas pour qui ? Le fil était sous mes pieds et m’y tenait. Mes amis attendaient au pôle, tournés du mauvais côté. Je les ai fait sursauter. Lisse, sixième jour sur Bobine."
+        }
+      ]
+    },
+    {
+      "id": "bo4",
+      "voix": "tisserand",
+      "description": "Un seul fil quitte la lune, tendu vers Osier, ronde et verte là-bas. Il tremble sans que rien le touche. Le rocher où il s’attache bourdonne jusque dans mes dents.",
+      "titre": "La pierre d’attache",
+      "fragment": "Trame, après la dispute des panneaux. Faut-il graver les destinations sur les fils ? Je dis que non. Pose un doigt dessus : chacun donne sa note, et sa note est celle du monde où il va. Celui-ci sonne Osier, tout le monde l’entend. Pourquoi l’écrire en plus ? On m’a donné une pierre pour l’expliquer. J’ai perdu, donc.",
+      "porte": [
+        "F-FIL-NOTE"
+      ],
+      "variantes": [
+        {
+          "description": "D’ici, Osier tient dans ma main. Le fil y va tout droit, plus fin à mesure qu’il s’éloigne. Je l’effleure sans le vouloir. La note qui en sort fait lever la poussière autour de mes bottes.",
+          "fragment": "Avant de suivre un fil, touche-le. Tu entends ? Ce son-là, c’est Osier, qui est au bout. Un fil tendu vers un autre monde en rendrait un autre, et tu ne les confondrais pas deux fois. Les vieux passeurs ne demandent jamais leur route. Ils effleurent, ils écoutent, ils disent le nom. Commence par apprendre celui-ci, il est facile."
+        }
+      ]
+    },
+    {
+      "id": "bo5",
+      "voix": "tisserand",
+      "description": "Je flotte au milieu d’une salle ronde, tapissée de fils. Toutes les directions se valent. Un métier grand comme une grange s’est arrêté en plein ouvrage, son aiguille encore passée dans l’étoffe.",
+      "titre": "Le carnet d’Ourdisse",
+      "fragment": "Point arrière, fil double, et on serre. Voilà comment j’ai repris cette lune, puis la planète d’à côté, puis la suivante. Un monde mal cousu bâille au bout de mille ans, j’en ai vu. Aucun des nôtres ne bâillera. Ils tiendront jusqu’à la fin. On me demande la fin de quoi. Je réponds que la couture est bonne. Ourdisse.",
+      "porte": [
+        "K-bo5"
+      ],
+      "variantes": [
+        {
+          "description": "Je cherche le plafond et je trouve mes pieds. Des bobines vides tournent lentement dans la pénombre, au milieu de brins coupés. Un carnet est attaché au métier par une longueur de fil.",
+          "fragment": "Commande : que chaque monde tienne. Jusqu’à quand ? Jusqu’à la fin, a dit le conseil, et personne n’a ri. Alors nous les avons pris un par un, bord à bord, et cousus au fil qui ne casse pas. J’ai usé quatre dés. Le dernier point est fait, je l’ai essayé en tirant de tout mon poids. Il tient. Ourdisse, mal aux doigts, bonne humeur."
+        }
+      ]
+    }
+  ]
+}

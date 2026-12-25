@@ -1,0 +1,24 @@
+{
+  "id": "jonc",
+  "repliques": [
+    { "texte": "Sangles, c’est fait. Gourde, sous le siège. Pas de merci. Décolle.", "quand": "matin" },
+    { "texte": "J’ai passé la nuit sur la vanne gauche. Elle va mieux que moi, maintenant.", "quand": "matin" },
+    { "texte": "J’ai coulé une rustine d’avance. Ça veut rien dire sur ta façon de te poser.", "quand": "apres-midi" },
+    { "texte": "Qui a pris ma pince ? Elle était là avant la soupe ! Ah. Dans ma poche. T’as rien vu.", "quand": "apres-midi" },
+    { "texte": "Ma résine coule toute seule. D’habitude, elle fait ça près du four. Et le four est froid.", "quand": "rouge" },
+    { "texte": "Reste pas là-dessous, ça craque. Mets-toi à côté de moi. Là. C’est solide, là.", "quand": "rouge" },
+    { "texte": "L’amarre est prête. Si tu veux partir, pars. Si tu veux rester, j’ai de la soupe.", "quand": "rouge" },
+    { "texte": "Tu m’as passé la petite pince avant que je la demande. Dix ans que je dresse des apprentis, aucun m’a fait ça.", "sait": ["F-BOUCLE"] },
+    { "texte": "Premier vol, et tu boucles tes sangles sans regarder ? T’as volé en douce, avoue. Je crie pas. Pas trop fort.", "quand": "matin", "sait": ["F-BOUCLE"] },
+    { "texte": "Tu veux savoir en combien de temps ça brûle, une coque ? Les gens normaux commencent par bonjour.", "sait": ["F-QUENOUILLE-FEU"] },
+    { "texte": "Te pendre à une corde du ciel avec un peigne ? Alors tu prends mes sangles. Les doubles. Et tu me rapportes le peigne.", "sait": ["V-VOYAGE-FIL"] },
+    { "texte": "Petit, mon réacteur ? Petit à côté de quoi ? Eh, reviens ! À côté de quoi ?", "sait": ["K-ca7"] },
+    { "texte": "La Mésange de Vime, c’est moi qui avais fait les joints. Pourquoi tu regardes par terre ? Ils ont tenu, au moins ? Dis-moi qu’ils ont tenu.", "sait": ["F-VIME-MESANGE"] },
+    { "texte": "Fais pas cette tête. Ce qui est cassé, ça se répare. Quoi, pas ça ? Montre quand même.", "sait": ["V-COEUR"] },
+    { "texte": "Quoi encore ? La Nasse va pas s’envoler toute seule. Et j’ai vérifié, ce coup-ci.", "fois": 2 },
+    { "texte": "T’as pas de maison ? Tiens ce bout-là pendant que je serre. Plus fort. Voilà. Tu sers à quelque chose.", "fois": 4 },
+    { "texte": "Bon. J’ai cousu un coussin neuf pour ton siège. C’était une surprise. T’as gagné, j’ai plus rien à cacher.", "fois": 6 },
+    { "texte": "La cuillère, à la Doyenne, je l’ai prêtée. Prêtée ! Elle l’a mise sous verre." },
+    { "texte": "Le réacteur tousse parce qu’il respire par le mauvais bout. Je lui ai expliqué. Il s’en fiche." }
+  ]
+}

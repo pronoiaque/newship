@@ -15,16 +15,21 @@
 | Comment tenir le budget en lisant tout ? | **Opus mono à 16 kbit/s** (parole claire), variantes comprises : **≈ 58 Mo**. |
 | Qui lit ce qui n'est ni un personnage ni un Tisserand ? | **La voix du journal** : douce, neutre, non genrée. |
 
-## Estimation du volume (à recalculer en M5 sur les vrais textes)
+## Volume réel (compté sur les textes de M5, 2026-12-25)
 
-| Contenu | Estimation |
+| Contenu | Mots |
 |---|---|
-| Lieux : 262 × (description + fragment) × 3 variantes | ≈ 78 000 mots |
-| Dialogues : 10 personnages × environ 50 répliques × 3 variantes de journal | ≈ 22 000 mots |
-| Connaissances, journal, système | ≈ 5 000 mots |
-| **Total texte** | **≈ 105 000 mots, soit ≈ 11 h 40 à 150 mots/min** |
-| Retrait des fragments tisserands (babil, sans fichier) | ≈ −30 % |
-| **Voix française à générer** | **≈ 8 h, soit ≈ 58 Mo en Opus 16 kbit/s** (2 Ko/s) |
+| Lieux : 262, en deux versions (six en trois), soit 530 pages. Descriptions | 18 467 |
+| Fragments lus à voix haute : carnet 7 808, vannier 2 332, Vime 1 644 | 11 784 |
+| Fragments tisserands (babil, sans fichier) | 19 031 |
+| Dialogues : 212 répliques, dix fichiers | 3 586 |
+| Fins : 18 temps | 1 145 |
+| **Total des récits** | **54 013** |
+| Connaissances (déjà enregistrées) | 3 515 |
+| **Reste à enregistrer** | **≈ 35 000 mots, soit ≈ 3 h 50 à 150 mots/min et ≈ 30 Mo** au poids mesuré des voix actuelles (0,125 Mo/min) |
+
+L'estimation de départ (105 000 mots, 58 Mo) comptait trois versions par lieu et trois variantes de journal par
+réplique. `npm run check:recits` redonne le compte par fichier.
 
 Si le total réel dépasse 60 Mo, les leviers dans l'ordre sont : (1) 14 kbit/s pour la voix
 du journal, (2) variantes de description lues seulement à partir de la 2e visite (générées
@@ -101,6 +106,7 @@ réplique et non par arc : à ce volume, l'arc n'apporte rien. Pas encore de duc
 ## Points à vérifier
 
 - La qualité de la prononciation des noms inventés : le lexique peut ne pas suffire pour certaines voix.
-- La durée totale réelle une fois les textes générés en M5 (l'estimation ci-dessus est grossière).
+- La durée réelle des voix des récits, une fois générées (≈ 3 h 50 attendues).
+- La voix de Vime : `casting.json` n'en a pas. Ses notes restent en babil tant qu'elle n'est pas choisie.
 - Le stockage hors ligne : la limite de cache des navigateurs mobiles devrait laisser passer
   60 Mo plus les assets, mais c'est à tester sur la tablette cible.
