@@ -5,14 +5,19 @@
  */
 import type { Universe } from '../content/schema';
 import type { CleTuile } from '../monde/forme/maillage';
-import type { TuileFabriquee } from '../monde/forme/tuileAtelier';
+import type { CleNiveau } from '../monde/forme/blocs';
+import type { BlocVide, TuileFabriquee } from '../monde/forme/tuileAtelier';
 
 /** Charge d'une grotte, en tuiles (temps de maillage comparés). */
 const POIDS_CAVITE = 60;
+/** Charge d'un bloc de volume. */
+const POIDS_BLOC = 4;
+
+type Reponse = TuileFabriquee | BlocVide;
 
 export class AtelierTuiles {
   private readonly travailleurs: Worker[] = [];
-  private readonly attente = new Map<number, (t: TuileFabriquee | null) => void>();
+  private readonly attente = new Map<number, (t: Reponse | null) => void>();
   /** Demandes en cours par Worker (une grotte compte pour plusieurs tuiles). */
   private readonly charge: number[] = [];
   private id = 0;
@@ -23,7 +28,7 @@ export class AtelierTuiles {
         type: 'module',
         name: `tuiles-${i}`,
       });
-      w.onmessage = (e: MessageEvent<TuileFabriquee | { id: number; erreur: string }>) => {
+      w.onmessage = (e: MessageEvent<Reponse | { id: number; erreur: string }>) => {
         const r = e.data;
         const fin = this.attente.get(r.id);
         this.attente.delete(r.id);
@@ -57,7 +62,7 @@ export class AtelierTuiles {
 
   /** Maillage d'une grotte (EVO-06 S5), hors du quota des tuiles. */
   demanderCavite(corps: string, cavite: number, t: number): Promise<TuileFabriquee | null> {
-    return this.confier({ corps, cavite, t }, POIDS_CAVITE);
+    return this.confier({ corps, cavite, t }, POIDS_CAVITE) as Promise<TuileFabriquee | null>;
   }
 
   demander(
@@ -66,17 +71,22 @@ export class AtelierTuiles {
     segments: number,
     t: number,
   ): Promise<TuileFabriquee | null> {
-    return this.confier({ corps, cle, segments, t }, 1);
+    return this.confier({ corps, cle, segments, t }, 1) as Promise<TuileFabriquee | null>;
+  }
+
+  /** Bloc d'un volume ; `{ vide }` si aucune surface n'y passe, null en cas d'échec. */
+  demanderBloc(corps: string, bloc: CleNiveau, t: number): Promise<Reponse | null> {
+    return this.confier({ corps, bloc, t }, POIDS_BLOC);
   }
 
   /**
    * Confie une demande au Worker le moins chargé. Une grotte pèse plus lourd qu'une tuile, et elles
    * vont toutes au premier Worker : le second continue de servir le sol pendant ce temps.
    */
-  private confier(demande: object, poids: number): Promise<TuileFabriquee | null> {
+  private confier(demande: object, poids: number): Promise<Reponse | null> {
     const id = ++this.id;
     let i = 0;
-    if (poids === 1)
+    if (poids < POIDS_CAVITE)
       for (let k = 1; k < this.charge.length; k++) if (this.charge[k]! < this.charge[i]!) i = k;
     this.charge[i]! += poids;
     return new Promise((resoudre) => {

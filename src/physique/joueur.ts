@@ -1,5 +1,6 @@
 import {
   ATMOSPHERES,
+  BOURRE,
   CENDRE,
   DIAPASON,
   ESCARBILLE,
@@ -189,6 +190,9 @@ export class Joueur {
     // Regard (lacet autour de la verticale, site borné).
     // Souris à droite (lacet > 0) : on tourne vers `droite()` (haut × cap), comme la touche D.
     this.cap = normalize(plan(tourner(this.cap, this.haut, c.lacet), this.haut));
+    // Le moyeu de Rouet ne tourne pas avec la roue : le regard y suit les murs.
+    const vire = forme?.outil?.options.vire?.(e.p) ?? 0;
+    if (vire) this.cap = tourner(this.cap, v3(0, 1, 0), vire * dt);
     this.site = Math.max(-1.5, Math.min(1.5, this.site + c.site));
 
     // --- Vitesse voulue ---
@@ -215,7 +219,7 @@ export class Joueur {
 
     let v = e.v;
     // --- Sol qui bouge (dalles de Reflux) : on part avec lui, et l'on marche par rapport à lui ---
-    const mobiles = forme?.reflux?.mobiles;
+    const mobiles = forme?.reflux?.mobiles ?? forme?.outil;
     const porteur = this.auSol && mobiles ? this.porteur : null;
     const porte = porteur ? vitesseSol(porteur, e.p, t, dt, true) : v3();
     if (porteur) {
@@ -287,6 +291,10 @@ export class Joueur {
     const noye = !this.abri && (forme?.respirant?.respiration.profondeur(this.oeil(), t) ?? 0) > 0;
     this.pression = Math.min(1, Math.max(0, this.pression + dt / (noye ? SOUFFLET.pression_s : -SOUFFLET.relache_s))); // prettier-ignore
     if (this.pression >= 1) this.mort = 'pression';
+    const ardeur = forme?.outil?.options.feu?.ardeur(e.p, t) ?? 0;
+    if (ardeur > 0)
+      this.blessure = Math.min(1, this.blessure + BOURRE.quenouille.brulure * ardeur * dt);
+    if (ardeur > 0 && this.blessure >= 1) this.mort = 'feu';
 
     // --- Collide-and-slide (sous-pas : jamais plus d'un demi-rayon par itération) ---
     const chair = this.passee && forme?.dure ? forme.dure : forme;
