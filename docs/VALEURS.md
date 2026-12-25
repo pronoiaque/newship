@@ -204,6 +204,7 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.bille.phase_deg` | 0 |
 | `RAILS.bille.incl_deg` | 0 |
 | `ORIENTATION_DEG.osier` | -133 |
+| `ORIENTATION_DEG.gresil` | 60 |
 | `ROTATION_PROPRE_S.pelote` | 120 |
 | `ROTATION_PROPRE_S.fuseau` | 30 | Culbute bout sur bout (EVO-12) |
 | `ROTATION_PROPRE_S.rouet` | 60 |
@@ -383,7 +384,7 @@ EVO-07. Le manteau de givre suit l'heure solaire du lieu ; formule partagée ent
 | `ATMOSPHERES.frimas.echelle` | 80 |
 | `ATMOSPHERES.frimas.trainee` | 0.5 |
 | `ATMOSPHERES.frimas.respirable` | false |
-| `ATMOSPHERES.frimas.couleur` | #bfe0f5 |
+| `ATMOSPHERES.frimas.couleur` | #35618f |
 | `ATMOSPHERES.frimas.givrante` | true |
 
 ## [relief]
@@ -649,8 +650,8 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | `ETALONNAGE.ourlet.teinte` | 40 |
 | `ETALONNAGE.ourlet.densite` | 4 |
 | `ETALONNAGE.ourlet.exposition` | 1.05 |
-| `ETALONNAGE.frimas.saturation` | -12 |
-| `ETALONNAGE.frimas.teinte` | 200 |
+| `ETALONNAGE.frimas.saturation` | 4 |
+| `ETALONNAGE.frimas.teinte` | 210 |
 | `ETALONNAGE.frimas.densite` | 14 |
 | `ETALONNAGE.frimas.exposition` | 1.1 |
 
@@ -1226,6 +1227,86 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `CENDRE.puits.rayon_m` | 3 |  |
 | `CENDRE.puits.profond_m` | 34 |  |
 | `CENDRE.puits.thermometre_m` | 20 |  |
+
+### [frimas] — EVO-16
+
+| Clé | Valeur |
+| --- | --- |
+| `FRIMAS.tour_s` | 720 |
+| `FRIMAS.rideaux` | 3 |
+| `FRIMAS.monte_s` | 20 |
+| `FRIMAS.tient_s` | 60 |
+| `FRIMAS.baisse_s` | 40 |
+| `FRIMAS.murMin_m` | 10 |
+| `FRIMAS.murMax_m` | 25 |
+| `FRIMAS.salle_m` | 135 |
+| `FRIMAS.murBase` | 1.5 |
+| `FRIMAS.murParVitesse` | 5 |
+| `FRIMAS.plaque_m` | 58 |
+| `FRIMAS.crete_m` | 4.5 |
+| `FRIMAS.creteDemi_m` | 10 |
+| `FRIMAS.houle_m` | 7 |
+| `FRIMAS.failleDemi_m` | 2 |
+| `FRIMAS.failleTard_m` | 1.5 |
+| `FRIMAS.faillePente` | 12 |
+| `FRIMAS.fente_s` | 45 |
+| `FRIMAS.facteur` | 0.5 |
+| `FRIMAS.ras_m` | 3 |
+| `FRIMAS.visiere` | 0.4 |
+| `FRIMAS.visiere_s` | 90 |
+| `FRIMAS.gouffre_s` | 30 |
+| `FRIMAS.gouffre_m` | 3 |
+| `FRIMAS.ile.rayon_m` | 30 |
+| `FRIMAS.ile.jeu_m` | 0.5 |
+| `FRIMAS.ile.enfonce_m` | 40 |
+| `FRIMAS.ile.enfonce_s` | 20 |
+| `FRIMAS.ile.puits_m` | 46 |
+| `FRIMAS.station.haut_m` | 22 |
+| `FRIMAS.station.rayon_m` | 10 |
+| `FRIMAS.station.petit_m` | 7.5 |
+| `FRIMAS.station.plat_m` | 6 |
+| `FRIMAS.station.talus_m` | 30 |
+| `FRIMAS.cimetiere.graines` | 30 |
+| `FRIMAS.cimetiere.talus_m` | 7 |
+| `FRIMAS.noeud.rayon_m` | 30 |
+| `FRIMAS.noeud.haut_m` | 19 |
+| `FRIMAS.aiguilles` | 44 |
+| `FRIMAS.aiguilleMin_m` | 5 |
+| `FRIMAS.aiguilleMax_m` | 18 |
+| `FRIMAS.rideauBas_m` | 28 |
+| `FRIMAS.rideauHaut_m` | 210 |
+
+### [gresil] — EVO-16
+
+| Clé | Valeur |
+| --- | --- |
+| `GRESIL.steles` | 5 |
+| `GRESIL.large_m` | 5 |
+| `GRESIL.haut_m` | 4 |
+| `GRESIL.epais_m` | 0.6 |
+| `GRESIL.pas_m` | 6.4 |
+| `GRESIL.retrait_m` | 2.4 |
+| `GRESIL.rase_deg` | 3 |
+| `GRESIL.rasePas_deg` | 2 |
+| `GRESIL.angles_deg.0` | 0.5 |
+| `GRESIL.angles_deg.1` | 3 |
+| `GRESIL.angles_deg.2` | 11 |
+| `GRESIL.angles_deg.3` | 17 |
+| `GRESIL.fondu_s` | 6 |
+
+### [balise] — EVO-16
+
+| Clé | Valeur |
+| --- | --- |
+| `BALISE.ecart_deg` | 110 |
+| `BALISE.tour` | 0.17 |
+| `BALISE.creux` | 0.11 |
+| `BALISE.demi` | 0.72 |
+| `BALISE.anneau` | 0.82 |
+| `BALISE.section` | 0.075 |
+| `BALISE.annonce_s` | 60 |
+| `BALISE.montee_s` | 3 |
+| `BALISE.faisceau_m` | 9000 |
 
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 

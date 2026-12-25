@@ -15,7 +15,7 @@ export interface Maillage {
   centre: Vec3;
   /**
    * Manteau daté : normale de l'état entier (xyz) et, en w, l'épaisseur (Lisière, m) ou les deux
-   * couches codées (Cendre, `mondes/cendreManteau.ts`).
+   * couches codées (Cendre, `mondes/cendreManteau.ts`), ou mur et fente (Frimas, `mondes/frimas.ts`).
    */
   manteau?: Float32Array;
 }
@@ -154,7 +154,7 @@ export function construireTuile(forme0: Forme, k: CleTuile, segments: number, t:
     ? manteauCendre(forme0.epluche, pts, S, (i, j) =>
         directionCube(k.face, u0 + (i - 0.5) * du, v0 + (j - 0.5) * du),
       )
-    : null;
+    : (forme0.banquise?.manteau(pts, S, (i, j) => directionCube(k.face, u0 + (i - 0.5) * du, v0 + (j - 0.5) * du)) ?? null); // prettier-ignore
   const gele = feuillets
     ? feuillets.plein
     : givre

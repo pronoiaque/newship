@@ -77,7 +77,6 @@ export class Joueur {
   /** 0 = indemne, 1 = mort. */
   blessure = 0;
   mort: string | null = null;
-  dansFluide = false;
   givre = 0;
   /** Écrasement sous la nappe de Soufflet : 0 à l'aise, 1 mort. */
   pression = 0;
@@ -226,10 +225,19 @@ export class Joueur {
     const mobiles = forme?.mobiles ?? forme?.outil;
     const porteur = this.auSol && mobiles ? this.porteur : null;
     let porte = porteur ? vitesseSol(porteur, e.p, t, dt, true) : v3();
-    // Onde de plis (Ourlet) : le sol lève le marcheur, puis se dérobe plus vite qu'il ne tombe.
+    // Onde de plis (Ourlet), murs de Frimas : le sol lève le marcheur droit vers le ciel.
     const etoffe = forme?.etoffe;
-    if (this.auSol && !porteur) porte = etoffe?.elan(e.p, t, dt) ?? porte;
-    if (this.auSol && !porteur && dot(sub(this.vSol, porte), this.haut) > lg * dt * 1.02) {
+    const banquise = forme?.banquise;
+    const solPorte = (p: Vec3): Vec3 =>
+      etoffe?.elan(p, t, dt) ?? banquise?.vitesse(p, t, dt) ?? v3();
+    if (this.auSol && !porteur) porte = solPorte(e.p);
+    // Derrière l'onde, l'étoffe se dérobe plus vite qu'il ne tombe.
+    if (
+      etoffe &&
+      this.auSol &&
+      !porteur &&
+      dot(sub(this.vSol, porte), this.haut) > lg * dt * 1.02
+    ) {
       this.auSol = false;
       porte = v3();
     }
@@ -288,15 +296,13 @@ export class Joueur {
       this.auSol = false;
     }
 
-    // --- Atmosphère et fluide (océan de Frimas : non portant, freine et givre) ---
+    // --- Atmosphère, et froid de Frimas : la visière givre, une faille tue ---
     const atm = ATMOSPHERES[e.corps];
-    const rp = length(e.p);
-    this.dansFluide = !!forme?.fluide && rp < forme.fluide.rayon && forme.sdf(e.p, t) > 0;
-    if (this.dansFluide && forme?.fluide) {
-      v = scale(v, Math.exp(-forme.fluide.viscosite * dt));
-      v = add(v, scale(g, -0.85 * dt));
-      if (forme.fluide.givrant) this.givre = Math.min(1, this.givre + dt / 60);
-    } else this.givre = Math.max(0, this.givre - dt / 30);
+    const froid = this.abri ? undefined : banquise?.froid(e.p, t);
+    this.givre =
+      froid && this.givre < froid.part
+        ? Math.min(froid.part, this.givre + dt / froid.temps_s)
+        : Math.max(froid?.part ?? 0, this.givre - dt / 30);
     const respirable =
       this.abri ||
       (!!atm?.respirable &&
@@ -346,7 +352,7 @@ export class Joueur {
           // Le point touché, avant que la capsule ne soit repoussée.
           const point = sub(centre, scale(nn, JOUEUR.rayonCapsule + d));
           const piece = mobiles?.touche(point, t);
-          vTouche = piece ? vitesseSol(piece, point, t, dt, false) : (etoffe?.elan(point, t, dt) ?? v3()); // prettier-ignore
+          vTouche = piece ? vitesseSol(piece, point, t, dt, false) : solPorte(point);
           p = add(p, scale(nn, -d + 1e-4));
           const vn = dot(sub(v, vTouche), nn);
           if (vn < 0) {

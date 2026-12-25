@@ -652,7 +652,7 @@ export function batirReflux(
   lieux: ReadonlyMap<string, Vec3>,
   rails: Rails,
 ): void {
-  const sol = new SolReflux(e.rayon, (d) => e.hauteurAvantModelage(d, 0), lieux);
+  const sol = new SolReflux(e.rayon, (d) => e.hauteurAvantModelage(d), lieux);
   e.solReflux = sol;
   e.modeleur = (d, h) => sol.modeler(d, h);
   let archive!: Archive;

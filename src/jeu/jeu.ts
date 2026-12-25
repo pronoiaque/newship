@@ -862,11 +862,11 @@ export class Jeu {
   /** Support de secret à portée de main. */
   private supportEnMain(): Support | null {
     const j = this.joueur.etat;
-    return supportAPortee(this.supports, j.corps, j.p, (s) =>
+    const portee = (s: Support): number =>
       this.monde.formes.get(s.corps)?.type === 'ecorce'
         ? SUPPORTS.portee_m
-        : SUPPORTS.porteeStructure_m,
-    );
+        : SUPPORTS.porteeStructure_m;
+    return supportAPortee(this.supports, j.corps, j.p, portee, this.horloge.t);
   }
 
   private regarde(p: Vec3): boolean {

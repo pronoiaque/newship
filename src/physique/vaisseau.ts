@@ -193,13 +193,14 @@ export class Vaisseau {
         this.vSol = v3();
       } else {
         this.suivreSol(dt, t);
-        // Sol daté (Lisière, Cendre) : la Nasse posée suit le manteau.
         if (forme?.etoffe?.ecrase(e.p, t, dt, OURLET.puits.bouchon_m)) {
           // Posée sous un pan de l'anneau à l'heure dite : le lest ne l'évite pas.
           this.detruire(t, 77);
           return;
         }
-        if ((forme?.givre || forme?.epluche || forme?.etoffe) && forme.hauteur) {
+        // Sol daté (Lisière, Cendre, Ourlet, Frimas) : la Nasse posée suit le manteau.
+        const date = forme?.givre || forme?.epluche || forme?.etoffe || forme?.banquise;
+        if (date && forme?.hauteur) {
           const d = normalize(e.p);
           e.p = add(e.p, scale(d, forme.hauteur(d, t) - forme.hauteur(d, t - dt)));
         }

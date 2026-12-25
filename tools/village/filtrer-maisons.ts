@@ -35,7 +35,7 @@ const e = monde.formes.get('osier') as Ecorce;
 const v = new Village(
   dirLatLon(plan.centre.lat, plan.centre.lon),
   e.rayon,
-  (d) => e.hauteurAvantModelage(d, 0),
+  (d) => e.hauteurAvantModelage(d),
   plan,
 );
 const retirees: string[] = [];

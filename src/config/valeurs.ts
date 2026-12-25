@@ -115,10 +115,12 @@ export const RAILS: Record<string, Rail> = {
 
 /**
  * Orientation fixe (° autour de +Y) des corps sans rotation propre : Osier est tourné pour que
- * le réveil au Hamac (lon −98,1°) se fasse au matin, l'étoile à ~35° au-dessus de l'horizon.
+ * le réveil au Hamac (lon −98,1°) se fasse au matin, l'étoile à ~35° au-dessus de l'horizon ; Grésil,
+ * pour que l'étoile, de 10:00 à 12:00, passe au ras de l'horizon des Fresques (gs2).
  */
 export const ORIENTATION_DEG: Record<string, number> = {
   osier: -133,
+  gresil: 60,
 };
 
 /** Rotation propre (s par tour, autour de l'axe +Y local). Lisière est réglée sur l'étoile. */
@@ -507,7 +509,7 @@ export const ATMOSPHERES: Record<string, Atmosphere> = {
     echelle: 80,
     trainee: 0.5,
     respirable: false,
-    couleur: '#bfe0f5',
+    couleur: '#35618f',
     givrante: true,
   },
 };
@@ -889,6 +891,93 @@ export const SOUFFLET = {
   valve: { lames: 12, rayon_m: 16, axe_m: 9.2, recul_m: 13, ouverture_deg: 78, repos_deg: 2 },
 } as const;
 
+// [frimas] — les aurores qui dressent des murs, la banquise et ses lieux (EVO-16).
+export const FRIMAS = {
+  /** Tour complet d'un rideau (s), nombre de rideaux : un passage toutes les 240 s. */
+  tour_s: 720,
+  rideaux: 3,
+  /** Au passage, le givre monte, tient, puis s'affaisse (s). */
+  monte_s: 20,
+  tient_s: 60,
+  baisse_s: 40,
+  /** Murs : hauteurs extrêmes, côté d'une salle du labyrinthe (m), demi-base par mètre de haut. */
+  murMin_m: 10,
+  murMax_m: 25,
+  salle_m: 135,
+  murBase: 1.5,
+  /** Hauteur permise par m/s de vitesse du rideau : près des pôles, le front serait trop raide. */
+  murParVitesse: 5,
+  /** Plaques de banquise, crêtes de compression (m). */
+  plaque_m: 58,
+  crete_m: 4.5,
+  creteDemi_m: 10,
+  /** Longues ondulations de la banquise (m). */
+  houle_m: 7,
+  /** Failles : demi-largeur en haut (m), pente des parois. Elles se ferment en coin. */
+  failleDemi_m: 2,
+  failleTard_m: 1.5,
+  faillePente: 12,
+  /** À partir de 18:00, les fentes nouvelles s'ouvrent en ce temps (s). */
+  fente_s: 45,
+  /** Champ de distance : sûr partout, puis exact au ras du sol (m). */
+  facteur: 0.5,
+  ras_m: 3,
+  /** Le froid : visière prise en surface (part, s), et mortel au fond d'une faille (s, m). */
+  visiere: 0.4,
+  visiere_s: 90,
+  gouffre_s: 30,
+  gouffre_m: 3,
+  /** Île de cristal : rayon du morceau qui cède, jeu, enfoncement (m) et sa durée (s), puits (m). */
+  ile: { rayon_m: 30, jeu_m: 0.5, enfonce_m: 40, enfonce_s: 20, puits_m: 46 },
+  /** Station : hauteur du plancher, rayon des coupoles, dessus et talus de l'ascenseur de givre (m). */
+  station: { haut_m: 22, rayon_m: 10, petit_m: 7.5, plat_m: 6, talus_m: 30 },
+  /** Cimetière : sphères, talus de l'amphithéâtre (m). */
+  cimetiere: { graines: 30, talus_m: 7 },
+  /** Nœud d'aurores : coupole tressée, rayon et hauteur (m). */
+  noeud: { rayon_m: 30, haut_m: 19 },
+  /** Pôle chantant : aiguilles, hauteurs (m). */
+  aiguilles: 44,
+  aiguilleMin_m: 5,
+  aiguilleMax_m: 18,
+  /** Rideaux : bas et haut au-dessus du sol (m). */
+  rideauBas_m: 28,
+  rideauHaut_m: 210,
+} as const;
+
+// [gresil] — fresques de lumière rasante (EVO-16)
+export const GRESIL = {
+  /** Stèles : nombre, largeur, hauteur, épaisseur (m), pas le long de la file et en retrait (m). */
+  steles: 5,
+  large_m: 5,
+  haut_m: 4,
+  epais_m: 0.6,
+  pas_m: 6.4,
+  retrait_m: 2.4,
+  /** Angle (°) entre la pierre et la lumière, à 11:00 : première stèle, puis écart d'une à l'autre. */
+  rase_deg: 3,
+  rasePas_deg: 2,
+  /** Les traits s'allument entre ces angles (°) : trop à plat, rien ; trop de face, plus d'ombre. */
+  angles_deg: [0.5, 3, 11, 17],
+  /** Lever et tomber de la lumière sur les traits (s). */
+  fondu_s: 6,
+} as const;
+
+// [balise] — la tour annulaire qui se tourne vers la Graine (EVO-16)
+export const BALISE = {
+  /** Écart (°) entre l'axe et la Graine au réveil. */
+  ecart_deg: 110,
+  /** Tour creuse : rayons et demi-longueur ; anneau : rayon et section, en parts du rayon. */
+  tour: 0.17,
+  creux: 0.11,
+  demi: 0.72,
+  anneau: 0.82,
+  section: 0.075,
+  /** Avant l'émission, la bouche rougeoie (s) ; puis le faisceau s'établit (s). */
+  annonce_s: 60,
+  montee_s: 3,
+  faisceau_m: 9000,
+} as const;
+
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)
 export const CREUSEMENTS = {
   /** Champ d'un sommet : sûr jusqu'à une pente de 1,6 (58°). */
@@ -1224,7 +1313,7 @@ export const ETALONNAGE: Record<
   soufflet: { saturation: 8, teinte: 35, densite: 20, exposition: 0.95 },
   reflux: { saturation: -10, teinte: 210, densite: 6, exposition: 1 },
   ourlet: { saturation: -4, teinte: 40, densite: 4, exposition: 1.05 },
-  frimas: { saturation: -12, teinte: 200, densite: 14, exposition: 1.1 },
+  frimas: { saturation: 4, teinte: 210, densite: 14, exposition: 1.1 },
 };
 
 // [assets] — budgets par catégorie (EVO-06 §8, docs/blender/PROMPT-PCOB.md).
