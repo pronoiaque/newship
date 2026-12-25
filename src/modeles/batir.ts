@@ -37,6 +37,8 @@ export const TEINTES: Readonly<Record<Matiere, string>> = {
   pierre: P.pierre,
   suie: P.suie,
   mousse: '#6f9a4e',
+  rouge: P.teinture_rouge,
+  indigo: P.teinture_indigo,
   ivoire: P.ivoire,
   treillis: '#d9cfb6',
   nacre: '#cdc9d6',
@@ -47,6 +49,8 @@ export const TEINTES: Readonly<Record<Matiere, string>> = {
 /** Matières tressées : elles portent la texture de vannerie. */
 const TRESSEES: ReadonlySet<Matiere> = new Set(['osier', 'osier_fonce', 'chaume', 'corde', 'treillis']); // prettier-ignore
 const LUISENT: ReadonlySet<Matiere> = new Set(['resine', 'fil']);
+/** Un brin de fil luit, il n'éclaire pas une pièce comme une lanterne. */
+const LUEUR_FIL = 0.03;
 /** Côté d'une maille de vannerie (m). */
 const MAILLE_M = 0.5;
 /** Largeur d'une planche (m). */
@@ -439,7 +443,7 @@ export function* maillerParMorceaux(b: Bati): Generator<void, Groupes> {
     .map((p) => {
       const x = boiteDe(p);
       const c = scale(add(x.bas, x.haut), 0.5);
-      return { c, piece: pieceEn(plan, c), rgb: blanchir(rgb(TEINTES[p.matiere])) };
+      return { c, piece: pieceEn(plan, c), rgb: blanchir(rgb(TEINTES[p.matiere])).map((k) => k * (p.matiere === 'fil' ? LUEUR_FIL : 1)) }; // prettier-ignore
     });
   const jours = ouvertures.flatMap((o) => {
     if (!o.dehors || (o.porte && !b.porte(o.porte).c.def.ouverte)) return [];

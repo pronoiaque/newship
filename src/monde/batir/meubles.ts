@@ -139,6 +139,50 @@ export const MEUBLES: Readonly<Record<string, Meuble>> = {
   },
   tapis: { formes: [tourne('toile_ocre', 0, 0, [[0, 0.006], [0.8, 0.006]], 0.012), tourne('toile', 0, 0, [[0.62, 0.009], [0.72, 0.009]], 0.014)] }, // prettier-ignore
 
+  // Demeures des Vanniers (EVO-17b)
+  /** Forge à cuivre : le feu devant, la hotte au-dessus. */
+  forge: {
+    formes: [
+      boite('pierre', 0, 0, 0, [0.9, 0.5, 1.2], 0.05),
+      boite('argile', -0.2, 0.5, 0, [0.5, 0.34, 1.1], 0.05),
+      boite('resine', 0.16, 0.49, 0, [0.4, 0.05, 0.6], 0.02),
+      tourne('cuivre', -0.05, 0, [[0.62, 1.42], [0.4, 1.68], [0.14, 1.95]], 0.03), // prettier-ignore
+      tige('cuivre', [-0.05, 1.9, 0], [-0.05, 4.7, 0], 0.13),
+    ],
+    places: [{ genre: 'poste', p: [0.85, 0, 0], cap: 180 }],
+  },
+  /** Tuyère de rechange de la Nasse, posée sur sa gueule. */
+  tuyere: {
+    formes: [
+      tourne('cuivre', 0, 0, [[0.36, 0.02], [0.26, 0.2], [0.13, 0.48], [0.13, 0.56], [0.19, 0.72]], 0.03), // prettier-ignore
+      tourne('suie', 0, 0, [[0.38, 0.02], [0.37, 0.06]], 0.04), // prettier-ignore
+    ],
+  },
+  /** Pot de résine, plein et tiède. */
+  pot_resine: {
+    formes: [
+      tourne('argile', 0, 0, [[0.1, 0.02], [0.21, 0.16], [0.21, 0.36], [0.17, 0.42]]), // prettier-ignore
+      tourne('resine', 0, 0, [[0, 0.37], [0.15, 0.37]], 0.03), // prettier-ignore
+    ],
+  },
+  /** Cuve du teinturier : son bain se choisit par la couleur. */
+  cuve_rouge: { formes: [tourne('bois', 0, 0, [[0.3, 0.02], [0.36, 0.5]], 0.05), tourne('rouge', 0, 0, [[0, 0.4], [0.31, 0.4]], 0.03)] }, // prettier-ignore
+  cuve_indigo: { formes: [tourne('bois', 0, 0, [[0.3, 0.02], [0.36, 0.5]], 0.05), tourne('indigo', 0, 0, [[0, 0.4], [0.31, 0.4]], 0.03)] }, // prettier-ignore
+  bol: { formes: [tourne('argile', 0, 0, [[0.03, 0.01], [0.075, 0.04], [0.09, 0.08]], 0.015)] }, // prettier-ignore
+  bol_bleu: { formes: [tourne('indigo', 0, 0, [[0.03, 0.01], [0.075, 0.04], [0.09, 0.08]], 0.015)] }, // prettier-ignore
+  /** Vitrine du Musée bas : un socle, une cage de cuivre, un pupitre pour l'étiquette. */
+  vitrine: {
+    formes: [
+      boite('osier_fonce', 0, 0, 0, [0.46, 0.56, 0.66], 0.03),
+      boite('bois_clair', 0, 0.55, 0, [0.5, 0.04, 0.7]),
+      ...[-0.22, 0.22].flatMap((x) => [-0.32, 0.32].map((z) => tige('cuivre', [x, 0.59, z], [x, 0.95, z], 0.012))),
+      ...[-0.22, 0.22].map((x) => tige('cuivre', [x, 0.95, -0.32], [x, 0.95, 0.32], 0.012)),
+      ...[-0.32, 0.32].map((z) => tige('cuivre', [-0.22, 0.95, z], [0.22, 0.95, z], 0.012)),
+      boite('toile_ecrue', 0.25, 0.27, 0, [0.02, 0.24, 0.36]),
+    ],
+    places: [{ genre: 'poste', p: [0.75, 0, 0], cap: 180 }],
+  }, // prettier-ignore
+
   // ---- Tisserands : pour des corps de plus de deux mètres, sans angle vif ----
   siege_haut: {
     formes: [

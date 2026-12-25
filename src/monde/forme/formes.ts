@@ -505,7 +505,12 @@ export class Ecorce implements Forme {
       const ang = Math.acos(Math.min(1, Math.max(-1, dot(d, a.dir))));
       const ecart = Math.max(0, a.dedans - ang, ang - a.dehors);
       // Au ras du sol, la pente sous les pieds : sinon on flotterait, et l'on buterait sur le bord.
-      const ici = ecart > 0.02 ? k : this.pente(d, t, h, s, k, 1);
+      // Près du sol, seul compte le talus de ce côté-ci.
+      const large = lisse((Math.abs(s) - 1.5) / 2.5);
+      const pres =
+        a.raideVers && ecart <= 0.02 && large < 1 ? 1 / Math.hypot(1, a.raideVers(d)) : k;
+      const kd = pres + (k - pres) * large;
+      const ici = ecart > 0.02 ? k : this.pente(d, t, h, s, kd, 1);
       const borne = Math.max(Math.abs(s) * ici, r * Math.sin(Math.min(Math.PI / 2, ecart)));
       if (borne < Math.abs(v)) v = Math.sign(s) * borne;
     }
@@ -924,7 +929,7 @@ export class Formes {
           const itineraires = couloirs('osier');
           e.exclureVegetation = (p) => v.sansVegetation(p) || c.sansVegetation(p) || itineraires(p);
           e.ajouter(bati, R + c.altitudeMax);
-          batirOsier(e, v);
+          batirOsier(e, v, lieux);
         }
         if (d.id === 'lisiere') {
           const cite = lieux.get('li2');

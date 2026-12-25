@@ -100,6 +100,8 @@ export interface Aplat {
   dehors: number;
   /** Pente la plus forte du raccord. */
   raide: number;
+  /** La même, du seul côté de `d` : un talus derrière une maison ne gêne pas devant. */
+  raideVers?: (d: Vec3) => number;
 }
 
 export interface Terrain extends Forme {

@@ -96,9 +96,13 @@ export class Village {
     return this.disposer().disposition;
   }
 
-  private readonly reserves: { x: number; z: number; r: number }[] = [];
-  /** Terrain pris par une demeure (EVO-17) : aucun prop n'y est posé. */
-  reserver(places: readonly { x: number; z: number; r: number }[]): void {
+  private readonly reserves: { x: number; z: number; r: number; talus: number }[] = [];
+  /** Une demeure ou son talus occupe-t-elle ce point ? Les habitants n'y tracent pas de sentier. */
+  bati(x: number, z: number): boolean {
+    return this.reserves.some((r) => Math.hypot(x - r.x, z - r.z) < r.talus);
+  }
+  /** Terrain pris par une demeure (EVO-17) : aucun prop à moins de `r`, aucun sentier de `talus`. */
+  reserver(places: readonly { x: number; z: number; r: number; talus: number }[]): void {
     this.reserves.push(...places);
     this.propsCache = null;
   }

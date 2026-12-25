@@ -6,7 +6,7 @@ import { BATIR } from '../../config/valeurs';
 import { type Quat, qConj, qRot } from '../../physics/quat';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../../physics/vec3';
 import type { Aplat } from '../monuments';
-import { type PlanCompile, compiler, pieceEn } from './compiler';
+import { type PlanCompile, compiler, pieceEn, versAngle } from './compiler';
 import { Porte } from './portes';
 import { type Boite, type Prim, boiteDe, ecartBoite, sdPrim } from './prims';
 import type { Plan } from './types';
@@ -183,6 +183,28 @@ export class Batis {
     );
   }
 
+  /** Où se pose le secret d'un lieu, s'il est dans un bâtiment : point, verticale, vers le lecteur. */
+  secret(lieu: string): { p: Vec3; haut: Vec3; face: Vec3 } | null {
+    for (const b of this.tous)
+      for (const s of b.c.plan.secrets ?? [])
+        if (s.lieu === lieu)
+          return {
+            p: b.versCorps(v3(...s.p)),
+            haut: qRot(b.pose.q, v3(0, 1)),
+            face: qRot(b.pose.q, versAngle(s.cap)),
+          };
+    return null;
+  }
+
+  /** Devant l'entrée du bâtiment qui garde ce secret : on y vient sans ouvrir de porte. */
+  seuil(lieu: string): Vec3 | null {
+    const b = this.tous.find((x) => x.c.plan.secrets?.some((s) => s.lieu === lieu));
+    const o = b?.c.ouvertures.find((x) => x.nom === 'entree');
+    if (!b || !o?.dehors) return null;
+    const p = add(o.c, scale(o.dehors, 1.6));
+    return b.versCorps(v3(p.x, 0.02, p.z));
+  }
+
   bati(id: string): Bati | undefined {
     return this.tous.find((b) => b.id === id);
   }
@@ -215,6 +237,8 @@ export class Batis {
         if (d.y < -0.2 || q.y > e.y1 + 0.02) continue;
         const k = dot(w, e.cap);
         if (auSol && k < 0.3) continue;
+        // Au pied, un pas de côté lâche l'échelle : on ne reste pas accroché au premier barreau.
+        if (Math.abs(k) < 0.3 && d.y < 0.35) continue;
         const v = Math.abs(k) < 0.3 ? 0 : Math.sign(k) * BATIR.echelle_ms;
         return qRot(b.pose.q, add(v3(0, v), scale(e.cap, 0.3)));
       }
@@ -275,9 +299,11 @@ export interface Chantier {
   /** Point que regarde l'axe +x du plan (repère du corps). */
   vers: Vec3;
   /** Hauteur du sol fini au-dessus du rayon nominal ; par défaut, celle du relief au centre. */
-  h?: number;
+  h?: number | undefined;
+  /** Rayon du terrain aplani autour du centre, si l'emprise (large : elle compte les coins) ne convient pas. */
+  rayon_m?: number | undefined;
   /** Largeur du raccord avec le relief (m) ; 0 : on ne touche pas au sol. */
-  raccord_m?: number;
+  raccord_m?: number | undefined;
 }
 
 /** Repère d'un bâtiment debout en `p`, son +x vers `vers`. */
@@ -297,18 +323,28 @@ export function poserBatis(e: Terrain, chantiers: readonly Chantier[]): Batis {
     const r = e.rayon + h;
     const raccord = x.raccord_m ?? BATIR.raccord_m;
     const b = new Bati(x.plan, poseBati(scale(n, r), n, x.vers));
-    const plat = b.c.emprise + BATIR.tour_m;
+    const plat = (x.rayon_m ?? b.c.emprise) + BATIR.tour_m;
     if (raccord > 0 && e.aplanir) {
       // Dénivelé à rattraper : il dit la raideur du raccord.
       let ecart = 0;
+      const ecarts: number[] = [];
       const [u, w] = [qRot(b.pose.q, v3(1)), qRot(b.pose.q, v3(0, 0, 1))];
       for (let k = 0; k < 24; k++) {
         const a = (k / 24) * 2 * Math.PI;
         const bord = plat + raccord;
         const d = normalize(add(scale(n, r), add(scale(u, bord * Math.cos(a)), scale(w, bord * Math.sin(a))))); // prettier-ignore
-        ecart = Math.max(ecart, Math.abs(r / dot(d, n) - e.rayon - (sol.hauteur?.(d, 0) ?? h)));
+        ecarts.push(Math.abs(r / dot(d, n) - e.rayon - (sol.hauteur?.(d, 0) ?? h)));
+        ecart = Math.max(ecart, ecarts[k]!);
       }
-      e.aplanir({ dir: n, r, dedans: Math.atan(plat / r), dehors: Math.atan(plat / r) + raccord / r, raide: (1.5 * ecart) / raccord + 0.35 }); // prettier-ignore
+      const raideDe = (x: number): number => (1.5 * x) / raccord + 0.35;
+      // Par secteur de 15°, le plus raide à 30° près.
+      const secteurs = ecarts.map((_, k) => raideDe(Math.max(...[-2, -1, 0, 1, 2].map((i) => ecarts[(k + i + 24) % 24]!)))); // prettier-ignore
+      const raideVers = (d: Vec3): number => {
+        const a = ((Math.atan2(dot(d, w), dot(d, u)) / (2 * Math.PI) + 1) * 24) % 24;
+        const [i, f] = [Math.floor(a), a - Math.floor(a)];
+        return secteurs[i % 24]! * (1 - f) + secteurs[(i + 1) % 24]! * f;
+      };
+      e.aplanir({ dir: n, r, dedans: Math.atan(plat / r), dehors: Math.atan(plat / r) + raccord / r, raide: raideDe(ecart), raideVers }); // prettier-ignore
     }
     const avant = e.exclureVegetation?.bind(e);
     e.exclureVegetation = (q) => length(sub(q, b.pose.p)) < plat + 0.5 || (avant?.(q) ?? false);
