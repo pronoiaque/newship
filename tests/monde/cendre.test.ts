@@ -9,6 +9,9 @@ import { voitDisque } from '../../src/monde/mondes/cendre';
 import { coder, decoder } from '../../src/monde/mondes/cendreManteau';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub } from '../../src/physics/vec3';
 import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
+import { longueurOmbreJoueur } from '../../src/monde/mondes/cendre';
+import { poserLieux } from '../../src/jeu/lieux';
+import { placerSupports, supportAPortee } from '../../src/monde/supports';
 
 const monde = new Monde(universe as unknown as Universe);
 const f = monde.formes.get('cendre')!;
@@ -450,5 +453,32 @@ describe('Cendre : la fin (contact, mur de feu, engloutissement)', () => {
     j2.abri = true;
     j2.pas(DT, 900, commandesJoueurNeutres());
     expect(j2.mort).toBe('soleil');
+  });
+
+  it('phrases, cairns, rampes et Rivage (ce1) sont effacés au fil des aubes', () => {
+    const o = f.ouvragesCendre!;
+    expect(o.ephemeres.length).toBeGreaterThanOrEqual(6);
+    for (const e of o.ephemeres) {
+      expect(sol.aubesPassees(e.dir, 0)).toBe(0);
+      expect(sol.aubesPassees(e.dir, 720)).toBeGreaterThanOrEqual(e.aube);
+    }
+    const lieux = poserLieux(monde.univers, monde).filter((l) => l.corps === 'cendre');
+    const supports = placerSupports(lieux, (c) => monde.formes.get(c));
+    const ce1 = supports.find((s) => s.lieu === 'ce1')!;
+    const ce7 = supports.find((s) => s.lieu === 'ce7')!;
+    expect(supportAPortee(supports, 'cendre', ce1.p, () => 4, 0)).toBe(ce1);
+    expect(supportAPortee(supports, 'cendre', ce1.p, () => 4, 650)).toBeNull();
+    expect(supportAPortee(supports, 'cendre', ce7.p, () => 4, 650)).toBe(ce7);
+  });
+
+  it('l’ombre du joueur s’allonge vers le soir puis disparaît la nuit ; la lampe de la Mésange est dedans', () => {
+    const midi = longueurOmbreJoueur(0.95, 0.5, 1.2);
+    const soir = longueurOmbreJoueur(0.18, 0.5, 1.2);
+    const rasant = longueurOmbreJoueur(0.02, 0.5, 1.2);
+    expect(soir).toBeGreaterThan(midi * 4);
+    expect(rasant).toBeGreaterThan(soir);
+    expect(longueurOmbreJoueur(-0.6, 0.5, 1.2)).toBe(0);
+    const lampe = f.ouvragesCendre!.mesangeLampe!;
+    expect(f.sdf(lampe, 0)).toBeGreaterThan(0.3);
   });
 });

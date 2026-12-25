@@ -46,14 +46,14 @@ export class VueCavites {
       }
       if (!proche || this.demandees[i]) return;
       this.demandees[i] = true;
-      if (atelier)
+      // Arrivée directe sous terre (ex. téléportation) : mailler aussitôt pour éviter toute paroi transparente.
+      if (!atelier || (this.forme.creusements?.percee(camLocal) ?? 1) < 1.0) {
+        const m = mailleCavite(this.forme, i, t);
+        this.ajouter(i, m, attributSol(m.positions, m.centre, this.forme.rayon));
+      } else
         void atelier.demanderCavite(this.forme.id, i, t).then((m) => {
           if (m && !this.racine.isDisposed()) this.ajouter(i, m, m.solLocal);
         });
-      else {
-        const m = mailleCavite(this.forme, i, t);
-        this.ajouter(i, m, attributSol(m.positions, m.centre, this.forme.rayon));
-      }
     });
   }
 

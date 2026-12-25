@@ -220,6 +220,26 @@ export class SolCendre {
     );
     return length(add(pLocal, scale(eLocal, -1))) - this.rails.rayon('veilleuse', t);
   }
+
+  /** Nombre d'aubes passées sur la direction `d` depuis t = 0. */
+  aubesPassees(d: Vec3, t: number): number {
+    const c0 = this.ciel(0);
+    const ct = this.ciel(t);
+    const cLat = Math.hypot(d.x, d.z);
+    const aube0 = c0.theta + this.demiJour(cLat, c0.sinus);
+    const aubet = ct.theta + this.demiJour(cLat, ct.sinus);
+    let l = Math.atan2(d.z, d.x) - aube0;
+    l -= TOUR * Math.floor(l / TOUR);
+    if (l < 1e-6) l += TOUR;
+    const avance = aubet - aube0;
+    return avance < l ? 0 : 1 + Math.floor((avance - l) / TOUR);
+  }
+}
+
+/** Longueur (m) de l'ombre du joueur au sol : courte à midi, longue jusqu'à 18 m au soleil rasant. */
+export function longueurOmbreJoueur(sinEl: number, sinus: number, hauteur: number): number {
+  if (sinEl <= -sinus) return 0;
+  return Math.min(18, Math.max(0.7, hauteur / Math.max(0.065, sinEl)));
 }
 
 /**
