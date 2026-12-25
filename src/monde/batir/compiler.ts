@@ -222,10 +222,14 @@ export function compiler(plan: Plan): PlanCompile {
       const auSol = o.bas <= 0.001;
       const v = (repere.genre === 'arc' ? y : 0) + o.bas;
       const forme = o.forme ?? 'droite';
-      const trou = polyOuverture(forme, u, v, o.l, o.h);
       // Une porte au ras du sol : le trou descend sous le mur, sans quoi il resterait un fil à terre.
-      const perce = auSol && forme !== 'ronde' && forme !== 'hexagone' ? [[u - o.l / 2, v - 1], [u + o.l / 2, v - 1], ...trou.slice(2)] as Poly : trou; // prettier-ignore
-      trous.push(perce);
+      const percee = (d: number): Poly => {
+        const trou = polyOuverture(forme, u, auSol ? v : v - d, o.l + 2 * d, o.h + (auSol ? d : 2 * d)); // prettier-ignore
+        return auSol && forme !== 'ronde' && forme !== 'hexagone' ? [[u - o.l / 2 - d, v - 1], [u + o.l / 2 + d, v - 1], ...trou.slice(2)] : trou; // prettier-ignore
+      };
+      const perce = percee(0);
+      // Sur un mur courbe, le mur s'arrête un doigt sous le cadre : leurs tranches, confondues, se mêlaient.
+      trous.push(repere.genre === 'arc' && o.cadre !== false ? percee(0.01) : perce);
       const m = o.porte?.matiere ?? T.porte;
       if (o.cadre !== false) {
         const k = plan.famille === 'vannier' ? 0.07 : 0.1;

@@ -30,6 +30,8 @@ const JOUR = new Color3(0.66, 0.68, 0.7);
 const NUIT = new Color3(0.52, 0.45, 0.36);
 
 function appliquer(mesh: Mesh, m: MaillageBati): void {
+  // Un bâtiment peut n'avoir aucune porte.
+  if (!m.indices.length) return;
   const vd = new VertexData();
   vd.positions = m.positions;
   vd.normals = m.normales;
