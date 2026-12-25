@@ -18,7 +18,7 @@ import {
 import type { Repere } from '../pnj/gestes/squelette';
 
 /** Distance au-delà de laquelle un établi/ouvrage n'est pas dessiné (préserve la fluidité de Claie). */
-const OUVRAGE_VISIBLE_M = 65;
+const OUVRAGE_VISIBLE_M = 32;
 
 /** Construit un `VertexData` (couleurs de la palette de Claie dans les sommets) pour un stade d'ouvrage. */
 export function modelerOuvrage(type: string, stade: number): VertexData {
