@@ -180,6 +180,46 @@ export class SolCendre {
     if (h < q.bas - 1 || h > q.haut) return false;
     return length(add(p, scale(q.axe, -h))) < q.rayon;
   }
+
+  /** État de la fin de Cendre : approche, contact à 12:20–12:21, engloutissement à 15:00. */
+  etatFin(t: number): {
+    phase: 'approche' | 'contact' | 'engloutie';
+    distEtoile: number;
+    rEtoile: number;
+    profondeur_m: number;
+    fraction: number;
+  } {
+    const tA = this.rails.tCendre();
+    const rEtoile = this.rails.rayon('veilleuse', Math.min(t, tA));
+    if (t >= tA) {
+      return {
+        phase: 'engloutie',
+        distEtoile: rEtoile * 0.5,
+        rEtoile,
+        profondeur_m: this.rayon * 2,
+        fraction: 1,
+      };
+    }
+    const distEtoile = length(this.rails.position('cendre', t));
+    const profondeur_m = Math.max(0, rEtoile + this.rayon - distEtoile);
+    return {
+      phase: profondeur_m > 0 ? 'contact' : 'approche',
+      distEtoile,
+      rEtoile,
+      profondeur_m,
+      fraction: sat(profondeur_m / this.rayon),
+    };
+  }
+
+  /** Distance signée (m) d'un point local au mur de feu de la Veilleuse (≤ 0 : englouti). */
+  distanceMur(pLocal: Vec3, t: number): number {
+    if (t >= this.rails.tCendre()) return -Infinity;
+    const eLocal = add(
+      this.rails.position('veilleuse', t),
+      scale(this.rails.position('cendre', t), -1),
+    );
+    return length(add(pLocal, scale(eLocal, -1))) - this.rails.rayon('veilleuse', t);
+  }
 }
 
 /**

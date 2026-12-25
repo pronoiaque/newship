@@ -122,6 +122,11 @@ export class Vaisseau {
     const m = this.monde;
     const e = this.etat;
     if (this.vol === 'IMPACT') return;
+    if (!m.rails.visible(e.corps, t)) {
+      this.chaleur = 1;
+      this.detruire(t, 0);
+      return;
+    }
     if (this.vol !== 'POSE') changerDominant(m, e, t);
     // La coque flotte sur le cristal : pour elle, la croûte de Diapason est toujours dure.
     const nue = m.formes.get(e.corps);
@@ -258,9 +263,15 @@ export class Vaisseau {
     this.chauffer(dt, t);
   }
 
-  /** Échauffement hors du cône d'ombre de l'Ombrelle (même fonction que le joueur et l'image). */
+  /** Échauffement hors du cône d'ombre de l'Ombrelle ou dans le mur de feu de Cendre. */
   private chauffer(dt: number, t: number): boolean {
-    const om = this.monde.formes.get(this.etat.corps)?.ombrelle;
+    const forme = this.monde.formes.get(this.etat.corps);
+    if (forme?.epluche && (forme.epluche.etatFin(t).phase === 'engloutie' || forme.epluche.distanceMur(this.etat.p, t) <= 0)) {
+      this.chaleur = 1;
+      this.detruire(t, 0);
+      return true;
+    }
+    const om = forme?.ombrelle;
     if (!om) {
       this.chaleur = Math.max(0, this.chaleur - dt / CENDRE.apaisement_s);
       return false;

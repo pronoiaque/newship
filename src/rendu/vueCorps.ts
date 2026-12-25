@@ -312,6 +312,8 @@ export class VueCorps {
     this.anneau?.mettreAJour(t, camLocal, dist < 5 * f.rayon);
     if (this.feuillets && f.epluche) {
       this.feuillets.ciel = f.epluche.ciel(t);
+      this.feuillets.contact = f.epluche.etatFin(t).fraction;
+      this.feuillets.temps = t;
       const pres = dist < 5 * f.rayon;
       if (pres)
         this.cendre ??= new VueCendre(

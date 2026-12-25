@@ -1132,7 +1132,10 @@ export class Jeu {
       this.joueur.etat.v = v3();
       this.joueur.auSol = true;
     }
-    // Mort par l'étoile : on s'en approche trop (ou elle nous rattrape).
+    // Mort par l'étoile ou engloutissement de Cendre (15:00).
+    const corpsActif = (this.mode === 'vaisseau' ? this.vaisseau.etat : this.joueur.etat).corps;
+    if (!this.monde.rails.visible(corpsActif, t))
+      this.finDeBoucle('Cendre a été engloutie par la Veilleuse.');
     const pos = this.positionMonde();
     if (
       length(sub(pos, this.monde.rails.position('veilleuse', t))) <

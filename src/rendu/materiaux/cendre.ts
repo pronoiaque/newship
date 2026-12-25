@@ -181,6 +181,13 @@ varying vec4 vSolNormale;
   ${f1}part = ${e}vSolNormale.w * dehorsC;
   ${f1}ha = max(mC.x * (1.0 - mC.x), 0.0) + max(mC.y * (1.0 - mC.y), 0.0);
   braiseC = braiseC + ${V3}(1.0, 0.42, 0.10) * smoothstep(0.02, 0.25, ha) * smoothstep(0.02, 0.4, part) * (0.25 + 0.9 * large.r + 0.6 * pres.g * finC);
+  // Fin de Cendre : fondu incandescent le long du mur de feu (cielCendre.z = fraction d'engloutissement).
+  if (${ciel}.z > 0.001) {
+    ${f1}seuilM = 1.0 - ${ciel}.z;
+    ${f1}mordM = smoothstep(seuilM - 0.22, seuilM + 0.06, mC.w) * dehorsC;
+    ${f1}grainM = 0.5 + 0.5 * sin(${ciel}.w * 2.5 + large.b * 12.0 + pres.r * 7.0);
+    braiseC = braiseC + mix(${V3}(1.0, 0.36, 0.06), ${V3}(1.0, 0.95, 0.80), mordM * grainM) * mordM * 2.8;
+  }
   braiseC = mix(braiseC, ${V3}(1.0, 0.28, 0.06) * (0.75 * ouvert * max(pres.r * pres.r * finC, large.r * large.r * 0.5)) + roche * ${V3}(0.95, 0.74, 0.66), fondC);
 }`,
     CUSTOM_FRAGMENT_BEFORE_FOG: wgsl
@@ -192,6 +199,8 @@ varying vec4 vSolNormale;
 export class PluginCendre extends MaterialPluginBase {
   private readonly tex: RawTexture;
   ciel: Ciel = { theta: 0, sinus: 0.5 };
+  contact = 0;
+  temps = 0;
 
   constructor(materiau: StandardMaterial) {
     super(materiau, 'Cendre', 200, {}, true, true, true);
@@ -219,7 +228,7 @@ export class PluginCendre extends MaterialPluginBase {
   }
 
   override bindForSubMesh(ubo: UniformBuffer): void {
-    ubo.updateFloat4('cielCendre', this.ciel.theta, this.ciel.sinus, 0, 0);
+    ubo.updateFloat4('cielCendre', this.ciel.theta, this.ciel.sinus, this.contact, this.temps);
     ubo.setTexture('detailCendre', this.tex);
   }
 

@@ -420,3 +420,35 @@ describe('Cendre : Puits, Mésange, stèle', () => {
     expect(part(derriere, t)).toBeLessThan(part(devant, t));
   });
 });
+
+describe('Cendre : la fin (contact, mur de feu, engloutissement)', () => {
+  it('passe de approche à contact vers 12:20–12:21, puis engloutie à 15:00', () => {
+    expect(sol.etatFin(720).phase).toBe('approche');
+    expect(sol.etatFin(720).fraction).toBe(0);
+    expect(sol.etatFin(742).phase).toBe('contact');
+    expect(sol.etatFin(742).profondeur_m).toBeGreaterThan(0);
+    expect(sol.etatFin(850).fraction).toBeGreaterThan(0.5);
+    expect(sol.etatFin(900).phase).toBe('engloutie');
+    expect(sol.etatFin(900).fraction).toBe(1);
+    expect(monde.rails.visible('cendre', 899.5)).toBe(true);
+    expect(monde.rails.visible('cendre', 900)).toBe(false);
+  });
+
+  it('un vrai Joueur est tué par le mur de feu sur la face du jour puis englouti à 15:00', () => {
+    const t0 = 840;
+    const { theta } = sol.ciel(t0);
+    const dJour = dirLatLon(0, theta / DEG);
+    const j = new Joueur(monde, 'cendre', poser(dJour, t0));
+    expect(sol.distanceMur(j.etat.p, t0)).toBeLessThan(0);
+    j.abri = true;
+    j.pas(DT, t0, commandesJoueurNeutres());
+    expect(j.mort).toBe('soleil');
+    expect(j.brulure).toBe(1);
+    // Même sur la face de nuit, l'engloutissement de 15:00 est fatal.
+    const dNuit = dirLatLon(0, theta / DEG + 180);
+    const j2 = new Joueur(monde, 'cendre', poser(dNuit, 899));
+    j2.abri = true;
+    j2.pas(DT, 900, commandesJoueurNeutres());
+    expect(j2.mort).toBe('soleil');
+  });
+});

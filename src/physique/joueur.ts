@@ -168,6 +168,12 @@ export class Joueur {
     const m = this.monde;
     const e = this.etat;
     const de = e.corps;
+    // Engloutissement (Cendre à 15:00) : avant changerDominant, car le rail disparaît brusquement.
+    if (!m.rails.visible(de, t)) {
+      this.brulure = 1;
+      this.mort ??= 'soleil';
+      return;
+    }
     if (changerDominant(m, e, t)) {
       // La verticale est réexprimée dans le nouveau repère : on repart de la radiale.
       const verticale = this.haut;
@@ -446,11 +452,19 @@ export class Joueur {
     }
     e.p = p;
     e.v = v;
-    // --- Plein soleil (Cendre, Ombrelle) : à l'ombre du relief, d'une voûte, de la voile ou de la Nasse, on refroidit ---
-    if (forme?.epluche && !this.abri) {
+    // --- Plein soleil (Cendre, Ombrelle) et engloutissement dans la Veilleuse ---
+    if (forme?.type === 'etoile' && forme.sdf(p, t) <= 30) {
+      this.brulure = 1;
+      this.mort ??= 'soleil';
+    } else if (forme?.epluche) {
       const buste = add(p, scale(this.haut, JOUEUR.hauteur * 0.7));
-      this.brulure = this.peau.pas(dt, t, forme.epluche, solide, buste, this.brulure);
-      if (this.brulure >= 1) this.mort ??= 'soleil';
+      if (forme.epluche.etatFin(t).phase === 'engloutie' || forme.epluche.distanceMur(buste, t) <= 0) {
+        this.brulure = 1;
+        this.mort ??= 'soleil';
+      } else if (!this.abri) {
+        this.brulure = this.peau.pas(dt, t, forme.epluche, solide, buste, this.brulure);
+        if (this.brulure >= 1) this.mort ??= 'soleil';
+      } else this.brulure = Math.max(0, this.brulure - dt / CENDRE.apaisement_s);
     } else if (forme?.ombrelle && !this.abri) {
       const buste = add(p, scale(this.haut, JOUEUR.hauteur * 0.7));
       this.brulure = pasSoleilOmbrelle(dt, forme.ombrelle.eclairement(buste, t), this.brulure);
