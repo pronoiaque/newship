@@ -60,15 +60,7 @@ import { planOsier } from './reliefOsier';
 import type { Batis } from '../batir/batis';
 import { batirOsier } from '../mondes/batisOsier';
 import { dirLatLon } from './repereCorps';
-import {
-  coque,
-  sdBoite,
-  sdCapsule,
-  sdSphere,
-  soustraction,
-  union,
-  gradient,
-} from './sdf';
+import { coque, sdBoite, sdCapsule, sdSphere, soustraction, union, gradient } from './sdf';
 
 export type RGB = [number, number, number];
 
