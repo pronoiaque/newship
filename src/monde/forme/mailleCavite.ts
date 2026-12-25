@@ -17,7 +17,7 @@ export function mailleCavite(forme0: Forme, indice: number, t: number): Maillage
   const zone = cr?.cavites[indice];
   if (!cr || !zone) throw new Error(`mailleCavite : cavité ${indice} inconnue sur ${forme.id}`);
   const R = forme.rayon;
-  const c = CREUSEMENTS.cellule_m;
+  const c = zone.cellule;
   const marge = CREUSEMENTS.debord_m + 2 * c;
   const { x0, x1, z0, z1 } = zone.emprise;
   // Boîte dans le repère tangent au centre de la zone : (x, altitude de la tangente, z).

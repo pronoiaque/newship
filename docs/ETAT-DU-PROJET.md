@@ -2,7 +2,28 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : la Graine et les petits corps (2026-12-25)
+## Dernier jalon : Ourlet, l'anneau qui tombe (2026-12-25)
+
+- **Ourlet** (EVO-11, `docs/mondes/ourlet.md`) : sol d'étoffe plissée, anneau suspendu en douze pans qui
+  fait une vraie ombre. Trois pans tombent à 6:30, 12:00 et 17:30 : 15 s de chute, une onde qui soulève le
+  joueur et la Nasse, un puits de 60 m. Après midi, la galerie mène à la nef aux douze métiers.
+- **Maille** : l'iris du sas ne s'ouvre qu'à l'ombre de l'anneau ; ses lames sont mobiles, rien n'est
+  remaillé.
+- Limites : images de 86 à 90 ms au pire autour de midi sur actob ; chutes et puits non vus en WebGPU.
+
+## Jalon précédent : la Bourre, quatre outils géants (2026-12-25)
+
+- **Fuseau, Dévidoir, Rouet, Quenouille** (EVO-12, `docs/mondes/bourre.md`) : on entre dans les quatre.
+  Fuseau culbute et l'on tombe vers la pointe choisie ; le tambour de Dévidoir se dévide et libère sa
+  porte à 9:20 ; on court sur la jante de Rouet ; un moteur allumé met le feu à Quenouille.
+- Leurs pièces sont tournées depuis un profil (`src/monde/mondes/bourre/`) : même donnée au dessin et au
+  contact, bâties par petites étapes de 81 ms au plus.
+- Le voyage par fil contourne leurs joues et leurs rails ; on ne part plus de l'intérieur.
+- **Volumes par blocs** (`src/monde/forme/blocs.ts`, `src/rendu/blocs.ts`) : de quoi dessiner un grand
+  volume à plusieurs niveaux de détail. La Carène s'en servira.
+- Non vu : Fuseau et Dévidoir en WebGPU.
+
+## Jalon précédent : la Graine et les petits corps (2026-12-25)
 
 - **La Graine** (EVO-14, `docs/mondes/graine.md`) : cocon de 60 anneaux de fil, Seuil ouvert de 19:00 à
   21:30, pesanteur vers la paroi, Métier qui tisse la boucle en cours. Le chemin de la fin a été rejoué

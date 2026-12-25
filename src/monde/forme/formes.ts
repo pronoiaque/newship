@@ -3,6 +3,7 @@ import type { BodyDef } from '../../world/systemDef';
 import { type Vec3, dot, length, normalize, scale, sub, v3 } from '../../physics/vec3';
 import type { Rails } from '../rails';
 import type { Evenements } from '../evenements';
+import type { BlocsForme } from './blocs';
 import { Bruit, hachage } from './bruit';
 import { CENDRE, DIAPASON, FACETTES, LISIERE, VILLAGE } from '../../config/valeurs';
 import { Chant } from '../chant';
@@ -38,20 +39,23 @@ import { habillerPelote } from '../mondes/pelote';
 import { type Ecole, FormeFanal } from '../mondes/fanal';
 import type { PetitCorps } from '../mondes/petitsCorps';
 import { type OuvragesGraine, habillerGraine } from '../mondes/ouvragesGraine';
+import { batirOutil } from '../mondes/bourre';
+import type { Outil } from '../mondes/bourre/outil';
+
+import { Maille } from '../mondes/maille';
+import { type SolOurlet, plisOurlet } from '../mondes/ourlet';
+import { type OuvragesOurlet, batirOurlet } from '../mondes/ouvragesOurlet';
 import { planOsier } from './reliefOsier';
 import { dirLatLon } from './repereCorps';
 import {
   coque,
   sdBoite,
   sdCapsule,
-  sdCylindre,
   sdEllipsoide,
   sdSphere,
   sdTore,
-  smin,
   soustraction,
   union,
-  rotX,
   gradient,
 } from './sdf';
 
@@ -80,6 +84,8 @@ export interface Forme {
   version?(t: number): string;
   /** Cellules par côté pour le maillage volumique. */
   cellules?: number;
+  /** Volume dessiné par blocs, à plusieurs niveaux de détail, au lieu d'un seul maillage. */
+  blocs?: BlocsForme | undefined;
   atmosphere?: Atmosphere;
   /** Zones sans végétation (bâtiments, allées, lit de rivière : EVO-06 S2). */
   exclureVegetation?: (p: Vec3) => boolean;
@@ -98,12 +104,20 @@ export interface Forme {
   /** Ouvrages qui répondent au Chant (Diapason). */
   chantants?: OuvragesDiapason | undefined;
   gouffre?: Gouffre | undefined;
+  /** Outil géant de la Bourre : pièces tournées, fixes ou en rotation (EVO-12). */
+  outil?: Outil | undefined;
   /** Ruines qui remontent, et leur sol (Reflux). */
   reflux?: OuvragesReflux | undefined;
   /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
   respirant?: OuvragesSoufflet | undefined;
   /** Cocon, voile du Seuil et Métier de la Graine. */
   graine?: OuvragesGraine | undefined;
+  /** L'étoffe d'Ourlet, l'onde qui la parcourt et l'ombre de son anneau. */
+  etoffe?: SolOurlet | undefined;
+  /** Ses puits, sa galerie, ses métiers. */
+  ouvragesOurlet?: OuvragesOurlet | undefined;
+  /** Maille : son sas, sa passerelle. */
+  maille?: Maille;
   /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
   anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
@@ -160,6 +174,7 @@ type Style =
   | 'roche'
   | 'braise'
   | 'feuillets'
+  | 'etoffe'
   | 'poussiere';
 
 interface ParamsEcorce {
@@ -175,7 +190,7 @@ const STYLES: Record<string, ParamsEcorce> = {
   diapason: { amp: 0.06, freq: 3, octaves: 6, style: 'facettes' },
   soufflet: { amp: 0.07, freq: 2.4, octaves: 6, style: 'canyons' },
   reflux: { amp: 0.06, freq: 2.2, octaves: 6, style: 'plateaux' },
-  ourlet: { amp: 0.05, freq: 3, octaves: 6, style: 'dunes' },
+  ourlet: { amp: 0.05, freq: 3, octaves: 6, style: 'etoffe' },
   frimas: { amp: 0.1, freq: 2.5, octaves: 6, style: 'glace' },
   cendre: { amp: 0.06, freq: 3, octaves: 6, style: 'feuillets' },
   escarbille: { amp: 0.1, freq: 3, octaves: 6, style: 'braise' },
@@ -186,8 +201,6 @@ const STYLES: Record<string, ParamsEcorce> = {
   ganse: { amp: 0.08, freq: 3, octaves: 6, style: 'crateres' },
   gresil: { amp: 0.06, freq: 3, octaves: 6, style: 'glace' },
   errante: { amp: 0.15, freq: 2.5, octaves: 5, style: 'roche' },
-  devidoir: { amp: 0.2, freq: 2, octaves: 5, style: 'roche' },
-  quenouille: { amp: 0.2, freq: 2, octaves: 5, style: 'poussiere' },
   derive: { amp: 0.18, freq: 2.2, octaves: 5, style: 'roche' },
   // Lune d'école : de longues ondulations, aucun piège.
   bille: { amp: 0.012, freq: 1.6, octaves: 2, style: 'collines' },
@@ -230,6 +243,10 @@ export class Ecorce implements Forme {
   reflux?: OuvragesReflux;
   solReflux?: SolReflux;
   respirant?: OuvragesSoufflet;
+  etoffe?: SolOurlet;
+  ouvragesOurlet?: OuvragesOurlet;
+  /** Ce qui lève le sol en passant (l'onde d'Ourlet). */
+  houle?: (d: Vec3, t: number) => number;
   anneauxEau?: AnneauxEau;
   petit?: PetitCorps;
   sec?: Forme;
@@ -282,6 +299,7 @@ export class Ecorce implements Forme {
   aplanir(a: Aplat): void {
     this.aplats.push(a);
     this.epluche?.proteger(a.dir, a.dehors * this.rayon);
+    this.etoffe?.proteger(a.dir, a.dehors * this.rayon);
   }
 
   /** Relief brut, sans les terrasses. */
@@ -289,6 +307,7 @@ export class Ecorce implements Forme {
     if (this.facettes)
       return this.facettes.hauteur(scale(d, this.rayon)) - FACETTES.creux * this.amp;
     if (this.p.style === 'feuillets') return reliefFeuillets(this.bruit, d);
+    if (this.p.style === 'etoffe') return plisOurlet(d, this.rayon).h;
     const B = this.bruit;
     const f = this.p.freq;
     const A = this.amp;
@@ -358,6 +377,7 @@ export class Ecorce implements Forme {
   hauteurSansCreusements(d: Vec3, t: number): number {
     const h = this.hauteurSeche(d, t);
     if (this.epluche) return h + this.epluche.epaisseur(d, t);
+    if (this.houle) return h + this.houle(d, t);
     return this.givre ? this.givre.hauteur(d, h, t) : h;
   }
 
@@ -418,7 +438,7 @@ export class Ecorce implements Forme {
     const h = this.hauteurSansCreusements(d, t);
     let s = r - (this.rayon + h);
     s *=
-      this.facettes || this.solReflux || this.p.style === 'feuillets'
+      this.facettes || this.solReflux || this.etoffe || this.p.style === 'feuillets'
         ? this.pente(d, t, h, s)
         : this.facteur * this.raccord(d);
     if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
@@ -503,6 +523,7 @@ export class Ecorce implements Forme {
       const soufre = lisse(1 - pres / 11 + 0.6 * taches) * lisse(pres / 3);
       c = mix(c, [0.62, 0.5, 0.17], 0.6 * soufre);
     }
+    if (this.etoffe) return this.etoffe.couleur(p);
     if (this.solReflux) c = this.solReflux.couleur(p, pente);
     if (this.p.style === 'lisiere') c = mix(c, c2, lisse((d.x + 0.2) / 0.4) * 0.5);
     const grain = this.bruit.n3(p.x * 0.08, p.y * 0.08, p.z * 0.08) * 0.08;
@@ -552,6 +573,11 @@ export class Volume implements Forme {
   ancres?: Forme['ancres'];
   sec?: Forme['sec'];
   exclureVegetation?: Forme['exclureVegetation'];
+  blocs?: BlocsForme;
+  outil?: Outil;
+
+  structures?: Structures;
+  maille?: Maille;
 
   constructor(
     readonly id: string,
@@ -670,81 +696,28 @@ export class Formes {
     switch (d.id) {
       case 'veilleuse':
         return new FormeEtoile(d.id, R, this.rails);
-      case 'fuseau': {
-        // Fuseau creux, ouvert aux pôles ; on marche dedans (pesanteur centrifuge).
-        const L = R * 2.6;
-        const e = 6;
-        const v = new Volume(
-          d.id,
-          R,
-          L * 1.05,
-          (p) => {
-            const ext = sdEllipsoide(p, { x: R, y: L, z: R });
-            const sh = coque(ext + e / 2, e);
-            const trous = sdCylindre(p, R * 0.22, L * 1.2);
-            return soustraction(sh, trous);
-          },
-          d.palette,
-          64,
-        );
-        const w = (2 * Math.PI) / (d.rotation_s ?? 20);
-        v.graviteLocale = (p, _t, mu) => {
-          const rax = Math.hypot(p.x, p.z);
-          const dedans = rax < R - e && Math.abs(p.y) < L * 0.9;
-          if (dedans) return { x: p.x * w * w, y: 0, z: p.z * w * w };
-          const r = Math.max(length(p), 1);
-          return scale(p, -mu / (r * r));
-        };
+      case 'fuseau':
+      case 'devidoir':
+      case 'rouet':
+      case 'quenouille': {
+        const outil = batirOutil(d.id, d.rotation_s, lieux);
+        const v = new Volume(d.id, R, outil.englobant, (p, t) => outil.sdf(p, t), d.palette);
+        v.outil = outil;
+        v.ancres = outil.ancres;
+        v.exclureVegetation = (p) => outil.occupe(p);
+        v.graviteLocale = (p, _t, mu) => outil.options.gravite(p, mu);
         return v;
       }
-      case 'rouet':
-        return new Volume(
-          d.id,
-          R,
-          R * 1.05,
-          (p) => {
-            let s = sdTore(p, R * 0.82, R * 0.12);
-            s = union(s, sdSphere(p, R * 0.18));
-            for (let i = 0; i < 6; i++) {
-              const a = (i / 6) * Math.PI * 2;
-              s = smin(
-                s,
-                sdCapsule(
-                  p,
-                  v3(),
-                  { x: Math.cos(a) * R * 0.82, y: 0, z: Math.sin(a) * R * 0.82 },
-                  R * 0.045,
-                ),
-                4,
-              );
-            }
-            return s;
-          },
-          d.palette,
-          64,
-        );
       case 'maille': {
-        const B = new Bruit(hachage('maille'));
-        const v = new Volume(
-          d.id,
-          R,
-          R * 1.05,
-          (p, t) => {
-            const r = length(p);
-            const dir = scale(p, 1 / Math.max(r, 1e-6));
-            let s = coque(r - R * 0.9, 7);
-            const w = B.worley(dir.x * 4.5, dir.y * 4.5, dir.z * 4.5);
-            s = soustraction(s, (0.28 - w.d) * R * 0.15);
-            // Le sas (grande porte) ne s'ouvre que dans l'ombre de l'anneau.
-            if (ev.mailleEclipsee(t))
-              s = soustraction(s, sdCylindre(rotX(p, Math.PI / 2), R * 0.2, R * 1.2));
-            return s;
-          },
-          d.palette,
-          60,
-        );
-        v.version = (t) => (ev.mailleEclipsee(t) ? 'ouvert' : 'ferme');
-        v.emission = [0.05, 0.07, 0.09];
+        const m = new Maille(this.rails);
+        const v = new Volume(d.id, R, R * 1.05, (p, t) => m.sdf(p, t), d.palette, 72);
+        // On ne maille que la coque et le noyau : le sas est fait de pièces mobiles.
+        v.sec = new Volume(d.id, R, R * 1.05, (p) => m.coque(p), d.palette, 72);
+        v.structures = m.structures;
+        v.ancres = m.ancres;
+        v.maille = m;
+        // Dedans, aucun soleil : la coque luit juste assez pour qu'on y marche.
+        v.emission = [0.12, 0.16, 0.2];
         return v;
       }
       case 'navette': {
@@ -969,6 +942,7 @@ export class Formes {
           e.exclureVegetation = (p) => o.structures.sdf(p) < 1.5 || c.sansVegetation(p);
         }
         if (d.id === 'reflux') batirReflux(e, d.mecanique, lieux, this.rails);
+        if (d.id === 'ourlet') batirOurlet(e, lieux, this.rails);
         if (d.id === 'soufflet') {
           const { periode_s } = d.mecanique;
           habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);

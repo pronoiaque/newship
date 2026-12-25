@@ -12,6 +12,7 @@ import {
   v3,
   dot,
 } from '../physics/vec3';
+import { culbute, tambour } from './mondes/bourre/horloge';
 import { type Quat, qAxeAngle, qIdentite } from '../physics/quat';
 
 const DEG = Math.PI / 180;
@@ -23,10 +24,10 @@ const lisse = (x: number): number => {
 };
 
 /** Place un point du plan orbital (u, w) dans le monde : plan XZ, rotation ω, inclinaison autour de X. */
-function versMonde(u: number, w: number, omega: number, incl: number): Vec3 {
+function versMonde(u: number, w: number, omega: number, incl: number, y = 0): Vec3 {
   const c = Math.cos(omega);
   const s = Math.sin(omega);
-  return rotateX({ x: u * c - w * s, y: 0, z: u * s + w * c }, incl);
+  return rotateX({ x: u * c - w * s, y, z: u * s + w * c }, incl);
 }
 
 /** Résout l'équation de Kepler E − e·sin E = M (Newton). */
@@ -168,6 +169,8 @@ export class Rails {
   /** Orientation du repère de surface (rotation propre). */
   rotation(id: string, t: number): Quat {
     const d = this.def(id);
+    if (id === 'fuseau') return culbute(t, d.rotation_s!);
+    if (id === 'devidoir') return tambour(this, t);
     if (d.rotation_s) return qAxeAngle(UP, (2 * Math.PI * t) / d.rotation_s);
     if (id === 'lisiere') {
       // Verrouillée sur l'étoile, avec une dérive : l'aube avance de 7°/min vers l'ouest (EVO-07).
@@ -221,10 +224,10 @@ export class Rails {
         const a = r.aR * this.def(parent!).rayon;
         const n = (2 * Math.PI) / this.periodeCercle(parent!, a);
         const th = r.phase_deg * DEG + n * t;
-        return add(
-          P(parent!),
-          versMonde(a * Math.cos(th), a * Math.sin(th), 0, (r.incl_deg ?? 0) * DEG),
-        );
+        // L'orbite est inclinée, puis tournée pour que son axe penche vers `axe_deg`.
+        const tour = ((r.axe_deg ?? 90) - 90) * DEG;
+        const q = versMonde(a * Math.cos(th - tour), a * Math.sin(th - tour), 0, (r.incl_deg ?? 0) * DEG); // prettier-ignore
+        return add(P(parent!), tour ? versMonde(q.x, q.z, tour, 0, q.y) : q);
       }
       case 'kepler': {
         const k = this.kepler.get(id)!;

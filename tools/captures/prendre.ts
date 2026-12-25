@@ -24,6 +24,8 @@ interface Vue {
   /** Face à la Veilleuse, à cette distance de son centre (m). */
   etoile?: number;
   geste?: 'cockpit' | 'fil';
+  /** Attente avant la photo (s) : un ouvrage se bâtit par étapes. */
+  attente_s?: number;
   /** Touche pressée une fois en place. */
   touche?: string;
 }
@@ -48,6 +50,9 @@ const VUES: Record<string, Vue> = {
   bobine: { t: 100, corps: 'bobine', de: [-38, 120, 25], vers: [-20.9, 144.4, 4] },
   fanal: { t: 100, corps: 'fanal', de: [15, -125, 45], vers: [0, -128, -30] },
   graine: { t: 1215, corps: 'graine', de: [10, 0, 95], vers: [0, 0, -50] },
+  rouet: { t: 100, corps: 'rouet', de: [32, -95, 75], vers: [-30, 85, 40], attente_s: 20 },
+  ourlet: { t: 724, corps: 'ourlet', de: [-5, 108, 6], vers: [-5, 88.2, 90], attente_s: 12 },
+  puits: { t: 790, corps: 'ourlet', de: [-5, 101, 45], vers: [-5, 88.2, -15], attente_s: 12 },
   lisiere: { t: 60, corps: 'lisiere', de: [14.5, -80, 3], vers: [22.8, -76.1, 24] },
 };
 
@@ -148,7 +153,7 @@ for (const nom of noms) {
   if (VUES[nom]!.geste === 'fil')
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- membre privé
     await page.waitForFunction(() => (window as any).__newship.jeu.fil.progression > 0.1);
-  else await page.waitForTimeout(5000);
+  else await page.waitForTimeout(1000 * (VUES[nom]!.attente_s ?? 5));
   await page.screenshot({ path: join(sortie, `${nom}.jpg`), type: 'jpeg', quality: 84 });
   if (touche) await page.keyboard.press(touche, { delay: 120 });
   console.log(`${nom}.jpg`);

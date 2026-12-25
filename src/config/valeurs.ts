@@ -62,14 +62,15 @@ export type Rail =
   /** Orbite circulaire autour du parent (période déduite de la loi du parent). */
   | { type: 'cercle'; a: number; phase_deg: number; incl_deg?: number }
   /** Lune : rayon en multiples du rayon du parent (6 à 9 R, période 4 à 7 min). */
-  | { type: 'lune'; aR: number; phase_deg: number; incl_deg?: number }
+  /** `axe_deg` : azimut vers lequel penche l'axe d'une orbite inclinée (90° sinon). */
+  | { type: 'lune'; aR: number; phase_deg: number; incl_deg?: number; axe_deg?: number }
   /** Ellipse képlérienne autour de l'étoile, périastre daté par le lore. */
   | { type: 'kepler'; e: number; omega_deg: number; incl_deg: number; altitudePeriastre?: number }
   | { type: 'fixe'; r: number; angle_deg: number; y?: number }
   | { type: 'cercle_cine'; r: number; periode_s: number; phase_deg: number; incl_deg?: number }
   /** Corps scénarisés (Navette, Maille, Grésil, Cendre, Bulle, Balise, Rouet). */
   | { type: 'navette'; marge: number }
-  | { type: 'maille'; aR: number; demiAngle_deg: number }
+  | { type: 'maille'; aR: number }
   | { type: 'gresil'; aR: number; ecart_deg: number; rampe_s: number }
   | { type: 'cendre'; a0: number; phase_deg: number }
   | { type: 'bulle'; altitudeR: number; amplitudeR: number; periode_s: number }
@@ -97,8 +98,9 @@ export const RAILS: Record<string, Rail> = {
   reflux: { type: 'cercle', a: 28000, phase_deg: 120 },
   remous: { type: 'lune', aR: 6, phase_deg: 0 },
   ourlet: { type: 'cercle', a: 32500, phase_deg: 330 },
-  maille: { type: 'maille', aR: 7.2, demiAngle_deg: 24 },
-  ganse: { type: 'lune', aR: 9, phase_deg: 225 },
+  maille: { type: 'maille', aR: 7.2 },
+  // Dans le plan de l'anneau d'Ourlet, qu'elle entraîne (`OURLET.anneau`).
+  ganse: { type: 'lune', aR: 9, phase_deg: 300, incl_deg: 16, axe_deg: 26.1 },
   frimas: { type: 'cercle', a: 38000, phase_deg: 190 },
   gresil: { type: 'gresil', aR: 8, ecart_deg: 60, rampe_s: 25 },
   balise: { type: 'balise', r: 42000, y: 1500 },
@@ -122,7 +124,7 @@ export const ORIENTATION_DEG: Record<string, number> = {
 /** Rotation propre (s par tour, autour de l'axe +Y local). Lisière est réglée sur l'étoile. */
 export const ROTATION_PROPRE_S: Record<string, number> = {
   pelote: 120,
-  fuseau: 20,
+  fuseau: 30,
   rouet: 60,
 };
 
@@ -182,6 +184,81 @@ export const CENDRE = {
   tranchee: { profond_m: 14, voute_m: 33, large_m: 2.6, pente: 0.42 },
   /** Puits de lumière : place, rayon, profondeur de la salle (m), hauteur du Thermomètre (m). */
   puits: { lat: 0, lon: 132, rayon_m: 3, profond_m: 34, thermometre_m: 20 },
+} as const;
+
+/** [ourlet] — EVO-11 : l'anneau suspendu, ses trois chutes, l'étoffe plissée et ses puits. */
+export const OURLET = {
+  anneau: {
+    /** Rayons du ruban et de l'axe des lests (m) ; à 875 m, la chute dure 15 s. */
+    dedans_m: 600,
+    dehors_m: 1172,
+    lest_m: 875,
+    /** L'axe penche de tant, vers cet azimut (°) : le même plan que l'orbite de Ganse. */
+    inclinaison_deg: 16,
+    axe_deg: 26.1,
+    /** Douze pans ; milieu de l'un d'eux, compté depuis Ganse (°). */
+    pan_deg: 30,
+    calage_deg: 20,
+    /** Un pan lâché s'effiloche en ce temps : le jour passe peu à peu (s). */
+    dechire_s: 8,
+    /** Part du jour que sa toile laisse filtrer : à son ombre, les plis se devinent encore. */
+    filtre: 0.12,
+  },
+  /** Rayon du lest (m), et enfoncement de son centre sous le fond du puits. */
+  lest: { rayon_m: 20, enfoui_m: 13 },
+  /** Les rubans se couchent après le lest : le dernier brin, tant de secondes plus tard. */
+  rubans_s: 9,
+  plis: {
+    /** Grand train de plis, petit train en travers : hauteur et écart de deux creux (m). */
+    grand_m: 11,
+    grandPas_m: 56,
+    petit_m: 2.2,
+    petitPas_m: 27,
+    /** Arrondi du fond des creux : 0, un pli coupant. */
+    pince: 0.16,
+    /** Champ du relief : sûr jusqu'à cette pente, onde comprise. */
+    facteur: 0.6,
+  },
+  onde: { vitesse_ms: 25, duree_s: 50, hauteur_m: 5, large_m: 18, depart_m: 34 },
+  puits: {
+    /** Le trou, sa profondeur, et le replat autour de sa bouche, raccordé en tant de mètres. */
+    rayon_m: 22.5,
+    profond_m: 60,
+    plat_m: 31,
+    fondu_m: 34,
+    /** Le bouchon d'étoffe, trou et départ de la rampe compris (m). */
+    bouchon_m: 30,
+    /** La rampe, taillée dans la paroi : rayon de son axe, demi-largeur, hauteur libre (m), tour (°). */
+    rampe_m: 25,
+    rampeLarge_m: 2.7,
+    rampeHaute_m: 4.6,
+    rampeTour_deg: 320,
+  },
+  /** Galerie de ou2 à ou3 : rayon de la voûte, écart des méandres (m) ; puis la nef des métiers. */
+  galerie: { rayon_m: 5.6, meandre_m: 13 },
+  nef: { rayon_m: 16, demi_m: 52, metiers: 12, metierHaut_m: 15 },
+} as const;
+
+/** [maille] — EVO-11 : la coque, son sas à l'ombre, la passerelle et le noyau. */
+export const MAILLE = {
+  /** Rayon moyen de la coque et son épaisseur ; noyau ; palier sous le sas (m du centre). */
+  coque_m: 108,
+  coqueEpais_m: 14,
+  noyau_m: 40,
+  palier_m: 97,
+  sas: {
+    rayon_m: 12,
+    altitude_m: 108,
+    lames: 12,
+    lame_m: 13,
+    epais_m: 1,
+    /** Temps d'ouverture ou de fermeture (s) ; soleil continu avant de refermer (s). */
+    course_s: 3,
+    delai_s: 5,
+    /** Part du soleil sous laquelle on est à l'ombre. */
+    seuil: 0.5,
+  },
+  passerelle: { rayon_m: 14, large_m: 2.4, pente: 0.44 },
 } as const;
 
 // [escarbille] — EVO-07 : jets de gaz réguliers et Aiguille amarrée.
@@ -470,6 +547,17 @@ export const RELIEF = {
   cellulesVolume: 56,
 } as const;
 
+// [blocs] — volumes dessinés par blocs (`forme.blocs`)
+export const BLOCS = {
+  /** Côté d'une cellule à l'écran (px) avant de couper le bloc en huit. */
+  tolerancePxPC: 9,
+  tolerancePxMobile: 18,
+  /** Blocs demandés aux Web Workers et pas encore revenus, au plus. */
+  enVolMax: 4,
+  /** Un bloc fin qui ne sert plus est rendu après ce nombre d'images. */
+  oubli_images: 600,
+} as const;
+
 // [facettes] — relief taillé de Diapason et d'Harmonique (EVO-08), en parts du rayon
 export const FACETTES = {
   echelles: [
@@ -615,6 +703,58 @@ export const REFLUX = {
   rougeoiement: { debut_s: 1200, front_s: 75, montee_s: 65 },
   /** Au plus chaud, l'air s'use autant de fois plus vite. */
   usureAir: 3,
+} as const;
+
+// [bourre] — EVO-12 : les outils géants de la ceinture, tournés comme du bois.
+export const BOURRE = {
+  /** Fuseau culbute bout sur bout ; le tour est dans `ROTATION_PROPRE_S.fuseau` (s). */
+  fuseau: {
+    /** Demi-longueur, rayon à la taille, épaisseur de paroi, sol des Pointes (m). */
+    long_m: 117,
+    rayon_m: 44,
+    paroi_m: 3,
+    pointe_m: 86,
+    /** Anneaux intérieurs de chaque côté de la taille. */
+    anneaux: 7,
+  },
+  /** Tambour de Dévidoir : le fil perd un tour en `tour_s`, `tours` fois. */
+  devidoir: {
+    rayon_m: 40,
+    demi_m: 18,
+    joue_m: 46,
+    tours: 6,
+    tour_s: 140,
+    fil_m: 0.5,
+    /** Sol de la machinerie, autour de l'axe (m). */
+    noyau_m: 16,
+    /** Vitesse du fil (m/s) : un tour de tambour en `tour_s`. */
+    fil_ms: 1.8,
+  },
+  /** Rouet : la bande de roulement, la pesanteur à l'intérieur, le moyeu immobile. */
+  rouet: {
+    jante_m: 112.8,
+    demi_m: 8,
+    dedans_ms2: 3,
+    moyeu_m: 22,
+    noeud_m: 8,
+    /** Le bout du fil glisse à cette hauteur au-dessus de la bande : on passe dessous (m). */
+    patin_m: 1.8,
+  },
+  /** Quenouille : la masse de bois, son manteau de fibres, le feu qu'un moteur y met. */
+  quenouille: {
+    masse_m: 38,
+    manteau_m: 2,
+    /** On s'enfonce d'autant dans les fibres : jusqu'à la taille. */
+    enfonce_m: 0.9,
+    /** Vitesse du front (m/s), et rayon qui sert à compter son chemin : trois minutes pour le tour. */
+    feu_ms: 0.8,
+    arc_m: 45,
+    /** Un moteur allumé met le feu à cette distance des fibres (m). */
+    souffle_m: 4,
+    /** Brûlure en plein front, par seconde (1 : mortelle). */
+    brulure: 0.35,
+    pesanteur_ms2: 1.7,
+  },
 } as const;
 
 // [soufflet] — la respiration, sa nappe de brume, les gorges et leurs lieux (EVO-09).

@@ -7,7 +7,6 @@
 import type { Rails } from './rails';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub } from '../physics/vec3';
 
-const DEG = Math.PI / 180;
 const DEUX_PI = 2 * Math.PI;
 const NB_ECHANTILLONS_DISQUE = 37;
 const ANGLE_OR = Math.PI * (3 - Math.sqrt(5));
@@ -31,15 +30,6 @@ export type Occulteur =
       axeZero?: Vec3;
       trous?: readonly TrouAnneau[];
     };
-
-/** Paramètres géométriques de l'anneau d'Ourlet (`docs/mondes/ourlet.md`). */
-export const ANNEAU_OURLET = {
-  rayonInterne: 600,
-  rayonExterne: 1172,
-  inclinaison_deg: 16,
-  periode_s: 377,
-  largeurTrou_deg: 30,
-} as const;
 
 /** Paramètres géométriques de la voile de l'Ombrelle (`docs/mondes/ombrelle.md`). */
 export const VOILE_OMBRELLE = {
@@ -307,38 +297,6 @@ export function aLOmbre(
   seuil = 0.5,
 ): boolean {
   return eclairement(p, etoile, rayonEtoile, occulteurs) < seuil;
-}
-
-/**
- * Construit l'occulteur de l'anneau d'Ourlet : incliné de 16°, tournant en 377 s,
- * avec `chutes` trous de 30° espacés de 120° dans le repère de l'anneau.
- */
-export function anneauOurlet(
-  centre: Vec3,
-  t: number,
-  chutes: number,
-): Extract<Occulteur, { type: 'anneau' }> {
-  const incl = ANNEAU_OURLET.inclinaison_deg * DEG;
-  const normale: Vec3 = { x: 0, y: Math.cos(incl), z: Math.sin(incl) };
-  const phase = (DEUX_PI * t) / ANNEAU_OURLET.periode_s;
-  const u0: Vec3 = { x: 1, y: 0, z: 0 };
-  const v0: Vec3 = { x: 0, y: -Math.sin(incl), z: Math.cos(incl) };
-  const axeZero = add(scale(u0, Math.cos(phase)), scale(v0, Math.sin(phase)));
-  const largeur = ANNEAU_OURLET.largeurTrou_deg * DEG;
-  const n = Math.max(0, Math.floor(chutes));
-  const trous: TrouAnneau[] = Array.from({ length: n }, (_, i) => ({
-    debut_rad: i * ((2 * Math.PI) / 3),
-    largeur_rad: largeur,
-  }));
-  return {
-    type: 'anneau',
-    centre,
-    normale,
-    rayonInterne: ANNEAU_OURLET.rayonInterne,
-    rayonExterne: ANNEAU_OURLET.rayonExterne,
-    axeZero,
-    trous,
-  };
 }
 
 /**
