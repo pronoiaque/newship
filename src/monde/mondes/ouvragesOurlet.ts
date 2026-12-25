@@ -11,6 +11,7 @@ import type { Rails } from '../rails';
 import { RepereCombe } from '../village/repere';
 import { AnneauOurlet, type IdPuits, type PanLache } from './anneauOurlet';
 import { SolOurlet } from './ourlet';
+import { type DemeuresOurlet, poserDemeuresOurlet } from './ourletDemeures';
 import { Chantier, type Ouvrage, Structures } from './structures';
 
 const W = OURLET.puits;
@@ -115,6 +116,7 @@ export class OuvragesOurlet {
     readonly structures: Structures,
     /** Points au sol, de la bouche de ou2 à la nef (pour les essais et les secours). */
     readonly etapes: { rampe: Vec3[]; galerie: Vec3[] },
+    readonly demeures: DemeuresOurlet,
   ) {}
 
   /** Centre du lest de ce puits. */
@@ -176,10 +178,11 @@ export function batirOurlet(e: Ecorce, lieux: ReadonlyMap<string, Vec3>, rails: 
   );
   e.structures = o;
   const p2 = de('ou2');
+  const demeures = poserDemeuresOurlet(e, puits, c);
   const ouvrages = new OuvragesOurlet(sol, puits, o, {
     rampe: Array.from({ length: 48 }, (_, i) => p2.surRampe(((p2.long + 2) * i) / 47)),
     galerie: Array.from({ length: 60 }, (_, i) => route.point(22 + ((route.long - 32) * i) / 59, 0, 0)), // prettier-ignore
-  });
+  }, demeures); // prettier-ignore
   e.ouvragesOurlet = ouvrages;
   e.ajouter((p, t) => Math.min(o.sdf(p), ouvrages.mobiles(p, t)), R + o.altitudeMax + 1);
   (e as { rayonEnglobant: number }).rayonEnglobant += OURLET.onde.hauteur_m;

@@ -4,20 +4,46 @@
 > Avec **Maille**, 7 lieux dont 2 critiques (ma1, ma2), et **Ganse**, 6 lieux.
 
 **Dans le code** : positions, sol d'étoffe, anneau en douze pans et son ombre, trois chutes, trois puits,
-onde de plis, galerie de ou2 à ou3, nef des métiers, tapisserie de ou1 ; Maille avec son sas mobile, sa
-passerelle et l'Observatoire. Valeurs : `OURLET` et `MAILLE` dans `src/config/valeurs.ts`.
+onde de plis, galerie de ou2 à ou3, nef des métiers, tapisserie de ou1 ; **la Salle des plans (ou5)** sous
+ou4 et **la Cité enfouie (ou7)** sous ou6 (`src/monde/mondes/ourlet{Plans,Cite,Demeures}.ts`, EVO-17e) ;
+Maille avec son sas mobile, sa passerelle et l'Observatoire. Valeurs : `OURLET`, `OURLET_DEMEURES` et
+`MAILLE` dans `src/config/valeurs.ts`.
 
 **Reste** :
 
 - ou12, la fente permanente et ses 970 m de tunnel. Attention : reliée à ou3, elle contournerait la règle
   « pas avant 12:00 » ; il faudra trancher ce que l'on veut.
-- Les intérieurs de ou4 (Salle des plans) et de ou6 (Cité enfouie) : les puits s'ouvrent, leur fond est nu.
 - ou11 (lac de fibres), et la fente qui s'entrouvre sous la tache de lumière.
 - Maille : ma3 à ma7 ne sont que des points sur le noyau. Ganse n'a pas été touchée.
-- Les sons (corde, claquement, impact, sas).
+- Les sons (corde, claquement, impact, sas, portes tisserandes).
 - Maille est sombre au-dedans : la passerelle n'est qu'une silhouette entre ses lanternes. Et elle ne se
   dessine à l'endroit qu'avec la correction de `surfaceNets`, qui arrive par `main`.
 - **Budget d'image non tenu sur la machine de mesure**, voir plus bas.
+
+### Choix faits en codant (EVO-17e)
+
+- **Accès sous les puits de 06:30 et 17:30** (`mondes/ourletDemeures.ts`) : deux cavités creusées d'avance
+  dans le prolongement du palier libre (`a = 0°`, axe `+x` local) de ou4 et ou6, à 34 m de l'axe du puits.
+  Rien n'est remaillé à la chute ; les bouchons d'étoffe interdisent toute entrée avant 06:30 (ou5) et 17:30
+  (ou7). Les bâtiments sont posés à la radiale de leur propre centre (`raccord_m: 0`) pour que la gravité y
+  reste verticale.
+- **Échelle tisserande** : portes `iris`, `coulissante` et `battante` de 1,30 à 2,20 m de large et 2,45 à
+  3,60 m de haut, marches de 0,42 m (au-dessus de `JOUEUR.marcheAuto` = 0,35 m : il faut sauter pour monter
+  à la galerie de ou5 ou à l'étage des maisons de ou7).
+- **La Salle des plans (ou5)** : antichambre aux cinq cadres alignés montrant la contraction de l'anneau
+  jusqu'au point noir ; salle ronde (rayon 8 m, hauteur 9,2 m) centrée sur la maquette suspendue de la Graine,
+  plan d'ensemble au fond (`ou5`) et grand plan piqué d'épingles dorées au-dessus de l'entrée ; galerie en
+  hauteur à 4,2 m ceinturée d'une balustrade basse en fils (`0,38` et `0,78 m`) ; escalier en hélice plein.
+  83 302 triangles, maillage 1 826 ms, pas du joueur 1,61 ms, 2 portes, 3 pièces.
+- **La Cité enfouie (ou7)** : deux rues couvertes (Rue des Anneaux et Rue du Feutre) convergeant vers la
+  Placette des Épingles (grand mur nu piqué des trous d'une immense tapisserie détissée, `ou7`), six maisons
+  mitoyennes sur deux niveaux (quatre à escalier tisserand, deux à échelle), façades brodées d'anneaux de
+  plus en plus détissés, escalier qui finit dans le feutre au bout de la seconde rue. **15 portes** lentes
+  (1,6 à 2,0 s) : trop de portes pour les 4 min 30 restant après 17:30, on y revient. Bandeaux fermant le
+  haut des rues (6,4 → 7,4 m) et veilleuses chaudes ajoutées après inspection visuelle. 111 090 triangles,
+  maillage 1 954 ms, pas du joueur 2,32 ms, 15 portes, 15 pièces.
+- **Cadres de murs droits** (`src/monde/batir/compiler.ts`) : le trou d'un mur droit s'élargit d'un
+  centimètre sous le cadre, comme sur un mur courbe, pour supprimer le scintillement noir/cyan vu à l'écran.
 
 ### Choix faits en codant
 
