@@ -1,10 +1,11 @@
 /** Demeures d'Osier (EVO-17) : où elles se dressent. Leurs plans sont dans `src/monde/batir/`. */
 import { BATIR } from '../../config/valeurs';
-import type { Vec3 } from '../../physics/vec3';
+import { type Vec3, add, cross, normalize, scale } from '../../physics/vec3';
 import { type Batis, type Chantier, type Terrain, poserBatis } from '../batir/batis';
 import { MAISON_TEMOIN } from '../batir/temoin';
 import type { Plan } from '../batir/types';
 import { ATELIER_JONC } from '../batir/vanniers/atelier';
+import { CABANE_ROTIN } from '../batir/vanniers/cabane';
 import { MAISON_CORDERIE, MAISON_FAMILLE, MAISON_TROUVAILLES } from '../batir/vanniers/maisons';
 import type { Village } from '../village/village';
 
@@ -33,7 +34,10 @@ const DEMEURES: readonly Demeure[] = [
   { plan: ATELIER_JONC, x: -56, z: 98, vers: [-40, 107], rayon_m: 5.9 },
 ];
 
-export function batirOsier(e: Terrain, v: Village, _lieux: ReadonlyMap<string, Vec3>): Batis {
+/** Distance du point os8 au centre de la cabane (m) : Rotin se tient devant sa porte. */
+const SEUIL_ROTIN = 6.4;
+
+export function batirOsier(e: Terrain, v: Village, lieux: ReadonlyMap<string, Vec3>): Batis {
   const chantiers: Chantier[] = DEMEURES.map((d) => ({
     plan: d.plan,
     dir: v.repere.dir(d.x, d.z),
@@ -42,6 +46,14 @@ export function batirOsier(e: Terrain, v: Village, _lieux: ReadonlyMap<string, V
     h: d.h,
     raccord_m: d.raccord_m,
   }));
+  const os8 = lieux.get('os8');
+  if (os8) {
+    const n = normalize(os8);
+    // La cabane est au nord du point, là où le plateau reste plat.
+    const est = normalize(cross({ x: 0, y: 1, z: 0 }, n));
+    const dir = normalize(add(n, scale(est, SEUIL_ROTIN / e.rayon)));
+    chantiers.push({ plan: CABANE_ROTIN, dir, vers: scale(n, e.rayon), rayon_m: 4.9 });
+  }
   const b = poserBatis(e, chantiers);
   // Ni table ni panier semé par le village dans les murs ou devant la porte.
   v.reserver(
