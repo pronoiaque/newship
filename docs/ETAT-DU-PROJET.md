@@ -2,6 +2,15 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
+## Textes corrigés (2026-12-25)
+
+- Dix erreurs relevées par M5 dans `universe.json`, `pnj.json`, `LORE.md` et les récits de Rouet : le
+  savoir de la boucle exigé par om9, qu6, rm2 et ou8, la vitesse de la bande de Lisière, l'île de Frimas,
+  les noms de fr7 et fr9, le sas de Maille, le genre de Trame, la fin Dénouer, la réplique de Jute, la Cité
+  givrée, la pesanteur de la jante (3 m/s², un tiers d'Osier).
+- Cendre était juste : abri jusqu'à 12:00, contact à 12:21, engloutie à 15:00.
+- Les douze voix touchées ont été refaites (`generate-voices.ts --socle`), à écouter.
+
 ## Dernier jalon : la Carène et la Dérive, 43 lieux critiques sur 43 (2026-12-25)
 
 - **Carène** (EVO-13, `docs/mondes/carene.md`) : la coque roule en 360 s, la pesanteur ne tourne pas.
