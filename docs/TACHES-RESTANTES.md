@@ -20,7 +20,7 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | Cendre | jouable, fin à faire | aucun |
 | Ourlet, Maille | jouables, fonds de puits et sons à finir | 5 / 5 |
 | La Bourre (4 astéroïdes) | jouable, sons et fil à chevaucher | 9 / 9 |
-| Carène, Dérive | forme simple | 0 / 6 |
+| Carène, Dérive | jouables, décors et sons à finir | 6 / 6 |
 | La Graine | jouable, éclairage et son à finir | 2 / 2 |
 | Frimas, Grésil, Balise | jouables, à alléger | aucun |
 | Ombrelle | forme simple | aucun |
@@ -29,7 +29,7 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | Bulle, Ganse, Errante | forme simple et objets | aucun |
 
 « Forme simple » : l'astre existe, on s'y pose, ses lieux se lisent, mais ils n'ont ni leur vraie forme ni
-leur mécanisme complet. **37 lieux critiques sur 43 sont habillés ou jouables ; il en reste 6.**
+leur mécanisme complet. **Les 43 lieux critiques sont habillés ou jouables.**
 
 ### L'ordre conseillé
 
@@ -97,8 +97,8 @@ Le but : qu'un joueur puisse **finir l'histoire** en ne faisant que des gestes d
       la première utilisation de J-1 : `new Ecoute(['A-SOUFFLE'])` est prêt et testé.
 - [x] **J-3** _(branché en M5)_ · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
       l'envers, le Peigne doit offrir l'autre sens une fois `F-REFLUX-SENS` connu.
-- [ ] **J-4** · P2 · S · _moi_ — **Voyage par fil** : trajet continu fait entre Dévidoir et Rouet. Restent
-      Carène–Dérive et Frimas–Grésil : leur fil n'est pas encore dessiné dans le ciel.
+- [ ] **J-4** · P2 · S · _moi_ — **Voyage par fil** : trajet continu fait entre Dévidoir et Rouet, et de la
+      Carène à la Dérive. Reste Frimas–Grésil : son fil n'est pas encore dessiné dans le ciel.
 - [ ] **J-5** · P2 · M · _moi_ — **Rejeu complet automatique** : un test qui suit le chemin critique de
       bout en bout, dans les horaires de la boucle, avec le vrai joueur et le vrai vaisseau.
 - [ ] **J-6** · P2 · S · _moi_ — **Rôle des monuments dans le récit** : les onze se manœuvrent, aucun ne
@@ -234,11 +234,12 @@ Dépend de : J-4 (voyage par fil).
 
 Fiche : `docs/mondes/carene.md`.
 
-- [ ] **A-39** · S — **Accorder le roulis** : le code fait un demi-tour brusque toutes les 3 min, la fiche
-      veut un roulis continu, où l'on marche sur chaque face à son tour.
-- [ ] **A-40** · L — **Carène** : coque par blocs, six sections, Coque (ca1) et Puits de gravité (ca14).
-- [ ] **A-41** _(brique prête : `src/monde/mondes/derive.ts`, à brancher)_ · L — **Dérive** : une explosion à l'arrêt. Fragment (de1), Ville d'origine (de2), Premier
-      métier (de5), Cratère (de7), mur de lumière.
+- [x] **A-39** — Roulis continu : un tour en 360 s, on marche sur chaque face à son tour.
+- [x] **A-40** — **Carène** : coque par blocs, épine, 87 salles, Coque (ca1), Puits de gravité (ca14).
+- [x] **A-41** — **Dérive** : une explosion à l'arrêt, quatorze maisons, mur de lumière (de1, de2, de5, de7).
+- [ ] **A-41b** · P2 · M — **Finir la Carène et la Dérive** : décors propres à ca2–ca13, ca15, de4, de6, de8, de9
+      et de11 ; objets qui roulent, sons ; 519 000 à 781 000 triangles en Moyen pour 280 000 visés ; la
+      charpente met 10 à 40 s à venir quand on arrive au milieu des salles.
 
 ### 6.5 La Graine, Frimas, Ombrelle
 

@@ -66,7 +66,9 @@ export class VueBlocs {
       this.poser(k, v, m);
       budget.restantMs -= performance.now() - t0;
     }
-    const tol = this.mobile ? BLOCS.tolerancePxMobile : BLOCS.tolerancePxPC;
+    const tol =
+      (this.mobile ? BLOCS.tolerancePxMobile : BLOCS.tolerancePxPC) *
+      (this.forme.blocs?.tolerance ?? 1);
     const pret = (id: string): boolean => this.blocs.has(id);
     const { montrer, utiles, demander } = this.arbre.choisir(cam, pxParRad, tol, pret, t);
     const actifs: Mesh[] = [];

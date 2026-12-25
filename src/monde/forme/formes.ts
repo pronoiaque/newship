@@ -41,6 +41,8 @@ import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { type Banquise, habillerFrimas } from '../mondes/frimas';
 import { Emetteur, ancresBalise, champBalise } from '../mondes/balise';
 import { Fresques } from '../mondes/gresil';
+import { Epave, habillerCarene, tourCarene } from '../mondes/carene';
+import { OuvragesDerive } from '../mondes/ouvragesDerive';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
 import { habillerBobine } from '../mondes/bobine';
@@ -62,7 +64,6 @@ import {
   coque,
   sdBoite,
   sdCapsule,
-  sdEllipsoide,
   sdSphere,
   soustraction,
   union,
@@ -156,6 +157,14 @@ export interface Forme {
   ancres?: ReadonlyMap<string, Vec3> | undefined;
   /** Le même sol sans son manteau : là où l'on pose ce qui ne bouge pas. */
   sec?: Forme | undefined;
+  /** Salles, meubles et pesanteur de la Carène. */
+  epave?: Epave | undefined;
+  /** Maisons, mur et lumière de la Dérive. */
+  derive?: OuvragesDerive | undefined;
+  /** Lumière propre au lieu, à la place de la Veilleuse : sens des rayons (repère du corps), couleur. */
+  lumiereFixe?: { dir: Vec3; couleur: RGB } | undefined;
+  /** Endroits où l'on respire sans atmosphère (outres d'air de la Carène). */
+  air?(p: Vec3, t: number): boolean;
   /** Croûte à deux faces, sa cavité et son Chant (Diapason). */
   croute?: Croute | undefined;
   /** Le même corps, croûte toujours dure : la coque de la Nasse flotte, elle ne s'enfonce pas. */
@@ -289,6 +298,8 @@ export class Ecorce implements Forme {
   anneauxEau?: AnneauxEau;
   batis?: Batis;
   petit?: PetitCorps;
+  derive?: OuvragesDerive;
+  lumiereFixe?: { dir: Vec3; couleur: RGB };
   sec?: Forme;
   /** Montagnes, canyons et grottes (EVO-06 S5), après le modelage local. */
   creusements?: Creusements;
@@ -567,6 +578,7 @@ export class Ecorce implements Forme {
     const d = scale(p, 1 / Math.max(r, 1e-6));
     const h = (r - this.rayon) / Math.max(this.amp, 1);
     const pente = 1 - sat(dot(n, d));
+    if (this.derive) return this.derive.couleur(p, pente);
     const [c0, c1, c2] = this.pal as [RGB, RGB, RGB];
     let c = h < 0 ? mix(c0, c1, sat(h + 1) * 0.5) : mix(mix(c0, c1, 0.5), c2, sat(h));
     if (this.jets) {
@@ -641,6 +653,8 @@ export class Volume implements Forme {
 
   structures?: Structures;
   maille?: Maille;
+  epave?: Epave;
+  air?: (p: Vec3, t: number) => boolean;
 
   constructor(
     readonly id: string,
@@ -855,40 +869,8 @@ export class Formes {
         return v;
       }
       case 'carene': {
-        // Épave : coque creuse percée, côtes ; pesanteur artificielle vers −Y local (elle bascule).
-        const v = new Volume(
-          d.id,
-          R,
-          R * 0.75,
-          (p) => {
-            const ext = sdEllipsoide(p, { x: R * 0.28, y: R * 0.16, z: R * 0.7 });
-            const int = sdEllipsoide(p, { x: R * 0.28 - 16, y: R * 0.16 - 16, z: R * 0.7 - 16 });
-            let s = soustraction(ext, int);
-            s = soustraction(
-              s,
-              sdBoite({ x: p.x, y: p.y, z: p.z - R * 0.5 }, { x: R, y: R * 0.08, z: R * 0.12 }),
-            );
-            s = soustraction(
-              s,
-              sdBoite(
-                { x: p.x - R * 0.25, y: p.y, z: p.z + R * 0.1 },
-                { x: R * 0.1, y: R * 0.07, z: R * 0.12 },
-              ),
-            );
-            const plancher = sdBoite(
-              { x: p.x, y: p.y + R * 0.05, z: p.z },
-              { x: R * 0.24, y: 4, z: R * 0.62 },
-            );
-            return union(s, plancher);
-          },
-          d.palette,
-          96,
-        );
-        v.graviteLocale = (p) => {
-          const dedans = sdEllipsoide(p, { x: R * 0.3, y: R * 0.18, z: R * 0.72 }) < 0;
-          return dedans ? { x: 0, y: -4, z: 0 } : v3();
-        };
-        return v;
+        const e = new Epave(tourCarene(d.mecanique));
+        return habillerCarene(new Volume(d.id, R, R * 0.75, (p) => e.sdf(p), d.palette), e);
       }
       case 'graine': {
         const v = new Volume(d.id, R, R * 1.05, () => 0, ['#efe6cf', '#cbb894']);
@@ -1036,6 +1018,15 @@ export class Formes {
           e.exclureVegetation = (p) => o.occupe(p) || cavite.nu(normalize(p));
           e.trous = cavite;
           e.evider(c);
+        }
+        if (d.id === 'derive') {
+          const o = new OuvragesDerive(lieux);
+          e.derive = o;
+          e.lumiereFixe = o.lumiere;
+          e.ancres = o.ancres;
+          e.modeleur = (dir, h) => o.modeler(dir, h);
+          e.ajouter((p, t) => o.sdf(p, t), Math.max(e.rayonEnglobant, o.portee + 1));
+          e.exclureVegetation = (p) => o.occupe(p);
         }
         if (d.id === 'bobine') habillerBobine(e, lieux, this.rails);
         if (d.id === 'pelote') habillerPelote(e, lieux, this.rails);
