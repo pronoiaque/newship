@@ -112,6 +112,26 @@ devient que plus lourd.
   Ce ne sont pas des dieux. Une partie d'entre eux craignait que la Graine « mange » un
   peuple témoin ; ce débat apparaît dans plusieurs fils (§8).
 
+### 3.3 Les Souvenances
+
+Un fil garde la mémoire de qui l'a noué (§2, point 5). Quand il se détend, il en **redessine la forme**
+quelques instants : c'est une **Souvenance**. Ce n'est ni un esprit ni un revenant, mais un fil qui se
+rappelle.
+
+- **Aspect** : la silhouette du §3.2, tracée par un seul fil ivoire et cyan, à moitié défaite, un bout
+  toujours relié au nœud ou au mur dont elle sort. Pas de visage, jamais de corps plein.
+- **Près d'un écrit** : lire un nœud au Peigne dessine son auteur, le temps du message.
+- **Dans une demeure** : à heure fixe, une scène muette de la vie d'avant se rejoue, identique à chaque boucle.
+- **Elles ne savent rien du joueur** : ni regard, ni réponse, ni danger. Approchées de trop près, elles
+  s'effilochent ; elles reviennent à la boucle suivante.
+- **Trois se reconnaissent à leur geste** : **Ourdisse** tend un fil à bout de bras et vise ; **Trame** en
+  tient deux et n'ose pas les nouer ; **Lisse** enroule le sien sans fin autour de sa main.
+- **Une seule exception** : dans la Graine, une fois les trois accords réunis, l'une d'elles
+  **tourne la tête vers le joueur**. Elle sait qu'elle a un témoin.
+- **Rares** : une douzaine en tout. Ni sursaut, ni horreur : de la tendresse et du manque.
+
+Elles donnent un visage à la fin *Semer* : le joueur sait enfin qui renaîtrait.
+
 ---
 
 ## 4. Les corps célestes et leurs mécaniques
