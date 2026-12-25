@@ -12,8 +12,8 @@ Tout se règle dans le jeu : **Échap**, onglet **Joystick T.16000M**. Les régl
   arrière libère, Échap annule.
 - Par défaut, la souris sert aussi : clic gauche interagir, clic droit bracelet, clic molette vue de
   poursuite, molette cible suivante ou précédente. Elle n'agit qu'une fois captée par le jeu.
-- **Trois niveaux**, communs à tous les périphériques : Basique (marcher, agir, piloter), Simple (carte,
-  carnet, cornet, repères, roulis, pose aidée, vue du dehors), Complet (Quêteur, Peigne, réglages fins).
+- **Trois niveaux**, communs à tous les périphériques : Basique (marcher, agir, cornet, piloter), Simple (carte,
+  carnet, repères, roulis, pose aidée, vue du dehors), Complet (Quêteur, Peigne, réglages fins).
   Ce qui est au-dessus du niveau disparaît du menu, des pancartes et des étiquettes, et ne se déclenche
   pas ; l'appui le dit. Une nouvelle partie commence en Basique ; une partie d'avant reste en Complet.
   Table : `src/entrees/niveaux.ts`.

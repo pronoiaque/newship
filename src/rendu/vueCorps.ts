@@ -35,6 +35,7 @@ import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
 import { VueLueursChant } from './lueursChant';
 import { VueSoufflet } from './soufflet';
+import { VueGraine } from './graine';
 import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
@@ -101,6 +102,8 @@ export class VueCorps {
   private readonly coeur: VueCoeur | null = null;
   /** Nappe de brume et Valve de Soufflet (EVO-09). */
   private readonly poumon: VueSoufflet | null = null;
+  /** Cocon et Métier (EVO-14). */
+  private graine: VueGraine | null = null;
   /** Tuiles cachées : la caméra est de l'autre côté de la croûte. */
   private masquee = false;
   /** Nombre de tuiles affichées (debug). */
@@ -152,7 +155,9 @@ export class VueCorps {
         scene,
       );
       const m = new StandardMaterial(`mimp-${forme.id}`, scene);
-      m.diffuseColor = Color3.FromHexString(palette[0] ?? '#888888');
+      m.diffuseColor = Color3.FromHexString(
+        (forme.graine && palette[1]) || (palette[0] ?? '#888888'),
+      );
       m.specularColor = Color3.Black();
       if (forme.emission) m.emissiveColor = new Color3(...forme.emission).scale(2);
       this.imposteur.material = m;
@@ -182,6 +187,13 @@ export class VueCorps {
       this.faisceau?.mettreAJour(t);
       // Un volume se maille quand il couvre assez de pixels pour en valoir la peine.
       const px = (f.rayonEnglobant / Math.max(dist, 1)) * pxParRad;
+      if (f.graine) {
+        const pres = px > 25;
+        if (pres) this.graine ??= new VueGraine(this.scene, f.graine, this.racine);
+        this.graine?.mettreAJour(t, camLocal, pres);
+        this.imposteur?.setEnabled(!pres);
+        return;
+      }
       const version = f.version?.(t) ?? '';
       if (px > 40 && (!this.volume || version !== this.versionVolume) && budget.restantMs > 0) {
         const t0 = performance.now();

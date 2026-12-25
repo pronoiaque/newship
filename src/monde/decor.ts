@@ -156,7 +156,7 @@ export function* parcourirVolume(
       (x) => Math.abs(forme.sdf(add(p, scale(x, r * 0.8)), 0)) < 0.2 + r * 0.12,
     );
     if (!plan || forme.sdf(add(p, scale(n, def.hauteur * echelle)), 0) < 0.5) continue;
-    if (exclure(p, r) || !libre(p, r, out, types)) continue;
+    if (exclure(p, r) || forme.exclureVegetation?.(p) || !libre(p, r, out, types)) continue;
     out.push({ type, p, n, echelle, angle: q(7) * 2 * Math.PI });
   }
   return out;
