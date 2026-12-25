@@ -32,6 +32,8 @@ import { SolReflux, terrasses } from '../mondes/solReflux';
 import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { type Banquise, habillerFrimas } from '../mondes/frimas';
+import { Emetteur, ancresBalise, champBalise } from '../mondes/balise';
+import { Fresques } from '../mondes/gresil';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
 import { planOsier } from './reliefOsier';
@@ -73,6 +75,9 @@ export interface Forme {
   graviteLocale?(p: Vec3, t: number, mu: number): Vec3;
   /** Banquise et murs d'aurore de Frimas (EVO-16). */
   banquise?: Banquise | undefined;
+  /** Stèles gravées de Grésil, bouche émettrice de la Balise (EVO-16). */
+  fresques?: Fresques | undefined;
+  emetteur?: Emetteur | undefined;
   /** Clé d'état pour les formes datées (le maillage est refait quand elle change). */
   version?(t: number): string;
   /** Cellules par côté pour le maillage volumique. */
@@ -199,6 +204,7 @@ export class Ecorce implements Forme {
   private readonly aplats: Aplat[] = [];
   private readonly pal: RGB[];
   banquise?: Banquise;
+  fresques?: Fresques;
   atmosphere?: Atmosphere;
   graviteLocale?: Forme['graviteLocale'];
   private extraSdf?: (p: Vec3, t: number) => number;
@@ -524,6 +530,8 @@ export class Volume implements Forme {
   graviteLocale?: Forme['graviteLocale'];
   version?: Forme['version'];
   emission?: RGB;
+  ancres?: Forme['ancres'];
+  emetteur?: Emetteur;
 
   constructor(
     readonly id: string,
@@ -775,31 +783,10 @@ export class Formes {
           56,
         );
       case 'balise': {
-        const v = new Volume(
-          d.id,
-          R,
-          R * 1.05,
-          (p) => {
-            let s = sdTore(p, R * 0.8, R * 0.09);
-            s = union(s, sdSphere(p, R * 0.22));
-            for (let i = 0; i < 3; i++) {
-              const a = (i / 3) * Math.PI * 2;
-              s = union(
-                s,
-                sdCapsule(
-                  p,
-                  v3(),
-                  { x: Math.cos(a) * R * 0.8, y: 0, z: Math.sin(a) * R * 0.8 },
-                  R * 0.05,
-                ),
-              );
-            }
-            return s;
-          },
-          d.palette,
-          60,
-        );
-        v.emission = [0.05, 0.06, 0.08];
+        const v = new Volume(d.id, R, R * 1.05, champBalise(R), d.palette, 72);
+        v.emission = [0.1, 0.11, 0.14];
+        v.ancres = ancresBalise(R);
+        v.emetteur = new Emetteur(R, Number(d.mecanique.alignement_s));
         return v;
       }
       case 'ombrelle': {
@@ -976,6 +963,11 @@ export class Formes {
         }
         if (d.id === 'reflux') batirReflux(e, d.mecanique, lieux, this.rails);
         if (d.id === 'frimas') habillerFrimas(e, lieux, Number(d.mecanique.iles_coulent_s));
+        if (d.id === 'gresil') {
+          const f = new Fresques(R, (dir) => e.hauteur(dir, 0), lieux.get('gs2')!, this.rails);
+          e.fresques = f;
+          e.ajouter((p) => f.sdf(p), R + f.altitudeMax);
+        }
         if (d.id === 'soufflet') {
           const { periode_s } = d.mecanique;
           habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);

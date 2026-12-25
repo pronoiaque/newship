@@ -113,10 +113,12 @@ export const RAILS: Record<string, Rail> = {
 
 /**
  * Orientation fixe (° autour de +Y) des corps sans rotation propre : Osier est tourné pour que
- * le réveil au Hamac (lon −98,1°) se fasse au matin, l'étoile à ~35° au-dessus de l'horizon.
+ * le réveil au Hamac (lon −98,1°) se fasse au matin, l'étoile à ~35° au-dessus de l'horizon ; Grésil,
+ * pour que l'étoile, de 10:00 à 12:00, passe au ras de l'horizon des Fresques (gs2).
  */
 export const ORIENTATION_DEG: Record<string, number> = {
   osier: -133,
+  gresil: 60,
 };
 
 /** Rotation propre (s par tour, autour de l'axe +Y local). Lisière est réglée sur l'étoile. */
@@ -705,6 +707,40 @@ export const FRIMAS = {
   /** Rideaux : bas et haut au-dessus du sol (m). */
   rideauBas_m: 28,
   rideauHaut_m: 210,
+} as const;
+
+// [gresil] — fresques de lumière rasante (EVO-16)
+export const GRESIL = {
+  /** Stèles : nombre, largeur, hauteur, épaisseur (m), pas le long de la file et en retrait (m). */
+  steles: 5,
+  large_m: 5,
+  haut_m: 4,
+  epais_m: 0.6,
+  pas_m: 6.4,
+  retrait_m: 2.4,
+  /** Angle (°) entre la pierre et la lumière, à 11:00 : première stèle, puis écart d'une à l'autre. */
+  rase_deg: 3,
+  rasePas_deg: 2,
+  /** Les traits s'allument entre ces angles (°) : trop à plat, rien ; trop de face, plus d'ombre. */
+  angles_deg: [0.5, 3, 11, 17],
+  /** Lever et tomber de la lumière sur les traits (s). */
+  fondu_s: 6,
+} as const;
+
+// [balise] — la tour annulaire qui se tourne vers la Graine (EVO-16)
+export const BALISE = {
+  /** Écart (°) entre l'axe et la Graine au réveil. */
+  ecart_deg: 110,
+  /** Tour creuse : rayons et demi-longueur ; anneau : rayon et section, en parts du rayon. */
+  tour: 0.17,
+  creux: 0.11,
+  demi: 0.72,
+  anneau: 0.82,
+  section: 0.075,
+  /** Avant l'émission, la bouche rougeoie (s) ; puis le faisceau s'établit (s). */
+  annonce_s: 60,
+  montee_s: 3,
+  faisceau_m: 9000,
 } as const;
 
 // [creusements] — montagnes, canyons et grottes (EVO-06 S5)

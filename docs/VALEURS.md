@@ -203,6 +203,7 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.bille.phase_deg` | 0 |
 | `RAILS.bille.incl_deg` | 0 |
 | `ORIENTATION_DEG.osier` | -133 |
+| `ORIENTATION_DEG.gresil` | 60 |
 | `ROTATION_PROPRE_S.pelote` | 120 |
 | `ROTATION_PROPRE_S.fuseau` | 20 |
 | `ROTATION_PROPRE_S.rouet` | 60 |
@@ -1134,6 +1135,38 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `FRIMAS.aiguilleMax_m` | 18 |
 | `FRIMAS.rideauBas_m` | 28 |
 | `FRIMAS.rideauHaut_m` | 210 |
+
+### [gresil] — EVO-16
+
+| Clé | Valeur |
+| --- | --- |
+| `GRESIL.steles` | 5 |
+| `GRESIL.large_m` | 5 |
+| `GRESIL.haut_m` | 4 |
+| `GRESIL.epais_m` | 0.6 |
+| `GRESIL.pas_m` | 6.4 |
+| `GRESIL.retrait_m` | 2.4 |
+| `GRESIL.rase_deg` | 3 |
+| `GRESIL.rasePas_deg` | 2 |
+| `GRESIL.angles_deg.0` | 0.5 |
+| `GRESIL.angles_deg.1` | 3 |
+| `GRESIL.angles_deg.2` | 11 |
+| `GRESIL.angles_deg.3` | 17 |
+| `GRESIL.fondu_s` | 6 |
+
+### [balise] — EVO-16
+
+| Clé | Valeur |
+| --- | --- |
+| `BALISE.ecart_deg` | 110 |
+| `BALISE.tour` | 0.17 |
+| `BALISE.creux` | 0.11 |
+| `BALISE.demi` | 0.72 |
+| `BALISE.anneau` | 0.82 |
+| `BALISE.section` | 0.075 |
+| `BALISE.annonce_s` | 60 |
+| `BALISE.montee_s` | 3 |
+| `BALISE.faisceau_m` | 9000 |
 
 ## Registre des patchs
 

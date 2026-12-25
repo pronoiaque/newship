@@ -13,6 +13,7 @@ import {
   dot,
 } from '../physics/vec3';
 import { type Quat, qAxeAngle, qIdentite } from '../physics/quat';
+import { rotationBalise } from './mondes/balise';
 
 const DEG = Math.PI / 180;
 const UP: Vec3 = { x: 0, y: 1, z: 0 };
@@ -184,6 +185,8 @@ export class Rails {
       const angle = k === 0 ? 0 : Math.PI * (k - 1 + lisse(frac / 1.5));
       return qAxeAngle({ x: 1, y: 0, z: 0 }, angle);
     }
+    if (id === 'balise')
+      return rotationBalise(this.position(id, t), t, Number(d.mecanique.alignement_s));
     const o = ORIENTATION_DEG[id];
     return o === undefined ? qIdentite() : qAxeAngle(UP, o * DEG);
   }

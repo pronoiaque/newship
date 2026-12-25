@@ -29,6 +29,7 @@ import { PluginCendre } from './materiaux/cendre';
 import { VueCendre } from './cendre';
 import { PluginFrimas } from './materiaux/frimas';
 import { VueFrimas } from './frimas';
+import { VueBalise, VueGresil } from './confins';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
@@ -88,6 +89,9 @@ export class VueCorps {
   /** Banquise, murs et aurores de Frimas (EVO-16). */
   private readonly glace: PluginFrimas | null = null;
   private aurores: VueFrimas | null = null;
+  /** Stèles de Grésil, faisceau de la Balise (EVO-16). */
+  private steles: VueGresil | null = null;
+  private readonly faisceau: VueBalise | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
@@ -136,6 +140,7 @@ export class VueCorps {
     }
     if (forme.respirant) this.poumon = new VueSoufflet(scene, forme.respirant, this.racine);
     if (forme.creusements) this.cavites = new VueCavites(scene, forme, this.racine, this.materiau);
+    if (forme.emetteur) this.faisceau = new VueBalise(scene, forme.emetteur, this.racine);
     if (forme.type === 'volume') {
       this.imposteur = CreateSphere(
         `imp-${forme.id}`,
@@ -168,6 +173,7 @@ export class VueCorps {
     const dist = length(camLocal);
     const f = this.forme;
     if (f.type === 'volume') {
+      this.faisceau?.mettreAJour(t);
       // Un volume se maille quand il couvre assez de pixels pour en valoir la peine.
       const px = (f.rayonEnglobant / Math.max(dist, 1)) * pxParRad;
       const version = f.version?.(t) ?? '';
@@ -203,6 +209,9 @@ export class VueCorps {
         );
       this.cendre?.mettreAJour(camLocal, t, pres);
     }
+    if (f.fresques && dist < 5 * f.rayon)
+      this.steles ??= new VueGresil(this.scene, f.fresques, this.racine);
+    this.steles?.mettreAJour(t, dist < 5 * f.rayon);
     if (this.glace && f.banquise) {
       this.glace.t = t;
       this.aurores ??= new VueFrimas(this.scene, f.banquise, this.racine);
