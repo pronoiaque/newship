@@ -324,6 +324,7 @@ export class Joueur {
     const respirable =
       this.abri ||
       !!forme?.navette?.dedans(e.p) ||
+      !!forme?.air?.(this.oeil(), t) ||
       (!!atm?.respirable &&
         forme !== undefined &&
         forme.sdf(e.p, t) < atm.epaisseurR * forme.rayon);

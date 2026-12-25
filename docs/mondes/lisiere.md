@@ -75,7 +75,7 @@ annonçait 8:00 et 13:00 pour la Cité : le texte de Vime reste juste.
 | **li9**, Observatoire du terminateur | coupole de 16 m en deux moitiés, jour et nuit, dans un anneau tournant | porte face au soir jusqu'à 4:26, à l'opposé après 10:50 | Lisière lue comme une horloge |
 | **li12**, Mausolée de verre | silhouettes de fil, debout dans une plaque transparente de 6 m | corniche | ceux qui ont refusé la Graine |
 
-**Escarbille.** Quatorze bouches sur une ligne, basalte en colonnes hexagonales de 1 à 9 m. Toutes les
+**Escarbille.** Sept bouches : une grande, la Bouche-catapulte, et six en ligne (es3) ; basalte en colonnes hexagonales de 1 à 9 m. Toutes les
 3 minutes, un jet de 8 s : gonflement du sol de 40 cm (canal `pouls`), sifflement, puis colonne de gaz.
 À 30 m/s, le joueur atteint 186 m et peut saisir l'**Aiguille** (es2), une flèche de 60 m amarrée à
 150 m d'altitude. Manquer la prise, c'est retomber à plus de 20 m/s : le jetpack est obligatoire.

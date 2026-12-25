@@ -1572,6 +1572,49 @@ L'anneau, ses trois chutes, les puits ; la coque de Maille et son sas : `docs/mo
 | `MAILLE.sas.seuil` | 0.5 | part du soleil sous laquelle il fait ombre |
 | `MAILLE.passerelle.pente` | 0.44 |  |
 
+### [carene] et [derive] — EVO-13
+
+La coque qui roule et l'explosion arrêtée : `docs/mondes/carene.md`. Mètres, dans le repère de chaque corps.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `CARENE.demi_m.x` | 168 | demi-largeur de la coque |
+| `CARENE.demi_m.y` | 96 | demi-hauteur |
+| `CARENE.demi_m.z` | 420 | demi-longueur, z vers la proue |
+| `CARENE.gravite_ms2` | 4 | dans les salles et le puits, vers un bas fixe |
+| `CARENE.attirance_ms2` | 0.4 | hors des salles, vers l'épine |
+| `CARENE.portee_m` | 60 | au-delà de la coque |
+| `CARENE.quai_ms2` | 1.5 | quai de poupe |
+| `CARENE.quaiPortee_m` | 45 |  |
+| `CARENE.quaiRayon_m` | 24 |  |
+| `CARENE.poupe_m` | -384 | début de l'épine |
+| `CARENE.section_m` | 120 |  |
+| `CARENE.sections` | 6 |  |
+| `CARENE.coursive_m` | 4 | demi-largeur |
+| `CARENE.fond_m` | 15 | fond des salles, depuis l'axe |
+| `CARENE.salle_m` | 21.6 | longueur d'une salle |
+| `CARENE.pasSalles_m` | 24 |  |
+| `CARENE.puits_m` | 4.5 | rayon du fût |
+| `CARENE.chicane_m` | 12 | nulle chute plus haute dans le puits |
+| `CARENE.outres_m` | 24 | écart des outres d'air |
+| `CARENE.air_m` | 8 | portée d'une outre |
+| `CARENE.membrures_m` | 20 | écart |
+| `CARENE.bordes` | 96 | rangs autour de la coque |
+| `DERIVE.murRayon_m` | 100 | rayon moyen du mur de lumière |
+| `DERIVE.relief` | 0.35 | part gardée du relief |
+| `DERIVE.plat_m` | 17 | à plat autour du chemin |
+| `DERIVE.raccord_m` | 14 |  |
+| `DERIVE.vasque_m` | 12.5 | rayon du cratère de la Graine |
+| `DERIVE.vasqueFond_m` | 3 |  |
+| `DERIVE.maisons` | 14 |  |
+| `DERIVE.maison_m` | 4 | rayon |
+| `DERIVE.ecart_m` | 10 | du chemin au milieu d'une maison |
+| `DERIVE.lanternes_m` | 0 | allumées en deçà de cette abscisse |
+| `DERIVE.marches` | 9 | éclats à grimper |
+| `DERIVE.marche_m` | 1.5 | un saut en franchit 2,5 |
+| `DERIVE.metier_m` | 12 | hauteur du Premier métier |
+| `DERIVE.herbes` | 1900 | touffes |
+
 ## Registre des patchs
 
 | Patch | Date | Changement | Raison |
