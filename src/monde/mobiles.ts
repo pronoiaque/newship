@@ -37,8 +37,8 @@ export interface Piece {
   /** Pose avant le premier trajet. */
   depart: Pose;
   trajets: Trajet[];
-  /** Aiguille : tours par seconde autour de `axe`, qui passe par `centre`. */
-  tourne?: { centre: Vec3; axe: Vec3; hz: number };
+  /** Aiguille : tours par seconde autour de `axe`, qui passe par `centre` ; elle s'arrête à `fin`. */
+  tourne?: { centre: Vec3; axe: Vec3; hz: number; fin?: number };
 }
 
 const doux = (k: number): number => k * k * (3 - 2 * k);
@@ -106,8 +106,8 @@ function enRoute(j: Trajet, t: number): Pose {
 /** Pose d'une pièce à l'instant `t` : formule fermée. */
 export function poseEn(x: Piece, t: number): Pose {
   if (x.tourne) {
-    const { centre, axe, hz } = x.tourne;
-    const r = qAxeAngle(axe, 2 * Math.PI * ((hz * t) % 1));
+    const { centre, axe, hz, fin = Infinity } = x.tourne;
+    const r = qAxeAngle(axe, 2 * Math.PI * ((hz * Math.min(t, fin)) % 1));
     return { p: add(centre, qRot(r, sub(x.depart.p, centre))), q: qMul(r, x.depart.q) };
   }
   let ici = x.depart;

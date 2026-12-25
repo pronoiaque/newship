@@ -365,6 +365,7 @@ export class Jeu {
     const lieu = this.lieux.find((l) => l.id === u.boucle.reveil.lieu)!;
     const corps = u.boucle.reveil.corps;
     const n = normalize(lieu.p);
+    this.monde.formes.get('quenouille')?.outil?.options.feu?.eteindre();
     this.joueur = new Joueur(this.monde, corps, add(lieu.p, scale(n, 0.1)));
     // Le vaisseau attend à 22 m, posé, le nez vers le joueur.
     const t1 = normalize(cross(n, Math.abs(n.y) < 0.9 ? v3(0, 1, 0) : v3(1, 0, 0)));
@@ -677,6 +678,9 @@ export class Jeu {
     // La pose aidée ajoute sa propre poussée : jamais les deux à la fois.
     v.assistance = this.options.assistance && !this.pilote.actif;
     v.pas(h, t, this.commandes);
+    // Quenouille : une tuyère allumée trop près des fibres y met le feu.
+    const feu = this.monde.formes.get(v.etat.corps)?.outil?.options.feu;
+    feu?.souffler(v.etat.p, VAISSEAU.rayonCoque, v.intensitePoussee, t);
     const mot = this.pilote.prendreMot();
     if (mot) this.ui.annoncer(mot);
   }
@@ -748,7 +752,9 @@ export class Jeu {
     const ici = versMonde(this.monde, j.etat.corps, j.etat.p, t);
     const r = this.fil.demarrer(this.monde, j.etat.corps, t, undefined, ici);
     if (!r.ok) {
-      this.ui.annoncer('Le fil n’est pas encore tendu.');
+      this.ui.annoncer(
+        r.raison === 'dedans' ? 'Le fil passe dehors.' : 'Le fil n’est pas encore tendu.',
+      );
       return;
     }
     this.ui.annoncer(`Tiré par le fil vers ${this.monde.rails.def(r.destination).nom}.`, 'grande');
@@ -1057,6 +1063,7 @@ export class Jeu {
           cristal: 'Pris dans le cristal.',
           pierre: 'Heurté par une pierre.',
           pression: 'Écrasé sous la brume.',
+          feu: 'Pris dans les fibres en feu.',
           soleil: 'Brûlé par la Veilleuse.',
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
@@ -1245,7 +1252,10 @@ export class Jeu {
     const pxParRad = this.engine.getRenderHeight() / this.camera.fov;
     this.vue.mettreAJour(t, oeil, this.camera, pxParRad, vaisseau);
     this.vueReperes.mettreAJour(this.epingles.toutes(), this.nacelles);
-    this.vueSupports.mettreAJour(this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps);
+    this.vueSupports.mettreAJour(
+      this.mode === 'vaisseau' ? v.etat.corps : this.joueur.etat.corps,
+      t,
+    );
     const jv = this.joueur;
     this.habitants?.mettreAJour(
       this.enPause ? 0 : Math.min(0.1, this.engine.getDeltaTime() / 1000),
@@ -1431,6 +1441,7 @@ export class Jeu {
     if (this.mode !== 'combinaison') return 0;
     const j = this.joueur;
     const oeil = add(j.etat.p, scale(j.haut, 1));
+    if (this.monde.formes.get(j.etat.corps)?.outil?.clos(oeil)) return 1;
     const s = this.monde.formes.get(j.etat.corps)?.creusements?.percee(oeil) ?? 1;
     return Math.max(0, Math.min(1, -s / 1.5));
   }

@@ -19,7 +19,7 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | Reflux | jouable, fin à faire | 5 / 5 |
 | Cendre | jouable, fin à faire | aucun |
 | Ourlet, Maille | forme simple | 0 / 5 |
-| La Bourre (4 astéroïdes) | forme simple | 0 / 9 |
+| La Bourre (4 astéroïdes) | jouable, sons et fil à chevaucher | 9 / 9 |
 | Carène, Dérive | forme simple | 0 / 6 |
 | La Graine | jouable, éclairage et son à finir | 2 / 2 |
 | Frimas, Grésil, Balise | forme simple | aucun |
@@ -28,7 +28,7 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | Harmonique, Navette, Bulle, Remous, Ganse, Errante | forme simple et objets | aucun |
 
 « Forme simple » : l'astre existe, on s'y pose, ses lieux se lisent, mais ils n'ont ni leur vraie forme ni
-leur mécanisme complet. **23 lieux critiques sur 43 sont habillés ou jouables ; il en reste 20.**
+leur mécanisme complet. **32 lieux critiques sur 43 sont habillés ou jouables ; il en reste 11.**
 
 ### L'ordre conseillé
 
@@ -220,13 +220,12 @@ autour d'une chute.
 
 Fiche : `docs/mondes/bourre.md`.
 
-- [ ] **A-33** · M — **Fuseau** : le bas est aux deux bouts. Pointes (fu1, fu4) et Carte des fils (fu5).
-- [ ] **A-34** · M — **Dévidoir** : le tambour perd un tour toutes les 2 min 20 ; Mécanisme ouvert à 9:20
-      (dv1, dv2, dv4).
-- [ ] **A-35** · M — **Rouet** : roue de 60 s, saut à l'alignement (ro1, ro2, ro3). La jonction à 14:00.
-- [ ] **A-36** · S — **Quenouille** : se poser moteur coupé, ou tout brûler.
-- [ ] **A-37** · S — **Bobine** : matière des fils, Écheveau, chambre centrale.
-- [ ] **A-38** · S — **Pelote** et **Fanal** : jour de deux minutes ; école d'apesanteur.
+- [x] **A-33 à A-36** — **Fuseau, Dévidoir, Rouet, Quenouille** : les neuf lieux critiques sont atteints par
+      le vrai `Joueur`.
+- [x] **A-37, A-38** — **Bobine, Pelote, Fanal** (`pelote-fanal.md`).
+- [ ] **A-33b** · P2 · M — **Finir la Bourre** : chevaucher le Bout du fil (dv3) ; les sons ; la vibration de
+      Dévidoir, qui se voit mais ne se sent pas ; une Nasse posée dans la goulotte est traversée par le
+      chariot ; K-ro4 (« la pesanteur est celle d'Osier ») est inexact. Budget de dessin non mesuré à part.
 
 Dépend de : J-4 (voyage par fil).
 
