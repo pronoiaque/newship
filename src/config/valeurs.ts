@@ -1281,6 +1281,8 @@ export const RENDU = {
   ombreCascadesRelief: 1,
   /** Un objet plus petit que ce rapport rayon / distance ne porte pas d'ombre. */
   ombreAngleMin: 0.012,
+  /** Le même, pour un habitant : quatre mille triangles animés, repris dans chaque cascade. */
+  ombreAnglePnj: 0.03,
   exposition: 1.05,
   contraste: 1.12,
   vignette: 1.4,
@@ -1653,6 +1655,12 @@ export const VILLAGE = {
     petit_m: 0.05,
     gros_m: 0.36,
     bord_m: 4.6,
+    /** Forme complète et ombre jusque-là (m) ; plus loin, une forme simple. */
+    pres_m: 16,
+    /** Un galet plus petit que cette part de sa distance (2 ou 3 pixels) n'est pas dessiné. */
+    angleMin: 0.004,
+    /** Le tri est refait quand l'œil a bougé d'autant (m). */
+    pas_m: 1.5,
   },
   // ---- S3 : la vie (props, lanternes, faune, brises, ambiances) ----
   /** Les props d'emprise plus petite (m) ne sont plus affichés au-delà du LOD1. */

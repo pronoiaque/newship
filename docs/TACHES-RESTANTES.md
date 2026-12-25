@@ -71,6 +71,11 @@ leur mécanisme complet. **Les 43 lieux critiques sont habillés ou jouables.**
       plus vite : le frein est le nombre d'objets que traite le processeur (environ 40 ms par image). La suite :
       moins de dessins (tuiles : 180 à l'écran et 105 dans la première cascade d'ombre), objets fusionnés. Frimas dépasse
       aussi son budget de triangles (297 000 à 422 000).
+- [x] **T-1c** — Ombres et galets de Claie (2026-12-25) : 70,6 → 59,2 ms par image sur actob (WebGPU, Haut, quatre
+      prises de 3 s de chaque). Coûts mesurés ensuite, en alternant avec et sans : ombres 18 ms, tuiles du sol 12,
+      village 9, habitants 4, herbe 1,5. **Essai à ne pas refaire** : des tuiles de 48 segments au lieu de 24 (9,7 i/s
+      au lieu de 15,8, le sol passe de 195 000 à 444 000 triangles). Restent les ombres (coque de la Nasse,
+      18 à 30 000 triangles dans chaque cascade ; habitants, 91 000 dans la première).
 - [ ] **T-1b** · P1 · M · _moi_ — **Claie met encore 30 à 40 s à se remplir** sur actob, à 4 ou 5 i/s, et le jeu
       lui-même 15 à 20 s à démarrer (serveur de développement). Les gels de l'arrivée (jusqu'à 2,8 s) sont levés :
       il en reste de 0,5 à 0,8 s. Fait : maisons dans les Workers, textures peintes en mémoire ordinaire, un

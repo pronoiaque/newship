@@ -37,6 +37,7 @@ const VUES: Record<string, Vue> = {
   carte: { t: 100, touche: 'm' },
   journal: { t: 100, touche: 'j' },
   commandes: { t: 100, touche: 'F1' },
+  galets: { t: 100, corps: 'osier', de: [12.528, -101.085, 1.7], vers: [10.923, -99.689, 0.5], attente_s: 45 }, // prettier-ignore
   riviere: { t: 100, corps: 'osier', de: [18.006, -110.906, 2.8], vers: [18.8, -116, 8] },
   maison: { t: 100, corps: 'osier', de: [14.9, -87.6, 2], vers: [13.037, -86.925, 2.6], attente_s: 10 }, // prettier-ignore
   chambre: { t: 100, corps: 'osier', de: [13.38, -86.89, 1.65], vers: [12.9, -87.2, 1.35], attente_s: 8 }, // prettier-ignore

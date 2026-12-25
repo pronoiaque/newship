@@ -23,6 +23,9 @@
 - **Shaders** (`src/engine/etalerShaders.ts`) : un objet jamais dessiné attend son tour, un shader par image.
   Jamais un objet déjà visible : Babylon le dessinerait avec son ancien shader, et si l'ordre des lumières vient
   de changer, WebGPU refuse l'image entière (écran noir, vu et corrigé).
+- **Ombres** (`src/rendu/lumiere.ts`) : un objet dont l'ombre tient dans les cascades proches n'est plus redessiné
+  dans les lointaines ; un habitant n'en porte plus au-delà de 35 m environ. **Galets** : détail et ombre à moins de
+  16 m, forme simple plus loin, rien sous 2 ou 3 pixels.
 - **Limite de lumières** (`src/engine/limiteLumieres.ts`) : le chargeur glTF de Babylon la portait à 21 sur tous
   les matériaux à chaque modèle chargé, et tous les shaders étaient refaits. Pour la changer, passer par
   `limiterLumieres` ; sinon, si la valeur égale le nombre de lumières de la scène, elle est ignorée.
