@@ -1386,6 +1386,23 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `BALISE.montee_s` | 3 |
 | `BALISE.faisceau_m` | 9000 |
 
+### [lisiere-cite] — EVO-17c
+
+La Cité givrée et ses demeures : `docs/mondes/lisiere.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `LISIERE_CITE.tour.rayon_m` | 6.1 | axe du mur du dehors |
+| `LISIERE_CITE.tour.mur_m` | 0.5 | son épaisseur : la roche du puits s'arrête dedans |
+| `LISIERE_CITE.tour.coeur_m` | 4.2 | mur du cœur, autour des pièces |
+| `LISIERE_CITE.tour.etage_m` | 6 | d'un étage au suivant ; le quatrième est au ras de la glace |
+| `LISIERE_CITE.tour.balcon_m` | 8.2 | bord du balcon |
+| `LISIERE_CITE.tour.passerelle_m` | 1.7 | largeur de la passerelle |
+| `LISIERE_CITE.tour.belvedere_m` | 2.6 | rayon du belvédère de la tour voisine |
+| `LISIERE_CITE.tour.plat_m` | 9.5 | sol plat autour de l'axe |
+| `LISIERE_CITE.tour.raccord_m` | 5 | raccord avec la rue |
+| `LISIERE_CITE.chemise_m` | 6.65 | glace vue par les fenêtres : distance à l'axe |
+
 ### [batir] — EVO-17
 
 Demeures à plusieurs pièces, portes, échelles : `docs/BATIR.md`.

@@ -3,9 +3,12 @@ import type { Vec3 } from '../../physics/vec3';
 import { add, normalize, scale } from '../../physics/vec3';
 import { Chantier, type Ouvrage, Structures } from './structures';
 
-/** x (m), z (m), hauteur, rayon au pied, rayon au sommet. Seule la première dépasse de la glace. */
-const TOURS: [number, number, number, number, number][] = [
-  [24, 13, 34, 5.2, 3.6],
+/**
+ * x (m), z (m), hauteur, rayon au pied, rayon au sommet. Seule la première dépasse de la glace : c'est
+ * la tour habitée (`lisiereTour.ts`), ses fils s'arrêtent au bord de son balcon.
+ */
+export const TOURS: [number, number, number, number, number][] = [
+  [24, 13, 24, 8.6, 8.15],
   [2, 27, 21, 4.6, 3.8],
   [-23, 15, 19, 4.2, 3.4],
   [-21, -18, 22, 4.8, 3.6],
@@ -20,6 +23,8 @@ export function ouvragesLisiere(
   rayon: number,
   sol: (d: Vec3) => number,
   lieux: ReadonlyMap<string, Vec3>,
+  /** Place laissée libre (portes, passerelle) : un fil qui y passerait n'est pas tendu. */
+  libre: (a: Vec3, b: Vec3) => boolean = () => true,
 ): Structures {
   const out: Ouvrage[] = [];
   const chantier = (id: string, nom: string, faire: (c: Chantier) => void, vers?: Vec3): void => {
@@ -33,7 +38,12 @@ export function ouvragesLisiere(
 
   // Cité givrée : neuf tours, une rue par tour, et la dalle dont le grand rayon montre li3.
   TOURS.forEach(([x, z, h, bas, haut], i) =>
-    chantier('li2', `cite-tour-${i}`, (c) => c.tour(x, z, h, bas, haut, 13), li3),
+    chantier(
+      'li2',
+      `cite-tour-${i}`,
+      (c) => c.tour(x, z, h, bas, haut, 13, i ? 2.2 : 1, libre),
+      li3,
+    ),
   );
   chantier(
     'li2',

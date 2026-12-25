@@ -51,6 +51,7 @@ import { VueFibres } from './fibres';
 import { NUIT, VueReflux } from './reflux';
 import { VueRemous } from './remous';
 import { VueBatis } from './batir';
+import { VueCite } from './lisiereCite';
 
 /** Les murs de Frimas et ses blocs échoués dépassent de l'horizon (rad). */
 const HORIZON_FRIMAS = 0.12;
@@ -100,6 +101,8 @@ export class VueCorps {
   private ouvrages: Mesh[] | null = null;
   private jets: VueJets | null = null;
   private batis: VueBatis | null = null;
+  /** Glace autour de la tour habitée de Lisière (EVO-17c). */
+  private cite: VueCite | null = null;
   /** Ruines qui remontent, et rougeoiement du sol (Reflux). */
   private ruines: VueReflux | null = null;
   private boucles: VueRemous | null = null;
@@ -297,6 +300,7 @@ export class VueCorps {
     }
     if (f.batis && (this.batis ??= new VueBatis(this.scene, f.batis, this.racine)))
       this.batis.mettreAJour(camLocal, t);
+    if (f.cite) (this.cite ??= new VueCite(this.scene, f.cite, this.racine)).mettreAJour(camLocal, t); // prettier-ignore
     if (f.structures) {
       const pres = dist < 5 * f.rayon;
       if (pres && !this.ouvrages) {

@@ -28,6 +28,8 @@ import { type Vec3, dot, normalize, sub } from '../physics/vec3';
 /** Lueur propre du dedans : de jour, et de nuit à la seule lampe. */
 const JOUR = new Color3(0.66, 0.68, 0.7);
 const NUIT = new Color3(0.52, 0.45, 0.36);
+/** Chez les Tisserands, le fil éclaire froid. */
+const NUIT_FIL = new Color3(0.6, 0.68, 0.72);
 
 function appliquer(mesh: Mesh, m: MaillageBati): void {
   const vd = new VertexData();
@@ -163,7 +165,8 @@ export class VueBatis {
     const d = soleil.position.subtract(c).applyRotationQuaternion(w);
     const h = dot(normalize(sub(d, b.pose.p)), normalize(b.pose.p));
     const k = Math.min(1, Math.max(0, (h + 0.08) / 0.25));
+    const nuit = b.c.plan.famille === 'tisserand' ? NUIT_FIL : NUIT;
     for (const g of ['dedans-tresse', 'dedans-uni'] as const)
-      Color3.LerpToRef(NUIT, JOUR, k, this.matieres[g].emissiveColor);
+      Color3.LerpToRef(nuit, JOUR, k, this.matieres[g].emissiveColor);
   }
 }

@@ -1645,6 +1645,27 @@ export const DIEGESE = {
   plaque_rad: 0.42,
 } as const;
 
+// [lisiere-cite] — la tour habitée, la Cité basse, l'Observatoire et la maison (EVO-17c).
+export const LISIERE_CITE = {
+  tour: {
+    /** Axe du mur du dehors, son épaisseur (la roche du puits s'arrête dedans), mur du cœur (m). */
+    rayon_m: 6.1,
+    mur_m: 0.5,
+    coeur_m: 4.2,
+    /** D'un étage au suivant : au quatrième, on est au ras des 24 m de glace (m). */
+    etage_m: 6,
+    /** Balcon du sommet, passerelle (largeur), belvédère de la tour voisine (rayon) (m). */
+    balcon_m: 8.2,
+    passerelle_m: 1.7,
+    belvedere_m: 2.6,
+    /** Sol laissé plat autour de l'axe, puis raccord avec la rue (m). */
+    plat_m: 9.5,
+    raccord_m: 5,
+  },
+  /** Glace vue par les fenêtres : distance à l'axe de la tour (m). */
+  chemise_m: 6.65,
+} as const;
+
 // [batir] — demeures à visiter (EVO-17, docs/BATIR.md).
 export const BATIR = {
   /** Portée de la main sur une porte (m, depuis l'œil). */

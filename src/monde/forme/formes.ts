@@ -18,6 +18,7 @@ import { Village } from '../village/village';
 import { planClaie } from '../village/plan';
 import { Creusements } from './creusements';
 import { couloirs } from '../chemins/degagement';
+import { type CiteLisiere, batirCite } from '../mondes/lisiereCite';
 import { SolLisiere } from '../mondes/lisiere';
 import type { Aplat } from '../monuments';
 import { SolCendre, reliefFeuillets } from '../mondes/cendre';
@@ -118,6 +119,8 @@ export interface Forme {
   epluche?: SolCendre | undefined;
   /** Mésange, stèle et Thermomètre de Cendre. */
   ouvragesCendre?: OuvragesCendre | undefined;
+  /** Demeures de Lisière, et la glace qui les entoure (EVO-17c). */
+  cite?: CiteLisiere | undefined;
   /** Ouvrages tisserands posés sur l'écorce : dessin et contact. */
   structures?: Structures | undefined;
   /** Ouvrages qui répondent au Chant (Diapason). */
@@ -270,6 +273,7 @@ export class Ecorce implements Forme {
   facteur = 0.85;
   /** Manteau de givre (Lisière), ajouté au relief sec. */
   givre?: SolLisiere;
+  cite?: CiteLisiere;
   epluche?: SolCendre;
   ouvragesCendre?: OuvragesCendre;
   structures?: Structures;
@@ -930,20 +934,23 @@ export class Formes {
           const cite = lieux.get('li2');
           const nus = spots.filter((s) => !cite || dot(normalize(s), normalize(cite)) < 0.99999);
           e.geler(new SolLisiere(this.rails, R, nus));
+          e.cite = batirCite(e, e.givre!, lieux);
           e.creusements = new Creusements(
             R,
             (dir) => e.hauteurSeche(dir),
             (ctx) => {
               const plan = planLisiere(ctx, lieux);
               nus.push(...passagesANu(ctx, plan));
+              e.cite!.creuser(ctx, plan, cite!);
               return plan;
             },
           );
           const c = e.creusements;
-          const o = ouvragesLisiere(R, (dir) => e.hauteurSeche(dir), lieux);
+          const o = ouvragesLisiere(R, (dir) => e.hauteurSeche(dir), lieux, e.cite.libre);
           e.structures = o;
           e.ajouter((p) => o.sdf(p), R + o.altitudeMax + 1);
-          e.exclureVegetation = (p) => o.sdf(p) < 1.5 || c.sansVegetation(p);
+          const demeures = e.exclureVegetation;
+          e.exclureVegetation = (p) => o.sdf(p) < 1.5 || c.sansVegetation(p) || !!demeures?.(p);
         }
         if (d.id === 'cendre') {
           const sol = e.eplucher(this.rails);
