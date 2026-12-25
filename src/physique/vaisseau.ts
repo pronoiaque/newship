@@ -1,4 +1,4 @@
-import { ATMOSPHERES, SOI, VAISSEAU } from '../config/valeurs';
+import { ATMOSPHERES, OURLET, SOI, VAISSEAU } from '../config/valeurs';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import {
   type Quat,
@@ -148,7 +148,12 @@ export class Vaisseau {
         e.v = scale(haut, 0.5);
       } else {
         // Sol daté (Lisière, Cendre) : la Nasse posée suit le manteau.
-        if ((forme?.givre || forme?.epluche) && forme.hauteur) {
+        if (forme?.etoffe?.ecrase(e.p, t, dt, OURLET.puits.bouchon_m)) {
+          // Posée sous un pan de l'anneau à l'heure dite : le lest ne l'évite pas.
+          this.detruire(t, 77);
+          return;
+        }
+        if ((forme?.givre || forme?.epluche || forme?.etoffe) && forme.hauteur) {
           const d = normalize(e.p);
           e.p = add(e.p, scale(d, forme.hauteur(d, t) - forme.hauteur(d, t - dt)));
         }

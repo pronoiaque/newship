@@ -221,7 +221,14 @@ export class Joueur {
     // --- Sol qui bouge (dalles de Reflux) : on part avec lui, et l'on marche par rapport à lui ---
     const mobiles = forme?.reflux?.mobiles ?? forme?.outil;
     const porteur = this.auSol && mobiles ? this.porteur : null;
-    const porte = porteur ? vitesseSol(porteur, e.p, t, dt, true) : v3();
+    let porte = porteur ? vitesseSol(porteur, e.p, t, dt, true) : v3();
+    // Onde de plis (Ourlet) : le sol lève le marcheur, puis se dérobe plus vite qu'il ne tombe.
+    const etoffe = forme?.etoffe;
+    if (this.auSol && !porteur) porte = etoffe?.elan(e.p, t, dt) ?? porte;
+    if (this.auSol && !porteur && dot(sub(this.vSol, porte), this.haut) > lg * dt * 1.02) {
+      this.auSol = false;
+      porte = v3();
+    }
     if (porteur) {
       // Une pierre qui bondit sous les pieds frappe comme une chute.
       const choc = length(sub(porte, this.vSol));
@@ -302,6 +309,7 @@ export class Joueur {
     if (ardeur > 0)
       this.blessure = Math.min(1, this.blessure + BOURRE.quenouille.brulure * ardeur * dt);
     if (ardeur > 0 && this.blessure >= 1) this.mort = 'feu';
+    if (!this.abri && etoffe?.ecrase(e.p, t, dt)) this.mort = 'lest';
 
     // --- Collide-and-slide (sous-pas : jamais plus d'un demi-rayon par itération) ---
     const chair = this.passee && forme?.dure ? forme.dure : forme;
@@ -332,7 +340,7 @@ export class Joueur {
           // Le point touché, avant que la capsule ne soit repoussée.
           const point = sub(centre, scale(nn, JOUEUR.rayonCapsule + d));
           const piece = mobiles?.touche(point, t);
-          vTouche = piece ? vitesseSol(piece, point, t, dt, false) : v3();
+          vTouche = piece ? vitesseSol(piece, point, t, dt, false) : (etoffe?.elan(point, t, dt) ?? v3()); // prettier-ignore
           p = add(p, scale(nn, -d + 1e-4));
           const vn = dot(sub(v, vTouche), nn);
           if (vn < 0) {

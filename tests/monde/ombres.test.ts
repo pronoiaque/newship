@@ -2,14 +2,13 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Universe } from '../../src/content/schema';
 import { Monde } from '../../src/monde/monde';
+import { OURLET } from '../../src/config/valeurs';
 import { rayonEtoile } from '../../src/monde/rails';
 import {
-  ANNEAU_OURLET,
   SasOmbre,
   VOILE_OMBRELLE,
   aLOmbre,
   aireIntersectionCercles,
-  anneauOurlet,
   eclairement,
   occultationAnneau,
   occultationSphere,
@@ -140,8 +139,8 @@ describe('ombres — anneau d’Ourlet, trous et SasOmbre', () => {
       type: 'anneau' as const,
       centre,
       normale: v3(0, 1, 0),
-      rayonInterne: ANNEAU_OURLET.rayonInterne,
-      rayonExterne: ANNEAU_OURLET.rayonExterne,
+      rayonInterne: OURLET.anneau.dedans_m,
+      rayonExterne: OURLET.anneau.dehors_m,
       axeZero: v3(1, 0, 0),
     };
     const avecTrou = {
@@ -155,12 +154,6 @@ describe('ombres — anneau d’Ourlet, trous et SasOmbre', () => {
     const p = v3(900 + 2700, -1000, 0); // droite vers (-32500,12000) coupe y=0 près de x=900
     expect(occultationAnneau(p, soleilHaut, 500, plein)).toBeGreaterThan(0.9);
     expect(eclairement(p, soleilHaut, 500, [avecTrou])).toBeGreaterThan(0.5);
-
-    // anneauOurlet crée bien `chutes` trous espacés de 120°
-    const a2 = anneauOurlet(centre, 0, 2);
-    expect(a2.trous).toHaveLength(2);
-    expect(a2.trous![0]!.largeur_rad).toBeCloseTo((30 * Math.PI) / 180, 6);
-    expect(a2.trous![1]!.debut_rad - a2.trous![0]!.debut_rad).toBeCloseTo((2 * Math.PI) / 3, 6);
 
     // Union sphère + anneau sans double comptage (résultat toujours dans [0, 1]).
     const sphere = { type: 'sphere' as const, centre, rayon: 400 };

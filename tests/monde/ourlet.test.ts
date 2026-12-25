@@ -1,70 +1,107 @@
 import { describe, expect, it } from 'vitest';
+import universe from '../../content/universe.json';
+import { OURLET } from '../../src/config/valeurs';
+import type { Universe } from '../../src/content/schema';
 import { dirLatLon } from '../../src/monde/forme/repereCorps';
-import {
-  CHUTES_OURLET,
-  OURLET_SPEC,
-  hauteurOurlet,
-  hauteurPlisOurlet,
-  ondePlisOurlet,
-  positionLest,
-  profondeurPuits,
-  puitsOuvert,
-} from '../../src/monde/mondes/ourlet';
-import { cross, distance, normalize, scale } from '../../src/physics/vec3';
+import { Monde } from '../../src/monde/monde';
+import { plisOurlet } from '../../src/monde/mondes/ourlet';
+import { type Vec3, add, cross, distance, normalize, scale } from '../../src/physics/vec3';
+import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
 
-describe('Ourlet — relief plissé, chutes et ondes (A-27 / A-29)', () => {
-  it('génère des plis d’étoffe bornés dans [-14, +14] m et variés', () => {
-    let min = Infinity;
-    let max = -Infinity;
-    for (let lat = -70; lat <= 70; lat += 14) {
-      for (let lon = -180; lon < 180; lon += 20) {
-        const h = hauteurPlisOurlet(dirLatLon(lat, lon));
-        expect(h).toBeGreaterThanOrEqual(-14);
-        expect(h).toBeLessThanOrEqual(14);
-        if (h < min) min = h;
-        if (h > max) max = h;
+const monde = new Monde(universe as unknown as Universe);
+const f = monde.formes.get('ourlet')!;
+const R = f.rayon;
+
+/** Tirage reproductible de directions. */
+function* directions(n: number): Generator<Vec3> {
+  let g = 7;
+  const r = (): number => (g = (g * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n; i++) {
+    const [z, a] = [2 * r() - 1, 2 * Math.PI * r()];
+    yield { x: Math.sqrt(1 - z * z) * Math.cos(a), y: z, z: Math.sqrt(1 - z * z) * Math.sin(a) };
+  }
+}
+const base = (d: Vec3): [Vec3, Vec3] => {
+  const u = normalize(cross(d, Math.abs(d.y) < 0.9 ? { x: 0, y: 1, z: 0 } : { x: 1, y: 0, z: 0 }));
+  return [u, cross(d, u)];
+};
+const vers = (d: Vec3, a: Vec3, m: number): Vec3 => normalize(add(d, scale(a, m / R)));
+
+describe('Ourlet : l’étoffe plissée (A-27)', () => {
+  it('des plis de dix mètres, ronds en crête et pincés au creux', () => {
+    let [bas, haut, creux, crete] = [9, -9, 0, 0];
+    let [n, m] = [0, 0];
+    for (const d of directions(6000)) {
+      const p = plisOurlet(d, R);
+      bas = Math.min(bas, p.h);
+      haut = Math.max(haut, p.h);
+      // Courbure : la somme des secondes différences, à deux mètres.
+      const [u, w] = base(d);
+      const c = [u, w].reduce((s, a) => s + plisOurlet(vers(d, a, 2), R).crete + plisOurlet(vers(d, a, -2), R).crete - 2 * p.crete, 0); // prettier-ignore
+      if (p.crete < 0.05) [creux, n] = [creux + c, n + 1];
+      if (p.crete > 0.95) [crete, m] = [crete + c, m + 1];
+    }
+    expect(haut - bas).toBeGreaterThan(12);
+    expect(haut - bas).toBeLessThan(20);
+    expect(crete / m).toBeLessThan(0);
+    // Le creux est quatre fois plus serré que la crête.
+    expect(creux / n).toBeGreaterThan(4 * -(crete / m));
+  });
+
+  it('on y marche presque partout', () => {
+    let [raides, falaises, n] = [0, 0, 0];
+    for (const d of directions(4000)) {
+      const [u, w] = base(d);
+      const g = [u, w].map((a) => (f.hauteur!(vers(d, a, 0.3), 0) - f.hauteur!(vers(d, a, -0.3), 0)) / 0.6); // prettier-ignore
+      const pente = Math.hypot(...g);
+      n++;
+      if (pente > Math.tan((35 * Math.PI) / 180)) raides++;
+      if (pente > Math.tan((50 * Math.PI) / 180)) falaises++;
+    }
+    expect(raides / n).toBeLessThan(0.05);
+    expect(falaises / n).toBeLessThan(0.002);
+  });
+
+  it('le champ ne promet jamais plus de vide qu’il n’y en a', () => {
+    let pire = 0;
+    for (const d of directions(250)) {
+      const [u, w] = base(d);
+      for (const alt of [0.5, 3, 12]) {
+        const p = scale(d, R + f.hauteur!(d, 0) + alt);
+        const s = f.sdf(p, 0);
+        let vrai = Infinity;
+        for (let i = -10; i <= 10; i++)
+          for (let j = -10; j <= 10; j++) {
+            const q = normalize(add(d, add(scale(u, (i * alt) / 10 / R), scale(w, (j * alt) / 10 / R)))); // prettier-ignore
+            vrai = Math.min(vrai, distance(p, scale(q, R + f.hauteur!(q, 0))));
+          }
+        pire = Math.max(pire, s / vrai);
       }
     }
-    expect(max - min).toBeGreaterThan(15);
+    expect(pire).toBeLessThan(1.06);
   });
 
-  it('les trois lests lâchés 15 s avant l’heure touchent le sol à < 1 m de leur puits', () => {
-    for (const c of CHUTES_OURLET) {
-      expect(c.tImpact_s - c.tLacher_s).toBe(OURLET_SPEC.dureeChute_s);
-      const avant = positionLest(c, c.tLacher_s - 1);
-      expect(avant.phase).toBe('suspendu');
-      expect(avant.altitude_m).toBe(OURLET_SPEC.rayonAnneauChute_m - OURLET_SPEC.rayon_m);
-
-      const justeAvant = positionLest(c, c.tImpact_s - 0.001);
-      expect(justeAvant.phase).toBe('chute');
-      expect(justeAvant.vitesse_ms).toBeCloseTo(OURLET_SPEC.vitesseImpact_ms, 0);
-
-      const impact = positionLest(c, c.tImpact_s);
-      expect(impact.phase).toBe('impacte');
-      expect(distance(impact.p, scale(c.dir, OURLET_SPEC.rayon_m))).toBeLessThan(1);
+  it('un marcheur traverse six plis sans rester coincé', () => {
+    const d = dirLatLon(-30, 150);
+    const j = new Joueur(monde, 'ourlet', scale(d, R + f.hauteur!(d, 100) + 0.3));
+    const cap = normalize(cross({ x: 0.52, y: 0.78, z: -0.35 }, cross(d, { x: 0.52, y: 0.78, z: -0.35 }))); // prettier-ignore
+    let parcouru = 0;
+    for (let t = 100; t < 160; t += 1 / 60) {
+      const avant = j.etat.p;
+      const c = commandesJoueurNeutres();
+      j.cap = t === 100 ? cap : j.cap;
+      c.deplacement = { x: 0, y: 1 };
+      j.pas(1 / 60, t, c);
+      parcouru += distance(avant, j.etat.p);
+      expect(f.sdf(j.etat.p, t)).toBeGreaterThan(-0.4);
     }
+    expect(j.mort).toBeNull();
+    expect(parcouru).toBeGreaterThan(200);
+    expect(distance(j.etat.p, scale(d, R))).toBeGreaterThan(120);
   });
 
-  it('ou2 est plein à 11:59 et ouvert de 60 m à 12:01', () => {
-    const ou2 = CHUTES_OURLET.find((c) => c.id === 'ou2')!;
-    expect(puitsOuvert(ou2, 719)).toBe(false);
-    expect(profondeurPuits(ou2.dir, 719)).toBe(0);
-    expect(puitsOuvert(ou2, 721)).toBe(true);
-    expect(profondeurPuits(ou2.dir, 721)).toBeLessThanOrEqual(-55);
-    expect(hauteurOurlet(ou2.dir, 721)).toBeLessThan(hauteurOurlet(ou2.dir, 719) - 40);
-  });
-
-  it('l’onde de plis file à 25 m/s puis retombe après 50 s', () => {
-    const ou2 = CHUTES_OURLET.find((c) => c.id === 'ou2')!;
-    const tangente = normalize(cross(ou2.dir, { x: 0, y: 1, z: 0 }));
-    const angle = 250 / OURLET_SPEC.rayon_m;
-    const dir250 = normalize({
-      x: ou2.dir.x * Math.cos(angle) + tangente.x * Math.sin(angle),
-      y: ou2.dir.y * Math.cos(angle) + tangente.y * Math.sin(angle),
-      z: ou2.dir.z * Math.cos(angle) + tangente.z * Math.sin(angle),
-    });
-    expect(ondePlisOurlet(dir250, 720)).toBeLessThan(0.01);
-    expect(ondePlisOurlet(dir250, 730)).toBeGreaterThan(3);
-    expect(ondePlisOurlet(dir250, 775)).toBe(0);
+  it('OURLET : un pan sur douze, un filtre qui laisse deviner les plis', () => {
+    expect(360 / OURLET.anneau.pan_deg).toBe(12);
+    expect(f.etoffe!.clarte(scale(dirLatLon(29.1, 166.1), R), 300)).toBeCloseTo(OURLET.anneau.filtre, 1); // prettier-ignore
   });
 });

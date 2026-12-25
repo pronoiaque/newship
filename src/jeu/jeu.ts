@@ -1073,6 +1073,7 @@ export class Jeu {
           pression: 'Écrasé sous la brume.',
           feu: 'Pris dans les fibres en feu.',
           soleil: 'Brûlé par la Veilleuse.',
+          lest: 'Pris sous un pan de l’anneau.',
         };
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }
@@ -1361,6 +1362,12 @@ export class Jeu {
     this.lumiereProche.soleil.diffuse = couleur.scale(
       1 - this.ennuager(corpsCourant, oeil, t, couleur),
     );
+    // Ourlet : à l'ombre de l'anneau, le soleil baisse pour tout ce qui entoure l'œil.
+    const etoffe = proche && m.formes.get(proche)?.etoffe;
+    if (etoffe) {
+      etoffe.clarteOeil = etoffe.clarte(sub(oeil, pCorps), t);
+      this.lumiereProche.soleil.diffuse = couleur.scale(etoffe.clarteOeil);
+    }
     const etatCiel: EtatCiel = {
       haut: normalize(sub(oeil, pCorps)),
       soleil: scale(versEtoile, 1 / dEtoile),

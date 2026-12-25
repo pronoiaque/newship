@@ -18,7 +18,7 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | Soufflet | jouable, fin à faire | 4 / 4, porte de so3 fermée |
 | Reflux | jouable, fin à faire | 5 / 5 |
 | Cendre | jouable, fin à faire | aucun |
-| Ourlet, Maille | forme simple | 0 / 5 |
+| Ourlet, Maille | jouables, fonds de puits et sons à finir | 5 / 5 |
 | La Bourre (4 astéroïdes) | jouable, sons et fil à chevaucher | 9 / 9 |
 | Carène, Dérive | forme simple | 0 / 6 |
 | La Graine | jouable, éclairage et son à finir | 2 / 2 |
@@ -28,7 +28,7 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | Harmonique, Navette, Bulle, Remous, Ganse, Errante | forme simple et objets | aucun |
 
 « Forme simple » : l'astre existe, on s'y pose, ses lieux se lisent, mais ils n'ont ni leur vraie forme ni
-leur mécanisme complet. **32 lieux critiques sur 43 sont habillés ou jouables ; il en reste 11.**
+leur mécanisme complet. **37 lieux critiques sur 43 sont habillés ou jouables ; il en reste 6.**
 
 ### L'ordre conseillé
 
@@ -201,16 +201,12 @@ vrai joueur atteint chaque lieu critique dans sa fenêtre.
 
 Fiche : `docs/mondes/ourlet.md`. Débloque la Bourre et la Graine.
 
-- [ ] **A-26** · S — **Corriger les positions** : ou4 en (3,6 ; −76,6), ou6 en (−6,9 ; −39), ou7 en
-      (−10 ; −33), ou12 en (24 ; 150). Ganse dans le plan de l'anneau, phase 300°.
-- [ ] **A-27** _(brique prête : `src/monde/mondes/ourlet.ts`, à brancher)_ · M — **Le sol** : grands plis de 14 m, matière d'étoffe blanche.
-- [ ] **A-28** _(brique prête : `src/monde/ombres.ts`, à brancher)_ · L — **L'anneau** et son **ombre** sur la planète. Aucun astre n'en projette encore sur un
-      autre : c'est une brique neuve (`src/monde/ombres.ts`), utile aussi à l'Ombrelle et à Grésil.
-- [ ] **A-29** · L — **Les trois chutes** (6:30, 12:00, 17:30) : câble qui claque, 15 s de chute, puits de
-      45 × 60 m, onde de plis à 25 m/s. Creusement **daté**, brique neuve elle aussi.
-- [ ] **A-30** · M — **Lieux** : ou1, ou2, ou3 (nef de 90 m, douze métiers), puis ou12.
-- [ ] **A-31** · M — **Maille** (ma1, ma2) : sas ouvert seulement à l'ombre. Le construire par blocs :
-      aujourd'hui, chaque ouverture recalcule tout l'astre, près d'une seconde de blocage.
+- [x] **A-26 à A-31** — positions, sol d'étoffe, anneau en douze pans et son ombre, trois chutes et leurs
+      puits, onde de plis, ou1, ou2 et ou3 ; Maille, son sas mobile, ma1 et ma2.
+- [ ] **A-30b** · P2 · M — **Finir Ourlet** : ou4 et ou6 (fonds nus), ou11 ; ou12 (relié à ou3, il
+      contournerait la règle « pas avant 12:00 » : à trancher) ; ma3 à ma7 ; sons ; intérieur de Maille sombre.
+- [ ] **A-30c** · P1 · S — **Images longues autour de midi** : 86 à 90 ms au pire sur actob, pour 25 visées.
+      À mesurer sur une vraie carte avant d'alléger.
 - [ ] **A-32** · S — **Ganse** : treuil, câbles qui claquent à chaque chute.
 
 _Fini quand_ : à 11:59, ou2 est un sol plein ; à 12:01, on y descend. Aucune image de plus de 25 ms
