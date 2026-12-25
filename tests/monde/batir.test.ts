@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import universe from '../../content/universe.json';
 import { BATIR } from '../../src/config/valeurs';
@@ -70,6 +71,12 @@ describe('la maison témoin', () => {
     expect(verifier(MAISON_TEMOIN)).toEqual([]);
     expect(MAISON_TEMOIN.pieces).toHaveLength(3);
     expect(maison.portes).toHaveLength(2);
+  });
+
+  it('la fiche montre le plan tel qu’il est', () => {
+    const lire = (p: string): string =>
+      readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8');
+    expect(lire('docs/BATIR.md')).toContain(lire('src/monde/batir/temoin.ts'));
   });
 
   it('le repère du plan est debout, et regarde du côté voulu', () => {
