@@ -56,7 +56,7 @@ export class CacheOuvrages {
 /**
  * Affiche les établis et ouvrages posés des métiers de Claie (EVO-18b).
  * Un seul matériau partagé (`gestes-objets`), aucune ombre portée, maillages créés à la volée
- * seulement lorsqu'un poste entre dans les 65 m, et géométrie mise à jour uniquement au changement
+ * seulement lorsqu'un poste entre dans les 32 m, et géométrie mise à jour uniquement au changement
  * de stade (quelques fois sur toute la boucle de 22 minutes).
  */
 export class VueOuvrages {

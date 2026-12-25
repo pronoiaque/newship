@@ -65,7 +65,7 @@ export function construireOuvrages(ctx: ContexteOuvrages): OuvrageSuivi[] {
         let o = parObjet.get(s.objet.id);
         if (!o) {
           o = {
-            id: `ouvrage-${s.objet.id}`,
+            id: `metier-${s.objet.id}`,
             type: def.id,
             enMain: true,
             objetId: s.objet.id,
@@ -92,14 +92,14 @@ export function construireOuvrages(ctx: ContexteOuvrages): OuvrageSuivi[] {
       if (calc) place = { p: calc.monde, q: place.q };
       const cle = `${habitant}:${def.id}`;
       const existant = out.find(
-        (x) => !x.enMain && x.id.startsWith(`ouvrage-${cle}-`) && dist(x.place!.p, place.p) < 0.8,
+        (x) => !x.enMain && x.id.startsWith(`metier-${cle}-`) && dist(x.place!.p, place.p) < 0.8,
       );
       if (existant) {
         existant.travaux.push({ habitant, de, a });
         continue;
       }
       out.push({
-        id: `ouvrage-${cle}-${Math.round(s.de)}`,
+        id: `metier-${cle}-${Math.round(s.de)}`,
         type: def.id,
         enMain: false,
         place,
