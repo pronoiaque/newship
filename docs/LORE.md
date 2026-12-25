@@ -173,7 +173,7 @@ tête en bas. C'est le tutoriel du « regarder autrement ».
 Planète **en rotation synchrone** : une face brûlée et vitrifiée, une face gelée. Seule
 la **bande de crépuscule** est vivable. *Mécanique* : à cause d'une précession tissée,
 cette ligne **se déplace pendant la boucle**. Entre **08:00 et 13:00**, elle découvre
-la **Cité givrée** (face froide) puis la recouvre. Hors de la bande, l'O₂ de la
+la **Cité givrée** (face froide), puis le jour la brûle. Hors de la bande, l'O₂ de la
 combinaison chute vite (froid ou chaleur).
 
 ### 4.4 Escarbille — lune de Lisière

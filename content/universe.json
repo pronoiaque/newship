@@ -1118,7 +1118,7 @@
   {
    "id": "F-LISIERE-BANDE",
    "type": "fait",
-   "texte": "La bande vivable avance d'environ un degré par minute vers la face gelée.",
+   "texte": "La bande vivable avance d'environ sept degrés par minute vers la face gelée.",
    "source": "lieu:li5"
   },
   {
@@ -1844,7 +1844,7 @@
   {
    "id": "K-ma2",
    "type": "fait",
-   "texte": "Le sas se referme 40 s après l'entrée dans l'ombre d'Ourlet.",
+   "texte": "Le sas se referme environ 40 s après l'entrée dans l'ombre d'Ourlet, parfois plus tôt.",
    "source": "lieu:ma2"
   },
   {
@@ -1874,7 +1874,7 @@
   {
    "id": "K-ma7",
    "type": "fait",
-   "texte": "Le dernier dormeur est Trame : elle a refusé d'entrer dans la Graine.",
+   "texte": "Le dernier dormeur est Trame, qui a refusé d'entrer dans la Graine.",
    "source": "lieu:ma7"
   },
   {
@@ -2216,7 +2216,7 @@
   {
    "id": "K-ro4",
    "type": "fait",
-   "texte": "Sur la jante, la pesanteur est celle d'Osier.",
+   "texte": "Sur la jante, on pèse trois fois moins que sur Osier.",
    "source": "lieu:ro4"
   },
   {
@@ -2252,7 +2252,7 @@
   {
    "id": "K-fr3",
    "type": "fait",
-   "texte": "Les îles flottent tant qu'il fait doux : elles coulent à 18:00.",
+   "texte": "La glace ne porte l'île que tant qu'il fait froid : elle cède à 18:00.",
    "source": "lieu:fr3"
   },
   {
@@ -2276,7 +2276,7 @@
   {
    "id": "K-fr7",
    "type": "fait",
-   "texte": "Sous l'océan dorment des sphères noires.",
+   "texte": "Sous la banquise dorment des sphères noires.",
    "source": "lieu:fr7"
   },
   {
@@ -2288,7 +2288,7 @@
   {
    "id": "K-fr9",
    "type": "fait",
-   "texte": "Au centre de la tempête, un fil mène à Grésil.",
+   "texte": "Au centre de la coupole, un fil mène à Grésil.",
    "source": "lieu:fr9"
   },
   {
@@ -2480,7 +2480,7 @@
   {
    "id": "K-om13",
    "type": "fait",
-   "texte": "Trame a bloqué elle-même les leviers : elle avait changé d'avis.",
+   "texte": "C'est Trame qui a bloqué les leviers, après avoir changé d'avis.",
    "source": "lieu:om13"
   },
   {
@@ -4801,6 +4801,7 @@
    },
    "interieur": false,
    "requis": [
+    "F-BOUCLE",
     "F-REMOUS-BOUCLE"
    ],
    "revele": [
@@ -5084,6 +5085,7 @@
    },
    "interieur": false,
    "requis": [
+    "F-BOUCLE",
     "F-COCON"
    ],
    "revele": [
@@ -6193,6 +6195,7 @@
    },
    "interieur": false,
    "requis": [
+    "F-BOUCLE",
     "K-qu4"
    ],
    "revele": [
@@ -6360,7 +6363,7 @@
    "arc": "confins",
    "corps": "frimas",
    "nom": "L'Île de cristal",
-   "indice": "Une île flottante de glace et de fil.",
+   "indice": "Un cristal haut comme une colline, échoué dans la glace.",
    "position": {
     "lat": 5.0,
     "lon": 48.7
@@ -6427,8 +6430,8 @@
    "id": "fr7",
    "arc": "confins",
    "corps": "frimas",
-   "nom": "L'Océan de neige fondue",
-   "indice": "Une mer grise sous les nuages.",
+   "nom": "La Banquise aux sphères",
+   "indice": "Une plaine grise, fendue de failles bleues.",
    "position": {
     "lat": 56.2,
     "lon": -90.4
@@ -6465,8 +6468,8 @@
    "id": "fr9",
    "arc": "confins",
    "corps": "frimas",
-   "nom": "La Tempête bleue",
-   "indice": "Un vortex permanent.",
+   "nom": "Le Nœud d'aurores",
+   "indice": "Le givre s'y tresse en coupole.",
    "position": {
     "lat": 17.9,
     "lon": -13.3
@@ -6924,6 +6927,7 @@
    },
    "interieur": false,
    "requis": [
+    "F-BOUCLE",
     "F-OMBRELLE-OMBRE"
    ],
    "revele": [
@@ -7283,7 +7287,7 @@
    "requis": [
     "V-CHOIX"
    ],
-   "resume": "Trancher le fil : la boucle cesse ; une dernière journée libre, jusqu'à la fin."
+   "resume": "Défaire le nœud : la boucle cesse ; une dernière journée libre, jusqu'à la fin."
   },
   {
    "id": "transmettre",
