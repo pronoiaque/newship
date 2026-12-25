@@ -131,6 +131,8 @@ CPU : 2 ms.
 - Le Métier ne joue pas encore les trois accords au passage des astres.
 - Au niveau de commandes « Basique », le cornet n'existe pas : le bracelet le dit, mais on ne peut pas finir.
 - Dedans, supports et petits objets restent presque noirs sans lampe.
+- Budget : 309 000 triangles dedans, 369 000 au ras du Seuil, dehors (mesurés), et le même maillage à tous
+  les préréglages. C'est la cible du Haut, pas les 180 000 du Moyen ; le tissu en prend 97 000 à 20:15.
 - gr3 à gr6 sont des formes simples.
 - La porte so3 de Soufflet peut reprendre `Ecoute(['A-SOUFFLE'])` ; elle n'a pas été touchée.
 - Acceptation visuelle par un testeur : à faire.

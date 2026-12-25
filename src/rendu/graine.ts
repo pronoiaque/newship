@@ -4,7 +4,6 @@ import { DynamicTexture } from '@babylonjs/core/Materials/Textures/dynamicTextur
 import { Texture } from '@babylonjs/core/Materials/Textures/texture';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
-import { CreateTorus } from '@babylonjs/core/Meshes/Builders/torusBuilder';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import '@babylonjs/core/Meshes/thinInstanceMesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
@@ -72,28 +71,26 @@ function troncon(brins: number, faces: readonly number[] = [1, -1]): VertexData 
   return donnees(pos, nor, idx, col, uvs);
 }
 
-/** Fils de trame : ils enjambent la fente jusqu'à la sangle suivante, au ras des deux faces. */
-function trame(): VertexData {
+/** Fils de trame : ils enjambent la fente jusqu'à la sangle suivante, au ras d'une face. */
+function trame(y: number): VertexData {
   const pos: number[] = [];
   const nor: number[] = [];
   const idx: number[] = [];
-  for (const y of [0.93, -0.93])
-    for (let i = 0; i < TRAME; i++) {
-      const x = (i + 0.5) / TRAME - 0.5;
-      const d = 0.03 / TRONCON_M;
-      const b = pos.length / 3;
-      for (const [u, z] of [
-        [x - d, 0.95],
-        [x + d, 0.95],
-        [x - d, 1.24],
-        [x + d, 1.24],
-      ] as const) {
-        // prettier-ignore
-        pos.push(u, y, z);
-        nor.push(0, Math.sign(y) / E0, 0);
-      }
-      idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+  for (let i = 0; i < TRAME; i++) {
+    const x = (i + 0.5) / TRAME - 0.5;
+    const d = 0.03 / TRONCON_M;
+    const b = pos.length / 3;
+    for (const [u, z] of [
+      [x - d, 0.95],
+      [x + d, 0.95],
+      [x - d, 1.24],
+      [x + d, 1.24],
+    ] as const) {
+      pos.push(u, y, z);
+      nor.push(0, Math.sign(y) / E0, 0);
     }
+    idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+  }
   return donnees(pos, nor, idx);
 }
 
@@ -251,8 +248,10 @@ export class VueGraine {
   /** Cocon : de près, de loin, et sa lueur. */
   private readonly cocon: Mesh;
   private readonly coconLoin: Mesh;
+  private readonly ombre: Mesh;
   private readonly paroi: Mesh;
-  private readonly trame: Mesh;
+  /** Trame de la face interne, puis du dos : une seule se voit à la fois. */
+  private readonly trames: Mesh[];
   private readonly flancs: Mesh;
   private readonly voile: Mesh;
   private readonly cordes: Mesh;
@@ -318,10 +317,13 @@ export class VueGraine {
     this.lueurs = new Float32Array(total * 4).fill(1);
     this.cocon = this.creer('cocon', troncon(BRINS, [-1]), mat, this.mats, teinte);
     this.coconLoin = this.creer('cocon-loin', troncon(1), mat, this.mats, teinte);
+    this.ombre = this.creer('cocon-ombre', troncon(1, [-1]), mat, this.mats, teinte);
     this.paroi = this.creer('paroi', troncon(BRINS, [1]), dedans, this.mats, teinte);
     const tendue = deLaine('trame', ouvrage.emissiveColor);
     tendue.backFaceCulling = false;
-    this.trame = this.creer('trame', trame(), tendue, this.mats, teinte);
+    this.trames = [0.93, -0.93].map((y, k) =>
+      this.creer(`trame-${k ? 'dehors' : 'dedans'}`, trame(y), tendue, this.mats, teinte),
+    );
     this.flancs = this.creer('flancs', flancs(), luit, this.mats, this.lueurs, true);
 
     const nv = this.nbVoile.reduce((a, b) => a + b, 0);
@@ -330,9 +332,8 @@ export class VueGraine {
     this.voile = this.creer('voile', troncon(3), luitLaine, this.matsVoile, this.lueursVoile, true);
 
     this.matsCordes = new Float32Array(p0.cordes.length * 16);
-    const tore = CreateTorus('t', { diameter: 2, thickness: (2 * GRAINE.corde_m) / GRAINE.paroi_m, tessellation: 96 }, scene); // prettier-ignore
-    this.cordes = this.creer('cordes', VertexData.ExtractFromMesh(tore), mat, this.matsCordes);
-    tore.dispose();
+    const corde = { rayon_m: 1, y: 0, r: GRAINE.corde_m / GRAINE.paroi_m };
+    this.cordes = this.creer('cordes', tubes(enSegments(corde, 96), v3()), mat, this.matsCordes);
 
     // Pièces fixes : balcon et passerelles en sangles, tout le reste en fils tendus.
     const nbal = troncons(o.balcon.rho) * 2;
@@ -348,13 +349,11 @@ export class VueGraine {
     modeler(tendus);
     this.creer('fils', tendus, ouvrage);
 
-    const anneau = CreateTorus('t', { diameter: 2 * o.peigne(0).rayon_m, thickness: 2 * o.peigne(0).r, tessellation: 96 }, scene); // prettier-ignore
     const laiton = new StandardMaterial('mat-graine-peigne', scene);
     laiton.diffuseColor = Color3.FromHexString('#c9a05a');
     laiton.specularColor = new Color3(0.3, 0.25, 0.15);
     laiton.emissiveColor = new Color3(0.2, 0.13, 0.05);
-    this.peigne = this.creer('peigne', VertexData.ExtractFromMesh(anneau), laiton);
-    anneau.dispose();
+    this.peigne = this.creer('peigne', tubes(enSegments({ ...o.peigne(0), y: 0 }), v3()), laiton);
 
     // Chambre des témoins et Cocon intérieur : ce qui y luit change de couleur, jamais de place.
     const lumineux = (nom: string, listes: Segment[][]): { mesh: Mesh; couleurs: Float32Array } => {
@@ -384,7 +383,7 @@ export class VueGraine {
     this.matsPerles = new Float32Array(ids * 16);
     this.colPerles = new Float32Array(ids * 4);
     this.pointes = this.creer('pointes', filUnite(), luit, this.matsPointes, this.colPerles, true); // prettier-ignore
-    const bille = CreateSphere('t', { diameter: 2, segments: 8 }, scene);
+    const bille = CreateSphere('t', { diameter: 2, segments: 4 }, scene);
     this.perles = this.creer('perles', VertexData.ExtractFromMesh(bille), luit, this.matsPerles, this.colPerles, true); // prettier-ignore
     bille.dispose();
     const vert = luit.clone('mat-graine-temoin');
@@ -427,9 +426,12 @@ export class VueGraine {
       return;
     }
     const d = length(camLocal);
-    this.cocon.setEnabled(d < LOIN_M);
+    // Du dedans, le dos du cocon ne se voit pas ; une version sans brins suffit à arrêter l'étoile.
+    const dehors = d > GRAINE.paroi_m - 1;
+    this.cocon.setEnabled(d < LOIN_M && dehors);
+    this.ombre.setEnabled(!dehors);
     this.paroi.setEnabled(d < LOIN_M);
-    this.trame.setEnabled(d < LOIN_M / 2);
+    this.trames.forEach((m, k) => m.setEnabled(d < LOIN_M / 2 && d > GRAINE.paroi_m === !!k));
     this.coconLoin.setEnabled(d >= LOIN_M);
     if (this.o.geste(t) || !(Math.abs(t - this.pose) < RESPIRE_S)) this.placer(t);
     this.luire(t);
@@ -451,8 +453,9 @@ export class VueGraine {
     for (const m of [
       this.cocon,
       this.coconLoin,
+      this.ombre,
       this.paroi,
-      this.trame,
+      ...this.trames,
       this.flancs,
       this.voile,
       this.cordes,
