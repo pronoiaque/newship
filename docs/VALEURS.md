@@ -1406,6 +1406,11 @@ La Cité givrée et ses demeures : `docs/mondes/lisiere.md`.
 | `LISIERE_CITE.observatoire.tambour_m` | 3.2 | hauteur de son mur |
 | `LISIERE_CITE.observatoire.voute_m` | 5 | flèche de ses deux moitiés de voûte |
 | `LISIERE_CITE.observatoire.anneau_m` | 8.55 | anneau tournant qui porte la porte |
+| `LISIERE_CITE.maison.cellule_m` | 3.5 | rayon d'une alvéole |
+| `LISIERE_CITE.maison.mur_m` | 3.1 | hauteur des murs |
+| `LISIERE_CITE.maison.seuil_m` | 0.4 | hauteur du seuil : le joueur la monte tout juste |
+| `LISIERE_CITE.maison.x_m` | 21 | place depuis li2, vers li3 |
+| `LISIERE_CITE.maison.z_m` | -17 | place depuis li2, de côté |
 
 ### [batir] — EVO-17
 

@@ -1666,6 +1666,8 @@ export const LISIERE_CITE = {
   chemise_m: 6.65,
   /** Coupole : rayon, hauteur du mur, flèche de la voûte ; rayon de l'anneau qui porte la porte (m). */
   observatoire: { rayon_m: 8, tambour_m: 3.2, voute_m: 5, anneau_m: 8.55 },
+  /** Maison : rayon d'une alvéole, murs, hauteur du seuil ; place (m) depuis li2, x vers li3. */
+  maison: { cellule_m: 3.5, mur_m: 3.1, seuil_m: 0.4, x_m: 21, z_m: -17 },
 } as const;
 
 // [batir] — demeures à visiter (EVO-17, docs/BATIR.md).
