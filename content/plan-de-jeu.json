@@ -1,0 +1,2503 @@
+{
+  "version": 1,
+  "duree_boucle_s": 1320,
+  "chemin_critique": [
+    {
+      "id": "os1",
+      "corps": "osier",
+      "arc": "envol",
+      "nom": "La Hune",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "F-PEIGNE",
+        "R-GRAINE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Depuis le Hamac (os12) via le sentier et l’ascenseur de la Hune (9 s).",
+      "ecart": null
+    },
+    {
+      "id": "os2",
+      "corps": "osier",
+      "arc": "envol",
+      "nom": "La Rampe d'envol",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "F-NOEUD-ENVOL"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Depuis le Hamac (os12) via le sentier de la Rampe d’envol (150 m).",
+      "ecart": null
+    },
+    {
+      "id": "li1",
+      "corps": "lisiere",
+      "arc": "vime",
+      "nom": "Camp de Vime",
+      "interieur": false,
+      "requis": [
+        "F-NOEUD-ENVOL"
+      ],
+      "revele": [
+        "F-LISIERE-FENETRE",
+        "F-VIME-CALCUL"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Bande du crépuscule mobile",
+      "acces": "Poser la Nasse au Camp de Vime (nuit jusqu’à 10:00, air ×2 hors bande).",
+      "ecart": null
+    },
+    {
+      "id": "li2",
+      "corps": "lisiere",
+      "arc": "vime",
+      "nom": "La Cité givrée",
+      "interieur": false,
+      "requis": [
+        "F-LISIERE-FENETRE"
+      ],
+      "revele": [
+        "K-li2"
+      ],
+      "fenetre_lore_s": [
+        480,
+        780
+      ],
+      "fenetre_reelle_s": [
+        658,
+        1320
+      ],
+      "cadence": "Fonte en 200 s après l’aube, regel en 600 s",
+      "acces": "Depuis li1 à pied pendant la fonte de la glace de la Cité givrée.",
+      "ecart": "La fenêtre annoncée est 08:00→13:00 (480..780 s), mais la dalle li2 reste enfouie sous la glace jusqu’à ~658 s (10:58) et ne regèle pas immédiatement à 780 s."
+    },
+    {
+      "id": "li3",
+      "corps": "lisiere",
+      "arc": "vime",
+      "nom": "La Chambre des plis",
+      "interieur": false,
+      "requis": [
+        "K-li2"
+      ],
+      "revele": [
+        "F-REFLUX-SENS",
+        "F-GRAINE-NATURE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Depuis li2 à pied vers la Chambre des plis (lieu tisserand toujours à nu).",
+      "ecart": null
+    },
+    {
+      "id": "es1",
+      "corps": "escarbille",
+      "arc": "vime",
+      "nom": "La Bouche-catapulte",
+      "interieur": false,
+      "requis": [
+        "F-NOEUD-ENVOL"
+      ],
+      "revele": [
+        "F-ESCARBILLE-RYTHME"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Éruptions de 8 s toutes les 180 s (0, 180, 360…)",
+      "acces": "Se placer dans la Bouche-catapulte avant un jet.",
+      "ecart": null
+    },
+    {
+      "id": "es2",
+      "corps": "escarbille",
+      "arc": "vime",
+      "nom": "L'Aiguille",
+      "interieur": true,
+      "requis": [
+        "F-ESCARBILLE-RYTHME"
+      ],
+      "revele": [
+        "F-MAILLE-OMBRE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Accessible via un jet toutes les 180 s",
+      "acces": "Catapulté par es1 puis ajustement au jetpack jusqu’au plateau de l’Aiguille.",
+      "ecart": null
+    },
+    {
+      "id": "di1",
+      "corps": "diapason",
+      "arc": "chant",
+      "nom": "Les Orgues de quartz",
+      "interieur": false,
+      "requis": [
+        "F-NOEUD-ENVOL"
+      ],
+      "revele": [
+        "F-DIAPASON-CHANT"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "En surface de Diapason, au milieu des orgues de quartz.",
+      "ecart": null
+    },
+    {
+      "id": "di2",
+      "corps": "diapason",
+      "arc": "chant",
+      "nom": "La Faille du Chant",
+      "interieur": false,
+      "requis": [
+        "F-DIAPASON-CHANT"
+      ],
+      "revele": [
+        "K-di2"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Chant de 12 s toutes les 90 s",
+      "acces": "Tomber dans la Faille du Chant pendant une fenêtre ouverte.",
+      "ecart": null
+    },
+    {
+      "id": "di3",
+      "corps": "diapason",
+      "arc": "chant",
+      "nom": "Le Cœur résonant",
+      "interieur": true,
+      "requis": [
+        "K-di2",
+        "F-ACCORDAGE"
+      ],
+      "revele": [
+        "A-CRISTAL"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Entrée par di2 toutes les 90 s",
+      "acces": "Depuis la cavité intérieure, monter par une Racine de lumière jusqu’au Cœur.",
+      "ecart": null
+    },
+    {
+      "id": "di6",
+      "corps": "diapason",
+      "arc": "chant",
+      "nom": "Le Pont de prismes",
+      "interieur": false,
+      "requis": [
+        "F-DIAPASON-CHANT"
+      ],
+      "revele": [
+        "K-di6"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Pont solide 12 s un Chant sur trois (t % 270 ∈ [90, 102])",
+      "acces": "Traverser le Pont de prismes en courant dès le début du Chant de sa figure.",
+      "ecart": null
+    },
+    {
+      "id": "di7",
+      "corps": "diapason",
+      "arc": "chant",
+      "nom": "La Salle des diapasons",
+      "interieur": false,
+      "requis": [
+        "K-di6"
+      ],
+      "revele": [
+        "F-ACCORDAGE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Sur l’autre rive après le Pont de prismes (482 m à vol d’oiseau depuis di6).",
+      "ecart": null
+    },
+    {
+      "id": "so1",
+      "corps": "soufflet",
+      "arc": "souffle",
+      "nom": "La Corniche-abri",
+      "interieur": false,
+      "requis": [
+        "F-NOEUD-ENVOL"
+      ],
+      "revele": [
+        "F-SOUFFLET-CYCLE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Butte-refuge toujours au-dessus de la nappe de brume.",
+      "ecart": null
+    },
+    {
+      "id": "so3",
+      "corps": "soufflet",
+      "arc": "souffle",
+      "nom": "Le Canyon des souffles",
+      "interieur": false,
+      "requis": [
+        "F-SOUFFLET-CYCLE",
+        "F-RYTHME"
+      ],
+      "revele": [
+        "A-SOUFFLE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "À découvert ~58..146 s dans chaque cycle de 240 s",
+      "acces": "Descendre la gorge depuis so1 et remonter avant le retour de la brume (10 s mortelles).",
+      "ecart": null
+    },
+    {
+      "id": "so5",
+      "corps": "soufflet",
+      "arc": "souffle",
+      "nom": "Les Abris de pierre",
+      "interieur": false,
+      "requis": [
+        "F-SOUFFLET-CYCLE"
+      ],
+      "revele": [
+        "K-so5"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Sept huttes sur une hauteur, toujours au-dessus de la nappe.",
+      "ecart": null
+    },
+    {
+      "id": "so6",
+      "corps": "soufflet",
+      "arc": "souffle",
+      "nom": "La Valve du nord",
+      "interieur": false,
+      "requis": [
+        "K-so5"
+      ],
+      "revele": [
+        "F-RYTHME"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Valve ouverte ~85..120 s dans chaque cycle de 240 s",
+      "acces": "Courir de so5 à so6 (en une respiration ou via les refuges) ; la Valve s’ouvre poumon vide.",
+      "ecart": null
+    },
+    {
+      "id": "re1",
+      "corps": "reflux",
+      "arc": "rebours",
+      "nom": "Le Champ de débris montants",
+      "interieur": false,
+      "requis": [
+        "F-NOEUD-ENVOL"
+      ],
+      "revele": [
+        "F-REFLUX-PONT"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Volée de 3 pierres toutes les 40 s",
+      "acces": "En surface de Reflux, loin des points de départ de pierres.",
+      "ecart": null
+    },
+    {
+      "id": "re2",
+      "corps": "reflux",
+      "arc": "rebours",
+      "nom": "Le Pont à rebours",
+      "interieur": false,
+      "requis": [
+        "F-REFLUX-PONT"
+      ],
+      "revele": [
+        "K-re2"
+      ],
+      "fenetre_lore_s": [
+        900,
+        1140
+      ],
+      "fenetre_reelle_s": [
+        900,
+        1140
+      ],
+      "cadence": null,
+      "acces": "Traverser le Pont à rebours entre 15:00 et 19:00.",
+      "ecart": null
+    },
+    {
+      "id": "re3",
+      "corps": "reflux",
+      "arc": "rebours",
+      "nom": "L'Archive inversée",
+      "interieur": false,
+      "requis": [
+        "K-re2",
+        "F-REFLUX-SENS",
+        "F-REFLUX-HORLOGE"
+      ],
+      "revele": [
+        "A-REBOURS",
+        "V-TEMOIN"
+      ],
+      "fenetre_lore_s": [
+        900,
+        1140
+      ],
+      "fenetre_reelle_s": [
+        900,
+        1140
+      ],
+      "cadence": null,
+      "acces": "Depuis re2, franchir le Pont entier puis la galerie souterraine jusqu’à la rotonde.",
+      "ecart": null
+    },
+    {
+      "id": "re4",
+      "corps": "reflux",
+      "arc": "rebours",
+      "nom": "La Cité qui se relève",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "K-re4"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Dalles mobiles toutes les 38 s ; entière à 21:59",
+      "acces": "En surface de la Cité qui se relève, à 140 m de re2.",
+      "ecart": null
+    },
+    {
+      "id": "re6",
+      "corps": "reflux",
+      "arc": "rebours",
+      "nom": "L'Horloge à rebours",
+      "interieur": false,
+      "requis": [
+        "K-re4"
+      ],
+      "revele": [
+        "F-REFLUX-HORLOGE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Stèles et aiguille à rebours toute la boucle",
+      "acces": "En surface de Reflux, au pied de l’Horloge.",
+      "ecart": null
+    },
+    {
+      "id": "ou1",
+      "corps": "ourlet",
+      "arc": "anneau",
+      "nom": "Les Dunes d'étoffe",
+      "interieur": false,
+      "requis": [
+        "F-NOEUD-ENVOL"
+      ],
+      "revele": [
+        "F-OURLET-CHUTES"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "En surface d’Ourlet, sur les dunes d’étoffe.",
+      "ecart": null
+    },
+    {
+      "id": "ou2",
+      "corps": "ourlet",
+      "arc": "anneau",
+      "nom": "Le Puits de 12:00",
+      "interieur": false,
+      "requis": [
+        "F-OURLET-CHUTES"
+      ],
+      "revele": [
+        "K-ou2"
+      ],
+      "fenetre_lore_s": [
+        720,
+        1320
+      ],
+      "fenetre_reelle_s": [
+        729,
+        1320
+      ],
+      "cadence": "Chute du lest à 12:00 (720 s), rubans couchés à 729 s",
+      "acces": "Rester hors de la bouche à 720 s (lest mortel), puis descendre la rampe de 60 m.",
+      "ecart": null
+    },
+    {
+      "id": "ou3",
+      "corps": "ourlet",
+      "arc": "anneau",
+      "nom": "La Galerie des métiers",
+      "interieur": false,
+      "requis": [
+        "K-ou2"
+      ],
+      "revele": [
+        "F-COCON"
+      ],
+      "fenetre_lore_s": [
+        720,
+        1320
+      ],
+      "fenetre_reelle_s": [
+        729,
+        1320
+      ],
+      "cadence": null,
+      "acces": "Depuis le fond de ou2, suivre la galerie jusqu’à la nef aux douze métiers.",
+      "ecart": null
+    },
+    {
+      "id": "ma1",
+      "corps": "maille",
+      "arc": "anneau",
+      "nom": "L'Observatoire de la Graine",
+      "interieur": true,
+      "requis": [
+        "K-ma2"
+      ],
+      "revele": [
+        "F-GRAINE-PERIASTRE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Accessible après une ouverture du sas ma2",
+      "acces": "Descendre la passerelle en spirale jusqu’à la sphère armillaire sur le noyau.",
+      "ecart": null
+    },
+    {
+      "id": "ma2",
+      "corps": "maille",
+      "arc": "anneau",
+      "nom": "Le Sas hexagonal",
+      "interieur": true,
+      "requis": [
+        "F-MAILLE-OMBRE"
+      ],
+      "revele": [
+        "K-ma2"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Sas à l’ombre : [136.75, 169], [433.75, 472.25], [730.5, 769.5], [1029.5, 1075.5] s",
+      "acces": "Attendre sur l’iris fermé qu’Ourlet éclipse la Veilleuse, puis descendre sur le palier.",
+      "ecart": null
+    },
+    {
+      "id": "ca1",
+      "corps": "carene",
+      "arc": "exode",
+      "nom": "La Coque",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "F-CARENE-ROULIS"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Tour complet de la coque en 360 s",
+      "acces": "Se poser au quai de poupe de la Carène.",
+      "ecart": null
+    },
+    {
+      "id": "ca14",
+      "corps": "carene",
+      "arc": "exode",
+      "nom": "Le Puits de gravité",
+      "interieur": true,
+      "requis": [
+        "F-CARENE-ROULIS"
+      ],
+      "revele": [
+        "F-CARENE-DERIVE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Cloisons ouvertes à 90, 180, 270 s dans chaque tour de 360 s",
+      "acces": "Franchir la coursive et les 3 cloisons au fil du roulis, puis descendre le puits de gravité (outre d’air sur place).",
+      "ecart": null
+    },
+    {
+      "id": "de1",
+      "corps": "derive",
+      "arc": "exode",
+      "nom": "Le Fragment",
+      "interieur": false,
+      "requis": [
+        "F-CARENE-DERIVE"
+      ],
+      "revele": [
+        "F-DERIVE-FOSSILE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Fil carene-derive à portée de ca14 à 251..268, 611..628, 971..988 s",
+      "acces": "Prendre le fil depuis ca14 ou se poser sur le Fragment en Nasse.",
+      "ecart": null
+    },
+    {
+      "id": "de2",
+      "corps": "derive",
+      "arc": "exode",
+      "nom": "La Ville d'origine",
+      "interieur": false,
+      "requis": [
+        "F-DERIVE-FOSSILE"
+      ],
+      "revele": [
+        "K-de2"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Depuis de1, suivre le chemin dans l’explosion figée.",
+      "ecart": null
+    },
+    {
+      "id": "de5",
+      "corps": "derive",
+      "arc": "exode",
+      "nom": "Le Premier métier",
+      "interieur": false,
+      "requis": [
+        "K-de2"
+      ],
+      "revele": [
+        "K-de5"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Depuis de2, poursuivre sur le chemin.",
+      "ecart": null
+    },
+    {
+      "id": "de7",
+      "corps": "derive",
+      "arc": "exode",
+      "nom": "Le Cratère de la Graine",
+      "interieur": false,
+      "requis": [
+        "K-de5"
+      ],
+      "revele": [
+        "V-EXODE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Depuis de5, atteindre le Cratère de la Graine à l’ombre du mur.",
+      "ecart": null
+    },
+    {
+      "id": "fu1",
+      "corps": "fuseau",
+      "arc": "bourre",
+      "nom": "La Pointe nord",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "F-FUSEAU-CENTRI"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Culbute bout sur bout en 30 s",
+      "acces": "Entrer par une baie à la taille de Fuseau et se laisser tomber vers la pointe nord.",
+      "ecart": null
+    },
+    {
+      "id": "fu4",
+      "corps": "fuseau",
+      "arc": "bourre",
+      "nom": "La Pointe sud",
+      "interieur": false,
+      "requis": [
+        "F-FUSEAU-CENTRI"
+      ],
+      "revele": [
+        "K-fu4"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Culbute bout sur bout en 30 s",
+      "acces": "Franchir la taille et se laisser tomber vers la pointe sud.",
+      "ecart": null
+    },
+    {
+      "id": "fu5",
+      "corps": "fuseau",
+      "arc": "bourre",
+      "nom": "La Carte des fils",
+      "interieur": false,
+      "requis": [
+        "K-fu4"
+      ],
+      "revele": [
+        "F-CARTE-FILS"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Rejoindre l’anneau de la Carte des fils au jetpack.",
+      "ecart": null
+    },
+    {
+      "id": "dv1",
+      "corps": "devidoir",
+      "arc": "bourre",
+      "nom": "La Bobine-mère",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "F-DEVIDOIR-FIL"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "En surface du tambour de Dévidoir.",
+      "ecart": null
+    },
+    {
+      "id": "dv2",
+      "corps": "devidoir",
+      "arc": "bourre",
+      "nom": "Le Mécanisme",
+      "interieur": true,
+      "requis": [
+        "F-DEVIDOIR-FIL"
+      ],
+      "revele": [
+        "K-dv2"
+      ],
+      "fenetre_lore_s": [
+        560,
+        1320
+      ],
+      "fenetre_reelle_s": [
+        563,
+        1320
+      ],
+      "cadence": null,
+      "acces": "Le tambour découvre la porte à ~9:23 (563 s) ; y entrer et tomber jusqu’au Mécanisme.",
+      "ecart": "La porte du Mécanisme est annoncée à 09:20 (560 s) et libre de collision (sdf > 0,5) à 563 s."
+    },
+    {
+      "id": "dv4",
+      "corps": "devidoir",
+      "arc": "bourre",
+      "nom": "La Salle des poulies",
+      "interieur": true,
+      "requis": [
+        "K-dv2",
+        "F-PEIGNE"
+      ],
+      "revele": [
+        "F-ACCROCHE"
+      ],
+      "fenetre_lore_s": [
+        560,
+        1320
+      ],
+      "fenetre_reelle_s": [
+        563,
+        1320
+      ],
+      "cadence": null,
+      "acces": "Depuis dv2, passer le mur et longer le noyau jusqu’à la Salle des poulies.",
+      "ecart": null
+    },
+    {
+      "id": "ro1",
+      "corps": "rouet",
+      "arc": "bourre",
+      "nom": "La Roue",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "F-ROUET-ALIGN"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Fil devidoir-rouet tendu à partir de 840 s (14:00)",
+      "acces": "Rejoindre la jante de Rouet par le fil ou en Nasse.",
+      "ecart": null
+    },
+    {
+      "id": "ro2",
+      "corps": "rouet",
+      "arc": "bourre",
+      "nom": "Le Moyeu du Rouet",
+      "interieur": true,
+      "requis": [
+        "F-ROUET-ALIGN"
+      ],
+      "revele": [
+        "K-ro2"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Porte du moyeu alignée chaque minute (t % 60 ≈ 30 s)",
+      "acces": "Passer la trappe et les sept paliers puis attendre l’ouverture du sas vers le moyeu.",
+      "ecart": null
+    },
+    {
+      "id": "ro3",
+      "corps": "rouet",
+      "arc": "bourre",
+      "nom": "La Salle des aiguillages",
+      "interieur": true,
+      "requis": [
+        "K-ro2",
+        "F-ACCROCHE",
+        "F-CARTE-FILS"
+      ],
+      "revele": [
+        "V-VOYAGE-FIL"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "À 16 m de ro2 dans le moyeu immobile.",
+      "ecart": null
+    },
+    {
+      "id": "gr1",
+      "corps": "graine",
+      "arc": "finale",
+      "nom": "Le Seuil",
+      "interieur": true,
+      "requis": [
+        "F-GRAINE-PERIASTRE",
+        "F-COCON",
+        "A-CRISTAL",
+        "A-SOUFFLE",
+        "A-REBOURS",
+        "V-VOYAGE-FIL",
+        "F-GRAINE-NATURE"
+      ],
+      "revele": [
+        "V-CHANT"
+      ],
+      "fenetre_lore_s": [
+        1140,
+        1290
+      ],
+      "fenetre_reelle_s": [
+        1140,
+        1290
+      ],
+      "cadence": "Détente en 15 s à 19:00, serrage en 10 s avant 21:30",
+      "acces": "Entrer par l’iris ouvert, jouer les trois accords au cornet devant le voile (6 s de levée).",
+      "ecart": null
+    },
+    {
+      "id": "gr2",
+      "corps": "graine",
+      "arc": "finale",
+      "nom": "Le Métier",
+      "interieur": true,
+      "requis": [
+        "V-CHANT",
+        "V-EXODE"
+      ],
+      "revele": [
+        "V-CHOIX"
+      ],
+      "fenetre_lore_s": [
+        1140,
+        1290
+      ],
+      "fenetre_reelle_s": [
+        1140,
+        1290
+      ],
+      "cadence": null,
+      "acces": "Depuis gr1, emprunter une passerelle en spirale jusqu’au balcon du Métier.",
+      "ecart": null
+    }
+  ],
+  "complement_transmettre": [
+    {
+      "id": "fr1",
+      "corps": "frimas",
+      "arc": "confins",
+      "nom": "La Haute atmosphère",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "F-FRIMAS-GIVRE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Atmosphère givrante (90 s annoncées)",
+      "acces": "Approche en haute atmosphère de Frimas.",
+      "ecart": "duree_max_atmo_s (90 s) n’est pas encore appliqué à la coque de la Nasse dans src/physique/vaisseau.ts."
+    },
+    {
+      "id": "fr3",
+      "corps": "frimas",
+      "arc": "confins",
+      "nom": "L'Île de cristal",
+      "interieur": false,
+      "requis": [
+        "F-FRIMAS-GIVRE"
+      ],
+      "revele": [
+        "K-fr3"
+      ],
+      "fenetre_lore_s": [
+        0,
+        1080
+      ],
+      "fenetre_reelle_s": [
+        0,
+        1080
+      ],
+      "cadence": null,
+      "acces": "Se poser et marcher sur l’Île de cristal avant qu’elle ne coule à 18:00.",
+      "ecart": null
+    },
+    {
+      "id": "fr4",
+      "corps": "frimas",
+      "arc": "confins",
+      "nom": "La Station de glace",
+      "interieur": true,
+      "requis": [
+        "K-fr3"
+      ],
+      "revele": [
+        "K-fr4"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Ascenseur d’aurore à 67.6, 307.6, 547.6, 787.6, 1027.6, 1267.6 s",
+      "acces": "Attendre le passage d’un rideau au pied de la Station pour être hissé sur le plancher.",
+      "ecart": null
+    },
+    {
+      "id": "fr5",
+      "corps": "frimas",
+      "arc": "confins",
+      "nom": "Le Récepteur",
+      "interieur": true,
+      "requis": [
+        "K-fr4"
+      ],
+      "revele": [
+        "K-fr5"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Sur le même plancher surélevé que fr4 (23 m).",
+      "ecart": null
+    },
+    {
+      "id": "fr6",
+      "corps": "frimas",
+      "arc": "confins",
+      "nom": "La Réponse",
+      "interieur": true,
+      "requis": [
+        "K-fr5",
+        "F-PEIGNE"
+      ],
+      "revele": [
+        "F-REPONSE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Sur le même plancher surélevé que fr4 (26 m de fr5).",
+      "ecart": null
+    },
+    {
+      "id": "gs3",
+      "corps": "gresil",
+      "arc": "confins",
+      "nom": "La Grotte des lanternes",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "K-gs3"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Jour polaire 600..720 s (gs3..gs5 restent accessibles la nuit)",
+      "acces": "Surface de Grésil.",
+      "ecart": null
+    },
+    {
+      "id": "gs4",
+      "corps": "gresil",
+      "arc": "confins",
+      "nom": "Le Puits noir",
+      "interieur": true,
+      "requis": [
+        "K-gs3"
+      ],
+      "revele": [
+        "K-gs4"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Depuis gs3 (131 m) en Nasse ou à pied.",
+      "ecart": null
+    },
+    {
+      "id": "gs5",
+      "corps": "gresil",
+      "arc": "confins",
+      "nom": "La Salle des confins",
+      "interieur": true,
+      "requis": [
+        "K-gs4",
+        "F-REPONSE"
+      ],
+      "revele": [
+        "K-gs5"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Depuis gs4 (175 m) en Nasse ou à pied.",
+      "ecart": null
+    },
+    {
+      "id": "ba1",
+      "corps": "balise",
+      "arc": "confins",
+      "nom": "La Balise",
+      "interieur": false,
+      "requis": [],
+      "revele": [
+        "F-BALISE-FENETRE"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": "Pivotement lent vers la Graine jusqu’à 1230 s",
+      "acces": "Se poser / approcher de l’extérieur de la Balise en apesanteur.",
+      "ecart": null
+    },
+    {
+      "id": "ba2",
+      "corps": "balise",
+      "arc": "confins",
+      "nom": "La Salle d'émission",
+      "interieur": true,
+      "requis": [
+        "F-BALISE-FENETRE"
+      ],
+      "revele": [
+        "K-ba2"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Flotter au jetpack dans la tour creuse (z = −0,45 R).",
+      "ecart": null
+    },
+    {
+      "id": "ba3",
+      "corps": "balise",
+      "arc": "confins",
+      "nom": "Le Registre des envois",
+      "interieur": true,
+      "requis": [
+        "K-ba2"
+      ],
+      "revele": [
+        "K-ba3"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Flotter au jetpack le long de la tour creuse (z = +0,15 R).",
+      "ecart": null
+    },
+    {
+      "id": "ba4",
+      "corps": "balise",
+      "arc": "confins",
+      "nom": "Le Fil sortant",
+      "interieur": true,
+      "requis": [
+        "K-ba3",
+        "F-REPONSE"
+      ],
+      "revele": [
+        "K-ba4"
+      ],
+      "fenetre_lore_s": null,
+      "fenetre_reelle_s": null,
+      "cadence": null,
+      "acces": "Sortir à la bouche arrière de la tour.",
+      "ecart": null
+    },
+    {
+      "id": "ba5",
+      "corps": "balise",
+      "arc": "confins",
+      "nom": "La Chambre de veille",
+      "interieur": true,
+      "requis": [
+        "K-ba4",
+        "K-gs5"
+      ],
+      "revele": [
+        "V-CONFINS"
+      ],
+      "fenetre_lore_s": [
+        1230,
+        1320
+      ],
+      "fenetre_reelle_s": [
+        0,
+        1320
+      ],
+      "cadence": "Alignement et émission effective à 20:30 (1230 s)",
+      "acces": "Rejoindre la Chambre de veille sur l’anneau extérieur ; le faisceau s’allume à 1230 s.",
+      "ecart": "Le support de ba5 est physiquement lisible avant 1230 s ; seul le faisceau et l’alignement sur la Graine attendent 20:30."
+    },
+    {
+      "id": "gr4",
+      "corps": "graine",
+      "arc": "finale",
+      "nom": "Le Fil d'au-delà",
+      "interieur": true,
+      "requis": [
+        "V-CHANT",
+        "V-CONFINS"
+      ],
+      "revele": [
+        "V-TRANSMETTRE"
+      ],
+      "fenetre_lore_s": [
+        1140,
+        1290
+      ],
+      "fenetre_reelle_s": [
+        1140,
+        1290
+      ],
+      "cadence": null,
+      "acces": "Depuis gr2, redescendre par la passerelle vers l’œillet du Fil d’au-delà.",
+      "ecart": null
+    }
+  ],
+  "plans": {
+    "semer": {
+      "fin": "semer",
+      "description": "Parcours complet des 43 lieux critiques en 9 boucles claires jusqu’au choix Semer.",
+      "boucles": [
+        {
+          "numero": 0,
+          "titre": "L’Envol et l’Aiguille",
+          "objectif": "Obtenir le Peigne, le nœud d’envol et la règle de Maille.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac à 00:00."
+            },
+            {
+              "type": "visite",
+              "corps": "osier",
+              "lieux": [
+                "os1",
+                "os2"
+              ],
+              "mode": "itineraire",
+              "savoirs_attendus": [
+                "F-PEIGNE",
+                "R-GRAINE",
+                "F-NOEUD-ENVOL"
+              ],
+              "note": "Sentiers de content/itineraires.json et nacelle de la Hune."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "escarbille",
+              "note": "Premier vol vers la lune volcanique de Lisière."
+            },
+            {
+              "type": "visite",
+              "corps": "escarbille",
+              "lieux": [
+                "es1",
+                "es2"
+              ],
+              "mode": "catapulte",
+              "savoirs_attendus": [
+                "F-ESCARBILLE-RYTHME",
+                "F-MAILLE-OMBRE"
+              ],
+              "note": "Attendre une éruption (toutes les 180 s) et se poser sur l’Aiguille."
+            }
+          ]
+        },
+        {
+          "numero": 1,
+          "titre": "Vime et la Cité givrée",
+          "objectif": "Lire le carnet de Vime et découvrir la lecture à rebours et la nature de la Graine.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "lisiere",
+              "note": "Vol vers Lisière."
+            },
+            {
+              "type": "visite",
+              "corps": "lisiere",
+              "lieux": [
+                "li1",
+                "li2",
+                "li3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-LISIERE-FENETRE",
+                "F-VIME-CALCUL",
+                "F-REFLUX-SENS",
+                "F-GRAINE-NATURE"
+              ],
+              "note": "Camp de Vime puis attente de la fonte de la Cité givrée (~658 s) et marche vers la Chambre des plis."
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "titre": "L’Anneau et le Sas à l’ombre",
+          "objectif": "Descendre le puits de 12:00 sur Ourlet puis entrer dans Maille à l’éclipse.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "ourlet",
+              "note": "Vol vers Ourlet."
+            },
+            {
+              "type": "visite",
+              "corps": "ourlet",
+              "lieux": [
+                "ou1",
+                "ou2",
+                "ou3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-OURLET-CHUTES",
+                "F-COCON"
+              ],
+              "note": "Attendre la chute de midi (720 s), descendre à 735 s et traverser la galerie."
+            },
+            {
+              "type": "vol",
+              "de": "ourlet",
+              "vers": "maille",
+              "note": "Court trajet vers la station Maille."
+            },
+            {
+              "type": "visite",
+              "corps": "maille",
+              "lieux": [
+                "ma2",
+                "ma1"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-GRAINE-PERIASTRE"
+              ],
+              "note": "Attendre l’éclipse du sas (1029.5..1075.5 s) et descendre à l’Observatoire."
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "titre": "Le Chant de Diapason",
+          "objectif": "Franchir le Pont de prismes puis descendre au Cœur résonant.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "diapason",
+              "note": "Vol vers Diapason."
+            },
+            {
+              "type": "visite",
+              "corps": "diapason",
+              "lieux": [
+                "di1",
+                "di6",
+                "di7",
+                "di2",
+                "di3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-DIAPASON-CHANT",
+                "F-ACCORDAGE",
+                "A-CRISTAL"
+              ],
+              "note": "Traverser le Pont de prismes (t % 270 ∈ [90, 102]), puis la Faille pendant le Chant (t % 90 ∈ [0, 12])."
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "titre": "Le Souffle et la Valve",
+          "objectif": "Comprendre la respiration, franchir la Valve du nord et relever l’accord de souffle.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "soufflet",
+              "note": "Vol vers Soufflet."
+            },
+            {
+              "type": "visite",
+              "corps": "soufflet",
+              "lieux": [
+                "so1",
+                "so5",
+                "so6",
+                "so3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-SOUFFLET-CYCLE",
+                "F-RYTHME",
+                "A-SOUFFLE"
+              ],
+              "note": "Aller aux Abris puis à la Valve (poumon vide) et descendre dans le Canyon des souffles."
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "titre": "Le Rebours et l’Archive",
+          "objectif": "Lire l’Horloge puis traverser le Pont à rebours entre 15:00 et 19:00.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "reflux",
+              "note": "Vol vers Reflux."
+            },
+            {
+              "type": "visite",
+              "corps": "reflux",
+              "lieux": [
+                "re1",
+                "re4",
+                "re6",
+                "re2",
+                "re3"
+              ],
+              "mode": "pied",
+              "fenetre_s": [
+                900,
+                1140
+              ],
+              "savoirs_attendus": [
+                "F-REFLUX-PONT",
+                "F-REFLUX-HORLOGE",
+                "A-REBOURS",
+                "V-TEMOIN"
+              ],
+              "note": "Champ, Cité, Horloge, puis Pont à rebours entier à partir de 900 s jusqu’à l’Archive."
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "titre": "La Bourre et le Voyage par fil",
+          "objectif": "Apprendre la carte, l’accroche et les aiguillages en empruntant le fil Dévidoir → Rouet.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "fuseau",
+              "note": "Vol vers Fuseau."
+            },
+            {
+              "type": "visite",
+              "corps": "fuseau",
+              "lieux": [
+                "fu1",
+                "fu4",
+                "fu5"
+              ],
+              "mode": "jetpack",
+              "savoirs_attendus": [
+                "F-FUSEAU-CENTRI",
+                "F-CARTE-FILS"
+              ],
+              "note": "Baies de la taille, pointes nord et sud, anneau de la Carte des fils."
+            },
+            {
+              "type": "vol",
+              "de": "fuseau",
+              "vers": "devidoir",
+              "note": "Vol vers Dévidoir."
+            },
+            {
+              "type": "visite",
+              "corps": "devidoir",
+              "lieux": [
+                "dv1",
+                "dv2",
+                "dv4"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-DEVIDOIR-FIL",
+                "F-ACCROCHE"
+              ],
+              "note": "Attendre l’ouverture de la porte du Mécanisme (563 s), descendre vers dv2 et dv4."
+            },
+            {
+              "type": "fil",
+              "de": "devidoir",
+              "vers": "rouet",
+              "attendre_s": 840,
+              "note": "Traversée continue par le fil tendu à 14:00 (840 s)."
+            },
+            {
+              "type": "visite",
+              "corps": "rouet",
+              "lieux": [
+                "ro1",
+                "ro2",
+                "ro3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-ROUET-ALIGN",
+                "V-VOYAGE-FIL"
+              ],
+              "note": "Courir jusqu’à ro1, franchir la trappe, les paliers et le sas aligné (t % 60 ≈ 30 s)."
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "titre": "L’Exode : Carène et Dérive",
+          "objectif": "Franchir les cloisons de la Carène au fil du roulis et suivre le fil vers la Dérive.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "carene",
+              "note": "Vol vers l’épave de la Carène."
+            },
+            {
+              "type": "visite",
+              "corps": "carene",
+              "lieux": [
+                "ca1",
+                "ca14"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-CARENE-ROULIS",
+                "F-CARENE-DERIVE"
+              ],
+              "note": "Passer les trois cloisons au roulis puis descendre au Puits de gravité (outre d’air sur place)."
+            },
+            {
+              "type": "fil",
+              "de": "carene",
+              "vers": "derive",
+              "note": "Saisir le fil carene-derive lorsqu’il passe devant ca14 (971..988 s)."
+            },
+            {
+              "type": "visite",
+              "corps": "derive",
+              "lieux": [
+                "de1",
+                "de2",
+                "de5",
+                "de7"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-DERIVE-FOSSILE",
+                "V-EXODE"
+              ],
+              "note": "Marcher dans l’explosion figée du Fragment jusqu’au Cratère de la Graine."
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "titre": "La Graine : Semer",
+          "objectif": "Ouvrir le Seuil au cornet, atteindre le Métier et choisir semer.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "graine",
+              "depart_min_s": 1050,
+              "arrivee_fenetre_s": [
+                1140,
+                1220
+              ],
+              "note": "Attendre le rapprochement de la Graine et arriver à l’ouverture du cocon (19:00)."
+            },
+            {
+              "type": "visite",
+              "corps": "graine",
+              "lieux": [
+                "gr1",
+                "gr2"
+              ],
+              "mode": "seuil",
+              "fenetre_s": [
+                1140,
+                1290
+              ],
+              "savoirs_attendus": [
+                "V-CHANT",
+                "V-CHOIX"
+              ],
+              "note": "Jouer les trois accords devant le voile et monter au Métier (gr2) avant 21:30."
+            },
+            {
+              "type": "fin",
+              "id": "semer",
+              "note": "Conclure la partie avec la fin semer."
+            }
+          ]
+        }
+      ]
+    },
+    "denouer": {
+      "fin": "denouer",
+      "description": "Parcours alternatif des 43 lieux critiques en 8 boucles regroupées (Soufflet dès B0, Escarbille+Lisière, Maille avant Ourlet) jusqu’au choix Dénouer.",
+      "boucles": [
+        {
+          "numero": 0,
+          "titre": "L’Envol et le Souffle",
+          "objectif": "Décoller d’Osier et relever l’accord de souffle dans la même boucle.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "visite",
+              "corps": "osier",
+              "lieux": [
+                "os1",
+                "os2"
+              ],
+              "mode": "itineraire",
+              "savoirs_attendus": [
+                "F-PEIGNE",
+                "R-GRAINE",
+                "F-NOEUD-ENVOL"
+              ],
+              "note": "La Hune et la Rampe d’envol."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "soufflet",
+              "note": "Vol direct vers Soufflet."
+            },
+            {
+              "type": "visite",
+              "corps": "soufflet",
+              "lieux": [
+                "so1",
+                "so5",
+                "so6",
+                "so3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-SOUFFLET-CYCLE",
+                "F-RYTHME",
+                "A-SOUFFLE"
+              ],
+              "note": "Abris, Valve du nord et Canyon des souffles."
+            }
+          ]
+        },
+        {
+          "numero": 1,
+          "titre": "La Bourre et le Voyage par fil",
+          "objectif": "Apprendre la carte, l’accroche et les aiguillages en empruntant le fil Dévidoir → Rouet.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "fuseau",
+              "note": "Vol vers Fuseau."
+            },
+            {
+              "type": "visite",
+              "corps": "fuseau",
+              "lieux": [
+                "fu1",
+                "fu4",
+                "fu5"
+              ],
+              "mode": "jetpack",
+              "savoirs_attendus": [
+                "F-FUSEAU-CENTRI",
+                "F-CARTE-FILS"
+              ],
+              "note": "Baies de la taille, pointes nord et sud, anneau de la Carte des fils."
+            },
+            {
+              "type": "vol",
+              "de": "fuseau",
+              "vers": "devidoir",
+              "note": "Vol vers Dévidoir."
+            },
+            {
+              "type": "visite",
+              "corps": "devidoir",
+              "lieux": [
+                "dv1",
+                "dv2",
+                "dv4"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-DEVIDOIR-FIL",
+                "F-ACCROCHE"
+              ],
+              "note": "Attendre l’ouverture de la porte du Mécanisme (563 s), descendre vers dv2 et dv4."
+            },
+            {
+              "type": "fil",
+              "de": "devidoir",
+              "vers": "rouet",
+              "attendre_s": 840,
+              "note": "Traversée continue par le fil tendu à 14:00 (840 s)."
+            },
+            {
+              "type": "visite",
+              "corps": "rouet",
+              "lieux": [
+                "ro1",
+                "ro2",
+                "ro3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-ROUET-ALIGN",
+                "V-VOYAGE-FIL"
+              ],
+              "note": "Courir jusqu’à ro1, franchir la trappe, les paliers et le sas aligné (t % 60 ≈ 30 s)."
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "titre": "Le Chant de Diapason",
+          "objectif": "Franchir le Pont de prismes puis descendre au Cœur résonant.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "diapason",
+              "note": "Vol vers Diapason."
+            },
+            {
+              "type": "visite",
+              "corps": "diapason",
+              "lieux": [
+                "di1",
+                "di6",
+                "di7",
+                "di2",
+                "di3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-DIAPASON-CHANT",
+                "F-ACCORDAGE",
+                "A-CRISTAL"
+              ],
+              "note": "Traverser le Pont de prismes (t % 270 ∈ [90, 102]), puis la Faille pendant le Chant (t % 90 ∈ [0, 12])."
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "titre": "Escarbille puis Lisière",
+          "objectif": "Enchaîner les deux astres voisins du système intérieur en une seule boucle.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "escarbille",
+              "note": "Vol vers Escarbille."
+            },
+            {
+              "type": "visite",
+              "corps": "escarbille",
+              "lieux": [
+                "es1",
+                "es2"
+              ],
+              "mode": "catapulte",
+              "savoirs_attendus": [
+                "F-ESCARBILLE-RYTHME",
+                "F-MAILLE-OMBRE"
+              ],
+              "note": "Jet de 180 s ou 360 s vers l’Aiguille."
+            },
+            {
+              "type": "vol",
+              "de": "escarbille",
+              "vers": "lisiere",
+              "note": "Court vol vers Lisière."
+            },
+            {
+              "type": "visite",
+              "corps": "lisiere",
+              "lieux": [
+                "li1",
+                "li2",
+                "li3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-LISIERE-FENETRE",
+                "F-VIME-CALCUL",
+                "F-REFLUX-SENS",
+                "F-GRAINE-NATURE"
+              ],
+              "note": "Camp de Vime, Cité givrée dès 658 s, Chambre des plis."
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "titre": "Maille puis Ourlet",
+          "objectif": "Prendre l’éclipse de Maille de 07:13 avant la chute de midi sur Ourlet.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "maille",
+              "note": "Vol direct vers Maille."
+            },
+            {
+              "type": "visite",
+              "corps": "maille",
+              "lieux": [
+                "ma2",
+                "ma1"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-GRAINE-PERIASTRE"
+              ],
+              "note": "Sas à l’ombre à 433.75..472.25 s et descente à l’Observatoire."
+            },
+            {
+              "type": "vol",
+              "de": "maille",
+              "vers": "ourlet",
+              "note": "Court vol vers Ourlet."
+            },
+            {
+              "type": "visite",
+              "corps": "ourlet",
+              "lieux": [
+                "ou1",
+                "ou2",
+                "ou3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-OURLET-CHUTES",
+                "F-COCON"
+              ],
+              "note": "Dunes, puis attente du puits de 12:00 (729 s) jusqu’à la Galerie."
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "titre": "L’Exode : Carène et Dérive",
+          "objectif": "Franchir les cloisons de la Carène au fil du roulis et suivre le fil vers la Dérive.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "carene",
+              "note": "Vol vers l’épave de la Carène."
+            },
+            {
+              "type": "visite",
+              "corps": "carene",
+              "lieux": [
+                "ca1",
+                "ca14"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-CARENE-ROULIS",
+                "F-CARENE-DERIVE"
+              ],
+              "note": "Passer les trois cloisons au roulis puis descendre au Puits de gravité (outre d’air sur place)."
+            },
+            {
+              "type": "fil",
+              "de": "carene",
+              "vers": "derive",
+              "note": "Saisir le fil carene-derive lorsqu’il passe devant ca14 (971..988 s)."
+            },
+            {
+              "type": "visite",
+              "corps": "derive",
+              "lieux": [
+                "de1",
+                "de2",
+                "de5",
+                "de7"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-DERIVE-FOSSILE",
+                "V-EXODE"
+              ],
+              "note": "Marcher dans l’explosion figée du Fragment jusqu’au Cratère de la Graine."
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "titre": "Le Rebours et l’Archive",
+          "objectif": "Lire l’Horloge puis traverser le Pont à rebours entre 15:00 et 19:00.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "reflux",
+              "note": "Vol vers Reflux."
+            },
+            {
+              "type": "visite",
+              "corps": "reflux",
+              "lieux": [
+                "re1",
+                "re4",
+                "re6",
+                "re2",
+                "re3"
+              ],
+              "mode": "pied",
+              "fenetre_s": [
+                900,
+                1140
+              ],
+              "savoirs_attendus": [
+                "F-REFLUX-PONT",
+                "F-REFLUX-HORLOGE",
+                "A-REBOURS",
+                "V-TEMOIN"
+              ],
+              "note": "Champ, Cité, Horloge, puis Pont à rebours entier à partir de 900 s jusqu’à l’Archive."
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "titre": "La Graine : Dénouer",
+          "objectif": "Ouvrir le Seuil au cornet, atteindre le Métier et choisir denouer.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "graine",
+              "depart_min_s": 1050,
+              "arrivee_fenetre_s": [
+                1140,
+                1220
+              ],
+              "note": "Attendre le rapprochement de la Graine et arriver à l’ouverture du cocon (19:00)."
+            },
+            {
+              "type": "visite",
+              "corps": "graine",
+              "lieux": [
+                "gr1",
+                "gr2"
+              ],
+              "mode": "seuil",
+              "fenetre_s": [
+                1140,
+                1290
+              ],
+              "savoirs_attendus": [
+                "V-CHANT",
+                "V-CHOIX"
+              ],
+              "note": "Jouer les trois accords devant le voile et monter au Métier (gr2) avant 21:30."
+            },
+            {
+              "type": "fin",
+              "id": "denouer",
+              "note": "Conclure la partie avec la fin denouer."
+            }
+          ]
+        }
+      ]
+    },
+    "transmettre": {
+      "fin": "transmettre",
+      "description": "Parcours complet des 57 lieux (43 critiques + 14 des Confins et gr4) en 11 boucles jusqu’à la fin secrète Transmettre.",
+      "boucles": [
+        {
+          "numero": 0,
+          "titre": "L’Envol et l’Aiguille",
+          "objectif": "Obtenir le Peigne, le nœud d’envol et la règle de Maille.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac à 00:00."
+            },
+            {
+              "type": "visite",
+              "corps": "osier",
+              "lieux": [
+                "os1",
+                "os2"
+              ],
+              "mode": "itineraire",
+              "savoirs_attendus": [
+                "F-PEIGNE",
+                "R-GRAINE",
+                "F-NOEUD-ENVOL"
+              ],
+              "note": "Sentiers de content/itineraires.json et nacelle de la Hune."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "escarbille",
+              "note": "Premier vol vers la lune volcanique de Lisière."
+            },
+            {
+              "type": "visite",
+              "corps": "escarbille",
+              "lieux": [
+                "es1",
+                "es2"
+              ],
+              "mode": "catapulte",
+              "savoirs_attendus": [
+                "F-ESCARBILLE-RYTHME",
+                "F-MAILLE-OMBRE"
+              ],
+              "note": "Attendre une éruption (toutes les 180 s) et se poser sur l’Aiguille."
+            }
+          ]
+        },
+        {
+          "numero": 1,
+          "titre": "Vime et la Cité givrée",
+          "objectif": "Lire le carnet de Vime et découvrir la lecture à rebours et la nature de la Graine.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "lisiere",
+              "note": "Vol vers Lisière."
+            },
+            {
+              "type": "visite",
+              "corps": "lisiere",
+              "lieux": [
+                "li1",
+                "li2",
+                "li3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-LISIERE-FENETRE",
+                "F-VIME-CALCUL",
+                "F-REFLUX-SENS",
+                "F-GRAINE-NATURE"
+              ],
+              "note": "Camp de Vime puis attente de la fonte de la Cité givrée (~658 s) et marche vers la Chambre des plis."
+            }
+          ]
+        },
+        {
+          "numero": 2,
+          "titre": "L’Anneau et le Sas à l’ombre",
+          "objectif": "Descendre le puits de 12:00 sur Ourlet puis entrer dans Maille à l’éclipse.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "ourlet",
+              "note": "Vol vers Ourlet."
+            },
+            {
+              "type": "visite",
+              "corps": "ourlet",
+              "lieux": [
+                "ou1",
+                "ou2",
+                "ou3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-OURLET-CHUTES",
+                "F-COCON"
+              ],
+              "note": "Attendre la chute de midi (720 s), descendre à 735 s et traverser la galerie."
+            },
+            {
+              "type": "vol",
+              "de": "ourlet",
+              "vers": "maille",
+              "note": "Court trajet vers la station Maille."
+            },
+            {
+              "type": "visite",
+              "corps": "maille",
+              "lieux": [
+                "ma2",
+                "ma1"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-GRAINE-PERIASTRE"
+              ],
+              "note": "Attendre l’éclipse du sas (1029.5..1075.5 s) et descendre à l’Observatoire."
+            }
+          ]
+        },
+        {
+          "numero": 3,
+          "titre": "Le Chant de Diapason",
+          "objectif": "Franchir le Pont de prismes puis descendre au Cœur résonant.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "diapason",
+              "note": "Vol vers Diapason."
+            },
+            {
+              "type": "visite",
+              "corps": "diapason",
+              "lieux": [
+                "di1",
+                "di6",
+                "di7",
+                "di2",
+                "di3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-DIAPASON-CHANT",
+                "F-ACCORDAGE",
+                "A-CRISTAL"
+              ],
+              "note": "Traverser le Pont de prismes (t % 270 ∈ [90, 102]), puis la Faille pendant le Chant (t % 90 ∈ [0, 12])."
+            }
+          ]
+        },
+        {
+          "numero": 4,
+          "titre": "Le Souffle et la Valve",
+          "objectif": "Comprendre la respiration, franchir la Valve du nord et relever l’accord de souffle.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "soufflet",
+              "note": "Vol vers Soufflet."
+            },
+            {
+              "type": "visite",
+              "corps": "soufflet",
+              "lieux": [
+                "so1",
+                "so5",
+                "so6",
+                "so3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-SOUFFLET-CYCLE",
+                "F-RYTHME",
+                "A-SOUFFLE"
+              ],
+              "note": "Aller aux Abris puis à la Valve (poumon vide) et descendre dans le Canyon des souffles."
+            }
+          ]
+        },
+        {
+          "numero": 5,
+          "titre": "Le Rebours et l’Archive",
+          "objectif": "Lire l’Horloge puis traverser le Pont à rebours entre 15:00 et 19:00.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "reflux",
+              "note": "Vol vers Reflux."
+            },
+            {
+              "type": "visite",
+              "corps": "reflux",
+              "lieux": [
+                "re1",
+                "re4",
+                "re6",
+                "re2",
+                "re3"
+              ],
+              "mode": "pied",
+              "fenetre_s": [
+                900,
+                1140
+              ],
+              "savoirs_attendus": [
+                "F-REFLUX-PONT",
+                "F-REFLUX-HORLOGE",
+                "A-REBOURS",
+                "V-TEMOIN"
+              ],
+              "note": "Champ, Cité, Horloge, puis Pont à rebours entier à partir de 900 s jusqu’à l’Archive."
+            }
+          ]
+        },
+        {
+          "numero": 6,
+          "titre": "La Bourre et le Voyage par fil",
+          "objectif": "Apprendre la carte, l’accroche et les aiguillages en empruntant le fil Dévidoir → Rouet.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "fuseau",
+              "note": "Vol vers Fuseau."
+            },
+            {
+              "type": "visite",
+              "corps": "fuseau",
+              "lieux": [
+                "fu1",
+                "fu4",
+                "fu5"
+              ],
+              "mode": "jetpack",
+              "savoirs_attendus": [
+                "F-FUSEAU-CENTRI",
+                "F-CARTE-FILS"
+              ],
+              "note": "Baies de la taille, pointes nord et sud, anneau de la Carte des fils."
+            },
+            {
+              "type": "vol",
+              "de": "fuseau",
+              "vers": "devidoir",
+              "note": "Vol vers Dévidoir."
+            },
+            {
+              "type": "visite",
+              "corps": "devidoir",
+              "lieux": [
+                "dv1",
+                "dv2",
+                "dv4"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-DEVIDOIR-FIL",
+                "F-ACCROCHE"
+              ],
+              "note": "Attendre l’ouverture de la porte du Mécanisme (563 s), descendre vers dv2 et dv4."
+            },
+            {
+              "type": "fil",
+              "de": "devidoir",
+              "vers": "rouet",
+              "attendre_s": 840,
+              "note": "Traversée continue par le fil tendu à 14:00 (840 s)."
+            },
+            {
+              "type": "visite",
+              "corps": "rouet",
+              "lieux": [
+                "ro1",
+                "ro2",
+                "ro3"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-ROUET-ALIGN",
+                "V-VOYAGE-FIL"
+              ],
+              "note": "Courir jusqu’à ro1, franchir la trappe, les paliers et le sas aligné (t % 60 ≈ 30 s)."
+            }
+          ]
+        },
+        {
+          "numero": 7,
+          "titre": "L’Exode : Carène et Dérive",
+          "objectif": "Franchir les cloisons de la Carène au fil du roulis et suivre le fil vers la Dérive.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "carene",
+              "note": "Vol vers l’épave de la Carène."
+            },
+            {
+              "type": "visite",
+              "corps": "carene",
+              "lieux": [
+                "ca1",
+                "ca14"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-CARENE-ROULIS",
+                "F-CARENE-DERIVE"
+              ],
+              "note": "Passer les trois cloisons au roulis puis descendre au Puits de gravité (outre d’air sur place)."
+            },
+            {
+              "type": "fil",
+              "de": "carene",
+              "vers": "derive",
+              "note": "Saisir le fil carene-derive lorsqu’il passe devant ca14 (971..988 s)."
+            },
+            {
+              "type": "visite",
+              "corps": "derive",
+              "lieux": [
+                "de1",
+                "de2",
+                "de5",
+                "de7"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-DERIVE-FOSSILE",
+                "V-EXODE"
+              ],
+              "note": "Marcher dans l’explosion figée du Fragment jusqu’au Cratère de la Graine."
+            }
+          ]
+        },
+        {
+          "numero": 8,
+          "titre": "Les Confins : Frimas",
+          "objectif": "Atteindre l’Île de cristal avant 18:00 puis monter à la Station de glace par un rideau d’aurore.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "frimas",
+              "note": "Vol long vers la géante de glace Frimas."
+            },
+            {
+              "type": "visite",
+              "corps": "frimas",
+              "lieux": [
+                "fr1",
+                "fr3",
+                "fr4",
+                "fr5",
+                "fr6"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "F-FRIMAS-GIVRE",
+                "F-REPONSE"
+              ],
+              "note": "Île fr3 avant 1080 s, ascenseur d’aurore au pied de fr4 (307.6 / 547.6 / 787.6 s), puis fr5 et fr6."
+            }
+          ]
+        },
+        {
+          "numero": 9,
+          "titre": "Les Confins : Grésil et la Balise",
+          "objectif": "Explorer la lune polaire Grésil puis la Balise jusqu’à l’alignement d’émission à 20:30.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "gresil",
+              "note": "Vol long vers Grésil."
+            },
+            {
+              "type": "visite",
+              "corps": "gresil",
+              "lieux": [
+                "gs3",
+                "gs4",
+                "gs5"
+              ],
+              "mode": "pied",
+              "savoirs_attendus": [
+                "K-gs5"
+              ],
+              "note": "Grotte des lanternes, Puits noir et Salle des confins."
+            },
+            {
+              "type": "vol",
+              "de": "gresil",
+              "vers": "balise",
+              "note": "Vol vers la Balise des Confins."
+            },
+            {
+              "type": "visite",
+              "corps": "balise",
+              "lieux": [
+                "ba1",
+                "ba2",
+                "ba3",
+                "ba4",
+                "ba5"
+              ],
+              "mode": "jetpack",
+              "savoirs_attendus": [
+                "F-BALISE-FENETRE",
+                "V-CONFINS"
+              ],
+              "note": "Traversée de la tour creuse en apesanteur jusqu’à la Chambre de veille (alignement à 1230 s)."
+            }
+          ]
+        },
+        {
+          "numero": 10,
+          "titre": "La Graine : Transmettre",
+          "objectif": "Ouvrir le Seuil, atteindre le Métier puis le Fil d’au-delà et transmettre.",
+          "etapes": [
+            {
+              "type": "reveil",
+              "corps": "osier",
+              "lieu": "os12",
+              "note": "Réveil au Hamac."
+            },
+            {
+              "type": "vol",
+              "de": "osier",
+              "vers": "graine",
+              "depart_min_s": 1050,
+              "arrivee_fenetre_s": [
+                1140,
+                1220
+              ],
+              "note": "Attendre le rapprochement de la Graine et arriver à l’ouverture du cocon (19:00)."
+            },
+            {
+              "type": "visite",
+              "corps": "graine",
+              "lieux": [
+                "gr1",
+                "gr2",
+                "gr4"
+              ],
+              "mode": "seuil",
+              "fenetre_s": [
+                1140,
+                1290
+              ],
+              "savoirs_attendus": [
+                "V-CHANT",
+                "V-CHOIX",
+                "V-TRANSMETTRE"
+              ],
+              "note": "Jouer les trois accords, visiter gr2 puis redescendre vers gr4 avant 21:30."
+            },
+            {
+              "type": "fin",
+              "id": "transmettre",
+              "note": "Conclure la partie avec la fin transmettre."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
