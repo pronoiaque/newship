@@ -294,16 +294,16 @@
     {
       "id": "fa1",
       "voix": "vannier",
-      "description": "Plus rien ne pèse. Mon cahier flotte, ma lanterne flotte, mon estomac hésite. Le Fanal tourne doucement, grosse lanterne verte au milieu du noir. Sur l’étagère, chaque livre est tenu par une ficelle.",
+      "description": "Plus rien ne pèse. Mon cahier flotte, ma lanterne flotte, mon estomac hésite. Au milieu du Fanal, une flamme brûle dans sa cage de brins. Des perches et des anneaux montent autour, jusqu’au toit.",
       "titre": "Le manuel de l’école",
-      "fragment": "Leçon une. Nager ne sert à rien, tout le monde essaie. Ta combinaison porte un jetpack : un petit coup pour partir, le même coup en face pour t’arrêter. Vise la lanterne, pousse, laisse glisser. Leçon deux : la même chose, sans crier. Quand tu feras trois fois le tour du Fanal sans le toucher, l’école est finie.",
+      "fragment": "Leçon une. Nager ne sert à rien, tout le monde essaie. Ta combinaison porte un jetpack : un petit coup pour partir, le même coup en face pour t’arrêter. Vise une perche, pousse, laisse glisser, attrape. Leçon deux : la même chose, sans crier. Quand tu iras d’anneau en anneau jusqu’en haut, l’école est finie.",
       "porte": [
         "F-EVA"
       ],
       "variantes": [
         {
-          "description": "Une grande lanterne d’osier, cabossée à hauteur de casque. Sa mousse éclaire mes gants en vert. Je lâche la rambarde pour voir, et je m’éloigne tout doucement sans avoir rien décidé.",
-          "fragment": "Registre des élèves. Jonc : trois séances, a percuté la lanterne. Rotin : une séance, a évité la lanterne et percuté l’instructeur. À retenir : ici, on ne tombe pas et on ne nage pas. Seul le jetpack te mène quelque part. Un coup bref pour y aller, un coup bref dans l’autre sens pour y rester. Casque propre exigé au retour."
+          "description": "Une cage d’osier, cabossée à hauteur de casque, et une flamme dedans qui éclaire mes gants. Je lâche la perche pour voir, et je m’éloigne tout doucement sans avoir rien décidé.",
+          "fragment": "Registre des élèves. Jonc : trois séances, a percuté la cage. Rotin : une séance, a évité la cage et percuté l’instructeur. À retenir : ici, on ne tombe pas et on ne nage pas. Entre deux perches, seul le jetpack te mène quelque part. Un coup bref pour y aller, un coup bref dans l’autre sens pour y rester. Casque propre exigé au retour."
         }
       ]
     },
@@ -326,7 +326,7 @@
     {
       "id": "fa3",
       "voix": "vannier",
-      "description": "L’antenne est un grand panier de cuivre au bout d’une perche. Elle tourne le dos à Osier et regarde dehors, au-delà d’Ourlet. À son pied, une boîte à engrenages laisse pendre une cordelette nouée.",
+      "description": "L’antenne est une longue hampe qui enfile six cercles, de plus en plus petits. Elle tourne le dos à Osier et regarde dehors, au-delà d’Ourlet. À son pied, une boîte à engrenages laisse pendre une cordelette nouée.",
       "titre": "La cordelette de l’antenne",
       "fragment": "La machine fait un nœud à chaque signal reçu. J’ai mesuré l’écart : vingt-deux minutes. Le suivant : vingt-deux minutes. J’ai changé de montre. Ça vient des Confins, où personne n’habite, que je sache. Soit c’est une pendule, soit c’est quelqu’un de très patient. J’ai répondu bonjour. Pas de nœud en plus.",
       "porte": [
@@ -342,7 +342,7 @@
     {
       "id": "bo1",
       "voix": "vannier",
-      "description": "J’ai trois horizons, et ils ne sont pas d’accord. Des fils ivoire se croisent au-dessus de ma tête, ou peut-être sous mes pieds. Ma lanterne pend de travers, bien droite de son point de vue.",
+      "description": "J’ai trois horizons, et ils ne sont pas d’accord. Une seule corde énorme se noue au-dessus de ma tête, ou peut-être sous mes pieds. Ma lanterne pend de travers, bien droite de son point de vue.",
       "titre": "Le graffiti de l’Écheveau",
       "fragment": "Jute, premier passage. J’ai lâché ma gourde, elle est tombée de côté et s’est collée à une corde du ciel. J’ai sauté pour la reprendre, même trajet, même corde. Le bas, ici, c’est la corde la plus proche. Dessus, dessous, autour, on a toujours les pieds vers elle. Le reste de la lune ne s’en mêle pas. Gourde récupérée.",
       "porte": [
@@ -350,7 +350,7 @@
       ],
       "variantes": [
         {
-          "description": "Un caillou passe devant mon nez, change d’avis et part vers la gauche. Les fils font une pelote énorme, pleine de vide. Une paroi, qui était un sol tout à l’heure, porte des lettres gravées.",
+          "description": "Un caillou passe devant mon nez, change d’avis et part vers la gauche. La corde se dresse, se croise avec elle-même, plus haute que la Hune. Une paroi, qui était un sol tout à l’heure, porte des lettres gravées.",
           "fragment": "Avis à qui a mal au cœur : c’est normal, vise ailleurs que mes bottes. Choisis une corde du ciel et dis-toi que c’est par terre. Elle est d’accord, elle t’attire. Passe à une autre, et par terre change avec toi. Rotin m’a fait la conversation la tête en bas, sans perdre son chapeau. Il était debout sur son fil, moi sur le mien."
         }
       ]
@@ -358,7 +358,7 @@
     {
       "id": "bo2",
       "voix": "tisserand",
-      "description": "Le nœud est gros comme une maison, gris, poli par rien puisqu’il n’y a pas de vent. Mes pieds collent aux brins. En me penchant, je vois la Veilleuse passer derrière une boucle, toute petite.",
+      "description": "Le nœud pend au milieu d’une salle ronde, gris, gros comme une maison. Une rampe à ciel ouvert y descend, ou y monte. En me penchant, je vois passer la Veilleuse dans l’ouverture, toute petite.",
       "titre": "Le brin du dessous",
       "fragment": "Moi, Lisse, je tiens le compte. On me demande qui a serré ce nœud. Il l’était déjà quand la Veilleuse n’était encore qu’un nuage froid. De ce brin, Trame l’a regardée prendre, comme on regarde prendre un feu. Elle a fumé longtemps. Puis elle a donné sa première lumière, et le nœud l’a reçue.",
       "porte": [
