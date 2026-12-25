@@ -1,4 +1,4 @@
-import { ATMOSPHERES, OURLET, SOI, VAISSEAU } from '../config/valeurs';
+import { ATMOSPHERES, CENDRE, OURLET, SOI, VAISSEAU } from '../config/valeurs';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import {
   type Quat,
@@ -16,6 +16,7 @@ import { type Piece, emporter, vitesseSol } from '../monde/mobiles';
 import { gradient } from '../monde/forme/sdf';
 import { lancerSphere } from './contact';
 import { NASSE } from '../modeles/nasse';
+import { pasSoleilOmbrelle } from '../monde/mondes/ombrelle';
 
 export type EtatVol = 'ESPACE' | 'ATMOSPHERE' | 'APPROCHE' | 'POSE' | 'IMPACT';
 
@@ -51,6 +52,8 @@ export class Vaisseau {
   carburant: number = VAISSEAU.carburant_s;
   /** 0 = intact, 1 = détruit. */
   degats = 0;
+  /** Chaleur reçue hors de l'ombre de l'Ombrelle (0 à 1). */
+  chaleur = 0;
   assistance = true;
   /** Accélération ressentie (pour les instruments et l'audio). */
   derniereAcc: Vec3 = v3();
@@ -83,6 +86,7 @@ export class Vaisseau {
    */
   suivreSol(dt: number, t: number): void {
     if (this.vol !== 'POSE') return;
+    if (this.chauffer(dt, t)) return;
     const e = this.etat;
     const x = this.piece(t - dt);
     const v = x ? vitesseSol(x, e.p, t, dt, true) : v3();
@@ -251,6 +255,26 @@ export class Vaisseau {
     else if (atm && alt < atm.epaisseurR * R && alt > 200) this.vol = 'ATMOSPHERE';
     else if (alt <= 200 || alt < 2 * R) this.vol = 'APPROCHE';
     else this.vol = 'ESPACE';
+    this.chauffer(dt, t);
+  }
+
+  /** Échauffement hors du cône d'ombre de l'Ombrelle (même fonction que le joueur et l'image). */
+  private chauffer(dt: number, t: number): boolean {
+    const om = this.monde.formes.get(this.etat.corps)?.ombrelle;
+    if (!om) {
+      this.chaleur = Math.max(0, this.chaleur - dt / CENDRE.apaisement_s);
+      return false;
+    }
+    const pTest =
+      this.vol === 'POSE'
+        ? add(this.etat.p, scale(qAxes(this.etat.q).haut, -VAISSEAU.rayonCoque))
+        : this.etat.p;
+    this.chaleur = pasSoleilOmbrelle(dt, om.eclairement(pTest, t), this.chaleur);
+    if (this.chaleur >= 1) {
+      this.detruire(t, 0);
+      return true;
+    }
+    return false;
   }
 
   /**

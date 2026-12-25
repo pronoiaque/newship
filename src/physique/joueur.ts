@@ -19,6 +19,7 @@ import { type Piece, vitesseSol } from '../monde/mobiles';
 import { gradient } from '../monde/forme/sdf';
 import type { Ecole } from '../monde/mondes/fanal';
 import { PeauAuSoleil } from '../monde/mondes/cendre';
+import { pasSoleilOmbrelle } from '../monde/mondes/ombrelle';
 import { Nageur } from '../monde/mondes/refluxTorrent';
 import { type EtatMobile, changerDominant, graviteLocale, traduire } from './repere';
 import { qConj, qIdentite, qRot } from '../physics/quat';
@@ -445,10 +446,14 @@ export class Joueur {
     }
     e.p = p;
     e.v = v;
-    // --- Plein soleil (Cendre) : à l'ombre du relief, d'une voûte ou de la Nasse, on refroidit ---
+    // --- Plein soleil (Cendre, Ombrelle) : à l'ombre du relief, d'une voûte, de la voile ou de la Nasse, on refroidit ---
     if (forme?.epluche && !this.abri) {
       const buste = add(p, scale(this.haut, JOUEUR.hauteur * 0.7));
       this.brulure = this.peau.pas(dt, t, forme.epluche, solide, buste, this.brulure);
+      if (this.brulure >= 1) this.mort ??= 'soleil';
+    } else if (forme?.ombrelle && !this.abri) {
+      const buste = add(p, scale(this.haut, JOUEUR.hauteur * 0.7));
+      this.brulure = pasSoleilOmbrelle(dt, forme.ombrelle.eclairement(buste, t), this.brulure);
       if (this.brulure >= 1) this.mort ??= 'soleil';
     } else this.brulure = Math.max(0, this.brulure - dt / CENDRE.apaisement_s);
   }

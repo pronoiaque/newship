@@ -55,13 +55,14 @@ import { batirOutil } from '../mondes/bourre';
 import type { Outil } from '../mondes/bourre/outil';
 
 import { Maille } from '../mondes/maille';
+import { Ombrelle, habillerOmbrelle } from '../mondes/ombrelle';
 import { type SolOurlet, plisOurlet } from '../mondes/ourlet';
 import { type OuvragesOurlet, batirOurlet } from '../mondes/ouvragesOurlet';
 import { planOsier } from './reliefOsier';
 import type { Batis } from '../batir/batis';
 import { batirOsier } from '../mondes/batisOsier';
 import { dirLatLon } from './repereCorps';
-import { coque, sdBoite, sdCapsule, sdSphere, soustraction, union, gradient } from './sdf';
+import { coque, sdBoite, sdCapsule, sdSphere, union, gradient } from './sdf';
 
 export type RGB = [number, number, number];
 
@@ -136,6 +137,8 @@ export interface Forme {
   ouvragesOurlet?: OuvragesOurlet | undefined;
   /** Maille : son sas, sa passerelle. */
   maille?: Maille;
+  /** L'Ombrelle : sa voile, sa nacelle et son cône d'ombre. */
+  ombrelle?: Ombrelle | undefined;
   /** Les deux faces du nœud enfoui sous la rivière d'Osier. */
   anneauxEau?: AnneauxEau | undefined;
   /** Colonnes de gaz qui lancent le joueur (Escarbille). */
@@ -654,6 +657,7 @@ export class Volume implements Forme {
 
   structures?: Structures;
   maille?: Maille;
+  ombrelle?: Ombrelle;
   epave?: Epave;
   air?: (p: Vec3, t: number) => boolean;
 
@@ -845,29 +849,11 @@ export class Formes {
         return v;
       }
       case 'ombrelle': {
-        const v = new Volume(
-          d.id,
-          R,
-          R * 1.35,
-          (p) => {
-            const toile = coque(sdSphere({ x: p.x, y: p.y + R * 1.2, z: p.z }, R * 1.6), 4);
-            const coupe = sdBoite(
-              { x: p.x, y: p.y + R * 1.2, z: p.z },
-              { x: R * 2, y: R * 1.25, z: R * 2 },
-            );
-            const mat = sdCapsule(p, { x: 0, y: -R * 0.9, z: 0 }, { x: 0, y: R * 0.35, z: 0 }, 5);
-            const nacelle = sdBoite(
-              { x: p.x, y: p.y + R * 0.9, z: p.z },
-              { x: 18, y: 8, z: 18 },
-              2,
-            );
-            return union(union(soustraction(toile, coupe), mat), nacelle);
-          },
-          d.palette,
-          60,
+        const om = new Ombrelle(this.rails);
+        return habillerOmbrelle(
+          new Volume(d.id, R, 185, (p) => om.sdf(p), d.palette),
+          om,
         );
-        v.emission = [0.03, 0.03, 0.05];
-        return v;
       }
       case 'carene': {
         const e = new Epave(tourCarene(d.mecanique));
