@@ -2,7 +2,18 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : voyage par fil et page GitHub (2026-12-24)
+## Dernier jalon : la Graine et les petits corps (2026-12-25)
+
+- **La Graine** (EVO-14, `docs/mondes/graine.md`) : cocon de 60 anneaux de fil, Seuil ouvert de 19:00 à
+  21:30, pesanteur vers la paroi, Métier qui tisse la boucle en cours. Le chemin de la fin a été rejoué
+  en entier par le vrai `Joueur` : entrée à 19:30, choix à 20:18.
+- **Les trois accords se jouent au cornet** (J-1). Le cornet est donc disponible dès le niveau Basique.
+- **Bobine, Pelote et Fanal** (EVO-12, `docs/mondes/pelote-fanal.md`).
+- **Astres creux** : leurs faces étaient tournées vers le dedans, c'est corrigé et testé.
+- **Lore** : les Souvenances (`docs/LORE.md` §3.3), pas encore dans le jeu.
+- Non vérifié : le son du cornet, la vibration, la GTX 960 et le S25.
+
+## Jalon précédent : voyage par fil et page GitHub (2026-12-24)
 
 - **Voyage par fil** (`src/jeu/voyageFil.ts`) : trajet continu entre Dévidoir et Rouet, au ras du sol
   puis face à la corde ; le corps bascule à mi-chemin. Vu en WebGL2, pas encore en WebGPU.

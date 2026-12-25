@@ -47,6 +47,7 @@ const VUES: Record<string, Vue> = {
   orgues: { t: 95, corps: 'diapason', de: [-17.9, -120, 5], vers: [-17.9, -132, 14] },
   bobine: { t: 100, corps: 'bobine', de: [-38, 120, 25], vers: [-20.9, 144.4, 4] },
   fanal: { t: 100, corps: 'fanal', de: [15, -125, 45], vers: [0, -128, -30] },
+  graine: { t: 1215, corps: 'graine', de: [10, 0, 95], vers: [0, 0, -50] },
   lisiere: { t: 60, corps: 'lisiere', de: [14.5, -80, 3], vers: [22.8, -76.1, 24] },
 };
 

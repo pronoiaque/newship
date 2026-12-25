@@ -21,13 +21,14 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | Ourlet, Maille | forme simple | 0 / 5 |
 | La Bourre (4 astéroïdes) | forme simple | 0 / 9 |
 | Carène, Dérive | forme simple | 0 / 6 |
-| La Graine | forme simple | 0 / 2 |
+| La Graine | jouable, éclairage et son à finir | 2 / 2 |
 | Frimas, Grésil, Balise | forme simple | aucun |
 | Ombrelle | forme simple | aucun |
-| Harmonique, Navette, Bulle, Remous, Ganse, Bobine, Pelote, Fanal, Errante | forme simple et objets | aucun |
+| Bobine, Pelote, Fanal | jouables | aucun |
+| Harmonique, Navette, Bulle, Remous, Ganse, Errante | forme simple et objets | aucun |
 
 « Forme simple » : l'astre existe, on s'y pose, ses lieux se lisent, mais ils n'ont ni leur vraie forme ni
-leur mécanisme complet. **21 lieux critiques sur 43 sont habillés ou jouables ; il en reste 22.**
+leur mécanisme complet. **23 lieux critiques sur 43 sont habillés ou jouables ; il en reste 20.**
 
 ### L'ordre conseillé
 
@@ -84,12 +85,12 @@ leur mécanisme complet. **21 lieux critiques sur 43 sont habillés ou jouables 
 
 Le but : qu'un joueur puisse **finir l'histoire** en ne faisant que des gestes du monde.
 
-- [ ] **J-1** _(brique prête : `src/jeu/accords.ts`, à brancher)_ · P1 · M · _moi_ — **Jouer les trois accords au cornet.** Aujourd'hui, ils sont seulement
-      « connus ». Le Lore demande de les **jouer** au Seuil de la Graine. À concevoir : une note tenue
-      (Diapason), un rythme (Soufflet), une mélodie à retourner (Reflux).
-      _Fini quand_ : on peut se tromper, l'entendre, et recommencer.
+- [x] **J-1** — **Les trois accords se jouent au cornet** (`src/jeu/cornet.ts`, `src/jeu/seuil.ts`), sur le voile
+      placé sous le Seuil. L'ordre est libre et une fausse note n'annule rien.
+- [ ] **J-1b** · P2 · S — **Une voix propre au cornet** : il emprunte celle du Chant, dont l'attaque de
+      0,3 s mange les notes brèves. Vibration de la manette à essayer sur une vraie manette.
 - [ ] **J-2** · P1 · S · _moi_ — **Porte de so3** (Soufflet) : l'ouvrir quand on bat le bon rythme. C'est
-      la première utilisation de J-1.
+      la première utilisation de J-1 : `new Ecoute(['A-SOUFFLE'])` est prêt et testé.
 - [ ] **J-3** _(brique prête : `src/jeu/peigne.ts`, à brancher)_ · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
       l'envers, le Peigne doit offrir l'autre sens une fois `F-REFLUX-SENS` connu.
 - [ ] **J-4** · P2 · S · _moi_ — **Voyage par fil** : trajet continu fait entre Dévidoir et Rouet. Restent
@@ -241,8 +242,10 @@ Fiche : `docs/mondes/carene.md`.
 
 ### 6.5 La Graine, Frimas, Ombrelle
 
-- [ ] **A-42** _(brique prête : `src/monde/mondes/graine.ts`, à brancher)_ · P1 · L — **La Graine** (EVO-14, `graine.md`) : cocon qui se desserre à 19:00 et se referme à
-      21:30 ; Seuil (gr1) ouvert par les accords (J-1) ; Métier (gr2), où chaque astre passe à son heure.
+- [x] **A-42** — **La Graine** (EVO-14, `graine.md`) : cocon, pesanteur vers la paroi, Seuil et Métier.
+- [ ] **A-42b** · P2 · S — **Finir la Graine** : supports et petits objets presque noirs à l'intérieur ;
+      309 000 triangles à tous les préréglages (180 000 visés en Moyen) ; le Métier ne joue pas encore les
+      accords au passage des astres.
 - [ ] **A-43** · P3 · L — **Frimas** (EVO-16, `frimas.md`) : trois rideaux d'aurore qui dressent des murs
       de givre toutes les 4 min ; Île de cristal qui sombre à 18:00 ; Station de glace portée par un mur.
 - [ ] **A-44** · P3 · S — **Grésil**, **Balise**, **Errante** : fresques en lumière rasante ; station qui
