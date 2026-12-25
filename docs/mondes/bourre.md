@@ -183,5 +183,4 @@ Fichiers : `src/monde/mondes/bourre/` (règles et formes, sans moteur 3D), `src/
 - **dv3** : on ne chevauche pas encore le Bout du fil ; le lieu est au pied de l'amarre.
 - Les sons d'atelier (`src/audio/` était hors du lot), et le ronflement du feu.
 - La vibration de Dévidoir ne se sent pas sous les pieds ; seules les mâchoires tremblent.
-- Le secret K-ro4 parle de la « pesanteur d'Osier » : Rouet donne 3 m/s². Texte non corrigé.
 - Bobine : matière des fils, Écheveau, Nœud premier.

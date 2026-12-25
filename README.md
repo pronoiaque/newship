@@ -77,6 +77,10 @@ de compétences : **seulement du savoir**.
 |---|---|
 | ![Maison](docs/img/maison.jpg) | ![Chambre](docs/img/chambre.jpg) |
 
+| ⚓ **La Carène** : la coursive, quand la coque roule | 💥 **La Dérive** : une explosion arrêtée |
+|---|---|
+| ![Coursive](docs/img/coursive.jpg) | ![Explosion arrêtée](docs/img/derive.jpg) |
+
 | 🧶 **Bobine** : l'Écheveau et ses fils de cuivre | 🏮 **Fanal** : une école d'apesanteur |
 |---|---|
 | ![Bobine](docs/img/bobine.jpg) | ![Fanal](docs/img/fanal.jpg) |
@@ -168,12 +172,12 @@ menu **F1**, ajoutent les autres.
 | 🧶 | **EVO-12** La Bourre et les petits corps : quatre outils géants, une école d'apesanteur | ✅ livré |
 | 🌰 | **EVO-14** La Graine : trois accords à jouer, une boucle tissée sous tes yeux | 🔧 jouable, finitions |
 | 🧵 | **EVO-11** Ourlet et Maille : un anneau d'étoffe qui tombe du ciel, un sas qui n'ouvre qu'à l'ombre | 🔧 jouable, finitions |
-| ⚓ | **EVO-13** Carène et Dérive | 🔧 en cours |
+| ⚓ | **EVO-13** Carène et Dérive : une épave qui roule, une explosion arrêtée | 🔧 jouable, finitions |
 | ❄️ | **EVO-16** Frimas et les Confins : l'aurore dresse des murs de givre | 🔧 jouable, à alléger |
 | 🌌 | **EVO-15** L'Ombrelle | ⏳ à faire |
 | 🚪 | **EVO-17** Des maisons à visiter, pièce par pièce | 🔧 la première est ouverte, à Claie |
 
-**37 des 43 lieux du chemin critique** ont déjà leur vraie forme. Le détail est dans
+**Les 43 lieux du chemin critique** ont leur vraie forme. Le détail est dans
 [`TACHES-RESTANTES.md`](docs/TACHES-RESTANTES.md).
 
 ## 📚 Documentation

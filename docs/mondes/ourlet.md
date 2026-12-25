@@ -18,7 +18,6 @@ passerelle et l'Observatoire. Valeurs : `OURLET` et `MAILLE` dans `src/config/va
 - Maille est sombre au-dedans : la passerelle n'est qu'une silhouette entre ses lanternes. Et elle ne se
   dessine à l'endroit qu'avec la correction de `surfaceNets`, qui arrive par `main`.
 - **Budget d'image non tenu sur la machine de mesure**, voir plus bas.
-- `K-ma2` annonce un sas ouvert 40 s : il l'est de 32 à 46 s. Le texte est à assouplir.
 
 ### Choix faits en codant
 

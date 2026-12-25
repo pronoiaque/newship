@@ -9,6 +9,7 @@
  *
  * `--essai` : trois répliques par voix dans `assets-sources/voix-essai/` (ignoré par git), pour
  * juger le casting avant d'avoir vérifié les licences. `--limite n` : répliques par voix à l'essai.
+ * `--socle` : laisse de côté les récits, bien plus longs (lieux, dialogues, fins).
  * `--jobs n` : générations en parallèle. `--casting`, `--sortie`, `--ffmpeg` : autres chemins.
  */
 import { spawn } from 'node:child_process';
@@ -52,6 +53,7 @@ const { values: o } = parseArgs({
     sortie: { type: 'string' },
     voix: { type: 'string' },
     essai: { type: 'boolean', default: false },
+    socle: { type: 'boolean', default: false },
     limite: { type: 'string', default: '3' },
     jobs: { type: 'string', default: String(Math.min(4, availableParallelism())) },
   },
@@ -105,7 +107,8 @@ if (o.piper) await generer(o.piper);
 else console.log('Inventaire seul : ajouter --piper et --modeles pour générer.');
 
 async function generer(piper: string): Promise<void> {
-  let liste = toutes.filter((r) => voulues.includes(r.voix));
+  const clesSocle = new Set(listerRepliques(univers, donneesPnj()).map((r) => r.cle));
+  let liste = toutes.filter((r) => voulues.includes(r.voix) && (!o.socle || clesSocle.has(r.cle)));
   if (o.essai) {
     const vus = new Map<string, number>();
     liste = liste.filter((r) => {

@@ -30,7 +30,7 @@ import { Epingles } from './epingles';
 import { SeuilGraine } from './seuil';
 import { vibrer } from '../entrees/vibration';
 import { Nacelle } from './nacelle';
-import { VoyageFil, filDepuis } from './voyageFil';
+import { VoyageFil, ecartAuPied, filDepuis } from './voyageFil';
 import { COULEURS_EPINGLE } from '../modeles/reperes';
 import { VueReperes } from '../rendu/reperes';
 import type { Itineraire } from '../monde/chemins/itineraires';
@@ -103,6 +103,7 @@ import { Brume } from '../rendu/brume';
 import { airCavite } from '../rendu/cavite';
 import { noyer } from '../rendu/soufflet';
 import type { Climat } from '../rendu/diegese/visiere';
+import { eclaircir } from '../rendu/derive';
 import { Ciel, type EtatCiel, couleurVeilleuse } from '../rendu/ciel';
 import { NUAGES_OSIER, NuagesOsier, nuagesActifs, ombreNuageAuSol } from '../rendu/nuages';
 
@@ -764,9 +765,14 @@ export class Jeu {
     if (this.fil.actif) return;
     const j = this.joueur;
     const { t } = this.horloge;
-    // Seul ce fil-là se voit dans le ciel : on ne monte pas à un fil invisible.
-    if (filDepuis(this.monde, j.etat.corps, t)?.fil.id !== 'devidoir-rouet') {
+    // On ne monte pas à un fil invisible.
+    const fil = filDepuis(this.monde, j.etat.corps, t)?.fil;
+    if (!fil?.visible) {
       this.ui.annoncer('Aucun fil à portée.');
+      return;
+    }
+    if (fil.portee_m && ecartAuPied(this.monde, j.etat.corps, j.etat.p, t) > fil.portee_m) {
+      this.ui.annoncer('Le fil passe trop loin. Il glisse sur la coque : il reviendra.');
       return;
     }
     const ici = versMonde(this.monde, j.etat.corps, j.etat.p, t);
@@ -1400,9 +1406,11 @@ export class Jeu {
     );
     // Corps proche : éclairé par la directionnelle à ombres (EVO-06 S1) tant qu'on en est près.
     const proche = alt < RENDU_PROCHE_RAYONS * rayonCourant ? corpsCourant : null;
-    const dirLumiere = normalize(
-      sub(m.rails.position(corpsCourant, t), m.rails.position('veilleuse', t)),
-    );
+    // Sur la Dérive, la Veilleuse est trop loin : tout le jour vient du mur de lumière.
+    const fixe = m.formes.get(corpsCourant)?.lumiereFixe;
+    const dirLumiere = fixe
+      ? qRot(m.rails.rotation(corpsCourant, t), fixe.dir)
+      : normalize(sub(m.rails.position(corpsCourant, t), m.rails.position('veilleuse', t)));
     this.lumiereProche.mettreAJour(
       proche ? (this.vue.corps.get(proche)?.racine ?? null) : null,
       dirLumiere,
@@ -1436,6 +1444,7 @@ export class Jeu {
       etoffe.clarteOeil = etoffe.clarte(sub(oeil, pCorps), t);
       this.lumiereProche.soleil.diffuse = couleur.scale(etoffe.clarteOeil);
     }
+    if (fixe) this.lumiereProche.soleil.diffuse.set(...fixe.couleur);
     const etatCiel: EtatCiel = {
       haut: normalize(sub(oeil, pCorps)),
       soleil: scale(versEtoile, 1 / dEtoile),
@@ -1446,6 +1455,7 @@ export class Jeu {
       grotte: this.sousTerre(),
     };
     const jour = this.ciel.mettreAJour(etatCiel);
+    if (fixe) eclaircir(this.vue.ambiant, scale(dirLumiere, -1));
     this.brume.mettreAJour(corpsCourant, rayonCourant, etatCiel, qRot(q, v3(0, 0, 1)), jour);
     const souffles = m.formes.get(corpsCourant)?.respirant;
     if (souffles) noyer(this.scene, souffles.respiration.profondeur(qRot(qConj(m.rails.rotation(corpsCourant, t)), sub(oeil, pCorps)), t), jour); // prettier-ignore

@@ -160,7 +160,7 @@
 |  | `re16` | Reflux | L'Escalier sans fin | Il descend quand on monte. | F-REFLUX-PILIER | K-re16 |
 |  | `re17` | Reflux | La Porte du rebours | Une porte qui s'ouvre de l'autre côté. | K-re12 | K-re17 |
 |  | `rm1` | Remous | Le Tourbillon | La poussière tourne en rond, toujours la même. | — | F-REMOUS-BOUCLE |
-|  | `rm2` | Remous | La Zone qui se répète | Vous avez déjà vu ce rocher tomber. | F-REMOUS-BOUCLE | K-rm2 |
+|  | `rm2` | Remous | La Zone qui se répète | Vous avez déjà vu ce rocher tomber. | F-BOUCLE, F-REMOUS-BOUCLE | K-rm2 |
 |  | `rm3` | Remous | Le Banc d'essai | Des instruments tisserands en cercle. | K-rm2 | K-rm3 |
 |  | `rm4` | Remous | Le Journal des essais | Un fil noué de dates qui se répètent. | K-rm3 | K-rm4 |
 |  | `rm5` | Remous | Les Prisonniers du tourbillon | Des silhouettes qui refont sans fin le même geste. | K-rm4 | K-rm5 |
@@ -182,7 +182,7 @@
 |  | `ou5` | Ourlet | La Salle des plans | Des plans de la Graine, en fil. | K-ou4 | K-ou5 |
 |  | `ou6` | Ourlet | Le Puits de 17:30 | Le dernier pan, le plus grand. | F-OURLET-CHUTES | K-ou6 |
 |  | `ou7` | Ourlet | La Cité enfouie | Des rues sous le sable tissé. | K-ou6 | K-ou7 |
-|  | `ou8` | Ourlet | Les Métiers géants | Des métiers à tisser plus grands que la Nasse. | F-COCON | K-ou8 |
+|  | `ou8` | Ourlet | Les Métiers géants | Des métiers à tisser plus grands que la Nasse. | F-BOUCLE, F-COCON | K-ou8 |
 |  | `ou9` | Ourlet | L'Ombre de l'anneau | Une bande sombre sur les dunes. | — | K-ou9 |
 |  | `ou10` | Ourlet | L'Orée du désert | Des colonnes d'étoffe pétrifiée. | — | K-ou10, F-BOUCLES-ANCIENNES |
 |  | `ou11` | Ourlet | Le Lac de fibres | Une étendue de fil fondu. | — | K-ou11 |
@@ -259,7 +259,7 @@
 |  | `qu3` | Quenouille | Le Cœur de fibre | Au centre, une graine de saule. | F-QUENOUILLE-FEU | K-qu3, F-GRAINE-SAULE |
 |  | `qu4` | Quenouille | Le Séchoir | Des fibres tendues vers la lumière. | F-QUENOUILLE-FEU | K-qu4 |
 |  | `qu5` | Quenouille | La Hutte du cardeur | Un peigne géant. | F-PEIGNE | K-qu5 |
-|  | `qu6` | Quenouille | Le Fil d'allumage | Un fil qui brûle lentement, depuis toujours. | K-qu4 | K-qu6 |
+|  | `qu6` | Quenouille | Le Fil d'allumage | Un fil qui brûle lentement, depuis toujours. | F-BOUCLE, K-qu4 | K-qu6 |
 | ★ | `ro1` | Rouet | La Roue | Une roue immense qui tourne. | — | F-ROUET-ALIGN |
 | ★ | `ro2` | Rouet | Le Moyeu du Rouet | Le centre immobile. | F-ROUET-ALIGN | K-ro2 |
 | ★ | `ro3` | Rouet | La Salle des aiguillages | Des fils partent dans toutes les directions. | K-ro2, F-ACCROCHE, F-CARTE-FILS | V-VOYAGE-FIL |
@@ -276,13 +276,13 @@
 |---|---|---|---|---|---|---|
 |  | `fr1` | Frimas | La Haute atmosphère | Des nuages de glace bleue. | — | F-FRIMAS-GIVRE |
 |  | `fr2` | Frimas | Les Aurores-fils | Des aurores en forme de fils. | — | K-fr2 |
-|  | `fr3` | Frimas | L'Île de cristal | Une île flottante de glace et de fil. | F-FRIMAS-GIVRE | K-fr3 |
+|  | `fr3` | Frimas | L'Île de cristal | Un cristal haut comme une colline, échoué dans la glace. | F-FRIMAS-GIVRE | K-fr3 |
 |  | `fr4` | Frimas | La Station de glace | Une station tisserande dans un iceberg. | K-fr3 | K-fr4 |
 |  | `fr5` | Frimas | Le Récepteur | Une antenne pointée vers l'extérieur. | K-fr4 | K-fr5 |
 |  | `fr6` | Frimas | La Réponse | Un message noué, venu d'ailleurs. | K-fr5, F-PEIGNE | F-REPONSE |
-|  | `fr7` | Frimas | L'Océan de neige fondue | Une mer grise sous les nuages. | F-FRIMAS-GIVRE | K-fr7 |
+|  | `fr7` | Frimas | La Banquise aux sphères | Une plaine grise, fendue de failles bleues. | F-FRIMAS-GIVRE | K-fr7 |
 |  | `fr8` | Frimas | Le Cimetière de graines | Des sphères noires et froides. | K-fr7 | K-fr8 |
-|  | `fr9` | Frimas | La Tempête bleue | Un vortex permanent. | F-FRIMAS-GIVRE | K-fr9 |
+|  | `fr9` | Frimas | Le Nœud d'aurores | Le givre s'y tresse en coupole. | F-FRIMAS-GIVRE | K-fr9 |
 |  | `fr10` | Frimas | Le Pôle chantant | Un pôle où la glace siffle. | — | K-fr10, F-CHANT-GRAVE |
 |  | `gs1` | Grésil | La Nuit de Grésil | Une lune presque toujours noire. | — | F-GRESIL-JOUR |
 |  | `gs2` | Grésil | Les Fresques de lumière | Des fresques visibles seulement au jour. | F-GRESIL-JOUR | K-gs2 |
@@ -315,7 +315,7 @@
 |  | `om6` | L'Ombrelle | La Salle de contrôle | Des leviers bloqués. | K-om5 | K-om6 |
 |  | `om7` | L'Ombrelle | Le Journal de l'Ombrelle | Un journal d'équipe. | K-om6, F-VEILLEUSE-ACCEL | V-COEUR |
 |  | `om8` | L'Ombrelle | Le Dortoir de l'équipe | Des couches tournées vers l'ombre. | K-om2 | K-om8 |
-|  | `om9` | L'Ombrelle | La Voile déchirée | Le bord de la voile, qui s'effiloche. | F-OMBRELLE-OMBRE | K-om9 |
+|  | `om9` | L'Ombrelle | La Voile déchirée | Le bord de la voile, qui s'effiloche. | F-BOUCLE, F-OMBRELLE-OMBRE | K-om9 |
 |  | `om10` | L'Ombrelle | La Chapelle de la lumière | Un lieu de recueillement tisserand. | K-om8 | K-om10 |
 |  | `om11` | L'Ombrelle | L'Atelier des voiles | Des métiers à voiles. | K-om9 | K-om11 |
 |  | `om12` | L'Ombrelle | Le Sas solaire | Un sas qui s'ouvre vers l'étoile. | K-om11 | K-om12 |
@@ -419,7 +419,7 @@
 | `F-REFLUX-SENS` | fait | Dans les plis du temps, l'effet précède la cause : certains nœuds se lisent à rebours. | lieu:li3 |
 | `F-GRAINE-NATURE` | fait | Les Tisserands ont noué une Graine qui « rejoue » un système pour l'apprendre. | lieu:li3 |
 | `K-li4` | fait | Sur la face brûlée, des fils fondus forment un mot : « trop tôt ». | lieu:li4 |
-| `F-LISIERE-BANDE` | fait | La bande vivable avance d'environ un degré par minute vers la face gelée. | lieu:li5 |
+| `F-LISIERE-BANDE` | fait | La bande vivable avance d'environ sept degrés par minute vers la face gelée. | lieu:li5 |
 | `K-li6` | fait | Vime a compris que Lisière précesse « trop vite pour être naturelle ». | lieu:li6 |
 | `K-li7` | fait | Les tours mesurent le temps qui reste avant la fin de la Veilleuse. | lieu:li7 |
 | `F-VIME-CARNET` | fait | Vime avait prédit la supernova à la minute près, sans boucle, par le calcul des tours. | lieu:li8 |
@@ -540,12 +540,12 @@
 | `F-OURLET-RACCOURCI` | fait | Un puits permanent, dans l'ombre de l'anneau, mène aux galeries sans attendre de chute. | lieu:ou12 |
 | `K-ou13` | fait | La Fileuse répète : « Le cocon se dénoue au chaud, au plus près. » | lieu:ou13 |
 | `F-GRAINE-PERIASTRE` | fait | Le cocon de la Graine est ouvert entre 19:00 et 21:30. | lieu:ma1 |
-| `K-ma2` | fait | Le sas se referme 40 s après l'entrée dans l'ombre d'Ourlet. | lieu:ma2 |
+| `K-ma2` | fait | Le sas se referme environ 40 s après l'entrée dans l'ombre d'Ourlet, parfois plus tôt. | lieu:ma2 |
 | `K-ma3` | fait | Chaque cellule abritait un Tisserand endormi avant l'exode. | lieu:ma3 |
 | `K-ma4` | fait | Les calculs prévoient la supernova… et une date de germination. | lieu:ma4 |
 | `K-ma5` | fait | La lentille concentre la lumière de l'étoile sur le cocon pour l'aider à s'ouvrir. | lieu:ma5 |
 | `K-ma6` | fait | Tous les dormeurs sont partis dans la Graine, sauf un. | lieu:ma6 |
-| `K-ma7` | fait | Le dernier dormeur est Trame : elle a refusé d'entrer dans la Graine. | lieu:ma7 |
+| `K-ma7` | fait | Le dernier dormeur est Trame, qui a refusé d'entrer dans la Graine. | lieu:ma7 |
 | `F-GANSE-TREUIL` | fait | Les câbles de Ganse se rétractent à chaque chute : on peut les remonter juste après. | lieu:ga1 |
 | `K-ga2` | fait | Le treuil retient l'anneau : sans lui, tout tomberait d'un coup. | lieu:ga2 |
 | `K-ga3` | fait | En remontant le câble maître, on entre dans l'anneau. | lieu:ga3 |
@@ -602,19 +602,19 @@
 | `F-ROUET-ALIGN` | fait | L'entrée du Rouet s'aligne toutes les 60 s. | lieu:ro1 |
 | `K-ro2` | fait | Le moyeu est un nœud de fils venus de tout le système. | lieu:ro2 |
 | `V-VOYAGE-FIL` | revelation | Voyage par fil : accroché au Peigne au moment où le fil est tendu, on est tiré jusqu'au monde qu'il relie. | lieu:ro3 |
-| `K-ro4` | fait | Sur la jante, la pesanteur est celle d'Osier. | lieu:ro4 |
+| `K-ro4` | fait | Sur la jante, on pèse trois fois moins que sur Osier. | lieu:ro4 |
 | `K-ro5` | fait | Les fils neufs étaient destinés à l'anneau d'Ourlet. | lieu:ro5 |
 | `F-HORAIRES-FILS` | fait | Tableau de l'aiguilleur : chaque fil n'est tendu qu'à des heures précises. | lieu:ro6 |
 | `K-ro7` | fait | Un fil du Rouet mène aux Confins. | lieu:ro7 |
 | `F-FRIMAS-GIVRE` | fait | Dans l'atmosphère de Frimas, la Nasse givre et s'alourdit : 90 s au plus. | lieu:fr1 |
 | `K-fr2` | fait | Les aurores de Frimas sont des fils qui brillent ; ils montent vers la Balise. | lieu:fr2 |
-| `K-fr3` | fait | Les îles flottent tant qu'il fait doux : elles coulent à 18:00. | lieu:fr3 |
+| `K-fr3` | fait | La glace ne porte l'île que tant qu'il fait froid : elle cède à 18:00. | lieu:fr3 |
 | `K-fr4` | fait | La station écoutait l'espace au-delà du système. | lieu:fr4 |
 | `K-fr5` | fait | L'antenne a reçu une réponse, il y a longtemps. | lieu:fr5 |
 | `F-REPONSE` | fait | Un message en nœuds étrangers : un autre peuple, ailleurs, a reçu une Graine. | lieu:fr6 |
-| `K-fr7` | fait | Sous l'océan dorment des sphères noires. | lieu:fr7 |
+| `K-fr7` | fait | Sous la banquise dorment des sphères noires. | lieu:fr7 |
 | `K-fr8` | fait | Toutes les Graines ne germent pas : celles-ci n'ont jamais trouvé de témoin. | lieu:fr8 |
-| `K-fr9` | fait | Au centre de la tempête, un fil mène à Grésil. | lieu:fr9 |
+| `K-fr9` | fait | Au centre de la coupole, un fil mène à Grésil. | lieu:fr9 |
 | `K-fr10` | fait | La glace siffle le Chant, une octave plus bas. | lieu:fr10 |
 | `F-CHANT-GRAVE` | fait | Le Chant joué une octave plus bas ouvre aussi la Balise. | lieu:fr10 |
 | `F-GRESIL-JOUR` | fait | Grésil n'est éclairée qu'entre 10:00 et 12:00 ; sinon, la lanterne est indispensable. | lieu:gs1 |
@@ -646,7 +646,7 @@
 | `K-om10` | fait | Les Tisserands vénéraient la lumière, et ont pourtant choisi de la boire. | lieu:om10 |
 | `K-om11` | fait | On peut réparer la voile pour rester plus longtemps près de l'étoile. | lieu:om11 |
 | `K-om12` | fait | L'ouvrir, c'est mourir ; mais on voit la surface de la Veilleuse de tout près. | lieu:om12 |
-| `K-om13` | fait | Trame a bloqué elle-même les leviers : elle avait changé d'avis. | lieu:om13 |
+| `K-om13` | fait | C'est Trame qui a bloqué les leviers, après avoir changé d'avis. | lieu:om13 |
 | `K-om14` | fait | Sans la Graine, la Veilleuse se serait éteinte doucement, sans supernova. | lieu:om14 |
 | `K-ve1` | fait | Dans la couronne, les fils de matière se voient à l'œil nu. | lieu:ve1 |
 | `K-ve2` | fait | Les protubérances suivent les fils : l'étoile aussi est tissée. | lieu:ve2 |
