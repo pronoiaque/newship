@@ -591,12 +591,12 @@ function battant(out: MaillageBati, porte: Porte, k: number): void {
       const p = bouger(c.ouvert!, k, x.p);
       return { ...x, p, n: normalize(sub(bouger(c.ouvert!, k, add(x.p, x.n)), p)) };
     });
-  // Lattes : la teinte alterne, on lit le sens du battant et la poignée. Debout sur un battant courbe,
-  // dont les facettes sont des bandes verticales.
-  const courbe = c.battant.repere.genre === 'arc';
+  // Lattes : la teinte alterne, on lit le sens du battant et la poignée. Debout si le battant est
+  // courbe ou en arche : ses facettes sont des bandes verticales.
+  const debout = c.battant.repere.genre === 'arc' || c.battant.contour.length > 4;
   mailler(c.battant, (s) => {
     const d = sub(centreDe(s), c.c);
-    const y = courbe ? dot(d, c.u) : d.y;
+    const y = debout ? dot(d, c.u) : d.y;
     const latte = 0.86 + 0.14 * (Math.floor(y / 0.12 + 100) % 2);
     ranger(out, ici(s), () => teinte.map((x) => x * latte) as [number, number, number]);
   });
