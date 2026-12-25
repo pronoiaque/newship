@@ -41,7 +41,13 @@ mur courbe. Sa forme est `droite`, `arche`, `ronde` ou `hexagone`. Avec `croisil
 Deux familles de matières : `vannier` (osier, bois, chaume) et `tisserand` (ivoire, nacre, treillis). Chaque
 élément peut changer la sienne avec `matiere`.
 
-Les meubles : `table_ronde`, `tabouret`, `banc`, `lit`, `petit_lit`, `etagere`, `coffre`, `fourneau`, `etabli`, `metier`, `lanterne`, `siege_haut`, `table_haute`, `couche`, `pupitre`, `rayonnage`, `lampe_fil`.
+Les meubles : `table_ronde`, `tabouret`, `banc`, `lit`, `petit_lit`, `etagere`, `coffre`, `fourneau`, `etabli`, `metier`, `lanterne`, `siege_haut`, `table_haute`, `couche`, `pupitre`, `rayonnage`, `lampe_fil`, `forge`, `tuyere`, `pot_resine`, `cuve_rouge`, `cuve_indigo`, `bol`, `bol_bleu`, `vitrine`.
+
+## Un secret dans une maison
+
+`secrets: [{ lieu: 'os9', p, cap }]` range l'objet-support d'un lieu dans une pièce. Le lieu, lui, ne bouge pas.
+L'itinéraire de ce lieu s'arrête alors devant l'entrée (`Batis.seuil`), et le test finit le chemin à pied, par les
+portes. Garde l'objet à moins de 8 m du lieu et à plus de 1,8 m de son habitant.
 
 ## Les portes
 
@@ -209,6 +215,37 @@ export const MAISON_TEMOIN: Plan = {
 };
 ```
 
+## Les demeures des Vanniers (EVO-17b)
+
+Six bâtiments sur Osier, dans `src/monde/batir/vanniers/`. On y va avec `?aller=osier,…,1,pied`.
+
+| Bâtiment | Où | Ce qu'on y devine | `aller` |
+|---|---|---|---|
+| `maison-cinq-bols` | au-dessus de la maison 7 | une famille : cinq bols, deux petits lits, des quilles, des traits de taille au mur | `22.12,-84.38` |
+| `maison-trouvailles` | près du Moulin des brises | quelqu'un ramasse tout ce que le vent apporte ; il n'a qu'un tabouret | `7.45,-110.21` |
+| `maison-corderie` | au bord du plateau | on tord et on teint en bas, on vit en haut, un palan au balcon | `30.34,-101.31` |
+| `atelier-de-jonc` (os6) | au-dessus de la maison de Jonc | la forge, un marteau absent du panneau, la résine sous clé, des pièces de la Nasse en mezzanine | `28.26,-106.61` |
+| `cabane-de-rotin` (os8) | derrière Rotin | Vime en rouge sur la carte, son bol bleu, son lit au grenier | `55.60,85.33` |
+| `musee-bas` (os9) | sous la Hune, à demi enterré | huit brins de fil, huit étiquettes qui se trompent | `17.32,-98.98` |
+
+- `kit.ts` porte les formes communes : coque ronde, balcon, échelle, meuble adossé.
+- La réserve du musée est fermée. Elle s'ouvre seule de 5 min 40 à 10 min 10 ; le reste du temps, on la pousse.
+- Les secrets et leurs conditions n'ont pas changé. Seul l'objet à lire est passé à l'intérieur.
+- Une demeure et son talus sont interdits aux sentiers au sol (`Village.bati`). Ce qui passe au-dessus reste permis.
+
+### Ce qui a bougé
+
+- **Sentiers** refaits : l'allée vers le Grand Saule contourne le musée.
+- **Itinéraires** refaits : os1, os2, os6, os8, os9 et l'écheveau.
+- **Devantures** : os6 est devant l'atelier, os9 devant le musée. Le point « musée » des habitants aussi.
+
+### Reste
+
+- Les habitants n'entrent pas encore : c'est l'EVO-18. Les places et les chemins sont prêts.
+- Jonc travaille toujours devant sa maison-panier, pas dans son atelier.
+- La nuit, la salle du musée est sombre hors du halo des lanternes.
+- Un talus très raide ferme l'arrière du musée : on n'en fait pas le tour.
+
 ## Mesures
 
 | Quoi | Valeur |
@@ -223,6 +260,19 @@ export const MAISON_TEMOIN: Plan = {
 Les dessins sont ceux de la maison seule. Les passes d'ombre en ajoutent. Les temps viennent d'un processeur de
 serveur : ils n'ont pas été pris sur un téléphone.
 
+Les demeures de l'EVO-17b, une par une, sur le même processeur :
+
+| Bâtiment | Triangles | Maillage | Un pas du joueur dedans |
+|---|---|---|---|
+| `maison-cinq-bols` | 47 700 | 740 ms | 1,3 ms |
+| `maison-trouvailles` | 44 600 | 730 ms | 1,3 ms |
+| `maison-corderie` | 41 100 | 620 ms | 1,5 ms |
+| `atelier-de-jonc` | 41 400 | 670 ms | 1,3 ms |
+| `cabane-de-rotin` | 29 900 | 510 ms | 0,4 ms |
+| `musee-bas` | 31 700 | 520 ms | 1,3 ms |
+
+La maison témoin donnait 1,2 ms dans la même série. Un seul bâtiment est maillé à la fois, le plus proche d'abord.
+
 ## Choix
 
 - **Un maillage fusionné par bâtiment**, au lieu d'instances fines. Une pièce de plus ne coûte aucun dessin.
@@ -234,6 +284,11 @@ serveur : ils n'ont pas été pris sur un téléphone.
   fenêtres sont bouchées d'un panneau sombre.
 - **Terrasses.** Leur talus rendait le champ de distance trop prudent au bord : on y butait. Il est maintenant
   corrigé de la pente sous les pieds, comme sur les facettes. Cela vaut aussi pour les monuments.
+
+- **Un talus ne gêne que de son côté.** Derrière le musée, la pente est très raide ; devant, on butait sur un mur
+  invisible. La prudence se règle maintenant par direction (`raideVers`).
+- **Au pied d'une échelle, un pas de côté la lâche.** Avant, on restait accroché au premier barreau.
+- **Un brin de fil luit, il n'éclaire pas.** Compté comme une lanterne, il blanchissait la salle du musée.
 
 ## Limites et reste
 
