@@ -69,6 +69,10 @@ de compétences : **seulement du savoir**.
 |---|---|
 | ![Lisière](docs/img/lisiere.jpg) | ![Voyage par fil](docs/img/fil.jpg) |
 
+| 🧶 **Bobine** : l'Écheveau et ses fils de cuivre | 🏮 **Fanal** : une école d'apesanteur |
+|---|---|
+| ![Bobine](docs/img/bobine.jpg) | ![Fanal](docs/img/fanal.jpg) |
+
 | ☀️ **La Veilleuse**, deux minutes avant la fin | ⌨️ Toutes les commandes se règlent (**F1**) |
 |---|---|
 | ![Veilleuse](docs/img/veilleuse.jpg) | ![Commandes](docs/img/commandes.jpg) |
