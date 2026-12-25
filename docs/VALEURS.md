@@ -1012,6 +1012,7 @@ Pièces mobiles, gorge et Pont, Cité, Archive, rougeoiement. Raisons : `docs/mo
 | `REFLUX.gorge.fondu_m` | 40 |
 | `REFLUX.gorge.tour_deg` | 128 |
 | `REFLUX.gorge.facteur` | 0.19 |
+| `REFLUX.gorge.clarte` | 2.5 |
 | `REFLUX.pont.rangs` | 24 |
 | `REFLUX.pont.rang_m` | 2.56 |
 | `REFLUX.pont.depart_m` | -34 |
@@ -1071,6 +1072,90 @@ Les outils géants de la ceinture, tournés comme du bois. Choix et mesures : `d
 | `BOURRE.quenouille.souffle_m` | 4 |
 | `BOURRE.quenouille.brulure` | 0.35 |
 | `BOURRE.quenouille.pesanteur_ms2` | 1.7 |
+
+### [torrent] — EVO-10
+
+L'eau qui remonte la paroi de la gorge de Reflux. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `TORRENT.lit_m` | 1.1 | demi-largeur du lit |
+| `TORRENT.fond_m` | 30 | profondeur de la gorge |
+| `TORRENT.vasque_m` | 3.6 | vasque au pied de la paroi |
+| `TORRENT.creux_m` | 0.95 | profondeur du lit |
+| `TORRENT.berge` | 0.6 | pente des berges |
+| `TORRENT.z_m` | 34 | milieu de la nappe, dans le plan du Pont |
+| `TORRENT.demi_m` | 3.2 | demi-largeur de la nappe |
+| `TORRENT.haut_m` | 20.2 | hauteur remontée |
+| `TORRENT.pente` | 3.7 | paroi |
+| `TORRENT.flanc` | 2.9 | flancs de la gouttière et du bassin |
+| `TORRENT.levre_x_m` | 31.5 | arête du haut |
+| `TORRENT.bassin_x_m` | 42 | centre du bassin |
+| `TORRENT.bassin_m` | 8 | rayon du bassin |
+| `TORRENT.prise_m` | 1.4 | l'eau prend le corps à cette distance |
+| `TORRENT.porte_ms` | 4 | vitesse de l'eau qui porte |
+| `TORRENT.air` | 40 | air rendu, en secondes par seconde |
+| `TORRENT.soin` | 0.12 | blessure effacée par seconde |
+
+### [chantiers] — EVO-10
+
+Échafaudages de 19:00 et dalle gravée de Reflux. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `ECHAFAUD.etages` | 6 | étages, du fond de la gorge au tablier |
+| `ECHAFAUD.bois_m` | 0.2 | côté des poteaux et des traverses |
+| `ECHAFAUD.planche_m` | 0.1 | épaisseur d'un plancher |
+| `ECHAFAUD.large_m` | 4.8 | largeur |
+| `ECHAFAUD.profond_m` | 1.6 | d'un rang de poteaux à l'autre |
+| `ECHAFAUD.recul_m` | 3 | premier rang, depuis l'axe du Pont |
+| `ECHAFAUD.pied_m` | 0.4 | les premiers poteaux s'enfoncent d'autant |
+| `ECHAFAUD.plancher_m` | 2.4 | longueur d'un plancher |
+| `ECHAFAUD.depot_z_m` | -19 | premier rang du dépôt, au fond de la gorge |
+| `ECHAFAUD.pas_s` | 0.25 | un départ tous les |
+| `ECHAFAUD.trajet_s` | 9 | trajet d'un bois |
+| `ECHAFAUD.fin_s` | 1200 | ils repartent (20:00) |
+| `GRAVURE.z_m` | 5 | la dalle passe à cette distance de re1 |
+| `GRAVURE.course_m` | 13 | de part et d'autre |
+| `GRAVURE.leve_m` | 0.8 | levée |
+| `GRAVURE.premiere_s` | 10 | premier passage |
+| `GRAVURE.pas_s` | 60 | un passage tous les |
+| `GRAVURE.passage_s` | 26 | durée d'un passage |
+
+### [traces et pilier] — EVO-10
+
+Pas à rebours (re5) et Pilier du temps (re15) de Reflux. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `TRACES.entree_m` | 45 | les pas sont posés à cette distance de re5 |
+| `TRACES.sortie_m` | 60 | ils sont oubliés |
+| `TRACES.pas_m` | 0.72 | longueur d'un pas |
+| `TRACES.cote_m` | 0.13 | écart d'un pied à l'axe |
+| `TRACES.pied_m` | 0.45 | une trace s'efface à cette distance des pieds |
+| `TRACES.ecart_m` | 6 | au-delà, les pas suivent un autre chemin |
+| `TRACES.fondu_s` | 0.6 | apparition et disparition |
+| `PILIER.haut_m` | 22 | longueur visible |
+| `PILIER.racine_m` | 3 | partie enfouie |
+| `PILIER.large_m` | 2.2 | côté |
+| `PILIER.cote_m` | 7 | pied à côté de re15 |
+| `PILIER.recul_m` | 5 | et en retrait |
+| `PILIER.eclats` | 12 | éclats qui tombent pendant la boucle |
+| `PILIER.haut_eclat_m` | 13 | place du plus haut, le long du pilier |
+| `PILIER.premier_s` | 45 | premier éclat |
+| `PILIER.pas_s` | 105 | un éclat tous les |
+
+### [remous] — EVO-10
+
+Zones de 30 secondes de Remous. Raisons : `docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `REMOUS.zone_m` | 11.5 | rayon d'une zone |
+| `REMOUS.galets` | 44 | galets qui tournent à rm1 |
+| `REMOUS.assises` | 6 | assises de la tour de rm2 |
+| `REMOUS.depart_s` | 8 | le rocher se met à glisser |
+| `REMOUS.retour_s` | 27 | il est de nouveau en haut |
 
 ### [soufflet] — EVO-09
 

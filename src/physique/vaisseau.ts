@@ -12,6 +12,8 @@ import {
 } from '../physics/quat';
 import type { Monde } from '../monde/monde';
 import { type EtatMobile, altitude, changerDominant, graviteLocale, hautLocal } from './repere';
+import { type Piece, emporter, vitesseSol } from '../monde/mobiles';
+import { gradient } from '../monde/forme/sdf';
 import { lancerSphere } from './contact';
 import { NASSE } from '../modeles/nasse';
 
@@ -34,6 +36,9 @@ export const commandesNeutres = (): CommandesVaisseau => ({
   freinMatch: false,
 });
 
+/** Saut de vitesse en un pas (m/s) qu'aucun treuil ne donne : la pièce vient d'être lancée. */
+const SECOUSSE = 3;
+
 /**
  * Le vaisseau (EVO-04 §4) : intégré dans le repère du corps dominant, CCD par lancer de sphère
  * contre la forme, machine d'états du contact, atterrissage assisté désactivable.
@@ -54,12 +59,50 @@ export class Vaisseau {
   /** Vitesse au dernier contact (m/s) et son verdict, pour l'interface. */
   dernierImpact: { vitesse: number; t: number } | null = null;
   private recapture = false;
+  private vSol: Vec3 = v3();
 
   constructor(
     private readonly monde: Monde,
     etat: EtatMobile,
   ) {
     this.etat = etat;
+  }
+
+  /** Pièce mobile sous la coque (Reflux) : un mur qui la frôle ne la porte pas. */
+  private piece(t: number): Piece | null {
+    const m = this.monde.formes.get(this.etat.corps)?.mobiles;
+    const x = m?.touche(this.etat.p, t, VAISSEAU.rayonCoque);
+    if (!m || !x) return null;
+    const n = gradient((q) => m.sdf(q, t), this.etat.p, 0.05);
+    return dot(n, qAxes(this.etat.q).haut) > 0.7 ? x : null;
+  }
+
+  /**
+   * Posée sur une pièce qui bouge, la Nasse part avec elle. Une pierre lancée, elle, la projette :
+   * mêmes seuils que pour un choc au sol. À appeler à chaque pas, même sans personne à bord.
+   */
+  suivreSol(dt: number, t: number): void {
+    if (this.vol !== 'POSE') return;
+    const e = this.etat;
+    const x = this.piece(t - dt);
+    const v = x ? vitesseSol(x, e.p, t, dt, true) : v3();
+    const elan = length(sub(v, this.vSol));
+    this.vSol = v;
+    if (!x) return;
+    const suite = emporter(x, e, t, dt);
+    if (suite) [e.p, e.q] = [suite.p, suite.q];
+    if (elan < SECOUSSE) return;
+    // Le départ tombe entre deux pas : la vraie vitesse se lit au pas suivant.
+    const lancee = vitesseSol(x, e.p, t + dt, dt, true);
+    const vit = length(lancee);
+    if (vit < VAISSEAU.vitesseImpactDegats) return;
+    this.dernierImpact = { vitesse: vit, t };
+    this.heurter(vit, t);
+    if (this.vol !== 'POSE') return;
+    this.vol = 'APPROCHE';
+    this.recapture = true;
+    this.vSol = v3();
+    e.v = lancee;
   }
 
   /** Vitesse relative au corps dominant. */
@@ -145,8 +188,11 @@ export class Vaisseau {
       if (dot(pLoc, haut) > length(g) * 1.02 + 0.05) {
         this.vol = 'APPROCHE';
         this.recapture = true;
-        e.v = scale(haut, 0.5);
+        // On décolle avec l'élan du sol : une dalle qui monte ne rattrape pas la coque.
+        e.v = add(this.vSol, scale(haut, 0.5));
+        this.vSol = v3();
       } else {
+        this.suivreSol(dt, t);
         // Sol daté (Lisière, Cendre) : la Nasse posée suit le manteau.
         if (forme?.etoffe?.ecrase(e.p, t, dt, OURLET.puits.bouchon_m)) {
           // Posée sous un pan de l'anneau à l'heure dite : le lest ne l'évite pas.
@@ -175,6 +221,15 @@ export class Vaisseau {
     const v1 = add(e.v, scale(a, dt));
     const p1 = add(e.p, scale(v1, dt));
     if (forme && forme.type !== 'etoile') {
+      // Les pièces mobiles donnent leur vraie distance : la coque les touche à son vrai rayon.
+      const piece = forme.mobiles && lancerSphere(forme.mobiles, e.p, p1, VAISSEAU.rayonCoque, t);
+      if (piece) {
+        const sol = this.vitessePiece(piece.point, piece.normale, t, dt);
+        if (dot(sub(v1, sol), piece.normale) < 0) {
+          this.contact(piece.point, piece.normale, v1, haut, t, dt);
+          return;
+        }
+      }
       const hit = lancerSphere(forme, e.p, p1, VAISSEAU.rayonCoque * this.echelle(e.p, t), t);
       // Déjà au contact et on s'en éloigne : c'est un décollage, pas un choc.
       if (hit && !(hit.f === 0 && dot(v1, hit.normale) > 0)) {
@@ -212,43 +267,39 @@ export class Vaisseau {
       s(v3(p.x, p.y + h, p.z)) - s(v3(p.x, p.y - h, p.z)),
       s(v3(p.x, p.y, p.z + h)) - s(v3(p.x, p.y, p.z - h)),
     );
-    return Math.min(1, Math.max(0.5, length(g) / (2 * h)));
+    return Math.min(1, Math.max(0.4, length(g) / (2 * h)));
   }
 
-  private contact(point: Vec3, n: Vec3, v: Vec3, haut: Vec3, t: number, dt: number): void {
+  /** Vitesse de la pièce que touche la coque, son centre en `c` (nulle sur le relief). */
+  private vitessePiece(c: Vec3, n: Vec3, t: number, dt: number): Vec3 {
+    const x = this.monde.formes.get(this.etat.corps)?.mobiles?.touche(c, t, VAISSEAU.rayonCoque);
+    return x ? vitesseSol(x, sub(c, scale(n, VAISSEAU.rayonCoque)), t, dt, false) : v3();
+  }
+
+  private contact(point: Vec3, n: Vec3, v0: Vec3, haut: Vec3, t: number, dt: number): void {
     const e = this.etat;
+    // Sol qui bouge : c'est la vitesse par rapport à lui qui compte.
+    const sol = this.vitessePiece(point, n, t, dt);
+    const v = sub(v0, sol);
     const vit = length(v);
     const vn = dot(v, n);
     const pente = (Math.acos(Math.min(1, Math.max(-1, dot(n, haut)))) * 180) / Math.PI;
     this.dernierImpact = { vitesse: vit, t };
-    if (vit > VAISSEAU.vitesseImpactMort) {
-      this.detruire(t, vit);
-      return;
-    }
-    if (vit > VAISSEAU.vitesseImpactDegats) {
-      this.degats = Math.min(
-        1,
-        this.degats +
-          (vit - VAISSEAU.vitesseImpactDegats) /
-            (VAISSEAU.vitesseImpactMort - VAISSEAU.vitesseImpactDegats),
-      );
-      if (this.degats >= 1) {
-        this.detruire(t, vit);
-        return;
-      }
-    }
+    this.heurter(vit, t);
+    if (this.degats >= 1) return;
     e.p = point;
     if (vit < VAISSEAU.vitessePoseMax && pente < VAISSEAU.penteMax_deg && !this.recapture) {
       // Pose : on aligne le vaisseau sur la normale (patins au sol).
       this.vol = 'POSE';
       e.v = v3();
+      this.vSol = sol;
       this.w = v3();
       e.q = qNorm(qMul(qEntreLimite(qAxes(e.q).haut, n, Math.PI), e.q));
       return;
     }
     // Glissade / rebond amorti.
     const vt = sub(v, scale(n, vn));
-    e.v = add(scale(vt, 0.85), scale(n, Math.max(0, -vn) * 0.25));
+    e.v = add(sol, add(scale(vt, 0.85), scale(n, Math.max(0, -vn) * 0.25)));
     // La glissade avance vraiment : sinon la Nasse resterait accrochée à une pente trop raide.
     const p = add(point, scale(e.v, dt));
     const nue = this.monde.formes.get(e.corps)!;
@@ -256,6 +307,13 @@ export class Vaisseau {
     const d = f.sdf(p, t) / this.echelle(p, t) - VAISSEAU.rayonCoque;
     e.p = d < 0 ? add(p, scale(n, -d)) : p;
     this.vol = 'APPROCHE';
+  }
+
+  /** Choc à `vit` m/s : dégâts, puis destruction. */
+  private heurter(vit: number, t: number): void {
+    const { vitesseImpactDegats: bas, vitesseImpactMort: mort } = VAISSEAU;
+    if (vit > bas) this.degats = Math.min(1, this.degats + (vit - bas) / (mort - bas));
+    if (vit > mort || this.degats >= 1) this.detruire(t, vit);
   }
 
   private detruire(t: number, vit: number): void {

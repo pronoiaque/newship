@@ -3,7 +3,7 @@
  * écroulée une fois ; ici chaque pierre refait sa chute à l'envers, à heure fixe, et se pose quand
  * ce qui la porte est déjà en place.
  */
-import { REFLUX } from '../../config/valeurs';
+import { REFLUX, TORRENT } from '../../config/valeurs';
 import { type Quat, qAxeAngle, qConj, qMul, qRegard, qRot } from '../../physics/quat';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../../physics/vec3';
 import { alea, hachage } from '../forme/bruit';
@@ -12,6 +12,9 @@ import type { Ecorce } from '../forme/formes';
 import { type Piece, type Pose, Mobiles, chute, hisse } from '../mobiles';
 import type { Rails } from '../rails';
 import { type Archive, creuserArchive, rayonnages } from './archiveReflux';
+import { dalleGravee, echafaudages } from './refluxChantiers';
+import { type Pilier, ecartPilier, pilier } from './refluxPilier';
+import { Traces } from './refluxTraces';
 import { type Site, SolReflux } from './solReflux';
 import { Chantier, Structures } from './structures';
 
@@ -54,6 +57,12 @@ export interface Dalle {
   haut: number;
 }
 
+/** Une lampe et sa force. */
+export interface Lampe {
+  p: Vec3;
+  force: number;
+}
+
 /** Lampes du fond de la gorge : écart au milieu du Pont (m). */
 const FEUX_GORGE = [-7, 7];
 
@@ -61,11 +70,16 @@ export class OuvragesReflux {
   readonly mobiles: Mobiles;
   readonly fixes: Structures;
   readonly dalles: Dalle[] = [];
+  /** Les pas déjà faits de re5, et le Pilier de re15. */
+  readonly traces: Traces;
+  readonly pilier: Pilier;
   /** Dalles du tablier du Pont. */
   readonly tablier: Piece[] = [];
   readonly ancres = new Map<string, Vec3>();
   private readonly pieces: Piece[] = [];
   private readonly prises = new Map<Site, Place[]>();
+  /** re14, dans le plan du Pont. */
+  private lieu14?: { x: number; z: number };
 
   constructor(
     private readonly R: number,
@@ -78,6 +92,7 @@ export class OuvragesReflux {
     readonly archive: Archive,
     /** Direction de l'étoile quand elle explose. */
     private readonly soleil: Vec3,
+    rails: Rails,
   ) {
     for (const s of [sol.cite, sol.pont, sol.cirque, sol.horloge]) {
       const libres: Place[] = [];
@@ -86,6 +101,7 @@ export class OuvragesReflux {
         ['re2', 3],
         ['re4', 6],
         ['re9', 5],
+        ['re14', 3.6],
       ] as const) {
         // prettier-ignore
         const d = lieux.get(id);
@@ -93,16 +109,22 @@ export class OuvragesReflux {
       }
       this.prises.set(s, libres);
     }
+    this.lieu14 = sol.pont.local(normalize(lieux.get('re14')!));
     this.champ();
     this.cite();
     this.pont();
     this.horloge();
+    this.pieces.push(...echafaudages(sol.pont, hauteur, entier[1]), dalleGravee(sol.cirque, hauteur)); // prettier-ignore
+    this.brulees();
+    this.traces = new Traces(normalize(lieux.get('re5')!), R, hauteur);
+    this.pilier = pilier(scale(lieux.get('re15')!, R), R, hauteur, rails);
+    this.pieces.push(...this.pilier.pieces);
     this.mobiles = new Mobiles(this.pieces, R);
     this.fixes = new Structures(this.decors(), R);
     this.ancres.set('re2', sol.pont.pt(-40, 0));
     // Les empreintes en dernier : les pierres ont été posées sur le sol plein.
     for (const x of this.pieces) {
-      if (!x.trajets.length || x.trajets[0]!.genre === 'bascule') continue;
+      if (!x.trajets.length || ['bascule', 'porte', 'tombe'].includes(x.trajets[0]!.genre)) continue; // prettier-ignore
       sol.marquer({ p: x.depart.p, r: Math.max(x.demi.x, x.demi.z) * 1.05 + 0.4 });
     }
   }
@@ -111,6 +133,7 @@ export class OuvragesReflux {
   occupe(p: Vec3): boolean {
     const d = normalize(p);
     const s = this.sol;
+    if (ecartPilier(this.pilier, p) < 9 || length(sub(p, this.traces.centre)) < 12) return true;
     const a = (x: Site): number => x.angle(d) * this.R;
     if (a(s.cite) < 64 || a(s.cirque) < 60 || a(s.horloge) < 20 || s.dansGorge(d)) return true;
     if (a(s.pont) > 130) return false;
@@ -137,11 +160,28 @@ export class OuvragesReflux {
     return Math.min(1, Math.max(0, (t - r.debut_s - loin * r.front_s) / r.montee_s));
   }
 
-  /** Où brillent les lampes, dehors (rues et Pont) ou dessous (galerie et Archive). */
-  lampes(dessous: boolean): Vec3[] {
-    return this.fixes.ouvrages
-      .filter((o) => (dessous ? ['galerie', 'archive'] : ['cite', 'pont']).includes(o.nom))
-      .flatMap((o) => o.segments.filter((s) => s.matiere === 'lueur').map((s) => scale(add(s.a, s.b), 0.5))); // prettier-ignore
+  /** Sol fini, empreintes comprises. */
+  altitude(d: Vec3): number {
+    return this.hauteur(d);
+  }
+
+  /**
+   * Où brillent les lampes, dehors (rues, Pont et torrent) ou dessous (galerie et Archive). Celles qui
+   * se touchent n'en font qu'une, plus forte : le shader n'en lit que seize.
+   */
+  lampes(dessous: boolean): Lampe[] {
+    const out: Lampe[] = [];
+    for (const o of this.fixes.ouvrages) {
+      if (!(dessous ? ['galerie', 'archive'] : ['cite', 'pont', 'torrent']).includes(o.nom)) continue; // prettier-ignore
+      for (const s of o.segments) {
+        if (s.matiere !== 'lueur') continue;
+        const p = scale(add(s.a, s.b), 0.5);
+        const voisine = dessous ? undefined : out.find((l) => length(sub(l.p, p)) < 2.5);
+        if (voisine) voisine.force++;
+        else out.push({ p, force: 1 });
+      }
+    }
+    return out;
   }
 
   get versSoleil(): Vec3 {
@@ -462,6 +502,23 @@ export class OuvragesReflux {
     });
   }
 
+  /** re14 : au pied du Pont, des blocs noircis, à demi enfouis. Le feu de la fin est déjà dessus. */
+  private brulees(): void {
+    const s = this.sol.pont;
+    const r = alea(hachage('reflux-brulees'));
+    const l = this.lieu14;
+    if (!l) return;
+    for (let k = 0; k < 6; k++) {
+      const a = 0.5 + (k / 6) * TOUR;
+      const [x, z] = [l.x + (2.9 + 0.7 * r()) * Math.cos(a), l.z + (2.9 + 0.7 * r()) * Math.sin(a)];
+      const demi = v3(0.35 + 0.35 * r(), 0.22 + 0.25 * r(), 0.3 + 0.3 * r());
+      const q = qMul(s.aplomb(x, z), qMul(qAxeAngle(v3(0, 1, 0), 6 * r()), qAxeAngle(v3(1, 0, 0), 0.5 * r() - 0.25))); // prettier-ignore
+      const d = s.dir(x, z);
+      const p = scale(d, this.R + this.hauteur(d) + demi.y * 0.35);
+      this.pieces.push({ site: 'pont', matiere: 'sombre', demi, depart: { p, q }, trajets: [] });
+    }
+  }
+
   // ------------------------------------------------------------------ re6, l'Horloge
 
   /**
@@ -542,6 +599,30 @@ export class OuvragesReflux {
     for (const z of [-1.2, 0, 1.2]) tete.fil(pont.pt(x - 0.42, z, h), pont.pt(x - 0.42, z + 0.01, h + 0.02), 0.2, 'lueur'); // prettier-ignore
     out.push(tete);
 
+    // Au pied de la nappe et au bord du bassin, deux lampes ; des pierres dressées autour de l'eau.
+    const { torrent } = this.sol;
+    const eau = new Chantier('torrent', torrent.site.pt(TORRENT.levre_x_m, TORRENT.z_m), this.R, this.hauteur); // prettier-ignore
+    const surSol = (px: number, pz: number, dh: number): Vec3 => {
+      const d = pont.dir(px, pz);
+      return scale(d, this.R + this.hauteur(d) + dh);
+    };
+    for (const [px, pz, h] of [
+      [torrent.pied - 7, TORRENT.z_m + 6.5, 2.6],
+      [TORRENT.levre_x_m + 1.4, TORRENT.z_m - 5, 1.5],
+      [TORRENT.bassin_x_m + 5.5, TORRENT.z_m + 4.5, 2.6],
+    ] as const) {
+      eau.fil(surSol(px, pz, -0.5), surSol(px, pz, h), 0.3, 'craie', 0.18);
+      eau.fil(surSol(px, pz, h + 0.3), surSol(px, pz, h + 0.7), 0.28, 'lueur', 0.16);
+    }
+    for (let k = 0; k < 14; k++) {
+      const a = Math.PI + ((k - 6.5) / 14) * TOUR;
+      const r = TORRENT.bassin_m - 0.5;
+      const [px, pz] = [TORRENT.bassin_x_m + r * Math.cos(a), TORRENT.z_m + r * Math.sin(a)];
+      if (Math.cos(a) < -0.9) continue;
+      eau.fil(surSol(px, pz, -0.4), surSol(px, pz, 1.1 + 0.5 * Math.sin(k * 2.7)), 0.34, 'craie', 0.24); // prettier-ignore
+    }
+    out.push(eau);
+
     // Le fût et sa vasque : le sable y remonte (`rendu/reflux.ts`).
     const c = new Chantier('horloge', horloge.n, this.R, this.hauteur);
     c.fil(horloge.pt(0, 0, -0.5), horloge.pt(0, 0, 4.4), 0.5, 'craie', 0.42);
@@ -586,8 +667,9 @@ export function batirReflux(
   const fin = rails.duree;
   const vers = sub(rails.position('veilleuse', fin), rails.position(e.id, fin));
   const soleil = normalize(qRot(qConj(rails.rotation(e.id, fin)), vers));
-  const o = new OuvragesReflux(e.rayon, sol, (d) => e.hauteur(d, 0), lieux, entier, archive, soleil); // prettier-ignore
+  const o = new OuvragesReflux(e.rayon, sol, (d) => e.hauteur(d, 0), lieux, entier, archive, soleil, rails); // prettier-ignore
   e.reflux = o;
+  e.mobiles = o.mobiles;
   e.structures = o.fixes;
   e.ancres = o.ancres;
   // Le même sol sans rien qui bouge : on y pose les objets à lire et le décor.

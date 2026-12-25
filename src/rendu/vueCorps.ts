@@ -44,6 +44,7 @@ import { VuePetit } from './petitsCorps';
 import { VueOutil } from './bourre';
 import { VueFibres } from './fibres';
 import { NUIT, VueReflux } from './reflux';
+import { VueRemous } from './remous';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
 const RACINE = /^\d\/0\//;
@@ -89,6 +90,7 @@ export class VueCorps {
   private jets: VueJets | null = null;
   /** Ruines qui remontent, et rougeoiement du sol (Reflux). */
   private ruines: VueReflux | null = null;
+  private boucles: VueRemous | null = null;
   private readonly souvenir: PluginReflux | null = null;
   /** Cordes, lanternes et anneaux de Bobine, Pelote et Fanal (EVO-12). */
   private petit: VuePetit | null = null;
@@ -282,6 +284,8 @@ export class VueCorps {
         pres && !this.masquee,
       );
     }
+    if (f.remous)
+      (this.boucles ??= new VueRemous(this.scene, f.remous, this.racine)).mettreAJour(t, dist < 5 * f.rayon); // prettier-ignore
     if (f.reflux) {
       this.souvenir!.t = t;
       const pres = dist < 5 * f.rayon;

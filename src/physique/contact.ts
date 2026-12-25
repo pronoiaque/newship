@@ -14,7 +14,13 @@ export interface Impact {
  * Lancer de sphère (« sphere tracing ») du centre a vers b, rayon r : renvoie le premier contact
  * ou null. Pas de tunnel possible : on avance au plus de la distance libre.
  */
-export function lancerSphere(forme: Forme, a: Vec3, b: Vec3, r: number, t: number): Impact | null {
+export function lancerSphere(
+  forme: Pick<Forme, 'sdf'>,
+  a: Vec3,
+  b: Vec3,
+  r: number,
+  t: number,
+): Impact | null {
   const d = sub(b, a);
   const L = length(d);
   if (L < 1e-9) {

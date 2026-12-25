@@ -678,6 +678,8 @@ export const REFLUX = {
     /** Angle entre la direction de la Cité et l'axe du Pont. */
     tour_deg: 128,
     facteur: 0.19,
+    /** Clarté des parois, rapportée à celle des autres marches. */
+    clarte: 2.5,
   },
   /** Pont : rangs de deux dalles, longueur d'un rang, épaisseur, piles à ± (m). */
   pont: {
@@ -755,6 +757,99 @@ export const BOURRE = {
     brulure: 0.35,
     pesanteur_ms2: 1.7,
   },
+} as const;
+
+// [torrent] — Reflux, l'eau qui remonte la paroi et son bassin (EVO-10) ; plan du Pont, en mètres.
+export const ECHAFAUD = {
+  /** Étages, bois de charpente et planche (m), largeur et profondeur (m), écart à l'axe du Pont (m). */
+  etages: 6,
+  bois_m: 0.2,
+  planche_m: 0.1,
+  large_m: 4.8,
+  profond_m: 1.6,
+  recul_m: 3,
+  /** Les premiers poteaux s'enfoncent d'autant (m). */
+  pied_m: 0.4,
+  plancher_m: 2.4,
+  /** Dépôt au fond de la gorge : premier rang. */
+  depot_z_m: -19,
+  /** Un bois tous les `pas_s`, porté en `trajet_s` ; ils repartent à `fin_s`. */
+  pas_s: 0.25,
+  trajet_s: 9,
+  fin_s: 1200,
+} as const;
+export const GRAVURE = {
+  /** Dalle dressée : demi-côtés, passage devant re1, demi-course, levée (m). */
+  demi_m: [1.7, 1.15, 0.22] as readonly [number, number, number],
+  z_m: 5,
+  course_m: 13,
+  leve_m: 0.8,
+  /** Premier passage, intervalle et durée (s). */
+  premiere_s: 10,
+  pas_s: 60,
+  passage_s: 26,
+} as const;
+export const TRACES = {
+  /** Les pas de re5 sont posés à l'entrée, oubliés à la sortie (m autour du lieu). */
+  entree_m: 45,
+  sortie_m: 60,
+  /** Longueur d'un pas, écart d'un pied à l'axe (m). */
+  pas_m: 0.72,
+  cote_m: 0.13,
+  /** Une trace s'efface à cette distance des pieds ; plus loin que `ecart_m`, un autre chemin. */
+  pied_m: 0.45,
+  ecart_m: 6,
+  fondu_s: 0.6,
+} as const;
+export const PILIER = {
+  /** Longueur visible, partie enfouie, côté (m). */
+  haut_m: 22,
+  racine_m: 3,
+  large_m: 2.2,
+  /** Pied, à côté et en retrait de re15 (m). */
+  cote_m: 7,
+  recul_m: 5,
+  /** Éclats qui tombent : nombre, place du plus haut (m), premier départ et intervalle (s). */
+  eclats: 12,
+  haut_eclat_m: 13,
+  premier_s: 45,
+  pas_s: 105,
+} as const;
+export const REMOUS = {
+  /** Rayon d'une zone (m) ; période : `mecanique.duree_micro_boucle_s` de l'univers. */
+  zone_m: 11.5,
+  galets: 44,
+  /** rm2 : pied de la tour (x, z), assises, départ du rocher et heure où il est remonté (s). */
+  tour: [-9, -3] as readonly [number, number],
+  assises: 6,
+  depart_s: 8,
+  retour_s: 27,
+} as const;
+export const TORRENT = {
+  /** Axe du lit, de la source au pied de la paroi ; profondeur de la gorge. */
+  lit: [[-14, 21], [-7, 26], [2, 25.5], [11, 31], [21.5, 34]] as readonly (readonly [number, number])[], // prettier-ignore
+  fond_m: 30,
+  /** Demi-largeur et creux du lit, rayon de la vasque du pied, pente des berges. */
+  lit_m: 1.1,
+  vasque_m: 3.6,
+  creux_m: 0.95,
+  berge: 0.6,
+  /** Nappe : milieu, demi-largeur, hauteur, pente de la paroi et de ses flancs, arête du haut. */
+  z_m: 34,
+  demi_m: 3.2,
+  haut_m: 20.2,
+  pente: 3.7,
+  flanc: 2.9,
+  levre_x_m: 31.5,
+  /** Bassin du haut : centre et rayon. */
+  bassin_x_m: 42,
+  bassin_m: 8,
+  /** L'eau prend le corps à cette distance (m) et le porte à cette vitesse (m/s). */
+  prise_m: 1.4,
+  porte_ms: 4,
+  /** Dans le bassin : air rendu (s par seconde), blessure effacée (part par seconde). */
+  air: 40,
+  soin: 0.12,
 } as const;
 
 // [soufflet] — la respiration, sa nappe de brume, les gorges et leurs lieux (EVO-09).

@@ -1032,6 +1032,7 @@ export class Jeu {
       if (!this.passager.aBord) this.pilote.rendre();
       if (this.vaisseau.vol !== 'POSE' || this.pilote.actif)
         this.volerPas(h, t, commandesNeutres());
+      else this.vaisseau.suivreSol(h, t);
       this.joueur.abri = this.passager.aBord;
       if (this.passager.aBord) {
         this.passager.pas(h, t, this.joueur, this.vaisseau, c);

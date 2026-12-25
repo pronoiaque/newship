@@ -29,8 +29,10 @@ import { AnneauxEau } from '../village/anneauxEau';
 import { Gouffre } from '../mondes/gouffre';
 import { OuvragesDiapason } from '../mondes/ouvragesDiapason';
 import { Structures } from '../mondes/structures';
+import type { Mobiles } from '../mobiles';
 import { SolReflux, terrasses } from '../mondes/solReflux';
 import { type OuvragesReflux, batirReflux } from '../mondes/ouvragesReflux';
+import { type OuvragesRemous, batirRemous } from '../mondes/remous';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { habillerSoufflet } from '../mondes/soufflet';
 import type { OuvragesSoufflet } from '../mondes/ouvragesSoufflet';
@@ -108,6 +110,9 @@ export interface Forme {
   outil?: Outil | undefined;
   /** Ruines qui remontent, et leur sol (Reflux). */
   reflux?: OuvragesReflux | undefined;
+  remous?: OuvragesRemous | undefined;
+  /** Pièces mobiles qui portent ce qui s'y pose (Reflux, Remous). */
+  mobiles?: Mobiles | undefined;
   /** Ce qui respire sur Soufflet : sa nappe de brume, sa valve. */
   respirant?: OuvragesSoufflet | undefined;
   /** Cocon, voile du Seuil et Métier de la Graine. */
@@ -241,7 +246,9 @@ export class Ecorce implements Forme {
   ancres?: Map<string, Vec3>;
   gouffre?: Gouffre;
   reflux?: OuvragesReflux;
+  remous?: OuvragesRemous;
   solReflux?: SolReflux;
+  mobiles?: Mobiles;
   respirant?: OuvragesSoufflet;
   etoffe?: SolOurlet;
   ouvragesOurlet?: OuvragesOurlet;
@@ -441,6 +448,7 @@ export class Ecorce implements Forme {
       this.facettes || this.solReflux || this.etoffe || this.p.style === 'feuillets'
         ? this.pente(d, t, h, s)
         : this.facteur * this.raccord(d);
+    if (this.solReflux) s = this.solReflux.serrer(s, d, r - this.rayon);
     if (this.gouffre && s > 0.5) s *= this.gouffre.facteur(d);
     if (this.creusements) s = this.creusements.sdf(s, r - this.rayon, d);
     if (this.croute) s = this.fondre(this.croute.creuser(s, r, d), d, t);
@@ -943,6 +951,7 @@ export class Formes {
         }
         if (d.id === 'reflux') batirReflux(e, d.mecanique, lieux, this.rails);
         if (d.id === 'ourlet') batirOurlet(e, lieux, this.rails);
+        if (d.id === 'remous') batirRemous(e, d.mecanique, lieux, d.mu / R);
         if (d.id === 'soufflet') {
           const { periode_s } = d.mecanique;
           habillerSoufflet(e, lieux, this.rails, typeof periode_s === 'number' ? periode_s : 240);
