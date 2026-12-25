@@ -118,6 +118,8 @@ export function placerSupport(forme: Forme, l: LieuAPlacer, t = 0): Support {
   const f = (p: Vec3): number => forme.sdf(p, t);
   const r = alea(hachage(`support-${l.id}`));
   let type = CHOIX[l.id] ?? TYPES_SUPPORT[Math.floor(r() * TYPES_SUPPORT.length)]!;
+  const range = forme.batis?.secret(l.id);
+  if (range) return poser(l, type, range.p, range.haut, range.face);
   const planete = forme.type === 'ecorce';
   // Verticale : radiale sur un astre ; sur une structure, la normale de la surface d'appui.
   const pied = planete ? l.p : surSurface(f, l.p);
