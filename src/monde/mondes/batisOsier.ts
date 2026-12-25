@@ -7,6 +7,7 @@ import type { Plan } from '../batir/types';
 import { ATELIER_JONC } from '../batir/vanniers/atelier';
 import { CABANE_ROTIN } from '../batir/vanniers/cabane';
 import { MAISON_CORDERIE, MAISON_FAMILLE, MAISON_TROUVAILLES } from '../batir/vanniers/maisons';
+import { MUSEE_BAS } from '../batir/vanniers/musee';
 import type { Village } from '../village/village';
 
 interface Demeure {
@@ -32,6 +33,8 @@ const DEMEURES: readonly Demeure[] = [
   { plan: MAISON_CORDERIE, x: -27, z: 108, vers: [-3, 92], rayon_m: 5.8 },
   // Sur le plateau, au-dessus de la maison de Jonc.
   { plan: ATELIER_JONC, x: -56, z: 98, vers: [-40, 107], rayon_m: 5.9 },
+  // Sous la Hune, à demi enterré.
+  { plan: MUSEE_BAS, x: -8.8, z: 22, vers: [-3, 5], rayon_m: 5.5, h: -29.25, raccord_m: 2 },
 ];
 
 /** Distance du point os8 au centre de la cabane (m) : Rotin se tient devant sa porte. */
