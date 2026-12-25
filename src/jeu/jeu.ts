@@ -88,6 +88,7 @@ import { PostTraitement } from '../rendu/post';
 import { VegetationProche } from '../rendu/vegetation';
 import { type Commande, type Monument, versCorps } from '../monde/monuments';
 import { VueMonuments } from '../rendu/monuments';
+import { Portes } from './portes';
 import { VueMecanismes } from '../rendu/mecanismes';
 import { DecorAstres } from '../rendu/decor';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
@@ -150,6 +151,7 @@ export class Jeu {
   readonly decor: DecorAstres;
   private readonly mecanismes: VueMecanismes;
   private readonly monuments: VueMonuments;
+  private readonly portes: Portes;
   private readonly legendes: Legendes;
   private readonly post: PostTraitement;
   private readonly ciel: Ciel;
@@ -273,6 +275,7 @@ export class Jeu {
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);
     this.monuments = new VueMonuments(scene, this.monde.monuments);
+    this.portes = new Portes(this.monde);
     this.mecanismes = new VueMecanismes(scene, this.monde, this.lieux);
     this.decor = new DecorAstres(scene, this.monde, preReglages, this.lieux);
     this.ancre = new TransformNode('ancre-invite', scene);
@@ -383,6 +386,7 @@ export class Jeu {
     for (const x of this.nacelles) x.reinitialiser();
     this.fil.annuler();
     for (const m of this.monuments.tous) m.reinitialiser();
+    this.portes.reinitialiser();
     this.camVaisseau.reinitialiser();
     this.corps.reinitialiser();
     this.equiper(this.joueur);
@@ -792,6 +796,8 @@ export class Jeu {
         levier.m.agir(levier.c);
         return;
       }
+      const porte = this.passager.aBord ? null : this.portes.agir(this.joueur, this.horloge.t);
+      if (porte) return this.corps.tendre('prendre', porte);
       const s = this.supportEnMain();
       const h = this.interlocuteur();
       if (h && !(s && this.regarde(s.p))) {
@@ -874,6 +880,8 @@ export class Jeu {
         texte: levier.m.texte(levier.c),
         noeud: this.ancrer(corps, versCorps(levier.m.pose, levier.c.poignee)),
       };
+    const porte = this.passager.aBord ? null : this.portes.offre(this.joueur, this.horloge.t);
+    if (porte) return { ...porte, noeud: this.ancrer(corps, porte.p) };
     const s = this.supportEnMain();
     if (h && noeud && !(s && this.regarde(s.p))) return { nom: h.nom, texte: 'parler', noeud };
     if (!s) return null;
@@ -1010,6 +1018,7 @@ export class Jeu {
         this.finDeBoucle(causes[this.joueur.mort] ?? 'Mort.');
       }
     }
+    this.portes.garder(this.joueur, t);
     const tenu = this.entrees.enfoncee('interagir') ? this.commandeEnMain() : null;
     for (const m of this.monuments.sur(this.joueur.etat.corps))
       m.avancer(h, tenu?.m === m ? tenu.c.nom : null);
