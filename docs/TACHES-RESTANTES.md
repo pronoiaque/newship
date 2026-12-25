@@ -90,7 +90,7 @@ Le but : qu'un joueur puisse **finir l'histoire** en ne faisant que des gestes d
       _Fini quand_ : on peut se tromper, l'entendre, et recommencer.
 - [ ] **J-2** · P1 · S · _moi_ — **Porte de so3** (Soufflet) : l'ouvrir quand on bat le bon rythme. C'est
       la première utilisation de J-1.
-- [ ] **J-3** _(brique prête : `src/jeu/peigne.ts`, à brancher)_ · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
+- [x] **J-3** _(branché en M5)_ · P1 · M · _moi_ — **Lecture à rebours** sur Reflux : les textes de l'Archive sont noués à
       l'envers, le Peigne doit offrir l'autre sens une fois `F-REFLUX-SENS` connu.
 - [ ] **J-4** · P2 · S · _moi_ — **Voyage par fil** : trajet continu fait entre Dévidoir et Rouet. Restent
       Carène–Dérive et Frimas–Grésil : leur fil n'est pas encore dessiné dans le ciel.
