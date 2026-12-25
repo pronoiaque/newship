@@ -427,7 +427,7 @@ export class Epave {
     const rang = Math.floor(((Math.atan2(p.y / y, p.x / x) + TAU) % TAU) / (TAU / C.bordes));
     const h = hacher(rang, Math.floor((p.z + 50 * hacher(rang, 5)) / 34), 6);
     const dehors = this.enveloppe(p) > 0;
-    const k = (dehors ? 0.17 : 0.24) + 0.08 * h;
+    const k = (dehors ? 0.32 : 0.24) + 0.08 * h;
     // Bout arraché : la fibre claire, à nu.
     const bout = dehors ? lisse((Math.abs(n.z) - 0.55) / 0.3) : 0;
     const c: RGB = [k * 1.05, k * 0.95, k * 0.98];
