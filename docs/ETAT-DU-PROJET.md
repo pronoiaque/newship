@@ -17,6 +17,9 @@
 
 ## Claie allégée, premier pas (2026-12-25)
 
+- Arrivée : les maisons sont maillées dans les Workers (`src/modeles/batirAtelier.ts`), avec l'ancien maillage par
+  morceaux en secours. Une `DynamicTexture` se crée avec un canevas `willReadFrequently` : sinon son envoi
+  attend la puce, jusqu'à 1,8 s.
 - 14,2 → 17,6 images par seconde sur actob (HD 520, WebGPU, Haut, 720p, village chargé, même protocole).
 - Dans chaque clip, 173 pistes sur 195 ne bougent jamais : elles ne sont plus rejouées (`src/rendu/pistes.ts`),
   sauf si un autre clip les change. 9 360 animations en cours, puis 2 639.

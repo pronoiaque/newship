@@ -4,6 +4,7 @@
  * VueCorps retombe sur le maillage synchrone.
  */
 import type { Universe } from '../content/schema';
+import type { BatiFabrique } from '../modeles/batirAtelier';
 import type { CleTuile } from '../monde/forme/maillage';
 import type { CleNiveau } from '../monde/forme/blocs';
 import type { BlocVide, TuileFabriquee } from '../monde/forme/tuileAtelier';
@@ -12,8 +13,10 @@ import type { BlocVide, TuileFabriquee } from '../monde/forme/tuileAtelier';
 const POIDS_CAVITE = 60;
 /** Charge d'un bloc de volume. */
 const POIDS_BLOC = 4;
+/** Charge d'une maison. */
+const POIDS_BATI = 20;
 
-type Reponse = TuileFabriquee | BlocVide;
+type Reponse = TuileFabriquee | BlocVide | BatiFabrique;
 
 export class AtelierTuiles {
   private readonly travailleurs: Worker[] = [];
@@ -75,8 +78,19 @@ export class AtelierTuiles {
   }
 
   /** Bloc d'un volume ; `{ vide }` si aucune surface n'y passe, null en cas d'échec. */
-  demanderBloc(corps: string, bloc: CleNiveau, t: number): Promise<Reponse | null> {
-    return this.confier({ corps, bloc, t }, POIDS_BLOC);
+  demanderBloc(
+    corps: string,
+    bloc: CleNiveau,
+    t: number,
+  ): Promise<TuileFabriquee | BlocVide | null> {
+    return this.confier({ corps, bloc, t }, POIDS_BLOC) as Promise<
+      TuileFabriquee | BlocVide | null
+    >;
+  }
+
+  /** Maison de `forme.batis`, portes exceptées ; null en cas d'échec. */
+  demanderBati(corps: string, bati: string): Promise<BatiFabrique | null> {
+    return this.confier({ corps, bati }, POIDS_BATI) as Promise<BatiFabrique | null>;
   }
 
   /**

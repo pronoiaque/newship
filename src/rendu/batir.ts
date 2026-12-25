@@ -22,7 +22,9 @@ import {
   maillerPortes,
 } from '../modeles/batir';
 import { vannerie } from '../modeles/textures';
+import type { MaillageCompact } from '../modeles/batirAtelier';
 import type { Bati, Batis } from '../monde/batir/batis';
+import type { AtelierTuiles } from './atelierTuiles';
 import { type Vec3, dot, normalize, sub } from '../physics/vec3';
 
 /** Lueur propre du dedans : de jour, et de nuit à la seule lampe. */
@@ -31,7 +33,9 @@ const NUIT = new Color3(0.52, 0.45, 0.36);
 /** Chez les Tisserands, le fil éclaire froid. */
 const NUIT_FIL = new Color3(0.6, 0.68, 0.72);
 
-function appliquer(mesh: Mesh, m: MaillageBati): void {
+type Triangles = MaillageBati | MaillageCompact;
+
+function appliquer(mesh: Mesh, m: Triangles): void {
   // Un bâtiment peut n'avoir aucune porte.
   if (!m.indices.length) return;
   const vd = new VertexData();
@@ -54,7 +58,7 @@ class VueBati {
     private readonly b: Bati,
     parent: TransformNode,
     matieres: Record<Groupe, StandardMaterial>,
-    tout: Record<Groupe, MaillageBati>,
+    tout: Record<Groupe, Triangles>,
     nuancer?: (m: Mesh, b: Bati) => void,
   ) {
     const { p, q } = b.pose;
@@ -96,6 +100,8 @@ class VueBati {
 export class VueBatis {
   private readonly vues = new Map<Bati, VueBati>();
   private readonly chantiers = new Map<Bati, ReturnType<typeof maillerParMorceaux>>();
+  /** Maisons confiées à l'atelier : null tant qu'il y travaille, `false` s'il a échoué. */
+  private readonly commandes = new Map<Bati, Record<Groupe, Triangles> | null | false>();
   private readonly matieres: Record<Groupe, StandardMaterial>;
 
   constructor(
@@ -104,6 +110,8 @@ export class VueBatis {
     private readonly racine: TransformNode,
     /** Appelé pour chaque dessin créé : l'astre y règle sa clarté de nuit (Reflux). */
     private readonly nuancer?: (m: Mesh, b: Bati) => void,
+    /** Atelier, et corps dont `forme.batis` contient ces bâtiments ; sans lui, on maille ici. */
+    private readonly atelier?: { file: AtelierTuiles; corps: string } | null,
   ) {
     const px = vannerie();
     const tex = (d: Uint8Array): RawTexture => {
@@ -139,14 +147,29 @@ export class VueBatis {
       let vue = this.vues.get(b);
       if (!vue) {
         if (!pres || b !== prochain) continue;
-        const tout = this.preparer(b, b.loin(cam) < BATIR.interieur_m);
-        if (!tout) continue;
+        const tout = this.commander(b) ?? this.preparer(b, b.loin(cam) < BATIR.interieur_m);
+        if (tout === null || tout === 'attente') continue;
         vue = new VueBati(this.scene, b, this.racine, this.matieres, tout, this.nuancer);
         this.vues.set(b, vue);
       }
       vue.mettreAJour(cam, t, pres);
       if (b.loin(cam) < BATIR.interieur_m) this.eclairer(b);
     }
+  }
+
+  /** Demande la maison à l'atelier ; null s'il n'y en a pas, ou s'il n'a pas su la faire. */
+  private commander(b: Bati): Record<Groupe, Triangles> | 'attente' | null {
+    if (!this.atelier) return null;
+    const c = this.commandes.get(b);
+    if (c === undefined) {
+      this.commandes.set(b, null);
+      void this.atelier.file.demanderBati(this.atelier.corps, b.id).then((r) => {
+        this.commandes.set(b, r ? r.groupes : false);
+      });
+    }
+    if (c === false) return null;
+    if (c) this.commandes.delete(b);
+    return c ?? 'attente';
   }
 
   /** Maille le bâtiment quelques millisecondes par image ; d'un coup si l'on est déjà devant. */

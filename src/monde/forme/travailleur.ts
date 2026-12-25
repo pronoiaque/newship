@@ -4,6 +4,7 @@
  * demandes de tuiles ; renvoie les tampons transférés sans copie.
  */
 import type { Universe } from '../../content/schema';
+import { type DemandeBati, fabriquerBati, tamponsBati } from '../../modeles/batirAtelier';
 import { Monde } from '../monde';
 import {
   type DemandeBloc,
@@ -18,7 +19,7 @@ import {
 declare const self: DedicatedWorkerGlobalScope;
 let monde: Monde | null = null;
 
-type Demande = DemandeTuile | DemandeCavite | DemandeBloc;
+type Demande = DemandeTuile | DemandeCavite | DemandeBloc | DemandeBati;
 
 self.onmessage = (e: MessageEvent<{ univers: Universe } | Demande>) => {
   const d = e.data;
@@ -28,6 +29,11 @@ self.onmessage = (e: MessageEvent<{ univers: Universe } | Demande>) => {
   }
   if (!monde) return;
   try {
+    if ('bati' in d) {
+      const b = fabriquerBati(monde, d);
+      self.postMessage(b, tamponsBati(b));
+      return;
+    }
     if ('bloc' in d) {
       const b = fabriquerBloc(monde, d);
       self.postMessage(b, 'vide' in b ? [] : transferables(b));

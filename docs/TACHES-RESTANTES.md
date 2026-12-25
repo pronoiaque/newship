@@ -71,9 +71,12 @@ leur mécanisme complet. **Les 43 lieux critiques sont habillés ou jouables.**
       plus vite : le frein est le nombre d'objets que traite le processeur (environ 40 ms par image). La suite :
       moins de dessins (tuiles : 180 à l'écran et 105 dans la première cascade d'ombre), objets fusionnés. Frimas dépasse
       aussi son budget de triangles (297 000 à 422 000).
-- [ ] **T-1b** · P0 · M · _moi_ — **Le village met une minute à se charger** sur actob, même en version construite, et
-      environ 90 s avec les six bâtiments de 17b ; l'image rame pendant ce temps (5 à 6 i/s). Une fois chargé :
-      17,6 i/s sans eux, 14,9 avec. Mailler dans les Workers, et ne bâtir que ce dont on approche.
+- [ ] **T-1b** · P0 · M · _moi_ — **Claie met une minute à se charger** sur actob, même en version construite, et
+      l'image rame pendant ce temps (3 à 6 i/s les trente premières secondes ; 16 à 17 i/s une fois tout chargé).
+      Fait : maisons maillées dans les Workers (visibles à 27 s, au lieu de plus de 45), textures peintes gardées
+      en mémoire ordinaire (leur envoi figeait le jeu jusqu'à 1,8 s). Sur les 45 premières secondes, 5 gels de
+      plus d'une demi-seconde au lieu de 8 ; le pire dure encore 2,5 s. Reste : la compilation des shaders (environ
+      5 s de calcul, plus l'attente de la puce) : moins de matériaux différents, ou les préparer dans le menu.
 - [ ] **T-2** · P1 · S · _Olivier_ — **Mesurer sur la GTX 960 (pcob)** : `?banc=lisiere`, puis Claie, la
       rivière, Soufflet. Rien n'y a été mesuré depuis la mi-décembre.
 - [ ] **T-3** · P1 · S · _Olivier_ — **Mesurer sur le S25** : chauffe, fluidité, commandes tactiles.
