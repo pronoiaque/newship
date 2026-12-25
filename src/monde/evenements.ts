@@ -48,16 +48,6 @@ export class Evenements {
     return souffle(t, num(this.m('soufflet').periode_s, 240));
   }
 
-  /** Maille dans l'ombre de l'anneau d'Ourlet (sas ouvert). */
-  mailleEclipsee(t: number): boolean {
-    const r = this.rails.def('maille').rail;
-    if (r.type !== 'maille') return false;
-    const po = this.rails.position('ourlet', t);
-    const rel = sub(this.rails.position('maille', t), po);
-    const anti = sub(po, this.rails.position('veilleuse', t));
-    return R.angle(rel, anti) < (r.demiAngle_deg * Math.PI) / 180;
-  }
-
   /** Grésil hors de l'ombre de Frimas (son seul « jour »). */
   gresilEclaire(t: number): boolean {
     const pf = this.rails.position('frimas', t);
@@ -71,12 +61,6 @@ export class Evenements {
   /** Progression du fil de Dévidoir vers Rouet (1 = jonction). */
   filDevidoir(t: number): number {
     return Math.min(1, Math.max(0, t / num(this.m('devidoir').jonction_rouet_s, 840)));
-  }
-
-  /** Nombre de pans de l'anneau d'Ourlet déjà tombés. */
-  chutesOurlet(t: number): number {
-    const c = this.m('ourlet').chutes_s;
-    return Array.isArray(c) ? c.filter((x) => t >= Number(x)).length : 0;
   }
 
   /** Les îles de Frimas : 1 à flot, 0 coulées (descente sur 20 s). */

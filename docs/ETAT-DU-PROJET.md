@@ -2,7 +2,16 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : la Bourre, quatre outils géants (2026-12-25)
+## Dernier jalon : Ourlet, l'anneau qui tombe (2026-12-25)
+
+- **Ourlet** (EVO-11, `docs/mondes/ourlet.md`) : sol d'étoffe plissée, anneau suspendu en douze pans qui
+  fait une vraie ombre. Trois pans tombent à 6:30, 12:00 et 17:30 : 15 s de chute, une onde qui soulève le
+  joueur et la Nasse, un puits de 60 m. Après midi, la galerie mène à la nef aux douze métiers.
+- **Maille** : l'iris du sas ne s'ouvre qu'à l'ombre de l'anneau ; ses lames sont mobiles, rien n'est
+  remaillé.
+- Limites : images de 86 à 90 ms au pire autour de midi sur actob ; chutes et puits non vus en WebGPU.
+
+## Jalon précédent : la Bourre, quatre outils géants (2026-12-25)
 
 - **Fuseau, Dévidoir, Rouet, Quenouille** (EVO-12, `docs/mondes/bourre.md`) : on entre dans les quatre.
   Fuseau culbute et l'on tombe vers la pointe choisie ; le tambour de Dévidoir se dévide et libère sa

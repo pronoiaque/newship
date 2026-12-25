@@ -5003,7 +5003,7 @@
    "nom": "Le Puits de 06:30",
    "indice": "Le premier pan tombe tôt.",
    "position": {
-    "lat": 27.9,
+    "lat": 3.6,
     "lon": -76.6
    },
    "interieur": false,
@@ -5041,8 +5041,8 @@
    "nom": "Le Puits de 17:30",
    "indice": "Le dernier pan, le plus grand.",
    "position": {
-    "lat": -33.2,
-    "lon": 74.7
+    "lat": -6.9,
+    "lon": -39.0
    },
    "interieur": false,
    "requis": [
@@ -5060,8 +5060,8 @@
    "nom": "La Cité enfouie",
    "indice": "Des rues sous le sable tissé.",
    "position": {
-    "lat": 18.5,
-    "lon": -39.0
+    "lat": -10.0,
+    "lon": -33.0
    },
    "interieur": false,
    "requis": [
@@ -5150,8 +5150,8 @@
    "nom": "Le Puits caché",
    "indice": "Un puits qu'aucune chute n'a ouvert.",
    "position": {
-    "lat": -17.4,
-    "lon": -38.5
+    "lat": 24.0,
+    "lon": 150.0
    },
    "interieur": false,
    "requis": [

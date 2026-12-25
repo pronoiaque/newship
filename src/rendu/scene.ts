@@ -14,7 +14,6 @@ import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import { CreateCylinder } from '@babylonjs/core/Meshes/Builders/cylinderBuilder';
-import { CreateTube } from '@babylonjs/core/Meshes/Builders/tubeBuilder';
 import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder';
 import type { Camera } from '@babylonjs/core/Cameras/camera';
 import { ATMOSPHERES } from '../config/valeurs';
@@ -84,7 +83,6 @@ export class VueSysteme {
   readonly ambiant: HemisphericLight;
   readonly lampe: SpotLight;
   private readonly atmos = new Map<string, Mesh>();
-  private readonly anneau: Mesh[] = [];
   private readonly fil: Mesh;
   private readonly brins: DynamicTexture;
   private readonly comete: Comete;
@@ -176,30 +174,6 @@ export class VueSysteme {
         s.parent = this.corps.get(d.id)!.racine;
         this.atmos.set(d.id, s);
       }
-    }
-
-    // --- Anneau d'Ourlet (4 pans ; trois tombent aux heures du lore) ---
-    const Ro = monde.rails.def('ourlet').rayon;
-    const ma = new StandardMaterial('mat-anneau', scene);
-    ma.diffuseColor = Color3.FromHexString('#e6d6b0');
-    ma.specularColor = Color3.Black();
-    ma.emissiveColor = new Color3(0.05, 0.045, 0.03);
-    for (let k = 0; k < 4; k++) {
-      const pts: Vector3[] = [];
-      for (let i = 0; i <= 24; i++) {
-        const a = ((k + i / 24) / 4) * Math.PI * 2;
-        pts.push(new Vector3(Math.cos(a) * Ro * 2.2, 0, Math.sin(a) * Ro * 2.2));
-      }
-      const tube = CreateTube(
-        `anneau-${k}`,
-        { path: pts, radius: Ro * 0.12, tessellation: 8 },
-        scene,
-      );
-      tube.scaling.y = 0.25;
-      tube.material = ma;
-      tube.parent = this.corps.get('ourlet')!.racine;
-      tube.isPickable = false;
-      this.anneau.push(tube);
     }
 
     // --- Fil de Dévidoir, queue de l'Errante ---
@@ -322,10 +296,6 @@ export class VueSysteme {
       const camLocal = qRot(qConj(q), sub(cam, p));
       v.mettreAJour(camLocal, t, pxParRad);
     }
-
-    // Anneau : les pans tombent aux heures du lore.
-    const chutes = m.ev.chutesOurlet(t);
-    this.anneau.forEach((a, i) => a.setEnabled(i >= chutes));
 
     // Fil de Dévidoir vers Rouet.
     const { depart, bout } = boutsDuFil(m.rails, t);

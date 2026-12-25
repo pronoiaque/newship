@@ -51,6 +51,8 @@ const VUES: Record<string, Vue> = {
   fanal: { t: 100, corps: 'fanal', de: [15, -125, 45], vers: [0, -128, -30] },
   graine: { t: 1215, corps: 'graine', de: [10, 0, 95], vers: [0, 0, -50] },
   rouet: { t: 100, corps: 'rouet', de: [32, -95, 75], vers: [-30, 85, 40], attente_s: 20 },
+  ourlet: { t: 724, corps: 'ourlet', de: [-5, 108, 6], vers: [-5, 88.2, 90], attente_s: 12 },
+  puits: { t: 790, corps: 'ourlet', de: [-5, 101, 45], vers: [-5, 88.2, -15], attente_s: 12 },
   lisiere: { t: 60, corps: 'lisiere', de: [14.5, -80, 3], vers: [22.8, -76.1, 24] },
 };
 
