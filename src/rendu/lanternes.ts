@@ -1,3 +1,4 @@
+import { limiterLumieres } from '../engine/limiteLumieres';
 import type { Scene } from '@babylonjs/core/scene';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
@@ -73,14 +74,9 @@ export class Lanternes {
     this.groupes = groupes;
     const mats = new Set<Material>();
     for (const g of groupes) for (const m of g.meshes) if (m.material) mats.add(m.material);
-    for (const m of mats) {
-      const mm = m as Material & { maxSimultaneousLights?: number };
-      if (mm.maxSimultaneousLights !== undefined)
-        mm.maxSimultaneousLights = Math.max(
-          mm.maxSimultaneousLights,
-          VILLAGE.lanternesParMaillage + 2,
-        );
-    }
+    // Avec elles : le ciel, la Veilleuse, la lampe de main et le soleil proche, dernier de la liste.
+    if (this.lumieres.length)
+      for (const m of mats) limiterLumieres(m, VILLAGE.lanternesParMaillage + 4);
   }
 
   /** Répartit les lumières allumées entre les secteurs (les plus proches de chacun). */

@@ -2,6 +2,7 @@ import type { Scene } from '@babylonjs/core/scene';
 import type { Observer } from '@babylonjs/core/Misc/observable';
 import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { Color3 } from '@babylonjs/core/Maths/math.color';
+import type { Node } from '@babylonjs/core/node';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
@@ -48,6 +49,8 @@ interface Source {
   def: PrefabDef;
   /** Maillages par LOD (0, 1, 2), avec leur matrice dans le repère du prefab. */
   lods: { mesh: Mesh; local: Matrix }[][];
+  /** Racines instanciées, à libérer après la fusion. */
+  racines: Node[];
 }
 
 interface Secteur {
@@ -132,7 +135,7 @@ export class VueVillage {
       ids.map(async (id) => {
         const def = toutes.find((p) => p.def.id === id)!.def;
         try {
-          sources.set(id, { def, lods: await this.lods(def) });
+          sources.set(id, { def, ...(await this.lods(def)) });
         } catch (e) {
           console.warn(`village : ${def.chemin} introuvable`, e);
         }
@@ -148,6 +151,7 @@ export class VueVillage {
     }
     // Géométrie extraite une fois par maillage source (et sous-maillage), copiée à chaque pose.
     const extraits = new Map<string, VertexData>();
+    let t0 = performance.now();
     for (const [k, poses] of parSecteur) {
       const niveaux: Mesh[][] = [[], [], []];
       for (let niv = 0; niv < 3; niv++) {
@@ -156,6 +160,12 @@ export class VueVillage {
         for (const p of poses) {
           const src = sources.get(p.def.id);
           if (!src) continue;
+          // D'une traite, la fusion figeait le jeu plus d'une seconde.
+          if (performance.now() - t0 > VILLAGE.fusion_ms) {
+            await new Promise<void>((r) => this.scene.onBeforeRenderObservable.addOnce(() => r()));
+            if (this.vue.racine.isDisposed()) return;
+            t0 = performance.now();
+          }
           // Les petits props disparaissent au-delà du LOD1 (invisibles à 100 m).
           if (niv >= 2 && p.type === 'prop' && emprise(p.def) < VILLAGE.propPetit_m) continue;
           const P = Matrix.Compose(
@@ -235,9 +245,9 @@ export class VueVillage {
           : [VILLAGE.lod1_m, VILLAGE.lod2_m, Infinity];
       this.secteurs.push({ centre, rayon, niveaux, actif: -1, seuils });
     }
-    // Les sources ne servent plus : on libère leurs maillages.
-    for (const s of sources.values())
-      for (const l of s.lods) for (const { mesh } of l) mesh.dispose(false, false);
+    // Les sources ne servent plus : on libère leurs maillages, et les racines qui les portaient (vides,
+    // la scène les parcourait encore à chaque image).
+    for (const s of sources.values()) for (const r of s.racines) r.dispose(false, false);
     this.lanternes.eclairer(
       this.secteurs.map((s) => ({ meshes: s.niveaux[0]!, centre: s.centre, rayon: s.rayon })),
     );
@@ -262,7 +272,7 @@ export class VueVillage {
   }
 
   /** Maillages LOD0/1/2 d'un prefab (instanciés une fois, hors scène visible). */
-  private async lods(def: PrefabDef): Promise<{ mesh: Mesh; local: Matrix }[][]> {
+  private async lods(def: PrefabDef): Promise<Omit<Source, 'def'>> {
     const c = await chargerAsset(this.scene, def.chemin);
     const inst = c.instantiateModelsToScene((n) => `src-${def.id}-${n}`, false, {
       doNotInstantiate: true,
@@ -285,7 +295,7 @@ export class VueVillage {
         if (niveau < 0 || niveau > 2 || !(m instanceof Mesh) || !m.getTotalVertices()) continue;
         lods[niveau]!.push({ mesh: m, local: m.computeWorldMatrix(true).clone() });
       }
-    return lods;
+    return { lods, racines: inst.rootNodes };
   }
 
   private mettreAJour(): void {

@@ -2,6 +2,8 @@ import { Scene } from '@babylonjs/core/scene';
 import { SceneInstrumentation } from '@babylonjs/core/Instrumentation/sceneInstrumentation';
 import universeJson from '../content/universe.json';
 import type { Universe } from './content/schema';
+import { etalerShaders } from './engine/etalerShaders';
+import { garderLimiteLumieres } from './engine/limiteLumieres';
 import { createEngine } from './engine/createEngine';
 import { AdaptiveScaling, scalingConfigPour } from './engine/adaptiveScaling';
 import { distance } from './physics/vec3';
@@ -64,6 +66,8 @@ async function demarrer(): Promise<void> {
     }
   });
 
+  const shaders = etalerShaders(engine);
+  garderLimiteLumieres();
   const scene = new Scene(engine);
   scene.skipPointerMovePicking = true;
   scene.autoClear = true;
@@ -90,6 +94,8 @@ async function demarrer(): Promise<void> {
   scene.onAfterRenderObservable.add(() => {
     // « prêt » seulement après 60 images stables (le repli WebGPU -> WebGL2 a eu lieu s'il le fallait).
     if (++images === 60) debugExpose.pret = true;
+    // La première image prépare tous ses shaders ; ensuite, un seul par image.
+    shaders.actif = true;
     const niveau = scaling.update(engine.getDeltaTime());
     if (niveau !== engine.getHardwareScalingLevel()) engine.setHardwareScalingLevel(niveau);
     const now = performance.now();
