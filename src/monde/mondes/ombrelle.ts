@@ -189,6 +189,18 @@ export class Ombrelle {
     return eclairementOmbrelle(p, this.rayonEtoile(t), this.dE);
   }
 
+  /** Zone de semis décoratif (la nacelle seule : la face brûlée de la voile reste nue). */
+  readonly centreDecor: Vec3 = v3(0, 0, O.nacelle_m);
+  readonly rayonDecor: number = 60;
+
+  /**
+   * Zone de la station (voile arrière, mât, nacelle, bras et rai de om9) où la morsure thermique
+   * s'applique : on ne brûle pas encore en approche spatiale loin devant la voile.
+   */
+  expose(p: Vec3): boolean {
+    return p.z >= -2 && p.z <= O.etageBas_m + 18 && Math.hypot(p.x, p.y) <= O.voileRayon_m + 8;
+  }
+
   /** Clarté ambiante ressentie à la position locale `p` (pour la lumière du jour à l'œil). */
   clarte(p: Vec3, t: number): number {
     return this.eclairement(p, t);
@@ -358,6 +370,9 @@ export function habillerOmbrelle(v: Volume, om: Ombrelle): Volume {
   };
   v.ombrelle = om;
   v.ancres = om.ancres;
-  v.exclureVegetation = () => true;
+  v.exclureVegetation = (p) =>
+    p.z < O.etageHaut_m - 2 ||
+    Math.hypot(p.x, p.y) < O.salleRayon_m + 2.5 ||
+    Math.hypot(p.x - O.quai_m, p.y) < O.quaiRayon_m + 1;
   return v;
 }

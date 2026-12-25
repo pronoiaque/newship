@@ -29,6 +29,11 @@
   L'éclairage intérieur passe par `PluginLampes` (16 lanternes fixes, zéro lumière dynamique ajoutée).
 - **Rendu à distance** : le Canal de matière et les maillages dédiés sont masqués au-delà de `2 400 m`
   pour ne pas traverser le ciel de Cendre (`3 206 m`).
+- **Exposition thermique et décor** : la morsure thermique (`Ombrelle.expose`) s'applique à la station
+  (`z ∈ [-2, 182] m`, `r ≤ 128 m`) pour ne pas cuire la Nasse en approche spatiale devant la voile,
+  tandis que `eclairementOmbrelle` continue de piloter l'image partout. Le semis décoratif
+  (`src/monde/decor.ts`) se centre sur la nacelle (`z = 156 m, r = 60 m`) et exclut la voile, `om14`
+  et le Quai d'ombre (`om2`), laissant la face solaire noire nue.
 - **Tests** (`tests/monde/ombrelle.test.ts`) : place, orientation, distance minimale, tableau des rayons
   à ±1 m, déchirure, appui des lieux `om1/om9/om5/om14/om2`, intégrité SDF, vrai `Joueur` qui survit
   dans `om14` jusqu'à `21:59` (et jusqu'à `r = 7,5 m`), mort au soleil hors de l'ombre, et vraie `Nasse`

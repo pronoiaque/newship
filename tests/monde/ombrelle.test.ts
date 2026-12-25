@@ -175,4 +175,16 @@ describe('L’Ombrelle : vrai Joueur et vraie Nasse', () => {
     expect(v.vol).toBe('IMPACT');
     expect(v.chaleur).toBe(1);
   });
+
+  it('en approche spatiale devant la voile, la Nasse ne brûle pas encore', () => {
+    const v = new Vaisseau(monde, {
+      corps: 'ombrelle',
+      p: v3(70, 120, -200),
+      v: v3(),
+      q: qRegard(v3(0, 0, 1), v3(0, 1, 0)),
+    });
+    for (let t = 390; t < 410; t += 0.1) v.pas(0.1, t, commandesNeutres());
+    expect(v.chaleur).toBe(0);
+    expect(v.degats).toBe(0);
+  });
 });

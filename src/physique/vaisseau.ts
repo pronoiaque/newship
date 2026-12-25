@@ -1,4 +1,4 @@
-import { ATMOSPHERES, CENDRE, OURLET, SOI, VAISSEAU } from '../config/valeurs';
+import { ATMOSPHERES, CENDRE, OMBRELLE, OURLET, SOI, VAISSEAU } from '../config/valeurs';
 import { type Vec3, add, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
 import {
   type Quat,
@@ -284,7 +284,9 @@ export class Vaisseau {
       this.vol === 'POSE'
         ? add(this.etat.p, scale(qAxes(this.etat.q).haut, -VAISSEAU.rayonCoque))
         : this.etat.p;
-    this.chaleur = pasSoleilOmbrelle(dt, om.eclairement(pTest, t), this.chaleur);
+    this.chaleur = om.expose(pTest)
+      ? pasSoleilOmbrelle(dt, om.eclairement(pTest, t), this.chaleur)
+      : Math.max(0, this.chaleur - dt / OMBRELLE.apaisement_s);
     if (this.chaleur >= 1) {
       this.detruire(t, 0);
       return true;

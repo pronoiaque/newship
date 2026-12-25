@@ -7,6 +7,7 @@ import {
   JOUEUR,
   PETITS,
   LISIERE,
+  OMBRELLE,
   REFLUX,
   SOUFFLET,
   TORRENT,
@@ -470,7 +471,9 @@ export class Joueur {
       } else this.brulure = Math.max(0, this.brulure - dt / CENDRE.apaisement_s);
     } else if (forme?.ombrelle && !this.abri) {
       const buste = add(p, scale(this.haut, JOUEUR.hauteur * 0.7));
-      this.brulure = pasSoleilOmbrelle(dt, forme.ombrelle.eclairement(buste, t), this.brulure);
+      this.brulure = forme.ombrelle.expose(buste)
+        ? pasSoleilOmbrelle(dt, forme.ombrelle.eclairement(buste, t), this.brulure)
+        : Math.max(0, this.brulure - dt / OMBRELLE.apaisement_s);
       if (this.brulure >= 1) this.mort ??= 'soleil';
     } else this.brulure = Math.max(0, this.brulure - dt / CENDRE.apaisement_s);
   }
