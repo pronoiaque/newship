@@ -1196,6 +1196,25 @@ export const DIEGESE = {
   plaque_rad: 0.42,
 } as const;
 
+// [batir] — demeures à visiter (EVO-17, docs/BATIR.md).
+export const BATIR = {
+  /** Portée de la main sur une porte (m, depuis l'œil). */
+  portee_m: 1.6,
+  /** Raccord de la terrasse avec le relief, tour de maison laissé plat (m). */
+  raccord_m: 6,
+  tour_m: 1.2,
+  /** Échelles : vitesse (m/s), distance où l'on a prise (m). */
+  echelle_ms: 1.5,
+  prise_m: 0.45,
+  /** L'intérieur se dessine à moins de cette distance (m), et de tant de fois l'ouverture. */
+  interieur_m: 45,
+  /** Au-delà, la maison n'est plus dessinée (m). */
+  vue_m: 700,
+  /** Temps donné par image au maillage d'une maison qui apparaît (ms). */
+  maillage_ms: 3,
+  parTaille: 40,
+} as const;
+
 // [voix] — voix enregistrées (docs/VOIX.md).
 export const VOIX = {
   /** Encodage Opus mono (kbit/s) et plafond de l'ensemble des fichiers (Mo). */
