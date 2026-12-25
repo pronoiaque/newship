@@ -150,6 +150,7 @@ Les tests : `tests/monde/lisiereCite.test.ts` et `lisiereDemeures.test.ts`, avec
 - **La glace ne revient jamais sur li2 dans la boucle.** Mesuré à la tour : 24 m jusque vers 8:20,
   19,8 m à 9:10, 11,3 m à 10:00, 3,1 m à 10:50, rien à 11:30. « Avant que le givre ne referme » est donc
   lu comme la fenêtre de la fiche, qui se ferme à 13:00 (780 s) : le test aller-retour s'y tient.
+  En courant, du haut de la tour à li11 : 34 s ; aller et retour : 69 s.
 - **La tour garde sa tiédeur** : la glace l'entoure sans entrer. C'est un puits sec, au dessin comme au
   contact. Une chemise de glace, vue par les fenêtres, descend avec la fonte.
 - La première tour passe de 34 à 24 m de treillis et s'élargit à 8,6 m au pied, pour tenir une vraie tour
