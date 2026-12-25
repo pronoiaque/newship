@@ -20,7 +20,7 @@
     {
       "id": "ou2",
       "voix": "carnet",
-      "description": "Le sol s’arrête d’un coup. Un gouffre aux bords déchirés, des fils qui pendent dans le noir, longs comme des cordes de puits. D’en bas monte une odeur de laine et d’huile. Je teste un fil. Il tient.",
+      "description": "Le sol s’arrête d’un coup. Un gouffre aux bords déchirés, des fils qui pendent dans le noir, longs comme des cordes de puits. Une rampe est taillée dans la paroi et tourne en descendant. D’en bas monte une odeur de laine et d’huile.",
       "titre": "Croquis du puits",
       "fragment": "Le pan de la douzième minute a crevé le sol ici même. Je note ce que je vois en descendant : de l’étoffe, du feutre, encore de l’étoffe, et au fond un tunnel voûté. Par terre, des navettes cassées, des bouts de chaîne. Au loin, un claquement régulier que je connais de Claie. Des métiers à tisser. Le tunnel y va tout droit.",
       "porte": [
@@ -29,7 +29,7 @@
       "variantes": [
         {
           "description": "Des fibres retombent encore et me collent aux cils. Au milieu des dunes, un trou que je n’avais pas vu d’en haut. Les parois sont en tissu, épaisses, effilochées. Il en sort de l’air tiède.",
-          "fragment": "Pour le retrouver : c’est le deuxième trou, celui de la douzième minute. Descendre par les fils pendants. En bas, une galerie, des crochets au mur, une bobine à chaque crochet. À l’embranchement, une flèche brodée et un petit dessin de métier à tisser. J’écoute dans le sens de la flèche. Ça claque, loin, en cadence. Les ateliers sont par là."
+          "fragment": "Pour le retrouver : c’est le deuxième trou, celui de la douzième minute. Descendre par la rampe. En bas, une galerie, des crochets au mur, une bobine à chaque crochet. À l’embranchement, une flèche brodée et un petit dessin de métier à tisser. J’écoute dans le sens de la flèche. Ça claque, loin, en cadence. Les ateliers sont par là."
         }
       ]
     },
@@ -52,9 +52,9 @@
     {
       "id": "ou4",
       "voix": "tisserand",
-      "description": "Un trou aux bords francs. Les fils pendants se balancent encore. En travers, un lambeau de l’anneau, avec des signes brodés à l’or, assez gros pour être lus de loin.",
+      "description": "Un trou aux bords francs. Les fils pendants se balancent encore, et une rampe descend le long de la paroi. En travers, un lambeau de l’anneau, avec des signes brodés à l’or, assez gros pour être lus de loin.",
       "titre": "Le lambeau brodé",
-      "fragment": "À l’équipe du matin. Le premier pan tombe à six minutes et demie, et il tombe là exprès. Sous ce carré d’étoffe, il y a la salle où nous rangeons les plans. Descendez par les fils, le couloir est court. Les plans sont tendus sur des cadres. Ne les roulez pas, ne les repliez pas. Et essuyez-vous les pieds, la dernière fois c’était une honte.",
+      "fragment": "À l’équipe du matin. Le premier pan tombe à six minutes et demie, et il tombe là exprès. Sous ce carré d’étoffe, il y a la salle où nous rangeons les plans. Descendez par la rampe, le couloir est court. Les plans sont tendus sur des cadres. Ne les roulez pas, ne les repliez pas. Et essuyez-vous les pieds, la dernière fois c’était une honte.",
       "porte": [
         "K-ou4"
       ],
@@ -231,14 +231,14 @@
       "voix": "carnet",
       "description": "La porte est un hexagone dans un hexagone. Tout autour, de petites lampes rondes. L’ombre d’Ourlet monte sur la coque, me passe dessus, et le froid mord. Les six battants s’écartent.",
       "titre": "La note du sas",
-      "fragment": "J’ai compté à partir de l’instant où l’ombre d’Ourlet a touché la coque. Les battants s’ouvrent. À trente, les lampes pâlissent. À quarante secondes, clac, et ce clac-là couperait une botte. J’en ai la marque au talon. Trop tard pour cette fois. L’ombre revient à chaque tour de lune, toutes les cinq minutes. Ne pas hésiter sur le seuil. Ne pas retourner chercher sa lanterne.",
+      "fragment": "J’ai compté à partir de l’instant où l’ombre d’Ourlet a touché la coque. Les battants s’ouvrent. Passé trente, les lampes pâlissent. Vers quarante, clac, et ce clac-là couperait une botte. J’en ai la marque au talon. Le matin, il vient plus tôt. L’ombre revient à chaque tour de lune, toutes les cinq minutes. Ne pas hésiter sur le seuil. Ne pas retourner chercher sa lanterne.",
       "porte": [
         "K-ma2"
       ],
       "variantes": [
         {
           "description": "Six battants de métal pâle, minces comme des feuilles. Sur le cadre, une frise de quarante points, et une petite lumière qui saute de l’un au suivant. Derrière, un couloir. Devant, le noir complet.",
-          "fragment": "La lumière part du premier point quand la lune entre dans l’ombre de sa planète, toutes les cinq minutes. Un point par seconde. Au quarantième, le sas se referme, sur du vide ou sur quelqu’un. J’ai glissé un brin d’osier pour voir. Il m’en reste la moitié. Donc : attendre l’ombre tout contre la porte, puis filer dès le premier point."
+          "fragment": "La lumière part du premier point quand la lune entre dans l’ombre de sa planète, toutes les cinq minutes. Un point par seconde. Vers le quarantième, parfois avant, le sas se referme, sur du vide ou sur quelqu’un. J’ai glissé un brin d’osier pour voir. Il m’en reste la moitié. Donc : attendre l’ombre tout contre la porte, puis filer dès le premier point."
         }
       ]
     },
