@@ -41,6 +41,7 @@ import { type OuvragesRemous, batirRemous } from '../mondes/remous';
 import { type Jets, ouvragesEscarbille } from '../mondes/escarbille';
 import { type Banquise, habillerFrimas } from '../mondes/frimas';
 import { Emetteur, ancresBalise, champBalise } from '../mondes/balise';
+import { habillerBalise } from '../mondes/baliseSalles';
 import { Fresques } from '../mondes/gresil';
 import { Epave, habillerCarene, tourCarene } from '../mondes/carene';
 import { OuvragesDerive } from '../mondes/ouvragesDerive';
@@ -842,6 +843,7 @@ export class Formes {
         v.emission = [0.3, 0.32, 0.38];
         v.ancres = ancresBalise(R);
         v.emetteur = new Emetteur(R, Number(d.mecanique.alignement_s));
+        habillerBalise(v, R);
         return v;
       }
       case 'ombrelle': {

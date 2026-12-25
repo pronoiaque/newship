@@ -125,11 +125,31 @@ rideaux, une pour le givre d'altitude, jamais davantage. CPU : 3 ms.
   Elle passe maintenant de 6 à 13° au-dessus. Les lieux n'ont pas bougé sur la lune.
 - **La Balise** pivote de 110° depuis le réveil. Elle montre la Graine par un bout et émet par l'autre.
 
+## Choix faits en codant (EVO-17e — la Balise)
+
+- **Salles tisserandes sur le volume de la Balise** (`src/monde/mondes/baliseSalles.ts`, valeurs
+  `BALISE_SALLES`, affichage `f.batis` branché pour les volumes dans `src/rendu/vueCorps.ts`).
+- **La Salle d'émission (ba2)** : posée au fond intérieur de la tour creuse (`y = −12,4 m`, `z = −54 m`,
+  socle descendant à `−13,3 m` pour épouser la paroi concave sans laisser de jour). Hauteur bornée à 5,8 m
+  pour laisser l'axe central du tube grand ouvert (vol en apesanteur et faisceau de 20:30). Deux portes
+  `iris` (`entree` côté ba3, `sortie-vide` côté ba4), entonnoir de quatre anneaux de fils convergents,
+  berceau du journal avec trace chaude de résine, pupitre (`ba2`), deux rayonnages et siège haut.
+  30 220 triangles, maillage 388 ms, pas du joueur 0,30 ms, 2 portes, 1 pièce.
+- **La Chambre de veille (ba5)** : chambre ronde (rayon 3,9 m, hauteur 4,6 m) accrochée à la peau `−Z` de
+  l'anneau (`y = 96,8 m`, `z = −12,8 m`, socle prolongé vers l'arrière jusque dans le tore), grande fenêtre
+  parabolique face au vide étoilé avec quatorze encoches de siècles sur l'allège, une seule couche tournée
+  vers la fenêtre, une table haute portant la tasse oubliée, les feuilles de fil cousues ensemble et la lampe
+  laissée allumée, un seul siège haut, un rayonnage d'écheveaux roux, et le clou d'ivoire ceint du fil roux.
+  Porte `iris` latérale repérée par une demi-arche de fil. 25 108 triangles, maillage 445 ms, pas du joueur
+  0,47 ms, 1 porte, 1 pièce.
+- Les ancres `ba2` et `ba5` sont recalées sur le plancher de leur salle dans `habillerBalise`.
+
 ## Reste
 
 - **Les sphères de fr7** ne se voient pas dans les fentes après 18:00, et l'eau noire n'y suinte pas.
-- **Sons** : ni le crissement d'un mur qui pousse, ni la glace qui travaille.
+- **Sons** : ni le crissement d'un mur qui pousse, ni la glace qui travaille, ni les portes de la Balise.
 - **Le voile de givre** de la haute atmosphère et l'alourdissement de la Nasse ne sont pas dessinés.
 - **L'Errante** (dernière part de A-44) n'est pas commencée.
-- **gs3 à gs5** n'ont pas de décor propre ; **ba2 à ba5** ont une place dans la tour, pas de mobilier.
+- **gs3 à gs5** n'ont pas de décor propre ; **ba3 et ba4** ont une place dans la tour, pas encore de mobilier
+  propre.
 - **Images par seconde** : non mesurées sur une vraie carte graphique.

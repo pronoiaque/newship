@@ -281,6 +281,7 @@ export class VueCorps {
       if (f.maille && dist < 6 * f.rayon)
         this.sas ??= new VueMaille(this.scene, f.maille, this.racine);
       this.sas?.mettreAJour(t, dist < 6 * f.rayon);
+      if (f.batis) (this.batis ??= new VueBatis(this.scene, f.batis, this.racine, undefined, VueCorps.atelier && { file: VueCorps.atelier, corps: f.id })).mettreAJour(camLocal, t); // prettier-ignore
       const proche = !!this.volume && px > 25;
       this.volume?.setEnabled(proche);
       this.imposteur?.setEnabled(!proche);
