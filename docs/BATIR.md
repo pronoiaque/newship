@@ -228,6 +228,9 @@ Six bâtiments sur Osier, dans `src/monde/batir/vanniers/`. On y va avec `?aller
 | `cabane-de-rotin` (os8) | derrière Rotin | Vime en rouge sur la carte, son bol bleu, son lit au grenier | `55.60,85.33` |
 | `musee-bas` (os9) | sous la Hune, à demi enterré | huit brins de fil, huit étiquettes qui se trompent | `17.32,-98.98` |
 
+![La salle aux cinq bols](img/demeure-cinq-bols.jpg)
+![La cabane de Rotin](img/demeure-cabane-rotin.jpg)
+
 - `kit.ts` porte les formes communes : coque ronde, balcon, échelle, meuble adossé.
 - La réserve du musée est fermée. Elle s'ouvre seule de 5 min 40 à 10 min 10 ; le reste du temps, on la pousse.
 - Les secrets et leurs conditions n'ont pas changé. Seul l'objet à lire est passé à l'intérieur.
