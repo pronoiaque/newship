@@ -77,6 +77,10 @@ de compétences : **seulement du savoir**.
 |---|---|
 | ![Graine](docs/img/graine.jpg) | ![Rouet](docs/img/rouet.jpg) |
 
+| 🎀 **Ourlet** : les rubans de l'anneau, à midi | 🕳️ Le puits que la chute a ouvert |
+|---|---|
+| ![Ourlet](docs/img/ourlet.jpg) | ![Puits](docs/img/puits.jpg) |
+
 | ☀️ **La Veilleuse**, deux minutes avant la fin | ⌨️ Toutes les commandes se règlent (**F1**) |
 |---|---|
 | ![Veilleuse](docs/img/veilleuse.jpg) | ![Commandes](docs/img/commandes.jpg) |
@@ -155,10 +159,11 @@ menu **F1**, ajoutent les autres.
 | 🔥 | **EVO-15** Cendre : une nuit à suivre en courant | 🔧 jouable, finitions |
 | 🧶 | **EVO-12** La Bourre et les petits corps : quatre outils géants, une école d'apesanteur | ✅ livré |
 | 🌰 | **EVO-14** La Graine : trois accords à jouer, une boucle tissée sous tes yeux | 🔧 jouable, finitions |
-| 🧵 | **EVO-11 et 13** Ourlet, Carène et Dérive | 🔧 en cours |
+| 🧵 | **EVO-11** Ourlet et Maille : un anneau d'étoffe qui tombe du ciel, un sas qui n'ouvre qu'à l'ombre | 🔧 jouable, finitions |
+| ⚓ | **EVO-13** Carène et Dérive | 🔧 en cours |
 | 🌌 | **EVO-15 et 16** L'Ombrelle, Frimas et les Confins | ⏳ à faire |
 
-**32 des 43 lieux du chemin critique** ont déjà leur vraie forme. Le détail est dans
+**37 des 43 lieux du chemin critique** ont déjà leur vraie forme. Le détail est dans
 [`TACHES-RESTANTES.md`](docs/TACHES-RESTANTES.md).
 
 ## 📚 Documentation

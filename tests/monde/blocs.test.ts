@@ -230,6 +230,7 @@ describe('niveaux de détail (ArbreBlocs)', () => {
     expect(w.id).toBe(7);
     expect(w.positions).toEqual(direct.positions);
     expect(w.indices).toEqual(direct.indices);
-    expect(fabriquerBloc(monde, { id: 8, corps: 'maille', bloc: { niveau: 0, ix: 0, iy: 0, iz: 0 }, t: 0 })).toEqual({ id: 8, vide: true }); // prettier-ignore
+    // Entre le noyau et la coque, loin de la passerelle : rien à dessiner.
+    expect(fabriquerBloc(monde, { id: 8, corps: 'maille', bloc: { niveau: 0, ix: 1, iy: 1, iz: 0 }, t: 0 })).toEqual({ id: 8, vide: true }); // prettier-ignore
   });
 });
