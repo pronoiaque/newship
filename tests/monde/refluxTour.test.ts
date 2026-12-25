@@ -64,4 +64,8 @@ describe('Reflux : la Tour d’écoute inverse', () => {
     expect(dansLaSalle('dedans-uni')).toBeGreaterThan(100);
     expect(dansLaSalle('coque-uni')).toBe(0);
   });
+
+  it('du sommet, on voit l’escalier par la trémie', () => {
+    expect(b.interieurVisible(b.versCorps(v3(-4.2, 14.6, -1.5)), 600)).toBe(true);
+  });
 });

@@ -119,6 +119,9 @@ export const TOUR_ECOUTE: Plan = {
 /** re7 se lit au sommet, devant la conque (repère du plan). */
 export const LIEU_RE7: Vec3 = v3(...pt(1.2, 235, 3 * H + 0.01));
 
+/** Milieu de la trémie de la terrasse. */
+export const TREMIE_TOUR: Vec3 = v3(...pt(4.5, 196, 3 * H));
+
 /** Une porte que personne n'a touchée claque dès qu'on arrive. `p` : les pieds (repère du corps). */
 export function claquer(b: Bati, p: Vec3, t: number): void {
   if (b.loin(p) > 0) return;

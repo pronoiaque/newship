@@ -36,6 +36,8 @@ const HAUT = v3(0, 1, 0);
 /** Épaisseurs (m) : mur, plancher, toit, battant ; saillie du cadre. */
 export const EPAISSEUR = { mur: 0.16, plancher: 0.12, toit: 0.12, battant: 0.06, cadre: 0.03 };
 const JEU = 0.005;
+/** De plus sur un mur courbe : ses facettes et celles du battant ne tombent pas au même endroit. */
+const JEU_COURBE = 0.03;
 
 /** Direction (repère du plan) d'un angle en degrés. */
 export const versAngle = (deg: number): Vec3 => v3(Math.cos(deg * RAD), 0, Math.sin(deg * RAD));
@@ -274,7 +276,7 @@ export function compiler(plan: Plan): PlanCompile {
     let ouvert: PoseBattant | null = null;
     if (def.genre === 'coulissante' && repere.genre === 'arc') {
       // Porte courbe : elle tourne autour de l'axe du mur.
-      const r = repere.r + vers * ecart;
+      const r = repere.r + vers * (ecart + JEU_COURBE);
       const cu = u * (r / repere.r);
       battant = { forme: 'plaque', repere: { ...repere, r }, contour: contourEn(cu, pied.y), trous: [], e: EPAISSEUR.battant }; // prettier-ignore
       ouvert = { axe: [repere.cx, repere.cz], angle: (cote * (o.l + 0.22)) / r, glisse: v3() };

@@ -9,7 +9,7 @@ import type { OuvertureCompilee } from '../batir/compiler';
 import type { Piece } from '../mobiles';
 import { BIBLIOTHEQUE, LIEU_RE9, pierresBibliotheque } from './refluxBibliotheque';
 import { CHAMBRE_LECTURE, LIEU_RE12, MAISON_CITE, repas } from './refluxMaisons';
-import { LIEU_RE7, TOUR_ECOUTE, claquer } from './refluxTour';
+import { LIEU_RE7, TOUR_ECOUTE, TREMIE_TOUR, claquer } from './refluxTour';
 import type { SolReflux } from './solReflux';
 
 /** Rayon du terrain que les pierres de la Bibliothèque occupent (m). */
@@ -48,16 +48,14 @@ export function batirDemeures(
     { plan: TOUR_ECOUTE, dir: dir('re7'), vers: devant(dir('re7')), raccord_m: 4 },
     { plan: CHAMBRE_LECTURE, dir: dir('re12'), vers: devant(dir('re12')), raccord_m: 4 },
   ]).tous as unknown as [Bati, Bati, Bati, Bati];
-  // La rotonde est ouverte vers le haut : des étages et des tours, on voit ses rayons.
-  const vues = biblio.c.ouvertures as OuvertureCompilee[];
-  if (!vues.some((o) => o.nom === 'ciel'))
-    vues.push({
-      nom: 'ciel',
-      c: v3(0, B.etage_m, 0),
-      dehors: v3(0, 1, 0),
-      taille: 5.8,
-      porte: null,
-    });
+  // La rotonde est ouverte vers le haut, la Tour par sa trémie : de là aussi, on voit dedans.
+  const ciel = (b: Bati, c: Vec3, taille: number): void => {
+    const vues = b.c.ouvertures as OuvertureCompilee[];
+    if (!vues.some((o) => o.nom === 'ciel'))
+      vues.push({ nom: 'ciel', c, dehors: v3(0, 1, 0), taille, porte: null });
+  };
+  ciel(biblio, v3(0, B.etage_m, 0), 5.8);
+  ciel(tour, TREMIE_TOUR, 2);
   const libre = (d: Vec3): boolean => {
     const { x } = cite.local(d);
     return cite.angle(d) * e.rayon < 74 && x < -48.5;
