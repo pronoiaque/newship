@@ -19,12 +19,12 @@
 
 | Contenu | Mots |
 |---|---|
-| Lieux : 262, en deux versions (six en trois), soit 530 pages. Descriptions | 18 469 |
+| Lieux : 262, en deux versions (six en trois), soit 530 pages. Descriptions | 18 468 |
 | Fragments lus à voix haute : carnet 7 808, vannier 2 332, Vime 1 644 | 11 784 |
 | Fragments tisserands (babil, sans fichier) | 19 031 |
 | Dialogues : 212 répliques, dix fichiers | 3 586 |
 | Fins : 18 temps | 1 145 |
-| **Total des récits** | **54 015** |
+| **Total des récits** | **54 014** |
 | Connaissances (déjà enregistrées) | 3 515 |
 | **Reste à enregistrer** | **≈ 35 000 mots, soit ≈ 3 h 50 à 150 mots/min et ≈ 30 Mo** au poids mesuré des voix actuelles (0,125 Mo/min) |
 
