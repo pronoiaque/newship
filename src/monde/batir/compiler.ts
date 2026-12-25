@@ -228,8 +228,8 @@ export function compiler(plan: Plan): PlanCompile {
         return auSol && forme !== 'ronde' && forme !== 'hexagone' ? [[u - o.l / 2 - d, v - 1], [u + o.l / 2 + d, v - 1], ...trou.slice(2)] : trou; // prettier-ignore
       };
       const perce = percee(0);
-      // Sur un mur courbe, le mur s'arrête un doigt sous le cadre : leurs tranches, confondues, se mêlaient.
-      trous.push(repere.genre === 'arc' && o.cadre !== false ? percee(0.01) : perce);
+      // Le mur s'arrête un doigt sous le cadre : leurs tranches, confondues, se mêlaient.
+      trous.push(o.cadre !== false ? percee(0.01) : perce);
       const m = o.porte?.matiere ?? T.porte;
       if (o.cadre !== false) {
         const k = plan.famille === 'vannier' ? 0.07 : 0.1;
