@@ -192,6 +192,5 @@ export class Passager {
     j.cap = qRot(q, this.cap);
     j.normaleSol = qRot(q, HAUT);
     j.glisse = false;
-    j.dansFluide = false;
   }
 }

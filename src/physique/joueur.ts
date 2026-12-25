@@ -72,7 +72,6 @@ export class Joueur {
   /** 0 = indemne, 1 = mort. */
   blessure = 0;
   mort: string | null = null;
-  dansFluide = false;
   givre = 0;
   /** Écrasement sous la nappe de Soufflet : 0 à l'aise, 1 mort. */
   pression = 0;
@@ -207,6 +206,7 @@ export class Joueur {
     // --- Sol qui bouge (dalles de Reflux) : on part avec lui, et l'on marche par rapport à lui ---
     const mobiles = forme?.reflux?.mobiles;
     const porteur = this.auSol && mobiles ? this.porteur : null;
+    const banquise = forme?.banquise;
     const porte = porteur ? vitesseSol(porteur, e.p, t, dt, true) : v3();
     if (porteur) {
       // Une pierre qui bondit sous les pieds frappe comme une chute.
@@ -251,15 +251,13 @@ export class Joueur {
       this.auSol = false;
     }
 
-    // --- Atmosphère et fluide (océan de Frimas : non portant, freine et givre) ---
+    // --- Atmosphère, et froid de Frimas : la visière givre, une faille tue ---
     const atm = ATMOSPHERES[e.corps];
-    const rp = length(e.p);
-    this.dansFluide = !!forme?.fluide && rp < forme.fluide.rayon && forme.sdf(e.p, t) > 0;
-    if (this.dansFluide && forme?.fluide) {
-      v = scale(v, Math.exp(-forme.fluide.viscosite * dt));
-      v = add(v, scale(g, -0.85 * dt));
-      if (forme.fluide.givrant) this.givre = Math.min(1, this.givre + dt / 60);
-    } else this.givre = Math.max(0, this.givre - dt / 30);
+    const froid = this.abri ? undefined : banquise?.froid(e.p, t);
+    this.givre =
+      froid && this.givre < froid.part
+        ? Math.min(froid.part, this.givre + dt / froid.temps_s)
+        : Math.max(froid?.part ?? 0, this.givre - dt / 30);
     const respirable =
       this.abri ||
       (!!atm?.respirable &&

@@ -79,12 +79,6 @@ export class Evenements {
     return Array.isArray(c) ? c.filter((x) => t >= Number(x)).length : 0;
   }
 
-  /** Les îles de Frimas : 1 à flot, 0 coulées (descente sur 20 s). */
-  ilesFrimas(t: number): number {
-    const t0 = num(this.m('frimas').iles_coulent_s, 1080);
-    return 1 - Math.min(1, Math.max(0, (t - t0) / 20));
-  }
-
   /** Le cocon de la Graine est ouvert (périastre). */
   coconOuvert(t: number): boolean {
     const [a, b] = paire(this.m('graine').cocon_ouvert_s, [1140, 1290]);
@@ -151,7 +145,7 @@ export class Evenements {
       {
         t: v('frimas', 'iles_coulent_s', 1080),
         corps: 'frimas',
-        texte: 'Les îles de Frimas coulent',
+        texte: 'La glace de Frimas cède',
       },
       { t: coc[0], corps: 'graine', texte: 'Le cocon de la Graine s’ouvre' },
       {

@@ -9,7 +9,7 @@ import {
   directionCube,
   directionTuile,
 } from '../../src/monde/forme/maillage';
-import { length, normalize, scale } from '../../src/physics/vec3';
+import { length, scale } from '../../src/physics/vec3';
 import { Bruit } from '../../src/monde/forme/bruit';
 import { fonduSoi } from '../../src/monde/champ';
 
@@ -128,25 +128,6 @@ describe('formes procédurales (EVO-05)', () => {
     }
     expect(f.version!(ouvert)).toBe('ouvert');
     expect(f.version!(ferme)).toBe('ferme');
-  });
-
-  it('les îles de Frimas coulent à 1080 s', () => {
-    const f = monde.formes.get('frimas')!;
-    let max0 = -Infinity;
-    let max1 = -Infinity;
-    for (let i = 0; i < 400; i++) {
-      // Hors banquise polaire : seules les îles comptent.
-      const d = normalize({
-        x: Math.sin(i * 1.3),
-        y: Math.cos(i * 0.7) * 0.4,
-        z: Math.cos(i * 2.1),
-      });
-      if (Math.abs(d.y) > 0.7) continue;
-      max0 = Math.max(max0, f.hauteur!(d, 0));
-      max1 = Math.max(max1, f.hauteur!(d, 1200));
-    }
-    expect(max1).toBeLessThan(max0);
-    expect(f.fluide).toBeDefined();
   });
 
   it('gravité 1/r dans la zone d’influence, fondue entre 10 R et 15 R', () => {

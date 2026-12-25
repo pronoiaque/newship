@@ -90,7 +90,6 @@ export class VueSysteme {
   private readonly fond: Mesh;
   readonly vaisseau: TransformNode;
   readonly nasse: VueNasse;
-  private derniereIles = 1;
 
   constructor(
     private readonly scene: Scene,
@@ -299,13 +298,6 @@ export class VueSysteme {
     this.halo.position.copyFrom(this.etoile.position);
     this.halo.scaling.setAll(rE / m.rails.def('veilleuse').rayon);
     this.lumiere.position.copyFrom(this.etoile.position);
-
-    // Îles de Frimas : on renouvelle les tuiles par paliers pendant qu'elles coulent.
-    const iles = m.ev.ilesFrimas(t);
-    if (Math.abs(iles - this.derniereIles) > 0.1) {
-      this.corps.get('frimas')?.invalider();
-      this.derniereIles = iles;
-    }
 
     // Ordre : les corps les plus proches d'abord (ils consomment le budget en premier).
     const ordre = [...this.corps.entries()]

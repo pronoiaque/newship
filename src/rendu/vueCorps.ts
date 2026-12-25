@@ -27,6 +27,8 @@ import { VueCoeur } from './cavite';
 import { PluginLisiere } from './materiaux/lisiere';
 import { PluginCendre } from './materiaux/cendre';
 import { VueCendre } from './cendre';
+import { PluginFrimas } from './materiaux/frimas';
+import { VueFrimas } from './frimas';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
@@ -37,6 +39,8 @@ import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
 import { NUIT, VueReflux } from './reflux';
 
+/** Les murs de Frimas et ses blocs échoués dépassent de l'horizon (rad). */
+const HORIZON_FRIMAS = 0.12;
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
 const RACINE = /^\d\/0\//;
 const cle = (k: CleTuile): string => `${k.face}/${k.niveau}/${k.ix}/${k.iy}`;
@@ -62,8 +66,6 @@ export class VueCorps {
   static atelier: AtelierTuiles | null = null;
   /** Tuiles demandées à l'atelier, pas encore revenues. */
   private readonly enVol = new Set<string>();
-  /** Incrémentée à chaque invalidation : les tuiles d'une génération passée sont jetées. */
-  private generation = 0;
   /** Dernière position de la caméra dans le repère du corps (végétation, etc.). */
   camLocal: Vec3 = { x: 0, y: 0, z: 0 };
   private readonly tuiles = new Map<string, Tuile>();
@@ -83,6 +85,9 @@ export class VueCorps {
   /** Sol daté de Cendre (EVO-15), et ce qui y vit. */
   private readonly feuillets: PluginCendre | null = null;
   private cendre: VueCendre | null = null;
+  /** Banquise, murs et aurores de Frimas (EVO-16). */
+  private readonly glace: PluginFrimas | null = null;
+  private aurores: VueFrimas | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
@@ -113,6 +118,7 @@ export class VueCorps {
     // Écorce : sol triplanaire à quatre matières (EVO-06 S1).
     if (forme.givre) this.aube = new PluginLisiere(this.materiau);
     else if (forme.epluche) this.feuillets = new PluginCendre(this.materiau);
+    else if (forme.banquise) this.glace = new PluginFrimas(this.materiau, forme.banquise);
     else if (forme.croute || forme.interne)
       this.cristal = forme.interne
         ? new PluginCavite(this.materiau)
@@ -197,6 +203,11 @@ export class VueCorps {
         );
       this.cendre?.mettreAJour(camLocal, t, pres);
     }
+    if (this.glace && f.banquise) {
+      this.glace.t = t;
+      this.aurores ??= new VueFrimas(this.scene, f.banquise, this.racine);
+      this.aurores.mettreAJour(t, dist < 5 * f.rayon);
+    }
     if (f.structures) {
       const pres = dist < 5 * f.rayon;
       if (pres && !this.ouvrages)
@@ -245,7 +256,10 @@ export class VueCorps {
     const visible = (dirT: Vec3, demiAngle: number): boolean =>
       f.interne ||
       Math.acos(Math.max(-1, Math.min(1, dot(dirT, camDir)))) <=
-        horizon + demiAngle + (f.creusements?.margeHorizon(dirT, demiAngle) ?? 0);
+        horizon +
+          demiAngle +
+          (f.banquise ? HORIZON_FRIMAS : 0) +
+          (f.creusements?.margeHorizon(dirT, demiAngle) ?? 0);
     const choisies: CleTuile[] = [];
     // Raffinement par ordre d'erreur à l'écran : quand le plafond est atteint, ce sont les tuiles
     // lointaines qui restent grossières, jamais le sol sous les pieds.
@@ -382,9 +396,7 @@ export class VueCorps {
     const c = cle(k);
     if (this.tuiles.has(c) || this.enVol.has(c)) return;
     this.enVol.add(c);
-    const gen = this.generation;
     void atelier.demander(this.forme.id, k, RELIEF.segmentsTuile, t).then((m) => {
-      if (gen !== this.generation) return;
       this.enVol.delete(c);
       if (!m || this.tuiles.has(c) || this.racine.isDisposed()) return;
       this.ajouter(c, m, m.solLocal);
@@ -417,14 +429,6 @@ export class VueCorps {
     this.ajouter(cle(k), m, attributSol(m.positions, m.centre, this.forme.rayon));
     budget.restantMs -= performance.now() - t0;
     budget.tuilesFrame++;
-  }
-
-  /** Les formes datées d'écorce (îles de Frimas) : on reconstruit les tuiles de temps en temps. */
-  invalider(): void {
-    for (const tu of this.tuiles.values()) tu.mesh.dispose();
-    this.tuiles.clear();
-    this.enVol.clear();
-    this.generation++;
   }
 
   setEnabled(on: boolean): void {

@@ -87,7 +87,6 @@ export function objetsCellule(
       return scale(d, forme.rayon + h(d, t));
     };
     const centre = sol(0, 0);
-    if (forme.fluide && length(centre) < forme.fluide.rayon + 0.5) continue;
     const bords = [sol(1, 0), sol(0, 1), sol(-1, 0), sol(0, -1)] as const;
     let nn = normalize(cross(sub(bords[0], bords[2]), sub(bords[1], bords[3])));
     if (dot(nn, dir) < 0) nn = scale(nn, -1);
