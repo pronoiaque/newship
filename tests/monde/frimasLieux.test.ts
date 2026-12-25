@@ -4,8 +4,9 @@ import { FRIMAS, SUPPORTS } from '../../src/config/valeurs';
 import type { Universe } from '../../src/content/schema';
 import { lieuAPortee, poserLieux } from '../../src/jeu/lieux';
 import { Monde } from '../../src/monde/monde';
+import { ASCENSEUR_X, EPAIS_M, sdPlancher } from '../../src/monde/mondes/ouvragesFrimas';
 import { placerSupports, supportAPortee } from '../../src/monde/supports';
-import { type Vec3, dot, length, normalize, scale, sub } from '../../src/physics/vec3';
+import { type Vec3, add, cross, dot, length, normalize, scale, sub } from '../../src/physics/vec3';
 import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
 
 const u = universe as unknown as Universe;
@@ -92,5 +93,103 @@ describe('Frimas : 18:00, la glace cède', () => {
       }
     }
     expect(neuves).toBeGreaterThan(20);
+  });
+});
+
+describe('Frimas : la Station de glace', () => {
+  const c = o.cale('fr4');
+  const pied = c.pt(ASCENSEUR_X, 0, 0);
+  const passage = (): number => {
+    const l = b.aurores.longitude(normalize(pied));
+    const t = (l * FRIMAS.tour_s) / (2 * Math.PI);
+    return t - 240 * Math.floor(t / 240) + 240;
+  };
+
+  it('un scaphandre immobile au pied est porté à hauteur du plancher, puis y marche', () => {
+    const t0 = passage();
+    const j = poser(pied, t0 - 5);
+    const bas = length(j.etat.p);
+    let t = attendre(j, t0 - 5, t0 + 25);
+    expect(j.mort).toBeNull();
+    expect(j.auSol).toBe(true);
+    expect(length(j.etat.p) - bas).toBeGreaterThan(FRIMAS.station.haut_m - 0.6);
+    t = marcher(j, lieu('fr4'), t, t0 + 78);
+    expect(length(sub(j.etat.p, lieu('fr4')))).toBeLessThan(1.6);
+    // Le mur retombe : la Station, elle, reste en l'air, et l'on y est à l'abri du froid.
+    t = attendre(j, t, t0 + 200);
+    expect(length(j.etat.p) - bas).toBeGreaterThan(FRIMAS.station.haut_m - 0.6);
+    expect(j.givre).toBeLessThan(0.02);
+    for (const id of ['fr5', 'fr4', 'fr6']) {
+      t = marcher(j, lieu(id), t, t + 40);
+      expect(length(sub(j.etat.p, lieu(id))), id).toBeLessThan(1.6);
+      expect(supports.find((s) => s.lieu === id)).toBeDefined();
+    }
+  });
+
+  it('sans mur, le plancher est hors d’atteinte d’un saut', () => {
+    const t = passage() - 5;
+    expect(b.hauteur(normalize(pied), t)).toBeLessThan(c.sol + 0.5);
+    for (const p of o.planchers) expect(sdPlancher(pied, p)).toBeGreaterThan(8);
+    expect(EPAIS_M).toBeGreaterThan(0.2);
+  });
+});
+
+describe('Frimas : les autres lieux', () => {
+  it('le Cimetière : trente sphères, un sol plat au milieu, une entrée du côté des Aurores-fils', () => {
+    expect(o.graines).toHaveLength(30);
+    for (const g of o.graines) expect(f.sdf(g.c, 0)).toBeCloseTo(-g.r, 1);
+    const c = o.cale('fr8');
+    const vers = c.rep.local(b.aurores.pole);
+    const j = poser(c.pt((75 * vers.x) / vers.s, (75 * vers.z) / vers.s, 0), 100);
+    marcher(j, lieu('fr8'), 100, 140, 3);
+    expect(length(sub(j.etat.p, lieu('fr8')))).toBeLessThan(3.1);
+  });
+
+  it('le Pôle chantant : des aiguilles de 5 à 18 m, où l’on circule', () => {
+    const pole = f.structures!.ouvrages.find((x) => x.nom === 'pole-chantant')!;
+    expect(pole.segments).toHaveLength(FRIMAS.aiguilles);
+    for (const s of pole.segments) {
+      const h = length(s.b) - length(s.a) - 1;
+      expect(h).toBeGreaterThan(4.5);
+      expect(h).toBeLessThan(18.5);
+    }
+    const c = o.cale('fr10');
+    const j = poser(c.pt(45, 0, 0), 100);
+    marcher(j, lieu('fr10'), 100, 150, 5);
+    expect(length(sub(j.etat.p, lieu('fr10')))).toBeLessThan(5.1);
+  });
+
+  it('le Nœud : la coupole se dresse au passage d’un rideau, sans jamais emprisonner', () => {
+    const n = o.axeNoeud;
+    const l = b.aurores.longitude(n);
+    const t0 = 240 + (((l * 720) / (2 * Math.PI)) % 240);
+    expect(o.descenteNoeud(t0 + 40)).toBeCloseTo(0, 6);
+    expect(o.descenteNoeud(t0 - 10)).toBeLessThan(-FRIMAS.noeud.haut_m);
+    // Un scaphandre au centre voit les fils monter autour de lui, et il ressort entre eux.
+    const j = poser(lieu('fr9'), t0 - 5);
+    const t = attendre(j, t0 - 5, t0 + 30);
+    expect(j.mort).toBeNull();
+    const c = o.cale('fr9');
+    const u = normalize(cross(n, { x: 0, y: 1, z: 0 }));
+    let sorti = 0;
+    for (let k = 0; k < 6 && !sorti; k++) {
+      const a = (k * Math.PI) / 3 + 0.17;
+      const l2 = c.rep.local(normalize(add(n, scale(u, 0.05))));
+      const s = 40 / l2.s;
+      const but = c.pt(s * (l2.x * Math.cos(a) - l2.z * Math.sin(a)), s * (l2.x * Math.sin(a) + l2.z * Math.cos(a)), 0); // prettier-ignore
+      const g = poser(lieu('fr9'), t);
+      marcher(g, but, t, t + 16, 2);
+      if (c.rep.local(normalize(g.etat.p)).s > 34) sorti++;
+    }
+    expect(sorti).toBeGreaterThan(0);
+    attendre(j, t, t0 + 130);
+    expect(j.mort).toBeNull();
+  });
+
+  it('tout lieu de Frimas est posé sur quelque chose de solide', () => {
+    for (const l of lieux.filter((x) => x.corps === 'frimas')) {
+      const s = f.sec!.sdf(l.p, 0);
+      expect(Math.abs(s), l.id).toBeLessThan(3.2);
+    }
   });
 });
