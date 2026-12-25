@@ -322,7 +322,8 @@ function decouper(m: Maillage, garde: (p: Vec3) => number, debutJupes: number): 
  * Surface nets : maillage d'une forme quelconque (grottes, structures, corps non sphériques)
  * dans le cube [-B, B]³ découpé en n³ cellules.
  */
-export function surfaceNets(forme: Forme, n: number, t: number): Maillage {
+export function surfaceNets(entiere: Forme, n: number, t: number): Maillage {
+  const forme = entiere.nu ?? entiere;
   const B = forme.rayonEnglobant * 1.02;
   const h = (2 * B) / n;
   const N1 = n + 1;
