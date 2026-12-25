@@ -2,7 +2,17 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : une maison où l'on entre (2026-12-25)
+## Dernier jalon : la Carène et la Dérive, 43 lieux critiques sur 43 (2026-12-25)
+
+- **Carène** (EVO-13, `docs/mondes/carene.md`) : la coque roule en 360 s, la pesanteur ne tourne pas.
+  Épine, puits, 87 salles meublées, quai de poupe. Le vrai `Joueur` va de ca1 à ca14 en 616 s.
+- **Dérive** : quatorze maisons figées à tous les stades de l'explosion, un chemin de 374 m, le mur de
+  lumière qui éclaire tout. Un fil la relie à la Carène.
+- **Tous les lieux du chemin critique ont leur vraie forme.** Restent en forme simple : l'Ombrelle, la
+  Bulle, la Ganse et l'Errante.
+- Vues en WebGPU : coque, poupe, coursive, Dérive. Budget de triangles dépassé (A-41b).
+
+## Jalon précédent : une maison où l'on entre (2026-12-25)
 
 - **Jeu de pièces à bâtir** (EVO-17a, `docs/BATIR.md`) : portes, escaliers, échelles, toits, fenêtres et
   vingt meubles, en deux familles de matières. Une maison se décrit par un plan ; dessin et contact en

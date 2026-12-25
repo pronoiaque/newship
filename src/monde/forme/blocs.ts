@@ -39,6 +39,12 @@ export interface BlocsForme {
   pas_m?: number;
   /** Paroi la plus mince (m) : de loin, elle est épaissie pour ne pas se trouer. */
   epaisseur_m?: number;
+  /** Cellules tolérées plus grosses à l'écran, en part du réglage commun : grands volumes sombres. */
+  tolerance?: number;
+  /** Champ à dessiner, quand une partie du contact est dessinée à part (meubles, pièces mobiles). */
+  champ?: (p: Vec3, t: number) => number;
+  /** Jour qui entre en un point, de 0 à 1 : alpha des couleurs de sommet, comme dans les grottes. */
+  jour?: (p: Vec3) => number;
 }
 
 /** Bloc de niveau `niveau` : cellules 2ⁿ fois plus grandes. */
@@ -104,7 +110,9 @@ export function maillerBloc(
   const L = n * h;
   const centre = centreBloc(k, L);
   const gonfle = cfg.gonfle_m ?? 0;
-  const f = (p: Vec3): number => forme.sdf(p, t) - gonfle;
+  const champDessin = forme.blocs?.champ ?? ((p: Vec3, tt: number): number => forme.sdf(p, tt));
+  const jour = forme.blocs?.jour;
+  const f = (p: Vec3): number => champDessin(p, t) - gonfle;
 
   // Un champ ne surestime jamais la distance : au-delà de la demi-diagonale, rien ne passe ici.
   const DEMI = Math.sqrt(3) / 2;
@@ -188,13 +196,14 @@ export function maillerBloc(
           nn = gradient(f, p, h * 0.3);
         }
         const c = forme.couleur(p, nn, t);
+        const clair = jour ? jour({ x: p.x + nn.x, y: p.y + nn.y, z: p.z + nn.z }) : 1;
         // Au-delà du bloc, seule la jupe se sert de ces sommets.
         if (ix > n || iy > n || iz > n)
           p = { x: p.x - 0.12 * h * nn.x, y: p.y - 0.12 * h * nn.y, z: p.z - 0.12 * h * nn.z };
         index[(iz * M + iy) * M + ix] = pos.length / 3;
         pos.push(p.x - centre.x, p.y - centre.y, p.z - centre.z);
         nor.push(nn.x, nn.y, nn.z);
-        col.push(c[0], c[1], c[2], 1);
+        col.push(c[0], c[1], c[2], clair);
       }
     }
   }
@@ -399,7 +408,9 @@ export class ArbreBlocs {
     if (d === undefined) {
       const { pas_m, gonfle_m } = this.config(k.niveau);
       const L = this.n * pas_m;
-      const s = Math.abs(this.forme.sdf(centreBloc(k, L), t));
+      const s = Math.abs(
+        (this.forme.blocs?.champ ?? this.forme.sdf.bind(this.forme))(centreBloc(k, L), t),
+      );
       d = s > (Math.sqrt(3) / 2) * (L + 4 * pas_m) + gonfle_m;
       this.deserts.set(id, d);
     }

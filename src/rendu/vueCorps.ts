@@ -26,11 +26,14 @@ import { PluginCavite, PluginDiapason } from './materiaux/diapason';
 import { VueCoeur } from './cavite';
 import { PluginLisiere } from './materiaux/lisiere';
 import { PluginCendre } from './materiaux/cendre';
+import { VueCarene } from './carene';
 import { VueCendre } from './cendre';
 import { VueBlocs } from './blocs';
 import { PluginFrimas } from './materiaux/frimas';
 import { VueFrimas } from './frimas';
 import { VueBalise, VueGresil } from './confins';
+import { VueDerive } from './derive';
+import { PluginBoisNoir } from './materiaux/boisNoir';
 import { attributSol } from '../monde/forme/tuileAtelier';
 import type { AtelierTuiles } from './atelierTuiles';
 import { VueCavites } from './cavites';
@@ -123,6 +126,9 @@ export class VueCorps {
   /** Stèles de Grésil, faisceau de la Balise (EVO-16). */
   private steles: VueGresil | null = null;
   private readonly faisceau: VueBalise | null = null;
+  /** Meubles et outres de la Carène (EVO-13). */
+  private carene: VueCarene | null = null;
+  private derive: VueDerive | null = null;
   /** Cristal de Diapason (EVO-08), sa face interne et son Cœur. */
   private readonly cristal: PluginDiapason | null = null;
   private readonly dedans: VueCorps | null = null;
@@ -168,6 +174,11 @@ export class VueCorps {
       this.materiau.emissiveColor = NUIT.clone();
     }
     if (forme.petit) new PluginLampes(this.materiau, this.lampes);
+    if (forme.epave) {
+      new PluginBoisNoir(this.materiau, false);
+      new PluginLampes(this.materiau, this.lampes);
+    }
+    if (forme.derive) new PluginLampes(this.materiau, this.lampes);
     if (forme.croute && interne) {
       this.dedans = new VueCorps(scene, interne, palette, mobile);
       this.dedans.racine.parent = this.racine;
@@ -247,6 +258,9 @@ export class VueCorps {
         if (!montre) this.blocs.masquer();
         this.imposteur?.setEnabled(!montre);
         this.affichees = this.blocs.affiches;
+        if (f.epave && dist < 700)
+          this.carene ??= new VueCarene(this.scene, f.epave, this.racine, this.lampes);
+        this.carene?.mettreAJour(camLocal);
         return;
       }
       const version = f.version?.(t) ?? '';
@@ -269,6 +283,9 @@ export class VueCorps {
       return;
     }
     if (f.type !== 'ecorce') return;
+    if (f.derive && dist < 5000)
+      this.derive ??= new VueDerive(this.scene, f.derive, this.racine, this.lampes);
+    this.derive?.mettreAJour(camLocal, t);
     if (f.croute) this.chanter(f.croute, camLocal, t, pxParRad);
     if (this.aube && f.givre) this.aube.ciel = f.givre.ciel(t);
     if (this.etoffe) this.etoffe.t = t;
