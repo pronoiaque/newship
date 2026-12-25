@@ -12,10 +12,10 @@ import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { CreateIcoSphere } from '@babylonjs/core/Meshes/Builders/icoSphereBuilder';
 import '@babylonjs/core/Meshes/thinInstanceMesh';
 import { VILLAGE } from '../config/valeurs';
-import { galets } from '../monde/village/galets';
+import { type Galet, galets } from '../monde/village/galets';
 import type { SurfaceEau } from '../monde/village/surfaceEau';
 import type { Village } from '../monde/village/village';
-import { type Vec3, normalize, scale } from '../physics/vec3';
+import { type Vec3, length, normalize, scale, sub } from '../physics/vec3';
 
 /** Argile cuite, ocre, gris chaud, ardoise, quartz : les pierres d'Osier. */
 const TEINTES = [
@@ -73,6 +73,12 @@ export function dessinerGravier(): { couleur: Uint8Array; normale: Uint8Array } 
   return { couleur, normale };
 }
 
+export interface LitRiviere {
+  maillages: Mesh[];
+  /** Garde les galets qui se voient ; `oeil` dans le repère du corps. */
+  suivre(oeil: Vec3): void;
+}
+
 /** Le lit : un tapis de gravier qui épouse le sol et se perd dans l'herbe, et des galets en relief. */
 export function dessinerLit(
   scene: Scene,
@@ -81,7 +87,7 @@ export function dessinerLit(
   surface: SurfaceEau,
   sol: (d: Vec3) => number,
   nombre: number,
-): Mesh[] {
+): LitRiviere {
   const L = village.combe.longueurRiviere;
   const demi = VILLAGE.galets.bord_m + 0.9;
   const NL = Math.ceil(L / 0.75);
@@ -149,48 +155,103 @@ export function dessinerLit(
   lit.alphaIndex = 0;
   lit.receiveShadows = true;
 
-  const pierre = CreateIcoSphere('galets-riviere', { radius: 1, subdivisions: 2, flat: false }, scene); // prettier-ignore
-  const forme = pierre.getVerticesData(VertexBuffer.PositionKind)!;
-  for (let i = 0; i < forme.length; i += 3) {
-    const [x, y, z] = [forme[i]!, forme[i + 1]!, forme[i + 2]!];
-    const k = 1 + 0.13 * Math.sin(3 * x + 1.7 * z + 0.6) + 0.09 * Math.sin(4.1 * y - 2.3 * x);
-    forme[i] = x * k;
-    forme[i + 1] = y * k;
-    forme[i + 2] = z * k;
-  }
-  pierre.setVerticesData(VertexBuffer.PositionKind, forme);
-  const nPierre: number[] = [];
-  VertexData.ComputeNormals(forme, pierre.getIndices()!, nPierre);
-  pierre.setVerticesData(VertexBuffer.NormalKind, nPierre);
   const gs = galets(village, surface, sol, nombre);
-  const matrices = new Float32Array(gs.length * 16);
-  const teintes = new Float32Array(gs.length * 4);
-  const q = new Quaternion();
-  gs.forEach((g, i) => {
-    Quaternion.FromUnitVectorsToRef(Vector3.Up(), new Vector3(g.haut.x, g.haut.y, g.haut.z), q);
-    Matrix.Compose(
-      new Vector3(g.taille[0], g.taille[2], g.taille[1]),
-      q.multiply(Quaternion.RotationAxis(Vector3.Up(), g.angle)),
-      new Vector3(g.p.x, g.p.y, g.p.z),
-    ).copyToArray(matrices, i * 16);
-    const t = TEINTES[g.teinte]!;
-    const m = g.mouille ? 0.6 : 1;
-    teintes.set([t[0] * m, t[1] * m, t[2] * m, 1], i * 4);
-  });
-  pierre.thinInstanceSetBuffer('matrix', matrices, 16, true);
-  pierre.thinInstanceSetBuffer('color', teintes, 4, true);
   const mp = new StandardMaterial('mat-galets', scene);
   mp.specularColor = new Color3(0.22, 0.22, 0.22);
   mp.specularPower = 50;
-  pierre.material = mp;
-  pierre.receiveShadows = true;
-  // Le long de toute la rivière : toujours dessinés. Sinon Babylon reprend les 1 800 boîtes à chaque
-  // image, car l'origine flottante déplace le corps.
-  pierre.alwaysSelectAsActiveMesh = true;
-  pierre.doNotSyncBoundingInfo = true;
-  for (const m of [lit, pierre]) {
+  const pres = new LotGalets('galets-riviere', 2, gs.length, mp, scene);
+  const loin = new LotGalets('galets-loin', 1, gs.length, mp, scene);
+  const q = new Quaternion();
+  const poses = gs.map((g) => {
+    Quaternion.FromUnitVectorsToRef(Vector3.Up(), new Vector3(g.haut.x, g.haut.y, g.haut.z), q);
+    const matrice = Matrix.Compose(
+      new Vector3(g.taille[0], g.taille[2], g.taille[1]),
+      q.multiply(Quaternion.RotationAxis(Vector3.Up(), g.angle)),
+      new Vector3(g.p.x, g.p.y, g.p.z),
+    );
+    const t = TEINTES[g.teinte]!;
+    const m = g.mouille ? 0.6 : 1;
+    return { matrice, teinte: [t[0] * m, t[1] * m, t[2] * m, 1] };
+  });
+  const maillages = [lit, pres.mesh, loin.mesh];
+  for (const m of maillages) {
     m.parent = racine;
     m.isPickable = false;
   }
-  return [lit, pierre];
+  let vu: Vec3 | null = null;
+  return {
+    maillages,
+    suivre(oeil) {
+      if (vu && length(sub(oeil, vu)) < VILLAGE.galets.pas_m) return;
+      vu = oeil;
+      const tri = trierGalets(gs, oeil);
+      pres.remplir(tri.pres.map((i) => poses[i]!));
+      loin.remplir(tri.loin.map((i) => poses[i]!));
+    },
+  };
+}
+
+/** Les galets à dessiner en détail, et ceux d'une forme simple ; les autres feraient 2 ou 3 pixels. */
+export function trierGalets(
+  gs: readonly Pick<Galet, 'p' | 'taille'>[],
+  oeil: Vec3,
+): { pres: number[]; loin: number[] } {
+  const pres: number[] = [];
+  const loin: number[] = [];
+  gs.forEach((g, i) => {
+    const d = length(sub(g.p, oeil));
+    if (d < VILLAGE.galets.pres_m) pres.push(i);
+    else if (Math.max(...g.taille) > d * VILLAGE.galets.angleMin) loin.push(i);
+  });
+  return { pres, loin };
+}
+
+/** Des galets d'une même forme, en un seul dessin. */
+class LotGalets {
+  readonly mesh: Mesh;
+  private readonly matrices: Float32Array;
+  private readonly teintes: Float32Array;
+
+  constructor(nom: string, finesse: number, max: number, mat: StandardMaterial, scene: Scene) {
+    const pierre = CreateIcoSphere(nom, { radius: 1, subdivisions: finesse, flat: false }, scene);
+    const forme = pierre.getVerticesData(VertexBuffer.PositionKind)!;
+    // Peu de facettes rognent la pierre : on lui rend son volume.
+    const gonfle = finesse > 1 ? 1 : 1.12;
+    for (let i = 0; i < forme.length; i += 3) {
+      const [x, y, z] = [forme[i]!, forme[i + 1]!, forme[i + 2]!];
+      const k = gonfle * (1 + 0.13 * Math.sin(3 * x + 1.7 * z + 0.6) + 0.09 * Math.sin(4.1 * y - 2.3 * x)); // prettier-ignore
+      forme[i] = x * k;
+      forme[i + 1] = y * k;
+      forme[i + 2] = z * k;
+    }
+    pierre.setVerticesData(VertexBuffer.PositionKind, forme);
+    const normales: number[] = [];
+    VertexData.ComputeNormals(forme, pierre.getIndices()!, normales);
+    pierre.setVerticesData(VertexBuffer.NormalKind, normales);
+    this.matrices = new Float32Array(max * 16);
+    this.teintes = new Float32Array(max * 4);
+    pierre.thinInstanceSetBuffer('matrix', this.matrices, 16, false);
+    pierre.thinInstanceSetBuffer('color', this.teintes, 4, false);
+    pierre.material = mat;
+    pierre.receiveShadows = true;
+    // Toujours dessinés : sinon Babylon reprend toutes les boîtes à chaque image, car l'origine
+    // flottante déplace le corps.
+    pierre.alwaysSelectAsActiveMesh = true;
+    pierre.doNotSyncBoundingInfo = true;
+    pierre.isVisible = false;
+    this.mesh = pierre;
+  }
+
+  remplir(poses: readonly { matrice: Matrix; teinte: number[] }[]): void {
+    // Sans instance, Babylon dessinerait la pierre elle-même, au centre de l'astre.
+    this.mesh.isVisible = poses.length > 0;
+    if (!poses.length) return;
+    poses.forEach((p, i) => {
+      p.matrice.copyToArray(this.matrices, i * 16);
+      this.teintes.set(p.teinte, i * 4);
+    });
+    this.mesh.thinInstanceCount = poses.length;
+    this.mesh.thinInstanceBufferUpdated('matrix');
+    this.mesh.thinInstanceBufferUpdated('color');
+  }
 }

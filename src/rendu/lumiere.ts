@@ -23,7 +23,8 @@ const MASQUE_NORMAL = 0x0fffffff;
 /** Maillages qui ne projettent pas d'ombre (voiles, lueurs, balises). */
 const SANS_OMBRE = /^(atm-|nuages-|imp-|balises-|halo|fond-|v-flamme|v-verre|COL_|jet-)/;
 const PROCHE_SEULEMENT = /^(tuile-|galets-)/;
-const RECOIT_SEULEMENT = /^(veg-|v-int-|grotte-|tuile-lisiere-)/;
+const RECOIT_SEULEMENT =
+  /^(veg-|galets-loin|lit-riviere|eau-riviere|v-int-|grotte-|tuile-lisiere-)/;
 
 /**
  * Lumière du corps proche (EVO-06 S1) : la Veilleuse est une lumière ponctuelle pour tout le
@@ -31,6 +32,15 @@ const RECOIT_SEULEMENT = /^(veg-|v-int-|grotte-|tuile-lisiere-)/;
  * couleur, la seule qui porte des ombres en cascades (CSM). Le partage se fait par masque de
  * couche : la ponctuelle exclut `MASQUE_PROCHE`, la directionnelle ne touche que lui.
  */
+/** Profondeur (m) où commence à servir une cascade, fondu compris ; 0 si Babylon ne la donne plus. */
+function debutCascade(csm: CascadedShadowGenerator, passe: number): number {
+  if (!passe) return 0;
+  const { _viewSpaceFrustumsZ: z } = csm as unknown as { _viewSpaceFrustumsZ?: number[] };
+  const [avant, fin] = [passe > 1 ? z?.[passe - 2] : 0, z?.[passe - 1]];
+  if (avant === undefined || !fin) return 0;
+  return fin - (fin - avant) * csm.cascadeBlendPercentage * 2;
+}
+
 export class LumiereProche {
   readonly soleil: DirectionalLight;
   private csm: CascadedShadowGenerator | null = null;
@@ -87,6 +97,8 @@ export class LumiereProche {
       const mat = csm.getCascadeTransformMatrix(passe);
       const garde: AbstractMesh[] = [];
       const oeil = this.camera.globalPosition;
+      const debut = debutCascade(csm, passe);
+      const portee = this.porteeOmbre(oeil);
       if (mat) Frustum.GetPlanesToRef(mat, plans);
       for (let i = 0; i < n; i++) {
         const m = liste?.[i];
@@ -99,7 +111,10 @@ export class LumiereProche {
           const s = m.getBoundingInfo().boundingSphere;
           // Une ombre de quelques pixels ne vaut pas un dessin.
           const loin = Vector3.Distance(s.centerWorld, oeil);
-          if (s.radiusWorld < loin * RENDU.ombreAngleMin) continue;
+          const seuil = m.name.startsWith('pnj-') ? RENDU.ombreAnglePnj : RENDU.ombreAngleMin;
+          if (s.radiusWorld < loin * seuil) continue;
+          // Sa silhouette et son ombre tiennent dans les cascades plus proches : celle-ci ne servirait pas.
+          if (loin + s.radiusWorld * (1 + portee) < debut) continue;
           let dedans = true;
           for (let k = 1; k < 6 && dedans; k++) {
             if (plans[k]!.dotCoordinate(s.centerWorld) < -s.radiusWorld) dedans = false;
@@ -113,6 +128,16 @@ export class LumiereProche {
     };
     this.csm = csm;
     if (this.racine) this.marquer(this.racine, true);
+  }
+
+  /** Longueur de l'ombre d'un objet au sol, en rayons de cet objet (`Infinity` : soleil rasant). */
+  private porteeOmbre(oeil: Vector3): number {
+    const c = this.racine?.getAbsolutePosition();
+    if (!c) return Infinity;
+    const haut = oeil.subtract(c).normalize();
+    const s = -Vector3.Dot(this.soleil.direction, haut) / this.soleil.direction.length();
+    // Le sol en pente peut l'allonger encore : on compte large, et rien sous 9 degrés.
+    return s > 0.15 ? 4 / Math.tan(Math.asin(Math.min(1, s))) + 1 : Infinity;
   }
 
   /** Nombre de cascades actives (0 = pas d'ombres). */

@@ -18,7 +18,7 @@ import type { VueCorps } from './vueCorps';
 import { SurfaceEau } from '../monde/village/surfaceEau';
 import { VueAnneauxEau } from './anneauxEau';
 import { Eau } from './eau';
-import { dessinerLit } from './litRiviere';
+import { type LitRiviere, dessinerLit } from './litRiviere';
 import { emprise } from '../monde/village/disposition';
 import { Lanternes } from './lanternes';
 import { Faune } from './faune';
@@ -70,7 +70,7 @@ export class VueVillage {
   private readonly observateur: Observer<Scene>;
   private images = 0;
   readonly eau: Eau;
-  private readonly lit: Mesh[];
+  private readonly lit: LitRiviere;
   private readonly anneaux: VueAnneauxEau | null;
   readonly lanternes: Lanternes;
   readonly faune: Faune;
@@ -303,7 +303,8 @@ export class VueVillage {
     const loin =
       length(cam) - this.village.rayon > VILLAGE.visibleJusqua_m || !this.vue.racine.isEnabled();
     if (!this.eau.mesh.isDisposed()) this.eau.mesh.setEnabled(!loin);
-    for (const m of this.lit) m.setEnabled(!loin);
+    for (const m of this.lit.maillages) m.setEnabled(!loin);
+    if (!loin) this.lit.suivre(cam);
     const dt = Math.min(0.1, this.scene.getEngine().getDeltaTime() / 1000);
     this.nuit = this.calculerNuit();
     const l = this.village.repere.local(normalize(cam));

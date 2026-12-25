@@ -522,6 +522,7 @@ Objets physiques qui portent les secrets (EVO-06 S5, `src/monde/supports.ts`).
 | `RENDU.ombreBiaisNormal` | 0.02 |
 | `RENDU.ombreCascadesRelief` | 1 |
 | `RENDU.ombreAngleMin` | 0.012 |
+| `RENDU.ombreAnglePnj` | 0.03 | le même, pour un habitant (ombre jusqu'à 35 m environ) |
 | `RENDU.exposition` | 1.05 |
 | `RENDU.contraste` | 1.12 |
 | `RENDU.vignette` | 1.4 |
@@ -732,6 +733,9 @@ Claie, la structure (EVO-06 S2) : combe, gradins, prefabs, collisions, marchabil
 | `VILLAGE.eauVitesse_ms` | 0.35 | vitesse du courant |
 | `VILLAGE.galets.gros_m` | 0.36 | demi-axe du plus gros galet de la rivière |
 | `VILLAGE.galets.bord_m` | 4.6 | demi-largeur du lit de gravier |
+| `VILLAGE.galets.pres_m` | 16 | galets : forme complète et ombre jusque-là |
+| `VILLAGE.galets.angleMin` | 0.004 | plus petit que cette part de sa distance, un galet n'est pas dessiné |
+| `VILLAGE.galets.pas_m` | 1.5 | déplacement de l'œil qui refait le tri des galets |
 
 Claie, la vie (EVO-06 S3) : props, lanternes, faune légère, brises porteuses, ambiances sonores.
 
