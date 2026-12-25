@@ -31,6 +31,11 @@ export class Porte {
     return this.c.nom;
   }
 
+  /** Personne n'y a touché depuis le réveil. */
+  get intacte(): boolean {
+    return !this.ordres.length;
+  }
+
   /** Tous les ordres jusqu'à `t`, du plus ancien au plus récent. */
   private jusqua(t: number): OrdrePorte[] {
     // À la même heure, le joueur passe après l'habitant : il a le dernier mot.

@@ -260,7 +260,9 @@ export class Joueur {
     this.vSol = porte;
     // Sans poids, personne n'est « debout » : on se tient.
     const ecole = lg < 0.1 ? forme?.ecole : undefined;
-    if (this.auSol && !this.glisse && !ecole) {
+    // Au pied d'une haute marche (EVO-17), l'angle passe pour une pente : on saute quand même.
+    const angle = this.glisse && c.sauter && !!forme?.batis?.pres(e.p);
+    if (this.auSol && (!this.glisse || angle) && !ecole) {
       // Au sol : la vitesse tangente tend vers la vitesse voulue (dans le plan du sol).
       const n = this.normaleSol;
       const vt = plan(sub(v, porte), n);

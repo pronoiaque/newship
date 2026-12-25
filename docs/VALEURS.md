@@ -1240,6 +1240,31 @@ Pas à rebours (re5) et Pilier du temps (re15) de Reflux. Raisons : `docs/mondes
 | `PILIER.premier_s` | 45 | premier éclat |
 | `PILIER.pas_s` | 105 | un éclat tous les |
 
+### [demeures de reflux] — EVO-17d
+
+Bibliothèque des fins (re9), Tour d'écoute inverse (re7), maison de la Cité (re4). Raisons :
+`docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `DEMEURES_REFLUX.biblio.x_m` | -56 | place dans le plan de la Cité |
+| `DEMEURES_REFLUX.biblio.z_m` | -3 | |
+| `DEMEURES_REFLUX.biblio.etage_m` | 5.4 | hauteur d'un étage |
+| `DEMEURES_REFLUX.biblio.hauteurs` | 10 | franchie en tant de marches |
+| `DEMEURES_REFLUX.biblio.fil_m` | 15 | sommet du fil central |
+| `DEMEURES_REFLUX.biblio.devant_deg` | 42 | aucun tas de pierres à moins de cet angle de l'entrée |
+| `DEMEURES_REFLUX.biblio.escalier_bas_s` | 780 | les marches du bas se lèvent (13:00) |
+| `DEMEURES_REFLUX.biblio.escalier_haut_s` | 1150 | celles du haut (19:10) |
+| `DEMEURES_REFLUX.biblio.marche_s` | 3 | une marche toutes les |
+| `DEMEURES_REFLUX.maison.x_m` | 57 | place dans le plan de la Cité |
+| `DEMEURES_REFLUX.maison.z_m` | -23 | au bout d'une rue, hors du chemin vers le Pont |
+| `DEMEURES_REFLUX.maison.repas_debut_s` | 90 | premier objet du repas de retour sur la table |
+| `DEMEURES_REFLUX.maison.repas_fin_s` | 1245 | dernier objet |
+| `DEMEURES_REFLUX.tour.claque_m` | 2.6 | une porte se ferme quand on arrive à cette distance |
+| `DEMEURES_REFLUX.tour.claque_s` | 0.4 | en tant de temps |
+
+`biblio.milieu_s` (120 à 760 s) et `biblio.debut_s` (800 à 1130 s) : l'étage du milieu, puis le dernier.
+
 ### [remous] — EVO-10
 
 Zones de 30 secondes de Remous. Raisons : `docs/mondes/reflux.md`.
