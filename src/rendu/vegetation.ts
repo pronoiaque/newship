@@ -236,6 +236,8 @@ export class VegetationProche {
       mesh.material = mat;
       mesh.isPickable = false;
       mesh.alwaysSelectAsActiveMesh = true;
+      // Sinon Babylon reprend les boîtes de milliers de brins à chaque image (origine flottante).
+      mesh.doNotSyncBoundingInfo = true;
       mesh.setEnabled(false);
       return mesh;
     });

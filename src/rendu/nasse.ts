@@ -269,7 +269,8 @@ export class VueNasse {
       this.pres.setEnabled(!this.estLoin);
       for (const m of this.loin) m.setEnabled(this.estLoin);
     }
-    this.lampe.setEnabled(!this.estLoin);
+    // Rien si rien ne change : `setEnabled` fait revoir ses lumières à chaque objet de la scène.
+    if (this.lampe.isEnabled(false) === this.estLoin) this.lampe.setEnabled(!this.estLoin);
     // Dedans, l'œil s'accoutume : la lanterne éclaire plus fort que vue du pré.
     this.lampe.intensity = 4.5 + (BORD.lanterne - 4.5) * (e.interieur ?? 0);
     const cible = e.ouverte ? 1 : 0;

@@ -1245,6 +1245,8 @@ export const RENDU = {
   ombreBiaisNormal: 0.02,
   /** Le relief (tuiles) ne porte d'ombre que dans ce nombre de cascades proches. */
   ombreCascadesRelief: 1,
+  /** Un objet plus petit que ce rapport rayon / distance ne porte pas d'ombre. */
+  ombreAngleMin: 0.012,
   exposition: 1.05,
   contraste: 1.12,
   vignette: 1.4,

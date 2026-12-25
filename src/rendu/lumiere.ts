@@ -22,6 +22,7 @@ const MASQUE_NORMAL = 0x0fffffff;
 
 /** Maillages qui ne projettent pas d'ombre (voiles, lueurs, balises). */
 const SANS_OMBRE = /^(atm-|nuages-|imp-|balises-|halo|fond-|v-flamme|v-verre|COL_|jet-)/;
+const PROCHE_SEULEMENT = /^(tuile-|galets-)/;
 const RECOIT_SEULEMENT = /^(veg-|v-int-|grotte-|tuile-lisiere-)/;
 
 /**
@@ -85,14 +86,20 @@ export class LumiereProche {
       if (cache?.frame === id) return cache.liste;
       const mat = csm.getCascadeTransformMatrix(passe);
       const garde: AbstractMesh[] = [];
+      const oeil = this.camera.globalPosition;
       if (mat) Frustum.GetPlanesToRef(mat, plans);
       for (let i = 0; i < n; i++) {
         const m = liste?.[i];
-        if (!m || !m.isEnabled() || !m.isVisible) continue;
-        // Le relief ne porte d'ombre que dans les cascades proches (coût : des centaines de tuiles).
-        if (passe >= RENDU.ombreCascadesRelief && m.name.startsWith('tuile-')) continue;
-        if (mat) {
+        if (!m || !m.isEnabled() || !m.isVisible || !m.subMeshes?.length) continue;
+        // Le relief et les galets ne portent d'ombre que dans les cascades proches (coût : des centaines
+        // de tuiles, 1 800 galets).
+        if (passe >= RENDU.ombreCascadesRelief && PROCHE_SEULEMENT.test(m.name)) continue;
+        // Sans boîte tenue à jour, pas de tri possible.
+        if (mat && !m.doNotSyncBoundingInfo) {
           const s = m.getBoundingInfo().boundingSphere;
+          // Une ombre de quelques pixels ne vaut pas un dessin.
+          const loin = Vector3.Distance(s.centerWorld, oeil);
+          if (s.radiusWorld < loin * RENDU.ombreAngleMin) continue;
           let dedans = true;
           for (let k = 1; k < 6 && dedans; k++) {
             if (plans[k]!.dotCoordinate(s.centerWorld) < -s.radiusWorld) dedans = false;
@@ -129,7 +136,8 @@ export class LumiereProche {
         for (const n of porteurs) this.marquer(n, true);
       }
     }
-    this.soleil.setEnabled(racine !== null);
+    // `setEnabled` fait revoir ses lumières à chaque objet de la scène, même sans changement.
+    if (this.soleil.isEnabled(false) !== (racine !== null)) this.soleil.setEnabled(racine !== null);
     if (this.enAttente.size && this.racine) {
       for (const m of this.enAttente) {
         if (m.isDisposed()) continue;

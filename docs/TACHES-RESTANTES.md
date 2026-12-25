@@ -63,9 +63,16 @@ leur mécanisme complet. **Les 43 lieux critiques sont habillés ou jouables.**
       où les fiches en visent 70 à 130. Pistes, dans l'ordre : compter par famille (`?banc`), fusionner les
       objets lointains, regrouper les matériaux, couper plus tôt ce qui est caché.
       _Fini quand_ : moins de 150 au sol en réglage Moyen sur les six astres faits.
-      Mesuré le 2026-12-25 sur actob (HD 520, WebGPU, Haut, 1280×720, serveur de développement) : Claie 5,6 i/s,
-      Reflux 11, Diapason 12, Frimas 16, Remous 26, Harmonique 32. **Claie d'abord** : elle tournait à 41 i/s
-      avant le village et ses habitants. Frimas dépasse aussi son budget de triangles (297 000 à 422 000).
+      Mesuré le 2026-12-25 sur actob (HD 520, WebGPU, Haut, 1280×720, serveur de développement) : Reflux 11,
+      Diapason 12, Frimas 16, Remous 26, Harmonique 32. **Claie d'abord** : elle tournait à 41 i/s avant le
+      village et ses habitants. Les 5,6 i/s annoncés étaient pris pendant le chargement du village ; une fois
+      tout chargé, 14,2 i/s, puis **17,6** après un premier allègement (pistes de clip immobiles, ombres
+      minuscules, lumières, boîtes des objets en masse). Le réglage Moyen et la version construite ne vont pas
+      plus vite : le frein est le nombre d'objets que traite le processeur (environ 40 ms par image). La suite :
+      moins de dessins (tuiles : 180 à l'écran et 105 dans la première cascade d'ombre), objets fusionnés. Frimas dépasse
+      aussi son budget de triangles (297 000 à 422 000).
+- [ ] **T-1b** · P1 · M · _moi_ — **Le village met près d'une minute à se charger** sur actob, même en version
+      construite, et l'image rame pendant ce temps (5 à 6 i/s). Étaler le travail, ou le confier aux Workers.
 - [ ] **T-2** · P1 · S · _Olivier_ — **Mesurer sur la GTX 960 (pcob)** : `?banc=lisiere`, puis Claie, la
       rivière, Soufflet. Rien n'y a été mesuré depuis la mi-décembre.
 - [ ] **T-3** · P1 · S · _Olivier_ — **Mesurer sur le S25** : chauffe, fluidité, commandes tactiles.

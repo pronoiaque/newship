@@ -2,6 +2,15 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
+## Claie allégée, premier pas (2026-12-25)
+
+- 14,2 → 17,6 images par seconde sur actob (HD 520, WebGPU, Haut, 720p, village chargé, même protocole).
+- Dans chaque clip, 173 pistes sur 195 ne bougent jamais : elles ne sont plus rejouées (`src/rendu/pistes.ts`),
+  sauf si un autre clip les change. 9 360 animations en cours, puis 2 639.
+- Un objet qui ne ferait qu'une ombre de quelques pixels n'en porte plus : 442 dessins d'ombre, puis environ 290.
+- Ne plus appeler `Light.setEnabled` à chaque image : Babylon reparcourt alors tous les objets.
+- `doNotSyncBoundingInfo` sur l'herbe et les galets : l'origine flottante faisait recalculer 6 600 boîtes.
+
 ## Textes corrigés (2026-12-25)
 
 - Dix erreurs relevées par M5 dans `universe.json`, `pnj.json`, `LORE.md` et les récits de Rouet : le

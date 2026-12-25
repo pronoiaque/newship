@@ -5,7 +5,7 @@ import { Matrix, Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { VertexBuffer } from '@babylonjs/core/Buffers/buffer';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
-import type { AnimationGroup } from '@babylonjs/core/Animations/animationGroup';
+import { AnimationGroup } from '@babylonjs/core/Animations/animationGroup';
 import type { AssetContainer } from '@babylonjs/core/assetContainer';
 import type { MorphTargetManager } from '@babylonjs/core/Morph/morphTargetManager';
 import { Material } from '@babylonjs/core/Materials/material';
@@ -19,6 +19,7 @@ import { type Acte, type Habitant, peupler, vitesseMarche } from '../pnj/habitan
 import { Reseau, versPoint } from '../pnj/reseau';
 import { Routines } from '../pnj/routine';
 import { chargerAsset } from './assets/chargeur';
+import { type PisteClip, clePiste, memes, posesTenues } from './pistes';
 
 interface Articulation {
   n: TransformNode;
@@ -57,6 +58,16 @@ interface Avatar {
   vitesse: number;
 }
 
+const valeurs = (v: unknown): number[] =>
+  typeof v === 'number' ? [v] : ((v as Vector3 | null)?.asArray?.() ?? []);
+
+const pistesDe = (g: AnimationGroup): PisteClip[] =>
+  g.targetedAnimations.map(({ target, animation }) => ({
+    noeud: (target as { name: string }).name,
+    propriete: animation.targetProperty,
+    cles: animation.getKeys().map((k) => valeurs(k.value)),
+  }));
+
 export interface JoueurVu {
   corps: string;
   /** Pieds et œil, repère du corps. */
@@ -91,6 +102,8 @@ export class VueHabitants {
   private enParole: Avatar | null = null;
   /** Clips d'origine, par nom. */
   private readonly sources = new Map<string, AnimationGroup>();
+  /** Poses qu'aucun clip ne change (`pistes.ts`). */
+  private tenues = new Map<string, readonly number[]>();
   private image = 0;
   private tPrec = 0;
   pret = false;
@@ -126,6 +139,7 @@ export class VueHabitants {
     try {
       const anims = await chargerAsset(this.scene, 'personnages/vannier/vannier_anims.glb');
       for (const g of anims.animationGroups) this.sources.set(g.name.replace(/^.*[|.]/, ''), g);
+      this.tenues = posesTenues([...this.sources.values()].map(pistesDe));
     } catch (e) {
       console.warn('habitants : animations introuvables', e);
       return;
@@ -252,8 +266,19 @@ export class VueHabitants {
     let g = a.clips.get(nom);
     const source = this.sources.get(nom);
     if (!g && source) {
-      // Les cibles absentes (racine de l'armature d'origine) gardent leur pose.
-      g = source.clone(`${a.h.id}-${nom}`, (t: { name: string }) => a.noeuds.get(t.name) ?? null);
+      g = new AnimationGroup(`${a.h.id}-${nom}`, this.scene);
+      for (const { target, animation } of source.targetedAnimations) {
+        // Les cibles absentes (racine de l'armature d'origine) gardent leur pose.
+        const n = a.noeuds.get((target as { name: string }).name);
+        if (!n) continue;
+        const tenue = this.tenues.get(clePiste(n.name, animation.targetProperty));
+        // La réécrire à chaque image ne changerait rien, si ce modèle a la même pose de repos.
+        if (tenue && memes(tenue, valeurs(n[animation.targetProperty as 'position']), 1e-3))
+          continue;
+        g.addTargetedAnimation(animation, n);
+      }
+      g.from = source.from;
+      g.to = source.to;
       a.clips.set(nom, g);
     }
     return g;
