@@ -73,6 +73,10 @@ de compétences : **seulement du savoir**.
 |---|---|
 | ![Île de cristal](docs/img/cristal.jpg) | ![Cimetière de graines](docs/img/cimetiere.jpg) |
 
+| 🚪 **Claie** : une maison où l'on entre | 🛏️ **Claie** : sa chambre, à l'étage |
+|---|---|
+| ![Maison](docs/img/maison.jpg) | ![Chambre](docs/img/chambre.jpg) |
+
 | 🧶 **Bobine** : l'Écheveau et ses fils de cuivre | 🏮 **Fanal** : une école d'apesanteur |
 |---|---|
 | ![Bobine](docs/img/bobine.jpg) | ![Fanal](docs/img/fanal.jpg) |
@@ -167,6 +171,7 @@ menu **F1**, ajoutent les autres.
 | ⚓ | **EVO-13** Carène et Dérive | 🔧 en cours |
 | ❄️ | **EVO-16** Frimas et les Confins : l'aurore dresse des murs de givre | 🔧 jouable, à alléger |
 | 🌌 | **EVO-15** L'Ombrelle | ⏳ à faire |
+| 🚪 | **EVO-17** Des maisons à visiter, pièce par pièce | 🔧 la première est ouverte, à Claie |
 
 **37 des 43 lieux du chemin critique** ont déjà leur vraie forme. Le détail est dans
 [`TACHES-RESTANTES.md`](docs/TACHES-RESTANTES.md).

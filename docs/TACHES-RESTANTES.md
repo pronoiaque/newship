@@ -255,6 +255,14 @@ Fiche : `docs/mondes/carene.md`.
 - [ ] **A-45** · P3 · M — **L'Ombrelle** (EVO-15, `ombrelle.md`) : voile de 240 m, ombre qui passe de 55 à
       14 m. Demande la brique des ombres (A-28).
 
+### 6.6 Habitations et habitants (EVO-17, EVO-18)
+
+- [x] **H-1** — Jeu de pièces à bâtir et maison témoin à Claie (17a, `docs/BATIR.md`).
+- [ ] **H-2** · P2 · L — Habitations des autres astres (17b à 17e).
+- [ ] **H-3** · P2 · M — Souvenances des Tisserands près de leurs demeures (17f, `docs/LORE.md` §3.3).
+- [ ] **H-4** · P2 · L — Habitants : trajets, métiers, gestes, repas (18a à 18e).
+- [ ] **H-5** · P3 · S — Son des portes ; fenêtres éclairées de loin la nuit.
+
 ## 7. Joueur, Nasse, commandes
 
 - [ ] **C-1** · P2 · M · _moi_ — **Jambes et ombre** du joueur : on ne se voit pas en baissant les yeux.
