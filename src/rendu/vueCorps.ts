@@ -94,6 +94,8 @@ export class VueCorps {
   private fuseau: VueNavette | null = null;
   private quai: Mesh[] | null = null;
   private horloge = 0;
+  /** La face interne de Diapason se voit d'ici, mais on est dehors. */
+  private dedansApres = false;
   private ouvrages: Mesh[] | null = null;
   private jets: VueJets | null = null;
   /** Ruines qui remontent, et rougeoiement du sol (Reflux). */
@@ -444,6 +446,8 @@ export class VueCorps {
         }
       }
     }
+    // Vue du dehors, la face interne passe après : l'atelier sert d'abord le sol sous les pieds.
+    if (this.dedansApres) this.dedans!.mettreAJour(camLocal, t, pxParRad);
   }
 
   /**
@@ -467,7 +471,8 @@ export class VueCorps {
       cavite || (pres && (e.actif || croute.altitude(cam) < 0 || !!croute.breche?.proche(cam)));
     this.dedans.setEnabled(montrer);
     this.dedans.cristal?.chanter(e, t);
-    if (montrer) this.dedans.mettreAJour(cam, t, pxParRad);
+    if (cavite) this.dedans.mettreAJour(cam, t, pxParRad);
+    this.dedansApres = montrer && !cavite;
     this.coeur?.mettreAJour(t, montrer);
     this.masquee = cavite;
   }

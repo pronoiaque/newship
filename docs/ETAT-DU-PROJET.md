@@ -2,7 +2,21 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : Ourlet, l'anneau qui tombe (2026-12-25)
+## Dernier jalon : quatre lots menés en parallèle (2026-12-25)
+
+- **Reflux et Remous** (EVO-10) : un torrent qui remonte et porte le joueur, des échafaudages à 19:00, des
+  pas déjà là qui s'effacent ; sur Remous, le même rocher tombe 44 fois. La Nasse suit une dalle mobile.
+- **Frimas, Grésil, la Balise** (EVO-16) : trois rideaux d'aurore dressent des murs de givre qui portent le
+  joueur ; l'Île de cristal sombre à 18:00 ; des fresques ne s'allument que de 10:00 à 12:00.
+- **Diapason, Harmonique, la Navette** (EVO-08) : le Cœur, une Brèche où l'on marche sur la paroi, une
+  poussière qui retombe d'un bloc, un fuseau de 224 m qui accoste à deux quais.
+- **Récits** (M5) : 1 290 textes, 262 lieux, trois fins ; lecture à rebours sur Reflux (J-3).
+- Corrigé à l'intégration : la face interne de Diapason passait avant le sol dans la file des tuiles ; la
+  Brèche restait bouchée tant que le relief fin n'était pas arrivé.
+- Vus en WebGPU : torrent, Remous, Frimas, Grésil, Balise, Brèche, Harmonique. **Non vus en WebGPU** :
+  l'intérieur de la Navette et le Cœur. Nouveaux textes sans voix. Vitesses mesurées : T-1.
+
+## Jalon précédent : Ourlet, l'anneau qui tombe (2026-12-25)
 
 - **Ourlet** (EVO-11, `docs/mondes/ourlet.md`) : sol d'étoffe plissée, anneau suspendu en douze pans qui
   fait une vraie ombre. Trois pans tombent à 6:30, 12:00 et 17:30 : 15 s de chute, une onde qui soulève le
