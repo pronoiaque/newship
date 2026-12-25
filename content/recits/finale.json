@@ -4,16 +4,16 @@
     {
       "id": "gr1",
       "voix": "carnet",
-      "description": "Les fils du cocon craquent de chaleur et s’écartent à peine, de la largeur d’une main. Derrière, une lueur violette bat lentement. J’ai mon cornet contre la poitrine et mon carnet ouvert.",
+      "description": "Le cocon s’est ouvert en grand, et il craque encore de chaleur. Juste dessous, un voile de fils barre le passage. Derrière, une lueur violette bat lentement. J’ai mon cornet contre la poitrine et mon carnet ouvert.",
       "titre": "Ma page du Seuil",
-      "fragment": "Je joue la note de cristal, et un premier cercle de fils se relâche. Je joue le souffle de Soufflet, un deuxième cède. Puis la mélodie de l’Archive, de la fin vers le début. Silence. J’ai dû me tromper. Alors les trois accords me reviennent ensemble, justes, joués de l’intérieur. Le passage s’ouvre, exactement à ma taille. La Graine attendait un témoin, et elle me fait entrer.",
+      "fragment": "Je joue la note de cristal, et une bande du voile prend la couleur de l’or. Je joue le souffle de Soufflet, une autre s’allume. Puis la mélodie de l’Archive, de la fin vers le début. Silence. J’ai dû me tromper. Alors la dernière bande se dore, et les trois accords me reviennent ensemble, justes. Le voile se lève. La Graine attendait un témoin, et elle me fait entrer.",
       "porte": [
         "V-CHANT"
       ],
       "variantes": [
         {
           "description": "Un iris de fils ivoire, serrés comme les brins d’un fond de panier. L’étoile me chauffe le dos, la Graine me souffle du froid au visage. Quelque part là-dedans, on fredonne la moitié d’un air que je connais.",
-          "fragment": "Cristal, souffle, rebours. J’ai noté l’ordre sur ma manche, de peur de l’oublier. Au premier accord, les fils frémissent. Au deuxième, ils se penchent. Au troisième, ils reprennent les trois à la suite, sans une fausse note, et s’écartent. Un brin me touche la main, celle qui tient le carnet. Il s’y attarde. On vérifie que je suis bien le témoin, puis on me laisse passer."
+          "fragment": "Cristal, souffle, rebours. J’ai noté les trois sur ma manche, de peur d’en oublier un. À chaque accord juste, une bande du voile se dore et le reste. Mes fausses notes, il les laisse passer. Au troisième, les fils reprennent tout et se lèvent. Un brin me touche la main, celle qui tient le carnet. Il s’y attarde. On vérifie que je suis bien le témoin."
         },
         {
           "description": "De près, le cocon bruisse comme une forêt. Chaque anneau de fil tourne un peu, hésite, revient. Je relis mes notes. J’ai la bouche sèche, ce qui n’aide pas pour jouer du cornet.",
@@ -44,16 +44,16 @@
     {
       "id": "gr3",
       "voix": "tisserand",
-      "description": "Une alcôve ronde, tapissée de petites silhouettes. Certaines ont des ailes, une autre a trop de bras. Toutes ont la taille d’un enfant, et toutes tiennent un carnet, ou ce qui sert de carnet chez elles.",
-      "titre": "Le mur des silhouettes",
-      "fragment": "Témoins connus, Graine après Graine. Celle de l’étoile blanche, six doigts à chaque main : a choisi. Celle du monde d’eau, qui chantait faux : a choisi, après une longue bouderie. Celle aux plumes, venue avec son petit frère sur le dos : a choisi. Nous ne notons pas quoi. Tu irais comparer. Il reste une place sur le mur, un peu basse, à ta hauteur.",
+      "description": "Cinq arches de fil, et une voûte brodée de rosaces. Trois pétales, quatre, six : deux voisines ne se ressemblent jamais. Certaines luisent, les autres attendent. Une bande de nœuds court au pied de la dernière arche.",
+      "titre": "La bande au pied de l’arche",
+      "fragment": "Les rosaces comptent tes matins. Ici, ce sont les autres témoins, Graine après Graine. Celle de l’étoile blanche, six doigts à chaque main : a choisi. Celle du monde d’eau, qui chantait faux : a choisi, après une longue bouderie. Celle aux plumes, venue avec son petit frère sur le dos : a choisi. Nous ne notons pas quoi. Tu irais comparer. Il reste une place au bout de la bande.",
       "porte": [
         "K-gr3"
       ],
       "variantes": [
         {
-          "description": "Des enfants dessinés d’un seul fil, côte à côte. Pas un ne me ressemble. Je cherche des écailles, je trouve des écailles. Sous chaque paire de pieds, ou de nageoires, court une ligne nouée.",
-          "fragment": "Ces enfants-là n’ont pas connu la Veilleuse. Chacun a eu sa Graine, sous un autre ciel, et son matin qui recommençait. Le plus rapide a choisi au bout de quatre journées. Le plus lent en a voulu neuf cents, il aimait bien son matin. Leurs fils sont arrivés jusqu’à nous, l’un après l’autre, avec un nœud au bout. Tous en ont un. Aucun n’est resté ouvert."
+          "description": "Une rosace s’est allumée au-dessus de ma tête. Hier, elle était éteinte, j’en jurerais. Je suis les arches de la main. Entre deux fils, on a cousu une longue ligne, avec un gros nœud à la fin de chaque phrase.",
+          "fragment": "D’autres enfants sont venus sous une voûte pareille. Ils n’ont pas connu la Veilleuse. Chacun a eu sa Graine, sous un autre ciel, et son matin qui recommençait. Le plus rapide a choisi au bout de quatre journées. Le plus lent en a voulu neuf cents, il aimait bien son matin. Leurs fils sont arrivés jusqu’à nous, avec un nœud au bout. Aucun n’est resté ouvert."
         }
       ]
     },

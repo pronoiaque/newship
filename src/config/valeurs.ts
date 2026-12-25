@@ -1301,3 +1301,61 @@ export const RECITS = {
   repliqueCar: 170,
   finCar: 420,
 } as const;
+
+/** [graine] — EVO-14 : le cocon qui se desserre, ce qu'il y a dedans, le Seuil et le Métier. */
+export const GRAINE = {
+  /** Anneaux du cocon : des sangles côte à côte, et des cordes nouées par-dessus. */
+  anneaux: 60,
+  sangles: 48,
+  /** Face interne du cocon (m) : elle ne bouge jamais. L'épaisseur, elle, gonfle à la chaleur. */
+  paroi_m: 57,
+  epaisseurFermee_m: 0.9,
+  epaisseurOuverte_m: 1.2,
+  /** Fente entre deux sangles desserrées, tendue de fils de trame, et arrondi de leurs bords (m). */
+  fente_m: 0.3,
+  arrondi_m: 0.05,
+  /** Diamètre du passage au Seuil : noué, puis grand ouvert. */
+  passageFerme_m: 0.4,
+  passageOuvert_m: 8,
+  /** Desserrage à 19:00, serrage avant 21:30, et part de l'un à gagner tous les brins (s). */
+  detente_s: 15,
+  serrage_s: 10,
+  vague: 0.6,
+  /** Cordes : rayon, de combien elles se soulèvent, bourrelet à leur pied (m). */
+  corde_m: 0.3,
+  lacheCorde_m: 0.1,
+  bourrelet_m: 0.6,
+  /** Pesanteur interne à la paroi (m/s²), nulle au centre. */
+  gravite_ms2: 2,
+  /** Voile du Seuil : une coupole d'anneaux, qui se lève de `leve_m` en `leve_s`. */
+  voile: { anneaux: 10, rayon_m: 12, haut_m: 8, epaisseur_m: 0.3, leve_m: 3.2, leve_s: 6 },
+  /** Le Métier : rayon du cadre, demi-hauteur, balcon, avance du tissu. */
+  metier: { rayon_m: 20, demi_m: 6.9, balcon_m: 24, avance_ms: 0.01, pas_s: 3, fil_m: 0.05 },
+  /** Passerelles : départ (° depuis le Seuil), pente, rayon du sommet, demi-largeur, garde-fil. */
+  passerelle: { depart_deg: 17.5, pente_deg: 28, sommet_m: 24, large_m: 1.1, garde_m: 0.75 },
+  /** Le Seuil entend le cornet jusque-là (m). */
+  ouie_m: 16,
+} as const;
+
+/** [cornet] — jouer du cornet d'écoute (J-1) : justesse, tenue, silences. */
+export const CORNET = {
+  /** Le cornet reste aux lèvres après le dernier son (s) : on règle la note suivante en silence. */
+  levres_s: 1.6,
+  /** Hauteur de départ, entre deux notes : on accorde d'abord. */
+  repos: 2.4,
+  /** Regard (rad) pour monter d'une note. */
+  regardParNote_rad: 0.12,
+  /** Main immobile ce temps (s), la note se cale sur la plus proche, à cette vitesse (notes/s). */
+  calage_s: 0.25,
+  calage_parS: 1.5,
+  /** Vitesse du glissé après une poussée (notes/s). */
+  glisse_parS: 8,
+  /** Écart admis (centièmes de demi-ton). */
+  justesse_cents: 45,
+  /** Une note tenue ce temps compte, même liée à la suivante (s) ; plus brève, c'est un passage. */
+  note_s: 0.3,
+  breve_s: 0.06,
+  /** Silence qui remet à zéro le rythme, puis la mélodie (s). */
+  oubliRythme_s: 2.5,
+  oubliMelodie_s: 10,
+} as const;

@@ -230,7 +230,7 @@
     {
       "id": "re15",
       "voix": "carnet",
-      "description": "Un monolithe noir planté dans la plaine, haut comme un vieux saule. Autour, les pierres vont et viennent. Lui, rien. Le vent lui arrache un peu de sable, et le sable tombe. Vers le bas.",
+      "description": "Un monolithe noir sort de la plaine, penché comme un saule après la tempête. Autour, les pierres vont et viennent. Lui, il s’effrite : un éclat se détache, et l’éclat tombe. Vers le bas.",
       "titre": "La face abritée du pilier",
       "fragment": "J’ai posé un caillou sur le rebord : il y reste. J’ai fait le tour : mes empreintes viennent après mes pas, comme à la maison. Tout Reflux recule, et le pilier avance avec moi, une seconde après l’autre. Il est bien le seul. Sa tête est taillée en biseau. J’ai suivi l’angle avec le bras tendu. Au bout de mon doigt, il y a la petite lune, Remous.",
       "porte": [
@@ -342,7 +342,7 @@
     {
       "id": "rm5",
       "voix": "carnet",
-      "description": "Trois silhouettes hautes, sans visage, une couronne de fils autour de la tête. L’une tend un fil à l’autre. L’autre ouvre la main. Le fil n’arrive pas. L’une tend un fil à l’autre.",
+      "description": "Cinq silhouettes hautes, en rond, sans visage, une couronne de fils autour de la tête. L’une tend un fil à l’autre. L’autre ouvre la main. Le fil n’arrive pas. L’une tend un fil à l’autre.",
       "titre": "Ce que j’ai vu au bord du cercle",
       "fragment": "Un seul brin ferme leur cercle, au ras du sol. J’ai passé un doigt dessous et j’ai tiré un peu. Le geste s’est arrêté. La silhouette au fil a tourné la tête vers moi, pour la première fois. Puis son bras est devenu clair, et j’ai vu les pierres au travers. J’ai lâché. Elle a repris sa place, et elle a tendu le fil.",
       "porte": [
@@ -350,8 +350,8 @@
       ],
       "variantes": [
         {
-          "description": "Je reste au bord du cercle. Dedans, une silhouette noue, une autre tient, la troisième se penche pour voir. Trente secondes. Les mains repartent du début. Leurs couronnes sont presque transparentes. Je n’ose pas tousser.",
-          "fragment": "À côté, un autre cercle, vide. Le brin qui le fermait a été coupé, une lame de fil est encore plantée là. Le sol garde la place de deux pieds, et aucune trace qui en parte. On a donc déjà brisé une de ces boucles. Personne n’en est sorti, il n’y avait plus personne. Je regarde les trois autres. J’ai déjà la main sur leur brin. Je la retire."
+          "description": "Je reste au bord du cercle. Dedans, une silhouette noue, une autre tient, les trois dernières se penchent pour voir. Trente secondes. Les mains repartent du début. Leurs couronnes sont presque transparentes. Je n’ose pas tousser.",
+          "fragment": "À côté, un autre cercle, vide. Le brin qui le fermait a été coupé, une lame de fil est encore plantée là. Le sol garde la place de deux pieds, et aucune trace qui en parte. On a donc déjà brisé une de ces boucles. Personne n’en est sorti, il n’y avait plus personne. Je regarde les cinq autres. J’ai déjà la main sur leur brin. Je la retire."
         }
       ]
     },

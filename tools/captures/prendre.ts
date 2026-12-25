@@ -45,6 +45,9 @@ const VUES: Record<string, Vue> = {
   pont: { t: 880, corps: 'reflux', de: [55.4, 155, 4], vers: [52.1, 162.8, 15] },
   archive: { t: 1000, corps: 'reflux', de: [12, 150.3, -18.2], vers: [11, 149.1, -18] },
   orgues: { t: 95, corps: 'diapason', de: [-17.9, -120, 5], vers: [-17.9, -132, 14] },
+  bobine: { t: 100, corps: 'bobine', de: [-38, 120, 25], vers: [-20.9, 144.4, 4] },
+  fanal: { t: 100, corps: 'fanal', de: [15, -125, 45], vers: [0, -128, -30] },
+  graine: { t: 1215, corps: 'graine', de: [10, 0, 95], vers: [0, 0, -50] },
   lisiere: { t: 60, corps: 'lisiere', de: [14.5, -80, 3], vers: [22.8, -76.1, 24] },
 };
 
@@ -94,7 +97,9 @@ async function placer(page: Page, vue: Vue): Promise<void> {
       const f = j.monde.formes.get(corps);
       const point = ([la, lo, h]: [number, number, number]): number[] => {
         const d = dir(la, lo);
-        const r = f.rayon + f.hauteur({ x: d[0], y: d[1], z: d[2] }, v.t) + h;
+        // Un volume (station, épave) n'a pas de sol : on compte depuis son rayon.
+        const sol = f.hauteur?.({ x: d[0], y: d[1], z: d[2] }, v.t) ?? 0;
+        const r = f.rayon + sol + h;
         return d.map((x) => x * r);
       };
       p = point(v.de!);

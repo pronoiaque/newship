@@ -10,6 +10,7 @@ import type { MatiereObjet } from '../../modeles/portes';
 import type { Vec3 } from '../../physics/vec3';
 import type { InfosBracelet } from '../../ui/cadran';
 import { CARTE_PX, type Carte } from '../../ui/carte';
+import type { CornetJoue } from '../../jeu/seuil';
 import { type Signal, dessinerCornet, lireSignaux } from '../../ui/cornet';
 import type { Interface, Relais } from '../../ui/interface';
 import { type Journal, heureNote } from '../../ui/journal';
@@ -45,6 +46,8 @@ export interface EtatDiegese {
   vol: InfosVol;
   /** Voix du cornet d'écoute, ou null s'il est rangé. */
   signaux: readonly Signal[] | null;
+  /** Le cornet que l'on joue (J-1) : geste, battement, lueur. */
+  joue?: CornetJoue | null;
   joueur: Vec3;
   trajectoire: readonly Vec3[];
   connu: (id: string) => boolean;
@@ -226,7 +229,7 @@ export class Diegese implements Relais {
         f: (ctx) => dessinerCornet(ctx, s, echelle, CARTE_PX.l, CARTE_PX.h),
       };
     }
-    this.objet.mettreAJour(dt, voulu, dessin);
+    this.objet.mettreAJour(dt, voulu, dessin, e.joue);
 
     // --- Bracelet, buée, alerte d'air ---
     const deuxMains = this.objet.enMain === 'carnet' || this.objet.enMain === 'carte';
