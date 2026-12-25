@@ -21,7 +21,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   marteau: {
     prises: poigneeDroite(0.08, 0.85),
     faire: (e) => {
-      e.tige('bois_clair', [[0, 0, 0], [0, 0.31, 0]], 0.012, 5);
+      e.tige(
+        'bois_clair',
+        [
+          [0, 0, 0],
+          [0, 0.31, 0],
+        ],
+        0.012,
+        5,
+      );
       e.boite('suie', [0, 0.3, 0], [0.048, 0.052, 0.12]);
       e.boite('cuivre', [0, 0.3, 0.06], [0.052, 0.05, 0.018]);
     },
@@ -30,7 +38,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   spatule: {
     prises: poigneeDroite(0.08, 0.75),
     faire: (e) => {
-      e.tige('bois_clair', [[0, 0, 0], [0, 0.38, 0]], 0.011, 5);
+      e.tige(
+        'bois_clair',
+        [
+          [0, 0, 0],
+          [0, 0.38, 0],
+        ],
+        0.011,
+        5,
+      );
       e.boite('resine', [0, 0.43, 0], [0.048, 0.11, 0.014], { pince: 0.2 });
     },
   },
@@ -51,7 +67,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   plantoir: {
     prises: poigneeDroite(0.08, 0.8),
     faire: (e) => {
-      e.tige('bois', [[0, 0, 0], [0, 0.22, 0]], 0.013, 5);
+      e.tige(
+        'bois',
+        [
+          [0, 0, 0],
+          [0, 0.22, 0],
+        ],
+        0.013,
+        5,
+      );
       e.boite('cuivre', [0, 0.29, 0], [0.065, 0.14, 0.012], { pince: 0.55 });
     },
   },
@@ -59,7 +83,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   balai: {
     prises: poigneeDroite(0.1, 0.78),
     faire: (e) => {
-      e.tige('bois_clair', [[0, 0, 0], [0, 0.4, 0]], 0.012, 5);
+      e.tige(
+        'bois_clair',
+        [
+          [0, 0, 0],
+          [0, 0.4, 0],
+        ],
+        0.012,
+        5,
+      );
       e.boite('osier_fonce', [0, 0.41, 0], [0.06, 0.04, 0.036]);
       e.boite('osier_clair', [0, 0.49, 0], [0.16, 0.13, 0.042], { pince: -0.35 });
     },
@@ -68,7 +100,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   maillet: {
     prises: poigneeDroite(0.08, 0.85),
     faire: (e) => {
-      e.tige('bois_clair', [[0, 0, 0], [0, 0.28, 0]], 0.012, 5);
+      e.tige(
+        'bois_clair',
+        [
+          [0, 0, 0],
+          [0, 0.28, 0],
+        ],
+        0.012,
+        5,
+      );
       e.tour('bois', [0, 0.27, -0.055], [[0.01, 0], [0.038, 0], [0.042, 0.055], [0.038, 0.11], [0.01, 0.11]], 7, [0, 0, 1]); // prettier-ignore
     },
   },
@@ -76,7 +116,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   ebauchoir: {
     prises: poigneeDroite(0.07, 0.75),
     faire: (e) => {
-      e.tige('bois', [[0, 0, 0], [0, 0.17, 0]], 0.011, 5);
+      e.tige(
+        'bois',
+        [
+          [0, 0, 0],
+          [0, 0.17, 0],
+        ],
+        0.011,
+        5,
+      );
       e.boite('bois_clair', [0, 0.22, 0], [0.058, 0.11, 0.01], { pince: 0.35 });
     },
   },
@@ -84,7 +132,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   pince_toile: {
     prises: poigneeDroite(0.08, 0.75),
     faire: (e) => {
-      e.tige('bois_clair', [[0, 0, 0], [0, 0.28, 0]], 0.011, 5);
+      e.tige(
+        'bois_clair',
+        [
+          [0, 0, 0],
+          [0, 0.28, 0],
+        ],
+        0.011,
+        5,
+      );
       e.boite('bois', [-0.018, 0.26, 0], [0.014, 0.09, 0.022]);
       e.boite('bois', [0.018, 0.26, 0], [0.014, 0.09, 0.022]);
       e.boite('toile_ocre', [0, 0.27, 0.015], [0.045, 0.045, 0.01]);
@@ -103,7 +159,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   cle_cuivre: {
     prises: poigneeDroite(0.08, 0.85),
     faire: (e) => {
-      e.tige('cuivre', [[0, 0, 0], [0, 0.25, 0]], 0.012, 5);
+      e.tige(
+        'cuivre',
+        [
+          [0, 0, 0],
+          [0, 0.25, 0],
+        ],
+        0.012,
+        5,
+      );
       e.boite('toile_ciree', [0, 0.06, 0], [0.032, 0.11, 0.026]);
       e.boite('suie', [-0.026, 0.28, 0], [0.016, 0.075, 0.022]);
       e.boite('suie', [0.026, 0.28, 0], [0.016, 0.075, 0.022]);
@@ -113,7 +177,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   plumeau: {
     prises: poigneeDroite(0.08, 0.72),
     faire: (e) => {
-      e.tige('bois_clair', [[0, 0, 0], [0, 0.27, 0]], 0.011, 5);
+      e.tige(
+        'bois_clair',
+        [
+          [0, 0, 0],
+          [0, 0.27, 0],
+        ],
+        0.011,
+        5,
+      );
       e.boule('toile_ecrue', [0, 0.33, 0], [0.068, 0.095, 0.068], 5, 0.18);
       e.cerceau('teinture_indigo', [0, 0.265, 0], 0.022, 0.008, 'y', 6, 3);
     },
@@ -122,7 +194,15 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   cueilloir: {
     prises: poigneeDroite(0.08, 0.78),
     faire: (e) => {
-      e.tige('bois_clair', [[0, 0, 0], [0, 0.22, 0]], 0.011, 5);
+      e.tige(
+        'bois_clair',
+        [
+          [0, 0, 0],
+          [0, 0.22, 0],
+        ],
+        0.011,
+        5,
+      );
       e.tour('osier_clair', [0, 0.22, 0.02], [[0.015, 0], [0.055, 0.02], [0.065, 0.075], [0.055, 0.075], [0.015, 0.02]], 7); // prettier-ignore
       e.boule('feuille_claire', [0, 0.28, 0.02], [0.042, 0.025, 0.042], 4);
     },
@@ -136,16 +216,48 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
     faire: (e) => {
       e.boite('bois', [0, 0.12, 0], [0.21, 0.24, 0.018]);
       e.boite('toile_ecrue', [0, 0.12, 0.012], [0.16, 0.18, 0.008]);
-      e.tige('teinture_rouge', [[-0.06, 0.17, 0.02], [0.06, 0.17, 0.02]], 0.007, 4);
-      e.tige('teinture_indigo', [[-0.06, 0.12, 0.02], [0.06, 0.12, 0.02]], 0.007, 4);
-      e.tige('resine', [[-0.06, 0.07, 0.02], [0.06, 0.07, 0.02]], 0.007, 4);
+      e.tige(
+        'teinture_rouge',
+        [
+          [-0.06, 0.17, 0.02],
+          [0.06, 0.17, 0.02],
+        ],
+        0.007,
+        4,
+      );
+      e.tige(
+        'teinture_indigo',
+        [
+          [-0.06, 0.12, 0.02],
+          [0.06, 0.12, 0.02],
+        ],
+        0.007,
+        4,
+      );
+      e.tige(
+        'resine',
+        [
+          [-0.06, 0.07, 0.02],
+          [0.06, 0.07, 0.02],
+        ],
+        0.007,
+        4,
+      );
     },
   },
   /** Clé de réglage de Jute : fourche fine en cuivre et poignée ocre. */
   cle_reglage: {
     prises: poigneeDroite(0.08, 0.85),
     faire: (e) => {
-      e.tige('cuivre_vert', [[0, 0, 0], [0, 0.26, 0]], 0.011, 5);
+      e.tige(
+        'cuivre_vert',
+        [
+          [0, 0, 0],
+          [0, 0.26, 0],
+        ],
+        0.011,
+        5,
+      );
       e.boite('toile_ocre', [0, 0.07, 0], [0.03, 0.12, 0.026]);
       e.boite('cuivre', [0, 0.275, 0], [0.078, 0.022, 0.022]);
       e.boite('cuivre', [-0.03, 0.31, 0], [0.018, 0.055, 0.02]);
@@ -165,8 +277,25 @@ export const OUTILS_METIERS: Readonly<Record<string, Outil>> = {
   canne: {
     prises: poigneeDroite(0.08, 0.8),
     faire: (e) => {
-      e.tige('bois_clair', [[0, 0, 0], [0, 0.28, 0.02], [0, 0.54, 0.08]], [0.011, 0.005], 4);
-      e.tige('corde', [[0, 0.54, 0.08], [0, 0.34, 0.11]], 0.003, 3);
+      e.tige(
+        'bois_clair',
+        [
+          [0, 0, 0],
+          [0, 0.28, 0.02],
+          [0, 0.54, 0.08],
+        ],
+        [0.011, 0.005],
+        4,
+      );
+      e.tige(
+        'corde',
+        [
+          [0, 0.54, 0.08],
+          [0, 0.34, 0.11],
+        ],
+        0.003,
+        3,
+      );
       e.boule('teinture_rouge', [0, 0.33, 0.11], 0.018, 4);
     },
   },

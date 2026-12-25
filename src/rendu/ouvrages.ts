@@ -10,11 +10,7 @@ import { Etabli } from '../modeles/objets/kit';
 import { hachage } from '../monde/forme/bruit';
 import { type Vec3, distance } from '../physics/vec3';
 import { OUVRAGES } from '../pnj/metiers/ouvrages';
-import {
-  type OuvrageSuivi,
-  avancementOuvrage,
-  stadeOuvrage,
-} from '../pnj/metiers/suivi';
+import { type OuvrageSuivi, avancementOuvrage, stadeOuvrage } from '../pnj/metiers/suivi';
 import type { Repere } from '../pnj/gestes/squelette';
 
 /** Distance au-delà de laquelle un établi/ouvrage n'est pas dessiné (préserve la fluidité de Claie). */

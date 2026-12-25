@@ -63,7 +63,16 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
       cible: [0, 0.495, 0],
     },
     faire: (e, p) => {
-      e.tour('bois', [0, 0, 0], [[0.14, 0], [0.13, 0.34], [0.01, 0.34]], 8);
+      e.tour(
+        'bois',
+        [0, 0, 0],
+        [
+          [0.14, 0],
+          [0.13, 0.34],
+          [0.01, 0.34],
+        ],
+        8,
+      );
       e.boite('suie', [0, 0.39, 0], [0.18, 0.1, 0.12], { pince: 0.25 });
       e.boite('pierre', [0, 0.46, 0], [0.24, 0.04, 0.14]);
       const k = Math.max(0, Math.min(1, p));
@@ -145,8 +154,7 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
         const z = i < 3 ? -0.07 : 0.07;
         const t = 0.025 + k * 0.06;
         e.boule(i % 2 ? 'feuille_claire' : 'feuille', [x, 0.11 + t * 0.7, z], [t, t * 0.9, t], 4);
-        if (k > 0.75 && i % 2 === 0)
-          e.boule('teinture_jaune', [x, 0.11 + t * 1.5, z], 0.022, 4);
+        if (k > 0.75 && i % 2 === 0) e.boule('teinture_jaune', [x, 0.11 + t * 1.5, z], 0.022, 4);
       }
     },
   },
@@ -193,8 +201,24 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
     faire: (e, p) => {
       const k = Math.max(0, Math.min(1, p));
       for (const sx of [-0.2, 0.2]) {
-        e.tige('bois', [[sx, 0, -0.12], [sx, 0.46, -0.06]], 0.02, 4);
-        e.tige('bois', [[sx, 0, 0.12], [sx, 0.46, 0.06]], 0.02, 4);
+        e.tige(
+          'bois',
+          [
+            [sx, 0, -0.12],
+            [sx, 0.46, -0.06],
+          ],
+          0.02,
+          4,
+        );
+        e.tige(
+          'bois',
+          [
+            [sx, 0, 0.12],
+            [sx, 0.46, 0.06],
+          ],
+          0.02,
+          4,
+        );
       }
       e.boite('bois_clair', [0, 0.48, 0], [0.52, 0.035, 0.28]);
       const nLattes = Math.floor(k * 6.01);
@@ -219,9 +243,37 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
     faire: (e, p) => {
       const k = Math.max(0, Math.min(1, p));
       ronde(3, (x, z) => e.tige('bois', [[x * 0.2, 0, z * 0.2], [x * 0.14, 0.44, z * 0.14]], 0.018, 4)); // prettier-ignore
-      e.tour('pierre', [0, 0, 0], [[0.01, 0], [0.16, 0], [0.16, 0.05], [0.01, 0.05]], 8);
-      e.tige('bois', [[0, 0.04, 0], [0, 0.45, 0]], 0.022, 5);
-      e.tour('bois_clair', [0, 0.44, 0], [[0.01, 0], [0.14, 0], [0.14, 0.03], [0.01, 0.03]], 8);
+      e.tour(
+        'pierre',
+        [0, 0, 0],
+        [
+          [0.01, 0],
+          [0.16, 0],
+          [0.16, 0.05],
+          [0.01, 0.05],
+        ],
+        8,
+      );
+      e.tige(
+        'bois',
+        [
+          [0, 0.04, 0],
+          [0, 0.45, 0],
+        ],
+        0.022,
+        5,
+      );
+      e.tour(
+        'bois_clair',
+        [0, 0.44, 0],
+        [
+          [0.01, 0],
+          [0.14, 0],
+          [0.14, 0.03],
+          [0.01, 0.03],
+        ],
+        8,
+      );
       // Vase qui monte de la motte (0,06 m) au pichet évasé (0,21 m).
       const h = 0.06 + k * 0.15;
       const rVentre = 0.065 + k * 0.025;
@@ -248,8 +300,25 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
     },
     faire: (e, p) => {
       const k = Math.max(0, Math.min(1, p));
-      for (const sx of [-0.29, 0.29]) e.tige('bois', [[sx, 0, 0], [sx, 0.78, 0]], 0.02, 4);
-      e.tige('corde', [[-0.29, 0.74, 0], [0.29, 0.74, 0]], 0.008, 4);
+      for (const sx of [-0.29, 0.29])
+        e.tige(
+          'bois',
+          [
+            [sx, 0, 0],
+            [sx, 0.78, 0],
+          ],
+          0.02,
+          4,
+        );
+      e.tige(
+        'corde',
+        [
+          [-0.29, 0.74, 0],
+          [0.29, 0.74, 0],
+        ],
+        0.008,
+        4,
+      );
       // La toile s'élargit depuis la gauche (-0.25) vers la droite (+0.25).
       const larg = 0.08 + k * 0.44;
       const cx = -0.26 + larg / 2;
@@ -296,7 +365,16 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
     faire: (e, p) => {
       const k = Math.max(0, Math.min(1, p));
       for (const sx of [-0.16, 0.16])
-        for (const sz of [-0.11, 0.11]) e.tige('bois', [[sx, 0, sz], [sx, 0.44, sz]], 0.018, 4);
+        for (const sz of [-0.11, 0.11])
+          e.tige(
+            'bois',
+            [
+              [sx, 0, sz],
+              [sx, 0.44, sz],
+            ],
+            0.018,
+            4,
+          );
       e.boite('osier_fonce', [0, 0.45, 0], [0.4, 0.04, 0.28]);
       // Plaquette de coque qui passe de fissurée/ouverte à sanglée et soudée à la résine.
       e.boite('cuivre', [0, 0.485, 0], [0.22, 0.03, 0.14]);
@@ -348,7 +426,13 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
     faire: (e, p) => {
       const k = Math.max(0, Math.min(1, p));
       e.panier([0, 0, 0], 0.11, 0.15, 0.15, 8);
-      const couleurs: Couleur[] = ['feuille', 'feuille_claire', 'lichen', 'teinture_jaune', 'resine'];
+      const couleurs: Couleur[] = [
+        'feuille',
+        'feuille_claire',
+        'lichen',
+        'teinture_jaune',
+        'resine',
+      ];
       const n = Math.floor(k * 5.01);
       for (let i = 0; i < n; i++) {
         const a = i * 1.257;
@@ -370,13 +454,44 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
     },
     faire: (e, p) => {
       const k = Math.max(0, Math.min(1, p));
-      ronde(3, (x, z) => e.tige('bois', [[x * 0.15, 0, z * 0.12], [0, 0.44, 0]], 0.016, 4));
-      e.tige('bois_clair', [[-0.2, 0.56, 0], [0.2, 0.56, 0]], 0.014, 4);
-      e.tige('corde', [[-0.17, 0.49, 0], [0.17, 0.49, 0]], 0.007, 3);
-      const coul: Couleur[] = ['teinture_rouge', 'teinture_indigo', 'teinture_jaune', 'ivoire', 'resine'];
+      ronde(3, (x, z) =>
+        e.tige(
+          'bois',
+          [
+            [x * 0.15, 0, z * 0.12],
+            [0, 0.44, 0],
+          ],
+          0.016,
+          4,
+        ),
+      );
+      e.tige(
+        'bois_clair',
+        [
+          [-0.2, 0.56, 0],
+          [0.2, 0.56, 0],
+        ],
+        0.014,
+        4,
+      );
+      e.tige(
+        'corde',
+        [
+          [-0.17, 0.49, 0],
+          [0.17, 0.49, 0],
+        ],
+        0.007,
+        3,
+      );
+      const coul: Couleur[] = [
+        'teinture_rouge',
+        'teinture_indigo',
+        'teinture_jaune',
+        'ivoire',
+        'resine',
+      ];
       const n = Math.max(1, Math.floor(k * 5.01));
-      for (let i = 0; i < n; i++)
-        e.boule(coul[i]!, [-0.14 + i * 0.07, 0.49, 0], 0.024, 4);
+      for (let i = 0; i < n; i++) e.boule(coul[i]!, [-0.14 + i * 0.07, 0.49, 0], 0.024, 4);
     },
   },
 
@@ -394,7 +509,16 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
     faire: (e, p) => {
       const k = Math.max(0, Math.min(1, p));
       for (const sx of [-0.17, 0.17])
-        for (const sz of [-0.12, 0.12]) e.tige('suie', [[sx, 0, sz], [sx, 0.42, sz]], 0.018, 4);
+        for (const sz of [-0.12, 0.12])
+          e.tige(
+            'suie',
+            [
+              [sx, 0, sz],
+              [sx, 0.42, sz],
+            ],
+            0.018,
+            4,
+          );
       e.boite('bois', [0, 0.43, 0], [0.4, 0.04, 0.28]);
       e.tour('cuivre', [-0.12, 0.51, 0], [[0.01, 0], [0.055, 0], [0.06, 0.12], [0.042, 0.24]], 8, [1, 0, 0]); // prettier-ignore
       // Anneaux de serrage qui s'ajoutent et se mettent d'équerre.
@@ -418,7 +542,17 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
     },
     faire: (e, p) => {
       const k = Math.max(0, Math.min(1, p));
-      ronde(3, (x, z) => e.tige('bois', [[x * 0.16, 0, z * 0.14], [0, 0.46, 0]], 0.017, 4));
+      ronde(3, (x, z) =>
+        e.tige(
+          'bois',
+          [
+            [x * 0.16, 0, z * 0.14],
+            [0, 0.46, 0],
+          ],
+          0.017,
+          4,
+        ),
+      );
       e.boite('bois_clair', [0, 0.47, 0], [0.38, 0.03, 0.26], { tangage: -0.12 });
       e.boite('toile_ecrue', [0, 0.49, 0], [0.32, 0.012, 0.2], { tangage: -0.12 });
       const pts: readonly (readonly [number, number])[] = [
@@ -459,23 +593,159 @@ export const OUVRAGES: Readonly<Record<string, OuvrageDef>> = {
 
 /** Catalogue des 17 métiers (10 métiers de village + 7 métiers des personnages nommés). */
 export const METIERS: readonly MetierDef[] = [
-  { id: 'tresser', titre: 'Tresser un panier', geste: 'tresser', outil: 'ebauche', ouvrage: 'panier_tresse', village: true, dureeOuvrage_s: 590 },
-  { id: 'marteler', titre: 'Marteler le cuivre', geste: 'marteler', outil: 'marteau', ouvrage: 'plaque_cuivre', village: true, dureeOuvrage_s: 540 },
-  { id: 'touiller', titre: 'Touiller la résine', geste: 'touiller', outil: 'spatule', ouvrage: 'resine_cuite', village: true, dureeOuvrage_s: 520 },
-  { id: 'puiser', titre: 'Puiser l’eau', geste: 'puiser', outil: 'seau', ouvrage: 'reserve_eau', village: true, dureeOuvrage_s: 480 },
-  { id: 'jardiner', titre: 'Jardiner', geste: 'jardiner', outil: 'plantoir', ouvrage: 'plants_mousse', village: true, dureeOuvrage_s: 540 },
-  { id: 'balayer', titre: 'Balayer', geste: 'balayer', outil: 'balai', ouvrage: 'tas_propre', village: true, dureeOuvrage_s: 480 },
-  { id: 'reparer_toit', titre: 'Réparer un toit', geste: 'reparer_toit', outil: 'maillet', ouvrage: 'toit_retresse', village: true, dureeOuvrage_s: 540 },
-  { id: 'tourner_pot', titre: 'Tourner un pot', geste: 'tourner_pot', outil: 'ebauchoir', ouvrage: 'pot_argile', village: true, dureeOuvrage_s: 540 },
-  { id: 'etendre_toile', titre: 'Étendre une toile', geste: 'etendre_toile', outil: 'pince_toile', ouvrage: 'toile_tendue', village: true, dureeOuvrage_s: 420 },
-  { id: 'soigner_ruches', titre: 'Soigner les ruches', geste: 'soigner_ruches', outil: 'enfumoir', ouvrage: 'cadres_miel', village: true, dureeOuvrage_s: 540 },
-  { id: 'reparer_nasse', titre: 'Réparer la Nasse', geste: 'reparer_nasse', outil: 'cle_cuivre', ouvrage: 'rustine_nasse', village: false, dureeOuvrage_s: 600 },
-  { id: 'epousseter', titre: 'Épousseter les vitrines', geste: 'epousseter', outil: 'plumeau', ouvrage: 'vitrine_eclat', village: false, dureeOuvrage_s: 500 },
-  { id: 'cueillir', titre: 'Cueillir', geste: 'cueillir', outil: 'cueilloir', ouvrage: 'herbes_cueillies', village: false, dureeOuvrage_s: 520 },
-  { id: 'preparer_recit', titre: 'Préparer son récit', geste: 'preparer_recit', outil: 'tablette_noeuds', ouvrage: 'corde_recit', village: false, dureeOuvrage_s: 600 },
-  { id: 'regler_moteur', titre: 'Régler le moteur', geste: 'regler_moteur', outil: 'cle_reglage', ouvrage: 'moteur_banc', village: false, dureeOuvrage_s: 420 },
-  { id: 'observer_ciel', titre: 'Observer le ciel', geste: 'observer_ciel', outil: 'lunette', ouvrage: 'table_releves', village: false, dureeOuvrage_s: 600 },
-  { id: 'pecher', titre: 'Pêcher les poissons-rubans', geste: 'pecher', outil: 'canne', ouvrage: 'nasse_poissons', village: false, dureeOuvrage_s: 180 },
+  {
+    id: 'tresser',
+    titre: 'Tresser un panier',
+    geste: 'tresser',
+    outil: 'ebauche',
+    ouvrage: 'panier_tresse',
+    village: true,
+    dureeOuvrage_s: 580,
+  },
+  {
+    id: 'marteler',
+    titre: 'Marteler le cuivre',
+    geste: 'marteler',
+    outil: 'marteau',
+    ouvrage: 'plaque_cuivre',
+    village: true,
+    dureeOuvrage_s: 540,
+  },
+  {
+    id: 'touiller',
+    titre: 'Touiller la résine',
+    geste: 'touiller',
+    outil: 'spatule',
+    ouvrage: 'resine_cuite',
+    village: true,
+    dureeOuvrage_s: 520,
+  },
+  {
+    id: 'puiser',
+    titre: 'Puiser l’eau',
+    geste: 'puiser',
+    outil: 'seau',
+    ouvrage: 'reserve_eau',
+    village: true,
+    dureeOuvrage_s: 480,
+  },
+  {
+    id: 'jardiner',
+    titre: 'Jardiner',
+    geste: 'jardiner',
+    outil: 'plantoir',
+    ouvrage: 'plants_mousse',
+    village: true,
+    dureeOuvrage_s: 540,
+  },
+  {
+    id: 'balayer',
+    titre: 'Balayer',
+    geste: 'balayer',
+    outil: 'balai',
+    ouvrage: 'tas_propre',
+    village: true,
+    dureeOuvrage_s: 480,
+  },
+  {
+    id: 'reparer_toit',
+    titre: 'Réparer un toit',
+    geste: 'reparer_toit',
+    outil: 'maillet',
+    ouvrage: 'toit_retresse',
+    village: true,
+    dureeOuvrage_s: 540,
+  },
+  {
+    id: 'tourner_pot',
+    titre: 'Tourner un pot',
+    geste: 'tourner_pot',
+    outil: 'ebauchoir',
+    ouvrage: 'pot_argile',
+    village: true,
+    dureeOuvrage_s: 540,
+  },
+  {
+    id: 'etendre_toile',
+    titre: 'Étendre une toile',
+    geste: 'etendre_toile',
+    outil: 'pince_toile',
+    ouvrage: 'toile_tendue',
+    village: true,
+    dureeOuvrage_s: 420,
+  },
+  {
+    id: 'soigner_ruches',
+    titre: 'Soigner les ruches',
+    geste: 'soigner_ruches',
+    outil: 'enfumoir',
+    ouvrage: 'cadres_miel',
+    village: true,
+    dureeOuvrage_s: 540,
+  },
+  {
+    id: 'reparer_nasse',
+    titre: 'Réparer la Nasse',
+    geste: 'reparer_nasse',
+    outil: 'cle_cuivre',
+    ouvrage: 'rustine_nasse',
+    village: false,
+    dureeOuvrage_s: 600,
+  },
+  {
+    id: 'epousseter',
+    titre: 'Épousseter les vitrines',
+    geste: 'epousseter',
+    outil: 'plumeau',
+    ouvrage: 'vitrine_eclat',
+    village: false,
+    dureeOuvrage_s: 500,
+  },
+  {
+    id: 'cueillir',
+    titre: 'Cueillir',
+    geste: 'cueillir',
+    outil: 'cueilloir',
+    ouvrage: 'herbes_cueillies',
+    village: false,
+    dureeOuvrage_s: 520,
+  },
+  {
+    id: 'preparer_recit',
+    titre: 'Préparer son récit',
+    geste: 'preparer_recit',
+    outil: 'tablette_noeuds',
+    ouvrage: 'corde_recit',
+    village: false,
+    dureeOuvrage_s: 600,
+  },
+  {
+    id: 'regler_moteur',
+    titre: 'Régler le moteur',
+    geste: 'regler_moteur',
+    outil: 'cle_reglage',
+    ouvrage: 'moteur_banc',
+    village: false,
+    dureeOuvrage_s: 420,
+  },
+  {
+    id: 'observer_ciel',
+    titre: 'Observer le ciel',
+    geste: 'observer_ciel',
+    outil: 'lunette',
+    ouvrage: 'table_releves',
+    village: false,
+    dureeOuvrage_s: 600,
+  },
+  {
+    id: 'pecher',
+    titre: 'Pêcher les poissons-rubans',
+    geste: 'pecher',
+    outil: 'canne',
+    ouvrage: 'nasse_poissons',
+    village: false,
+    dureeOuvrage_s: 180,
+  },
 ];
 
 export const METIER_PAR_GESTE: Readonly<Record<string, MetierDef>> = Object.fromEntries(
@@ -489,7 +759,15 @@ export const METIERS_PAR_QUARTIER: Readonly<Record<QuartierMetier, readonly stri
   ateliers: ['marteler', 'touiller', 'tourner_pot', 'reparer_toit', 'tresser'],
   jardins: ['jardiner', 'soigner_ruches', 'puiser', 'balayer', 'tresser'],
   rampe: ['marteler', 'reparer_toit', 'balayer', 'touiller', 'etendre_toile'],
-  maisons: ['balayer', 'etendre_toile', 'reparer_toit', 'tresser', 'tourner_pot', 'touiller', 'jardiner'],
+  maisons: [
+    'balayer',
+    'etendre_toile',
+    'reparer_toit',
+    'tresser',
+    'tourner_pot',
+    'touiller',
+    'jardiner',
+  ],
 };
 
 /** Quartier associé à chaque point d'intérêt de `content/pnj.json`. */
@@ -504,17 +782,110 @@ export function quartierDePoint(lieu: string): QuartierMetier {
 
 /** Points actifs des outils pour les contrôles automatiques (ni flottement, ni traversée). */
 export const CONTACTS_OUTILS: readonly ContactOutil[] = [
-  { geste: 'marteler', outil: 'marteau', ouvrage: 'plaque_cuivre', pointe: [0, 0.3, 0.06], contactMax_m: 0.08, penetrationMax_m: 0.03 },
-  { geste: 'touiller', outil: 'spatule', ouvrage: 'resine_cuite', pointe: [0, 0.48, 0], contactMax_m: 0.14, penetrationMax_m: 0.03, creux: true },
-  { geste: 'puiser', outil: 'seau', ouvrage: 'reserve_eau', pointe: [0, 0.0, 0], contactMax_m: 0.14, penetrationMax_m: 0.03, creux: true },
-  { geste: 'jardiner', outil: 'plantoir', ouvrage: 'plants_mousse', pointe: [0, 0.36, 0], contactMax_m: 0.09, penetrationMax_m: 0.03 },
-  { geste: 'balayer', outil: 'balai', ouvrage: 'tas_propre', pointe: [0, 0.55, 0], contactMax_m: 0.08, penetrationMax_m: 0.03 },
-  { geste: 'reparer_toit', outil: 'maillet', ouvrage: 'toit_retresse', pointe: [0, 0.31, 0], contactMax_m: 0.09, penetrationMax_m: 0.03 },
-  { geste: 'tourner_pot', outil: 'ebauchoir', ouvrage: 'pot_argile', pointe: [0, 0.27, 0], contactMax_m: 0.09, penetrationMax_m: 0.03 },
-  { geste: 'etendre_toile', outil: 'pince_toile', ouvrage: 'toile_tendue', pointe: [0, 0.28, 0], contactMax_m: 0.12, penetrationMax_m: 0.03 },
-  { geste: 'soigner_ruches', outil: 'enfumoir', ouvrage: 'cadres_miel', pointe: [0, 0.24, 0], contactMax_m: 0.15, penetrationMax_m: 0.03 },
-  { geste: 'reparer_nasse', outil: 'cle_cuivre', ouvrage: 'rustine_nasse', pointe: [0, 0.3, 0], contactMax_m: 0.09, penetrationMax_m: 0.03 },
-  { geste: 'epousseter', outil: 'plumeau', ouvrage: 'vitrine_eclat', pointe: [0, 0.35, 0], contactMax_m: 0.12, penetrationMax_m: 0.02 },
-  { geste: 'cueillir', outil: 'cueilloir', ouvrage: 'herbes_cueillies', pointe: [0, 0.28, 0.02], contactMax_m: 0.1, penetrationMax_m: 0.03 },
-  { geste: 'regler_moteur', outil: 'cle_reglage', ouvrage: 'moteur_banc', pointe: [0, 0.32, 0], contactMax_m: 0.09, penetrationMax_m: 0.03 },
+  {
+    geste: 'marteler',
+    outil: 'marteau',
+    ouvrage: 'plaque_cuivre',
+    pointe: [0, 0.3, 0.06],
+    contactMax_m: 0.08,
+    penetrationMax_m: 0.03,
+  },
+  {
+    geste: 'touiller',
+    outil: 'spatule',
+    ouvrage: 'resine_cuite',
+    pointe: [0, 0.48, 0],
+    contactMax_m: 0.14,
+    penetrationMax_m: 0.03,
+    creux: true,
+  },
+  {
+    geste: 'puiser',
+    outil: 'seau',
+    ouvrage: 'reserve_eau',
+    pointe: [0, 0.0, 0],
+    contactMax_m: 0.14,
+    penetrationMax_m: 0.03,
+    creux: true,
+  },
+  {
+    geste: 'jardiner',
+    outil: 'plantoir',
+    ouvrage: 'plants_mousse',
+    pointe: [0, 0.36, 0],
+    contactMax_m: 0.09,
+    penetrationMax_m: 0.03,
+  },
+  {
+    geste: 'balayer',
+    outil: 'balai',
+    ouvrage: 'tas_propre',
+    pointe: [0, 0.55, 0],
+    contactMax_m: 0.08,
+    penetrationMax_m: 0.03,
+  },
+  {
+    geste: 'reparer_toit',
+    outil: 'maillet',
+    ouvrage: 'toit_retresse',
+    pointe: [0, 0.31, 0],
+    contactMax_m: 0.09,
+    penetrationMax_m: 0.03,
+  },
+  {
+    geste: 'tourner_pot',
+    outil: 'ebauchoir',
+    ouvrage: 'pot_argile',
+    pointe: [0, 0.27, 0],
+    contactMax_m: 0.09,
+    penetrationMax_m: 0.03,
+  },
+  {
+    geste: 'etendre_toile',
+    outil: 'pince_toile',
+    ouvrage: 'toile_tendue',
+    pointe: [0, 0.28, 0],
+    contactMax_m: 0.12,
+    penetrationMax_m: 0.03,
+  },
+  {
+    geste: 'soigner_ruches',
+    outil: 'enfumoir',
+    ouvrage: 'cadres_miel',
+    pointe: [0, 0.24, 0],
+    contactMax_m: 0.15,
+    penetrationMax_m: 0.03,
+  },
+  {
+    geste: 'reparer_nasse',
+    outil: 'cle_cuivre',
+    ouvrage: 'rustine_nasse',
+    pointe: [0, 0.3, 0],
+    contactMax_m: 0.09,
+    penetrationMax_m: 0.03,
+  },
+  {
+    geste: 'epousseter',
+    outil: 'plumeau',
+    ouvrage: 'vitrine_eclat',
+    pointe: [0, 0.35, 0],
+    contactMax_m: 0.12,
+    penetrationMax_m: 0.02,
+  },
+  {
+    geste: 'cueillir',
+    outil: 'cueilloir',
+    ouvrage: 'herbes_cueillies',
+    pointe: [0, 0.28, 0.02],
+    contactMax_m: 0.1,
+    penetrationMax_m: 0.03,
+  },
+  {
+    geste: 'regler_moteur',
+    outil: 'cle_reglage',
+    ouvrage: 'moteur_banc',
+    pointe: [0, 0.32, 0],
+    contactMax_m: 0.09,
+    penetrationMax_m: 0.03,
+  },
 ];
