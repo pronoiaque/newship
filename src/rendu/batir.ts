@@ -1,0 +1,169 @@
+/**
+ * Bâtiments à visiter (EVO-17) : trois dessins vus du dehors (coque tressée, coque unie, portes), quatre
+ * de plus quand on peut voir dedans. Tout est fusionné par bâtiment : une pièce de plus ne coûte aucun
+ * dessin. Les formes et leur lumière peinte viennent de `src/modeles/batir.ts`.
+ */
+import type { Scene } from '@babylonjs/core/scene';
+import type { PointLight } from '@babylonjs/core/Lights/pointLight';
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture';
+import { Texture } from '@babylonjs/core/Materials/Textures/texture';
+import { Color3 } from '@babylonjs/core/Maths/math.color';
+import { Quaternion } from '@babylonjs/core/Maths/math.vector';
+import { Mesh } from '@babylonjs/core/Meshes/mesh';
+import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
+import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+import { BATIR } from '../config/valeurs';
+import {
+  GROUPES,
+  type Groupe,
+  type MaillageBati,
+  maillerParMorceaux,
+  maillerPortes,
+} from '../modeles/batir';
+import { vannerie } from '../modeles/textures';
+import type { Bati, Batis } from '../monde/batir/batis';
+import { type Vec3, dot, normalize, sub } from '../physics/vec3';
+
+/** Lueur propre du dedans : de jour, et de nuit à la seule lampe. */
+const JOUR = new Color3(0.66, 0.68, 0.7);
+const NUIT = new Color3(0.52, 0.45, 0.36);
+
+function appliquer(mesh: Mesh, m: MaillageBati): void {
+  const vd = new VertexData();
+  vd.positions = m.positions;
+  vd.normals = m.normales;
+  vd.colors = m.couleurs;
+  vd.uvs = m.uvs;
+  vd.indices = m.indices;
+  vd.applyToMesh(mesh, true);
+}
+
+class VueBati {
+  private readonly groupes: [Groupe, Mesh][] = [];
+  private readonly portes: Mesh;
+  private readonly portesDedans: Mesh;
+  private cle = '';
+
+  constructor(
+    scene: Scene,
+    private readonly b: Bati,
+    parent: TransformNode,
+    matieres: Record<Groupe, StandardMaterial>,
+    tout: Record<Groupe, MaillageBati>,
+  ) {
+    const { p, q } = b.pose;
+    const poser = (nom: string, mat: StandardMaterial): Mesh => {
+      const m = new Mesh(nom, scene);
+      m.position.set(p.x, p.y, p.z);
+      m.rotationQuaternion = new Quaternion(q.x, q.y, q.z, q.w);
+      m.material = mat;
+      m.parent = parent;
+      m.isPickable = false;
+      return m;
+    };
+    for (const g of GROUPES) {
+      if (!tout[g].indices.length) continue;
+      // « balises- » : une lampe ne porte pas d'ombre (lumiere.ts).
+      const m = poser(`${g === 'lueur' ? 'balises-' : ''}bati-${b.id}-${g}`, matieres[g]);
+      appliquer(m, tout[g]);
+      this.groupes.push([g, m]);
+    }
+    this.portes = poser(`bati-${b.id}-portes`, matieres['coque-uni']);
+    this.portesDedans = poser(`bati-${b.id}-portes-dedans`, matieres['dedans-uni']);
+  }
+
+  mettreAJour(cam: Vec3, t: number, pres: boolean): void {
+    const dedans = pres && this.b.interieurVisible(cam, t);
+    for (const [g, m] of this.groupes) m.setEnabled(pres && (g.startsWith('coque') || dedans));
+    this.portes.setEnabled(pres);
+    this.portesDedans.setEnabled(dedans);
+    if (!pres) return;
+    const cle = `${dedans}/${this.b.portes.map((x) => x.ouverture(t).toFixed(3)).join('/')}`;
+    if (cle === this.cle) return;
+    this.cle = cle;
+    appliquer(this.portes, maillerPortes(this.b, t, true, !dedans));
+    if (dedans) appliquer(this.portesDedans, maillerPortes(this.b, t, false));
+  }
+}
+
+export class VueBatis {
+  private readonly vues = new Map<Bati, VueBati>();
+  private readonly chantiers = new Map<Bati, ReturnType<typeof maillerParMorceaux>>();
+  private readonly matieres: Record<Groupe, StandardMaterial>;
+
+  constructor(
+    private readonly scene: Scene,
+    private readonly batis: Batis,
+    private readonly racine: TransformNode,
+  ) {
+    const px = vannerie();
+    const tex = (d: Uint8Array): RawTexture => {
+      const x = RawTexture.CreateRGBATexture(d, px.taille, px.taille, scene, true, false, Texture.TRILINEAR_SAMPLINGMODE); // prettier-ignore
+      x.wrapU = x.wrapV = Texture.WRAP_ADDRESSMODE;
+      x.anisotropicFilteringLevel = 8;
+      return x;
+    };
+    const [couleur, relief] = [tex(px.couleur), tex(px.normale)];
+    couleur.level = 1.45;
+    const mat = (g: Groupe): StandardMaterial => {
+      const m = new StandardMaterial(`mat-bati-${g}`, scene);
+      m.specularColor = Color3.Black();
+      if (g.endsWith('tresse')) {
+        m.diffuseTexture = couleur;
+        m.bumpTexture = relief;
+      }
+      if (g === 'lueur') {
+        m.disableLighting = true;
+        m.emissiveColor = Color3.White();
+      }
+      return m;
+    };
+    this.matieres = Object.fromEntries(GROUPES.map((g) => [g, mat(g)])) as Record<Groupe, StandardMaterial>; // prettier-ignore
+  }
+
+  /** `cam` : l'œil dans le repère du corps. */
+  mettreAJour(cam: Vec3, t: number): void {
+    for (const b of this.batis.tous) {
+      const pres = b.loin(cam) < BATIR.vue_m;
+      let vue = this.vues.get(b);
+      if (!vue) {
+        if (!pres) continue;
+        const tout = this.preparer(b, b.loin(cam) < BATIR.interieur_m);
+        if (!tout) continue;
+        vue = new VueBati(this.scene, b, this.racine, this.matieres, tout);
+        this.vues.set(b, vue);
+      }
+      vue.mettreAJour(cam, t, pres);
+      if (b.loin(cam) < BATIR.interieur_m) this.eclairer(b);
+    }
+  }
+
+  /** Maille le bâtiment quelques millisecondes par image ; d'un coup si l'on est déjà devant. */
+  private preparer(b: Bati, vite: boolean): Record<Groupe, MaillageBati> | null {
+    let g = this.chantiers.get(b);
+    if (!g) this.chantiers.set(b, (g = maillerParMorceaux(b)));
+    const t0 = performance.now();
+    do {
+      const x = g.next();
+      if (x.done) {
+        this.chantiers.delete(b);
+        return x.value;
+      }
+    } while (vite || performance.now() - t0 < BATIR.maillage_ms);
+    return null;
+  }
+
+  /** La clarté des pièces suit le soleil au-dessus de l'horizon de la maison. */
+  private eclairer(b: Bati): void {
+    const soleil = this.scene.getLightByName('veilleuse-lumiere') as PointLight | null;
+    if (!soleil) return;
+    const c = this.racine.getAbsolutePosition();
+    const w = Quaternion.Inverse(this.racine.rotationQuaternion ?? Quaternion.Identity());
+    const d = soleil.position.subtract(c).applyRotationQuaternion(w);
+    const h = dot(normalize(sub(d, b.pose.p)), normalize(b.pose.p));
+    const k = Math.min(1, Math.max(0, (h + 0.08) / 0.25));
+    for (const g of ['dedans-tresse', 'dedans-uni'] as const)
+      Color3.LerpToRef(NUIT, JOUR, k, this.matieres[g].emissiveColor);
+  }
+}

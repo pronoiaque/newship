@@ -36,6 +36,7 @@ import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
 import { NUIT, VueReflux } from './reflux';
+import { VueBatis } from './batir';
 
 /** Clé d'une tuile racine (« face/0/0/0 ») : jamais libérée. */
 const RACINE = /^\d\/0\//;
@@ -74,6 +75,7 @@ export class VueCorps {
   private horloge = 0;
   private ouvrages: Mesh[] | null = null;
   private jets: VueJets | null = null;
+  private batis: VueBatis | null = null;
   /** Ruines qui remontent, et rougeoiement du sol (Reflux). */
   private ruines: VueReflux | null = null;
   private readonly souvenir: PluginReflux | null = null;
@@ -197,6 +199,8 @@ export class VueCorps {
         );
       this.cendre?.mettreAJour(camLocal, t, pres);
     }
+    if (f.batis && (this.batis ??= new VueBatis(this.scene, f.batis, this.racine)))
+      this.batis.mettreAJour(camLocal, t);
     if (f.structures) {
       const pres = dist < 5 * f.rayon;
       if (pres && !this.ouvrages)
