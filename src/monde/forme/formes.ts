@@ -948,7 +948,8 @@ export class Formes {
           const c = e.creusements;
           const o = ouvragesLisiere(R, (dir) => e.hauteurSeche(dir), lieux, e.cite.libre);
           e.structures = o;
-          e.ajouter((p) => o.sdf(p), R + o.altitudeMax + 1);
+          const { observatoire } = e.cite;
+          e.ajouter((p, t) => Math.min(o.sdf(p), observatoire.sdf(p, t)), R + o.altitudeMax + 1);
           const demeures = e.exclureVegetation;
           e.exclureVegetation = (p) => o.sdf(p) < 1.5 || c.sansVegetation(p) || !!demeures?.(p);
         }

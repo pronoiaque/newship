@@ -9,13 +9,18 @@ import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Quaternion } from '@babylonjs/core/Maths/math.vector';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
-import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { BATIR, LISIERE_CITE } from '../config/valeurs';
 import type { CiteLisiere } from '../monde/mondes/lisiereCite';
+import { qAxeAngle } from '../physics/quat';
 import { type Vec3, v3 } from '../physics/vec3';
+import { VueBatis } from './batir';
 
 export class VueCite {
   private readonly chemise: Mesh;
+  /** L'anneau de l'Observatoire, et ce qui le fait tourner. */
+  private readonly axe: TransformNode;
+  private readonly anneau: VueBatis;
 
   constructor(
     scene: Scene,
@@ -34,10 +39,17 @@ export class VueCite {
     this.chemise.material = m;
     this.chemise.parent = parent;
     this.chemise.isPickable = false;
+    this.axe = new TransformNode('axe-observatoire', scene);
+    this.axe.parent = parent;
+    this.anneau = new VueBatis(scene, cite.observatoire.anneau, this.axe);
   }
 
   /** `cam` : l'œil dans le repère du corps. */
   mettreAJour(cam: Vec3, t: number): void {
+    const { observatoire } = this.cite;
+    const q = qAxeAngle(observatoire.n, -observatoire.angle(t));
+    (this.axe.rotationQuaternion ??= new Quaternion()).set(q.x, q.y, q.z, q.w);
+    this.anneau.mettreAJour(observatoire.versAnneau(cam, t), t);
     const g = this.cite.glace(t);
     const vu = g > 0.05 && this.cite.tour.loin(cam) < BATIR.interieur_m;
     this.chemise.setEnabled(vu);

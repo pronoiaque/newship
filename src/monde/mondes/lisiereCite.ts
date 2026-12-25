@@ -9,10 +9,14 @@ import { type Bati, type Terrain, poserBatis } from '../batir/batis';
 import type { ContexteCreusements, PlanCreusements } from '../forme/creusements';
 import { CITE_BASSE_M } from './creux';
 import type { SolLisiere } from './lisiere';
+import { Observatoire, planObservatoire, versCouchant } from './lisiereObservatoire';
 import { planBasse, planTour } from './lisiereTour';
 import { TOURS } from './ouvragesLisiere';
 
 const T = LISIERE_CITE.tour;
+
+/** De l'axe de la coupole à li9 (m). */
+const PARVIS_M = 13;
 
 /** Une place à garder libre : un segment et sa demi-largeur. */
 interface Couloir {
@@ -27,6 +31,7 @@ export class CiteLisiere {
   constructor(
     readonly tour: Bati,
     readonly basse: Bati,
+    readonly observatoire: Observatoire,
     /** Direction de l'axe de la tour, et altitude de son sol. */
     readonly axe: Vec3,
     readonly h: number,
@@ -111,6 +116,14 @@ export function batirCite(
   const vers = scale(li2, R);
   e.aplanir!({ dir: axe, r: R + h, dedans: T.plat_m / R, dehors: (T.plat_m + T.raccord_m) / R, raide: 0.7 }); // prettier-ignore
   const plans = [planTour(voisine), planBasse(profondeur)];
-  const b = poserBatis(e, [...plans.map((plan) => ({ plan, dir: axe, vers, h, raccord_m: 0 }))]);
-  return new CiteLisiere(b.bati('cite-tour')!, b.bati('cite-basse')!, axe, h, sol); // prettier-ignore
+  // L'Observatoire : li9 est devant sa porte du jour : le récit s'y lit à toute heure.
+  const li9 = normalize(lieux.get('li9')!);
+  const soir = normalize(sub(versCouchant(li9, sol, R), scale(li9, R)));
+  const coupole = normalize(add(scale(li9, R), scale(soir, -PARVIS_M)));
+  const b = poserBatis(e, [
+    ...plans.map((plan) => ({ plan, dir: axe, vers, h, raccord_m: 0 })),
+    { plan: planObservatoire(), dir: coupole, vers: versCouchant(li9, sol, R) },
+  ]);
+  const obs = new Observatoire(coupole, sol, b.bati('observatoire')!.pose, R);
+  return new CiteLisiere(b.bati('cite-tour')!, b.bati('cite-basse')!, obs, axe, h, sol); // prettier-ignore
 }

@@ -137,24 +137,6 @@ export function ouvragesLisiere(
       }
     });
 
-  // Observatoire du terminateur : demi-coupole de seize mètres sur son rail, ouverte au soir.
-  chantier('li9', 'observatoire', (c) => {
-    const q = (a: number, e: number): Vec3 => {
-      const r = 8 * Math.cos(e);
-      return c.pt(r * Math.cos(a), r * Math.sin(a), 0.6 + 8 * Math.sin(e));
-    };
-    for (let i = 0; i <= 10; i++) {
-      const a = (i / 10) * Math.PI;
-      for (let j = 0; j < 5; j++)
-        c.fil(q(a, (j / 5) * 1.5), q(a, ((j + 1) / 5) * 1.5), 0.14, i % 5 ? 'fil' : 'mat');
-      if (i < 10) for (const e of [0.35, 0.8, 1.2]) c.fil(q(a, e), q(a + Math.PI / 10, e), 0.1);
-    }
-    for (let i = 0; i < 32; i++) {
-      const [a, b] = [(i / 32) * 2 * Math.PI, ((i + 1) / 32) * 2 * Math.PI];
-      c.cordon(10 * Math.cos(a), 10 * Math.sin(a), 10 * Math.cos(b), 10 * Math.sin(b), 0.22, 'mat');
-    }
-  });
-
   // Camp de Vime : la tente a cédé, sa corde mène au traîneau.
   chantier('li1', 'camp-de-vime', (c) => {
     const faite = c.pt(4.2, 1, 1.9);

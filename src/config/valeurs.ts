@@ -1664,6 +1664,8 @@ export const LISIERE_CITE = {
   },
   /** Glace vue par les fenêtres : distance à l'axe de la tour (m). */
   chemise_m: 6.65,
+  /** Coupole : rayon, hauteur du mur, flèche de la voûte ; rayon de l'anneau qui porte la porte (m). */
+  observatoire: { rayon_m: 8, tambour_m: 3.2, voute_m: 5, anneau_m: 8.55 },
 } as const;
 
 // [batir] — demeures à visiter (EVO-17, docs/BATIR.md).

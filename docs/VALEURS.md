@@ -1402,6 +1402,10 @@ La Cité givrée et ses demeures : `docs/mondes/lisiere.md`.
 | `LISIERE_CITE.tour.plat_m` | 9.5 | sol plat autour de l'axe |
 | `LISIERE_CITE.tour.raccord_m` | 5 | raccord avec la rue |
 | `LISIERE_CITE.chemise_m` | 6.65 | glace vue par les fenêtres : distance à l'axe |
+| `LISIERE_CITE.observatoire.rayon_m` | 8 | coupole de li9 |
+| `LISIERE_CITE.observatoire.tambour_m` | 3.2 | hauteur de son mur |
+| `LISIERE_CITE.observatoire.voute_m` | 5 | flèche de ses deux moitiés de voûte |
+| `LISIERE_CITE.observatoire.anneau_m` | 8.55 | anneau tournant qui porte la porte |
 
 ### [batir] — EVO-17
 
