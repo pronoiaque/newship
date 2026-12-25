@@ -8,7 +8,7 @@ import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '.
 import type { Aplat } from '../monuments';
 import { type PlanCompile, compiler, pieceEn } from './compiler';
 import { Porte } from './portes';
-import { ecartBoite, sdPrim } from './prims';
+import { type Boite, type Prim, boiteDe, ecartBoite, sdPrim } from './prims';
 import type { Plan } from './types';
 
 export interface PoseBati {
@@ -26,6 +26,10 @@ export class Bati {
   readonly portes: readonly Porte[];
   private readonly inv: Quat;
   private readonly centre: Vec3;
+  /** Formes que l'on touche, et leurs boîtes ; rang de la dernière trouvée. */
+  private readonly touches: readonly Prim[];
+  private readonly boites: readonly Boite[];
+  private proche = 0;
 
   constructor(
     plan: Plan,
@@ -33,6 +37,8 @@ export class Bati {
   ) {
     this.c = compiler(plan);
     this.portes = this.c.portes.map((p) => new Porte(p));
+    this.touches = this.c.prims.filter((p) => p.seulement !== 'dessin');
+    this.boites = this.touches.map(boiteDe);
     this.inv = qConj(pose.q);
     this.centre = this.versCorps(this.c.centre);
   }
@@ -63,13 +69,19 @@ export class Bati {
 
   /** Le même champ, dans le repère du plan. `portes: false` : comme si elles étaient ôtées. */
   sdfPlan(q: Vec3, t: number, portes = true): number {
-    let s = Infinity;
-    const { prims, boites } = this.c;
-    for (let i = 0; i < prims.length; i++) {
-      const x = prims[i]!;
-      if (x.seulement === 'dessin' || ecartBoite(boites[i]!, q) >= s) continue;
-      s = Math.min(s, sdPrim(x, q));
+    const { touches, boites } = this;
+    // La forme la plus proche du dernier point lu l'est souvent du suivant : elle écarte les autres.
+    let mieux = this.proche;
+    let s = touches.length ? sdPrim(touches[mieux]!, q) : Infinity;
+    for (let i = 0; i < touches.length; i++) {
+      const b = boites[i]!;
+      if (i === this.proche || q.y - b.haut.y >= s || b.bas.y - q.y >= s) continue;
+      if (q.x - b.haut.x >= s || b.bas.x - q.x >= s || q.z - b.haut.z >= s || b.bas.z - q.z >= s) continue; // prettier-ignore
+      if (ecartBoite(b, q) >= s) continue;
+      const d = sdPrim(touches[i]!, q);
+      if (d < s) [s, mieux] = [d, i];
     }
+    this.proche = mieux;
     if (portes) for (const p of this.portes) s = Math.min(s, p.sdf(q, t));
     return s;
   }

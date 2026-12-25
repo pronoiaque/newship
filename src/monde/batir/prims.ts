@@ -52,15 +52,25 @@ const TOUR = 2 * Math.PI;
 /** Angle ramené dans [0, 2π[. */
 const tour = (a: number): number => ((a % TOUR) + TOUR) % TOUR;
 
-/** Milieu d'un contour en largeur, calculé une fois. */
-const milieux = new WeakMap<Poly, number>();
-function milieu(c: Poly): number {
-  let m = milieux.get(c);
-  if (m === undefined) {
-    const us = c.map((x) => x[0]);
-    milieux.set(c, (m = (Math.min(...us) + Math.max(...us)) / 2));
+/** Milieu d'un contour en largeur, et les deux cercles qui l'encadrent : calculés une fois. */
+interface Cercles {
+  m: number;
+  x: number;
+  y: number;
+  dedans: number;
+  dehors: number;
+}
+const encadres = new WeakMap<Poly, Cercles>();
+function encadrer(c: Poly): Cercles {
+  let e = encadres.get(c);
+  if (!e) {
+    const [us, vs] = [c.map((p) => p[0]), c.map((p) => p[1])];
+    const x = (Math.min(...us) + Math.max(...us)) / 2;
+    const y = (Math.min(...vs) + Math.max(...vs)) / 2;
+    const dehors = Math.max(...c.map((p) => Math.hypot(p[0] - x, p[1] - y)));
+    encadres.set(c, (e = { m: x, x, y, dedans: -sdPoly(c, x, y), dehors }));
   }
-  return m;
+  return e;
 }
 
 function plaque(p: Extract<Forme3, { forme: 'plaque' }>, q: Vec3): number {
@@ -74,12 +84,19 @@ function plaque(p: Extract<Forme3, { forme: 'plaque' }>, q: Vec3): number {
     const [dx, dz] = [q.x - r.cx, q.z - r.cz];
     rho = Math.hypot(dx, dz);
     // L'angle est compté depuis le milieu du contour : la coupure est à l'opposé.
-    const m = milieu(p.contour);
+    const { m } = encadrer(p.contour);
     const a = tour(Math.atan2(dz, dx) - r.a - m / r.r + Math.PI) - Math.PI;
     [u, v, w] = [m + a * r.r, q.y, rho - r.r];
   }
-  let d = sdPoly(p.contour, u, v);
-  for (const t of p.trous) d = Math.max(d, -sdPoly(t, u, v));
+  // Loin de tout bord, seule l'épaisseur compte : on s'épargne le tour du contour.
+  const c = encadrer(p.contour);
+  const coeur = Math.hypot(u - c.x, v - c.y) - c.dedans;
+  let d = coeur < -p.e ? coeur : sdPoly(p.contour, u, v);
+  for (const t of p.trous) {
+    const o = encadrer(t);
+    const autour = Math.hypot(u - o.x, v - o.y) - o.dehors;
+    d = Math.max(d, autour > p.e ? -autour : -sdPoly(t, u, v));
+  }
   // Le long d'un arc, le chemin le plus court est la corde, pas l'arc.
   if (r.genre === 'arc' && d > 0) {
     const x = Math.min(d / (2 * r.r), Math.PI / 2);
