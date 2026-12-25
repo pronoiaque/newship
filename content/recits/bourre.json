@@ -365,16 +365,16 @@
     {
       "id": "ro4",
       "voix": "tisserand",
-      "description": "Je cours sur le bord de la roue, et la roue court avec moi. Mes jambes retrouvent un pas qu’elles connaissent. Une étagère est vissée là, avec des cailloux d’essai et une balance à ressort.",
+      "description": "Je cours sur le bord de la roue, et la roue court avec moi. Mes foulées s’allongent toutes seules. Une étagère est vissée là, avec des cailloux d’essai et une balance à ressort.",
       "titre": "Les pesées de la jante",
-      "fragment": "Entraînement obligatoire avant tout départ pour Osier. La jante est réglée : tu y pèses ce que tu pèseras là-bas, ton seau aussi. Un caillou lâché du genou met le même temps à tomber. Si tu t’essouffles ici, tu t’essouffleras au bord de la rivière. N’accuse pas la roue.",
+      "fragment": "Entraînement obligatoire avant tout départ pour Osier. Ici, tu pèses le tiers de ce que tu pèseras là-bas, ton seau aussi. Porte donc trois seaux et fais le tour. Si tu t’essouffles, tu t’essouffleras au bord de la rivière avec un seul. N’accuse pas la roue.",
       "porte": [
         "K-ro4"
       ],
       "variantes": [
         {
-          "description": "Une piste de bois fait tout le tour de Rouet. Des sandales longues et étroites traînent près d’une balance. Je saute une fois, pour voir. Je retombe exactement quand je m’y attends.",
-          "fragment": "Pesées comparées. Un panier d’argile, sur Osier : sept crans. Le même panier, sur la jante : sept crans. Au moyeu, il flotte, mais personne ne porte de panier au moyeu. Ceux qui ont vécu sur Osier viennent marcher ici le soir. Ils ferment les yeux et font un tour complet."
+          "description": "Une piste de bois fait tout le tour de Rouet. Des sandales longues et étroites traînent près d’une balance. Je saute une fois, pour voir. J’ai le temps de lire l’étiquette avant de retomber.",
+          "fragment": "Pesées comparées. Un panier d’argile, sur Osier : neuf crans. Le même panier, sur la jante : trois crans. Au moyeu, il flotte, mais personne ne porte de panier au moyeu. Ceux qui reviennent d’Osier courent ici le soir. Ils disent que leurs genoux rajeunissent, et font un tour de plus."
         }
       ]
     },
