@@ -1241,6 +1241,31 @@ Pas à rebours (re5) et Pilier du temps (re15) de Reflux. Raisons : `docs/mondes
 | `PILIER.premier_s` | 45 | premier éclat |
 | `PILIER.pas_s` | 105 | un éclat tous les |
 
+### [demeures de reflux] — EVO-17d
+
+Bibliothèque des fins (re9), Tour d'écoute inverse (re7), maison de la Cité (re4). Raisons :
+`docs/mondes/reflux.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `DEMEURES_REFLUX.biblio.x_m` | -56 | place dans le plan de la Cité |
+| `DEMEURES_REFLUX.biblio.z_m` | -3 | |
+| `DEMEURES_REFLUX.biblio.etage_m` | 5.4 | hauteur d'un étage |
+| `DEMEURES_REFLUX.biblio.hauteurs` | 10 | franchie en tant de marches |
+| `DEMEURES_REFLUX.biblio.fil_m` | 15 | sommet du fil central |
+| `DEMEURES_REFLUX.biblio.devant_deg` | 42 | aucun tas de pierres à moins de cet angle de l'entrée |
+| `DEMEURES_REFLUX.biblio.escalier_bas_s` | 780 | les marches du bas se lèvent (13:00) |
+| `DEMEURES_REFLUX.biblio.escalier_haut_s` | 1150 | celles du haut (19:10) |
+| `DEMEURES_REFLUX.biblio.marche_s` | 3 | une marche toutes les |
+| `DEMEURES_REFLUX.maison.x_m` | 57 | place dans le plan de la Cité |
+| `DEMEURES_REFLUX.maison.z_m` | -23 | au bout d'une rue, hors du chemin vers le Pont |
+| `DEMEURES_REFLUX.maison.repas_debut_s` | 90 | premier objet du repas de retour sur la table |
+| `DEMEURES_REFLUX.maison.repas_fin_s` | 1245 | dernier objet |
+| `DEMEURES_REFLUX.tour.claque_m` | 2.6 | une porte se ferme quand on arrive à cette distance |
+| `DEMEURES_REFLUX.tour.claque_s` | 0.4 | en tant de temps |
+
+`biblio.milieu_s` (120 à 760 s) et `biblio.debut_s` (800 à 1130 s) : l'étage du milieu, puis le dernier.
+
 ### [remous] — EVO-10
 
 Zones de 30 secondes de Remous. Raisons : `docs/mondes/reflux.md`.
@@ -1387,6 +1412,32 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `BALISE.montee_s` | 3 |
 | `BALISE.faisceau_m` | 9000 |
 
+### [lisiere-cite] — EVO-17c
+
+La Cité givrée et ses demeures : `docs/mondes/lisiere.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `LISIERE_CITE.tour.rayon_m` | 6.1 | axe du mur du dehors |
+| `LISIERE_CITE.tour.mur_m` | 0.5 | son épaisseur : la roche du puits s'arrête dedans |
+| `LISIERE_CITE.tour.coeur_m` | 4.2 | mur du cœur, autour des pièces |
+| `LISIERE_CITE.tour.etage_m` | 6 | d'un étage au suivant ; le quatrième est au ras de la glace |
+| `LISIERE_CITE.tour.balcon_m` | 8.2 | bord du balcon |
+| `LISIERE_CITE.tour.passerelle_m` | 1.7 | largeur de la passerelle |
+| `LISIERE_CITE.tour.belvedere_m` | 2.6 | rayon du belvédère de la tour voisine |
+| `LISIERE_CITE.tour.plat_m` | 9.5 | sol plat autour de l'axe |
+| `LISIERE_CITE.tour.raccord_m` | 5 | raccord avec la rue |
+| `LISIERE_CITE.chemise_m` | 6.65 | glace vue par les fenêtres : distance à l'axe |
+| `LISIERE_CITE.observatoire.rayon_m` | 8 | coupole de li9 |
+| `LISIERE_CITE.observatoire.tambour_m` | 3.2 | hauteur de son mur |
+| `LISIERE_CITE.observatoire.voute_m` | 5 | flèche de ses deux moitiés de voûte |
+| `LISIERE_CITE.observatoire.anneau_m` | 8.55 | anneau tournant qui porte la porte |
+| `LISIERE_CITE.maison.cellule_m` | 3.5 | rayon d'une alvéole |
+| `LISIERE_CITE.maison.mur_m` | 3.1 | hauteur des murs |
+| `LISIERE_CITE.maison.seuil_m` | 0.4 | hauteur du seuil : le joueur la monte tout juste |
+| `LISIERE_CITE.maison.x_m` | 21 | place depuis li2, vers li3 |
+| `LISIERE_CITE.maison.z_m` | -17 | place depuis li2, de côté |
+
 ### [batir] — EVO-17
 
 Demeures à plusieurs pièces, portes, échelles : `docs/BATIR.md`.
@@ -1402,6 +1453,21 @@ Demeures à plusieurs pièces, portes, échelles : `docs/BATIR.md`.
 | `BATIR.vue_m` | 700 | au-delà, la maison n'est plus dessinée |
 | `BATIR.maillage_ms` | 3 | temps par image pour mailler une maison qui apparaît |
 | `BATIR.parTaille` | 40 | ni au-delà de tant de fois la taille de l'ouverture |
+
+### [gestes] — EVO-18
+
+Gestes écrits par code et objets en main : `docs/GESTES.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `GESTES.prise_s` | 1.2 | tendre les mains vers l'objet (s) |
+| `GESTES.leve_s` | 0.9 | le ramener à soi (s) |
+| `GESTES.paume_m` | 0.075 | du poignet au creux de la paume (m) |
+| `GESTES.paumeEpaisseur_m` | 0.018 | décalage du côté de la paume (m) |
+| `GESTES.avance_s` | 1 | marge d'arrivée avant une étape (s) |
+| `GESTES.minimum_s` | 12 | plus court geste gardé quand une scène le coupe (s) |
+| `GESTES.objetVisible_m` | 90 | portée d'affichage d'un objet posé (m) |
+| `GESTES.paliersLoin` | 30 | foule lointaine : une pose toutes les tant d'images |
 
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 

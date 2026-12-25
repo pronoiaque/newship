@@ -614,13 +614,13 @@
   },
   {
    "lieu": "os6",
-   "emplacement": "atelier_jonc",
-   "ancre": "ANC_porte_1"
+   "x": -53.8,
+   "z": 92.3
   },
   {
    "lieu": "os9",
-   "x": -12,
-   "z": 0
+   "x": -6.64,
+   "z": 15.67
   },
   {
    "lieu": "os11",

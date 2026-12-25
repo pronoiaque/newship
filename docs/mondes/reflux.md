@@ -3,11 +3,12 @@
 > Planète, R = 400 m, g = 9 m/s², à 28 000 m de la Veilleuse. 17 lieux, 5 critiques (re1, re2, re3,
 > re4, re6). Avec sa lune **Remous**, 9 lieux.
 
-**État : le mécanisme, les cinq lieux critiques, le torrent, re5, re14, re15 et Remous sont dans le jeu.**
+**État : le mécanisme, les cinq lieux critiques, le torrent, re5, re14, re15, Remous et quatre demeures à
+visiter (re4, re7, re9, re12) sont dans le jeu.**
 
 ### Fait
 
-- **765 pièces mobiles** (`src/monde/mobiles.ts`) : une formule par trajet, aucune simulation. Un arbre
+- **914 pièces mobiles** (`src/monde/mobiles.ts`) : une formule par trajet, aucune simulation. Un arbre
   de boîtes par tranche de 30 s : 8 à 11 boîtes lues par question (mesuré à 661 pièces).
 - **Le joueur est porté** (`src/physique/joueur.ts`) : il part avec la pièce sous ses pieds, marche par
   rapport à elle et saute avec son élan. Une pierre lancée blesse au-delà de 12 m/s, tue au-delà de 20.
@@ -36,7 +37,43 @@
 - **Remous** (`src/monde/mondes/remous.ts`) : quatre zones rejouent leurs 30 s. Le tourbillon de galets
   (rm1), le rocher qui tombe 44 fois (rm2), six instruments (rm3), cinq silhouettes (rm5).
 
+- **Demeures (EVO-17d)**, dressées avec le jeu de pièces (`docs/BATIR.md`), à la taille des Tisserands :
+  - **Bibliothèque des fins (re9)** : une rotonde dans la Cité, `src/monde/mondes/refluxBibliotheque.ts`.
+    Le rez-de-chaussée, celui des fins, est là depuis toujours, avec une place vide pour la troisième.
+    139 pierres mobiles : l'étage du milieu remonte de 2:00 à 12:40, son escalier se lève du sol à 13:00,
+    l'étage du début vient de 13:20 à 18:50, le dernier escalier à 19:10. Là-haut, les rayons sont vides.
+  - **Tour d'écoute inverse (re7)** : trois pièces l'une sur l'autre, un escalier tournant, une terrasse et
+    sa conque (`refluxTour.ts`). Chaque porte claque quand on arrive à 2,6 m ; on l'ouvre, elle reste
+    ouverte.
+  - **Une maison de la Cité (re4)** : salle, chambre, métier, table servie pour trois. Dix objets tombés
+    remontent un à un sur la table, de 1:30 à 20:45 (`refluxMaisons.ts`).
+  - **Chambre de lecture (re12)** : un pupitre, et un siège trop haut pour un seul bond ; un marchepied y
+    mène.
+- **Aucune demeure n'enferme** : à 20 instants de la boucle, un vrai joueur ressort de chaque pièce
+  (`tests/monde/refluxSorties*.test.ts`).
+- Mesuré sous Node, dans la machine de développement : un pas du joueur coûte 0,3 à 0,5 ms dans une
+  demeure. Bibliothèque : 49 000 triangles fixes ; Tour 84 000 ; maison 27 000 ; Chambre 17 000. Rien n'est
+  mesuré sur la GTX 960 ni sur le S25 Ultra.
+
 ### Choix faits en codant
+
+- **Les marches de la Bibliothèque montent du sol, la plus haute d'abord.** Une marche qui descendrait
+  écraserait le visiteur ; une marche qui monte le porte. Les pierres des étages arrivent toutes par le
+  dehors et glissent dans leur mur : aucune ne traverse la salle.
+- **La Bibliothèque n'a pas de toit** : le début n'a jamais été achevé.
+- **L'escalier de l'étage du milieu n'attend pas la fin** : posé à 13:00, il laisse voir le chantier du
+  dernier étage.
+- **Le siège de re12 est à 1,27 m** : le meuble du jeu de pièces était trop bas, un socle le porte.
+- **Dans un bâtiment, on peut toujours sauter**, même coincé entre une marche et le sol, où l'angle
+  passait pour une glissade (`joueur.ts`).
+- **Une dalle hissée de moins de 1,2 m** ne saute plus au départ (`mobiles.ts`) : ces courses n'existaient
+  pas avant les marches.
+- **re7 porte un nœud**, choisi à la main (`supports.ts`) : la fresque tirée au sort dépassait du bord de la
+  conque.
+- **Les battants courbes sont écartés du mur de 3 cm de plus** (`compiler.ts`) : ils perçaient le cadre des
+  petites rotondes. Leurs lattes sont debout, et le mur s'arrête un doigt sous le cadre.
+- **Quatre lampes au dedans** (trois le long du fil, une dans la maison) prennent la place des lampes les
+  plus lointaines à moins de 34 m : le shader n'en lit toujours que seize.
 
 - **Gorge de 30 m** au lieu de 45, tours de 28 m au plus au lieu de 40 : plus haut, une chute dépasse
   40 cm par image, la limite des tests.
@@ -75,7 +112,14 @@
 - Le son enveloppé à l'envers.
 - Aucune connaissance n'est attachée au secret du torrent : le journal ne le retient pas.
 - Remous : « on en sort à reculons » n'est pas joué. rm4, rm6, rm7, rm8 et rm9 n'ont rien de construit.
-- Les autres lieux non critiques de Reflux : re7 à re13, re16, re17.
+- Les autres lieux non critiques de Reflux : re8, re10, re11, re13, re16, re17.
+- Avec les jets, on peut atteindre l'étage du milieu avant son escalier, en partant du haut d'un
+  rayonnage. À pied, non.
+- Les portes de la Tour claquent sans bruit : ni leur son, ni le bruit en avance n'existent encore.
+- Les supports à lire (inscription, nœud) sont noirs la nuit, dans les demeures comme ailleurs sur
+  Reflux : leur matière est commune à tous les mondes.
+- La terrasse de la Tour est sombre quand les colonnes de la plaine lui font de l'ombre.
+- Les pupitres des demeures ne se lisent pas : seule l'inscription du lieu se lit.
 - Les silhouettes de rm5 sont des blocs empilés, assez raides.
 - La vidéo passée à l'envers (A-20) n'a pas été faite.
 - Mesurer le budget sur la GTX 960 et le S25 Ultra : la boucle des 16 lampes s'applique à tout le sol.

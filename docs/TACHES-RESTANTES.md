@@ -71,8 +71,9 @@ leur mécanisme complet. **Les 43 lieux critiques sont habillés ou jouables.**
       plus vite : le frein est le nombre d'objets que traite le processeur (environ 40 ms par image). La suite :
       moins de dessins (tuiles : 180 à l'écran et 105 dans la première cascade d'ombre), objets fusionnés. Frimas dépasse
       aussi son budget de triangles (297 000 à 422 000).
-- [ ] **T-1b** · P1 · M · _moi_ — **Le village met près d'une minute à se charger** sur actob, même en version
-      construite, et l'image rame pendant ce temps (5 à 6 i/s). Étaler le travail, ou le confier aux Workers.
+- [ ] **T-1b** · P0 · M · _moi_ — **Le village met une minute à se charger** sur actob, même en version construite, et
+      environ 90 s avec les six bâtiments de 17b ; l'image rame pendant ce temps (5 à 6 i/s). Une fois chargé :
+      17,6 i/s sans eux, 14,9 avec. Mailler dans les Workers, et ne bâtir que ce dont on approche.
 - [ ] **T-2** · P1 · S · _Olivier_ — **Mesurer sur la GTX 960 (pcob)** : `?banc=lisiere`, puis Claie, la
       rivière, Soufflet. Rien n'y a été mesuré depuis la mi-décembre.
 - [ ] **T-3** · P1 · S · _Olivier_ — **Mesurer sur le S25** : chauffe, fluidité, commandes tactiles.
@@ -265,9 +266,12 @@ Fiche : `docs/mondes/carene.md`.
 ### 6.6 Habitations et habitants (EVO-17, EVO-18)
 
 - [x] **H-1** — Jeu de pièces à bâtir et maison témoin à Claie (17a, `docs/BATIR.md`).
-- [ ] **H-2** · P2 · L — Habitations des autres astres (17b à 17e).
+- [x] **H-2a** — Six bâtiments sur Osier (17b), la Cité givrée de Lisière (17c), quatre demeures sur Reflux (17d).
+- [ ] **H-2b** · P2 · M — Habitations restantes (17e). La tour de Lisière (211 000 triangles) et celle de Reflux
+      (84 000) dépassent de loin le repère de 40 000 par bâtiment.
 - [ ] **H-3** · P2 · M — Souvenances des Tisserands près de leurs demeures (17f, `docs/LORE.md` §3.3).
-- [ ] **H-4** · P2 · L — Habitants : trajets, métiers, gestes, repas (18a à 18e).
+- [x] **H-4a** — Socle des gestes (18a, `docs/GESTES.md`) : la tresseuse et le porteur.
+- [ ] **H-4b** · P2 · L — Trajets, métiers, scènes, réactions, repas (18b à 18e).
 - [ ] **H-5** · P3 · S — Son des portes ; fenêtres éclairées de loin la nuit.
 
 ## 7. Joueur, Nasse, commandes

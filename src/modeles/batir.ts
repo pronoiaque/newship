@@ -37,6 +37,8 @@ export const TEINTES: Readonly<Record<Matiere, string>> = {
   pierre: P.pierre,
   suie: P.suie,
   mousse: '#6f9a4e',
+  rouge: P.teinture_rouge,
+  indigo: P.teinture_indigo,
   ivoire: P.ivoire,
   treillis: '#d9cfb6',
   nacre: '#cdc9d6',
@@ -47,6 +49,8 @@ export const TEINTES: Readonly<Record<Matiere, string>> = {
 /** Matières tressées : elles portent la texture de vannerie. */
 const TRESSEES: ReadonlySet<Matiere> = new Set(['osier', 'osier_fonce', 'chaume', 'corde', 'treillis']); // prettier-ignore
 const LUISENT: ReadonlySet<Matiere> = new Set(['resine', 'fil']);
+/** Un brin de fil luit, il n'éclaire pas une pièce comme une lanterne. */
+const LUEUR_FIL = 0.03;
 /** Côté d'une maille de vannerie (m). */
 const MAILLE_M = 0.5;
 /** Largeur d'une planche (m). */
@@ -424,7 +428,11 @@ export function maillerBati(b: Bati): Groupes {
 export function* maillerParMorceaux(b: Bati): Generator<void, Groupes> {
   const { plan, prims, ouvertures, objets } = b.c;
   const out = Object.fromEntries(GROUPES.map((g) => [g, maillageVide()])) as Record<Groupe, MaillageBati>; // prettier-ignore
-  const toits = plan.elements.filter((e) => e.genre === 'toit').map((e) => e.nom);
+  // Un bol est un petit cône : il ne couvre personne. Une part de coupole (la conque de la Tour, sur
+  // Reflux) ne couvre pas les pièces d'en dessous.
+  const toits = plan.elements
+    .filter((e) => e.genre === 'toit' && !('a0' in e) && !('r' in e && e.r < 1))
+    .map((e) => e.nom);
   const couverts = prims.filter((p) => toits.some((n) => p.nom === n || p.nom.startsWith(`${n}.`)));
   const hauteurs = new Map<Prim, (q: Vec3) => number>();
   for (const p of couverts) hauteurs.set(p, dessousDe(p));
@@ -439,7 +447,7 @@ export function* maillerParMorceaux(b: Bati): Generator<void, Groupes> {
     .map((p) => {
       const x = boiteDe(p);
       const c = scale(add(x.bas, x.haut), 0.5);
-      return { c, piece: pieceEn(plan, c), rgb: blanchir(rgb(TEINTES[p.matiere])) };
+      return { c, piece: pieceEn(plan, c), rgb: blanchir(rgb(TEINTES[p.matiere])).map((k) => k * (p.matiere === 'fil' ? LUEUR_FIL : 1)) }; // prettier-ignore
     });
   const jours = ouvertures.flatMap((o) => {
     if (!o.dehors || (o.porte && !b.porte(o.porte).c.def.ouverte)) return [];
@@ -590,9 +598,12 @@ function battant(out: MaillageBati, porte: Porte, k: number): void {
       const p = bouger(c.ouvert!, k, x.p);
       return { ...x, p, n: normalize(sub(bouger(c.ouvert!, k, add(x.p, x.n)), p)) };
     });
-  // Lattes : la teinte alterne, on lit le sens du battant et la poignée.
+  // Lattes : la teinte alterne, on lit le sens du battant et la poignée. Debout si le battant est
+  // courbe ou en arche : ses facettes sont des bandes verticales.
+  const debout = c.battant.repere.genre === 'arc' || c.battant.contour.length > 4;
   mailler(c.battant, (s) => {
-    const y = centreDe(s).y - c.c.y;
+    const d = sub(centreDe(s), c.c);
+    const y = debout ? dot(d, c.u) : d.y;
     const latte = 0.86 + 0.14 * (Math.floor(y / 0.12 + 100) % 2);
     ranger(out, ici(s), () => teinte.map((x) => x * latte) as [number, number, number]);
   });

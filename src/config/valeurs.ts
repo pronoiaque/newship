@@ -893,6 +893,40 @@ export const BOURRE = {
   },
 } as const;
 
+// [demeures de reflux] — la Bibliothèque, la Tour d'écoute, la maison et la Chambre (EVO-17d).
+export const DEMEURES_REFLUX = {
+  biblio: {
+    /** Place, dans le plan de la Cité (m). */
+    x_m: -56,
+    z_m: -3,
+    /** Hauteur d'un étage (m), franchie en tant de marches ; sommet du fil. */
+    etage_m: 5.4,
+    hauteurs: 10,
+    fil_m: 15,
+    /** Aucun tas de pierres à moins de cet angle de l'entrée (degrés). */
+    devant_deg: 42,
+    /** L'étage du milieu, puis celui du début : premier instant, dernière pierre (s). */
+    milieu_s: [120, 760],
+    debut_s: [800, 1130],
+    /** Les marches se lèvent, de la plus haute à la plus basse, une toutes les `marche_s`. */
+    escalier_bas_s: 780,
+    escalier_haut_s: 1150,
+    marche_s: 3,
+  },
+  maison: {
+    x_m: 57,
+    z_m: -23,
+    /** Le repas remonte sur la table : premier et dernier objet (s). */
+    repas_debut_s: 90,
+    repas_fin_s: 1245,
+  },
+  tour: {
+    /** Une porte se ferme quand on arrive à cette distance (m), en tant de temps (s). */
+    claque_m: 2.6,
+    claque_s: 0.4,
+  },
+} as const;
+
 // [torrent] — Reflux, l'eau qui remonte la paroi et son bassin (EVO-10) ; plan du Pont, en mètres.
 export const ECHAFAUD = {
   /** Étages, bois de charpente et planche (m), largeur et profondeur (m), écart à l'axe du Pont (m). */
@@ -1676,6 +1710,23 @@ export const PNJ = {
   appointJour: 0.3,
 } as const;
 
+// [gestes] — gestes écrits par code, objets en main (EVO-18, docs/GESTES.md).
+export const GESTES = {
+  /** Tendre les mains vers l'objet, puis le ramener à soi (s). */
+  prise_s: 1.2,
+  leve_s: 0.9,
+  /** Creux de la paume : distance au poignet, et décalage du côté de la paume (m). */
+  paume_m: 0.075,
+  paumeEpaisseur_m: 0.018,
+  /** Marge d'arrivée avant une étape, et plus court geste gardé quand on le coupe (s). */
+  avance_s: 1,
+  minimum_s: 12,
+  /** Un objet posé n'est plus dessiné au-delà (m). */
+  objetVisible_m: 90,
+  /** Foule lointaine : une pose toutes les tant d'images. */
+  paliersLoin: 30,
+} as const;
+
 // [diegese] — informations portées par des objets : bracelet, carnet, ruban, verrière, étiquettes.
 export const DIEGESE = {
   /** Oxygène restant (s) : l'alerte commence, puis presse (buée, tintement). */
@@ -1705,6 +1756,31 @@ export const DIEGESE = {
   verriereRetrait_m: 0.2,
   viseur_rad: 0.024,
   plaque_rad: 0.42,
+} as const;
+
+// [lisiere-cite] — la tour habitée, la Cité basse, l'Observatoire et la maison (EVO-17c).
+export const LISIERE_CITE = {
+  tour: {
+    /** Axe du mur du dehors, son épaisseur (la roche du puits s'arrête dedans), mur du cœur (m). */
+    rayon_m: 6.1,
+    mur_m: 0.5,
+    coeur_m: 4.2,
+    /** D'un étage au suivant : au quatrième, on est au ras des 24 m de glace (m). */
+    etage_m: 6,
+    /** Balcon du sommet, passerelle (largeur), belvédère de la tour voisine (rayon) (m). */
+    balcon_m: 8.2,
+    passerelle_m: 1.7,
+    belvedere_m: 2.6,
+    /** Sol laissé plat autour de l'axe, puis raccord avec la rue (m). */
+    plat_m: 9.5,
+    raccord_m: 5,
+  },
+  /** Glace vue par les fenêtres : distance à l'axe de la tour (m). */
+  chemise_m: 6.65,
+  /** Coupole : rayon, hauteur du mur, flèche de la voûte ; rayon de l'anneau qui porte la porte (m). */
+  observatoire: { rayon_m: 8, tambour_m: 3.2, voute_m: 5, anneau_m: 8.55 },
+  /** Maison : rayon d'une alvéole, murs, hauteur du seuil ; place (m) depuis li2, x vers li3. */
+  maison: { cellule_m: 3.5, mur_m: 3.1, seuil_m: 0.4, x_m: 21, z_m: -17 },
 } as const;
 
 // [batir] — demeures à visiter (EVO-17, docs/BATIR.md).

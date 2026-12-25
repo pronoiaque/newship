@@ -36,6 +36,8 @@ const HAUT = v3(0, 1, 0);
 /** Épaisseurs (m) : mur, plancher, toit, battant ; saillie du cadre. */
 export const EPAISSEUR = { mur: 0.16, plancher: 0.12, toit: 0.12, battant: 0.06, cadre: 0.03 };
 const JEU = 0.005;
+/** De plus sur un mur courbe : ses facettes et celles du battant ne tombent pas au même endroit. */
+const JEU_COURBE = 0.03;
 
 /** Direction (repère du plan) d'un angle en degrés. */
 export const versAngle = (deg: number): Vec3 => v3(Math.cos(deg * RAD), 0, Math.sin(deg * RAD));
@@ -220,10 +222,14 @@ export function compiler(plan: Plan): PlanCompile {
       const auSol = o.bas <= 0.001;
       const v = (repere.genre === 'arc' ? y : 0) + o.bas;
       const forme = o.forme ?? 'droite';
-      const trou = polyOuverture(forme, u, v, o.l, o.h);
       // Une porte au ras du sol : le trou descend sous le mur, sans quoi il resterait un fil à terre.
-      const perce = auSol && forme !== 'ronde' && forme !== 'hexagone' ? [[u - o.l / 2, v - 1], [u + o.l / 2, v - 1], ...trou.slice(2)] as Poly : trou; // prettier-ignore
-      trous.push(perce);
+      const percee = (d: number): Poly => {
+        const trou = polyOuverture(forme, u, auSol ? v : v - d, o.l + 2 * d, o.h + (auSol ? d : 2 * d)); // prettier-ignore
+        return auSol && forme !== 'ronde' && forme !== 'hexagone' ? [[u - o.l / 2 - d, v - 1], [u + o.l / 2 + d, v - 1], ...trou.slice(2)] : trou; // prettier-ignore
+      };
+      const perce = percee(0);
+      // Sur un mur courbe, le mur s'arrête un doigt sous le cadre : leurs tranches, confondues, se mêlaient.
+      trous.push(repere.genre === 'arc' && o.cadre !== false ? percee(0.01) : perce);
       const m = o.porte?.matiere ?? T.porte;
       if (o.cadre !== false) {
         const k = plan.famille === 'vannier' ? 0.07 : 0.1;
@@ -274,7 +280,7 @@ export function compiler(plan: Plan): PlanCompile {
     let ouvert: PoseBattant | null = null;
     if (def.genre === 'coulissante' && repere.genre === 'arc') {
       // Porte courbe : elle tourne autour de l'axe du mur.
-      const r = repere.r + vers * ecart;
+      const r = repere.r + vers * (ecart + JEU_COURBE);
       const cu = u * (r / repere.r);
       battant = { forme: 'plaque', repere: { ...repere, r }, contour: contourEn(cu, pied.y), trous: [], e: EPAISSEUR.battant }; // prettier-ignore
       ouvert = { axe: [repere.cx, repere.cz], angle: (cote * (o.l + 0.22)) / r, glisse: v3() };

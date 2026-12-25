@@ -39,7 +39,7 @@ export interface Support {
   suit?: ((t: number) => Vec3) | undefined;
 }
 
-/** Objets choisis pour Osier, d'après l'indice du lieu ; ailleurs, tirage par l'identifiant. */
+/** Objets choisis pour Osier et la Tour de Reflux, d'après l'indice du lieu ; ailleurs, tirage par l'identifiant. */
 const CHOIX: Record<string, TypeSupport> = {
   os1: 'etagere',
   os2: 'noeud',
@@ -53,6 +53,8 @@ const CHOIX: Record<string, TypeSupport> = {
   os10: 'fresque',
   os11: 'inscription',
   os12: 'carnet',
+  // Au sommet de la Tour, une fresque dépasserait du bord de la conque.
+  re7: 'noeud',
 };
 
 export interface LieuAPlacer {
@@ -118,6 +120,8 @@ export function placerSupport(forme: Forme, l: LieuAPlacer, t = 0): Support {
   const f = (p: Vec3): number => forme.sdf(p, t);
   const r = alea(hachage(`support-${l.id}`));
   let type = CHOIX[l.id] ?? TYPES_SUPPORT[Math.floor(r() * TYPES_SUPPORT.length)]!;
+  const range = forme.batis?.secret(l.id);
+  if (range) return poser(l, type, range.p, range.haut, range.face);
   const planete = forme.type === 'ecorce';
   // Verticale : radiale sur un astre ; sur une structure, la normale de la surface d'appui.
   const pied = planete ? l.p : surSurface(f, l.p);

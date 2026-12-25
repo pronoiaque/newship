@@ -28,8 +28,12 @@ import { type Vec3, dot, normalize, sub } from '../physics/vec3';
 /** Lueur propre du dedans : de jour, et de nuit à la seule lampe. */
 const JOUR = new Color3(0.66, 0.68, 0.7);
 const NUIT = new Color3(0.52, 0.45, 0.36);
+/** Chez les Tisserands, le fil éclaire froid. */
+const NUIT_FIL = new Color3(0.6, 0.68, 0.72);
 
 function appliquer(mesh: Mesh, m: MaillageBati): void {
+  // Un bâtiment peut n'avoir aucune porte.
+  if (!m.indices.length) return;
   const vd = new VertexData();
   vd.positions = m.positions;
   vd.normals = m.normales;
@@ -51,6 +55,7 @@ class VueBati {
     parent: TransformNode,
     matieres: Record<Groupe, StandardMaterial>,
     tout: Record<Groupe, MaillageBati>,
+    nuancer?: (m: Mesh, b: Bati) => void,
   ) {
     const { p, q } = b.pose;
     const poser = (nom: string, mat: StandardMaterial): Mesh => {
@@ -60,6 +65,7 @@ class VueBati {
       m.material = mat;
       m.parent = parent;
       m.isPickable = false;
+      nuancer?.(m, b);
       return m;
     };
     for (const g of GROUPES) {
@@ -96,6 +102,8 @@ export class VueBatis {
     private readonly scene: Scene,
     private readonly batis: Batis,
     private readonly racine: TransformNode,
+    /** Appelé pour chaque dessin créé : l'astre y règle sa clarté de nuit (Reflux). */
+    private readonly nuancer?: (m: Mesh, b: Bati) => void,
   ) {
     const px = vannerie();
     const tex = (d: Uint8Array): RawTexture => {
@@ -124,14 +132,16 @@ export class VueBatis {
 
   /** `cam` : l'œil dans le repère du corps. */
   mettreAJour(cam: Vec3, t: number): void {
+    // Un seul chantier par image, le plus proche d'abord.
+    const prochain = this.batis.tous.filter((b) => !this.vues.has(b)).sort((a, b) => a.loin(cam) - b.loin(cam))[0]; // prettier-ignore
     for (const b of this.batis.tous) {
       const pres = b.loin(cam) < BATIR.vue_m;
       let vue = this.vues.get(b);
       if (!vue) {
-        if (!pres) continue;
+        if (!pres || b !== prochain) continue;
         const tout = this.preparer(b, b.loin(cam) < BATIR.interieur_m);
         if (!tout) continue;
-        vue = new VueBati(this.scene, b, this.racine, this.matieres, tout);
+        vue = new VueBati(this.scene, b, this.racine, this.matieres, tout, this.nuancer);
         this.vues.set(b, vue);
       }
       vue.mettreAJour(cam, t, pres);
@@ -163,7 +173,8 @@ export class VueBatis {
     const d = soleil.position.subtract(c).applyRotationQuaternion(w);
     const h = dot(normalize(sub(d, b.pose.p)), normalize(b.pose.p));
     const k = Math.min(1, Math.max(0, (h + 0.08) / 0.25));
+    const nuit = b.c.plan.famille === 'tisserand' ? NUIT_FIL : NUIT;
     for (const g of ['dedans-tresse', 'dedans-uni'] as const)
-      Color3.LerpToRef(NUIT, JOUR, k, this.matieres[g].emissiveColor);
+      Color3.LerpToRef(nuit, JOUR, k, this.matieres[g].emissiveColor);
   }
 }

@@ -77,6 +77,14 @@ de compétences : **seulement du savoir**.
 |---|---|
 | ![Maison](docs/img/maison.jpg) | ![Chambre](docs/img/chambre.jpg) |
 
+| 🧺 **Claie** : la tresseuse à l'ouvrage | 📚 **Reflux** : la Bibliothèque des fins, qui se rebâtit |
+|---|---|
+| ![Tresseuse](docs/img/tresseuse.jpg) | ![Bibliothèque](docs/img/bibliotheque.jpg) |
+
+| 🛠️ **Osier** : l'atelier de Jonc | 🔭 **Lisière** : l'Observatoire, dont la porte suit le soleil |
+|---|---|
+| ![Atelier de Jonc](docs/img/atelier.jpg) | ![Observatoire](docs/img/observatoire.jpg) |
+
 | ⚓ **La Carène** : la coursive, quand la coque roule | 💥 **La Dérive** : une explosion arrêtée |
 |---|---|
 | ![Coursive](docs/img/coursive.jpg) | ![Explosion arrêtée](docs/img/derive.jpg) |
@@ -175,7 +183,8 @@ menu **F1**, ajoutent les autres.
 | ⚓ | **EVO-13** Carène et Dérive : une épave qui roule, une explosion arrêtée | 🔧 jouable, finitions |
 | ❄️ | **EVO-16** Frimas et les Confins : l'aurore dresse des murs de givre | 🔧 jouable, à alléger |
 | 🌌 | **EVO-15** L'Ombrelle | ⏳ à faire |
-| 🚪 | **EVO-17** Des maisons à visiter, pièce par pièce | 🔧 la première est ouverte, à Claie |
+| 🚪 | **EVO-17** Des maisons à visiter, pièce par pièce | 🔧 Osier, Lisière et Reflux ouverts |
+| 🧺 | **EVO-18** Des habitants qui travaillent de leurs mains | 🔧 la tresseuse et le porteur |
 
 **Les 43 lieux du chemin critique** ont leur vraie forme. Le détail est dans
 [`TACHES-RESTANTES.md`](docs/TACHES-RESTANTES.md).

@@ -28,6 +28,8 @@ export type Matiere =
   | 'pierre'
   | 'suie'
   | 'mousse'
+  | 'rouge'
+  | 'indigo'
   // Tisserands
   | 'ivoire'
   | 'treillis'
@@ -218,6 +220,8 @@ export interface Plan {
   elements: readonly Element[];
   /** Places écrites à la main ; celles des portes et des meubles s'y ajoutent toutes seules. */
   places?: readonly Place[];
+  /** Où se lit le secret d'un lieu : son objet s'y pose, tourné vers `cap` (degrés). */
+  secrets?: readonly { lieu: string; p: XYZ; cap: number }[];
   /** Où l'on marche. Un escalier `x` apporte ses propres nœuds : `x.bas`, …, `x.haut`. */
   noeuds: readonly Noeud[];
   passages: readonly Passage[];
