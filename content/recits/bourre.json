@@ -313,16 +313,16 @@
     {
       "id": "ro1",
       "voix": "tisserand",
-      "description": "La roue passe au-dessus de moi, immense, et grince à intervalles réguliers. Dans son flanc, une ouverture défile puis s’en va. Je suis sur une rampe fixe, rayée par beaucoup de départs ratés.",
-      "titre": "Gravé au bord de la rampe",
-      "fragment": "La porte est dans la roue. Toi, tu es sur la rampe. Elles se font face une fois par tour, et le tour dure une minute. Tu viens de la manquer ? Ne cours pas après. Compte soixante, elle revient au même endroit. À cinquante-cinq, plie les genoux. À soixante, saute.",
+      "description": "Je cours sur le dos de la roue, immense, qui grince à intervalles réguliers. Quatre fanaux entourent une trappe. Dessous, un puits à paliers s’enfonce dans un rayon creux, vers le centre. Le bord est usé par beaucoup de bottes.",
+      "titre": "Gravé au bord de la trappe",
+      "fragment": "Descends par la trappe, de palier en palier, jusqu’au sas. Là, tu tournes avec la roue. Sous toi, le moyeu ne bouge pas, et sa porte non plus. Elles se font face une fois par tour, et le tour dure une minute. Tu viens de la manquer ? Ne force rien. Compte soixante, elle revient au même endroit. Tiens-toi prêt au bord.",
       "porte": [
         "F-ROUET-ALIGN"
       ],
       "variantes": [
         {
-          "description": "Rouet tourne sans hâte au bout de la rampe. Un trou rond glisse devant moi, sombre, assez grand pour trois personnes. Le temps de me décider, il est déjà parti vers le haut.",
-          "fragment": "Chanson de la rampe. Elle se chante sans se presser et dure une minute juste, le temps d’un tour de roue. Au premier mot, l’entrée est devant toi. Au dernier, elle y est de nouveau, et tu sautes. Si tu chantes faux, compte jusqu’à soixante. La roue ne fait pas la différence. Nous, si."
+          "description": "La roue m’emporte sans hâte, et les étoiles défilent au bord. Entre quatre lampes, un trou rond, assez grand pour trois personnes. Un air tiède en monte, avec un grincement lent. Des mots font le tour du cadre.",
+          "fragment": "Chanson du sas. Elle se chante en bas du puits, assis au bord, et dure une minute juste, le temps d’un tour de roue. Au premier mot, la porte du moyeu passe sous tes pieds. Au dernier, elle y est de nouveau, et tu te laisses tomber. Si tu chantes faux, compte jusqu’à soixante. La roue ne fait pas la différence. Nous, si."
         }
       ]
     },
@@ -345,16 +345,16 @@
     {
       "id": "ro3",
       "voix": "tisserand",
-      "description": "Une rosace d’anneaux, un par fil. Chaque fil sort par le sien et disparaît dans le noir. Certains pendent, d’autres sont droits comme des règles. Au milieu, un nœud à hauteur de main.",
+      "description": "Une rosace de douze leviers, un par fil, et des rainures de bronze qui partent du centre. Un seul levier est allumé. Tout autour, des brins filent vers la coque. Un nœud pend à hauteur de main.",
       "titre": "Le nœud des départs",
-      "fragment": "Pour partir d’ici. Choisis ton monde et trouve son fil. Attends qu’il soit tendu, raide d’un bout à l’autre : cela n’arrive pas à toute heure. À ce moment-là, à pied, approche-toi, accroche ton peigne au brin et tiens bon. Le fil te tire jusqu’au monde où il est attaché. Laisse ta machine, elle ne passe pas.",
+      "fragment": "Pour partir d’ici. Choisis ton monde et trouve son fil. Attends qu’il soit tendu, raide d’un bout à l’autre : cela n’arrive pas à toute heure. Alors ressors, le fil passe dehors, sur la roue. Approche-toi à pied, accroche ton peigne au brin et tiens bon. Il te tire jusqu’au monde où il est attaché. Laisse ta machine, elle ne passe pas.",
       "porte": [
         "V-VOYAGE-FIL"
       ],
       "variantes": [
         {
-          "description": "Des fils partent vers tous les murs, chacun dans son anneau, avec un petit dessin gravé, un monde. Je reconnais Dévidoir à son tambour. Devant chaque anneau, le sol est usé en demi-lune.",
-          "fragment": "Exemple, pour les lents, dont je suis. Je veux aller à Dévidoir. Avant la quatorzième minute, son fil n’arrive pas jusqu’ici : je m’assieds. À la quatorzième, il se tend. Je vais au fil, à pied, j’y accroche mon peigne, et il me tire jusqu’à Dévidoir. Pour un autre monde, même geste : son fil, à son heure."
+          "description": "Douze leviers en cercle, chacun avec un petit dessin gravé, un monde. Je reconnais Dévidoir à son tambour, et son levier brille. Le bronze est poli à la place des doigts. Des doigts très longs.",
+          "fragment": "Exemple, pour les lents, dont je suis. Je veux aller à Dévidoir. Avant la quatorzième minute, son fil n’arrive pas jusqu’ici : je m’assieds. À la quatorzième, il se tend. Je remonte sur la roue, je vais au fil, à pied, j’y accroche mon peigne, et il me tire jusqu’à Dévidoir. Pour un autre monde, même geste : son fil, à son heure."
         },
         {
           "description": "La salle bourdonne. Au mur, une gravure montre un voyageur assis devant un fil qui pend, puis le même, debout, devant un fil bien droit. Le nœud du centre est poli par des centaines de mains.",
