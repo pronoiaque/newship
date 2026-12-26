@@ -1,8 +1,23 @@
 import type { Action, Entrees } from './entrees';
 
+/** Filtre le déplacement du manche virtuel (zone morte et normalisation dans [−1, 1]). */
+export function filtrerMancheTactile(
+  dx: number,
+  dy: number,
+  rayon: number,
+  zoneMorte: number,
+): { x: number; y: number } {
+  const nx = Math.max(-1, Math.min(1, dx / rayon));
+  const ny = Math.max(-1, Math.min(1, -dy / rayon));
+  const norme = Math.hypot(nx, ny);
+  if (norme <= zoneMorte || zoneMorte >= 1) return { x: 0, y: 0 };
+  const s = Math.min(1, (norme - zoneMorte) / (1 - zoneMorte)) / norme;
+  return { x: nx * s, y: ny * s };
+}
+
 /**
- * Commandes tactiles (mobile, tablette) : manche virtuel à gauche (déplacement / poussée),
- * glisser à droite (regard / attitude), boutons d'action. Activé seulement sur pointeur grossier.
+ * Commandes tactiles (mobile, tablette) : manche virtuel à gauche ou à droite (déplacement / poussée),
+ * glisser de l'autre côté (regard / attitude), boutons d'action. Activé seulement sur pointeur grossier.
  */
 export function installerTactile(parent: HTMLElement, e: Entrees): void {
   if (!matchMedia('(pointer: coarse)').matches) return;
@@ -32,12 +47,19 @@ export function installerTactile(parent: HTMLElement, e: Entrees): void {
     (ev) => {
       for (const t of Array.from(ev.changedTouches)) {
         if ((t.target as HTMLElement).closest('button')) continue;
-        if (t.clientX < innerWidth * 0.45 && idManche === null) {
+        const coteManche =
+          e.reglages.tactile.mancheCote === 'droite'
+            ? t.clientX > innerWidth * 0.55
+            : t.clientX < innerWidth * 0.45;
+        if (coteManche && idManche === null) {
           idManche = t.identifier;
           ox = t.clientX;
           oy = t.clientY;
-          manche.style.left = `${ox - 60}px`;
-          manche.style.top = `${oy - 60}px`;
+          const demi = 60 * e.reglages.tactile.tailleBoutons;
+          manche.style.left = `${ox - demi}px`;
+          manche.style.top = `${oy - demi}px`;
+          manche.style.right = 'auto';
+          manche.style.bottom = 'auto';
           manche.classList.add('actif');
         } else if (idRegard === null) {
           idRegard = t.identifier;
@@ -53,10 +75,12 @@ export function installerTactile(parent: HTMLElement, e: Entrees): void {
     (ev) => {
       for (const t of Array.from(ev.changedTouches)) {
         if (t.identifier === idManche) {
-          const dx = Math.max(-50, Math.min(50, t.clientX - ox));
-          const dy = Math.max(-50, Math.min(50, t.clientY - oy));
-          e.tactile.x = dx / 50;
-          e.tactile.y = -dy / 50;
+          const rayon = 50 * e.reglages.tactile.tailleBoutons;
+          const dx = Math.max(-rayon, Math.min(rayon, t.clientX - ox));
+          const dy = Math.max(-rayon, Math.min(rayon, t.clientY - oy));
+          const f = filtrerMancheTactile(dx, dy, rayon, e.reglages.tactile.zoneMorte);
+          e.tactile.x = f.x;
+          e.tactile.y = f.y;
           bouton.style.transform = `translate(${dx}px, ${dy}px)`;
         } else if (t.identifier === idRegard) {
           e.tactile.rx += (t.clientX - rx) * 0.005;
@@ -81,13 +105,22 @@ export function installerTactile(parent: HTMLElement, e: Entrees): void {
   };
   window.addEventListener('touchend', fin);
   window.addEventListener('touchcancel', fin);
-  /** Seuls les boutons du niveau choisi sont là. */
-  const trier = (): void =>
+  /** Applique le niveau choisi et les réglages tactiles (côté, taille, opacité). */
+  const appliquer = (): void => {
+    const rt = e.reglages.tactile;
+    zone.classList.toggle('ns-tactile-droite', rt.mancheCote === 'droite');
+    zone.style.setProperty('--ns-t-echelle', String(rt.tailleBoutons));
+    zone.style.setProperty('--ns-t-opacite', String(rt.opacite));
+    manche.style.left = '';
+    manche.style.top = '';
+    manche.style.right = '';
+    manche.style.bottom = '';
     zone.querySelectorAll<HTMLButtonElement>('button[data-a]').forEach((b) => {
       b.hidden = !e.permise(b.dataset.a as Action);
     });
-  trier();
-  e.surReglage = trier;
+  };
+  appliquer();
+  e.surReglage = appliquer;
   zone.querySelectorAll<HTMLButtonElement>('button[data-a]').forEach((b) => {
     const a = b.dataset.a as Action;
     b.addEventListener('touchstart', (ev) => {

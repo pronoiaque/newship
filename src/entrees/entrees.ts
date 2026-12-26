@@ -98,6 +98,48 @@ const CRAN_MS = 140;
 
 const CLE_STOCKAGE = 'newship.entrees.v1';
 
+export interface ReglagesTactile {
+  /** Multiplicateur de sensibilité du regard tactile. */
+  sensibilite: number;
+  /** Inverser le regard haut/bas en tactile. */
+  inverserY: boolean;
+  /** Zone morte du manche virtuel (0 à 0,35). */
+  zoneMorte: number;
+  /** Côté de l'écran où se place le manche virtuel. */
+  mancheCote: 'gauche' | 'droite';
+  /** Échelle des boutons et du manche (0,75 à 1,5). */
+  tailleBoutons: number;
+  /** Opacité des contrôles tactiles (0,3 à 1). */
+  opacite: number;
+}
+
+export function tactileDefaut(): ReglagesTactile {
+  return {
+    sensibilite: 1,
+    inverserY: false,
+    zoneMorte: 0.08,
+    mancheCote: 'gauche',
+    tailleBoutons: 1,
+    opacite: 0.85,
+  };
+}
+
+const borner = (v: unknown, min: number, max: number, defaut: number): number =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : defaut;
+
+export function relireTactile(sauve?: Partial<ReglagesTactile>): ReglagesTactile {
+  const d = tactileDefaut();
+  if (!sauve) return d;
+  return {
+    sensibilite: borner(sauve.sensibilite, 0.3, 3, d.sensibilite),
+    inverserY: typeof sauve.inverserY === 'boolean' ? sauve.inverserY : d.inverserY,
+    zoneMorte: borner(sauve.zoneMorte, 0, 0.35, d.zoneMorte),
+    mancheCote: sauve.mancheCote === 'droite' ? 'droite' : 'gauche',
+    tailleBoutons: borner(sauve.tailleBoutons, 0.75, 1.5, d.tailleBoutons),
+    opacite: borner(sauve.opacite, 0.3, 1, d.opacite),
+  };
+}
+
 export interface Reglages {
   /** Combien de commandes sont en service (basique, simple, complet). */
   niveau: NiveauCommandes;
@@ -107,6 +149,7 @@ export interface Reglages {
   sliderMode: 'absolu' | 'centre';
   chapeauFormat: 'auto' | 'axe' | 'boutons' | 'deux-axes';
   joystick: ReglagesJoystick;
+  tactile: ReglagesTactile;
 }
 
 export function reglagesDefaut(): Reglages {
@@ -118,6 +161,7 @@ export function reglagesDefaut(): Reglages {
     sliderMode: 'centre',
     chapeauFormat: 'auto',
     joystick: joystickDefaut(),
+    tactile: tactileDefaut(),
   };
 }
 
@@ -154,9 +198,10 @@ export function fusionnerReglages(sauves: Partial<Reglages>): Reglages {
       for (const c of codes)
         if (estSouris(c) && !liaisons[a].includes(c)) liaisons[a] = [...liaisons[a], c];
   const joystick = relireJoystick(sauves.joystick, (a) => a in LIAISONS_DEFAUT);
+  const tactile = relireTactile(sauves.tactile);
   // Qui jouait avant les niveaux connaît déjà tout.
   const niveau = estNiveauCommandes(sauves.niveau) ? sauves.niveau : 'complet';
-  return { ...d, ...sauves, niveau, liaisons, joystick };
+  return { ...d, ...sauves, niveau, liaisons, joystick, tactile };
 }
 
 /** Axes continus d'une frame, déjà filtrés, dans [-1, 1]. */
@@ -391,8 +436,10 @@ export class Entrees {
     const ax = this.axes;
     const sens = CAMERA.sensibiliteSouris * this.reglages.sensibilite;
     const inv = this.reglages.inverserY ? -1 : 1;
-    ax.regardX = this.sourisX * sens + this.tactile.rx;
-    ax.regardY = this.sourisY * sens * inv + this.tactile.ry;
+    const rt = this.reglages.tactile;
+    const invT = rt.inverserY ? -1 : 1;
+    ax.regardX = this.sourisX * sens + this.tactile.rx * rt.sensibilite;
+    ax.regardY = this.sourisY * sens * inv + this.tactile.ry * rt.sensibilite * invT;
     this.sourisX = 0;
     this.sourisY = 0;
     this.tactile.rx = 0;
