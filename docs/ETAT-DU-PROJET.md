@@ -2,7 +2,29 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : EVO-18b, les métiers de Claie (2026-12-26)
+## Dernier jalon : EVO-17e, la Cité enfouie et la Balise (2026-12-26)
+
+- **PR #81 — `EVO-17e : la Cité enfouie et la Balise`** (`src/monde/mondes/{ourletPlans,ourletCite,ourletDemeures,baliseSalles}.ts`,
+  `src/monde/mondes/ouvragesOurlet.ts`, `src/monde/batir/compiler.ts`, `src/monde/forme/formes.ts`,
+  `src/rendu/vueCorps.ts`, `src/config/valeurs.ts`, `docs/VALEURS.md`, `docs/mondes/{ourlet,frimas}.md`) :
+  achèvement de l'architecture tisserande d'Ourlet et des salles habitables de la Balise.
+- **Ourlet souterrain** (`OURLET_DEMEURES`) : la **Salle des plans (`ou5`)** sous `ou4` (ouverture après
+  `06:30`, rotonde à coupole, galerie haute, pupitre et carte à relief, 83 302 triangles) et la **Cité
+  enfouie (`ou7`)** sous `ou6` (ouverture après `17:30`, deux rues couvertes voûtées avec trois portes et
+  deux niveaux, 111 090 triangles), creusées d'avance sous les bouchons d'étoffe.
+- **La Balise** (`BALISE_SALLES`) : la **Salle d'émission (`ba2`)** au fond de la tour creuse (entonnoir
+  de fils, deux portes `iris`, axe central dégagé, 30 220 triangles) et la **Chambre de veille (`ba5`)**
+  sur la peau `−Z` de l'anneau (fenêtre panoramique, quatorze encoches de siècles, porte `iris`, 25 108
+  triangles), avec recalage des ancres `ba2` et `ba5` et adaptation de `visiterBalise` dans
+  `tests/jeu/rejeu/etapesAstres.ts` pour manœuvrer les portes `iris` en apesanteur.
+- **Moteur de bâti et rendu** : correction du z-fighting entre mur et cadre sur les murs droits
+  (`src/monde/batir/compiler.ts`) et branchement de `VueBatis` sur les volumes (`f.batis` dans
+  `src/rendu/vueCorps.ts`).
+- **Non vérifié / restant** : vérification visuelle en WebGPU sur vraie machine, re-captures
+  `plans-salle`/`plans-galerie`/`cite-rue` (captures actuelles antérieures au correctif de `compiler.ts`),
+  mobilier propre de `ba3` et `ba4`, et sons des portes tisserandes.
+
+## Jalon précédent : EVO-18b, les métiers de Claie (2026-12-26)
 
 - **PR #80 — `EVO-18b : les métiers de Claie`** (`content/pnj/metiers.json`, `docs/GESTES.md`,
   `src/pnj/metiers/`, `src/pnj/journee.ts`, `src/pnj/gestes/{catalogue,outils}.ts`,
