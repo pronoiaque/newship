@@ -302,7 +302,9 @@ export class VueCendre {
 
   /** Plaquette transparente aux fines lignes ardentes, posée sur la face penchée de la stèle. */
   private graverStele(scene: Scene, s: Sculpture, racine: TransformNode): Mesh {
-    const tex = new DynamicTexture('tex-stele-lignes', { width: 256, height: 256 }, scene, false);
+    const toile = scene.getEngine().createCanvas(256, 256) as HTMLCanvasElement;
+    toile.getContext('2d', { willReadFrequently: true });
+    const tex = new DynamicTexture('tex-stele-lignes', toile, scene, false);
     const ctx = tex.getContext() as CanvasRenderingContext2D;
     ctx.clearRect(0, 0, 256, 256);
     ctx.lineCap = 'round';
