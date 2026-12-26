@@ -1058,7 +1058,12 @@ export class Jeu {
     const t = this.horloge.t;
     if (this.mode === 'vaisseau') {
       this.volerPas(h, t, this.commandesVaisseau());
-      if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
+      if (this.vaisseau.vol === 'IMPACT')
+        this.finDeBoucle(
+          this.vaisseau.chaleur >= 1
+            ? 'La Nasse a brûlé hors de l’ombre.'
+            : 'Le vaisseau s’est écrasé.',
+        );
     } else {
       const c = this.suiveur?.commandes(this.joueur, h) ?? this.commandesJoueur();
       this.commandesCorps = c;
@@ -1075,7 +1080,12 @@ export class Jeu {
       this.joueur.abri = this.passager.aBord;
       if (this.passager.aBord) {
         this.passager.pas(h, t, this.joueur, this.vaisseau, c);
-        if (this.vaisseau.vol === 'IMPACT') this.finDeBoucle('Le vaisseau s’est écrasé.');
+        if (this.vaisseau.vol === 'IMPACT')
+          this.finDeBoucle(
+            this.vaisseau.chaleur >= 1
+              ? 'La Nasse a brûlé hors de l’ombre.'
+              : 'Le vaisseau s’est écrasé.',
+          );
       } else if (this.fil.actif) this.glisserSurLeFil(h, t, c);
       else {
         const porte = this.nacelles.some((n) => n.occupee);
@@ -1122,7 +1132,10 @@ export class Jeu {
       this.joueur.etat.v = v3();
       this.joueur.auSol = true;
     }
-    // Mort par l'étoile : on s'en approche trop (ou elle nous rattrape).
+    // Mort par l'étoile ou engloutissement de Cendre (15:00).
+    const corpsActif = (this.mode === 'vaisseau' ? this.vaisseau.etat : this.joueur.etat).corps;
+    if (!this.monde.rails.visible(corpsActif, t))
+      this.finDeBoucle('Cendre a été engloutie par la Veilleuse.');
     const pos = this.positionMonde();
     if (
       length(sub(pos, this.monde.rails.position('veilleuse', t))) <
@@ -1443,6 +1456,11 @@ export class Jeu {
     if (etoffe) {
       etoffe.clarteOeil = etoffe.clarte(sub(oeil, pCorps), t);
       this.lumiereProche.soleil.diffuse = couleur.scale(etoffe.clarteOeil);
+    }
+    const omb = proche && m.formes.get(proche)?.ombrelle;
+    if (omb) {
+      const oeilLoc = qRot(qConj(m.rails.rotation(proche, t)), sub(oeil, pCorps));
+      this.lumiereProche.soleil.diffuse = couleur.scale(0.14 + 0.86 * omb.clarte(oeilLoc, t));
     }
     if (fixe) this.lumiereProche.soleil.diffuse.set(...fixe.couleur);
     const etatCiel: EtatCiel = {
@@ -1792,7 +1810,10 @@ export class Jeu {
       froid: Math.max(j.givre, vers(this.climat.froid, phase === 'nuit' ? 1 : 0)),
       chaud: vers(this.climat.chaud, phase === 'jour' ? 1 : 0),
       pression: j.pression,
-      soleil: j.brulure,
+      soleil: Math.max(
+        j.brulure,
+        this.mode === 'vaisseau' || this.passager.aBord ? this.vaisseau.chaleur : 0,
+      ),
     };
     return this.climat;
   }
