@@ -114,8 +114,12 @@ Le but : qu'un joueur puisse **finir l'histoire** en ne faisant que des gestes d
       l'envers, le Peigne doit offrir l'autre sens une fois `F-REFLUX-SENS` connu.
 - [ ] **J-4** · P2 · S · _moi_ — **Voyage par fil** : trajet continu fait entre Dévidoir et Rouet, et de la
       Carène à la Dérive. Reste Frimas–Grésil : son fil n'est pas encore dessiné dans le ciel.
-- [ ] **J-5** · P2 · M · _moi_ — **Rejeu complet automatique** : un test qui suit le chemin critique de
-      bout en bout, dans les horaires de la boucle, avec le vrai joueur et le vrai vaisseau.
+- [x] **J-5** — **Rejeu complet automatique** (`content/plan-de-jeu.json`, `docs/PLAN-DE-JEU.md`,
+      `tests/jeu/rejeu/`) : trois plans complets rejoués dans la boucle de 22 min avec les vrais `Joueur`,
+      `Vaisseau`, `VoyageFil` et `Cornet` (`semer` 9 boucles, `denouer` 8 boucles sur 43 lieux critiques ;
+      `transmettre` 11 boucles sur 57 lieux). Six écarts relevés dans `docs/PLAN-DE-JEU.md` (`li2` 658 s,
+      `dv2` 563 s, `di2` figure 0 et `di6` figure 1 du Chant, `fr1` limite de 90 s non appliquée à la coque
+      de la Nasse, `ba5` support lisible avant 1230 s).
 - [ ] **J-6** · P2 · S · _moi_ — **Rôle des monuments dans le récit** : les onze se manœuvrent, aucun ne
       sert encore à apprendre quelque chose.
 - [ ] **J-7** · P2 · M · _moi_ — **Les fins** : aujourd'hui, une page du carnet et un résumé. Chaque fin

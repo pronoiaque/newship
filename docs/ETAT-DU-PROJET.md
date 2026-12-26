@@ -2,7 +2,22 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : des maisons sur trois astres, et des mains qui travaillent (2026-12-25)
+## Dernier jalon : J-5, rejeu complet de l'histoire (2026-12-26)
+
+- **PR #78 — `J-5 : l'histoire jouée d'une traite`** (`content/plan-de-jeu.json`, `src/content/planDeJeu.ts`,
+  `docs/PLAN-DE-JEU.md`, `tests/jeu/rejeu/`) : validation de bout en bout de l'histoire depuis `os12` (00:00)
+  jusqu'aux trois fins dans la boucle de 22 min, sans savoir injecté à la main.
+- **Trois plans complets (28 boucles testées)** avec les vrais `Joueur`, `Vaisseau` (`ShipAutopilotService`),
+  `Suiveur`, `VoyageFil`, `SeuilGraine` et `Cornet` : `semer` (9 boucles, 43 lieux critiques), `denouer`
+  (8 boucles, 43 lieux critiques) et `transmettre` (11 boucles, 57 lieux).
+- **Six écarts relevés** entre le contenu/lore et le moteur (détaillés dans `docs/PLAN-DE-JEU.md`) :
+  `li2` dégagée à 658 s au lieu de 480 s, `dv2` libre de collision à 563 s au lieu de 560 s, `di2` (figure 0)
+  et `di6` (figure 1) cadencés sur trois Chants, `fr1` (coque de la Nasse sans limite atmosphérique de 90 s),
+  et `ba5` (support lisible avant 1230 s, alignement et faisceau à 20:30).
+- **Non vérifié / restant** : les scènes visuelles des trois fins (`J-7`) restent à bâtir, et la vérification
+  visuelle en WebGPU reste à confirmer sur machine réelle.
+
+## Jalon précédent : des maisons sur trois astres, et des mains qui travaillent (2026-12-25)
 
 - **Osier** (17b) : trois maisons, l'atelier de Jonc, la cabane de Rotin, le Musée bas.
 - **Lisière** (17c) : la tour habitée et la Cité basse sous la glace, l'Observatoire à la porte de l'heure, une
