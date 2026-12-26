@@ -280,7 +280,8 @@ Fiche : `docs/mondes/carene.md`.
       (84 000) dépassent de loin le repère de 40 000 par bâtiment.
 - [ ] **H-3** · P2 · M — Souvenances des Tisserands près de leurs demeures (17f, `docs/LORE.md` §3.3).
 - [x] **H-4a** — Socle des gestes (18a, `docs/GESTES.md`) : la tresseuse et le porteur.
-- [ ] **H-4b** · P2 · L — Trajets, métiers, scènes, réactions, repas (18b à 18e).
+- [ ] **H-4b** · P2 · L — Trajets, métiers, scènes, réactions, repas (**18b fait** : 17 métiers,
+      47 habitants, 52 ouvrages évolutifs ; restent 18c à 18e).
 - [ ] **H-5** · P3 · S — Son des portes ; fenêtres éclairées de loin la nuit.
 
 ## 7. Joueur, Nasse, commandes
