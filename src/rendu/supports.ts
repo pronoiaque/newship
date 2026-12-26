@@ -23,6 +23,7 @@ interface Lot {
   groupe: string | undefined;
   /** Un support porté par un sol qui bouge a son propre lot. */
   suit: Support['suit'];
+  efface: Support['efface'];
   noeud: TransformNode | null;
   supports: Support[];
   corps: Mesh | null;
@@ -43,11 +44,11 @@ export class VueSupports {
     private readonly lu: (lieu: string) => boolean,
   ) {
     for (const s of supports) {
-      const seul = s.groupe ?? (s.suit ? s.lieu : undefined);
+      const seul = s.groupe ?? (s.suit || s.efface ? s.lieu : undefined);
       const cle = seul ? `${s.corps}/${seul}` : s.corps;
       let l = this.lots.get(cle);
       if (!l) {
-        l = { id: s.corps, groupe: s.groupe, suit: s.suit, noeud: null, supports: [], corps: null, signes: null }; // prettier-ignore
+        l = { id: s.corps, groupe: s.groupe, suit: s.suit, efface: s.efface, noeud: null, supports: [], corps: null, signes: null }; // prettier-ignore
         this.lots.set(cle, l);
       }
       l.supports.push(s);
@@ -72,9 +73,10 @@ export class VueSupports {
       const ici = l.id === corpsProche;
       if (ici && !l.corps) this.construire(l);
       if (ici && l.noeud) this.tourner(l, t);
+      const visible = ici && !l.efface?.(t);
       for (const m of [l.corps, l.signes]) {
-        m?.setEnabled(ici);
-        if (!ici || !m || !l.suit) continue;
+        m?.setEnabled(visible);
+        if (!visible || !m || !l.suit) continue;
         const [o, d] = [l.supports[0]!.p, l.suit(t)];
         m.position.set(o.x + d.x, o.y + d.y, o.z + d.z);
       }

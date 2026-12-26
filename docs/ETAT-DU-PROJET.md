@@ -2,7 +2,45 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : des maisons sur trois astres, et des mains qui travaillent (2026-12-25)
+## Dernier jalon : EVO-15, L'Ombrelle et la fin de Cendre (2026-12-26)
+
+- **PR #79 — `EVO-15 : L’Ombrelle et la fin de Cendre`** (`docs/mondes/ombrelle.md`,
+  `docs/mondes/cendre.md`, `src/monde/mondes/ombrelle.ts`, `src/monde/mondes/cendre.ts`,
+  `src/rendu/ombrelle.ts`, `src/rendu/cendre.ts`, `src/rendu/materiaux/ombrelle.ts`,
+  `src/rendu/materiaux/cendre.ts`) : achèvement de Cendre et habillage complet de l'Ombrelle.
+- **L'Ombrelle** : placée à `r = 3 200 m, angle = 120°, y = 3 200 m` (4 525,48 m de la Veilleuse, distance
+  minimale de 3 206,1 m à Cendre) ; voile paramétrique de 240 m à 16 nervures, déchirure de 9 m (`om9`) et
+  rai de feu ; Canal de matière (`om5`) ; pendule et salle `om14` (sûre jusqu'à 21:59) ; nacelle à trois
+  niveaux maillée par blocs (`Volume.blocs`) et Quai d'ombre (`om2`, touché à 18:00) ; cône d'ombre pleine
+  passant de 55 m (`0:00`) à 14 m (`21:59`) via une seule fonction `eclairementOmbrelle` partagée entre
+  `Joueur`, `Vaisseau`, lumière à l'œil et `PluginOmbrelle` (`14 ≤ 16` entrées pixel WebGPU, 16 lanternes via
+  `PluginLampes`).
+- **La fin de Cendre** : contact à `12:20–12:21`, mur de feu (`ShaderMaterial` GLSL + WGSL et fondu dans
+  `PluginCendre`) et engloutissement à `15:00` (garde `!rails.visible` dans `Joueur` et `Vaisseau`) ;
+  effacements progressifs à l'aube (`ce1` et 8 phrases, cairns et rampes) ; ombre du joueur allongée jusqu'à
+  18 m au soleil rasant ; veilleuse intérieure de la Mésange (`PluginLampes`) ; stèle affinée (`88³`) avec
+  plaquette `DynamicTexture` (`willReadFrequently`) et maillage immédiat des cavités sous terre
+  (`src/rendu/cavites.ts`).
+- **Non vérifié / restant** : vérification visuelle en WebGPU sur vraie carte graphique (captures faites
+  en WebGL2), sons d'Ombrelle et de Cendre (aucun test sonore exécuté), et parcours complet à pied
+  `om14 ↔ om5 ↔ om1 ↔ om9` dans les tests automatiques.
+
+## Jalon précédent : J-5, rejeu complet de l'histoire (2026-12-26)
+
+- **PR #78 — `J-5 : l'histoire jouée d'une traite`** (`content/plan-de-jeu.json`, `src/content/planDeJeu.ts`,
+  `docs/PLAN-DE-JEU.md`, `tests/jeu/rejeu/`) : validation de bout en bout de l'histoire depuis `os12` (00:00)
+  jusqu'aux trois fins dans la boucle de 22 min, sans savoir injecté à la main.
+- **Trois plans complets (28 boucles testées)** avec les vrais `Joueur`, `Vaisseau` (`ShipAutopilotService`),
+  `Suiveur`, `VoyageFil`, `SeuilGraine` et `Cornet` : `semer` (9 boucles, 43 lieux critiques), `denouer`
+  (8 boucles, 43 lieux critiques) et `transmettre` (11 boucles, 57 lieux).
+- **Six écarts relevés** entre le contenu/lore et le moteur (détaillés dans `docs/PLAN-DE-JEU.md`) :
+  `li2` dégagée à 658 s au lieu de 480 s, `dv2` libre de collision à 563 s au lieu de 560 s, `di2` (figure 0)
+  et `di6` (figure 1) cadencés sur trois Chants, `fr1` (coque de la Nasse sans limite atmosphérique de 90 s),
+  et `ba5` (support lisible avant 1230 s, alignement et faisceau à 20:30).
+- **Non vérifié / restant** : les scènes visuelles des trois fins (`J-7`) restent à bâtir, et la vérification
+  visuelle en WebGPU reste à confirmer sur machine réelle.
+
+## Jalon précédent : des maisons sur trois astres, et des mains qui travaillent (2026-12-25)
 
 - **Osier** (17b) : trois maisons, l'atelier de Jonc, la cabane de Rotin, le Musée bas.
 - **Lisière** (17c) : la tour habitée et la Cité basse sous la glace, l'Observatoire à la porte de l'heure, une

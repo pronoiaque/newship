@@ -280,8 +280,8 @@ function mesange(centre: Vec3, vers: Vec3): Sculpture {
     const p = pencher(q);
     const ext = sdEllipsoide(p, r);
     const suie = 0.5 + 0.5 * B.n3(p.x * 0.7, p.y * 0.7, p.z * 0.7 + 8);
-    // Dehors, un reste de peinture bleue sous la suie ; dedans, le bois noirci.
-    if (ext < -0.15) return [0.26 + 0.14 * suie, 0.2 + 0.1 * suie, 0.17 + 0.08 * suie];
+    // Dehors, un reste de peinture bleue sous la suie ; dedans, le bois brûlé reste lisible à la lampe.
+    if (ext < -0.15) return [0.46 + 0.14 * suie, 0.36 + 0.1 * suie, 0.28 + 0.08 * suie];
     const bleu = Math.max(0, 1 - suie * 1.5) * (p.y < 0.6 ? 1 : 0.3);
     // Le dos a blanchi au soleil.
     const cuit = 0.3 * Math.max(0, n.y) * suie;
@@ -295,23 +295,14 @@ function stele(centre: Vec3, vers: Vec3): Sculpture {
     // Elle penche un peu en arrière.
     const p = { x: q.x, y: q.y, z: q.z + 0.05 * q.y };
     let s = sdBoite({ x: p.x, y: p.y - 1.7, z: p.z }, { x: 1.15, y: 2.3, z: 0.26 }, 0.06);
-    // Le coin du haut, éclaté.
+    // Le coin du haut, éclaté. La face reste lisse : les fines lignes gravées sont dessinées dessus.
     s = Math.max(s, (p.x * 0.8 + p.y * 0.6 - 2.75) * 1);
-    // Neuf lignes gravées : trois sont déjà effacées par le feu.
-    for (let i = 0; i < 6; i++) {
-      const l = 0.75 - 0.1 * ((i * 7) % 3);
-      s = Math.max(s, -sdBoite({ x: p.x + 0.8 - l, y: p.y - 2.9 + 0.32 * i, z: p.z - 0.3 }, { x: l, y: 0.07, z: 0.14 })); // prettier-ignore
-    }
     const socle = sdBoite({ x: q.x, y: q.y + 0.2, z: q.z }, { x: 1.7, y: 0.45, z: 0.8 }, 0.08);
     return Math.min(s, socle) * 0.95;
   };
-  return new Sculpture('derniere-stele', centre, vers, 4.4, 72, champ, (p, n) => {
+  return new Sculpture('derniere-stele', centre, vers, 4.4, 88, champ, (p, n) => {
     const cuit = Math.max(0, n.z) * Math.min(1, Math.max(0, p.y / 3));
-    // Le fond des lignes couve encore.
-    const z = p.z + 0.05 * p.y;
-    const grave = z > 0.13 && z < 0.235 && Math.abs(p.x) < 0.95 && p.y > 1.1 && p.y < 3.1;
-    if (grave) return [0.95, 0.5, 0.24];
-    return [0.24 + 0.3 * cuit, 0.215 + 0.25 * cuit, 0.21 + 0.2 * cuit];
+    return [0.22 + 0.26 * cuit, 0.195 + 0.22 * cuit, 0.19 + 0.18 * cuit];
   });
 }
 
@@ -349,11 +340,27 @@ function thermometre(pied: Vec3, haut: Vec3, est: Vec3): Ouvrage {
 /** Marque des Tisserands sur la colonne (m) : la braise l'a dépassée depuis longtemps. */
 export const CENDRE_MARQUE_M = 6;
 
+export interface EphemereCendre {
+  pos: Vec3;
+  dir: Vec3;
+  haut: Vec3;
+  axe: Vec3;
+  genre: 'phrase' | 'rampe' | 'cairn';
+  /** Nombre d'aubes après lequel l'objet est effacé. */
+  aube: number;
+}
+
 export interface OuvragesCendre {
   structures: Structures;
   sculptures: Sculpture[];
   /** Pied et axe de la colonne du Thermomètre. */
   colonne: { pied: Vec3; haut: Vec3 };
+  /** Lampe chaude posée à l'intérieur de la Mésange. */
+  mesangeLampe: Vec3 | null;
+  /** Repère de la Dernière stèle (pour poser les fines lignes gravées). */
+  stele: Sculpture | null;
+  /** Phrases, cairns et rampes basses que chaque aube efface. */
+  ephemeres: EphemereCendre[];
 }
 
 export function ouvragesCendre(
@@ -365,19 +372,48 @@ export function ouvragesCendre(
 ): OuvragesCendre {
   const poser = (d: Vec3, h = 0): Vec3 => scale(normalize(d), rayon + sol(normalize(d)) + h);
   const sculptures: Sculpture[] = [];
+  let mesangeLampe: Vec3 | null = null;
+  let steleSc: Sculpture | null = null;
   const ce2 = lieux.get('ce2');
   const est = (d: Vec3): Vec3 => normalize({ x: -d.z, y: 0, z: d.x });
   // Le nez vers l'est : elle fuyait l'aube.
-  if (ce2) sculptures.push(mesange(poser(ce2), est(ce2)));
+  if (ce2) {
+    const m = mesange(poser(ce2), est(ce2));
+    sculptures.push(m);
+    mesangeLampe = m.versCorps({ x: -0.2, y: 1.0, z: -2.0 });
+  }
   const ce7 = lieux.get('ce7');
   if (ce7) {
     const ouest = scale(est(ce7), -1);
-    sculptures.push(stele(poser(add(ce7, scale(ouest, 3.4 / rayon))), ouest));
+    steleSc = stele(poser(add(ce7, scale(ouest, 3.4 / rayon))), ouest);
+    sculptures.push(steleSc);
   }
   const n = puits.axe;
   const e = est(n);
   const pied = add(scale(n, puits.bas), scale(e, 4.7));
   const ouvrages: Ouvrage[] = [thermometre(pied, n, e)];
+  // Phrases, cairns et rampes basses effacés à l'aube.
+  const ephemeres: EphemereCendre[] = [];
+  const ajouterEph = (d: Vec3, genre: EphemereCendre['genre'], aube: number, h = 0): void => {
+    const dir = normalize(d);
+    ephemeres.push({ pos: poser(dir, h), dir, haut: dir, axe: est(dir), genre, aube });
+  };
+  const ce1 = lieux.get('ce1');
+  if (ce1) {
+    ajouterEph(add(ce1, scale(est(ce1), 5 / rayon)), 'phrase', 1, 0.08);
+    ajouterEph(add(ce1, scale(est(ce1), -4 / rayon)), 'cairn', 2, 0.45);
+  }
+  if (ce7) {
+    ajouterEph(add(ce7, scale(est(ce7), 8 / rayon)), 'phrase', 2, 0.08);
+    ajouterEph(add(ce7, scale(est(ce7), 16 / rayon)), 'cairn', 3, 0.45);
+  }
+  for (const nom of ['ombre-nord', 'ombre-sud', 'galerie']) {
+    const p = etapes[nom];
+    if (!p) continue;
+    const h = normalize(p);
+    ajouterEph(add(h, scale(est(h), 5.5 / rayon)), 'rampe', 1, 0.25);
+    ajouterEph(add(h, scale(est(h), -5.5 / rayon)), 'phrase', 2, 0.08);
+  }
   // Deux fils luisants montrent les descentes, de jour comme de nuit.
   const jalons: Segment[] = [];
   for (const nom of ['ombre-nord', 'ombre-sud', 'galerie']) {
@@ -412,5 +448,8 @@ export function ouvragesCendre(
     structures: new Structures(ouvrages, rayon),
     sculptures,
     colonne: { pied, haut: n },
+    mesangeLampe,
+    stele: steleSc,
+    ephemeres,
   };
 }

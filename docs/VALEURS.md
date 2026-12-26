@@ -184,8 +184,9 @@ Outils système du sprint S0 : `git-lfs` 3.8.1 (assets versionnés en LFS).
 | `RAILS.errante.incl_deg` | 10 |
 | `RAILS.errante.altitudePeriastre` | 1000 |
 | `RAILS.ombrelle.type` | fixe |
-| `RAILS.ombrelle.r` | 9000 |
+| `RAILS.ombrelle.r` | 3200 |
 | `RAILS.ombrelle.angle_deg` | 120 |
+| `RAILS.ombrelle.y` | 3200 |
 | `RAILS.carene.type` | fixe |
 | `RAILS.carene.r` | 45000 |
 | `RAILS.carene.angle_deg` | 300 |
@@ -1336,6 +1337,34 @@ La nuit qui accélère, les feuillets, le plein soleil : `docs/mondes/cendre.md`
 | `CENDRE.puits.rayon_m` | 3 |  |
 | `CENDRE.puits.profond_m` | 34 |  |
 | `CENDRE.puits.thermometre_m` | 20 |  |
+
+### [ombrelle] — EVO-15
+
+Le pétale noir devant le feu et son cône d'ombre qui rétrécit : `docs/mondes/ombrelle.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `OMBRELLE.voileRayon_m` | 120 | rayon de la voile (240 m de large) |
+| `OMBRELLE.voileFleche_m` | 8 | flèche au centre vers l'étoile |
+| `OMBRELLE.nervures` | 16 | nervures rayonnantes |
+| `OMBRELLE.toileEpais_m` | 1.2 | épaisseur de la toile |
+| `OMBRELLE.dechirureDist_m` | 112 | distance de la déchirure (om9) à l'axe |
+| `OMBRELLE.dechirureRayon_m` | 4.5 | rayon de la déchirure (9 m de large) |
+| `OMBRELLE.nacelle_m` | 156 | pont principal derrière la voile |
+| `OMBRELLE.etageHaut_m` | 148 | galerie haute (hublot om5) |
+| `OMBRELLE.etageBas_m` | 164 | salle basse |
+| `OMBRELLE.bras_m` | 55 | portée des bras |
+| `OMBRELLE.quai_m` | 44 | centre du Quai d'ombre (om2) |
+| `OMBRELLE.quaiRayon_m` | 10 | rayon du Quai d'ombre |
+| `OMBRELLE.ateliersMin_m` | 22 | bord intérieur de la couronne des ateliers |
+| `OMBRELLE.ateliersMax_m` | 34 | bord extérieur de la couronne des ateliers |
+| `OMBRELLE.salleRayon_m` | 8 | rayon de la Mesure finale (om14) |
+| `OMBRELLE.graviteNacelle_ms2` | 4.5 | pesanteur vers +Z (compense aussi l'étoile) |
+| `OMBRELLE.seuilSoleil` | 0.004 | part visible du disque sans effet |
+| `OMBRELLE.pleinSoleil` | 0.08 | part visible du disque qui vaut plein échauffement |
+| `OMBRELLE.mortel_s` | 6 | plein soleil : temps mortel |
+| `OMBRELLE.apaisement_s` | 10 | refroidir à l'ombre |
+| `OMBRELLE.matRayon_m` | 2.6 | rayon du mât central |
 
 ### [frimas] — EVO-16
 
