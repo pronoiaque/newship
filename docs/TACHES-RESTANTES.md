@@ -226,8 +226,9 @@ Fiche : `docs/mondes/ourlet.md`. Débloque la Bourre et la Graine.
 
 - [x] **A-26 à A-31** — positions, sol d'étoffe, anneau en douze pans et son ombre, trois chutes et leurs
       puits, onde de plis, ou1, ou2 et ou3 ; Maille, son sas mobile, ma1 et ma2.
-- [ ] **A-30b** · P2 · M — **Finir Ourlet** : ou4 et ou6 (fonds nus), ou11 ; ou12 (relié à ou3, il
-      contournerait la règle « pas avant 12:00 » : à trancher) ; ma3 à ma7 ; sons ; intérieur de Maille sombre.
+- [ ] **A-30b** · P2 · M — **Finir Ourlet** : `ou5` et `ou7` sont désormais bâtis (EVO-17e) ; restent les
+      fonds de `ou4` et `ou6`, `ou11`, `ou12` (relié à `ou3`, il contournerait la règle « pas avant 12:00 » :
+      à trancher), `ma3` à `ma7`, les sons et l'intérieur de Maille sombre.
 - [ ] **A-30c** · P1 · S — **Images longues autour de midi** : 86 à 90 ms au pire sur actob, pour 25 visées.
       À mesurer sur une vraie carte avant d'alléger.
 - [ ] **A-32** · S — **Ganse** : treuil, câbles qui claquent à chaque chute.
@@ -276,8 +277,10 @@ Fiche : `docs/mondes/carene.md`.
 
 - [x] **H-1** — Jeu de pièces à bâtir et maison témoin à Claie (17a, `docs/BATIR.md`).
 - [x] **H-2a** — Six bâtiments sur Osier (17b), la Cité givrée de Lisière (17c), quatre demeures sur Reflux (17d).
-- [ ] **H-2b** · P2 · M — Habitations restantes (17e). La tour de Lisière (211 000 triangles) et celle de Reflux
-      (84 000) dépassent de loin le repère de 40 000 par bâtiment.
+- [x] **H-2b** — Habitations restantes (17e fait : Salle des plans `ou5`, Cité enfouie `ou7`, Salle
+      d'émission `ba2`, Chambre de veille `ba5` ; la tour de Lisière à 211 000 triangles, celle de Reflux à
+      84 000, ainsi que les deux ensembles d'Ourlet — `ou5` 83 302, `ou7` 111 090 — dépassent le repère de
+      40 000 triangles ; `H-3` Souvenances 17f reste à faire).
 - [ ] **H-3** · P2 · M — Souvenances des Tisserands près de leurs demeures (17f, `docs/LORE.md` §3.3).
 - [x] **H-4a** — Socle des gestes (18a, `docs/GESTES.md`) : la tresseuse et le porteur.
 - [ ] **H-4b** · P2 · L — Trajets, métiers, scènes, réactions, repas (**18b fait** : 17 métiers,

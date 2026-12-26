@@ -1845,6 +1845,25 @@ export const BATIR = {
   parTaille: 40,
 } as const;
 
+// [ourlet-demeures] — la Salle des plans (ou5) et la Cité enfouie (ou7) (EVO-17e).
+export const OURLET_DEMEURES = {
+  /** Distance (m) entre l'axe du puits et la façade d'entrée ; hauteur des marches tisserandes (m). */
+  couloir_m: 34,
+  marche_m: 0.42,
+  /** Salle des plans : rayon de la rotonde, hauteur, hauteur de la galerie (m). */
+  plans: { rayon_m: 8, hauteur_m: 9.2, galerie_m: 4.2 },
+  /** Cité enfouie : largeur d'une rue couverte, hauteur de voûte, niveau de l'étage des maisons (m). */
+  cite: { rue_m: 3.8, voute_m: 7.4, etage_m: 3.4, porte_s: 1.6 },
+} as const;
+
+// [balise-salles] — la Salle d'émission (ba2) et la Chambre de veille (ba5) (EVO-17e).
+export const BALISE_SALLES = {
+  /** Salle d'émission : position Z et altitude Y dans la tour creuse (m). */
+  emission: { z_m: -54, y_m: -12.4, rayon_m: 4.6, haut_m: 5.8 },
+  /** Chambre de veille : position sur la peau −Z de l'anneau (m). */
+  veille: { y_m: 96.8, z_m: -12.8, rayon_m: 3.9, haut_m: 4.6 },
+} as const;
+
 // [voix] — voix enregistrées (docs/VOIX.md).
 export const VOIX = {
   /** Encodage Opus mono (kbit/s) et plafond de l'ensemble des fichiers (Mo). */

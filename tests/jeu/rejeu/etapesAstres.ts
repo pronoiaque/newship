@@ -13,8 +13,10 @@ import {
 import type { EtapePlan } from '../../../src/content/planDeJeu';
 import { GAMME, type GesteCornet } from '../../../src/jeu/cornet';
 import { Suiveur } from '../../../src/jeu/itineraires';
+import { Portes } from '../../../src/jeu/portes';
 import { SeuilGraine } from '../../../src/jeu/seuil';
 import { VoyageFil, ecartAuPied } from '../../../src/jeu/voyageFil';
+import type { Bati } from '../../../src/monde/batir/batis';
 import type { Itineraire } from '../../../src/monde/chemins/itineraires';
 import { PORTE } from '../../../src/monde/mondes/bourre/devidoir';
 import { PALIERS } from '../../../src/monde/mondes/bourre/rouet';
@@ -892,22 +894,54 @@ function visiterGresil(ctx: ContexteRejeu): void {
 
 // ---------------------------------------------------------------- Balise (ba1..ba5)
 function visiterBalise(ctx: ContexteRejeu): void {
-  const volApesanteur = (id: string, but: Vec3, max_s = 60, tol = 2.5): void => {
+  const batis = ctx.monde.formes.get('balise')!.batis!;
+  const emission = batis.bati('balise-emission')!;
+  const veille = batis.bati('balise-veille')!;
+  const portes = new Portes(ctx.monde);
+
+  const volApesanteur = (
+    id: string,
+    but: Vec3,
+    max_s = 90,
+    tol = 2.5,
+    vMax = 3.0,
+    arret = false,
+  ): void => {
     const fin = ctx.t + max_s;
     const j = ctx.joueur;
-    while (ctx.t < fin && length(sub(j.etat.p, but)) > tol) {
+    const zoneFrein = tol < 1 ? 0.9 : 3.5;
+    while (
+      ctx.t < fin &&
+      (length(sub(j.etat.p, but)) > tol || (arret && length(j.etat.v) > 0.15))
+    ) {
       const d = sub(but, j.etat.p);
       const dist = length(d);
-      const u = normalize(d);
-      // Glisse économe en apesanteur : petite impulsion pour garder ~6 m/s, puis freinage près du but.
-      const vVoulue = Math.min(6, dist * 0.8);
+      const u = dist > 1e-4 ? scale(d, 1 / dist) : v3(0, 0, 1);
+      const vAlong = dot(j.etat.v, u);
+      const vLat = sub(j.etat.v, scale(u, vAlong));
+      // Glisse économe en apesanteur : petite impulsion de croisière, puis freinage si demandé.
+      const vVoulue =
+        !arret && dist > tol
+          ? vMax
+          : dist <= tol
+            ? 0
+            : dist > zoneFrein
+              ? vMax
+              : Math.max(0.4, (dist / zoneFrein) * vMax);
       const dv = sub(scale(u, vVoulue), j.etat.v);
+      const need =
+        dist <= tol
+          ? length(dv) > 0.12
+          : vAlong < vVoulue * 0.7 ||
+            length(vLat) > (tol < 1 ? 0.3 : 0.4) ||
+            (arret && dist <= zoneFrein && length(dv) > 0.35);
       const c = commandesJoueurNeutres();
-      if (length(dv) > 0.6 && j.jetpack > 0.5) {
-        const dir = normalize(dv);
-        c.jetpack = v3(dot(dir, j.droite()), dot(dir, j.haut), dot(dir, j.cap));
+      if (need && length(dv) > 0.12 && j.jetpack > 0.05) {
+        const f = scale(dv, Math.min(1, length(dv) / 2) / length(dv));
+        c.jetpack = v3(dot(f, j.droite()), dot(f, j.haut), dot(f, j.cap));
       }
       ctx.pasJoueur(id, c);
+      portes.garder(j, ctx.t);
     }
     if (length(sub(j.etat.p, but)) > Math.max(tol + 1.5, 4)) {
       ctx.echouer(
@@ -916,27 +950,73 @@ function visiterBalise(ctx: ContexteRejeu): void {
       );
     }
   };
+
+  const ouvrirIris = (id: string, b: Bati, nomPorte: string): void => {
+    const j = ctx.joueur;
+    const porte = b.porte(nomPorte);
+    const cible = b.versCorps(add(porte.c.c, v3(0, Math.min(0.9, porte.c.h / 2))));
+    const d = sub(cible, j.oeil());
+    const pPlat = plat(d, j.haut);
+    if (length(pPlat) > 1e-4) j.cap = normalize(pPlat);
+    j.site = Math.atan2(dot(d, j.haut), length(pPlat));
+    if (!porte.veutOuvrir(ctx.t) && !portes.agir(j, ctx.t)) {
+      ctx.echouer(id, `porte « ${nomPorte} » hors de portée pour F`);
+    }
+    j.site = 0;
+    const fin = ctx.t + porte.duree + 0.5;
+    while (ctx.t < fin && porte.ouverture(ctx.t) < 0.99) {
+      ctx.pasJoueur(id, commandesJoueurNeutres());
+      portes.garder(j, ctx.t);
+    }
+  };
+
+  const noeudDe = (b: Bati, id: string): Vec3 => {
+    const n = b.c.noeuds.find((x) => x.id === id)!;
+    return b.versCorps(add(v3(...n.p), v3(0, 0.4)));
+  };
+
   const ba1 = ctx.lieu('ba1').p;
   ctx.debarquer('balise', add(ba1, scale(normalize(ba1), 1.5)), v3(0, 1, 0));
   ctx.validerLieu('ba1');
   ctx.joueur.etat.p = v3(0, 0, -90);
   ctx.joueur.haut = v3(0, 1, 0);
   ctx.joueur.cap = v3(0, 0, 1);
-  // Traverse la tour creuse dans l'axe avant d'approcher chaque alcôve.
-  volApesanteur('ba2', v3(0, 0, ctx.lieu('ba2').p.z), 60, 3);
-  volApesanteur('ba2', ctx.lieu('ba2').p, 40, 3);
+  // Traverse la tour creuse dans l'axe jusqu'à l'entrée de la Salle d'émission (ba2),
+  // ouvre les deux portes iris, lit le support et ressort vers le vide.
+  volApesanteur('ba2', v3(0, 0, -44), 60, 2.5, 3.0);
+  volApesanteur('ba2', emission.versCorps(v3(-6.4, 0.45, 0)), 40, 0.2, 2.5, true);
+  ouvrirIris('ba2', emission, 'entree');
+  for (const id of ['centre', 'cote-ba2', 'devant-ba2']) {
+    volApesanteur('ba2', noeudDe(emission, id), 25, 0.45, 1.8);
+  }
   ctx.validerLieu('ba2');
-  volApesanteur('ba3', v3(0, 0, ctx.lieu('ba2').p.z), 40, 3);
-  volApesanteur('ba3', v3(0, 0, ctx.lieu('ba3').p.z), 60, 3);
-  volApesanteur('ba3', ctx.lieu('ba3').p, 40, 3);
+  for (const id of ['couloir-g', 'fond']) {
+    volApesanteur('ba2', noeudDe(emission, id), 25, 0.45, 1.8);
+  }
+  volApesanteur('ba2', emission.versCorps(v3(4.9, 0.45, 0)), 25, 0.2, 1.8, true);
+  ouvrirIris('ba2', emission, 'sortie-vide');
+  volApesanteur('ba2', noeudDe(emission, 'dehors-vide'), 25, 0.5, 2.2);
+  // Poursuit dans la tour jusqu'à ba3 puis ba4.
+  volApesanteur('ba3', v3(0, 0, -61), 40, 2.5, 3.0);
+  volApesanteur('ba3', v3(0, 0, ctx.lieu('ba3').p.z), 80, 2.5, 3.0);
+  volApesanteur('ba3', ctx.lieu('ba3').p, 40, 2.5, 2.8);
   ctx.validerLieu('ba3');
-  volApesanteur('ba4', v3(0, 0, -100), 60, 4);
-  volApesanteur('ba4', ctx.lieu('ba4').p, 40, 4);
+  volApesanteur('ba4', v3(0, 0, ctx.lieu('ba3').p.z), 40, 2.5, 3.0);
+  volApesanteur('ba4', v3(0, 0, -100), 90, 4, 3.0);
+  volApesanteur('ba4', ctx.lieu('ba4').p, 40, 3, 3.0);
   ctx.validerLieu('ba4');
-  // Rejoint l'anneau extérieur (ba5) en contournant le bras de la tour.
-  volApesanteur('ba5', v3(0, 50, -95), 60, 5);
-  volApesanteur('ba5', ctx.lieu('ba5').p, 60, 4);
+  // Rejoint l'anneau extérieur et la Chambre de veille (ba5), ouvre l'iris, lit ba5 et ressort.
+  volApesanteur('ba5', v3(0, 50, -95), 60, 5, 3.0);
+  volApesanteur('ba5', v3(20, 97, -30), 60, 4, 3.0);
+  volApesanteur('ba5', veille.versCorps(v3(0, 0.45, 4.6)), 40, 0.2, 2.5, true);
+  ouvrirIris('ba5', veille, 'entree');
+  for (const id of ['centre', 'devant-ba5']) {
+    volApesanteur('ba5', noeudDe(veille, id), 25, 0.45, 1.8);
+  }
   ctx.validerLieu('ba5');
+  for (const id of ['centre', 'dehors']) {
+    volApesanteur('ba5', noeudDe(veille, id), 25, 0.5, 2.0);
+  }
   // Vérifie également l'alignement réel de la Balise à 20:30 (1230 s).
   ctx.attendre('ba5', Math.max(ctx.t, 1230), true);
   if (ctx.monde.formes.get('balise')!.emetteur!.emission(1234) < 0.99) {

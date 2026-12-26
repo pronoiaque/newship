@@ -1690,6 +1690,37 @@ La coque qui roule et l'explosion arrêtée : `docs/mondes/carene.md`. Mètres, 
 | `DERIVE.metier_m` | 12 | hauteur du Premier métier |
 | `DERIVE.herbes` | 1900 | touffes |
 
+## [ourlet-demeures]
+
+La Salle des plans (ou5) et la Cité enfouie (ou7) (EVO-17e, `docs/mondes/ourlet.md`).
+
+| Clé | Valeur | Unité / rôle |
+|---|---|---|
+| `OURLET_DEMEURES.couloir_m` | 34 | distance axe du puits → entrée (m) |
+| `OURLET_DEMEURES.marche_m` | 0.42 | hauteur d'une marche tisserande (m) |
+| `OURLET_DEMEURES.plans.rayon_m` | 8 | rayon de la salle ronde (m) |
+| `OURLET_DEMEURES.plans.hauteur_m` | 9.2 | hauteur sous coupole (m) |
+| `OURLET_DEMEURES.plans.galerie_m` | 4.2 | altitude de la galerie en hauteur (m) |
+| `OURLET_DEMEURES.cite.rue_m` | 3.8 | largeur d'une rue couverte (m) |
+| `OURLET_DEMEURES.cite.voute_m` | 7.4 | hauteur de voûte d'une rue (m) |
+| `OURLET_DEMEURES.cite.etage_m` | 3.4 | hauteur du second niveau (m) |
+| `OURLET_DEMEURES.cite.porte_s` | 1.6 | manœuvre des portes de la Cité (s) |
+
+## [balise-salles]
+
+La Salle d'émission (ba2) et la Chambre de veille (ba5) (EVO-17e, `docs/mondes/frimas.md`).
+
+| Clé | Valeur | Unité / rôle |
+|---|---|---|
+| `BALISE_SALLES.emission.z_m` | -54 | position Z dans la tour creuse (m) |
+| `BALISE_SALLES.emission.y_m` | -12.4 | plancher dans la tour creuse (m) |
+| `BALISE_SALLES.emission.rayon_m` | 4.6 | demi-largeur de la salle (m) |
+| `BALISE_SALLES.emission.haut_m` | 5.8 | hauteur sous l'arche (m) |
+| `BALISE_SALLES.veille.y_m` | 96.8 | plancher sur la paroi de l'anneau (m) |
+| `BALISE_SALLES.veille.z_m` | -12.8 | axe Z hors de l'anneau (m) |
+| `BALISE_SALLES.veille.rayon_m` | 3.9 | rayon de la chambre (m) |
+| `BALISE_SALLES.veille.haut_m` | 4.6 | hauteur sous la voûte (m) |
+
 ## Registre des patchs
 
 | Patch | Date | Changement | Raison |
