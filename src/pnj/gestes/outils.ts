@@ -1,4 +1,5 @@
 import type { Couleur, Etabli } from '../../modeles/objets/kit';
+import { OUTILS_METIERS } from '../metiers/outils';
 import type { Cote, PriseMain, XYZ } from './types';
 
 /** Prise d'une main sur un objet, dans le repère de l'objet ; `ferme` : doigts, 0 à 1. */
@@ -66,4 +67,5 @@ export const OUTILS: Readonly<Record<string, Outil>> = {
       ronde(3, (x, z) => e.tige('bois', [[x * 0.13, 0, z * 0.13], [x * 0.08, 0.2, z * 0.08]], 0.014)); // prettier-ignore
     },
   },
+  ...OUTILS_METIERS,
 };

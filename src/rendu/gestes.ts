@@ -12,6 +12,7 @@ import { type Vec3, distance } from '../physics/vec3';
 import { type Couche, type Retouches, appliquer } from '../pnj/gestes/pose';
 import { type Local, OS_GESTE, Pose, type Repere, Squelette } from '../pnj/gestes/squelette';
 import type { Journees } from '../pnj/journee';
+import { VueOuvrages } from './ouvrages';
 
 const lire = (n: TransformNode): Local => {
   const [p, q] = [n.position, n.rotationQuaternion ?? Quaternion.Identity()];
@@ -97,7 +98,9 @@ export class VueObjets {
   private readonly materiau: StandardMaterial;
   private readonly modeles = new Map<string, VertexData>();
   private readonly objets: Mesh[];
+  private readonly stadesObjets: number[];
   private readonly sieges: Mesh[];
+  private readonly ouvrages: VueOuvrages;
 
   constructor(
     private readonly scene: Scene,
@@ -110,7 +113,9 @@ export class VueObjets {
     m.backFaceCulling = false;
     this.materiau = m;
     this.objets = journees.objets.map((o) => this.mesh(o.outil, `geste-${o.id}`));
+    this.stadesObjets = journees.objets.map(() => -1);
     this.sieges = journees.sieges.map((s, i) => this.mesh(s.outil, `geste-siege-${i}`));
+    this.ouvrages = new VueOuvrages(scene, m, journees.ouvrages);
   }
 
   private mesh(outil: string, nom: string): Mesh {
@@ -143,8 +148,14 @@ export class VueObjets {
       if (m.isEnabled(false)) placer(m, racine!, r, echelle);
     };
     this.journees.sieges.forEach((s, i) => poser(this.sieges[i]!, s.place, s.echelle));
+    this.ouvrages.mettreAJour(camera, racine, heure);
     this.journees.objets.forEach((o, i) => {
       const m = this.objets[i]!;
+      const maj = this.ouvrages.stadeObjetEnMain(o.id, heure, this.stadesObjets[i]!);
+      if (maj) {
+        maj.vd.applyToMesh(m);
+        this.stadesObjets[i] = maj.stade;
+      }
       const e = this.journees.objet(o, heure);
       if ('pose' in e) {
         poser(m, e.pose, e.echelle);
@@ -159,6 +170,7 @@ export class VueObjets {
   }
 
   dispose(): void {
+    this.ouvrages.dispose();
     for (const m of [...this.objets, ...this.sieges]) m.dispose();
     this.materiau.dispose();
   }

@@ -2,7 +2,24 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : EVO-15, L'Ombrelle et la fin de Cendre (2026-12-26)
+## Dernier jalon : EVO-18b, les métiers de Claie (2026-12-26)
+
+- **PR #80 — `EVO-18b : les métiers de Claie`** (`content/pnj/metiers.json`, `docs/GESTES.md`,
+  `src/pnj/metiers/`, `src/pnj/journee.ts`, `src/pnj/gestes/{catalogue,outils}.ts`,
+  `src/rendu/{gestes,ouvrages}.ts`) : les 47 habitants de Claie exercent chacun un métier avec outil en
+  main et ouvrage évolutif.
+- **10 métiers de village et 7 métiers nommés** : 16 nouveaux gestes et 16 outils (< 0,6 m), 61 étapes
+  couvrant les 40 villageois selon leur quartier (sauf le portage `panier-jardins` de 18a) et les 7 nommés
+  (Jonc, Clisse, Alfa, Raphia, Jute, Chanvre, Liane), sans voisin à moins de 8 m faisant le même geste.
+- **Ouvrages évolutifs et budget de rendu** : 52 ouvrages suivis (`metier-*`, sans collision avec les
+  grands ouvrages `ouvrage-*` dans `famillesDrawCalls.ts`) avançant de façon monotone de `0` à `1` (ex.
+  `ebauche-place` à mi-parcours à `5:00` et fini à `15:00`), dont 48 établis posés limités à `32 m` par
+  `VueOuvrages`, en réutilisant le matériau partagé `gestes-objets` (`0` shader, matériau ou ombre ajouté).
+- **Non vérifié / restant** : mesures de performances sur vraies machines (Intel HD 520, GTX 960, S25) et
+  vérification visuelle en WebGPU non effectuées dans ce conteneur ; `GESTES.objetVisible_m` reste à `90 m`
+  (54 outils visibles) ; scènes, réactions et repas (18c–18e) à venir.
+
+## Jalon précédent : EVO-15, L'Ombrelle et la fin de Cendre (2026-12-26)
 
 - **PR #79 — `EVO-15 : L’Ombrelle et la fin de Cendre`** (`docs/mondes/ombrelle.md`,
   `docs/mondes/cendre.md`, `src/monde/mondes/ombrelle.ts`, `src/monde/mondes/cendre.ts`,
