@@ -104,6 +104,13 @@
       "debit": 0.85,
       "hauteur": 0.76,
       "filtre": null
+    },
+    "vime": {
+      "modele": "fr_FR-siwis-medium",
+      "locuteur": null,
+      "debit": 0.96,
+      "hauteur": 0.96,
+      "filtre": "aecho=0.8:0.5:25:0.08"
     }
   }
 }
