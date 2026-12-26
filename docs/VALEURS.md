@@ -299,6 +299,9 @@ EVO-07. Le manteau de givre suit l'heure solaire du lieu ; formule partagée ent
 | `NASSE_VUE.marge_sol_m` | 1.2 |
 | `NASSE_VUE.redescente_ms` | 5 |
 | `NASSE_VUE.raccord_s` | 0.7 |
+| `NASSE_VUE.verriere_y_m` | 0.28 |
+| `NASSE_VUE.verriere_z_m` | 3.25 |
+| `NASSE_VUE.verriere_s` | 0.55 |
 | `BORD.entree_m` | 0.3 |
 | `BORD.sortie_m` | 0.15 |
 | `BORD.pesanteur` | 9 |
