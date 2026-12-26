@@ -55,7 +55,7 @@ export const NOMS_ACTIONS: Record<Action, string> = {
   commandes: 'Réglage des commandes',
   debug: 'Débogage',
   lampe: 'Lampe',
-  vue: 'Vue de poursuite',
+  vue: 'Vue en vol (cabine / verrière / externe)',
   bracelet: 'Lever le bracelet',
   modeManche: 'Joystick : mode suivant',
 };

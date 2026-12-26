@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { NASSE_VUE } from '../../src/config/valeurs';
-import { CameraVaisseau, type EntreeCamera, type Pose, chemin } from '../../src/jeu/camera';
+import {
+  CameraVaisseau,
+  type EntreeCamera,
+  type Pose,
+  chemin,
+  vueSuivante,
+} from '../../src/jeu/camera';
 import { NASSE, coque } from '../../src/modeles/nasse';
 import { distanceCoque } from '../../src/physique/coqueNasse';
 import { qAxeAngle, qIdentite, qMul, qRot } from '../../src/physics/quat';
@@ -132,5 +138,39 @@ describe('vue de poursuite', () => {
       p = s;
     }
     expect(p.p).toEqual(debout.p);
+  });
+
+  it('vue verrière (quasi plein écran) : cycle à 3 vues, devant la proue et transition douce', () => {
+    expect(vueSuivante('cabine')).toBe('verriere');
+    expect(vueSuivante('verriere')).toBe('externe');
+    expect(vueSuivante('externe')).toBe('cabine');
+
+    const c = new CameraVaisseau();
+    let avant = relatif(c.pas(DT, entree({ vue: 'cabine' })), entree());
+    let maxPas = 0;
+    for (let i = 0; i < 60; i++) {
+      const e = entree({ vue: 'verriere' });
+      const p = relatif(c.pas(DT, e), e);
+      maxPas = Math.max(maxPas, length(sub(p, avant)));
+      avant = p;
+    }
+    expect(c.enVerriere).toBe(1);
+    expect(c.bascule).toBe(0);
+    expect(avant.y).toBeCloseTo(NASSE_VUE.verriere_y_m, 6);
+    expect(avant.z).toBeCloseTo(NASSE_VUE.verriere_z_m, 6);
+    // Juste devant la proue de la verrière, hors de la coque.
+    expect(distanceCoque(avant)).toBeGreaterThan(0);
+    expect(maxPas).toBeLessThan(0.25);
+
+    // Enchaînement verrière → externe → cabine sans saut.
+    for (let i = 0; i < 120; i++) {
+      const e = entree({ vue: 'externe', externe: true });
+      const p = relatif(c.pas(DT, e), e);
+      expect(length(sub(p, avant))).toBeLessThan(0.65);
+      avant = p;
+    }
+    expect(c.bascule).toBe(1);
+    expect(c.enVerriere).toBe(0);
+    expect(avant.z).toBeCloseTo(-NASSE_VUE.recul_m, 1);
   });
 });

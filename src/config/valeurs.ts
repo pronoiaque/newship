@@ -455,6 +455,10 @@ export const NASSE_VUE = {
   redescente_ms: 5,
   /** Raccord de l'œil quand on s'assied ou qu'on se lève (s). */
   raccord_s: 0.7,
+  /** Vue quasi plein écran (devant la verrière) : hauteur, avancée (m) et durée de transition (s). */
+  verriere_y_m: 0.28,
+  verriere_z_m: 3.25,
+  verriere_s: 0.55,
 } as const;
 
 export const BORD = {

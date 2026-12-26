@@ -30,6 +30,7 @@ export function installerTactile(parent: HTMLElement, e: Entrees): void {
       <button data-a="carte">🗺</button><button data-a="journal">📖</button>
       <button data-a="cornet">📡</button><button data-a="bracelet">⌚</button>
       <button data-a="menu">☰</button>
+      <button class="ns-siege" data-a="vue">👁</button>
       <button class="ns-siege" data-a="verrou">◇</button><button class="ns-siege" data-a="rejoindre">➤</button>
     </div>`;
   parent.appendChild(zone);

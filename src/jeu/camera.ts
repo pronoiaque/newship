@@ -8,12 +8,22 @@ export interface Pose {
   q: Quat;
 }
 
+/** Vues disponibles au siège de la Nasse : cabine, verrière (quasi plein écran) ou poursuite. */
+export type VueVaisseau = 'cabine' | 'verriere' | 'externe';
+export const VUES_VAISSEAU: readonly VueVaisseau[] = ['cabine', 'verriere', 'externe'];
+
+/** Passe à la vue suivante en vol (cabine → verrière → externe → cabine). */
+export const vueSuivante = (v: VueVaisseau): VueVaisseau =>
+  VUES_VAISSEAU[(VUES_VAISSEAU.indexOf(v) + 1) % VUES_VAISSEAU.length]!;
+
 export interface EntreeCamera {
   /** Vaisseau, repère du monde. */
   vaisseau: Pose;
   /** Accélération de la poussée, axes du vaisseau (m/s²). */
   poussee: Vec3;
   externe: boolean;
+  /** Vue demandée (si omise, déduite de `externe`). */
+  vue?: VueVaisseau;
   /** Regard libre (rad) : posé, dans le cockpit comme autour du vaisseau. */
   regard: { lacet: number; site: number };
   /** Verticale du lieu et distance signée au relief, repère du monde. */
@@ -70,6 +80,8 @@ export function chemin(k: number): Vec3 {
 export class CameraVaisseau {
   /** Avancée de la bascule, linéaire dans le temps : 0 cockpit, 1 poursuite. */
   private avance = 0;
+  /** Avancée vers la vue verrière (quasi plein écran) : 0 cockpit, 1 devant la proue. */
+  private avanceVerriere = 0;
   /** Orientation suivie avec retard (monde). */
   private qSuivi: Quat | null = null;
   /** Ressort du recul (axes du vaisseau). */
@@ -87,9 +99,15 @@ export class CameraVaisseau {
     return lisse(0, 1, this.avance);
   }
 
+  /** 0 = à l'œil du pilote ; 1 = vue verrière (quasi plein écran) établie. */
+  get enVerriere(): number {
+    return lisse(0, 1, this.avanceVerriere);
+  }
+
   /** Retour immédiat au cockpit (réveil, téléportation). */
   reinitialiser(): void {
     this.avance = 0;
+    this.avanceVerriere = 0;
     this.quitter();
     this.raccord = null;
     this.depart = null;
@@ -98,6 +116,7 @@ export class CameraVaisseau {
   /** On quitte les commandes : la prochaine prise repart du siège. */
   quitter(): void {
     this.avance = 0;
+    this.avanceVerriere = 0;
     this.qSuivi = null;
     this.ecart = v3();
     this.vEcart = v3();
@@ -107,8 +126,17 @@ export class CameraVaisseau {
 
   pas(dt: number, e: EntreeCamera): Pose {
     const { p, q } = e.vaisseau;
-    this.avance = Math.min(1, Math.max(0, this.avance + (e.externe ? dt : -dt) / V.bascule_s));
+    const mode: VueVaisseau = e.vue ?? (e.externe ? 'externe' : 'cabine');
+    this.avance = Math.min(
+      1,
+      Math.max(0, this.avance + (mode === 'externe' ? dt : -dt) / V.bascule_s),
+    );
+    this.avanceVerriere = Math.min(
+      1,
+      Math.max(0, this.avanceVerriere + (mode === 'verriere' ? dt : -dt) / V.verriere_s),
+    );
     const k = this.bascule;
+    const kv = this.enVerriere;
     // Le regard libre revient de lui-même au décollage au lieu de sauter.
     const kr = 1 - Math.exp(-dt * 14);
     this.regard.lacet += (e.regard.lacet - this.regard.lacet) * kr;
@@ -134,9 +162,11 @@ export class CameraVaisseau {
     const libre = (site: number): Quat =>
       qMul(qAxeAngle(v3(0, 1, 0), this.regard.lacet), qAxeAngle(v3(1, 0, 0), site));
     const oeilQ = qMul(qBase, libre(this.regard.site + V.plongee_rad * dehors));
-    // Dehors, le regard libre tourne autour du vaisseau ; dedans, il pivote sur l'œil.
+    // Dehors, le regard libre tourne autour du vaisseau ; dedans (ou en verrière), il pivote sur l'œil.
     const bras = k > 0 ? qMul(qBase, qSlerp(qIdentite(), libre(this.regard.site), dehors)) : qBase;
-    let oeil = add(p, qRot(bras, add(chemin(k), scale(this.ecart, dehors))));
+    const pointVerriere = v3(0, V.verriere_y_m, V.verriere_z_m);
+    const point = kv > 0 ? lerp(chemin(k), pointVerriere, kv * (1 - k)) : chemin(k);
+    let oeil = add(p, qRot(bras, add(point, scale(this.ecart, dehors))));
     if (k > 0) oeil = this.hors(oeil, e, dt, lisse(0.3, 0.6, k));
     return this.raccorder(dt, { p: oeil, q: oeilQ }, e.vaisseau);
   }
