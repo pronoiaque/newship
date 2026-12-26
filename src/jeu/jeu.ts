@@ -41,7 +41,7 @@ import { Vaisseau, commandesNeutres, type CommandesVaisseau } from '../physique/
 import { Joueur, type CommandesJoueur, commandesJoueurNeutres } from '../physique/joueur';
 import { sdNasse } from '../physique/coqueNasse';
 import { Passager } from '../physique/passager';
-import { CameraVaisseau, type Pose } from './camera';
+import { CameraVaisseau, type Pose, type VueVaisseau, vueSuivante } from './camera';
 import { NASSE } from '../modeles/nasse';
 import {
   type EtatMobile,
@@ -198,7 +198,10 @@ export class Jeu {
   readonly pilote: ShipAutopilotService;
   /** Dernières commandes reçues par la Nasse : les manches les montrent. */
   private commandes = commandesNeutres();
-  vueExterne = false;
+  vueVol: VueVaisseau = 'cabine';
+  get vueExterne(): boolean {
+    return this.vueVol === 'externe';
+  }
   private cornet = false;
   /** Le cornet joué (J-1), et le Seuil de la Graine qui l'écoute. */
   private readonly seuil: SeuilGraine;
@@ -402,7 +405,7 @@ export class Jeu {
       q,
     });
     this.vaisseau.vol = 'POSE';
-    this.vueExterne = false;
+    this.vueVol = 'cabine';
     this.pilote.rendre();
     this.verrou.liberer();
     this.passager.debarquer();
@@ -656,7 +659,7 @@ export class Jeu {
     if (e.vient('enregistreur')) this.enregistrer();
     if (e.vient('peigne')) this.voyagerParFil();
     if (e.vient('interagir')) this.interagir();
-    if (e.vient('vue') && this.mode === 'vaisseau') this.vueExterne = !this.vueExterne;
+    if (e.vient('vue') && this.mode === 'vaisseau') this.vueVol = vueSuivante(this.vueVol);
     if (this.mode === 'vaisseau' && this.options.pilotage) this.gestesQueteur();
   }
 
@@ -860,7 +863,7 @@ export class Jeu {
       this.joueur.haut = normalize(qRot(v.etat.q, v3(0, 1, 0)));
       this.joueur.cap = normalize(qRot(v.etat.q, v3(0.35, 0, -1)));
       this.passager.embarquer(this.joueur, v);
-      this.vueExterne = false;
+      this.vueVol = 'cabine';
       this.camVaisseau.quitter();
       this.raccorderVue();
       this.mode = 'combinaison';
@@ -1317,7 +1320,8 @@ export class Jeu {
       const pose = this.camVaisseau.pas(dt, {
         vaisseau,
         poussee: v.vol === 'POSE' ? v3() : qRot(qConj(v.etat.q), v.derniereAcc),
-        externe: this.vueExterne,
+        externe: this.vueVol === 'externe',
+        vue: this.vueVol,
         regard: this.regardLibre,
         haut: qRot(
           m.rails.rotation(v.etat.corps, t),
@@ -1392,7 +1396,7 @@ export class Jeu {
     });
     const declics = this.cabine.mettreAJour(dt, {
       auxCommandes: this.mode === 'vaisseau',
-      bascule: this.camVaisseau.bascule,
+      bascule: Math.max(this.camVaisseau.bascule, this.camVaisseau.enVerriere),
       aBord: this.passager.aBord,
       enVol: v.vol !== 'POSE',
       altitude: v.altitude(t),
@@ -1666,7 +1670,7 @@ export class Jeu {
       pilote: this.mode === 'vaisseau',
       aBord: aBordAPied,
       pose: v.vol === 'POSE',
-      dehors: this.vueExterne,
+      dehors: this.vueVol !== 'cabine',
       bracelet: {
         cap_deg: cap,
         reperes,
