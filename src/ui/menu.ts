@@ -1,5 +1,6 @@
 import { MenuClavier } from './menuClavier';
 import { MenuJoystick } from './menuJoystick';
+import { MenuTactile } from './menuTactile';
 import { GAME_SPEED_PRESETS } from '../config/valeurs';
 import type { Action, Entrees } from '../entrees/entrees';
 import {
@@ -68,9 +69,10 @@ export class Menu {
   private readonly el: HTMLElement;
   visible = false;
   private calib: HTMLElement | null = null;
-  private page: 'general' | 'joystick' | 'clavier' = 'general';
+  private page: 'general' | 'joystick' | 'clavier' | 'tactile' = 'general';
   private readonly manche: MenuJoystick;
   private readonly clavier: MenuClavier;
+  private readonly tactile: MenuTactile;
   /** Pages déjà montrées par F1 : il passe de l'une à l'autre, puis ferme. */
   private tour = 0;
 
@@ -92,6 +94,7 @@ export class Menu {
   ) {
     this.manche = new MenuJoystick(entrees, NOMS_ACTIONS);
     this.clavier = new MenuClavier(entrees, NOMS_ACTIONS, legendes);
+    this.tactile = new MenuTactile(entrees);
     this.el = document.createElement('div');
     this.el.className = 'ns-menu';
     this.el.hidden = true;
@@ -107,6 +110,7 @@ export class Menu {
     } else {
       this.manche.fermer();
       this.clavier.fermer();
+      this.tactile.fermer();
       this.tour = 0;
       this.page = 'general';
     }
@@ -120,7 +124,12 @@ export class Menu {
       return;
     }
     const pad = this.entrees.derniereManette;
-    const premiere = pad && estT16000M(pad.id) ? 'joystick' : 'clavier';
+    const premiere =
+      this.entrees.peripherique === 'tactile'
+        ? 'tactile'
+        : pad && estT16000M(pad.id)
+          ? 'joystick'
+          : 'clavier';
     const autre = premiere === 'joystick' ? 'clavier' : 'joystick';
     // Déjà sur l'une des deux par les onglets : on passe à l'autre.
     const suivante =
@@ -152,7 +161,8 @@ export class Menu {
         <button role="tab" data-page="general" aria-selected="${this.page === 'general'}">Général</button>
         <button role="tab" data-page="joystick" aria-selected="${this.page === 'joystick'}">Joystick T.16000M</button>
         <button role="tab" data-page="clavier" aria-selected="${this.page === 'clavier'}">Clavier + Souris</button>
-        <small class="ns-raccourci">F1 : joystick et clavier</small>
+        <button role="tab" data-page="tactile" aria-selected="${this.page === 'tactile'}">Tactile</button>
+        <small class="ns-raccourci">F1 : commandes</small>
       </div>
       ${this.page === 'general' ? '' : this.choixNiveau()}
       <div class="ns-page"></div>`;
@@ -175,12 +185,17 @@ export class Menu {
     this.calib = null;
     this.manche.fermer();
     this.clavier.fermer();
+    this.tactile.fermer();
     if (this.page === 'clavier') {
       this.clavier.ouvrir(page);
       return;
     }
     if (this.page === 'joystick') {
       this.manche.ouvrir(page);
+      return;
+    }
+    if (this.page === 'tactile') {
+      this.tactile.ouvrir(page);
       return;
     }
     page.innerHTML = `
