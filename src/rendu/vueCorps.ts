@@ -45,6 +45,8 @@ import { VueGraine } from './graine';
 import { PluginOurlet } from './materiaux/ourlet';
 import { VueOurlet } from './ourlet';
 import { VueMaille } from './maille';
+import { PluginOmbrelle } from './materiaux/ombrelle';
+import { VueOmbrelle } from './ombrelle';
 import { VueJets, dessinerOuvrages } from './structures';
 import { PluginReflux } from './materiaux/reflux';
 import { LAMPES_MAX, PluginLampes } from './materiaux/lampes';
@@ -124,6 +126,9 @@ export class VueCorps {
   private readonly anneau: VueOurlet | null = null;
   /** Sas de Maille : douze lames mobiles. */
   private sas: VueMaille | null = null;
+  /** Ombrelle : voile, armature, rai de feu, Canal de matière, pendule et ombre sur la nacelle. */
+  private readonly ombreOmbrelle: PluginOmbrelle | null = null;
+  private vueOmbrelle: VueOmbrelle | null = null;
   /** Banquise, murs et aurores de Frimas (EVO-16). */
   private readonly glace: PluginFrimas | null = null;
   private aurores: VueFrimas | null = null;
@@ -183,6 +188,10 @@ export class VueCorps {
       new PluginLampes(this.materiau, this.lampes);
     }
     if (forme.derive) new PluginLampes(this.materiau, this.lampes);
+    if (forme.ombrelle) {
+      this.ombreOmbrelle = new PluginOmbrelle(this.materiau, forme.ombrelle);
+      new PluginLampes(this.materiau, this.lampes);
+    }
     if (forme.croute && interne) {
       this.dedans = new VueCorps(scene, interne, palette, mobile);
       this.dedans.racine.parent = this.racine;
@@ -258,9 +267,16 @@ export class VueCorps {
         return;
       }
       if (this.blocs) {
+        if (this.ombreOmbrelle) this.ombreOmbrelle.t = t;
+        if (f.ombrelle) {
+          const vis = dist < 2400;
+          if (vis)
+            this.vueOmbrelle ??= new VueOmbrelle(this.scene, f.ombrelle, this.racine, this.lampes);
+          this.vueOmbrelle?.mettreAJour(t, camLocal, vis);
+        }
         const montre = px > 25 && this.blocs.mettreAJour(camLocal, t, pxParRad, VueCorps.atelier);
         if (!montre) this.blocs.masquer();
-        this.imposteur?.setEnabled(!montre);
+        this.imposteur?.setEnabled(!montre && !f.ombrelle);
         this.affichees = this.blocs.affiches;
         if (f.epave && dist < 700)
           this.carene ??= new VueCarene(this.scene, f.epave, this.racine, this.lampes);
@@ -297,6 +313,8 @@ export class VueCorps {
     this.anneau?.mettreAJour(t, camLocal, dist < 5 * f.rayon);
     if (this.feuillets && f.epluche) {
       this.feuillets.ciel = f.epluche.ciel(t);
+      this.feuillets.contact = f.epluche.etatFin(t).fraction;
+      this.feuillets.temps = t;
       const pres = dist < 5 * f.rayon;
       if (pres)
         this.cendre ??= new VueCendre(

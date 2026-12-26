@@ -14,6 +14,7 @@ import {
 } from '../physics/vec3';
 import { culbute, tambour } from './mondes/bourre/horloge';
 import { tourCarene } from './mondes/carene';
+import { orientationOmbrelle } from './mondes/ombrelle';
 import { type Quat, qAxeAngle, qIdentite } from '../physics/quat';
 import { rotationBalise } from './mondes/balise';
 import type { Amarres } from './mondes/amarres';
@@ -196,6 +197,7 @@ export class Rails {
     }
     if (id === 'balise')
       return rotationBalise(this.position(id, t), t, Number(d.mecanique.alignement_s));
+    if (id === 'ombrelle') return orientationOmbrelle(this.position(id, t));
     if (id === 'navette' && this.amarres)
       return this.amarres.rotation(t, (x) => this.rotation(x, t));
     const o = ORIENTATION_DEG[id];

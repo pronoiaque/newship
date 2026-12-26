@@ -17,13 +17,13 @@ les rapports des trois derniers chantiers et le code. À tenir à jour : on coch
 | Diapason | fait, à compléter | 5 / 5 |
 | Soufflet | jouable, fin à faire | 4 / 4, porte de so3 fermée |
 | Reflux, Remous | faits, à compléter | 5 / 5 |
-| Cendre | jouable, fin à faire | aucun |
+| Cendre | faite, sons et WebGPU à vérifier | aucun |
 | Ourlet, Maille | jouables, fonds de puits et sons à finir | 5 / 5 |
 | La Bourre (4 astéroïdes) | jouable, sons et fil à chevaucher | 9 / 9 |
 | Carène, Dérive | jouables, décors et sons à finir | 6 / 6 |
 | La Graine | jouable, éclairage et son à finir | 2 / 2 |
 | Frimas, Grésil, Balise | jouables, à alléger | aucun |
-| Ombrelle | forme simple | aucun |
+| Ombrelle | jouable, sons et WebGPU à vérifier | aucun |
 | Bobine, Pelote, Fanal | jouables | aucun |
 | Harmonique, Navette | jouables | aucun |
 | Bulle, Ganse, Errante | forme simple et objets | aucun |
@@ -114,8 +114,12 @@ Le but : qu'un joueur puisse **finir l'histoire** en ne faisant que des gestes d
       l'envers, le Peigne doit offrir l'autre sens une fois `F-REFLUX-SENS` connu.
 - [ ] **J-4** · P2 · S · _moi_ — **Voyage par fil** : trajet continu fait entre Dévidoir et Rouet, et de la
       Carène à la Dérive. Reste Frimas–Grésil : son fil n'est pas encore dessiné dans le ciel.
-- [ ] **J-5** · P2 · M · _moi_ — **Rejeu complet automatique** : un test qui suit le chemin critique de
-      bout en bout, dans les horaires de la boucle, avec le vrai joueur et le vrai vaisseau.
+- [x] **J-5** — **Rejeu complet automatique** (`content/plan-de-jeu.json`, `docs/PLAN-DE-JEU.md`,
+      `tests/jeu/rejeu/`) : trois plans complets rejoués dans la boucle de 22 min avec les vrais `Joueur`,
+      `Vaisseau`, `VoyageFil` et `Cornet` (`semer` 9 boucles, `denouer` 8 boucles sur 43 lieux critiques ;
+      `transmettre` 11 boucles sur 57 lieux). Six écarts relevés dans `docs/PLAN-DE-JEU.md` (`li2` 658 s,
+      `dv2` 563 s, `di2` figure 0 et `di6` figure 1 du Chant, `fr1` limite de 90 s non appliquée à la coque
+      de la Nasse, `ba5` support lisible avant 1230 s).
 - [ ] **J-6** · P2 · S · _moi_ — **Rôle des monuments dans le récit** : les onze se manœuvrent, aucun ne
       sert encore à apprendre quelque chose.
 - [ ] **J-7** · P2 · M · _moi_ — **Les fins** : aujourd'hui, une page du carnet et un résumé. Chaque fin
@@ -211,11 +215,10 @@ vrai joueur atteint chaque lieu critique dans sa fenêtre.
 
 **Cendre** (EVO-15) — P3
 
-- [ ] **A-22** · M — **La fin** : contact à 12:20, mur de feu, engloutissement à 15:00.
-- [ ] **A-23** · S — Phrases et rampes effacées par l'aube ; ombre du joueur qui s'allonge ; poids allégé à midi.
-- [ ] **A-24** · S — Intérieur de la Mésange : à voir vraiment, et à éclairer.
-- [ ] **A-25** · S — Lignes de la stèle trop grossières ; parois transparentes si l'on arrive sous terre
-      avant que la grotte soit prête.
+- [x] **A-22** — **La fin** : contact à 12:20–12:21, mur de feu (GLSL + WGSL), engloutissement à 15:00.
+- [x] **A-23** — Phrases, cairns, rampes et `ce1` effacés par l'aube ; ombre du joueur qui s'allonge (jusqu'à 18 m) ; marée à midi mesurée (~3 à 16 %).
+- [x] **A-24** — Intérieur de la Mésange éclairé (`PluginLampes`), contraste ardoise ajusté.
+- [x] **A-25** — Lignes de la stèle affinées (`88³` + plaquette `DynamicTexture` avec `willReadFrequently`) ; maillage immédiat des cavités quand on arrive sous terre. (Reste : sons et vérification WebGPU.)
 
 ### 6.2 Ourlet, Maille et Ganse (EVO-11) — P1, le plus gros morceau
 
@@ -267,8 +270,7 @@ Fiche : `docs/mondes/carene.md`.
 - [x] **A-44** — **Grésil**, **Balise** : fresques en lumière rasante ; station qui pivote et émet à 20:30.
 - [ ] **A-44b** · P3 · S — **Errante** : chevauchée de la queue vers 10:00.
 - [ ] **A-43b** · P2 · S — Finir Frimas : alléger ; décor propre de gs3 à gs5.
-- [ ] **A-45** · P3 · M — **L'Ombrelle** (EVO-15, `ombrelle.md`) : voile de 240 m, ombre qui passe de 55 à
-      14 m. Demande la brique des ombres (A-28).
+- [x] **A-45** — **L'Ombrelle** (EVO-15, `ombrelle.md`) : voile de 240 m, déchirure `om9` (9 m), cône d'ombre de 55 à 14 m, nacelle par blocs (`om1`–`om14`), `PluginOmbrelle` (14 entrées pixel ≤ 16). Reste : sons, parcours à pied `om14 ↔ om5 ↔ om1 ↔ om9` en test auto, vérification WebGPU.
 
 ### 6.6 Habitations et habitants (EVO-17, EVO-18)
 
@@ -278,7 +280,8 @@ Fiche : `docs/mondes/carene.md`.
       (84 000) dépassent de loin le repère de 40 000 par bâtiment.
 - [ ] **H-3** · P2 · M — Souvenances des Tisserands près de leurs demeures (17f, `docs/LORE.md` §3.3).
 - [x] **H-4a** — Socle des gestes (18a, `docs/GESTES.md`) : la tresseuse et le porteur.
-- [ ] **H-4b** · P2 · L — Trajets, métiers, scènes, réactions, repas (18b à 18e).
+- [ ] **H-4b** · P2 · L — Trajets, métiers, scènes, réactions, repas (**18b fait** : 17 métiers,
+      47 habitants, 52 ouvrages évolutifs ; restent 18c à 18e).
 - [ ] **H-5** · P3 · S — Son des portes ; fenêtres éclairées de loin la nuit.
 
 ## 7. Joueur, Nasse, commandes

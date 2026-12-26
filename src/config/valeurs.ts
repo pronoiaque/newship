@@ -105,7 +105,7 @@ export const RAILS: Record<string, Rail> = {
   gresil: { type: 'gresil', aR: 8, ecart_deg: 60, rampe_s: 25 },
   balise: { type: 'balise', r: 42000, y: 1500 },
   errante: { type: 'kepler', e: 0.86, omega_deg: 40, incl_deg: 10, altitudePeriastre: 1000 },
-  ombrelle: { type: 'fixe', r: 9000, angle_deg: 120 },
+  ombrelle: { type: 'fixe', r: 3200, angle_deg: 120, y: 3200 },
   carene: { type: 'fixe', r: 45000, angle_deg: 300, y: -2000 },
   derive: { type: 'fixe', r: 1500, angle_deg: 0, y: 200 },
   graine: { type: 'kepler', e: 0.6, omega_deg: 250, incl_deg: 6 },
@@ -186,6 +186,39 @@ export const CENDRE = {
   tranchee: { profond_m: 14, voute_m: 33, large_m: 2.6, pente: 0.42 },
   /** Puits de lumière : place, rayon, profondeur de la salle (m), hauteur du Thermomètre (m). */
   puits: { lat: 0, lon: 132, rayon_m: 3, profond_m: 34, thermometre_m: 20 },
+} as const;
+
+/** [ombrelle] — EVO-15 : le pétale noir devant le feu et son cône d'ombre qui rétrécit. */
+export const OMBRELLE = {
+  /** Rayon de la voile (m, diamètre 240 m) et flèche au centre vers l'étoile (m). */
+  voileRayon_m: 120,
+  voileFleche_m: 8,
+  /** Nombre de nervures rayonnantes et épaisseur de la toile (m). */
+  nervures: 16,
+  toileEpais_m: 1.2,
+  /** Déchirure (om9) : distance à l'axe (m) et rayon (m, soit 9 m de large). */
+  dechirureDist_m: 112,
+  dechirureRayon_m: 4.5,
+  /** Pont principal de la nacelle (m derrière la voile), étages haut et bas (m). */
+  nacelle_m: 156,
+  etageHaut_m: 148,
+  etageBas_m: 164,
+  /** Portée des bras (m), position du Quai d'ombre (om2), rayon des ateliers et de om14 (m). */
+  bras_m: 55,
+  quai_m: 44,
+  quaiRayon_m: 10,
+  ateliersMin_m: 22,
+  ateliersMax_m: 34,
+  salleRayon_m: 8,
+  /** Pesanteur douce sur la nacelle (m/s², vers +Z ; compense aussi l'attraction solaire). */
+  graviteNacelle_ms2: 4.5,
+  /** Seuil de fraction du disque visible sans effet, plein échauffement, durées (s). */
+  seuilSoleil: 0.004,
+  pleinSoleil: 0.08,
+  mortel_s: 6,
+  apaisement_s: 10,
+  /** Rayon du mât central (m). */
+  matRayon_m: 2.6,
 } as const;
 
 /** [ourlet] — EVO-11 : l'anneau suspendu, ses trois chutes, l'étoffe plissée et ses puits. */

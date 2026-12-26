@@ -148,3 +148,30 @@ son panier sur la place vers 1:30.
 - `reactions.json` n'est lu par rien : ses déclencheurs viendront avec 18d. De même `repliques` (scènes) et
   `membres` (foyers).
 - Passer d'un geste au suivant sans pause revient un instant à l'animation de fond.
+
+## Métiers de Claie (EVO-18b)
+
+| Fichier | Rôle |
+|---|---|
+| `src/pnj/metiers/types.ts` | boîtes pleines, établis, ouvrages évolutifs, contrôles de contact |
+| `src/pnj/metiers/outils.ts` | les 16 outils d'artisanat, jardinage, cuisine, pêche et observation (< 0,6 m, y = 0) |
+| `src/pnj/metiers/gestes.ts` | les 16 nouveaux gestes (avec `tresser` repris d'EVO-18a) |
+| `src/pnj/metiers/ouvrages.ts` | les 17 ouvrages évolutifs, `METIERS`, `METIERS_PAR_QUARTIER`, `CONTACTS_OUTILS` |
+| `src/pnj/metiers/suivi.ts` | placement déterministe des établis (`metier-*`), avancement monotone `0 → 1` |
+| `src/rendu/ouvrages.ts` | rendu léger : 1 matériau partagé, 0 ombre, création à la volée ≤ 32 m, cache par stade |
+| `content/pnj/metiers.json` | 61 étapes pour les 47 habitants de Claie |
+
+### Fait
+- **Dix métiers de village** avec outil en main et résultat évolutif : tresser un panier, marteler le cuivre, touiller la résine, puiser l'eau, jardiner, balayer, réparer un toit, tourner un pot, étendre une toile, soigner les ruches.
+- **Sept métiers des nommés de Claie** : Jonc (`reparer_nasse` à `rampe` et `atelier_jonc`), Clisse (`epousseter` à `hune` et `musee`), Alfa (`cueillir`, `soigner_ruches`, `jardiner`), Raphia (`preparer_recit` à `place_3`), Jute (`regler_moteur` à `rampe_pied` et `rampe`), Chanvre (`observer_ciel` à `hune` et `place_4`), Liane (`pecher` au `gue`).
+- **Avancement continu** : `ebauche-place` est à 0 à `0:00`, à 0,506 (stade 4/8) à `5:00` et fini (1,000, stade 8/8 avec bordure et anse) à `15:00`. Tous les 52 ouvrages suivis avancent de façon monotone sans jamais reculer.
+- **Village complet** : les 40 villageois ont un métier selon leur quartier (`villageois_1` garde le portage `panier-jardins` de 18a), aucun voisin à moins de 8 m ne fait le même geste en même temps sur toute la boucle, 43/47 habitants travaillent à `10:00`, et les 10 métiers sont actifs à `0:25`, `5:00`, `10:00` et `15:00`.
+
+### Choix faits en codant
+- **Préfixe `metier-*`** pour les établis posés afin d'éviter toute collision avec les grands ouvrages orbitaux (`ouvrage-*`).
+- **Jonc sur la rampe** travaille sur un établi de réparation (`rustine_nasse`) posé à `rampe` (son lieu dans `pnj.json`) et à `atelier_jonc` : la Nasse elle-même reste posée au Hamac (`os12`) au réveil.
+- **Un seul matériau partagé** (`gestes-objets`), **0 ombre ajoutée**, établis masqués/non créés au-delà de **32 m** (`+10` établis et `+2 096` triangles visibles depuis `place_1` à `5:00`).
+
+### Reste
+- Abaisser `GESTES.objetVisible_m` (actuellement `90 m`, soit `+52` outils tenus et `+8 336` triangles depuis `place_1` contre `16` outils et `3 332` triangles à `32 m`) si le banc Claie sur Intel HD 520 demande plus de marge.
+- Les `villageois_8` et `villageois_14` étant posés près d'autres points de passage, les scènes `scenes.json` (EVO-18c) pourront reprendre leurs créneaux librement.

@@ -33,10 +33,32 @@ les braises et les écailles.
 
 ### Reste
 
-- La fin : contact avec l'étoile à 12:21, granulation et fondu du mur de feu, engloutissement.
-- Phrases, cairns et rampes que l'aube efface ; ombre du joueur qui s'allonge.
 - Les sons : crépitement, claquement d'ardoise à l'aube, grondement qui monte.
-- L'allègement à midi (attraction de l'étoile) n'a pas été vérifié.
+- Vérification visuelle WebGPU sur vraie carte graphique.
+
+### Ajouts EVO-15 (A-22 à A-25)
+
+- **Fin de Cendre (A-22)** : `etatFin(t)` et `distanceMur(p, t)` sur `SolCendre`. La face du jour
+  touche la Veilleuse à `12:20,6` (`740,6–741 s`), puis Cendre s'enfonce jusqu'à l'engloutissement à
+  `15:00` (`900 s`). La garde `!rails.visible(corps, t)` s'exécute **avant** `changerDominant` dans
+  `Joueur.pas` et `Vaisseau.pas` (car le rail saute sous l'étoile à `t = 900`). Visuellement, `murFeu`
+  (rideau de granulation solaire en GLSL + WGSL) monte dès `10:00`, et `PluginCendre` fond la roche au
+  contact via les canaux `cielCendre.z/.w` déjà réservés (zéro entrée pixel ajoutée).
+- **Effacements à l'aube (A-23)** : `aubesPassees(d, t)` compte les passages d'aube. Le support de
+  `ce1` (Le Rivage de cendre) disparaît et n'est plus lisible après la 2e aube, ainsi que 8 phrases,
+  cairns et rampes basses autour de `ce1`, `ce7` et des bouches de la Tranchée et du Puits (`ce7` reste
+  lisible jusqu'à `12:00`).
+- **Ombre du joueur (A-23)** : `longueurOmbreJoueur` projette une silhouette sombre au sol à l'opposé
+  du soleil, courte à midi et allongée jusqu'à `18 m` à l'aube et au soir, puis effacée la nuit.
+- **Mésange éclairée (A-24)** : lampe chaude intérieure posée près de la banquette (`PluginLampes`,
+  puissance dosée à `0,52` après une première capture trop surexposée) et bois intérieur éclairci.
+  `pierre.emissiveColor` abaissé à une teinte ardoise sombre pour préserver le contraste.
+- **Stèle fine et parois solides (A-25)** : la dalle de la Dernière stèle passe à `88³` cellules sans
+  entailles grossières, et les neuf lignes (trois fanées en haut, six ardentes en bas) sont tracées sur
+  une fine plaquette transparente `DynamicTexture`. Dans `src/rendu/cavites.ts`, une cavité où l'on
+  arrive déjà sous terre (`percee < 1,0`) est maillée aussitôt pour éviter toute paroi transparente.
+- **Marée à midi (mesure)** : Cendre est en chute libre autour de la Veilleuse ; l'allègement dû au
+  gradient solaire vaut `~0,12 m/s²` à `t = 0` (~3 %) et `~0,63 m/s²` à `t = 720` (~16 %).
 
 ## En deux secondes
 

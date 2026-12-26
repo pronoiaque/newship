@@ -9,6 +9,9 @@ import { voitDisque } from '../../src/monde/mondes/cendre';
 import { coder, decoder } from '../../src/monde/mondes/cendreManteau';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub } from '../../src/physics/vec3';
 import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
+import { longueurOmbreJoueur } from '../../src/monde/mondes/cendre';
+import { poserLieux } from '../../src/jeu/lieux';
+import { placerSupports, supportAPortee } from '../../src/monde/supports';
 
 const monde = new Monde(universe as unknown as Universe);
 const f = monde.formes.get('cendre')!;
@@ -418,5 +421,64 @@ describe('Cendre : Puits, Mésange, stèle', () => {
     while (!(sol.heure(lieu('ce7'), t) > 0.7 && sol.heure(lieu('ce7'), t - 1) <= 0.7)) t++;
     expect(part(devant, t)).toBeGreaterThanOrEqual(3);
     expect(part(derriere, t)).toBeLessThan(part(devant, t));
+  });
+});
+
+describe('Cendre : la fin (contact, mur de feu, engloutissement)', () => {
+  it('passe de approche à contact vers 12:20–12:21, puis engloutie à 15:00', () => {
+    expect(sol.etatFin(720).phase).toBe('approche');
+    expect(sol.etatFin(720).fraction).toBe(0);
+    expect(sol.etatFin(742).phase).toBe('contact');
+    expect(sol.etatFin(742).profondeur_m).toBeGreaterThan(0);
+    expect(sol.etatFin(850).fraction).toBeGreaterThan(0.5);
+    expect(sol.etatFin(900).phase).toBe('engloutie');
+    expect(sol.etatFin(900).fraction).toBe(1);
+    expect(monde.rails.visible('cendre', 899.5)).toBe(true);
+    expect(monde.rails.visible('cendre', 900)).toBe(false);
+  });
+
+  it('un vrai Joueur est tué par le mur de feu sur la face du jour puis englouti à 15:00', () => {
+    const t0 = 840;
+    const { theta } = sol.ciel(t0);
+    const dJour = dirLatLon(0, theta / DEG);
+    const j = new Joueur(monde, 'cendre', poser(dJour, t0));
+    expect(sol.distanceMur(j.etat.p, t0)).toBeLessThan(0);
+    j.abri = true;
+    j.pas(DT, t0, commandesJoueurNeutres());
+    expect(j.mort).toBe('soleil');
+    expect(j.brulure).toBe(1);
+    // Même sur la face de nuit, l'engloutissement de 15:00 est fatal.
+    const dNuit = dirLatLon(0, theta / DEG + 180);
+    const j2 = new Joueur(monde, 'cendre', poser(dNuit, 899));
+    j2.abri = true;
+    j2.pas(DT, 900, commandesJoueurNeutres());
+    expect(j2.mort).toBe('soleil');
+  });
+
+  it('phrases, cairns, rampes et Rivage (ce1) sont effacés au fil des aubes', () => {
+    const o = f.ouvragesCendre!;
+    expect(o.ephemeres.length).toBeGreaterThanOrEqual(6);
+    for (const e of o.ephemeres) {
+      expect(sol.aubesPassees(e.dir, 0)).toBe(0);
+      expect(sol.aubesPassees(e.dir, 720)).toBeGreaterThanOrEqual(e.aube);
+    }
+    const lieux = poserLieux(monde.univers, monde).filter((l) => l.corps === 'cendre');
+    const supports = placerSupports(lieux, (c) => monde.formes.get(c));
+    const ce1 = supports.find((s) => s.lieu === 'ce1')!;
+    const ce7 = supports.find((s) => s.lieu === 'ce7')!;
+    expect(supportAPortee(supports, 'cendre', ce1.p, () => 4, 0)).toBe(ce1);
+    expect(supportAPortee(supports, 'cendre', ce1.p, () => 4, 650)).toBeNull();
+    expect(supportAPortee(supports, 'cendre', ce7.p, () => 4, 650)).toBe(ce7);
+  });
+
+  it('l’ombre du joueur s’allonge vers le soir puis disparaît la nuit ; la lampe de la Mésange est dedans', () => {
+    const midi = longueurOmbreJoueur(0.95, 0.5, 1.2);
+    const soir = longueurOmbreJoueur(0.18, 0.5, 1.2);
+    const rasant = longueurOmbreJoueur(0.02, 0.5, 1.2);
+    expect(soir).toBeGreaterThan(midi * 4);
+    expect(rasant).toBeGreaterThan(soir);
+    expect(longueurOmbreJoueur(-0.6, 0.5, 1.2)).toBe(0);
+    const lampe = f.ouvragesCendre!.mesangeLampe!;
+    expect(f.sdf(lampe, 0)).toBeGreaterThan(0.3);
   });
 });

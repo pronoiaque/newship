@@ -1,3 +1,4 @@
+import { GESTES_METIERS } from '../metiers/gestes';
 import type { Cle, Geste, PriseMain, XYZ } from './types';
 
 /** Main droite de la tresseuse, au bord du panier : `a` en degrés, 0 à droite, 90 devant. */
@@ -41,6 +42,7 @@ export const GESTES_ECRITS: Readonly<Record<string, Geste>> = {
       tresse(3, 18, 0.2, 0.17, 0.4, -0.5, [14, 6, -1], -2),
     ],
   },
+  ...GESTES_METIERS,
   /** Un panier plein devant le ventre, à deux mains ; les jambes suivent l'animation de fond. */
   porter: {
     id: 'porter',

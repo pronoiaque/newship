@@ -117,7 +117,8 @@ export function* parcourirVolume(
 ): Generator<void, Objet[]> {
   if (!types.length || densite <= 0) return [];
   // Un outil de la Bourre est creux ou en anneau : on cherche aussi du dehors.
-  const R = forme.outil?.semis ?? forme.rayonEnglobant;
+  const centre = forme.ombrelle?.centreDecor ?? v3();
+  const R = forme.ombrelle?.rayonDecor ?? forme.outil?.semis ?? forme.rayonEnglobant;
   const cible = Math.round(DECOR.parVolume * densite);
   const out: Objet[] = [];
   for (let k = 0; out.length < cible && k < cible * 12; k++) {
@@ -127,7 +128,7 @@ export function* parcourirVolume(
     const an = 2 * Math.PI * q(1);
     const s = Math.sqrt(1 - cz * cz);
     const d0 = v3(s * Math.cos(an), s * Math.sin(an), cz);
-    let p = scale(d0, R * Math.cbrt(q(2)));
+    let p = add(centre, scale(d0, R * Math.cbrt(q(2))));
     if (forme.sdf(p, 0) < 1.5) continue;
     const cy = 2 * q(3) - 1;
     const bn = 2 * Math.PI * q(4);
@@ -138,7 +139,7 @@ export function* parcourirVolume(
       const e = forme.sdf(p, 0);
       if (e < 0.04) touche = true;
       else p = add(p, scale(d, Math.max(e * 0.8, 0.03)));
-      if (length(p) > R * 1.1) break;
+      if (length(sub(p, centre)) > R * 1.1) break;
     }
     if (!touche) continue;
     const n = gradient((x) => forme.sdf(x, 0), p, 0.1);

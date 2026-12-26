@@ -1,1 +1,745 @@
-{"etapes": [{"type": "poste", "habitant": "villageois_8", "lieu": "place_3", "de": 4, "a": 420, "geste": "tresser", "objet": {"id": "ebauche-place", "outil": "ebauche"}}, {"type": "portage", "habitant": "villageois_1", "depuis": "jardins", "vers": "place_1", "de": 20, "geste": "porter", "objet": {"id": "panier-jardins", "outil": "panier"}}]}
+{
+  "etapes": [
+    {
+      "type": "poste",
+      "habitant": "villageois_8",
+      "lieu": "place_3",
+      "de": 4,
+      "a": 900,
+      "geste": "tresser",
+      "objet": {
+        "id": "ebauche-place",
+        "outil": "ebauche"
+      }
+    },
+    {
+      "type": "portage",
+      "habitant": "villageois_1",
+      "depuis": "jardins",
+      "vers": "place_1",
+      "de": 20,
+      "geste": "porter",
+      "objet": {
+        "id": "panier-jardins",
+        "outil": "panier"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "jonc",
+      "lieu": "rampe",
+      "de": 10,
+      "a": 294,
+      "geste": "reparer_nasse",
+      "objet": {
+        "id": "jonc-cle_cuivre-0",
+        "outil": "cle_cuivre"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "jonc",
+      "lieu": "atelier_jonc",
+      "de": 431,
+      "a": 754,
+      "geste": "reparer_nasse",
+      "objet": {
+        "id": "jonc-cle_cuivre-1",
+        "outil": "cle_cuivre"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "jonc",
+      "lieu": "rampe",
+      "de": 1038,
+      "a": 1190,
+      "geste": "reparer_nasse",
+      "objet": {
+        "id": "jonc-cle_cuivre-2",
+        "outil": "cle_cuivre"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "clisse",
+      "lieu": "hune",
+      "de": 10,
+      "a": 324,
+      "geste": "epousseter",
+      "objet": {
+        "id": "clisse-plumeau-0",
+        "outil": "plumeau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "clisse",
+      "lieu": "musee",
+      "de": 336,
+      "a": 402,
+      "geste": "epousseter",
+      "objet": {
+        "id": "clisse-plumeau-1",
+        "outil": "plumeau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "clisse",
+      "lieu": "musee",
+      "de": 453,
+      "a": 614,
+      "geste": "epousseter",
+      "objet": {
+        "id": "clisse-plumeau-2",
+        "outil": "plumeau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "clisse",
+      "lieu": "hune",
+      "de": 1012,
+      "a": 1190,
+      "geste": "epousseter",
+      "objet": {
+        "id": "clisse-plumeau-3",
+        "outil": "plumeau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "alfa",
+      "lieu": "combe_saules",
+      "de": 10,
+      "a": 374,
+      "geste": "cueillir",
+      "objet": {
+        "id": "alfa-cueilloir-0",
+        "outil": "cueilloir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "alfa",
+      "lieu": "ruches",
+      "de": 461,
+      "a": 634,
+      "geste": "soigner_ruches",
+      "objet": {
+        "id": "alfa-enfumoir-1",
+        "outil": "enfumoir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "alfa",
+      "lieu": "jardins",
+      "de": 678,
+      "a": 954,
+      "geste": "jardiner",
+      "objet": {
+        "id": "alfa-plantoir-2",
+        "outil": "plantoir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "alfa",
+      "lieu": "combe_saules",
+      "de": 1021,
+      "a": 1190,
+      "geste": "cueillir",
+      "objet": {
+        "id": "alfa-cueilloir-3",
+        "outil": "cueilloir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "raphia",
+      "lieu": "place_3",
+      "de": 10,
+      "a": 414,
+      "geste": "preparer_recit",
+      "objet": {
+        "id": "raphia-tablette_noeuds-0",
+        "outil": "tablette_noeuds"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "raphia",
+      "lieu": "place_3",
+      "de": 673,
+      "a": 1190,
+      "geste": "preparer_recit",
+      "objet": {
+        "id": "raphia-tablette_noeuds-1",
+        "outil": "tablette_noeuds"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "chanvre",
+      "lieu": "hune",
+      "de": 10,
+      "a": 474,
+      "geste": "observer_ciel",
+      "objet": {
+        "id": "chanvre-lunette-0",
+        "outil": "lunette"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "chanvre",
+      "lieu": "place_4",
+      "de": 486,
+      "a": 535,
+      "geste": "observer_ciel",
+      "objet": {
+        "id": "chanvre-lunette-1",
+        "outil": "lunette"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "chanvre",
+      "lieu": "place_4",
+      "de": 590,
+      "a": 694,
+      "geste": "observer_ciel",
+      "objet": {
+        "id": "chanvre-lunette-2",
+        "outil": "lunette"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "chanvre",
+      "lieu": "hune",
+      "de": 750,
+      "a": 1190,
+      "geste": "observer_ciel",
+      "objet": {
+        "id": "chanvre-lunette-3",
+        "outil": "lunette"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "jute",
+      "lieu": "rampe_pied",
+      "de": 10,
+      "a": 234,
+      "geste": "regler_moteur",
+      "objet": {
+        "id": "jute-cle_reglage-0",
+        "outil": "cle_reglage"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "jute",
+      "lieu": "rampe",
+      "de": 784,
+      "a": 954,
+      "geste": "regler_moteur",
+      "objet": {
+        "id": "jute-cle_reglage-1",
+        "outil": "cle_reglage"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "liane",
+      "lieu": "gue",
+      "de": 85,
+      "a": 184,
+      "geste": "pecher",
+      "objet": {
+        "id": "liane-canne-0",
+        "outil": "canne"
+      },
+      "vers": "s_gue"
+    },
+    {
+      "type": "poste",
+      "habitant": "liane",
+      "lieu": "gue",
+      "de": 965,
+      "a": 1074,
+      "geste": "pecher",
+      "objet": {
+        "id": "liane-canne-1",
+        "outil": "canne"
+      },
+      "vers": "s_gue"
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_2",
+      "lieu": "maison_2",
+      "de": 14,
+      "a": 908,
+      "geste": "balayer",
+      "objet": {
+        "id": "villageois_2-balai",
+        "outil": "balai"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_3",
+      "lieu": "ruches",
+      "de": 18,
+      "a": 932,
+      "geste": "jardiner",
+      "objet": {
+        "id": "villageois_3-plantoir",
+        "outil": "plantoir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_4",
+      "lieu": "ruches",
+      "de": 22,
+      "a": 956,
+      "geste": "puiser",
+      "objet": {
+        "id": "villageois_4-seau",
+        "outil": "seau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_5",
+      "lieu": "maison_6",
+      "de": 6,
+      "a": 980,
+      "geste": "etendre_toile",
+      "objet": {
+        "id": "villageois_5-pince_toile",
+        "outil": "pince_toile"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_6",
+      "lieu": "maison_7",
+      "de": 10,
+      "a": 1004,
+      "geste": "reparer_toit",
+      "objet": {
+        "id": "villageois_6-maillet",
+        "outil": "maillet"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_7",
+      "lieu": "maison_8",
+      "de": 14,
+      "a": 860,
+      "geste": "tourner_pot",
+      "objet": {
+        "id": "villageois_7-ebauchoir",
+        "outil": "ebauchoir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_9",
+      "lieu": "maison_10",
+      "de": 22,
+      "a": 908,
+      "geste": "touiller",
+      "objet": {
+        "id": "villageois_9-spatule",
+        "outil": "spatule"
+      },
+      "vers": "rampe_pied"
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_10",
+      "lieu": "maison_14",
+      "de": 6,
+      "a": 932,
+      "geste": "balayer",
+      "objet": {
+        "id": "villageois_10-balai",
+        "outil": "balai"
+      },
+      "vers": "gue"
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_11",
+      "lieu": "moulin",
+      "de": 10,
+      "a": 956,
+      "geste": "puiser",
+      "objet": {
+        "id": "villageois_11-seau",
+        "outil": "seau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_12",
+      "lieu": "maison_2",
+      "de": 14,
+      "a": 980,
+      "geste": "etendre_toile",
+      "objet": {
+        "id": "villageois_12-pince_toile",
+        "outil": "pince_toile"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_13",
+      "lieu": "maison_3",
+      "de": 18,
+      "a": 1004,
+      "geste": "reparer_toit",
+      "objet": {
+        "id": "villageois_13-maillet",
+        "outil": "maillet"
+      },
+      "vers": "jardins"
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_14",
+      "lieu": "jardins",
+      "de": 10,
+      "a": 950,
+      "geste": "soigner_ruches",
+      "objet": {
+        "id": "villageois_14-enfumoir",
+        "outil": "enfumoir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_15",
+      "lieu": "maison_6",
+      "de": 6,
+      "a": 884,
+      "geste": "tresser",
+      "objet": {
+        "id": "villageois_15-ebauche",
+        "outil": "ebauche"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_16",
+      "lieu": "place_1",
+      "de": 10,
+      "a": 908,
+      "geste": "marteler",
+      "objet": {
+        "id": "villageois_16-marteau",
+        "outil": "marteau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_17",
+      "lieu": "ateliers",
+      "de": 14,
+      "a": 932,
+      "geste": "marteler",
+      "objet": {
+        "id": "villageois_17-marteau",
+        "outil": "marteau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_18",
+      "lieu": "maison_9",
+      "de": 18,
+      "a": 956,
+      "geste": "tourner_pot",
+      "objet": {
+        "id": "villageois_18-ebauchoir",
+        "outil": "ebauchoir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_19",
+      "lieu": "maison_10",
+      "de": 22,
+      "a": 980,
+      "geste": "balayer",
+      "objet": {
+        "id": "villageois_19-balai",
+        "outil": "balai"
+      },
+      "vers": "belvedere"
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_20",
+      "lieu": "maison_14",
+      "de": 6,
+      "a": 1004,
+      "geste": "touiller",
+      "objet": {
+        "id": "villageois_20-spatule",
+        "outil": "spatule"
+      },
+      "vers": "moulin"
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_21",
+      "lieu": "maison_1",
+      "de": 10,
+      "a": 860,
+      "geste": "etendre_toile",
+      "objet": {
+        "id": "villageois_21-pince_toile",
+        "outil": "pince_toile"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_22",
+      "lieu": "maison_2",
+      "de": 14,
+      "a": 884,
+      "geste": "reparer_toit",
+      "objet": {
+        "id": "villageois_22-maillet",
+        "outil": "maillet"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_23",
+      "lieu": "maison_3",
+      "de": 18,
+      "a": 908,
+      "geste": "tresser",
+      "objet": {
+        "id": "villageois_23-ebauche",
+        "outil": "ebauche"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_24",
+      "lieu": "maison_4",
+      "de": 22,
+      "a": 932,
+      "geste": "tourner_pot",
+      "objet": {
+        "id": "villageois_24-ebauchoir",
+        "outil": "ebauchoir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_25",
+      "lieu": "crete",
+      "de": 6,
+      "a": 956,
+      "geste": "marteler",
+      "objet": {
+        "id": "villageois_25-marteau",
+        "outil": "marteau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_26",
+      "lieu": "maison_7",
+      "de": 10,
+      "a": 980,
+      "geste": "touiller",
+      "objet": {
+        "id": "villageois_26-spatule",
+        "outil": "spatule"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_27",
+      "lieu": "berge",
+      "de": 14,
+      "a": 1004,
+      "geste": "puiser",
+      "objet": {
+        "id": "villageois_27-seau",
+        "outil": "seau"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_28",
+      "lieu": "ateliers",
+      "de": 18,
+      "a": 860,
+      "geste": "touiller",
+      "objet": {
+        "id": "villageois_28-spatule",
+        "outil": "spatule"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_29",
+      "lieu": "maison_10",
+      "de": 22,
+      "a": 884,
+      "geste": "jardiner",
+      "objet": {
+        "id": "villageois_29-plantoir",
+        "outil": "plantoir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_30",
+      "lieu": "maison_14",
+      "de": 6,
+      "a": 908,
+      "geste": "etendre_toile",
+      "objet": {
+        "id": "villageois_30-pince_toile",
+        "outil": "pince_toile"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_31",
+      "lieu": "maison_1",
+      "de": 10,
+      "a": 932,
+      "geste": "balayer",
+      "objet": {
+        "id": "villageois_31-balai",
+        "outil": "balai"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_32",
+      "lieu": "place_1",
+      "de": 14,
+      "a": 956,
+      "geste": "balayer",
+      "objet": {
+        "id": "villageois_32-balai",
+        "outil": "balai"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_33",
+      "lieu": "maison_3",
+      "de": 18,
+      "a": 980,
+      "geste": "tourner_pot",
+      "objet": {
+        "id": "villageois_33-ebauchoir",
+        "outil": "ebauchoir"
+      },
+      "vers": "allee"
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_34",
+      "lieu": "maison_4",
+      "de": 22,
+      "a": 1004,
+      "geste": "reparer_toit",
+      "objet": {
+        "id": "villageois_34-maillet",
+        "outil": "maillet"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_35",
+      "lieu": "maison_6",
+      "de": 6,
+      "a": 860,
+      "geste": "jardiner",
+      "objet": {
+        "id": "villageois_35-plantoir",
+        "outil": "plantoir"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_36",
+      "lieu": "gue",
+      "de": 10,
+      "a": 884,
+      "geste": "puiser",
+      "objet": {
+        "id": "villageois_36-seau",
+        "outil": "seau"
+      },
+      "vers": "jardins"
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_37",
+      "lieu": "maison_8",
+      "de": 14,
+      "a": 908,
+      "geste": "tresser",
+      "objet": {
+        "id": "villageois_37-ebauche",
+        "outil": "ebauche"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_38",
+      "lieu": "gue",
+      "de": 18,
+      "a": 932,
+      "geste": "etendre_toile",
+      "objet": {
+        "id": "villageois_38-pince_toile",
+        "outil": "pince_toile"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_39",
+      "lieu": "place_2",
+      "de": 22,
+      "a": 956,
+      "geste": "touiller",
+      "objet": {
+        "id": "villageois_39-spatule",
+        "outil": "spatule"
+      }
+    },
+    {
+      "type": "poste",
+      "habitant": "villageois_40",
+      "lieu": "ateliers",
+      "de": 6,
+      "a": 980,
+      "geste": "tourner_pot",
+      "objet": {
+        "id": "villageois_40-ebauchoir",
+        "outil": "ebauchoir"
+      }
+    }
+  ]
+}
