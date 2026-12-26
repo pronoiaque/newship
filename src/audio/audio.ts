@@ -31,11 +31,21 @@ export class Audio {
   volumeMusique = 0.7;
   voix = false;
 
-  /** À appeler sur un geste utilisateur. */
+  /** Charge l'index des voix dès le lancement, avant le premier geste utilisateur. */
+  precharger(): void {
+    void this.lecteur.charger();
+  }
+
+  /** À appeler sur un geste utilisateur (crée le contexte ou le réveille s'il est suspendu). */
   demarrer(): void {
-    if (this.ctx || typeof AudioContext === 'undefined') return;
+    if (this.ctx) {
+      if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => undefined);
+      return;
+    }
+    if (typeof AudioContext === 'undefined') return;
     try {
       const ctx = new AudioContext();
+      if (ctx.state === 'suspended') void ctx.resume().catch(() => undefined);
       this.ctx = ctx;
       const maitre = ctx.createGain();
       maitre.gain.value = this.volume;
@@ -201,6 +211,7 @@ export class Audio {
 
   private enregistre(voix: string, textes: readonly string[], secours: () => void): boolean {
     if (!this.ctx || !this.maitre) return false;
+    if (this.ctx.state === 'suspended') void this.ctx.resume().catch(() => undefined);
     if (!this.lecteur.jouer(this.ctx, this.maitre, voix, textes, secours)) return false;
     if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
     return true;

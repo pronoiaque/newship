@@ -356,9 +356,11 @@ export class Jeu {
       },
     );
     installerTactile(uiRacine, this.entrees);
+    this.audio.precharger();
     const geste = () => this.audio.demarrer();
-    window.addEventListener('pointerdown', geste, { once: true });
-    window.addEventListener('keydown', geste, { once: true });
+    window.addEventListener('touchstart', geste, { passive: true, capture: true });
+    window.addEventListener('pointerdown', geste, { passive: true, capture: true });
+    window.addEventListener('keydown', geste);
 
     // Placeholders remplacés au réveil.
     this.joueur = new Joueur(this.monde, 'osier', v3(0, 400, 0));

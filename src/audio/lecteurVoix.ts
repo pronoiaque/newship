@@ -10,17 +10,23 @@ export class LecteurVoix {
   private source: AudioBufferSourceNode | null = null;
   /** Change à chaque réplique : ce qui arrive en retard du réseau est jeté. */
   private tour = 0;
+  private chargement: Promise<void> | null = null;
 
   constructor(private readonly base: string) {}
 
   /** Sans index (ou illisible), aucune voix enregistrée : le jeu garde son babil. */
-  async charger(): Promise<void> {
-    try {
-      const r = await fetch(`${this.base}index.json`);
-      if (r.ok) this.repliques = ((await r.json()) as IndexVoix).repliques ?? {};
-    } catch (e) {
-      console.warn('[voix] index indisponible :', e);
+  charger(): Promise<void> {
+    if (!this.chargement) {
+      this.chargement = (async () => {
+        try {
+          const r = await fetch(`${this.base}index.json`);
+          if (r.ok) this.repliques = ((await r.json()) as IndexVoix).repliques ?? {};
+        } catch (e) {
+          console.warn('[voix] index indisponible :', e);
+        }
+      })();
     }
+    return this.chargement;
   }
 
   /** Durée totale (s), ou 0 s'il manque un seul des textes. */
