@@ -103,4 +103,21 @@ describe('couche d’entrées avec FakeGamepad', () => {
     expect(e.reglages.liaisons.avant).toContain('KeyW');
     expect(e.reglages.liaisons.gauche).toContain('KeyA');
   });
+
+  it('tactile : le bouton sauter maintenu active enfoncee(sauter) et l’axe vertical', () => {
+    const e = new Entrees(null, () => []);
+    e.appuyer('sauter');
+    e.actionsTactiles.add('sauter');
+    e.tactile.monter = true;
+    e.lire();
+    expect(e.vient('sauter')).toBe(true);
+    expect(e.enfoncee('sauter')).toBe(true);
+    expect(e.axes.vertical).toBe(1);
+    e.finFrame();
+    e.actionsTactiles.delete('sauter');
+    e.tactile.monter = false;
+    e.lire();
+    expect(e.enfoncee('sauter')).toBe(false);
+    expect(e.axes.vertical).toBe(0);
+  });
 });

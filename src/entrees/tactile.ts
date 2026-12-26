@@ -88,14 +88,18 @@ export function installerTactile(parent: HTMLElement, e: Entrees): void {
   trier();
   e.surReglage = trier;
   zone.querySelectorAll<HTMLButtonElement>('button[data-a]').forEach((b) => {
+    const a = b.dataset.a as Action;
     b.addEventListener('touchstart', (ev) => {
       ev.preventDefault();
-      const a = b.dataset.a as Action;
       e.appuyer(a);
+      e.actionsTactiles.add(a);
       if (a === 'sauter') e.tactile.monter = true;
     });
-    b.addEventListener('touchend', () => {
-      e.tactile.monter = false;
-    });
+    const relacher = (): void => {
+      e.actionsTactiles.delete(a);
+      if (a === 'sauter') e.tactile.monter = false;
+    };
+    b.addEventListener('touchend', relacher);
+    b.addEventListener('touchcancel', relacher);
   });
 }

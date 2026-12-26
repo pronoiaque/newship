@@ -202,6 +202,7 @@ export class Entrees {
   private readonly touches = new Set<string>();
   private readonly appuisFrame = new Set<Action>();
   private readonly actionsManette = new Set<Action>();
+  readonly actionsTactiles = new Set<Action>();
   private sourisX = 0;
   private sourisY = 0;
   /** Axes injectés par le tactile. */
@@ -369,7 +370,7 @@ export class Entrees {
 
   enfoncee(a: Action): boolean {
     if (!this.permise(a)) return false;
-    if (this.actionsManette.has(a)) return true;
+    if (this.actionsManette.has(a) || this.actionsTactiles.has(a)) return true;
     return this.reglages.liaisons[a].some((c) => this.touches.has(c));
   }
 
