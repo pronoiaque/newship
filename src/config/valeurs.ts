@@ -1978,3 +1978,34 @@ export const CORNET = {
   oubliRythme_s: 2.5,
   oubliMelodie_s: 10,
 } as const;
+
+// [souvenances] — silhouettes de fil, gestes de ceux qui vivaient là (EVO-17f).
+export const SOUVENANCES = {
+  /** Le fil se tisse, puis se défait (s). */
+  tissage_s: 1.5,
+  detissage_s: 2,
+  /** Passage d'un geste au suivant (s). */
+  melange_s: 1.2,
+  /** Le joueur, si près, défait la silhouette jusqu'à la boucle suivante (m), en ce temps (s). */
+  effiloche_m: 1.5,
+  effiloche_s: 0.9,
+  /** Aucune ne naît si près de lui (m) ; ni, dans son dos, à moins de la seconde distance. */
+  naissance_m: 3,
+  dos_m: 7,
+  /** Au-delà, on ne la dessine plus (m). */
+  vue_m: 90,
+  /** Près d'un écrit : taille de l'auteur, et temps qu'il reste une fois le carnet baissé (s). */
+  auteur_m: 2.8,
+  reste_s: 4,
+  /** Du nœud à l'auteur, au plus (m). */
+  pres_m: 6,
+  /** Largeur du fil (m), et sa largeur la plus petite à l'écran (part de la distance). */
+  fil_m: 0.011,
+  fil_part: 0.0022,
+  /** Dans la Graine : place sur le balcon (° depuis le nœud) ; elle tourne la tête vers le joueur en
+   * deçà de `regard_m`, en `tourne_s`, et la garde ainsi `garde_s`. */
+  graine: { place_deg: 14, regard_m: 11, tourne_s: 2.4, garde_s: 6 },
+  /** Ivoire et cyan pâle : les couleurs du fil (`docs/LORE.md`). */
+  ivoire: '#f1ead8',
+  cyan: '#9fe3e8',
+} as const;

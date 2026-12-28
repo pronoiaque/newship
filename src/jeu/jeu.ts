@@ -74,6 +74,7 @@ import { degagerPancartes, piedsPancartes } from './hamac';
 import { Carte } from '../ui/carte';
 import { Journal, type Lecture } from '../ui/journal';
 import { Recits } from '../recits/recits';
+import { SouvenancesAuJeu } from './souvenances';
 import { estNoeudInverse, peutLireARebours } from './peigne';
 import { chargerTextes } from '../recits/charger';
 import { type FichierDialogue, bavarder } from '../pnj/bavardage';
@@ -205,6 +206,7 @@ export class Jeu {
   private cornet = false;
   /** Le cornet joué (J-1), et le Seuil de la Graine qui l'écoute. */
   private readonly seuil: SeuilGraine;
+  private readonly souvenances: SouvenancesAuJeu;
   private souffle = false;
   private readonly sonMondes = new SonMondes();
   /** Froid et chaleur ressentis dans la combinaison, de 0 à 1 (Lisière, Frimas). */
@@ -269,6 +271,7 @@ export class Jeu {
     this.nuages.mesh.parent = this.vue.corps.get('osier')!.racine;
     this.seuil = new SeuilGraine(this.monde.formes.get('graine')!.graine!);
     this.supports = placerSupports(this.lieux, (c) => this.monde.formes.get(c));
+    this.souvenances = new SouvenancesAuJeu(scene, this.monde, this.supports, this.vue);
     this.vueSupports = new VueSupports(scene, this.vue.corps, this.supports, (l) =>
       this.savoir.aVisite(l),
     );
@@ -416,6 +419,7 @@ export class Jeu {
     for (const m of this.monuments.tous) m.reinitialiser();
     this.portes.reinitialiser();
     this.seuil.reinitialiser(this.savoir.boucles);
+    this.souvenances.reinitialiser();
     this.camVaisseau.reinitialiser();
     this.corps.reinitialiser();
     this.equiper(this.joueur);
@@ -1217,6 +1221,7 @@ export class Jeu {
     const enMain = this.supports.some((s) => s.lieu === lieu.id);
     this.journal.ouvrir(recit, enMain, choix ? () => this.proposerFin() : null);
     if (enMain) this.direRecit(recit);
+    if (enMain && recit.fragment) this.souvenances.lire(lieu.id, this.joueur, t);
   }
 
   /** Le récit d'un lieu pour cette boucle ; sans son fragment s'il manque un savoir. */
@@ -1440,6 +1445,7 @@ export class Jeu {
     this.decor.mettreAJour(vueProche, t);
     this.mecanismes.mettreAJour(vueProche, t);
     this.monuments.mettreAJour(vueProche, t);
+    this.souvenances.mettreAJour(dt, t, oeil, this.mode === 'combinaison' ? this.joueur : null, this.journal.enLecture); // prettier-ignore
     this.vegetation.mettreAJour(
       proche ? (this.vue.corps.get(proche) ?? null) : null,
       t,

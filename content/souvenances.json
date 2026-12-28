@@ -1,0 +1,30 @@
+{
+  "noeuds": [
+    {
+      "lieu": "es5",
+      "voix": "ourdisse",
+      "geste": "tendre"
+    },
+    {
+      "lieu": "ou3",
+      "voix": "ourdisse",
+      "geste": "tendre"
+    },
+    {
+      "lieu": "so14",
+      "voix": "trame",
+      "geste": "hesiter"
+    },
+    {
+      "lieu": "om13",
+      "voix": "trame",
+      "geste": "hesiter"
+    },
+    {
+      "lieu": "li7",
+      "voix": "lisse",
+      "geste": "enrouler"
+    }
+  ],
+  "scenes": []
+}
