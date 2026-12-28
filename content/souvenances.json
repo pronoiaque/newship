@@ -26,5 +26,724 @@
       "geste": "enrouler"
     }
   ],
-  "scenes": []
+  "scenes": [
+    {
+      "id": "table-quittee",
+      "nom": "La table quittée",
+      "lieu": "li11",
+      "corps": "lisiere",
+      "bati": "cite-basse",
+      "sol_m": -6.58,
+      "etat": "jouée",
+      "debut_s": 695,
+      "duree_s": 33,
+      "figures": [
+        {
+          "id": "aine",
+          "taille_m": 2.9,
+          "ancre": [
+            -4,
+            -4.5,
+            0.1
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                -2.53,
+                0
+              ],
+              "cap": 0,
+              "geste": "assis"
+            },
+            {
+              "t": 12,
+              "p": [
+                -3,
+                -0.85
+              ],
+              "cap": 20,
+              "geste": "attendre"
+            },
+            {
+              "t": 17,
+              "p": [
+                -3,
+                -0.85
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 19.5,
+              "p": [
+                -2.4,
+                -1.95
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 25.5,
+              "p": [
+                0.6,
+                -1.95
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 29,
+              "p": [
+                1.5,
+                -0.75
+              ],
+              "cap": 0,
+              "geste": "attendre"
+            }
+          ]
+        },
+        {
+          "id": "parente",
+          "taille_m": 2.75,
+          "ancre": [
+            1.05,
+            -4.5,
+            3.85
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                -1.75,
+                0.8
+              ],
+              "cap": 270,
+              "geste": "assis"
+            },
+            {
+              "t": 8,
+              "p": [
+                -0.95,
+                1.45
+              ],
+              "cap": 290,
+              "geste": "attendre"
+            },
+            {
+              "t": 13,
+              "p": [
+                -0.95,
+                1.45
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 17,
+              "p": [
+                1,
+                1.3
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 20,
+              "p": [
+                2.3,
+                0.75
+              ],
+              "cap": 0,
+              "geste": "attendre"
+            }
+          ]
+        },
+        {
+          "id": "cadet",
+          "taille_m": 2.65,
+          "ancre": [
+            1.35,
+            -4.5,
+            -3.75
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                -0.67,
+                -0.97
+              ],
+              "cap": 138,
+              "geste": "assis"
+            },
+            {
+              "t": 5,
+              "p": [
+                0.35,
+                -1
+              ],
+              "cap": 150,
+              "geste": "attendre"
+            },
+            {
+              "t": 10,
+              "p": [
+                0.35,
+                -1
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 15,
+              "p": [
+                2.8,
+                -0.3
+              ],
+              "cap": 0,
+              "geste": "attendre"
+            }
+          ]
+        },
+        {
+          "id": "enfant",
+          "taille_m": 1.65,
+          "ancre": [
+            0.1,
+            -4.9,
+            4
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                -0.95,
+                0.57
+              ],
+              "cap": 215,
+              "geste": "assis"
+            },
+            {
+              "t": 10,
+              "p": [
+                -0.1,
+                0.75
+              ],
+              "cap": 180,
+              "geste": "attendre"
+            },
+            {
+              "t": 13.5,
+              "p": [
+                -0.1,
+                0.75
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 17,
+              "p": [
+                1.7,
+                0.1
+              ],
+              "cap": 20,
+              "geste": "attendre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rue-qui-traverse",
+      "nom": "La rue qui traverse",
+      "lieu": "ou7",
+      "corps": "ourlet",
+      "bati": "cite-enfouie",
+      "sol_m": 0.02,
+      "etat": "jouée",
+      "debut_s": 1095,
+      "duree_s": 60,
+      "figures": [
+        {
+          "id": "rue-a",
+          "taille_m": 2.9,
+          "ancre": [
+            12.4,
+            2.6,
+            -1.8
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                12.3,
+                -0.75
+              ],
+              "cap": 180,
+              "geste": "attendre"
+            },
+            {
+              "t": 4,
+              "p": [
+                12.3,
+                -0.75
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 20,
+              "p": [
+                5.3,
+                -0.75
+              ],
+              "cap": 90,
+              "geste": "nouer"
+            },
+            {
+              "t": 38,
+              "p": [
+                5.3,
+                -0.75
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 54,
+              "p": [
+                12,
+                -0.75
+              ],
+              "cap": 0,
+              "geste": "attendre"
+            }
+          ]
+        },
+        {
+          "id": "rue-b",
+          "taille_m": 2.7,
+          "ancre": [
+            5.2,
+            2.6,
+            1.8
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                5.3,
+                0.75
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 18,
+              "p": [
+                12.3,
+                0.75
+              ],
+              "cap": 200,
+              "geste": "nouer"
+            },
+            {
+              "t": 36,
+              "p": [
+                12.3,
+                0.75
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 52,
+              "p": [
+                5.4,
+                0.75
+              ],
+              "cap": 180,
+              "geste": "attendre"
+            }
+          ]
+        },
+        {
+          "id": "rue-c",
+          "taille_m": 2.8,
+          "ancre": [
+            10,
+            2.7,
+            -1.8
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                10.2,
+                -1.1
+              ],
+              "cap": 90,
+              "geste": "attendre"
+            },
+            {
+              "t": 7,
+              "p": [
+                10.2,
+                -1.1
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 22,
+              "p": [
+                7.4,
+                1
+              ],
+              "cap": 60,
+              "geste": "mettre_table"
+            },
+            {
+              "t": 42,
+              "p": [
+                7.4,
+                1
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 56,
+              "p": [
+                10,
+                -0.9
+              ],
+              "cap": 240,
+              "geste": "detourner"
+            }
+          ]
+        },
+        {
+          "id": "rue-enfant",
+          "taille_m": 1.7,
+          "ancre": [
+            9.9,
+            2.4,
+            1.8
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                10.2,
+                1.1
+              ],
+              "cap": 250,
+              "geste": "attendre"
+            },
+            {
+              "t": 10,
+              "p": [
+                10.2,
+                1.1
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 24,
+              "p": [
+                6.3,
+                0
+              ],
+              "cap": 120,
+              "geste": "attendre"
+            },
+            {
+              "t": 33,
+              "p": [
+                6.3,
+                0
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 48,
+              "p": [
+                11.2,
+                0
+              ],
+              "cap": 0,
+              "geste": "attendre"
+            }
+          ]
+        },
+        {
+          "id": "berceuse",
+          "taille_m": 2.75,
+          "ancre": [
+            7.5,
+            2.6,
+            -1.8
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                7.5,
+                -1.2
+              ],
+              "cap": 90,
+              "geste": "bercer"
+            }
+          ]
+        },
+        {
+          "id": "placette-a",
+          "taille_m": 2.85,
+          "ancre": [
+            1.3,
+            2.6,
+            -3.95
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                1.3,
+                -3
+              ],
+              "cap": 90,
+              "geste": "attendre"
+            },
+            {
+              "t": 3,
+              "p": [
+                1.3,
+                -3
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 17,
+              "p": [
+                1.3,
+                2
+              ],
+              "cap": 60,
+              "geste": "attendre"
+            },
+            {
+              "t": 38,
+              "p": [
+                1.3,
+                2
+              ],
+              "geste": "marcher"
+            },
+            {
+              "t": 53,
+              "p": [
+                1.3,
+                -2.9
+              ],
+              "cap": 270,
+              "geste": "attendre"
+            }
+          ]
+        },
+        {
+          "id": "placette-b",
+          "taille_m": 2.7,
+          "ancre": [
+            0.6,
+            2.4,
+            4
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                0.5,
+                2.87
+              ],
+              "cap": 270,
+              "geste": "assis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "veille",
+      "nom": "Celle qui attend",
+      "lieu": "ba5",
+      "corps": "balise",
+      "bati": "balise-veille",
+      "sol_m": 0.02,
+      "etat": "jouée",
+      "debut_s": 1185,
+      "duree_s": 40,
+      "figures": [
+        {
+          "id": "veilleuse",
+          "taille_m": 2.8,
+          "voix": "lisse",
+          "ancre": [
+            -3.3,
+            1.75,
+            0
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                2.6,
+                -0.1
+              ],
+              "cap": 0,
+              "geste": "attendre"
+            },
+            {
+              "t": 13,
+              "p": [
+                2.6,
+                -0.1
+              ],
+              "cap": 0,
+              "geste": "enrouler"
+            },
+            {
+              "t": 24,
+              "p": [
+                2.6,
+                -0.1
+              ],
+              "cap": 0,
+              "geste": "attendre"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fil-coupe",
+      "nom": "Le fil coupé",
+      "lieu": "ca11",
+      "corps": "carene",
+      "sol_m": 0,
+      "etat": "jouée",
+      "debut_s": 526,
+      "duree_s": 28,
+      "figures": [
+        {
+          "id": "trame",
+          "taille_m": 2.8,
+          "voix": "trame",
+          "ancre": [
+            -1.15,
+            2,
+            -5.3
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                1.6,
+                -4.3
+              ],
+              "cap": 60,
+              "geste": "hesiter"
+            },
+            {
+              "t": 9,
+              "p": [
+                1.6,
+                -4.3
+              ],
+              "cap": 60,
+              "geste": "couper"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fil-partage",
+      "nom": "Le fil entre deux",
+      "lieu": "bu4",
+      "corps": "bulle",
+      "sol_m": 0,
+      "etat": "en attente",
+      "raison": "La Salle des jeux n’est pas bâtie : il n’y a ni sol ni mur où accrocher les fils.",
+      "debut_s": 300,
+      "duree_s": 25,
+      "figures": [
+        {
+          "id": "enfant-a",
+          "taille_m": 1.75,
+          "ancre": [
+            -1.6,
+            1.4,
+            -2.6
+          ],
+          "avec": "enfant-b",
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                -1.6,
+                -1
+              ],
+              "cap": 90,
+              "geste": "partager"
+            }
+          ]
+        },
+        {
+          "id": "enfant-b",
+          "taille_m": 1.6,
+          "ancre": [
+            -1.6,
+            1.4,
+            2.6
+          ],
+          "avec": "enfant-a",
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                -1.6,
+                1
+              ],
+              "cap": 270,
+              "geste": "partager"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "berceuse",
+      "nom": "La berceuse",
+      "lieu": "bu8",
+      "corps": "bulle",
+      "sol_m": 0,
+      "etat": "en attente",
+      "raison": "La Chambre de la berceuse n’est pas bâtie, et la reprise du chant demande une piste sonore.",
+      "debut_s": 420,
+      "duree_s": 40,
+      "figures": [
+        {
+          "id": "gardienne",
+          "taille_m": 2.8,
+          "voix": "lisse",
+          "ancre": [
+            -3,
+            1.8,
+            0
+          ],
+          "etapes": [
+            {
+              "t": 0,
+              "p": [
+                -1.8,
+                0
+              ],
+              "cap": 40,
+              "geste": "bercer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }
