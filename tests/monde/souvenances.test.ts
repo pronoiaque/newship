@@ -225,6 +225,30 @@ describe('Souvenances : les gestes', () => {
   });
 });
 
+describe('Souvenances : une douzaine, pas davantage', () => {
+  it('six écrits et six scènes ; les trois voix y sont', () => {
+    expect(fichier.noeuds.length).toBe(6);
+    expect(fichier.scenes.length).toBe(6);
+    expect(new Set(fichier.noeuds.map((n) => n.voix)).size).toBe(3);
+    expect(fichier.noeuds.filter((n) => n.exception).map((n) => n.lieu)).toEqual(['gr2']);
+    for (const n of fichier.noeuds) expect(support(n.lieu), n.lieu).toBeDefined();
+  });
+
+  it('une scène jouée a son lieu et son bâtiment ; les autres attendent la Bulle', () => {
+    for (const s of fichier.scenes) {
+      expect(support(s.lieu).corps, s.id).toBe(s.corps);
+      if (s.etat === 'jouée') expect(souv.repere(s), s.id).not.toBeNull();
+    }
+    const attente = fichier.scenes.filter((s) => s.etat === 'en attente');
+    expect(attente.map((s) => s.lieu)).toEqual(['bu4', 'bu8']);
+    for (const s of attente) {
+      souv.pas(DT, s.debut_s, null, false);
+      souv.pas(DT, s.debut_s + 5, null, false);
+      expect(souv.visibles).toEqual([]);
+    }
+  });
+});
+
 describe('Souvenances : près d’un écrit', () => {
   const HEURES: Record<string, number> = { es5: 100, ou3: 800, so14: 60, om13: 100, li7: 600 };
   /** Le vrai joueur devant le support, à `d` mètres, de côté de `a` degrés. */
@@ -423,5 +447,75 @@ describe('Souvenances : les scènes muettes', () => {
     souv.reinitialiser();
     marcher(temoin(sc, [3.1, 0.2], [-1.75, 0]), sc.debut_s - 0.1, () => null, 3);
     expect(voir(id)!.fil.defait).toBe(0);
+  });
+});
+
+describe('Souvenances : celle de la Graine', () => {
+  const gr2 = support('gr2');
+  /** Descend la passerelle qui mène au nœud, puis va vers lui. */
+  const venir = (t0: number): { j: Joueur; t: number } => {
+    const chemin = [...graine.chemins].sort((a, b) => length(sub(a.at(-1)!, gr2.p)) - length(sub(b.at(-1)!, gr2.p)))[0]!; // prettier-ignore
+    const j = new Joueur(monde, 'graine', chemin.at(-4)!);
+    j.haut = scale(normalize(chemin.at(-4)!), -1);
+    let t = t0;
+    for (const p of [...chemin.slice(-3), gr2.p])
+      t = marcher(
+        j,
+        t,
+        () => p,
+        12,
+        () => length(sub(j.etat.p, p)) < 1.2,
+      );
+    expect(length(sub(j.etat.p, gr2.p))).toBeLessThan(1.3);
+    return { j, t };
+  };
+  /** Vers où regarde la tête : cosinus avec la direction du joueur. */
+  const versLui = (x: Silhouette, j: Joueur): number => {
+    const o = normalize(qRot(qConj(x.q), sub(j.oeil(), add(x.p, scale(j.haut, 2.4)))));
+    return dot(qRot(poser(x.cibles).qTete, v3(0, 0, 1)), o);
+  };
+
+  it('sans les trois accords, il n’y a personne, et aucune tête ne tourne', () => {
+    const { j, t } = venir(1200);
+    marcher(j, t, () => null, 10);
+    expect(voir('graine')).toBeUndefined();
+    expect(souv.teteTournee).toBe(false);
+  });
+
+  it('les accords réunis, elle tourne la tête vers le joueur, une seule fois', () => {
+    graine.leverVoile(1190);
+    const { j, t: arrivee } = venir(1200);
+    let t = arrivee;
+    const x = voir('graine')!;
+    expect(x).toBeDefined();
+    expect(length(sub(x.p, j.etat.p))).toBeGreaterThan(S.naissance_m);
+    expect(marge(x, t)).toBeGreaterThan(-0.05);
+    // Le joueur la regarde ; elle lève les yeux de son ouvrage.
+    let [montees, avant, mieux] = [0, false, -1];
+    const { tourne_s, garde_s } = S.graine;
+    for (let i = 0; i < (2 * tourne_s + garde_s + 20) / DT; i++) {
+      regarder(j, add(x.p, scale(x.p, -2 / length(x.p))));
+      image(j, (t += DT), null);
+      const vers = versLui(voir('graine')!, j);
+      mieux = Math.max(mieux, vers);
+      if (vers > 0.9 && !avant) montees++;
+      avant = vers > 0.9;
+    }
+    expect(souv.teteTournee).toBe(true);
+    expect(mieux).toBeGreaterThan(0.97);
+    expect(montees).toBe(1);
+    expect(avant).toBe(false);
+    expect(t).toBeLessThan(1290);
+  });
+
+  it('à la boucle suivante, sans les accords, elle n’est plus là', () => {
+    graine.leverVoile(1190);
+    venir(1200);
+    expect(voir('graine')).toBeDefined();
+    graine.reinitialiser();
+    souv.reinitialiser();
+    venir(1200);
+    expect(voir('graine')).toBeUndefined();
+    expect(souv.teteTournee).toBe(false);
   });
 });

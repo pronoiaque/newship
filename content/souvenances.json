@@ -24,6 +24,12 @@
       "lieu": "li7",
       "voix": "lisse",
       "geste": "enrouler"
+    },
+    {
+      "lieu": "gr2",
+      "voix": "lisse",
+      "geste": "enrouler",
+      "exception": true
     }
   ],
   "scenes": [
