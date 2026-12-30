@@ -1,1 +1,401 @@
-{ "foyers": [] }
+{
+  "foyers": [
+    {
+      "id": "liane",
+      "maison": "panier-maison_1",
+      "membres": [
+        {
+          "habitant": "villageois_21",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine",
+          "borde": "liane"
+        },
+        {
+          "habitant": "villageois_1",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-d.assise2",
+          "role": "fenetre"
+        },
+        {
+          "habitant": "villageois_31",
+          "lit": "cote-d.lit",
+          "siege": "cote-g.assise2",
+          "role": "ranger"
+        },
+        {
+          "habitant": "liane",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise",
+          "role": "lire"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "balai",
+      "maison": "panier-maison_2",
+      "membres": [
+        {
+          "habitant": "villageois_12",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_22",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-d.assise2",
+          "role": "lanterne"
+        },
+        {
+          "habitant": "villageois_2",
+          "lit": "cote-d.lit",
+          "siege": "cote-g.assise2",
+          "role": "ranger"
+        },
+        {
+          "habitant": "villageois_32",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "raphia",
+      "maison": "panier-maison_3",
+      "membres": [
+        {
+          "habitant": "villageois_13",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_3",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-d.assise2",
+          "role": "lanterne"
+        },
+        {
+          "habitant": "villageois_23",
+          "lit": "cote-d.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        },
+        {
+          "habitant": "raphia",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise",
+          "role": "lire"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "potiers",
+      "maison": "panier-maison_4",
+      "membres": [
+        {
+          "habitant": "villageois_24",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_33",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-d.assise2",
+          "role": "ranger"
+        },
+        {
+          "habitant": "villageois_4",
+          "lit": "cote-d.lit",
+          "siege": "cote-g.assise2",
+          "role": "veiller"
+        },
+        {
+          "habitant": "villageois_14",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "courges",
+      "maison": "panier-maison_6",
+      "membres": [
+        {
+          "habitant": "villageois_35",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_27",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-d.assise2",
+          "role": "fenetre"
+        },
+        {
+          "habitant": "villageois_25",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise",
+          "role": "veiller"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "anciens",
+      "maison": "panier-maison_7",
+      "membres": [
+        {
+          "habitant": "villageois_16",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_36",
+          "lit": "cote-d.lit",
+          "siege": "cote-d.assise2",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "alfa",
+      "maison": "panier-maison_8",
+      "membres": [
+        {
+          "habitant": "villageois_17",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_7",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-d.assise2",
+          "role": "lanterne"
+        },
+        {
+          "habitant": "villageois_37",
+          "lit": "cote-d.lit",
+          "siege": "cote-g.assise2",
+          "role": "lire"
+        },
+        {
+          "habitant": "alfa",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise",
+          "role": "ranger"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "tour",
+      "maison": "panier-maison_9",
+      "membres": [
+        {
+          "habitant": "villageois_28",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_18",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-d.assise2",
+          "role": "fenetre"
+        },
+        {
+          "habitant": "villageois_8",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise",
+          "role": "lire"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "jardiniers",
+      "maison": "panier-maison_10",
+      "membres": [
+        {
+          "habitant": "villageois_39",
+          "lit": "lit-fond.lit",
+          "siege": "cote-g.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_29",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise2",
+          "role": "lanterne"
+        },
+        {
+          "habitant": "villageois_9",
+          "lit": "cote-d.lit",
+          "siege": "cote-d.assise",
+          "role": "veiller"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "moulin",
+      "maison": "panier-maison_14",
+      "membres": [
+        {
+          "habitant": "villageois_11",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_30",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-d.assise2",
+          "role": "lanterne"
+        },
+        {
+          "habitant": "villageois_20",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise",
+          "role": "veiller"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "jonc",
+      "maison": "panier-atelier_jonc",
+      "membres": [
+        {
+          "habitant": "jute",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "jonc",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise",
+          "role": "ranger"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "hune",
+      "maison": "logis-hune",
+      "membres": [
+        {
+          "habitant": "chanvre",
+          "lit": "lit-chanvre.lit",
+          "siege": "table-tabouret2.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "clisse",
+          "lit": "lit-clisse.lit",
+          "siege": "table-tabouret1.assise",
+          "role": "lire"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "cinq-bols",
+      "maison": "maison-cinq-bols",
+      "membres": [
+        {
+          "habitant": "villageois_26",
+          "lit": "lit-a.lit",
+          "siege": "table-tabouret1.assise",
+          "role": "cuisine",
+          "borde": "villageois_34"
+        },
+        {
+          "habitant": "villageois_6",
+          "lit": "lit-b.lit",
+          "siege": "table-tabouret2.assise",
+          "role": "ranger",
+          "borde": "villageois_19"
+        },
+        {
+          "habitant": "villageois_19",
+          "lit": "petit-lit-a.lit",
+          "siege": "table-tabouret3.assise",
+          "role": "lire"
+        },
+        {
+          "habitant": "villageois_34",
+          "lit": "petit-lit-b.lit",
+          "siege": "table-tabouret4.assise",
+          "role": "veiller"
+        },
+        {
+          "habitant": "villageois_40",
+          "lit": "petit-lit-c.lit",
+          "siege": "table-tabouret5.assise",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "attente",
+      "maison": "maison-temoin",
+      "membres": [
+        {
+          "habitant": "villageois_5",
+          "lit": "lit-a.lit",
+          "siege": "tabouret-a.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_15",
+          "lit": "lit-b.lit",
+          "siege": "tabouret-b.assise",
+          "role": "ranger"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "trouvailles",
+      "maison": "maison-trouvailles",
+      "membres": [
+        {
+          "habitant": "villageois_10",
+          "lit": "lit.lit",
+          "siege": "table-tabouret1.assise",
+          "role": "cuisine"
+        }
+      ],
+      "etapes": []
+    },
+    {
+      "id": "corderie",
+      "maison": "maison-corderie",
+      "membres": [
+        {
+          "habitant": "villageois_38",
+          "lit": "lit.lit",
+          "siege": "table-tabouret1.assise",
+          "role": "cuisine"
+        }
+      ],
+      "etapes": []
+    }
+  ]
+}

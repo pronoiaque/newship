@@ -183,6 +183,51 @@ export const MEUBLES: Readonly<Record<string, Meuble>> = {
     places: [{ genre: 'poste', p: [0.75, 0, 0], cap: 180 }],
   }, // prettier-ignore
 
+  // Maisons-paniers (EVO-18e) : une seule pièce ronde, où le lit sert aussi de banc.
+  /** Lit étroit le long du mur : son long bord regarde la pièce, on s'y assied à deux. */
+  couchette: {
+    formes: [
+      boite('osier', 0, 0, 0, [0.56, 0.22, 1.25], 0.05),
+      boite('toile_ecrue', 0, 0.18, 0, [0.52, 0.1, 1.2], 0.04),
+      boite('toile', 0.01, 0.21, -0.18, [0.55, 0.09, 0.8], 0.04),
+      boite('toile_ocre', -0.02, 0.25, 0.45, [0.36, 0.1, 0.22], 0.045),
+    ],
+    places: [
+      { genre: 'lit', p: [0, 0.3, 0.02], cap: -90 },
+      { genre: 'assise', p: [0.16, 0.3, -0.33], cap: 0 },
+      { genre: 'assise', p: [0.16, 0.3, 0.33], cap: 0 },
+    ],
+  },
+  /** Grand lit : deux y dorment côte à côte, en travers. */
+  grand_lit: {
+    formes: [
+      boite('osier_fonce', 0, 0, 0, [0.95, 0.22, 1.3], 0.06),
+      boite('toile_ecrue', 0, 0.18, 0, [0.9, 0.1, 1.25], 0.04),
+      boite('toile_ocre', 0.01, 0.21, 0.18, [0.94, 0.09, 0.82], 0.04),
+      ...[-0.23, 0.23].map((x) => boite('toile', x, 0.25, -0.47, [0.34, 0.1, 0.22], 0.045)),
+    ],
+    places: [
+      { genre: 'lit', p: [0.23, 0.3, -0.02], cap: 90 },
+      { genre: 'lit', p: [-0.23, 0.3, -0.02], cap: 90 },
+    ],
+  },
+  gueridon: {
+    formes: [
+      tourne('bois_clair', 0, 0, [[0, 0.4], [0.26, 0.4]], 0.04), // prettier-ignore
+      tourne('osier', 0, 0, [[0.16, 0.02], [0.08, 0.18], [0.14, 0.38]]), // prettier-ignore
+    ],
+  },
+  /** Brasero d'argile et sa marmite, assez bas pour la cuisine d'un Vannier. */
+  brasero: {
+    formes: [
+      tourne('argile', 0, 0, [[0.11, 0.02], [0.17, 0.12], [0.18, 0.3]], 0.04), // prettier-ignore
+      tourne('resine', 0, 0, [[0, 0.25], [0.14, 0.25]], 0.03), // prettier-ignore
+      tourne('cuivre', 0, 0, [[0, 0.34], [0.1, 0.35], [0.14, 0.43], [0.13, 0.5]], 0.02), // prettier-ignore
+      tourne('toile_ocre', 0, 0, [[0, 0.46], [0.11, 0.46]], 0.02), // prettier-ignore
+    ],
+    places: [{ genre: 'poste', p: [0.52, 0, 0], cap: 180 }],
+  },
+
   // ---- Tisserands : pour des corps de plus de deux mètres, sans angle vif ----
   siege_haut: {
     formes: [
