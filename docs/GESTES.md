@@ -189,11 +189,16 @@ son panier sur la place vers 1:30.
 | `src/pnj/foyers/gestes.ts`, `outils.ts` | 14 gestes, 4 objets (louche, bol, cuiller, carnet) |
 | `src/pnj/foyers/adapter.ts` | porte un geste assis sur le siège de la maison, à la taille de chacun |
 | `src/pnj/foyers/accueil.ts` | le siège offert, la gronderie |
-| `src/rendu/foyers.ts` | le globe de la lanterne, éteint puis allumé |
+| `src/rendu/foyers.ts` | le globe de la lanterne, éteint puis allumé ; la couverture des dormeurs |
 
 **Ajouter un moment à la main** : une étape dans `etapes` du foyer, avec un lieu « maison/place »
 (`panier-maison_1/cote-g.assise`). Les places sont celles du plan, plus un `.chevet` par lit et un `.devant` par
 fenêtre, coffre et étagère. Un geste assis demande une place `assise`.
+
+![19:20, chez Liane : on lit, on regarde dehors, on refait un lit, on cuisine](img/foyer-retour.jpg)
+![20:28, le repas, lanterne allumée](img/foyer-repas.jpg)
+![20:30, la maison où l'on attend quelqu'un](img/foyer-temoin.jpg)
+![21:50, tout le monde dort](img/foyer-nuit.jpg)
 
 ### Fait
 
@@ -213,11 +218,15 @@ fenêtre, coffre et étagère. Un geste assis demande une place `assise`.
 - **Les portes suivent l'horloge** ; `Portier` n'intervient que pour un habitant en retard, ou si le joueur a refermé.
 - **Personne ne s'arrête sur le point `maison_N`** : c'est le seuil. Les places de 18b y sont décalées de 0,6 m ou plus.
 - **On ne traverse pas la maison d'un autre** pour couper, même quand ce serait plus court.
+- **Une couverture dessinée à part** couvre chaque dormeur : sans elle, les jupes se dressaient, couchées.
+- **Bols et carnets attendent au bord du lit**, le dormeur est côté mur ; à table, ils sont sur la table.
 - **La soirée est la même recette pour tous**, décalée de 0 à 14 s d'une maison à l'autre.
 
 ### Reste
 
 - Le joueur ne peut pas s'asseoir sur le siège offert.
+- Les dormeurs gardent un peu de blanc de l'œil : la paupière des modèles ne se ferme pas en entier.
+- Le geste de pousser la porte ne se fait que les mains libres, et on le devine à peine.
 - Dans un panier, on se frôle : jusqu'à 0,27 m entre celui qui passe et celui qui est assis.
 - Les maisons sont vides presque toute la journée : les métiers de 18b occupent tout le monde jusque vers 16:00.
 - La lanterne n'éclaire pas la pièce : c'est un globe lumineux, sans source de lumière.
