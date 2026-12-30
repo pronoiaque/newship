@@ -154,7 +154,7 @@ export interface FichierScenes {
     id: string;
     titre: string;
     etapes: EtapeGeste[];
-    repliques?: RepliqueScene[];
+    repliques?: { habitant: string; t: number; texte: string }[];
     cercle?: CercleScene;
     duo?: DuoScene;
     accueil?: AccueilScene;

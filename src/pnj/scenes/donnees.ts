@@ -2,7 +2,10 @@ import scenesJson from '../../../content/pnj/scenes.json';
 import { SCENES } from '../../config/valeurs';
 import type { FichierScenes, RepliqueScene } from '../gestes/types';
 
-export type SceneEcrite = FichierScenes['scenes'][number];
+/** Une scène du fichier, ses phrases lues avec tout ce qu'une réplique peut porter. */
+export type SceneEcrite = Omit<FichierScenes['scenes'][number], 'repliques'> & {
+  repliques?: RepliqueScene[];
+};
 
 /** Un tour de parole : une phrase, et l'heure où elle finit. */
 export interface Tour extends RepliqueScene {
