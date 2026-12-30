@@ -206,10 +206,15 @@ son panier sur la place vers 1:30.
 | 16:40 | Le récit de Raphia **(R-CARENE)** | place | Raphia et quatre auditeurs |
 | 18:05 | La chanson à plusieurs **(R-BERCEUSE)** | place | Liane et trois voisins |
 
+![La longue perche, portée à deux](img/scene-perche.jpg)
+![La chanson à plusieurs](img/scene-chanson.jpg)
+![Le récit de Raphia](img/scene-recit.jpg)
+
 ### Écrire une scène
 
 - `cercle` : `centre` depuis un point au sol, `places` depuis le centre (x, z en m). Il en sort les points
   `<scène>.<nom>` et `<scène>`, que les étapes citent. `ouvert` relie les places entre elles, pour les jeux.
+- Aucune place à moins de 30 cm d'un meuble, même d'un meuble sans contact : un test le vérifie.
 - `etapes` : comme partout. **Tous les membres commencent et finissent à la même heure.**
 - `repliques` : `a` (à qui), `ton` (geste de celui qui parle, `TONS`), `reagit` (qui fait quoi quand la phrase finit,
   `REACTIONS`), `apprend` (une rumeur). Durée d'une phrase : 1,4 s, plus un quatorzième de seconde par caractère ;
@@ -237,7 +242,25 @@ son panier sur la place vers 1:30.
 - **La fuite du toit se discute en bas** : le seuil de la maison 3 est trois mètres au-dessus du sol.
 - Une conversation avec quelqu'un d'une scène se termine toute seule ; ailleurs, elle dure encore tant que le joueur reste près.
 
+### Mesures
+
+Sous Node, sur la boucle entière (13 190 instants), le joueur au milieu de chaque scène :
+
+| Par image | Médiane | 99 % |
+|---|---|---|
+| Où est chacun, sans les scènes | 17 µs | 62 µs |
+| Où est chacun, avec les scènes | 21 µs | 70 µs |
+| Suivi des scènes | 31 µs | 83 µs |
+| Une pose, geste seul | 13 µs | 79 µs |
+| Une pose, geste et réaction | 19 µs | 80 µs |
+
+Une scène de cinq coûte donc environ 0,15 ms par image, pour un budget de 1 ms. Quelques pointes isolées le dépassent :
+6,5 ms sur les journées, 16 ms sur une pose. Leur cause n'a pas été cherchée.
+
 ### Reste
 
 - Les phrases des scènes n'ont pas de voix enregistrée, sauf les trois rumeurs et l'accueil de Raphia, déjà enregistrés.
 - De 5:30 à 12:00 environ, il fait nuit à Claie : les scènes s'y lisent mal hors des lanternes.
+- Rien n'a été vu en WebGPU ni sur une vraie carte graphique : les captures viennent d'un rendu logiciel, à une image par seconde.
+  Le rythme des échanges et la marche à deux sont vérifiés par les tests, pas à l'œil.
+- Les personnages peuvent encore frôler un meuble sans contact en chemin : seules les places sont vérifiées.
