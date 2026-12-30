@@ -7,6 +7,7 @@ import { type Oreille, ecouterScenes } from '../../src/jeu/scenes';
 import { Marchabilite } from '../../src/monde/chemins/marchabilite';
 import { Monde } from '../../src/monde/monde';
 import { type Vec3, add, distance, dot, normalize, scale, sub, v3 } from '../../src/physics/vec3';
+import { qConj, qRot } from '../../src/physics/quat';
 import { Joueur, commandesJoueurNeutres } from '../../src/physique/joueur';
 import { OUTILS } from '../../src/pnj/gestes/outils';
 import {
@@ -32,6 +33,7 @@ import {
   SuiteScenes,
   TONS,
   allureDuo,
+  poserPerche,
   preparer,
   scenesEcrites,
 } from '../../src/pnj/scenes';
@@ -173,6 +175,25 @@ describe('personne n’arrive en retard, ni à deux endroits', () => {
       }
   });
 
+  it('personne ne joue sa scène dans un meuble, même un meuble sans contact', () => {
+    // Distance au sol jusqu'à la boîte du meuble ; négative dedans.
+    const ecart = (p: readonly number[], q: (typeof village.props)[number]): number => {
+      const sol = versPoint(village, [p[0]!, p[1]!, village.sol(p[0]!, p[1]!)]);
+      const l = qRot(qConj(q.q), sub(sol, q.origine));
+      const { min, max } = q.def.aabb;
+      const dx = Math.max(min[0] * q.echelle - l.x, l.x - max[0] * q.echelle);
+      const dz = Math.max(min[2] * q.echelle - l.z, l.z - max[2] * q.echelle);
+      return dx > 0 && dz > 0 ? Math.hypot(dx, dz) : Math.max(dx, dz);
+    };
+    for (const s of scenes.filter((s) => s.cercle)) {
+      const places = s.membres.map((id) => journees.a(qui(id), (s.de + s.a) / 2).etat.p);
+      for (const [i, p] of places.entries())
+        for (const q of village.props)
+          if (Math.hypot(q.x - p[0], q.z - p[1]) < 6)
+            expect(ecart(p, q), `${s.membres[i]}, ${s.id}, ${q.def.id}`).toBeGreaterThan(0.3);
+    }
+  });
+
   it('les places des scènes ne changent aucun autre trajet', () => {
     const nu = new Reseau();
     const l = Object.keys(nu.d.noeuds);
@@ -302,6 +323,19 @@ describe('la longue perche', () => {
       const l = plat(a!.etat.p, b!.etat.p);
       expect(l, `écart à ${t} s`).toBeGreaterThan(SCENES.ecartPorteurs_m * 0.7);
       expect(l).toBeLessThan(SCENES.ecartPorteurs_m + 0.05);
+    }
+  });
+
+  it('dessinée, elle passe par les deux mains, où que l’on soit sur l’astre', () => {
+    for (const [a, b] of [
+      [v3(1, 2, 3), v3(2.5, 1.8, 1.7)],
+      [v3(0, 100, 0), v3(0.02, 98, 0)],
+      [v3(-50, 3, 9), v3(-50, 3, 11)],
+    ] as const) {
+      const { p, q } = poserPerche(a, b);
+      const l = distance(a, b) / 2;
+      expect(distance(add(p, qRot(q, v3(0, l, 0))), a)).toBeLessThan(1e-6);
+      expect(distance(add(p, qRot(q, v3(0, -l, 0))), b)).toBeLessThan(1e-6);
     }
   });
 

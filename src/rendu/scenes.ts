@@ -6,11 +6,18 @@ import { CreateCylinder } from '@babylonjs/core/Meshes/Builders/cylinderBuilder'
 import type { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import palette from '../../content/palette-claie.json';
 import { GESTES, SCENES } from '../config/valeurs';
-import { type Vec3, add, distance, scale, sub, v3 } from '../physics/vec3';
+import { type Vec3, add, distance, scale } from '../physics/vec3';
 import { qRegard } from '../physics/quat';
 import { type Repere, compose } from '../pnj/gestes/squelette';
 import type { Journees } from '../pnj/journee';
-import { AXE_PERCHE, PERCHE_AU_SOL, PERCHE_TENUE, type ScenePrete, lever_s } from '../pnj/scenes';
+import {
+  AXE_PERCHE,
+  PERCHE_AU_SOL,
+  PERCHE_TENUE,
+  type ScenePrete,
+  lever_s,
+  poserPerche,
+} from '../pnj/scenes';
 
 /** Un porteur à l'écran : sa place, et l'anneau qu'il tient (repère du corps). */
 interface Porteur {
@@ -91,10 +98,7 @@ export class VuePerches {
       }) as [Vec3, Vec3];
       mesh.setEnabled(!!racine && camera.corps === 'osier' && distance(a, camera.p) < GESTES.objetVisible_m); // prettier-ignore
       if (!mesh.isEnabled(false)) continue;
-      const l = distance(a, b);
-      const axe = l > 0.01 ? scale(sub(a, b), 1 / l) : v3(0, 1, 0);
-      const m = scale(add(a, b), 0.5);
-      const q = qRegard(Math.abs(axe.y) < 0.9 ? v3(0, 1, 0) : v3(1, 0, 0), axe);
+      const { p: m, q } = poserPerche(a, b);
       mesh.parent = racine;
       mesh.position.set(m.x, m.y, m.z);
       mesh.rotationQuaternion!.set(q.x, q.y, q.z, q.w);

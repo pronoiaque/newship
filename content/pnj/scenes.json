@@ -219,8 +219,8 @@
       "cercle": {
         "pres": "gue",
         "centre": [
-          0,
-          5.5
+          0.8,
+          5
         ],
         "places": {
           "a": [
@@ -780,8 +780,8 @@
       "cercle": {
         "pres": "musee",
         "centre": [
-          -2.4,
-          -0.6
+          -2,
+          -1.4
         ],
         "places": {
           "clisse": [
@@ -988,8 +988,8 @@
       "cercle": {
         "pres": "ruches",
         "centre": [
-          1.8,
-          1.8
+          1.9,
+          1.3
         ],
         "places": {
           "alfa": [
@@ -1097,8 +1097,8 @@
       "cercle": {
         "pres": "place_4",
         "centre": [
-          1.8,
-          1.8
+          1.7,
+          2.1
         ],
         "places": {
           "jute": [
@@ -1531,8 +1531,8 @@
       "cercle": {
         "pres": "place_3",
         "centre": [
-          0.9,
-          3.4
+          0.8,
+          3.3
         ],
         "places": {
           "raphia": [
@@ -1686,8 +1686,8 @@
       "cercle": {
         "pres": "place_1",
         "centre": [
-          -1.5,
-          -2.6
+          -0.6,
+          -2.8
         ],
         "places": {
           "liane": [

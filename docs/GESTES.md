@@ -145,8 +145,7 @@ son panier sur la place vers 1:30.
 
 ## Reste
 
-- `reactions.json` n'est lu par rien : ses déclencheurs viendront avec 18d. De même `repliques` (scènes) et
-  `membres` (foyers).
+- `reactions.json` n'est lu par rien : ses déclencheurs viendront avec 18d. De même `membres` (foyers).
 - Passer d'un geste au suivant sans pause revient un instant à l'animation de fond.
 
 ## Métiers de Claie (EVO-18b)
@@ -175,3 +174,70 @@ son panier sur la place vers 1:30.
 ### Reste
 - Abaisser `GESTES.objetVisible_m` (actuellement `90 m`, soit `+52` outils tenus et `+8 336` triangles depuis `place_1` contre `16` outils et `3 332` triangles à `32 m`) si le banc Claie sur Intel HD 520 demande plus de marge.
 - Les `villageois_8` et `villageois_14` étant posés près d'autres points de passage, les scènes `scenes.json` (EVO-18c) pourront reprendre leurs créneaux librement.
+
+## Scènes à plusieurs (EVO-18c)
+
+| Fichier | Rôle |
+|---|---|
+| `content/pnj/scenes.json` | les quinze scènes : places, étapes, phrases, réactions |
+| `src/pnj/scenes/donnees.ts` | lit une scène, et refuse en français celle qui ne se jouerait pas |
+| `src/pnj/scenes/places.ts` | ajoute les places au réseau des sentiers |
+| `src/pnj/scenes/echange.ts` | qui parle, qui regarde qui, qui réagit : fonction pure de l'heure |
+| `src/pnj/scenes/duo.ts` | deux porteurs au même pas |
+| `src/pnj/scenes/suite.ts` | le joueur : saluer, se taire, attendre, reprendre, entendre |
+| `src/pnj/scenes/{gestes,outils}.ts` | 15 gestes et 3 objets, tous nommés `scene_…` |
+| `src/rendu/scenes.ts`, `src/jeu/scenes.ts` | la perche dessinée ; le ruban, le babil et le carnet |
+
+| Heure | Scène | Où | Qui |
+|---|---|---|---|
+| 0:45 | Avant le grand vol | place | trois voisins |
+| 1:58 | Une longue perche, portée à deux | des ateliers à la place | deux porteurs |
+| 3:35 | Le jeu des trois coins | près du gué | Liane et trois enfants |
+| 4:10 | Ce que dit la rivière | berge | deux voisins |
+| 5:30 | La leçon de tressage | place | la tresseuse et trois élèves |
+| 6:00 | La fuite du toit | sous la maison 3 | trois voisins |
+| 6:44 | La poussière du musée | musée | Clisse et un balayeur |
+| 7:12 | La dispute du nœud | ateliers | les deux porteurs et un enfant |
+| 8:20 | Trois avis sur une ruche | ruches | Alfa et deux voisins |
+| 9:00 | Le rocher de Jute **(R-REMOUS)** | place | Jute et Chanvre |
+| 10:40 | La bouillie partagée | place | quatre voisins, assis |
+| 12:00 | La limace et le chou | jardins | Alfa et un ancien |
+| 13:58 | Le joint de Jonc | pied de la rampe | Jonc et un ancien |
+| 16:40 | Le récit de Raphia **(R-CARENE)** | place | Raphia et quatre auditeurs |
+| 18:05 | La chanson à plusieurs **(R-BERCEUSE)** | place | Liane et trois voisins |
+
+### Écrire une scène
+
+- `cercle` : `centre` depuis un point au sol, `places` depuis le centre (x, z en m). Il en sort les points
+  `<scène>.<nom>` et `<scène>`, que les étapes citent. `ouvert` relie les places entre elles, pour les jeux.
+- `etapes` : comme partout. **Tous les membres commencent et finissent à la même heure.**
+- `repliques` : `a` (à qui), `ton` (geste de celui qui parle, `TONS`), `reagit` (qui fait quoi quand la phrase finit,
+  `REACTIONS`), `apprend` (une rumeur). Durée d'une phrase : 1,4 s, plus un quatorzième de seconde par caractère ;
+  0,8 s de silence au moins avant la suivante.
+- `duo` : deux `porteurs`, le premier devant, en route de `de` à `a`.
+- `accueil` : `saluer` (par qui, avec quels mots) ou `taire`.
+
+### Ce que fait le joueur
+
+- À moins de 3,2 m, une fois par scène : on le salue 4 s, ou l'on se tait 5 s en le regardant. Puis la scène reprend, même s'il reste.
+- S'il parle à l'un, tous attendent. La réponse finie, ils reprennent. Une phrase coupée avant 60 % est redite.
+- Un retardataire est attendu 40 s en tout, pas plus.
+- À moins de 6,5 m, il entend les phrases, sur le ruban de parole.
+- Une rumeur se retient à la troisième phrase entendue d'affilée, à la fin de celle qui la porte, et aux mêmes conditions que si
+  le personnage la lui avait dite. Le texte est mot pour mot celui de `content/pnj.json`.
+
+### Choix faits en codant
+
+- **Les places sont des points du réseau**, pas des décalages : trajets, durées et contrôles existants servent tels quels, et
+  aucun autre habitant ne change de place.
+- **La parole n'est pas une étape** : un geste court se pose par-dessus celui de l'étape. Un habitant assis reste donc assis.
+- **Des mains prises ne gesticulent pas** : à la leçon et au repas, seuls la tête et le regard répondent.
+- **La perche fait 2,9 m**, au-delà des 0,6 m d'un objet : elle est dessinée à part, tendue d'une main à l'autre. Elle ne s'allonge
+  pas dans les virages, elle dépasse.
+- **La fuite du toit se discute en bas** : le seuil de la maison 3 est trois mètres au-dessus du sol.
+- Une conversation avec quelqu'un d'une scène se termine toute seule ; ailleurs, elle dure encore tant que le joueur reste près.
+
+### Reste
+
+- Les phrases des scènes n'ont pas de voix enregistrée, sauf les trois rumeurs et l'accueil de Raphia, déjà enregistrés.
+- De 5:30 à 12:00 environ, il fait nuit à Claie : les scènes s'y lisent mal hors des lanternes.

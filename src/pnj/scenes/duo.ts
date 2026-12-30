@@ -1,5 +1,6 @@
 import { SCENES } from '../../config/valeurs';
-import type { Vec3 } from '../../physics/vec3';
+import { type Quat, qRegard } from '../../physics/quat';
+import { type Vec3, add, cross, distance, normalize, scale, sub, v3 } from '../../physics/vec3';
 import { delaiLeve, type Couche } from '../gestes/pose';
 import { OUTILS_SCENES } from './outils';
 import { GESTES_SCENES } from './gestes';
@@ -79,4 +80,11 @@ export function porter(
     },
     couche: debut >= 0 && reste > 0 ? { geste: PERCHE, t: debut, reste, outil: ANNEAU } : null,
   };
+}
+
+/** La perche passe par les deux mains : son milieu, et l'orientation qui met son axe y de b vers a. */
+export function poserPerche(a: Vec3, b: Vec3): { p: Vec3; q: Quat } {
+  const axe = distance(a, b) > 0.01 ? normalize(sub(a, b)) : v3(0, 1, 0);
+  const cote = Math.abs(axe.y) < 0.9 ? v3(0, 1, 0) : v3(1, 0, 0);
+  return { p: scale(add(a, b), 0.5), q: qRegard(normalize(cross(axe, cote)), axe) };
 }
