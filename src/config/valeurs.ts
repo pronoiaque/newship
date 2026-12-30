@@ -1791,9 +1791,10 @@ export const REACTIONS = {
   enfants_m: 48,
   appel_s: 40,
   rond_m: 4.6,
-  /** Recherche des chemins vers elle : maille (m), cases explorées par image. */
+  /** Recherche des chemins vers elle : maille (m), cases explorées par seconde, et au plus par image. */
   maille_m: 0.75,
-  casesParImage: 6,
+  casesParSeconde: 360,
+  casesParImage: 12,
   /** Le joueur heurte quelqu'un : distance (m), allure (m/s), écart fait (m). */
   heurt_m: 0.75,
   course_ms: 5.5,

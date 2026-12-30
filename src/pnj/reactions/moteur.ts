@@ -108,7 +108,9 @@ export class Reactions {
           if (e.def.quand === 'nasse_posee') this.abreger(e, 1.5);
       }
     }
-    this.champ?.avancer(REACTIONS.casesParImage);
+    // Au temps, pas à l'image : à 30 i/s, les enfants viennent d'aussi loin qu'à 60.
+    const cases = Math.ceil(this.dt * REACTIONS.casesParSeconde - 1e-6);
+    this.champ?.avancer(Math.min(REACTIONS.casesParImage, cases));
   }
 
   private oublier(): void {
@@ -356,7 +358,7 @@ export class Reactions {
   }
 
   /** Personne n'y est, et personne n'y va. */
-  private estLibre(id: string, p: PointSentier, ecart = 0.5): boolean {
+  private estLibre(id: string, p: PointSentier, ecart = 0.65): boolean {
     for (const [autre, q] of this.dernieres)
       if (autre !== id && plat(p, q) < ecart && Math.abs(p[2] - q[2]) < 1.5) return false;
     for (const [autre, e] of this.ecarts) {

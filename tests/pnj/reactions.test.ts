@@ -354,7 +354,7 @@ describe('réactions : le vrai Joueur', () => {
     for (const quel of ['enfant', 'doux', 'vif', 'ancien', 'bourru'] as const) {
       const c = new Claie();
       let id = '';
-      let t0 = 0;
+      let t0: number;
       for (t0 = 30; t0 < 1100 && !id; t0 += 10)
         try {
           id = trouver(c, t0, (h, m) => caractereDe(h) === quel && !m.couche);

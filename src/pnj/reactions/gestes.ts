@@ -40,8 +40,8 @@ export const GESTES_REACTIONS: Readonly<Record<string, Geste>> = {
   ]),
   /** Ébloui : l'avant-bras devant les yeux, la tête qui se détourne. */
   ebloui: bras('ebloui', 1.6, 0.25, [
-    { t: 0, os: { spine_02: [-5, -8, 0], Head: [12, -30, -4] }, mains: { d: main([0.02, 1.02, 0.25], [-0.7, 0.7, 0]) }, doigts: { d: 0.1 } }, // prettier-ignore
-    { t: 0.8, os: { spine_02: [-6, -10, 0], Head: [15, -34, -5] }, mains: { d: main([0.03, 1.0, 0.27], [-0.6, 0.8, 0]) }, doigts: { d: 0.1 } }, // prettier-ignore
+    { t: 0, os: { spine_02: [-5, -8, 0], Head: [10, -16, -4] }, mains: { d: main([0.0, 1.1, 0.25], [-1, 0.3, 0]) }, doigts: { d: 0.1 } }, // prettier-ignore
+    { t: 0.8, os: { spine_02: [-6, -10, 0], Head: [13, -20, -5] }, mains: { d: main([0.01, 1.085, 0.27], [-1, 0.4, 0]) }, doigts: { d: 0.1 } }, // prettier-ignore
   ]),
   /** Les deux mains ouvertes, qui repoussent l'air : « pas ici ! » */
   protester: bras('protester', 0.8, 0.3, [

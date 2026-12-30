@@ -1523,6 +1523,8 @@ Réactions des habitants : `docs/GESTES.md`.
 | `REACTIONS.appel_s` | 40 | pendant ce temps après la pose (s) |
 | `REACTIONS.rond_m` | 4.6 | rond laissé autour de la Nasse (m) |
 | `REACTIONS.maille_m` | 0.75 | maille de la recherche de chemins (m) |
+| `REACTIONS.casesParSeconde` | 360 | cases explorées par seconde |
+| `REACTIONS.casesParImage` | 12 | et au plus par image |
 | `REACTIONS.heurt_m` | 0.75 | le joueur heurte quelqu'un (m) |
 | `REACTIONS.course_ms` | 5.5 | en allant plus vite que cela (m/s) |
 | `REACTIONS.lampe_m` | 5 | lampe dans les yeux : portée (m) |
