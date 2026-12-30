@@ -103,8 +103,9 @@ const PAUME = rgb('#d0a578');
 const MITAINE = rgb('#e2d3b0').map((c, i) => c * ECRU[i]!) as Rgb;
 const OSIER = rgb('#6b4526');
 const FIL = rgb('#a2402f');
-const TUNIQUE = rgb('#6f7f52');
-const LISERE = rgb('#c9893c');
+/** Tunique bleue à ourlet d'osier, comme à pied (`tissu_bleu`, `osier_fonce`). */
+const TUNIQUE = rgb('#3f6076');
+const LISERE = OSIER;
 const PANTALON = rgb('#4a4033');
 const BOTTE = rgb('#38281c');
 const mel = (a: Rgb, b: Rgb, k: number): Rgb => [
