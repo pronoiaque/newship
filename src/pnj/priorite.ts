@@ -2,7 +2,10 @@ import type { Vec3 } from '../physics/vec3';
 import { PNJ } from '../config/valeurs';
 import type { Couche } from './gestes/pose';
 import { PRIORITES, type Source } from './gestes/types';
+import type { Repere } from './gestes/squelette';
 import type { Acte } from './habitants';
+import type { PointSentier } from './reseau';
+import type { EtatHabitant } from './routine';
 
 /** Ce qu'une source demande à un habitant pour l'instant présent. */
 export interface Proposition {
@@ -13,7 +16,24 @@ export interface Proposition {
   couche?: Couche | null;
   /** Point vers lequel se tourner (repère du corps céleste). */
   vers?: Vec3;
+  /** Point que suivent les yeux, sans que le corps tourne. */
+  oeil?: Vec3;
+  /** Écart à la journée (EVO-18d) : où il est, au lieu d'être à sa place. */
+  place?: { p: PointSentier; dir: [number, number]; vitesse: number };
+  /** Ce que devient le geste de la journée ; absent : il continue. */
+  jour?: Couche | null;
+  /** Outil laissé au sol pendant l'écart (repère du corps céleste). */
+  depose?: { place: Repere; echelle: number };
 }
+
+/** La journée, telle que l'écart en cours la montre. */
+export const avecEcart = <M extends { etat: EtatHabitant; couche: Couche | null }>(
+  m: M,
+  r: Proposition | null,
+): M =>
+  !r?.place
+    ? m
+    : { ...m, etat: { ...m.etat, ...r.place }, couche: r.jour === undefined ? m.couche : r.jour };
 
 /** La proposition la plus forte : parler, puis réaction, puis scène, puis métier, puis attente. */
 export function arbitrer(l: readonly (Proposition | null | undefined)[]): Proposition {

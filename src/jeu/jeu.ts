@@ -24,6 +24,7 @@ import { VueVillage } from '../rendu/village';
 import { VueHabitants } from '../rendu/habitants';
 import { repondre } from '../pnj/dialogue';
 import type { Habitant } from '../pnj/habitants';
+import { suivreReactions } from './reactions';
 import { GESTES, type Support, placerSupports, supportAPortee } from '../monde/supports';
 import { ascenseursDe } from '../monde/chemins/passages';
 import { Epingles } from './epingles';
@@ -210,6 +211,8 @@ export class Jeu {
   /** Froid et chaleur ressentis dans la combinaison, de 0 à 1 (Lisière, Frimas). */
   private climat: Climat = { froid: 0, chaud: 0, pression: 0, soleil: 0 };
   private lampe = false;
+  /** Fin de la réplique en cours : le dernier soir ne coupe la parole à personne. */
+  private finReplique_ms = 0;
   private cible: string | null = null;
   private trajectoire: Vec3[] = [];
   private derniereTraj = 0;
@@ -985,15 +988,21 @@ export class Jeu {
       dits.push(r.texte);
     }
     this.habitants?.parlerA(h);
-    this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
-    const dit = this.audio.parler(h.id, h.voix, [r.texte]);
-    const duree = Math.max(PNJ.replique_s, dit + VOIX.marge_s);
-    this.ui.sousTitrer(`${h.nom} : ${r.texte}`, duree * 1000);
+    this.prononcer(h, r.texte);
     if (r.apprend) {
       this.savoir.apprendre([r.apprend], t, lieu?.id ?? null);
       this.ui.annoncer(this.savoir.texte(r.apprend), 'savoir');
       this.audio.carillon();
     }
+  }
+
+  /** Un habitant dit quelque chose : sa voix, et le ruban tendu près de lui. */
+  private prononcer(h: Habitant, texte: string): void {
+    this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
+    const dit = this.audio.parler(h.id, h.voix, [texte]);
+    const duree = Math.max(PNJ.replique_s, dit + VOIX.marge_s);
+    this.finReplique_ms = performance.now() + duree * 1000;
+    this.ui.sousTitrer(`${h.nom} : ${texte}`, duree * 1000);
   }
 
   private commandesVaisseau(): CommandesVaisseau {
@@ -1360,6 +1369,7 @@ export class Jeu {
       t,
     );
     const jv = this.joueur;
+    if (this.habitants) suivreReactions(this.habitants, t, this.mode === 'combinaison' && !this.passager.aBord ? jv : null, v, { lampe: this.lampe, cornet: this.seuil.cornet.hz !== null, silence: performance.now() > this.finReplique_ms }, (h, x) => this.prononcer(h, x)); // prettier-ignore
     this.habitants?.mettreAJour(
       this.enPause ? 0 : Math.min(0.1, this.engine.getDeltaTime() / 1000),
       t,

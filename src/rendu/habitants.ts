@@ -19,7 +19,8 @@ import { delaiPrise } from '../pnj/gestes/pose';
 import type { Repere } from '../pnj/gestes/squelette';
 import { type Acte, type Habitant, peupler, vitesseMarche } from '../pnj/habitants';
 import { Journees, type Moment, orienter } from '../pnj/journee';
-import { Fil, type Proposition, arbitrer, suspend } from '../pnj/priorite';
+import { Fil, type Proposition, arbitrer, avecEcart, suspend } from '../pnj/priorite';
+import { type Reactions, vivreEnsemble } from '../pnj/reactions';
 import { Reseau, versPoint } from '../pnj/reseau';
 import type { Routines } from '../pnj/routine';
 import { chargerAsset } from './assets/chargeur';
@@ -89,7 +90,13 @@ export interface JoueurVu {
 export type SourceDePropositions = (
   h: Habitant,
   t: number,
-  place: { corps: string; p: Vec3 },
+  place: {
+    corps: string;
+    p: Vec3;
+    avant?: Vec3;
+    moment?: Moment | null;
+    fil?: { retard: number };
+  },
   joueur: JoueurVu | null,
 ) => Proposition | null;
 
@@ -116,6 +123,8 @@ export class VueHabitants {
   readonly routines: Routines;
   /** Réactions branchées sur le village (EVO-18d). */
   readonly reactions: SourceDePropositions[] = [];
+  /** Ce que le village voit et entend ; le jeu le lui dit à chaque image (`vivre`). */
+  readonly ecarts: Reactions;
   private readonly objets: VueObjets;
   /** Temps passé aux gestes sur la dernière image (ms), pour le banc. */
   gestes_ms = 0;
@@ -149,6 +158,8 @@ export class VueHabitants {
     );
     this.habitants = this.journees.habitants;
     this.routines = this.journees.routines;
+    this.ecarts = vivreEnsemble(monde, this.journees, this.reseau);
+    this.reactions.push(this.ecarts.source);
     const m = new StandardMaterial('habitants', scene);
     m.specularColor = new Color3(0.06, 0.055, 0.05);
     m.specularPower = 24;
@@ -348,6 +359,8 @@ export class VueHabitants {
   ): void {
     this.image++;
     if (t < this.tPrec) for (const a of this.avatars) a.fil.retard = 0;
+    // Le retard se compte en temps de la boucle, qui peut aller plus vite que l'image.
+    const dtBoucle = Math.min(1, Math.max(0, t - this.tPrec));
     this.tPrec = t;
     const village = this.monde.formes.village!;
     const P = this.preReglages.valeurs;
@@ -357,11 +370,12 @@ export class VueHabitants {
     for (const a of this.avatars) {
       const cause = a === this.enParole;
       a.reaction = null;
+      if (cause) this.ecarts.retenir(a.h.id);
       for (const s of this.reactions) a.reaction ??= s(a.h, t, a, joueur);
-      const m = a.h.fixe ? null : this.journees.a(a.h, a.fil.heure(t));
+      const m = a.h.fixe ? null : avecEcart(this.journees.a(a.h, a.fil.heure(t)), a.reaction);
       const choix = arbitrer([cause ? { source: 'parler', acte: 'parole' } : null, a.reaction, m]);
       const arret = suspend(choix.source);
-      a.fil.avancer(dt, arret);
+      a.fil.avancer(dtBoucle, arret);
       a.moment = m;
       if (m) {
         const e = m.etat;
@@ -373,7 +387,14 @@ export class VueHabitants {
         const plan = sub(mi, scale(a.haut, dot(mi, a.haut)));
         a.avant = length(plan) > 0.05 ? normalize(plan) : cap;
         a.acte = e.acte;
-        a.vitesse = arret ? 0 : e.vitesse * (a.fil.retard > 0 ? 1 + PNJ.rattrapage : 1);
+        const rythme = a.reaction?.place
+          ? 1
+          : arret
+            ? 0
+            : a.fil.retard > 0
+              ? 1 + PNJ.rattrapage
+              : 1;
+        a.vitesse = cause ? 0 : e.vitesse * rythme;
       } else {
         a.acte = a.h.routine[0]![2];
         a.vitesse = 0;
@@ -449,7 +470,9 @@ export class VueHabitants {
       (id) => parId.get(id)?.fil.heure(t) ?? t,
       (id) => {
         const a = parId.get(id);
-        return a?.pivot.isEnabled() ? { pivot: a.pivot, place: a.objet } : null;
+        return a?.pivot.isEnabled() || a?.reaction?.depose
+          ? { pivot: a.pivot, place: a.objet, depose: a.reaction?.depose }
+          : null;
       },
     );
   }
@@ -479,17 +502,19 @@ export class VueHabitants {
     const pr = a.h.profil;
     let lacet = 0.25 * pr.amplitude * Math.sin(t * 0.37 + a.h.phase * 20);
     let site = pr.tete + (a.acte === 'regarder' ? 0.55 : 0);
-    if (joueur && joueur.corps === a.corps && a.d < PNJ.regard_m) {
-      const v = sub(joueur.oeil, add(a.p, scale(a.haut, 1.02 * a.h.echelle)));
+    const vu = a === this.enParole ? undefined : a.reaction?.oeil;
+    const oeil = vu ?? (joueur?.corps === a.corps && a.d < PNJ.regard_m ? joueur.oeil : null);
+    if (oeil) {
+      const v = sub(oeil, add(a.p, scale(a.haut, 1.02 * a.h.echelle)));
       const droite = cross(a.haut, a.avant);
       const l = Math.atan2(dot(v, droite), dot(v, a.avant));
-      const envie = a === this.enParole ? 1 : pr.curiosite;
+      const envie = a === this.enParole || vu ? 1 : pr.curiosite;
       if (Math.abs(l) < 1.9) {
         const k = envie > 0.35 ? 1 : 0;
         const max = PNJ.regardMax_rad;
         lacet += (Math.max(-max, Math.min(max, l)) - lacet) * k;
         const s = Math.atan2(dot(v, a.haut), Math.hypot(dot(v, droite), dot(v, a.avant)));
-        site += (Math.max(-0.5, Math.min(0.6, s)) - site) * k;
+        site += (Math.max(-0.5, Math.min(vu ? 0.95 : 0.6, s)) - site) * k;
       }
     }
     const k = Math.min(1, dt * 4);

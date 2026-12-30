@@ -1774,6 +1774,73 @@ export const GESTES = {
   paliersLoin: 30,
 } as const;
 
+// [reactions] — réactions des habitants et dernier soir (EVO-18d, docs/GESTES.md).
+export const REACTIONS = {
+  /** Demi-largeur d'un habitant contre un mur (m). */
+  rayonCorps_m: 0.26,
+  /** Nasse en l'air à moins de tant (à plat, au-dessus) : on recule jusqu'à `recul_m` (m). */
+  nassePres_m: 7,
+  nasseHaute_m: 14,
+  recul_m: 9,
+  /** On attend au plus tant qu'elle libère la place (s) ; on lâche alors son outil tant de fois plus vite. */
+  ecarte_s: 45,
+  hate: 2.5,
+  /** Décollage : vu jusqu'à cette distance (m). */
+  decollage_m: 120,
+  /** Nasse posée : enfants appelés, à quelle distance (m), combien de temps (s), rond laissé autour (m). */
+  enfants_m: 48,
+  appel_s: 40,
+  rond_m: 4.6,
+  /** Recherche des chemins vers elle : maille (m), cases explorées par image. */
+  maille_m: 0.75,
+  casesParImage: 6,
+  /** Le joueur heurte quelqu'un : distance (m), allure (m/s), écart fait (m). */
+  heurt_m: 0.75,
+  course_ms: 5.5,
+  ecartHeurt_m: 1.4,
+  /** Lampe dans les yeux : portée (m), délai (s), plus longue gêne (s). */
+  lampe_m: 5,
+  lampe_s: 0.4,
+  ebloui_s: 9,
+  /** Regarder travailler : portée (m), délai (s). */
+  travail_m: 4.5,
+  travail_s: 8,
+  /** Cornet : portée (m), plus longue écoute (s). */
+  cornet_m: 18,
+  cornet_s: 14,
+  /** Tout le monde ne réagit pas à la même seconde (s). */
+  etalement_s: 2.5,
+  /** Délai avant de réagir de nouveau à la même chose (s). */
+  repos_s: {
+    nasse_pres: 4,
+    bouscule: 6,
+    lampe: 5,
+    nasse_posee: 60,
+    decollage: 20,
+    cornet: 45,
+    travail: 60,
+    eclat: 30,
+    lumiere: 60,
+    puits: 60,
+  },
+} as const;
+
+// [soir] — le dernier soir, de l'avertissement à la supernova (EVO-18d).
+export const SOIR = {
+  /** L'avertissement de la Veilleuse (s) : le même que dans `universe.json`, un test le vérifie. */
+  debut_s: 1200,
+  /** Chacun s'arrête et lève les yeux : étalement du départ, durée, part propre à chacun (s). */
+  etalement_s: 2.5,
+  arret_s: 4.5,
+  arretPropre_s: 3,
+  /** Voisins à cette distance : ils peuvent se prendre la main (m). */
+  mainMin_m: 0.45,
+  mainMax_m: 0.75,
+  /** Une réplique s'entend jusque-là (m), et se dit encore avec ce retard (s). */
+  entendre_m: 12,
+  repliqueRetard_s: 5,
+} as const;
+
 // [diegese] — informations portées par des objets : bracelet, carnet, ruban, verrière, étiquettes.
 export const DIEGESE = {
   /** Oxygène restant (s) : l'alerte commence, puis presse (buée, tintement). */
