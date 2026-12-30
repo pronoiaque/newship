@@ -1,5 +1,17 @@
 import { type Vec3, add, normalize, scale, v3 } from '../physics/vec3';
 import { Modele, anneau, courbe } from './maillage';
+import { lisse } from './personnage';
+import {
+  MAILLE,
+  MAIN,
+  MAIN_REPOS,
+  MAIN_TIENT,
+  poser,
+  sculpterDoigts,
+  sculpterMain,
+  SUR_PLACE,
+} from './main';
+import type { PlaceMain } from './main';
 import type { Matiere } from './nasse';
 
 /**
@@ -24,12 +36,6 @@ export const CADRAN = {
 
 type Objet = Modele<MatiereObjet>;
 
-/** Doigt : tube effilé, bout rond. */
-function doigt(m: Objet, pts: readonly Vec3[], r: number): void {
-  m.tube('peau', courbe(pts, 5), (k) => r * (1 - 0.18 * k), 9);
-  m.bloc('peau', pts[pts.length - 1]!, v3(r * 0.82, r * 0.82, r * 0.82), undefined, 1, 8);
-}
-
 /** Avant-bras et manche, de la main vers le coude. */
 function avantBras(m: Objet, main: Vec3, coude: Vec3): void {
   const a = (k: number): Vec3 => add(scale(main, 1 - k), scale(coude, k));
@@ -37,6 +43,13 @@ function avantBras(m: Objet, main: Vec3, coude: Vec3): void {
   m.tube('tissu_bleu', [a(0.2), a(0.3), a(0.6), a(1)], (k) => 0.04 + 0.014 * k, 14);
   m.tube('osier_fonce', [a(0.19), a(0.215)], 0.043, 14);
 }
+
+/** Miroir d'une main droite : doigts vers +x, dos vers l'œil, pouce vers le bas. */
+const MAIN_BRACELET: PlaceMain = {
+  p: v3(-0.1, 0.002, 0.052),
+  axes: [v3(0, 0, -1), v3(0, -1, 0), v3(-1, 0, 0)],
+  miroir: true,
+};
 
 /** Bracelet au poignet gauche, main à droite, coude à gauche. */
 export function construireBracelet(): Objet {
@@ -69,7 +82,7 @@ export function construireBracelet(): Objet {
   for (const x of [-0.045, -0.03, 0.03, 0.045])
     m.tube('osier', anneau(v3(x, 0, 0.052), v3(0, 0.036), v3(0, 0, 0.036), 26), 0.007, 7, true, 8);
   const bras = [v3(-0.09, -0.002, 0.054), v3(0, 0, 0.054), v3(0.105, 0.002, 0.052)];
-  m.tube('peau', courbe(bras, 5), (k) => 0.036 - 0.008 * k, 14);
+  m.tube('peau', courbe(bras, 5), (k) => 0.035 - 0.0105 * lisse(0.6, 1, k), 14);
   m.tube(
     'tissu_bleu',
     courbe([v3(-0.08, -0.002, 0.054), v3(-0.2, -0.012, 0.062), v3(-0.5, -0.07, 0.1)], 6),
@@ -77,16 +90,18 @@ export function construireBracelet(): Objet {
     16,
   );
   m.tube('osier_fonce', [v3(-0.084, -0.002, 0.054), v3(-0.074, -0.002, 0.054)], 0.046, 16);
-  // Main : paume, pouce, deux doigts un peu repliés.
-  m.bloc('peau', v3(0.14, 0.002, 0.05), v3(0.048, 0.034, 0.02), undefined, 0.8, 14);
-  doigt(m, [v3(0.165, 0.016, 0.048), v3(0.215, 0.02, 0.046), v3(0.262, 0.012, 0.062)], 0.0145);
-  doigt(m, [v3(0.165, -0.014, 0.05), v3(0.215, -0.02, 0.05), v3(0.258, -0.026, 0.07)], 0.0145);
-  doigt(m, [v3(0.115, 0.024, 0.045), v3(0.142, 0.056, 0.038), v3(0.176, 0.07, 0.044)], 0.0145);
+  // Main gauche, dos vers l'œil : son pouce est en bas quand on lit le cadran.
+  sculpterMain(m, MAIN_BRACELET, MAIN_REPOS.pouce, MAIN_REPOS);
   return m;
 }
 
 /** Longueurs du bras et de l'avant-bras droits (m), jointures des doigts dans le repère de la main. */
-export const BRAS_DROIT = { bras: 0.3, avant: 0.28, phalange1: 0.086, phalange2: 0.044 } as const;
+export const BRAS_DROIT = {
+  bras: 0.3,
+  avant: 0.28,
+  phalange1: MAIN.jointures,
+  phalange2: MAIN.phalanges[0],
+} as const;
 
 /**
  * Bras droit du joueur à pied, en pièces articulées. Chacune s'étend le long de +z depuis son
@@ -96,7 +111,7 @@ export function construireBrasDroit(): Record<
   'bras' | 'avant' | 'main' | 'doigts' | 'bouts',
   Objet
 > {
-  const { bras: L1, avant: L2, phalange2: P2 } = BRAS_DROIT;
+  const { bras: L1, avant: L2 } = BRAS_DROIT;
   const p = { bras: new Modele(), avant: new Modele(), main: new Modele(), doigts: new Modele(), bouts: new Modele() } as Record<'bras' | 'avant' | 'main' | 'doigts' | 'bouts', Objet>; // prettier-ignore
   p.bras.tube(
     'tissu_bleu',
@@ -118,26 +133,10 @@ export function construireBrasDroit(): Record<
     (k) => 0.025 - 0.003 * k,
     12,
   );
-  p.main.bloc('peau', v3(0, 0, 0.045), v3(0.018, 0.033, 0.048), undefined, 0.8, 14);
-  doigt(
-    p.main,
-    [v3(-0.004, 0.024, 0.02), v3(-0.012, 0.052, 0.044), v3(-0.022, 0.06, 0.078)],
-    0.0128,
-  );
-  for (const y of [-0.0155, 0.0155]) {
-    p.doigts.tube(
-      'peau',
-      [v3(0, y, -0.008), v3(0, y * 1.05, P2 / 2), v3(0, y * 1.1, P2)],
-      0.0135,
-      9,
-    );
-    p.doigts.bloc('peau', v3(0, y * 1.1, P2), v3(0.0133, 0.0133, 0.0133), undefined, 1, 8);
-    doigt(
-      p.bouts,
-      [v3(0, y * 1.1, 0), v3(-0.002, y * 1.1, 0.02), v3(-0.006, y * 1.05, 0.04)],
-      0.0131,
-    );
-  }
+  // Teintée comme la main : une seule variante du shader de peau, rien n'apparaît en retard.
+  p.avant.part('peau').couleurs = [];
+  sculpterMain(p.main, SUR_PLACE, 0.25);
+  sculpterDoigts(p.doigts, p.bouts);
   return p;
 }
 
@@ -168,12 +167,15 @@ export function construireCadran(): Modele<Surface> {
 
 /** Main qui tient un bord : pouce devant, paume et doigts derrière. `c` = −1 gauche, 1 droite. */
 function tenir(m: Objet, bord: Vec3, c: number): void {
-  const p = (x: number, y: number, z: number): Vec3 => add(bord, v3(c * x, y, z));
-  m.bloc('peau', p(0.03, -0.03, 0.022), v3(0.03, 0.036, 0.022), undefined, 0.8, 12);
-  doigt(m, [p(0.032, -0.03, 0.005), p(0.016, -0.004, -0.014), p(-0.006, 0.022, -0.017)], 0.013);
-  for (const y of [-0.012, 0.018])
-    doigt(m, [p(0.03, y, 0.026), p(0, y + 0.004, 0.03), p(-0.03, y + 0.004, 0.022)], 0.012);
-  avantBras(m, p(0.045, -0.055, 0.028), p(0.17, -0.34, 0.03));
+  // Doigts vers le milieu de l'objet et un peu vers le haut, paume vers l'œil.
+  const z = normalize(v3(-0.86, 0.5, 0));
+  const place: PlaceMain = {
+    p: add(v3(c * bord.x, bord.y, bord.z), v3(0.06, -0.05, 0.037)),
+    axes: [v3(0, 0, 1), v3(z.y, -z.x, 0), z],
+    miroir: c < 0,
+  };
+  sculpterMain(m, place, MAIN_TIENT.pouce, MAIN_TIENT, MAILLE.tenue);
+  avantBras(m, poser(place, v3(0, 0, -0.004)), add(bord, v3(c * 0.19, -0.34, 0.03)));
 }
 
 export function construireCarnet(): { objet: Objet; feuille: Modele<Surface> } {
