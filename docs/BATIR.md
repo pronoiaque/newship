@@ -249,6 +249,13 @@ Six bâtiments sur Osier, dans `src/monde/batir/vanniers/`. On y va avec `?aller
 - La nuit, la salle du musée est sombre hors du halo des lanternes.
 - Un talus très raide ferme l'arrière du musée : on n'en fait pas le tour.
 
+### Les maisons-paniers et la Hune (EVO-18e)
+
+`vanniers/panier.ts` pose un intérieur dans les onze maisons-paniers et dans la Hune, que le village avait déjà
+bâties : `raccord_m: 0`, on ne touche pas au sol. `interieurPanier` prend une fiche par maison (lits, bancs, toile de
+la porte, ce qui traîne). Ces plans, et ceux de 17b, donnent aussi les chemins des habitants : voir
+`docs/GESTES.md`, « La vie chez soi ».
+
 ## Mesures
 
 | Quoi | Valeur |

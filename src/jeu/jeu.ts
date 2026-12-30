@@ -289,6 +289,7 @@ export class Jeu {
         this.lieux,
         preReglages,
       );
+    if (this.habitants) this.habitants.accueil.dire = (h, x) => this.dire(h, x);
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);
@@ -958,6 +959,14 @@ export class Jeu {
     return this.habitants?.aPortee(j.etat.corps, j.etat.p, j.cap) ?? null;
   }
 
+  /** Une phrase d'habitant : sa voix, et le ruban à côté de lui. */
+  private dire(h: Habitant, texte: string): void {
+    this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
+    const dit = this.audio.parler(h.id, h.voix, [texte]);
+    const duree = Math.max(PNJ.replique_s, dit + VOIX.marge_s);
+    this.ui.sousTitrer(`${h.nom} : ${texte}`, duree * 1000);
+  }
+
   /** Un échange avec un habitant : une rumeur nouvelle s'il en a, sinon il bavarde. */
   private parler(h: Habitant): void {
     const t = this.horloge.t;
@@ -985,10 +994,7 @@ export class Jeu {
       dits.push(r.texte);
     }
     this.habitants?.parlerA(h);
-    this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
-    const dit = this.audio.parler(h.id, h.voix, [r.texte]);
-    const duree = Math.max(PNJ.replique_s, dit + VOIX.marge_s);
-    this.ui.sousTitrer(`${h.nom} : ${r.texte}`, duree * 1000);
+    this.dire(h, r.texte);
     if (r.apprend) {
       this.savoir.apprendre([r.apprend], t, lieu?.id ?? null);
       this.ui.annoncer(this.savoir.texte(r.apprend), 'savoir');

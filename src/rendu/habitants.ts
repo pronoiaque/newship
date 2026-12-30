@@ -22,6 +22,7 @@ import { Journees, type Moment, orienter } from '../pnj/journee';
 import { Fil, type Proposition, arbitrer, suspend } from '../pnj/priorite';
 import { Reseau, versPoint } from '../pnj/reseau';
 import type { Routines } from '../pnj/routine';
+import { Accueil } from '../pnj/foyers/accueil';
 import { Portier } from '../pnj/foyers/portes';
 import { chargerAsset } from './assets/chargeur';
 import { type PisteClip, clePiste, memes, posesTenues } from './pistes';
@@ -119,7 +120,8 @@ export class VueHabitants {
   /** Réactions branchées sur le village (EVO-18d). */
   readonly reactions: SourceDePropositions[] = [];
   private readonly objets: VueObjets;
-  /** La vie chez soi (EVO-18e) : portes, lanternes. */
+  /** La vie chez soi (EVO-18e) : portes, accueil, lanternes. */
+  readonly accueil: Accueil;
   private readonly portier: Portier;
   private readonly foyers: VueFoyers;
   /** Temps passé aux gestes sur la dernière image (ms), pour le banc. */
@@ -165,8 +167,10 @@ export class VueHabitants {
     this.materiau = m;
     this.objets = new VueObjets(scene, this.journees, () => this.racines('osier'));
     const batis = monde.formes.get('osier')!.batis!;
+    this.accueil = new Accueil(batis, this.journees);
     this.portier = new Portier(batis, this.journees.passages);
     this.foyers = new VueFoyers(scene, batis, () => this.racines('osier'));
+    this.reactions.push(this.accueil.proposer);
     this.avantClips = scene.onBeforeAnimationsObservable.add(() => this.rendrePoses());
     this.observateur = scene.onAfterAnimationsObservable.add(() => this.animerActifs());
     void this.charger(lieux);
@@ -358,6 +362,7 @@ export class VueHabitants {
     if (t < this.tPrec) {
       for (const a of this.avatars) a.fil.retard = 0;
       this.portier.reinitialiser();
+      this.accueil.reinitialiser();
     }
     this.tPrec = t;
     const village = this.monde.formes.village!;
