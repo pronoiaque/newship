@@ -227,7 +227,9 @@ fenêtre, coffre et étagère. Un geste assis demande une place `assise`.
 - Le joueur ne peut pas s'asseoir sur le siège offert.
 - Les dormeurs gardent un peu de blanc de l'œil : la paupière des modèles ne se ferme pas en entier.
 - Le geste de pousser la porte ne se fait que les mains libres, et on le devine à peine.
-- Dans un panier, on se frôle : jusqu'à 0,27 m entre celui qui passe et celui qui est assis.
+- Dans une maison-panier, on se frôle : 0,27 m entre celui qui passe et celui qui est assis, 0,19 m une fois chez Jonc.
+- Coût des gestes au repas chez Liane, dans le jeu : 0,50 ms par image en médiane, 0,90 ms au plus (machine sans carte
+  graphique). Pas mesuré sur Intel HD 520.
 - Les maisons sont vides presque toute la journée : les métiers de 18b occupent tout le monde jusque vers 16:00.
 - La lanterne n'éclaire pas la pièce : c'est un globe lumineux, sans source de lumière.
 - Les phrases d'accueil n'ont pas de voix enregistrée.
