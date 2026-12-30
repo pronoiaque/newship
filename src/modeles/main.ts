@@ -46,7 +46,7 @@ export const SUR_PLACE: PlaceMain = { p: v3(), axes: [v3(1), v3(0, 1), v3(0, 0, 
 const ECART = 0.0178;
 const RAYONS = [0.0156, 0.0145, 0.0134, 0.0115] as const;
 /** Épaisseur de la laine. */
-const LAINE = 0.0032;
+export const LAINE = 0.0032;
 /** Finesse du maillage : la main au bracelet est toujours sous les yeux, les autres non. */
 export const MAILLE = { proche: 0.006, tenue: 0.0082 } as const;
 const MAILLE_ONGLE = 0.0036;
@@ -55,7 +55,7 @@ const HAUT_MITAINE = 0.092;
 /** Teintes, en facteur de la matière (peau du joueur, tissu crème). */
 const PAUME: Rgb = [1.3, 1.24, 1.16];
 const ONGLE: Rgb = [1.65, 1.6, 1.5];
-const ECRU: Rgb = [0.88, 0.74, 0.54];
+export const ECRU: Rgb = [0.88, 0.74, 0.54];
 
 const mel = (a: Rgb, b: Rgb, k: number): Rgb => [
   a[0] + (b[0] - a[0]) * k,
@@ -250,46 +250,36 @@ export function sculpterMain(
   lisieres(m, place, laine);
 }
 
+/** Contour fermé d'un champ, vu du centre `c` dans le plan (u, v) ; rayon au plus `max`. */
+export function contour(f: Sdf, c: Vec3, u: Vec3, v: Vec3, n: number, max = 0.06): Vec3[] {
+  return Array.from({ length: n }, (_, i) => {
+    const a = (i / n) * 2 * Math.PI;
+    const d = add(scale(u, Math.cos(a)), scale(v, Math.sin(a)));
+    let t = 0.004;
+    for (let k = 0; k < 40; k++) t += Math.max(-0.002, Math.min(0.006, -f(add(c, scale(d, t)))));
+    return add(c, scale(d, Math.min(t, max)));
+  });
+}
+
+/** Deux axes unitaires du plan perpendiculaire à `n`. */
+export function plan(n: Vec3): [Vec3, Vec3] {
+  const u = normalize(sub(v3(1), scale(n, n.x)));
+  return [u, v3(n.y * u.z - n.z * u.y, n.z * u.x - n.x * u.z, n.x * u.y - n.y * u.x)];
+}
+
 /** Lisérés d'osier au poignet, aux jointures et autour du pouce ; un fil rouge au poignet. */
 function lisieres(m: Objet, place: PlaceMain, laine: { f: Sdf; bout: Vec3; axe: Vec3 }): void {
-  const tour = (
-    f: Sdf,
-    matiere: MatiereObjet,
-    c: Vec3,
-    u: Vec3,
-    v: Vec3,
-    n: number,
-    r: number,
-    max = 0.06,
-  ): void => {
-    // Chaque point part du centre et s'arrête sur la laine.
-    const pts = Array.from({ length: n }, (_, i) => {
-      const a = (i / n) * 2 * Math.PI;
-      const d = add(scale(u, Math.cos(a)), scale(v, Math.sin(a)));
-      let t = 0.004;
-      for (let k = 0; k < 40; k++) t += Math.max(-0.002, Math.min(0.006, -f(add(c, scale(d, t))))); // prettier-ignore
-      return poser(place, add(c, scale(d, Math.min(t, max))));
-    });
-    m.tube(matiere, pts, r, 4, true, 8);
-  };
+  const tour = (matiere: MatiereObjet, pts: Vec3[], r: number): void =>
+    m.tube(matiere, pts.map((p) => poser(place, p)), r, 4, true, 8); // prettier-ignore
   const main: Sdf = (p) => creux(p) - LAINE;
-  tour(main, 'osier_fonce', v3(0, 0, -0.013), v3(1), v3(0, 1), 22, 0.0028);
-  tour(main, 'tissu_rouge', v3(0, 0, -0.004), v3(1), v3(0, 1), 22, 0.0019);
-  tour(main, 'osier_fonce', v3(0, 0, HAUT_MITAINE - 0.002), v3(1), v3(0, 1), 30, 0.0026);
-  const u = normalize(sub(v3(1), scale(laine.axe, laine.axe.x)));
-  const a = laine.axe;
-  const v = v3(a.y * u.z - a.z * u.y, a.z * u.x - a.x * u.z, a.x * u.y - a.y * u.x);
+  const [x, y] = [v3(1), v3(0, 1)];
+  tour('osier_fonce', contour(main, v3(0, 0, -0.013), x, y, 22), 0.0028);
+  tour('tissu_rouge', contour(main, v3(0, 0, -0.004), x, y, 22), 0.0019);
+  tour('osier_fonce', contour(main, v3(0, 0, HAUT_MITAINE - 0.002), x, y, 30), 0.0026);
   // Côté paume, la laine continue : le liséré s'y enfonce au lieu de la suivre.
-  tour(
-    laine.f,
-    'osier_fonce',
-    sub(laine.bout, scale(a, 0.0025)),
-    u,
-    v,
-    18,
-    0.0024,
-    RAYONS_POUCE[1] + LAINE + 0.003,
-  );
+  const c = sub(laine.bout, scale(laine.axe, 0.0025));
+  const max = RAYONS_POUCE[1] + LAINE + 0.003;
+  tour('osier_fonce', contour(laine.f, c, ...plan(laine.axe), 18, max), 0.0024);
 }
 
 /** Les deux doigts du bras articulé : premières phalanges, puis bouts (pivot à l'origine). */

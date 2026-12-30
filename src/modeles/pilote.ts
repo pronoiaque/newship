@@ -1,5 +1,6 @@
 import { type Quat, qAxeAngle, qConj, qMul, qRegard, qRot } from '../physics/quat';
 import { type Vec3, add, cross, dot, length, normalize, scale, sub, v3 } from '../physics/vec3';
+import { ECRU, LAINE, contour, plan } from './main';
 import { MANCHES, NASSE, type PoseManche } from './nasse';
 import { type Rgb, Sculpture, cone, ellipse, fondre, lisse, rgb } from './personnage';
 
@@ -98,6 +99,10 @@ export interface MaillagePilote {
 
 const PEAU = rgb('#b98a5c');
 const PAUME = rgb('#d0a578');
+/** Mitaine : la même qu'à pied (tissu crème teinté d'écru), son osier et son fil rouge. */
+const MITAINE = rgb('#e2d3b0').map((c, i) => c * ECRU[i]!) as Rgb;
+const OSIER = rgb('#6b4526');
+const FIL = rgb('#a2402f');
 const TUNIQUE = rgb('#6f7f52');
 const LISERE = rgb('#c9893c');
 const PANTALON = rgb('#4a4033');
@@ -139,22 +144,83 @@ export function sculpterPilote(maille = 0.008): MaillagePilote {
       cone(autour(68, y + dy * 0.3), autour(122, y + dy * 0.7), 0.0135, 0.0125),
       cone(autour(122, y + dy * 0.7), autour(172, y + dy, 0.036), 0.0125, 0.0112),
     );
-  const mainF = fondre(
+  const paume = fondre(
     0.014,
     ellipse(v3(0.041, 0, -0.018), v3(0.02, 0.04, 0.04)),
     cone(POIGNET, v3(0.04, -0.003, -0.03), 0.0215, 0.024),
-    doigt(0.021, 0.004),
-    doigt(-0.017, -0.004),
+  );
+  const doigts = [doigt(0.021, 0.004), doigt(-0.017, -0.004)] as const;
+  const pouce = fondre(
+    0.006,
     cone(autour(-48, 0.012, 0.044), autour(-108, 0.032, 0.038), 0.0155, 0.013),
     cone(autour(-108, 0.032, 0.038), autour(-168, 0.036, 0.036), 0.013, 0.0112),
   );
+  const mainF = fondre(0.014, paume, ...doigts, pouce);
+  // Mitaine : la laine s'arrête au poignet, aux premières phalanges et au milieu du pouce.
+  const coupe = (deg: number, y: number, sens: 1 | -1): { p: Vec3; n: Vec3 } => {
+    const a = (deg * Math.PI) / 180;
+    return { p: autour(deg, y), n: v3(-Math.sin(a) * sens, 0, Math.cos(a) * sens) };
+  };
+  const auDela = ({ p: o, n }: { p: Vec3; n: Vec3 }, p: Vec3): number => dot(sub(p, o), n);
+  const bord = coupe(44, 0.002, 1);
+  const bordPouce = coupe(-88, 0.026, -1);
+  const versBras = normalize(sub(POIGNET, v3(0.04, -0.003, -0.03)));
+  const poignet = { p: add(POIGNET, scale(versBras, 0.002)), n: versBras };
+  const mainNue = fondre(0.014, paume, ...doigts);
+  const laine = fondre(
+    0.01,
+    (p) => Math.max(mainNue(p) - LAINE, auDela(bord, p), auDela(poignet, p)),
+    (p) => Math.max(pouce(p) - LAINE, auDela(bordPouce, p)),
+  );
   const main = new Sculpture();
   main.champ(mainF, v3(-0.07, -0.07, -0.125), v3(0.08, 0.07, 0.07), maille, (p, n) => {
-    // Paume claire vers le manche ; ongles au bout des doigts.
+    // Paume claire vers le manche.
     const r = Math.hypot(p.x, p.z);
     const vers = -(n.x * p.x + n.z * p.z) / Math.max(r, 1e-4);
     return mel(PEAU, PAUME, 0.8 * lisse(0.1, 0.7, vers));
   });
+  main.retirer((p) => laine(p) + LAINE * 0.8);
+  main.champ(laine, v3(-0.07, -0.07, -0.125), v3(0.08, 0.075, 0.07), maille * 0.85, (p, n) => {
+    const libre = lisse(0, 1, laine(add(p, scale(n, 0.012))) / 0.012);
+    return mel([0, 0, 0], MITAINE, 0.6 + 0.4 * libre);
+  });
+  /** Cordon cousu sur la laine, à `recul` du bord. */
+  const cordon = (
+    b: { p: Vec3; n: Vec3 },
+    recul: number,
+    f: (p: Vec3) => number,
+    c: Rgb,
+    r: number,
+    max?: number,
+  ): void => {
+    const pts = contour(f, sub(b.p, scale(b.n, recul)), ...plan(b.n), 24, max);
+    const N = pts.length;
+    const at = (u: number): Vec3 => {
+      const x = (((u * N) % N) + N) % N;
+      const i = Math.floor(x);
+      return add(scale(pts[i]!, 1 - x + i), scale(pts[(i + 1) % N]!, x - i));
+    };
+    const centre = scale(pts.reduce(add), 1 / N);
+    main.nappe(
+      N,
+      5,
+      (u, v) => {
+        const p = at(u);
+        const d = normalize(sub(p, centre));
+        const a = v * 2 * Math.PI;
+        return add(p, add(scale(d, r * Math.cos(a)), scale(b.n, r * Math.sin(a))));
+      },
+      () => c,
+      -1,
+      undefined,
+      at(0.5),
+    );
+  };
+  const dehors = (p: Vec3): number => mainNue(p) - LAINE;
+  cordon(poignet, 0.001, dehors, OSIER, 0.0028);
+  cordon(poignet, 0.01, dehors, FIL, 0.0019);
+  cordon(bord, 0.002, dehors, OSIER, 0.0026);
+  cordon(bordPouce, 0.002, laine, OSIER, 0.0024, 0.0215);
 
   // --- Bras et avant-bras (os le long de z) : manche de tunique, liseré, poignet nu ---
   const { bras: L1, avantBras: L2 } = PILOTE;
