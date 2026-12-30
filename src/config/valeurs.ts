@@ -1978,3 +1978,30 @@ export const CORNET = {
   oubliRythme_s: 2.5,
   oubliMelodie_s: 10,
 } as const;
+
+/** [foyers] — EVO-18e, la vie chez soi : l'heure de la soirée, et les portes des habitants. */
+export const FOYERS = {
+  /** Le premier rentre ; les autres suivent un à un, à cet écart (s). */
+  retour_s: 1096,
+  ecartRetour_s: 10,
+  /** À cette heure chacun est chez lui, jusqu'à la fin de la boucle (s). */
+  dedans_s: 1240,
+  /** La lanterne, puis à table un à un (s). */
+  lanterne_s: 1184,
+  repas_s: 1204,
+  ecartTable_s: 5,
+  /** Au lit un à un ; on borde un enfant ce temps-là (s). */
+  coucher_s: 1258,
+  ecartLit_s: 7,
+  border_s: 12,
+  /** D'une maison à l'autre, la soirée se décale au plus de tant (s). */
+  decalage_s: 14,
+  /** Une porte s'ouvre à cette distance de son seuil, et se referme derrière soi (m). */
+  ouvre_m: 1.15,
+  ferme_m: 0.75,
+  /** Un joueur entré se voit offrir un siège, puis on n'y revient plus avant qu'il soit ressorti (s). */
+  accueil_s: 5,
+  gronde_s: 4.5,
+  /** Portée à laquelle fouiller un coffre se voit (m). */
+  fouille_m: 0.95,
+} as const;

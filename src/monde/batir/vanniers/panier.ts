@@ -85,10 +85,10 @@ export function interieurPanier(c: Panier): Plan {
     noeuds: [
       { id: 'entree-g', p: [0.7, 0, 0.45] },
       { id: 'entree-d', p: [0.7, 0, -0.45] },
-      { id: 'cote-g', p: [0.12, 0, 0.62] },
-      { id: 'cote-d', p: [0.12, 0, -0.62] },
-      { id: 'fond-g', p: [-0.28, 0, 0.62] },
-      { id: 'fond-d', p: [-0.28, 0, -0.62] },
+      { id: 'cote-g', p: [0.12, 0, 0.58] },
+      { id: 'cote-d', p: [0.12, 0, -0.58] },
+      { id: 'fond-g', p: [-0.28, 0, 0.58] },
+      { id: 'fond-d', p: [-0.28, 0, -0.58] },
     ],
     passages: [
       { de: 'entree.ar', vers: 'entree-g' },

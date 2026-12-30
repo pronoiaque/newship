@@ -1506,6 +1506,28 @@ Gestes écrits par code et objets en main : `docs/GESTES.md`.
 | `GESTES.objetVisible_m` | 90 | portée d'affichage d'un objet posé (m) |
 | `GESTES.paliersLoin` | 30 | foule lointaine : une pose toutes les tant d'images |
 
+### [foyers] — EVO-18e
+
+La vie chez soi : `docs/GESTES.md`, « La vie chez soi ».
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `FOYERS.retour_s` | 1096 | le premier rentre (s dans la boucle) |
+| `FOYERS.ecartRetour_s` | 10 | d'un retour au suivant (s) |
+| `FOYERS.dedans_s` | 1240 | chacun est chez lui, jusqu'à la fin (s) |
+| `FOYERS.lanterne_s` | 1184 | on allume la lanterne (s) |
+| `FOYERS.repas_s` | 1204 | le premier s'assied à table (s) |
+| `FOYERS.ecartTable_s` | 5 | d'un convive au suivant (s) |
+| `FOYERS.coucher_s` | 1258 | le premier se couche (s) |
+| `FOYERS.ecartLit_s` | 7 | d'un coucher au suivant (s) |
+| `FOYERS.border_s` | 12 | border un enfant (s) |
+| `FOYERS.decalage_s` | 14 | décalage le plus grand entre deux maisons (s) |
+| `FOYERS.ouvre_m` | 1.15 | distance du seuil où l'habitant ouvre (m) |
+| `FOYERS.ferme_m` | 0.75 | distance du seuil où il referme derrière lui (m) |
+| `FOYERS.accueil_s` | 5 | durée de l'accueil (s) |
+| `FOYERS.gronde_s` | 4.5 | durée d'une gronderie (s) |
+| `FOYERS.fouille_m` | 0.95 | portée d'un coffre fouillé (m) |
+
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 
 Fiches : `docs/mondes/bourre.md` et `docs/mondes/pelote-fanal.md`.

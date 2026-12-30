@@ -76,6 +76,8 @@ const foyers = z.strictObject({
           }),
         )
         .min(1),
+      accueil: z.string().min(1),
+      gronde: z.string().min(1),
       etapes,
     }),
   ),

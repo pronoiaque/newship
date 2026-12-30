@@ -193,7 +193,8 @@ export const MEUBLES: Readonly<Record<string, Meuble>> = {
       boite('toile_ocre', -0.02, 0.25, 0.45, [0.36, 0.1, 0.22], 0.045),
     ],
     places: [
-      { genre: 'lit', p: [0, 0.3, 0.02], cap: -90 },
+      // Couché côté mur : ce qui est posé au bord y reste.
+      { genre: 'lit', p: [-0.08, 0.3, 0.02], cap: -90 },
       { genre: 'assise', p: [0.16, 0.3, -0.33], cap: 0 },
       { genre: 'assise', p: [0.16, 0.3, 0.33], cap: 0 },
     ],
@@ -215,6 +216,8 @@ export const MEUBLES: Readonly<Record<string, Meuble>> = {
     formes: [
       tourne('bois_clair', 0, 0, [[0, 0.4], [0.26, 0.4]], 0.04), // prettier-ignore
       tourne('osier', 0, 0, [[0.16, 0.02], [0.08, 0.18], [0.14, 0.38]]), // prettier-ignore
+      // Pied de la lanterne ; son globe, qui s'allume le soir, est dessiné par `src/rendu/foyers.ts`.
+      tourne('cuivre', 0, 0, [[0.07, 0.44], [0.06, 0.47], [0.04, 0.5]], 0.01), // prettier-ignore
     ],
   },
   /** Brasero d'argile et sa marmite, assez bas pour la cuisine d'un Vannier. */

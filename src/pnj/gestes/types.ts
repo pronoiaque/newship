@@ -144,6 +144,9 @@ export interface FichierFoyers {
     /** Bâtiment de `src/monde/batir/` où ils vivent. */
     maison: string;
     membres: MembreFoyer[];
+    /** Ce que l'on y dit au visiteur en lui offrant un siège, et s'il fouille. */
+    accueil: string;
+    gronde: string;
     /** Étapes écrites à la main, en plus de la soirée commune à tous. */
     etapes: EtapeGeste[];
   }[];
