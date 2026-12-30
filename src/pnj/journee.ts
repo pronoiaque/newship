@@ -1,6 +1,5 @@
 import foyersJson from '../../content/pnj/foyers.json';
 import metiersJson from '../../content/pnj/metiers.json';
-import scenesJson from '../../content/pnj/scenes.json';
 import { GESTES } from '../config/valeurs';
 import type { Village } from '../monde/village/village';
 import { qRegard } from '../physics/quat';
@@ -9,18 +8,19 @@ import { GESTES_ECRITS } from './gestes/catalogue';
 import { OUTILS } from './gestes/outils';
 import { type Couche, angles, delaiLeve, delaiPrise } from './gestes/pose';
 import { type Repere, compose, inverse } from './gestes/squelette';
-import type {
-  EtapeGeste,
-  FichierFoyers,
-  FichierMetiers,
-  FichierScenes,
-  Geste,
-  Source,
-} from './gestes/types';
+import type { EtapeGeste, FichierFoyers, FichierMetiers, Geste, Source } from './gestes/types';
 import { type Etape, type Habitant, donneesPnj, vitesseMarche } from './habitants';
 import { type PointSentier, type Reseau, versPoint } from './reseau';
 import { type EtatHabitant, Routines } from './routine';
 import { type OuvrageSuivi, construireOuvrages } from './metiers/suivi';
+import {
+  type Part,
+  type SceneEcrite,
+  Scenes,
+  poserPlaces,
+  preparer,
+  scenesEcrites,
+} from './scenes';
 
 export type EtapeSource = EtapeGeste & { source: Extract<Source, 'scene' | 'metier'> };
 
@@ -30,7 +30,7 @@ export function etapesEcrites(): EtapeSource[] {
   return [
     ...(metiersJson as unknown as FichierMetiers).etapes.map(metier),
     ...(foyersJson as unknown as FichierFoyers).foyers.flatMap((f) => f.etapes.map(metier)),
-    ...(scenesJson as unknown as FichierScenes).scenes.flatMap((s) =>
+    ...scenesEcrites().flatMap((s) =>
       s.etapes.map((e): EtapeSource => ({ ...e, source: 'scene' })),
     ),
   ];
@@ -65,6 +65,8 @@ export interface Moment {
   etat: EtatHabitant;
   source: Source;
   couche: Couche | null;
+  /** Sa part dans une scène à plusieurs. */
+  part?: Part;
 }
 
 /** Une visite imposée : être à chaque lieu à l'heure dite, libre après `fin`. */
@@ -154,13 +156,17 @@ export class Journees {
   readonly sieges: { outil: string; echelle: number; place: Repere }[] = [];
   /** Ouvrages évolutifs des métiers (EVO-18b) : établis posés ou objets tenus qui avancent. */
   readonly ouvrages: OuvrageSuivi[] = [];
+  /** Scènes à plusieurs (EVO-18c). */
+  readonly scenes: Scenes;
 
   constructor(
     private readonly reseau: Reseau,
     private readonly village: Village,
     habitants: readonly Habitant[],
     etapes: readonly EtapeSource[] = etapesEcrites(),
+    scenes: readonly SceneEcrite[] = scenesEcrites(),
   ) {
+    poserPlaces(reseau, village, scenes);
     const parId = new Map(habitants.map((h) => [h.id, { ...h }]));
     const siens = (e: EtapeSource): Habitant => {
       const h = parId.get(e.habitant);
@@ -210,6 +216,9 @@ export class Journees {
     }
     this.habitants = habitants.map((h) => parId.get(h.id)!);
     this.routines = new Routines(reseau, village, this.habitants);
+    // Une scène ne se joue que si ses étapes sont dans la journée.
+    const jouees = scenes.filter((s) => s.etapes.every((e) => etapes.some((x) => x.source === 'scene' && x.habitant === e.habitant && x.de === e.de))); // prettier-ignore
+    this.scenes = new Scenes(jouees.map(preparer), reseau, this.routines, (id) => parId.get(id)!);
 
     for (const e of triees) {
       const h = siens(e);
@@ -312,6 +321,11 @@ export class Journees {
   }
 
   a(h: Habitant, t: number): Moment {
+    return this.scenes.jouer(h, t, this.seul(h, t));
+  }
+
+  /** Le moment d'un habitant, sans ce que les autres lui font faire. */
+  private seul(h: Habitant, t: number): Moment {
     const etat = this.routines.a(h, t);
     const s = this.segment(h.id, t);
     if (!s) return { etat, source: 'attente', couche: null };

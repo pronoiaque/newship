@@ -35,6 +35,17 @@ const portage = z.strictObject({
 });
 const etapes = z.array(z.union([poste, portage]));
 
+const ici = z.tuple([z.number(), z.number()]);
+const replique = z.strictObject({
+  habitant: nom,
+  t: heure,
+  texte: nom,
+  a: nom.optional(),
+  ton: nom.optional(),
+  reagit: z.record(nom, nom).optional(),
+  apprend: nom.optional(),
+});
+
 const metiers = z.strictObject({ etapes });
 const scenes = z.strictObject({
   scenes: z.array(
@@ -42,7 +53,31 @@ const scenes = z.strictObject({
       id: nom,
       titre: nom,
       etapes: etapes.min(1),
-      repliques: z.array(z.strictObject({ habitant: nom, t: heure, texte: nom })).optional(),
+      repliques: z.array(replique).optional(),
+      cercle: z
+        .strictObject({
+          pres: nom,
+          centre: ici,
+          places: z.record(nom, ici),
+          ouvert: z.boolean().optional(),
+        })
+        .optional(),
+      duo: z
+        .strictObject({
+          porteurs: z.tuple([nom, nom]),
+          depuis: nom,
+          vers: nom,
+          de: heure,
+          a: heure,
+        })
+        .optional(),
+      accueil: z
+        .strictObject({
+          maniere: z.enum(['saluer', 'taire']),
+          par: nom.optional(),
+          texte: nom.optional(),
+        })
+        .optional(),
     }),
   ),
 });

@@ -20,6 +20,7 @@ import {
 import { Monde } from '../monde/monde';
 import { Horloge } from '../temps/horloge';
 import { Savoir, type Stockage } from './savoir';
+import { ecouterScenes } from './scenes';
 import { VueVillage } from '../rendu/village';
 import { VueHabitants } from '../rendu/habitants';
 import { repondre } from '../pnj/dialogue';
@@ -989,6 +990,7 @@ export class Jeu {
     const dit = this.audio.parler(h.id, h.voix, [r.texte]);
     const duree = Math.max(PNJ.replique_s, dit + VOIX.marge_s);
     this.ui.sousTitrer(`${h.nom} : ${r.texte}`, duree * 1000);
+    this.habitants?.scenes.tenir(duree);
     if (r.apprend) {
       this.savoir.apprendre([r.apprend], t, lieu?.id ?? null);
       this.ui.annoncer(this.savoir.texte(r.apprend), 'savoir');
@@ -1368,6 +1370,7 @@ export class Jeu {
         ? { corps: v.etat.corps, p: v.etat.p }
         : { corps: jv.etat.corps, p: jv.oeil() },
     );
+    if (!this.enPause && !this.journal.visible) ecouterScenes(this, t);
     // Les manches montrent ce que reçoit le vaisseau, souris comprise.
     const cmd = this.pilote.actif
       ? this.commandes

@@ -1506,6 +1506,29 @@ Gestes écrits par code et objets en main : `docs/GESTES.md`.
 | `GESTES.objetVisible_m` | 90 | portée d'affichage d'un objet posé (m) |
 | `GESTES.paliersLoin` | 30 | foule lointaine : une pose toutes les tant d'images |
 
+### [scenes] — EVO-18c
+
+Scènes à plusieurs : `docs/GESTES.md`.
+
+| Clé | Valeur | Rôle |
+|---|---|---|
+| `SCENES.debit_cps` | 14 | débit d'une phrase (caractères/s) |
+| `SCENES.souffle_s` | 1.4 | ajouté à chaque phrase (s) |
+| `SCENES.silence_s` | 0.8 | silence entre deux tours de parole (s) |
+| `SCENES.reagitAvant_s` | 1.2 | la réaction commence avant la fin de la phrase (s) |
+| `SCENES.reagit_s` | 2 | durée d'une réaction (s) |
+| `SCENES.approche_m` | 3.2 | on remarque le joueur (m) |
+| `SCENES.entendre_m` | 6.5 | il entend les phrases (m) |
+| `SCENES.saluer_s` | 4 | on le salue (s) |
+| `SCENES.taire_s` | 5 | on se tait (s) |
+| `SCENES.reprise_s` | 1.5 | la scène reprend après une conversation (s) |
+| `SCENES.ecart_s` | 0.25 | écart d'heure toléré entre participants (s) |
+| `SCENES.attente_s` | 40 | attente d'un retardataire au plus (s) |
+| `SCENES.ecoute` | 3 | phrases entendues d'affilée avant de retenir une rumeur |
+| `SCENES.ecartPorteurs_m` | 2.2 | écart entre deux porteurs (m) |
+| `SCENES.depassePerche_m` | 0.35 | dépassement de la perche à chaque bout (m) |
+| `SCENES.margePorteurs_m` | 5 | du point du sentier au départ et à l'arrivée (m) |
+
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 
 Fiches : `docs/mondes/bourre.md` et `docs/mondes/pelote-fanal.md`.

@@ -1774,6 +1774,34 @@ export const GESTES = {
   paliersLoin: 30,
 } as const;
 
+// [scenes] — les scènes à plusieurs (EVO-18c, docs/GESTES.md).
+export const SCENES = {
+  /** Débit d'une phrase (caractères par seconde), souffle ajouté, et silence entre deux tours (s). */
+  debit_cps: 14,
+  souffle_s: 1.4,
+  silence_s: 0.8,
+  /** Réaction de qui écoute : elle commence avant la fin de la phrase, et dure (s). */
+  reagitAvant_s: 1.2,
+  reagit_s: 2,
+  /** On remarque le joueur à cette distance ; on l'entend parler, et lui les autres, à celle-là (m). */
+  approche_m: 3.2,
+  entendre_m: 6.5,
+  /** Saluer, ou se taire en le regardant (s). */
+  saluer_s: 4,
+  taire_s: 5,
+  /** Après une conversation avec le joueur, la scène reprend (s). */
+  reprise_s: 1.5,
+  /** Écart d'heure toléré entre participants, et attente d'un retardataire au plus (s). */
+  ecart_s: 0.25,
+  attente_s: 40,
+  /** Phrases entendues d'affilée avant de retenir une rumeur. */
+  ecoute: 3,
+  /** Deux porteurs : écart sur le chemin, dépassement de la charge à chaque bout, marge aux bouts (m). */
+  ecartPorteurs_m: 2.2,
+  depassePerche_m: 0.35,
+  margePorteurs_m: 5,
+} as const;
+
 // [diegese] — informations portées par des objets : bracelet, carnet, ruban, verrière, étiquettes.
 export const DIEGESE = {
   /** Oxygène restant (s) : l'alerte commence, puis presse (buée, tintement). */

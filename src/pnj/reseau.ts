@@ -37,16 +37,27 @@ export class Reseau {
   private readonly voisins = new Map<string, { vers: string; arete: number; l: number }[]>();
   private readonly cache = new Map<string, Trajet>();
 
-  constructor(readonly d: DonneesSentiers = sentiersJson as unknown as DonneesSentiers) {
-    d.aretes.forEach((e, i) => {
-      let l = 0;
-      for (let k = 1; k < e.pts.length; k++) l += dist(e.pts[k - 1]!, e.pts[k]!);
-      for (const [x, y] of [
-        [e.a, e.b],
-        [e.b, e.a],
-      ] as const)
-        this.voisins.set(x, [...(this.voisins.get(x) ?? []), { vers: y, arete: i, l }]);
-    });
+  readonly d: DonneesSentiers;
+
+  constructor(d: DonneesSentiers = sentiersJson as unknown as DonneesSentiers) {
+    this.d = { noeuds: { ...d.noeuds }, aretes: [...d.aretes] };
+    d.aretes.forEach((e, i) => this.brancher(e, i));
+  }
+
+  private brancher(e: AreteSentier, i: number): void {
+    let l = 0;
+    for (let k = 1; k < e.pts.length; k++) l += dist(e.pts[k - 1]!, e.pts[k]!);
+    for (const [x, y] of [
+      [e.a, e.b],
+      [e.b, e.a],
+    ] as const)
+      this.voisins.set(x, [...(this.voisins.get(x) ?? []), { vers: y, arete: i, l }]);
+  }
+
+  /** Ajoute le chemin `pts`, d'un point connu à `id`, au dernier point (places des scènes). */
+  relier(depuis: string, id: string, pts: PointSentier[]): void {
+    this.d.noeuds[id] = pts[pts.length - 1]!;
+    this.brancher({ a: depuis, b: id, pts }, this.d.aretes.push({ a: depuis, b: id, pts }) - 1);
   }
 
   point(id: string): PointSentier {

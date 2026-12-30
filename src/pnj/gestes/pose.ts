@@ -164,7 +164,7 @@ export function appliquer(
   }
   const g = c.geste;
   const w = avancement(c);
-  const [a, b, k] = encadrer(g, c.t * r.profil.tempo);
+  const [a, b, k] = encadrer(g, c.t * (g.ensemble ? 1 : r.profil.tempo));
   pose.calculer();
 
   // Les chevilles restent où l'animation de fond les met, même si le bassin descend.

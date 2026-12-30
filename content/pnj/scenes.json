@@ -1,1 +1,1814 @@
-{ "scenes": [] }
+{
+  "scenes": [
+    {
+      "id": "adieux",
+      "titre": "Avant le grand vol",
+      "cercle": {
+        "pres": "place_1",
+        "centre": [
+          1.3,
+          2.2
+        ],
+        "places": {
+          "villageois_16": [
+            0.75,
+            0.41
+          ],
+          "villageois_32": [
+            -0.73,
+            0.44
+          ],
+          "villageois_39": [
+            -0.02,
+            -0.85
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer",
+        "par": "villageois_39",
+        "texte": "Ah, voilà notre pilote ! On parlait de toi, en bien, presque."
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "villageois_16",
+          "lieu": "adieux.villageois_16",
+          "de": 45,
+          "a": 95,
+          "geste": "scene_ecouter",
+          "vers": "adieux"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_32",
+          "lieu": "adieux.villageois_32",
+          "de": 45,
+          "a": 95,
+          "geste": "scene_ecouter",
+          "vers": "adieux"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_39",
+          "lieu": "adieux.villageois_39",
+          "de": 45,
+          "a": 95,
+          "geste": "scene_ecouter",
+          "vers": "adieux"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_32",
+          "t": 48,
+          "texte": "C’est aujourd’hui, le grand vol. J’ai balayé la place deux fois.",
+          "a": "villageois_16"
+        },
+        {
+          "habitant": "villageois_16",
+          "t": 55.0,
+          "texte": "Tu crois que ça se voit, de là-haut ?",
+          "a": "villageois_32",
+          "reagit": {
+            "villageois_39": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_39",
+          "t": 60.1,
+          "texte": "Moi, j’ai mis de la résine de côté. Au cas où la Nasse reviendrait en deux morceaux.",
+          "a": "villageois_16",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_16": "rire",
+            "villageois_32": "non"
+          }
+        },
+        {
+          "habitant": "villageois_32",
+          "t": 68.5,
+          "texte": "Ne dis pas ça ! Jonc a vérifié chaque nœud.",
+          "a": "villageois_39",
+          "ton": "refuser",
+          "reagit": {
+            "villageois_39": "hausser"
+          }
+        },
+        {
+          "habitant": "villageois_16",
+          "t": 74.0,
+          "texte": "Jonc a surtout vérifié sa sieste.",
+          "a": "villageois_32",
+          "reagit": {
+            "villageois_32": "rire",
+            "villageois_39": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_39",
+          "t": 78.8,
+          "texte": "On ira tous faire signe. Même ma marmite.",
+          "a": "villageois_32",
+          "ton": "large",
+          "reagit": {
+            "villageois_16": "oui",
+            "villageois_32": "oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "perche",
+      "titre": "Deux porteurs pour une longue perche",
+      "duo": {
+        "porteurs": [
+          "villageois_17",
+          "villageois_28"
+        ],
+        "depuis": "ateliers",
+        "vers": "place_1",
+        "de": 142,
+        "a": 208
+      },
+      "accueil": {
+        "maniere": "saluer"
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "villageois_17",
+          "lieu": "perche.villageois_17.depart",
+          "de": 118,
+          "a": 142,
+          "geste": "scene_ecouter"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_17",
+          "lieu": "perche.villageois_17.arrivee",
+          "de": 208,
+          "a": 224,
+          "geste": "scene_ecouter"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_28",
+          "lieu": "perche.villageois_28.depart",
+          "de": 118,
+          "a": 142,
+          "geste": "scene_ecouter"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_28",
+          "lieu": "perche.villageois_28.arrivee",
+          "de": 208,
+          "a": 224,
+          "geste": "scene_ecouter"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_17",
+          "t": 121,
+          "texte": "Tu prends derrière. Et tu regardes où je vais.",
+          "a": "villageois_28"
+        },
+        {
+          "habitant": "villageois_28",
+          "t": 126.7,
+          "texte": "Je ne vois que ton dos.",
+          "a": "villageois_17"
+        },
+        {
+          "habitant": "villageois_17",
+          "t": 142.8,
+          "texte": "Doucement ! On n’est pas à la course.",
+          "a": "villageois_28"
+        },
+        {
+          "habitant": "villageois_28",
+          "t": 151.9,
+          "texte": "C’est la perche qui avance. Moi, je la suis.",
+          "a": "villageois_17"
+        },
+        {
+          "habitant": "villageois_17",
+          "t": 161.5,
+          "texte": "Attention, ça tourne. Large, large !",
+          "a": "villageois_28"
+        },
+        {
+          "habitant": "villageois_28",
+          "t": 170.5,
+          "texte": "La prochaine fois, on en prend une courte.",
+          "a": "villageois_17"
+        },
+        {
+          "habitant": "villageois_17",
+          "t": 179.9,
+          "texte": "Une courte, ça ne tient pas une toile.",
+          "a": "villageois_28"
+        }
+      ]
+    },
+    {
+      "id": "jeu_gue",
+      "titre": "Le jeu des trois coins, près du gué",
+      "cercle": {
+        "pres": "gue",
+        "centre": [
+          0,
+          5.5
+        ],
+        "places": {
+          "a": [
+            2.6,
+            0
+          ],
+          "b": [
+            -1.3,
+            2.25
+          ],
+          "c": [
+            -1.3,
+            -2.25
+          ],
+          "m": [
+            0,
+            0
+          ]
+        },
+        "ouvert": true
+      },
+      "accueil": {
+        "maniere": "saluer",
+        "par": "villageois_34",
+        "texte": "Tu joues ? Non, tu as les jambes trop longues."
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "liane",
+          "lieu": "jeu_gue.a",
+          "de": 215,
+          "a": 230,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "liane",
+          "lieu": "jeu_gue.b",
+          "de": 234,
+          "a": 263,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "liane",
+          "lieu": "jeu_gue.c",
+          "de": 267.5,
+          "a": 278,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_34",
+          "lieu": "jeu_gue.b",
+          "de": 215,
+          "a": 230,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_34",
+          "lieu": "jeu_gue.m",
+          "de": 234,
+          "a": 247,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_34",
+          "lieu": "jeu_gue.c",
+          "de": 251,
+          "a": 263,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_34",
+          "lieu": "jeu_gue.m",
+          "de": 267.5,
+          "a": 278,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_40",
+          "lieu": "jeu_gue.m",
+          "de": 215,
+          "a": 230,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_40",
+          "lieu": "jeu_gue.a",
+          "de": 234,
+          "a": 247,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_40",
+          "lieu": "jeu_gue.m",
+          "de": 251,
+          "a": 263,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_40",
+          "lieu": "jeu_gue.b",
+          "de": 267.5,
+          "a": 278,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_19",
+          "lieu": "jeu_gue.c",
+          "de": 215,
+          "a": 247,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_19",
+          "lieu": "jeu_gue.a",
+          "de": 251,
+          "a": 278,
+          "geste": "scene_sautiller",
+          "vers": "jeu_gue"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "liane",
+          "t": 217,
+          "texte": "Trois coins, quatre joueurs. Celui du milieu compte jusqu’à trois !",
+          "a": "villageois_40"
+        },
+        {
+          "habitant": "villageois_40",
+          "t": 224.2,
+          "texte": "Un, deux, trois… Changez !",
+          "a": "liane"
+        },
+        {
+          "habitant": "villageois_34",
+          "t": 233.1,
+          "texte": "Ah non ! C’était mon coin !",
+          "a": "villageois_40",
+          "reagit": {
+            "liane": "rire",
+            "villageois_40": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_34",
+          "t": 237.5,
+          "texte": "Bon. Un, deux, trois… Changez !",
+          "a": "villageois_19"
+        },
+        {
+          "habitant": "villageois_19",
+          "t": 245.8,
+          "texte": "Mon coin est mieux que l’ancien.",
+          "a": "liane"
+        },
+        {
+          "habitant": "villageois_40",
+          "t": 250.5,
+          "texte": "Je recompte. Un, trois ! Changez !",
+          "a": "villageois_34",
+          "reagit": {
+            "liane": "rire"
+          }
+        },
+        {
+          "habitant": "liane",
+          "t": 261.9,
+          "texte": "Tricheur ! Tu as mangé le deux !",
+          "a": "villageois_40",
+          "reagit": {
+            "villageois_40": "rire",
+            "villageois_19": "rire"
+          }
+        }
+      ]
+    },
+    {
+      "id": "riviere",
+      "titre": "Ce que dit la rivière",
+      "cercle": {
+        "pres": "berge",
+        "centre": [
+          -2,
+          0
+        ],
+        "places": {
+          "villageois_27": [
+            0.45,
+            0.47
+          ],
+          "villageois_11": [
+            -0.45,
+            -0.47
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer"
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "villageois_27",
+          "lieu": "riviere.villageois_27",
+          "de": 250,
+          "a": 300,
+          "geste": "scene_ecouter",
+          "vers": "riviere"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_11",
+          "lieu": "riviere.villageois_11",
+          "de": 250,
+          "a": 300,
+          "geste": "scene_ecouter",
+          "vers": "riviere"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_11",
+          "t": 253,
+          "texte": "La roue tourne moins vite, ce matin.",
+          "a": "villageois_27"
+        },
+        {
+          "habitant": "villageois_27",
+          "t": 258.0,
+          "texte": "C’est ta roue ou c’est la rivière ?",
+          "a": "villageois_11",
+          "reagit": {
+            "villageois_11": "hausser"
+          }
+        },
+        {
+          "habitant": "villageois_11",
+          "t": 262.9,
+          "texte": "La rivière dit que c’est la roue. La roue ne dit rien, elle grince.",
+          "a": "villageois_27",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_27": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_27",
+          "t": 270.1,
+          "texte": "Mets de la graisse de lichen.",
+          "a": "villageois_11",
+          "reagit": {
+            "villageois_11": "non"
+          }
+        },
+        {
+          "habitant": "villageois_11",
+          "t": 274.6,
+          "texte": "J’en ai mis. Les poissons ont tout léché.",
+          "a": "villageois_27",
+          "ton": "hausser",
+          "reagit": {
+            "villageois_27": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_27",
+          "t": 280.0,
+          "texte": "Voilà pourquoi ils glissent si bien.",
+          "a": "villageois_11",
+          "reagit": {
+            "villageois_11": "oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lecon",
+      "titre": "La leçon de tressage",
+      "cercle": {
+        "pres": "place_3",
+        "centre": [
+          0.8,
+          2.9
+        ],
+        "places": {
+          "villageois_8": [
+            1.0,
+            0.31
+          ],
+          "villageois_34": [
+            -0.31,
+            1.0
+          ],
+          "villageois_23": [
+            -1.0,
+            -0.31
+          ],
+          "villageois_40": [
+            0.31,
+            -1.0
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer",
+        "par": "villageois_23",
+        "texte": "Installe-toi. On rate des paniers, c’est très instructif."
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "villageois_8",
+          "lieu": "lecon.villageois_8",
+          "de": 330,
+          "a": 398,
+          "geste": "tresser",
+          "objet": {
+            "id": "lecon-maitre",
+            "outil": "ebauche"
+          },
+          "vers": "lecon"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_34",
+          "lieu": "lecon.villageois_34",
+          "de": 330,
+          "a": 398,
+          "geste": "tresser",
+          "objet": {
+            "id": "lecon-eleve",
+            "outil": "ebauche"
+          },
+          "vers": "lecon"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_23",
+          "lieu": "lecon.villageois_23",
+          "de": 330,
+          "a": 398,
+          "geste": "scene_assis",
+          "vers": "lecon"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_40",
+          "lieu": "lecon.villageois_40",
+          "de": 330,
+          "a": 398,
+          "geste": "scene_assis",
+          "vers": "lecon"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_8",
+          "t": 336,
+          "texte": "Un brin devant, un brin derrière. Et on serre sans étrangler.",
+          "a": "villageois_34",
+          "reagit": {
+            "villageois_34": "oui",
+            "villageois_40": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_34",
+          "t": 342.8,
+          "texte": "Le mien repart tout seul.",
+          "a": "villageois_8",
+          "reagit": {
+            "villageois_40": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_8",
+          "t": 347.0,
+          "texte": "Il ne repart pas, il se souvient. L’osier garde le pli d’hier.",
+          "a": "villageois_34",
+          "reagit": {
+            "villageois_23": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_23",
+          "t": 353.9,
+          "texte": "Mon premier panier perdait ses pommes. Je l’ai appelé passoire.",
+          "a": "villageois_40",
+          "reagit": {
+            "villageois_40": "rire",
+            "villageois_34": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_40",
+          "t": 360.8,
+          "texte": "Et si on se trompe ?",
+          "a": "villageois_8"
+        },
+        {
+          "habitant": "villageois_8",
+          "t": 364.7,
+          "texte": "On défait. Ce qui est noué peut être dénoué, c’est tout le métier.",
+          "a": "villageois_40",
+          "reagit": {
+            "villageois_40": "oui",
+            "villageois_23": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_34",
+          "t": 371.9,
+          "texte": "Regardez, il tient ! Il penche, mais il tient !",
+          "a": "villageois_8",
+          "reagit": {
+            "villageois_40": "applaudir",
+            "villageois_23": "applaudir",
+            "villageois_8": "oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toit",
+      "titre": "La fuite du toit",
+      "cercle": {
+        "pres": "s_jardins",
+        "centre": [
+          -6.3,
+          -1.7
+        ],
+        "places": {
+          "villageois_13": [
+            0.83,
+            0.17
+          ],
+          "villageois_33": [
+            -0.56,
+            0.64
+          ],
+          "villageois_22": [
+            -0.27,
+            -0.81
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer"
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "villageois_13",
+          "lieu": "toit.villageois_13",
+          "de": 360,
+          "a": 412,
+          "geste": "scene_ecouter",
+          "vers": "toit"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_33",
+          "lieu": "toit.villageois_33",
+          "de": 360,
+          "a": 412,
+          "geste": "scene_ecouter",
+          "vers": "toit"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_22",
+          "lieu": "toit.villageois_22",
+          "de": 360,
+          "a": 412,
+          "geste": "scene_ecouter",
+          "vers": "toit"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_33",
+          "t": 363,
+          "texte": "Il pleut dans mon pot. Il n’a pas plu depuis trois jours.",
+          "a": "villageois_13"
+        },
+        {
+          "habitant": "villageois_13",
+          "t": 369.5,
+          "texte": "C’est la rosée. Elle attend que je sois descendu.",
+          "a": "villageois_33",
+          "ton": "montrer",
+          "reagit": {
+            "villageois_33": "non"
+          }
+        },
+        {
+          "habitant": "villageois_22",
+          "t": 375.4,
+          "texte": "Chez moi, j’ai mis un bol dessous. Le toit n’a plus rien dit.",
+          "a": "villageois_33",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_33": "rire",
+            "villageois_13": "refuser"
+          }
+        },
+        {
+          "habitant": "villageois_13",
+          "t": 382.2,
+          "texte": "Un bol n’est pas une réparation !",
+          "a": "villageois_22",
+          "ton": "refuser",
+          "reagit": {
+            "villageois_22": "hausser"
+          }
+        },
+        {
+          "habitant": "villageois_33",
+          "t": 387.0,
+          "texte": "Alors remonte. Moi, je garde le bol.",
+          "a": "villageois_13",
+          "reagit": {
+            "villageois_22": "rire",
+            "villageois_13": "oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clisse",
+      "titre": "La poussière du musée",
+      "cercle": {
+        "pres": "musee",
+        "centre": [
+          -2.4,
+          -0.6
+        ],
+        "places": {
+          "clisse": [
+            0.6,
+            0.25
+          ],
+          "villageois_32": [
+            -0.6,
+            -0.25
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "taire"
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "clisse",
+          "lieu": "clisse.clisse",
+          "de": 404,
+          "a": 450,
+          "geste": "scene_ecouter",
+          "vers": "clisse"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_32",
+          "lieu": "clisse.villageois_32",
+          "de": 404,
+          "a": 450,
+          "geste": "scene_ecouter",
+          "vers": "clisse"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_32",
+          "t": 407,
+          "texte": "Doyenne, j’ai trouvé ce balai neuf. Pour vos vitrines.",
+          "a": "clisse"
+        },
+        {
+          "habitant": "clisse",
+          "t": 413.3,
+          "texte": "Un balai ! Pour des choses plus vieilles que nous tous ?",
+          "a": "villageois_32",
+          "ton": "refuser",
+          "reagit": {
+            "villageois_32": "hausser"
+          }
+        },
+        {
+          "habitant": "villageois_32",
+          "t": 419.7,
+          "texte": "La poussière, elle, est de ce matin.",
+          "a": "clisse",
+          "reagit": {
+            "clisse": "rire"
+          }
+        },
+        {
+          "habitant": "clisse",
+          "t": 424.7,
+          "texte": "Celle-là, tu peux la prendre. L’ancienne, je la connais par son nom.",
+          "a": "villageois_32",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_32": "oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "noeud",
+      "titre": "La dispute du nœud",
+      "cercle": {
+        "pres": "ateliers",
+        "centre": [
+          1,
+          3.9
+        ],
+        "places": {
+          "villageois_17": [
+            0.53,
+            0.67
+          ],
+          "villageois_28": [
+            -0.84,
+            0.12
+          ],
+          "villageois_40": [
+            0.31,
+            -0.79
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer",
+        "par": "villageois_40",
+        "texte": "Ne prends pas parti. Le dernier qui l’a fait balaie encore."
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "villageois_17",
+          "lieu": "noeud.villageois_17",
+          "de": 432,
+          "a": 487,
+          "geste": "scene_corde",
+          "objet": {
+            "id": "corde-noeud",
+            "outil": "scene_corde"
+          },
+          "vers": "noeud"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_28",
+          "lieu": "noeud.villageois_28",
+          "de": 432,
+          "a": 487,
+          "geste": "scene_ecouter",
+          "vers": "noeud"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_40",
+          "lieu": "noeud.villageois_40",
+          "de": 432,
+          "a": 487,
+          "geste": "scene_ecouter",
+          "vers": "noeud"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_28",
+          "t": 437,
+          "texte": "Ce nœud-là, tu l’as fait à l’envers.",
+          "a": "villageois_17",
+          "ton": "montrer",
+          "reagit": {
+            "villageois_17": "non"
+          }
+        },
+        {
+          "habitant": "villageois_17",
+          "t": 442.0,
+          "texte": "À l’endroit ! C’est toi qui es du mauvais côté.",
+          "a": "villageois_28",
+          "reagit": {
+            "villageois_28": "refuser",
+            "villageois_40": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_28",
+          "t": 447.8,
+          "texte": "Ma mère le passait par-dessous.",
+          "a": "villageois_17",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_17": "non"
+          }
+        },
+        {
+          "habitant": "villageois_17",
+          "t": 452.5,
+          "texte": "Et la toile de ta mère est partie dans la rivière.",
+          "a": "villageois_28",
+          "reagit": {
+            "villageois_28": "hausser",
+            "villageois_40": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_40",
+          "t": 458.5,
+          "texte": "On n’a qu’à tirer dessus. Celui qui lâche a tort.",
+          "a": "villageois_17",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_17": "oui",
+            "villageois_28": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_28",
+          "t": 464.4,
+          "texte": "Il a tenu. C’est un coup de chance.",
+          "a": "villageois_17",
+          "ton": "hausser",
+          "reagit": {
+            "villageois_17": "oui",
+            "villageois_40": "applaudir"
+          }
+        }
+      ]
+    },
+    {
+      "id": "essaim",
+      "titre": "Trois avis sur une ruche",
+      "cercle": {
+        "pres": "ruches",
+        "centre": [
+          1.8,
+          1.8
+        ],
+        "places": {
+          "alfa": [
+            0.78,
+            0.33
+          ],
+          "villageois_3": [
+            -0.68,
+            0.51
+          ],
+          "villageois_4": [
+            -0.1,
+            -0.84
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "taire"
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "alfa",
+          "lieu": "essaim.alfa",
+          "de": 500,
+          "a": 550,
+          "geste": "scene_ecouter",
+          "vers": "essaim"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_3",
+          "lieu": "essaim.villageois_3",
+          "de": 500,
+          "a": 550,
+          "geste": "scene_ecouter",
+          "vers": "essaim"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_4",
+          "lieu": "essaim.villageois_4",
+          "de": 500,
+          "a": 550,
+          "geste": "scene_ecouter",
+          "vers": "essaim"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "alfa",
+          "t": 503,
+          "texte": "Écoutez. Elles bourdonnent plus bas qu’hier.",
+          "a": "villageois_4",
+          "reagit": {
+            "villageois_4": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_4",
+          "t": 508.6,
+          "texte": "Elles sont vieilles, comme moi. On descend d’un ton par an.",
+          "a": "alfa",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_3": "rire",
+            "alfa": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_3",
+          "t": 515.3,
+          "texte": "Hier, une m’a suivi jusqu’à mon lit.",
+          "a": "alfa",
+          "reagit": {
+            "alfa": "oui"
+          }
+        },
+        {
+          "habitant": "alfa",
+          "t": 520.3,
+          "texte": "Tu sentais la menthe. Pour elles, tu étais une fleur mal coiffée.",
+          "a": "villageois_3",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_4": "rire",
+            "villageois_3": "hausser"
+          }
+        },
+        {
+          "habitant": "villageois_4",
+          "t": 527.4,
+          "texte": "Chut. Voilà la reine qui se plaint.",
+          "a": "villageois_3",
+          "reagit": {
+            "villageois_3": "oui",
+            "alfa": "oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rocher",
+      "titre": "Le rocher de Jute",
+      "cercle": {
+        "pres": "place_4",
+        "centre": [
+          1.8,
+          1.8
+        ],
+        "places": {
+          "jute": [
+            0.45,
+            0.47
+          ],
+          "chanvre": [
+            -0.45,
+            -0.47
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer",
+        "par": "chanvre",
+        "texte": "Mm ? Ah. Tu tombes bien, Jute invente."
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "jute",
+          "lieu": "rocher.jute",
+          "de": 540,
+          "a": 588,
+          "geste": "scene_ecouter",
+          "vers": "rocher"
+        },
+        {
+          "type": "poste",
+          "habitant": "chanvre",
+          "lieu": "rocher.chanvre",
+          "de": 540,
+          "a": 588,
+          "geste": "scene_ecouter",
+          "vers": "rocher"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "chanvre",
+          "t": 543,
+          "texte": "Tu t’es endormi aux commandes. Ça arrive.",
+          "a": "jute",
+          "reagit": {
+            "jute": "refuser"
+          }
+        },
+        {
+          "habitant": "jute",
+          "t": 548.4,
+          "texte": "Je n’ai pas cligné des yeux ! J’étais posé là, à manger ma galette.",
+          "a": "chanvre",
+          "ton": "refuser",
+          "reagit": {
+            "chanvre": "hausser"
+          }
+        },
+        {
+          "habitant": "chanvre",
+          "t": 555.6,
+          "texte": "Un rocher tombe. Un autre lui ressemble. Voilà ton mystère.",
+          "a": "jute",
+          "ton": "discuter",
+          "reagit": {
+            "jute": "non"
+          }
+        },
+        {
+          "habitant": "jute",
+          "t": 562.3,
+          "texte": "Sur la lune de Reflux, j’ai vu tomber deux fois le même rocher. Le même, je te dis !",
+          "a": "chanvre",
+          "ton": "large",
+          "apprend": "R-REMOUS",
+          "reagit": {
+            "chanvre": "non"
+          }
+        },
+        {
+          "habitant": "chanvre",
+          "t": 570.7,
+          "texte": "Alors note l’heure, la prochaine fois. Je te croirai par écrit.",
+          "a": "jute",
+          "reagit": {
+            "jute": "oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "repas",
+      "titre": "La bouillie partagée",
+      "cercle": {
+        "pres": "place_2",
+        "centre": [
+          -1.7,
+          1
+        ],
+        "places": {
+          "villageois_39": [
+            0.78,
+            0.54
+          ],
+          "villageois_16": [
+            -0.54,
+            0.78
+          ],
+          "villageois_36": [
+            -0.78,
+            -0.54
+          ],
+          "villageois_32": [
+            0.54,
+            -0.78
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer",
+        "par": "villageois_39",
+        "texte": "Il en reste ! Il en reste toujours, et c’est mauvais signe."
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "villageois_39",
+          "lieu": "repas.villageois_39",
+          "de": 640,
+          "a": 712,
+          "geste": "scene_manger",
+          "objet": {
+            "id": "bol-39",
+            "outil": "scene_bol"
+          },
+          "vers": "repas"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_16",
+          "lieu": "repas.villageois_16",
+          "de": 640,
+          "a": 712,
+          "geste": "scene_manger",
+          "objet": {
+            "id": "bol-16",
+            "outil": "scene_bol"
+          },
+          "vers": "repas"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_36",
+          "lieu": "repas.villageois_36",
+          "de": 640,
+          "a": 712,
+          "geste": "scene_manger",
+          "objet": {
+            "id": "bol-36",
+            "outil": "scene_bol"
+          },
+          "vers": "repas"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_32",
+          "lieu": "repas.villageois_32",
+          "de": 640,
+          "a": 712,
+          "geste": "scene_manger",
+          "objet": {
+            "id": "bol-32",
+            "outil": "scene_bol"
+          },
+          "vers": "repas"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_39",
+          "t": 647,
+          "texte": "Attention, c’est chaud. Et le goût est normal.",
+          "a": "villageois_16"
+        },
+        {
+          "habitant": "villageois_16",
+          "t": 652.7,
+          "texte": "Tu as touillé ça avec la spatule à résine ?",
+          "a": "villageois_39",
+          "reagit": {
+            "villageois_39": "non",
+            "villageois_32": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_39",
+          "t": 658.2,
+          "texte": "Avec sa sœur. Elles se ressemblent beaucoup.",
+          "a": "villageois_16",
+          "reagit": {
+            "villageois_36": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_36",
+          "t": 663.8,
+          "texte": "De mon temps, on mâchait plus longtemps. On parlait moins, aussi.",
+          "a": "villageois_32",
+          "reagit": {
+            "villageois_32": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_32",
+          "t": 670.9,
+          "texte": "Tu parles depuis le début du repas.",
+          "a": "villageois_36",
+          "reagit": {
+            "villageois_16": "rire",
+            "villageois_39": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_36",
+          "t": 675.8,
+          "texte": "Je mâche entre les mots.",
+          "a": "villageois_32",
+          "reagit": {
+            "villageois_32": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_16",
+          "t": 680.0,
+          "texte": "Il en reste ? Ma cuillère a changé d’avis.",
+          "a": "villageois_39",
+          "reagit": {
+            "villageois_39": "oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "limace",
+      "titre": "La limace et le chou",
+      "cercle": {
+        "pres": "jardins",
+        "centre": [
+          2,
+          0
+        ],
+        "places": {
+          "alfa": [
+            0.57,
+            0.31
+          ],
+          "villageois_14": [
+            -0.57,
+            -0.31
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer"
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "alfa",
+          "lieu": "limace.alfa",
+          "de": 720,
+          "a": 768,
+          "geste": "scene_ecouter",
+          "vers": "limace"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_14",
+          "lieu": "limace.villageois_14",
+          "de": 720,
+          "a": 768,
+          "geste": "scene_ecouter",
+          "vers": "limace"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_14",
+          "t": 723,
+          "texte": "Une limace a dormi dans mon chou. Elle a laissé sa couverture.",
+          "a": "alfa",
+          "ton": "discuter",
+          "reagit": {
+            "alfa": "rire"
+          }
+        },
+        {
+          "habitant": "alfa",
+          "t": 729.9,
+          "texte": "Donne-lui la feuille du bas. Elle te laissera le cœur.",
+          "a": "villageois_14",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_14": "non"
+          }
+        },
+        {
+          "habitant": "villageois_14",
+          "t": 736.2,
+          "texte": "On négocie avec les limaces, maintenant ?",
+          "a": "alfa",
+          "ton": "hausser"
+        },
+        {
+          "habitant": "alfa",
+          "t": 741.6,
+          "texte": "Depuis toujours. C’est toi qui viens d’apprendre leur langue.",
+          "a": "villageois_14",
+          "reagit": {
+            "villageois_14": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_14",
+          "t": 748.4,
+          "texte": "Elle a quand même mangé le cœur.",
+          "a": "alfa",
+          "reagit": {
+            "alfa": "hausser"
+          }
+        }
+      ]
+    },
+    {
+      "id": "joint",
+      "titre": "Le joint de Jonc",
+      "cercle": {
+        "pres": "rampe_pied",
+        "centre": [
+          1.8,
+          -1.8
+        ],
+        "places": {
+          "jonc": [
+            0.45,
+            0.47
+          ],
+          "villageois_25": [
+            -0.45,
+            -0.47
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer"
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "jonc",
+          "lieu": "joint.jonc",
+          "de": 838,
+          "a": 884,
+          "geste": "scene_ecouter",
+          "vers": "joint"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_25",
+          "lieu": "joint.villageois_25",
+          "de": 838,
+          "a": 884,
+          "geste": "scene_ecouter",
+          "vers": "joint"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "villageois_25",
+          "t": 841,
+          "texte": "Ton joint, là. Il a bougé tout seul.",
+          "a": "jonc",
+          "ton": "montrer",
+          "reagit": {
+            "jonc": "oui"
+          }
+        },
+        {
+          "habitant": "jonc",
+          "t": 846.0,
+          "texte": "Il respire. Tant qu’il respire, il tient.",
+          "a": "villageois_25",
+          "reagit": {
+            "villageois_25": "non"
+          }
+        },
+        {
+          "habitant": "villageois_25",
+          "t": 851.4,
+          "texte": "De mon temps, un joint restait mort.",
+          "a": "jonc",
+          "ton": "hausser",
+          "reagit": {
+            "jonc": "rire"
+          }
+        },
+        {
+          "habitant": "jonc",
+          "t": 856.4,
+          "texte": "De ton temps, on volait moins haut que les abeilles.",
+          "a": "villageois_25",
+          "ton": "large",
+          "reagit": {
+            "villageois_25": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_25",
+          "t": 862.6,
+          "texte": "On ne tombait pas de bien haut non plus.",
+          "a": "jonc",
+          "reagit": {
+            "jonc": "oui"
+          }
+        }
+      ]
+    },
+    {
+      "id": "recit",
+      "titre": "Le récit de Raphia",
+      "cercle": {
+        "pres": "place_3",
+        "centre": [
+          0.9,
+          3.4
+        ],
+        "places": {
+          "raphia": [
+            1.47,
+            0.3
+          ],
+          "villageois_31": [
+            0.17,
+            1.49
+          ],
+          "villageois_19": [
+            -1.36,
+            0.62
+          ],
+          "villageois_40": [
+            -1.01,
+            -1.11
+          ],
+          "villageois_39": [
+            0.74,
+            -1.31
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "saluer",
+        "par": "raphia",
+        "texte": "Approche ! L’histoire commence toujours quand quelqu’un arrive."
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "raphia",
+          "lieu": "recit.raphia",
+          "de": 1000,
+          "a": 1078,
+          "geste": "scene_ecouter",
+          "vers": "recit"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_31",
+          "lieu": "recit.villageois_31",
+          "de": 1000,
+          "a": 1078,
+          "geste": "scene_assis",
+          "vers": "recit"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_19",
+          "lieu": "recit.villageois_19",
+          "de": 1000,
+          "a": 1078,
+          "geste": "scene_assis",
+          "vers": "recit"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_40",
+          "lieu": "recit.villageois_40",
+          "de": 1000,
+          "a": 1078,
+          "geste": "scene_assis",
+          "vers": "recit"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_39",
+          "lieu": "recit.villageois_39",
+          "de": 1000,
+          "a": 1078,
+          "geste": "scene_assis",
+          "vers": "recit"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "raphia",
+          "t": 1004,
+          "texte": "Alors le pilote ouvrit la trappe. Et derrière la trappe…",
+          "a": "villageois_19",
+          "ton": "large"
+        },
+        {
+          "habitant": "villageois_19",
+          "t": 1010.4,
+          "texte": "Une autre trappe !",
+          "a": "raphia",
+          "reagit": {
+            "raphia": "non",
+            "villageois_39": "rire"
+          }
+        },
+        {
+          "habitant": "raphia",
+          "t": 1014.1,
+          "texte": "Du noir. Un noir si épais qu’on aurait pu s’y asseoir.",
+          "a": "villageois_40",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_40": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_40",
+          "t": 1020.4,
+          "texte": "C’est un conte, ou c’est arrivé ?",
+          "a": "raphia"
+        },
+        {
+          "habitant": "raphia",
+          "t": 1025.2,
+          "texte": "Au-delà d’Ourlet tourne une épave énorme. Ce n’est pas un conte, celui-là : je l’ai vue.",
+          "a": "villageois_40",
+          "ton": "large",
+          "apprend": "R-CARENE",
+          "reagit": {
+            "villageois_31": "non",
+            "villageois_19": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_31",
+          "t": 1033.9,
+          "texte": "La dernière fois, elle était seulement grande.",
+          "a": "raphia",
+          "reagit": {
+            "raphia": "hausser",
+            "villageois_39": "rire"
+          }
+        },
+        {
+          "habitant": "raphia",
+          "t": 1039.6,
+          "texte": "C’est que je m’en approche, à force de la raconter.",
+          "a": "villageois_31",
+          "ton": "discuter",
+          "reagit": {
+            "villageois_31": "applaudir",
+            "villageois_19": "applaudir",
+            "villageois_40": "applaudir",
+            "villageois_39": "applaudir"
+          }
+        }
+      ]
+    },
+    {
+      "id": "chanson",
+      "titre": "La chanson à plusieurs",
+      "cercle": {
+        "pres": "place_1",
+        "centre": [
+          -1.5,
+          -2.6
+        ],
+        "places": {
+          "liane": [
+            0.92,
+            0.39
+          ],
+          "villageois_36": [
+            -0.39,
+            0.92
+          ],
+          "villageois_38": [
+            -0.92,
+            -0.39
+          ],
+          "villageois_32": [
+            0.39,
+            -0.92
+          ]
+        }
+      },
+      "accueil": {
+        "maniere": "taire"
+      },
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "liane",
+          "lieu": "chanson.liane",
+          "de": 1085,
+          "a": 1142,
+          "geste": "scene_chanter",
+          "vers": "chanson"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_36",
+          "lieu": "chanson.villageois_36",
+          "de": 1085,
+          "a": 1142,
+          "geste": "scene_chanter",
+          "vers": "chanson"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_38",
+          "lieu": "chanson.villageois_38",
+          "de": 1085,
+          "a": 1142,
+          "geste": "scene_chanter",
+          "vers": "chanson"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_32",
+          "lieu": "chanson.villageois_32",
+          "de": 1085,
+          "a": 1142,
+          "geste": "scene_chanter",
+          "vers": "chanson"
+        }
+      ],
+      "repliques": [
+        {
+          "habitant": "liane",
+          "t": 1088,
+          "texte": "Hm hm hmm, hm hmm…",
+          "a": "villageois_36",
+          "reagit": {
+            "villageois_36": "oui",
+            "villageois_38": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_36",
+          "t": 1091.7,
+          "texte": "Hm hmm… Plus lent, petite. Mes oreilles marchent avec une canne.",
+          "a": "liane",
+          "reagit": {
+            "liane": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_38",
+          "t": 1098.7,
+          "texte": "Hm hm hmm… C’est joli. Qui te l’a apprise ?",
+          "a": "liane"
+        },
+        {
+          "habitant": "liane",
+          "t": 1104.2,
+          "texte": "Hmm hmm hmm… Cet air ? Personne ne me l’a appris. Il était déjà là.",
+          "a": "villageois_38",
+          "ton": "hausser",
+          "apprend": "R-BERCEUSE",
+          "reagit": {
+            "villageois_38": "hausser",
+            "villageois_36": "oui"
+          }
+        },
+        {
+          "habitant": "villageois_32",
+          "t": 1111.4,
+          "texte": "Alors on la reprend. Tous ensemble, et chacun faux.",
+          "a": "liane",
+          "reagit": {
+            "liane": "applaudir",
+            "villageois_38": "rire"
+          }
+        },
+        {
+          "habitant": "villageois_36",
+          "t": 1117.5,
+          "texte": "Hm hm hmm, hm hmm…",
+          "a": "villageois_32",
+          "reagit": {
+            "liane": "oui",
+            "villageois_38": "oui",
+            "villageois_32": "oui"
+          }
+        }
+      ]
+    }
+  ]
+}
