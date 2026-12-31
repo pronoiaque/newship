@@ -44,8 +44,8 @@ const RE_MACHINES = /^(?:machine|mecanisme|monument)-/;
 const RE_SUPPORTS = /^(?:supports-|balises-signes-)/;
 const RE_NASSE_DIEGESE = /^(?:v-|repere)/;
 const RE_CIEL_SYSTEME =
-  /^(?:ciel|fond-etoiles|nuages-|veilleuse|halo|atm-|anneau-|fil$|queue-fil|imp-(?!decor-|vil-))/;
-const RE_FAUNE_EFFETS = /^(?:brise-|lanternes-|balises-|(?:o|il|pp|pr|rp|ec)$)/;
+  /^(?:ciel|fond-etoiles|nuages-|veilleuse|halo|atm-|anneau-|fil$|queue-fil|imp-(?!decor-|vil-|faune-))/;
+const RE_FAUNE_EFFETS = /^(?:(?:imp-)?faune-|brise-|lanternes-|balises-|(?:o|il|pp|pr|rp|ec)$)/;
 const RE_HABITANTS = /^habitant/i;
 
 /**

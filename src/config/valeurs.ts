@@ -2132,3 +2132,82 @@ export const FOYERS = {
   /** Portée à laquelle fouiller un coffre se voit (m). */
   fouille_m: 0.95,
 } as const;
+
+/** [faune] — EVO-19 : les bêtes des autres mondes. Paisibles, et réglées sur l'horloge de leur astre. */
+export const FAUNE = {
+  /** Le dernier soir : les bêtes se couchent (s). Le même instant que l'avertissement de la Veilleuse. */
+  soir_s: 1200,
+  /** Trouvhs de Lisière : ils marchent avec l'aube, dans la bande vivable. */
+  trouvhs: {
+    nombre: 14,
+    lat: -2,
+    /** Écart entre deux bêtes de front (m) : chacune garde son couloir, aucune ne se croise. */
+    couloir_m: 3.4,
+    /** Place dans la bande, comptée depuis le premier rayon (s) : givre fondu, soleil encore coupé. */
+    depuis_s: [212, 262],
+    /** Un pas du troupeau : on marche, puis on broute (s). */
+    cycle_s: 14,
+    marche_s: 8,
+    vue_m: 420,
+  },
+  /** La mpoutochj, lichen argenté : sort du givre à la fonte, grille au plein jour. */
+  mpoutochj: {
+    maille_m: 3,
+    demi_m: 28,
+    part: 0.75,
+    /** Naissance après le premier rayon, croissance (s) ; elle ne dure jamais plus que `fin_s`. */
+    pousse_s: 172,
+    croit_s: 26,
+    fin_s: 420,
+    max: 1000,
+  },
+  /** Sansonnets de Soufflet et de Reflux. */
+  nuee: {
+    nombre: 180,
+    /** Hauteur au-dessus de la brume, et altitude la plus basse dans la gorge (m). */
+    brume_m: 18,
+    plancher_m: -62,
+    /** Demi-largeur, demi-longueur, demi-épaisseur (m) ; écart gardé avec les parois. */
+    demi_m: [15, 24, 6],
+    paroi_m: 4,
+    /** Va-et-vient le long de la gorge : demi-course (m), durée (s). */
+    course_m: 70,
+    trajet_s: 170,
+    /** Reflux : hauteur au-dessus du sol et rayon du tour (m). */
+    haut_m: 30,
+    tour_m: 46,
+    /** Le soir, elles se posent une à une (s). */
+    ecartPose_s: 26,
+    pose_s: 16,
+    vue_m: 750,
+  },
+  /** Poissons de terre d'Ourlet. */
+  poissons: {
+    nombre: 12,
+    vitesse_ms: 4,
+    rayon_m: 34,
+    /** Points de couture : sauts par tour, longueur et hauteur d'un saut (m). */
+    sauts: 7,
+    saut_m: 6,
+    hauteur_m: 2.6,
+    /** Du banc à la file, puis retour (s). */
+    file_s: 190,
+    vue_m: 320,
+  },
+  /** Curieux de Diapason : les seuls à voir le joueur. */
+  curieux: {
+    nombre: 6,
+    voit_m: 24,
+    /** Ils s'arrêtent en cercle à cette distance (m), et suivent jusque-là depuis leur terrier. */
+    cercle_m: 3.4,
+    suit_m: 48,
+    /** Trop vite (m/s) ou trop près (m), ils détalent, pendant ce temps (s). */
+    peur_ms: 6.5,
+    peurPortee_m: 13,
+    colle_m: 1.3,
+    fuite_s: 3.5,
+    bond_m: 0.95,
+    bond_s: 0.34,
+    vue_m: 260,
+  },
+} as const;

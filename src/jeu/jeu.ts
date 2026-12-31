@@ -100,6 +100,7 @@ import { VueMonuments } from '../rendu/monuments';
 import { Portes } from './portes';
 import { VueMecanismes } from '../rendu/mecanismes';
 import { DecorAstres } from '../rendu/decor';
+import { VueFauneMondes } from '../rendu/fauneMondes';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
 import { VueCorps } from '../rendu/vueCorps';
 import { Brume } from '../rendu/brume';
@@ -163,6 +164,8 @@ export class Jeu {
   private readonly lumiereProche: LumiereProche;
   private readonly vegetation: VegetationProche;
   readonly decor: DecorAstres;
+  /** Bêtes des autres mondes (EVO-19). */
+  private readonly faune: VueFauneMondes;
   private readonly mecanismes: VueMecanismes;
   private readonly monuments: VueMonuments;
   private readonly portes: Portes;
@@ -304,6 +307,7 @@ export class Jeu {
     this.portes = new Portes(this.monde);
     this.mecanismes = new VueMecanismes(scene, this.monde, this.lieux);
     this.decor = new DecorAstres(scene, this.monde, preReglages, this.lieux);
+    this.faune = new VueFauneMondes(scene, this.monde, preReglages, (c, p) => this.decor.sdf(c, p));
     this.ancre = new TransformNode('ancre-invite', scene);
     this.ciel = new Ciel(scene, this.vue.ambiant);
     this.cabine = new Cabine(scene, this.vue.nasse, this.monde.rails);
@@ -1457,6 +1461,8 @@ export class Jeu {
     this.post.etalonner(proche);
     const vueProche = proche ? (this.vue.corps.get(proche) ?? null) : null;
     this.decor.mettreAJour(vueProche, t);
+    const pieds = this.mode === 'combinaison' && this.joueur.etat.corps === proche;
+    this.faune.mettreAJour(vueProche, dt, t, pieds ? this.joueur.etat.p : null);
     this.mecanismes.mettreAJour(vueProche, t);
     this.monuments.mettreAJour(vueProche, t);
     this.souvenances.mettreAJour(dt, t, oeil, this.mode === 'combinaison' ? this.joueur : null, this.journal.enLecture); // prettier-ignore

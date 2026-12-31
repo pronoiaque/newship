@@ -53,7 +53,7 @@ function arc(a: Vec3, b: Vec3, u: number): Vec3 {
 
 /** Les gorges s'ajoutent aux creusements ordinaires, qui y taillent les voies. */
 export class GorgesSoufflet extends Creusements {
-  private readonly gorges: readonly Gorge[];
+  readonly gorges: readonly Gorge[];
   private readonly terrain: (d: Vec3) => number;
 
   constructor(

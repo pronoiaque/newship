@@ -1591,6 +1591,37 @@ La vie chez soi : `docs/GESTES.md`, « La vie chez soi ».
 | `FOYERS.gronde_s` | 4.5 | durée d'une gronderie (s) |
 | `FOYERS.fouille_m` | 0.95 | portée d'un coffre fouillé (m) |
 
+### [faune] — EVO-19
+
+Les bêtes des autres mondes : `docs/FAUNE.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `FAUNE.soir_s` | 1200 | les bêtes se couchent (s) ; un test vérifie que c'est l'avertissement |
+| `FAUNE.trouvhs.nombre` | 14 | têtes du troupeau |
+| `FAUNE.trouvhs.lat` | -2 | latitude suivie (°) |
+| `FAUNE.trouvhs.couloir_m` | 3.4 | écart de front (m) |
+| `FAUNE.trouvhs.cycle_s` | 14 | marche puis pâture (s) |
+| `FAUNE.trouvhs.marche_s` | 8 | dont marche (s) |
+| `FAUNE.mpoutochj.maille_m` | 3 | trame du pré (m) |
+| `FAUNE.mpoutochj.pousse_s` | 172 | naissance après le premier rayon (s) |
+| `FAUNE.mpoutochj.max` | 1000 | touffes au plus |
+| `FAUNE.nuee.nombre` | 180 | sansonnets, au réglage Ultra |
+| `FAUNE.nuee.brume_m` | 18 | hauteur au-dessus de la brume (m) |
+| `FAUNE.nuee.plancher_m` | -62 | altitude la plus basse dans la gorge (m) |
+| `FAUNE.nuee.trajet_s` | 170 | va-et-vient (s) |
+| `FAUNE.poissons.nombre` | 12 | poissons du banc |
+| `FAUNE.poissons.vitesse_ms` | 4 | nage (m/s) |
+| `FAUNE.poissons.sauts` | 7 | points de couture par tour |
+| `FAUNE.poissons.saut_m` | 6 | longueur d'un saut (m) |
+| `FAUNE.poissons.hauteur_m` | 2.6 | hauteur (m) |
+| `FAUNE.curieux.nombre` | 6 | bêtes par famille |
+| `FAUNE.curieux.voit_m` | 24 | ils remarquent le joueur (m) |
+| `FAUNE.curieux.cercle_m` | 3.4 | rayon du cercle (m) |
+| `FAUNE.curieux.suit_m` | 48 | ne suivent pas plus loin du terrier (m) |
+| `FAUNE.curieux.peur_ms` | 6.5 | au-delà, ils détalent (m/s) : la marche est à 5, la course à 8,5 |
+| `FAUNE.curieux.fuite_s` | 3.5 | durée de la fuite (s) |
+
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 
 Fiches : `docs/mondes/bourre.md` et `docs/mondes/pelote-fanal.md`.

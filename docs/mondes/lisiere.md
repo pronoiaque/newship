@@ -62,7 +62,8 @@ annonçait 8:00 et 13:00 pour la Cité : le texte de Vime reste juste.
 - **Crevasse chaude** : faille de 2 à 5 m de large et 25 m de profondeur. Un tunnel de 730 m rejoint la
   Cité basse sous la glace (praticable à toute heure, `F-LISIERE-RACCOURCI`).
 - **Rigoles** : des rubans d'eau de 0,5 à 3 m de large, présents seulement dans la bande.
-- **Matières** : givre en plumes, verre craquelé, argile mouillée rose. Aucune herbe, aucune mousse.
+- **Matières** : givre en plumes, verre craquelé, argile mouillée rose. Aucune herbe, aucune mousse :
+  seulement la **mpoutochj**, un lichen argenté qui vit dans la bande de l'aube (EVO-19, `docs/FAUNE.md`).
 
 ## Lieux
 

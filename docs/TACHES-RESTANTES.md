@@ -287,6 +287,12 @@ Fiche : `docs/mondes/carene.md`.
       47 habitants, 52 ouvrages évolutifs ; restent 18c à 18e).
 - [ ] **H-5** · P3 · S — Son des portes ; fenêtres éclairées de loin la nuit.
 
+### 6.7 Bêtes des autres mondes (EVO-19)
+
+- [x] **B-1** — Trouvhs, sansonnets, poissons de terre, curieux (`docs/FAUNE.md`).
+- [ ] **B-2** · P2 · S · _Olivier_ — Les mesurer sur actob, pcob et le S25 ; les voir en WebGPU.
+- [ ] **B-3** · P3 · S · _audio_ — Leurs sons.
+
 ## 7. Joueur, Nasse, commandes
 
 - [ ] **C-1** · P2 · M · _moi_ — **Jambes et ombre** du joueur : on ne se voit pas en baissant les yeux.

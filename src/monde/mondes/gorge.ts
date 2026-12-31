@@ -109,6 +109,18 @@ export class Gorge {
     return [a[0] + ux * u + uz * q * this.cote, a[1] + uz * u - ux * q * this.cote];
   }
 
+  /** Place libre (m) de part et d'autre de l'axe à l'altitude `y`, du côté le plus étroit. */
+  demiLargeur(y: number): number {
+    const { q, y: h } = FACE;
+    if (y <= h[1]!) return 0;
+    for (let i = 2; i < h.length; i++)
+      if (y < h[i]!)
+        return h[i]! > h[i - 1]!
+          ? q[i - 1]! + ((y - h[i - 1]!) / (h[i]! - h[i - 1]!)) * (q[i]! - q[i - 1]!)
+          : q[i - 1]!;
+    return q[q.length - 1]!;
+  }
+
   /** Passage dans la gorge vue de `d`, ou null hors de portée. */
   private proche(d: Vec3): Passage | null {
     const l = this.repere.local(d);
