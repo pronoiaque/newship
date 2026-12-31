@@ -10,6 +10,8 @@ export interface Maillage {
   normales: number[];
   uvs: number[];
   indices: number[];
+  /** Teinte par sommet (rvba), en facteur de la matière. Absente ou incomplète : blanc. */
+  couleurs?: number[];
 }
 
 const vide = (): Maillage => ({ positions: [], normales: [], uvs: [], indices: [] });
