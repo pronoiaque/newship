@@ -10,6 +10,7 @@ export const NOMS_NIVEAUX: Record<NiveauPreReglage, string> = {
 };
 
 const CLE = 'newship.preReglage.v1';
+const CLE_RESOLUTION = 'newship.resolution.v1';
 
 export const estNiveau = (v: unknown): v is NiveauPreReglage =>
   typeof v === 'string' && (NIVEAUX as readonly string[]).includes(v);
@@ -31,6 +32,8 @@ interface StockageMinimal {
 export class PreReglages {
   private niveauCourant: NiveauPreReglage;
   private readonly abonnes: ((n: NiveauPreReglage) => void)[] = [];
+  private fixe: boolean;
+  private readonly abonnesResolution: (() => void)[] = [];
 
   constructor(
     private readonly stockage: StockageMinimal | null,
@@ -43,6 +46,7 @@ export class PreReglages {
       : estNiveau(sauve)
         ? sauve
         : niveauDetecte(tactile);
+    this.fixe = stockage?.getItem(CLE_RESOLUTION) !== 'auto';
   }
 
   get niveau(): NiveauPreReglage {
@@ -62,6 +66,26 @@ export class PreReglages {
       // stockage indisponible (navigation privée) : le choix vaut pour la session
     }
     for (const f of this.abonnes) f(n);
+  }
+
+  /** Résolution verrouillée à l'échelle 1 (par défaut), ou adaptée à la fluidité. */
+  get resolutionFixe(): boolean {
+    return this.fixe;
+  }
+
+  fixerResolution(oui: boolean): void {
+    if (oui === this.fixe) return;
+    this.fixe = oui;
+    try {
+      this.stockage?.setItem(CLE_RESOLUTION, oui ? 'fixe' : 'auto');
+    } catch {
+      // stockage indisponible : le choix vaut pour la session
+    }
+    for (const f of this.abonnesResolution) f();
+  }
+
+  surResolution(f: () => void): void {
+    this.abonnesResolution.push(f);
   }
 
   surChangement(f: (n: NiveauPreReglage) => void): void {

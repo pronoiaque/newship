@@ -31,4 +31,4 @@ feu vert de l'auteur avant de coder.
 | `npm run dev` | serveur de développement |
 | `npm run ci` | types, lint, format, univers, tests unitaires, build |
 | `npm run test:smoke` | test de fumée Playwright (60 s) ; en local : `PW_CHANNEL=chrome npm run test:smoke` |
-| `?rendu=webgl2` / `?scale=1.25` | forcer WebGL2 / un niveau de scaling |
+| `?rendu=webgl2` / `?scale=1.25` | forcer WebGL2 / un niveau de scaling (sans lui : 1, verrouillé, sauf si le menu dit le contraire) |

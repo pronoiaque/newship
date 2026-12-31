@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { centile, moyenneMax, statsFrames } from '../../src/outils/statistiques';
 import { PreReglages, niveauDetecte } from '../../src/config/preReglages';
 import { PREREGLAGES } from '../../src/config/valeurs';
+import { scalingVoulu } from '../../src/engine/adaptiveScaling';
 import { cibleTenue } from '../../src/outils/banc';
 
 describe('statistiques du banc', () => {
@@ -64,6 +65,32 @@ describe('préréglages graphiques', () => {
     p.definir('bas');
     expect(vus).toEqual(['bas']);
     expect(p.valeurs).toBe(PREREGLAGES.bas);
+  });
+
+  it('la résolution est verrouillée par défaut ; décochée, elle le reste à la visite suivante', () => {
+    const s = memoire();
+    const p = new PreReglages(s, true);
+    let vus = 0;
+    p.surResolution(() => vus++);
+    expect(p.resolutionFixe).toBe(true);
+    p.fixerResolution(true);
+    p.fixerResolution(false);
+    expect(vus).toBe(1);
+    expect(new PreReglages(s, true).resolutionFixe).toBe(false);
+    expect(new PreReglages(null, true).resolutionFixe).toBe(true);
+  });
+
+  it('verrouillée, la résolution ne bouge pas quand l’image rame ; sinon elle suit le préréglage', () => {
+    const ramer = (o: Parameters<typeof scalingVoulu>[1]): number[] => {
+      const a = scalingVoulu('moyen', o);
+      const debut = a.level;
+      for (let i = 0; i < 200; i++) a.update(60);
+      return [debut, a.level];
+    };
+    expect(ramer({ fixe: true, banc: false })).toEqual([1, 1]);
+    expect(ramer({ fixe: false, banc: false })).toEqual([1.5, 2]);
+    expect(ramer({ fixe: true, banc: true })).toEqual([1.5, 1.5]);
+    expect(ramer({ force: 1.25, fixe: false, banc: false })).toEqual([1.25, 1.25]);
   });
 
   it('les niveaux sont ordonnés : plus haut = plus de détails', () => {
