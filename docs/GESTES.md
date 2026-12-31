@@ -175,3 +175,61 @@ son panier sur la place vers 1:30.
 ### Reste
 - Abaisser `GESTES.objetVisible_m` (actuellement `90 m`, soit `+52` outils tenus et `+8 336` triangles depuis `place_1` contre `16` outils et `3 332` triangles à `32 m`) si le banc Claie sur Intel HD 520 demande plus de marge.
 - Les `villageois_8` et `villageois_14` étant posés près d'autres points de passage, les scènes `scenes.json` (EVO-18c) pourront reprendre leurs créneaux librement.
+
+## La vie chez soi (EVO-18e)
+
+| Fichier | Rôle |
+|---|---|
+| `content/pnj/foyers.json` | 16 foyers : maison, lit, siège et rôle de chacun, qui borde qui, ce qu'on dit au visiteur |
+| `src/monde/batir/vanniers/panier.ts` | l'intérieur des 11 maisons-paniers et de la Hune |
+| `content/pnj/interieurs.json` | chemins des maisons, **généré** par `npx tsx tools/pnj/composer-foyers.ts` (30 s) : à relancer si un plan change, ou si `foyers.json` change de maison |
+| `src/pnj/foyers/interieur.ts` | lecture de ces chemins, seuils, places |
+| `src/pnj/foyers/soiree.ts` | la soirée d'un foyer, calculée depuis les rôles |
+| `src/pnj/foyers/portes.ts` | heures des portes, tirées des trajets ; portes rouvertes par un retardataire |
+| `src/pnj/foyers/gestes.ts`, `outils.ts` | 14 gestes, 4 objets (louche, bol, cuiller, carnet) |
+| `src/pnj/foyers/adapter.ts` | porte un geste assis sur le siège de la maison, à la taille de chacun |
+| `src/pnj/foyers/accueil.ts` | le siège offert, la gronderie |
+| `src/rendu/foyers.ts` | le globe de la lanterne, éteint puis allumé ; la couverture des dormeurs |
+
+**Ajouter un moment à la main** : une étape dans `etapes` du foyer, avec un lieu « maison/place »
+(`panier-maison_1/cote-g.assise`). Les places sont celles du plan, plus un `.chevet` par lit et un `.devant` par
+fenêtre, coffre et étagère. Un geste assis demande une place `assise`.
+
+![19:20, chez Liane : on lit, on regarde dehors, on refait un lit, on cuisine](img/foyer-retour.jpg)
+![20:28, le repas, lanterne allumée](img/foyer-repas.jpg)
+![20:30, la maison où l'on attend quelqu'un](img/foyer-temoin.jpg)
+![21:50, tout le monde dort](img/foyer-nuit.jpg)
+
+### Fait
+
+- **Chacun a un chez-soi** : 47 habitants, 16 maisons, un lit et un siège à soi.
+- **Ils entrent** : sentier, seuil, porte ouverte puis refermée, escalier, étage. On monte à sa droite.
+- **La soirée** : retours dès 18:16, un à un ; cuisine, lecture, fenêtre, lit refait ; lanterne à 19:44, repas à
+  20:04, petits bordés chez les cinq bols, tout le monde couché à la fin. Quelques passages à midi (Raphia, Jonc et
+  Jute, Clisse, `villageois_1`).
+- **On te reçoit** : un siège offert par visite, une phrase par maison ; grondé dans une réserve ou près d'un
+  coffre. Un dormeur ne répond pas.
+
+### Choix faits en codant
+
+- **Le bâti de 17b ne loge pas tout le monde** : quatre maisons s'habitent, à neuf en tout. Les onze maisons-paniers et
+  la Hune, creuses et nues, ont donc reçu un intérieur. Un troisième petit lit a été ajouté chez les cinq bols.
+- **Dans un panier, le lit sert de banc** : la pièce fait 1,85 m de rayon.
+- **Les portes suivent l'horloge** ; `Portier` n'intervient que pour un habitant en retard, ou si le joueur a refermé.
+- **Personne ne s'arrête sur le point `maison_N`** : c'est le seuil. Les places de 18b y sont décalées de 0,6 m ou plus.
+- **On ne traverse pas la maison d'un autre** pour couper, même quand ce serait plus court.
+- **Une couverture dessinée à part** couvre chaque dormeur : sans elle, les jupes se dressaient, couchées.
+- **Bols et carnets attendent au bord du lit**, le dormeur est côté mur ; à table, ils sont sur la table.
+- **La soirée est la même recette pour tous**, décalée de 0 à 14 s d'une maison à l'autre.
+
+### Reste
+
+- Le joueur ne peut pas s'asseoir sur le siège offert.
+- Les dormeurs gardent un peu de blanc de l'œil : la paupière des modèles ne se ferme pas en entier.
+- Le geste de pousser la porte ne se fait que les mains libres, et on le devine à peine.
+- Dans une maison-panier, on se frôle : 0,27 m entre celui qui passe et celui qui est assis, 0,19 m une fois chez Jonc.
+- Coût des gestes le soir chez Liane, dans le jeu : 0,50 à 0,60 ms par image en médiane, 1,00 ms au plus (machine sans carte
+  graphique). Pas mesuré sur Intel HD 520.
+- Les maisons sont vides presque toute la journée : les métiers de 18b occupent tout le monde jusque vers 16:00.
+- La lanterne n'éclaire pas la pièce : c'est un globe lumineux, sans source de lumière.
+- Les phrases d'accueil n'ont pas de voix enregistrée.

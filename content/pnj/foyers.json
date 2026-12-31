@@ -1,1 +1,570 @@
-{ "foyers": [] }
+{
+  "foyers": [
+    {
+      "id": "liane",
+      "maison": "panier-maison_1",
+      "membres": [
+        {
+          "habitant": "villageois_21",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine",
+          "borde": "liane"
+        },
+        {
+          "habitant": "villageois_1",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise",
+          "role": "lire"
+        },
+        {
+          "habitant": "liane",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        },
+        {
+          "habitant": "villageois_31",
+          "lit": "cote-d.lit",
+          "siege": "cote-d.assise2",
+          "role": "ranger"
+        }
+      ],
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "villageois_1",
+          "lieu": "panier-maison_1/lit-fond.chevet",
+          "de": 250,
+          "a": 285,
+          "geste": "border"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_1",
+          "lieu": "panier-maison_1/cote-g.assise",
+          "de": 295,
+          "a": 560,
+          "geste": "lire",
+          "objet": {
+            "id": "carnet-villageois_1",
+            "outil": "carnet"
+          }
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_1",
+          "lieu": "panier-maison_1/brasero.poste",
+          "de": 640,
+          "a": 760,
+          "geste": "cuisiner",
+          "objet": {
+            "id": "louche-liane",
+            "outil": "louche"
+          }
+        }
+      ],
+      "accueil": "Assieds-toi là, sur le lit, il sert de banc. Attention aux galets, ils sont comptés.",
+      "gronde": "On n'y touche pas. Ici, on sait où est chaque galet."
+    },
+    {
+      "id": "balai",
+      "maison": "panier-maison_2",
+      "membres": [
+        {
+          "habitant": "villageois_12",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_22",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise",
+          "role": "veiller"
+        },
+        {
+          "habitant": "villageois_32",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        },
+        {
+          "habitant": "villageois_2",
+          "lit": "cote-d.lit",
+          "siege": "cote-d.assise2",
+          "role": "ranger"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Pose tes bottes et prends ce coin de lit. On a balayé, ça ne se voit pas ?",
+      "gronde": "Remets ça comme c'était. Ici, chaque chose a sa place."
+    },
+    {
+      "id": "raphia",
+      "maison": "panier-maison_3",
+      "membres": [
+        {
+          "habitant": "villageois_13",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "raphia",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise",
+          "role": "lire"
+        },
+        {
+          "habitant": "villageois_23",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        },
+        {
+          "habitant": "villageois_3",
+          "lit": "cote-d.lit",
+          "siege": "cote-d.assise2",
+          "role": "lanterne"
+        }
+      ],
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "raphia",
+          "lieu": "panier-maison_3/cote-g.assise",
+          "de": 470,
+          "a": 560,
+          "geste": "manger",
+          "objet": {
+            "id": "bol_repas-raphia",
+            "outil": "bol_repas"
+          }
+        }
+      ],
+      "accueil": "Pousse les carnets et assieds-toi. Il y en a jusque dans les draps.",
+      "gronde": "Ces carnets-là ne sont pas finis. On ne lit pas une histoire avant sa fin."
+    },
+    {
+      "id": "potiers",
+      "maison": "panier-maison_4",
+      "membres": [
+        {
+          "habitant": "villageois_24",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_4",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise",
+          "role": "veiller"
+        },
+        {
+          "habitant": "villageois_14",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        },
+        {
+          "habitant": "villageois_33",
+          "lit": "cote-d.lit",
+          "siege": "cote-d.assise2",
+          "role": "ranger"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Il y a de la place à côté de moi. Les bols sont de nous, même celui qui penche.",
+      "gronde": "Doucement, l'argile ne prévient pas avant de casser."
+    },
+    {
+      "id": "courges",
+      "maison": "panier-maison_6",
+      "membres": [
+        {
+          "habitant": "villageois_35",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_25",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise",
+          "role": "veiller"
+        },
+        {
+          "habitant": "villageois_27",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Assieds-toi, on a plus de courges que de chaises.",
+      "gronde": "Tu cherches une graine ? Alors demande, on t'en donnera."
+    },
+    {
+      "id": "anciens",
+      "maison": "panier-maison_7",
+      "membres": [
+        {
+          "habitant": "villageois_16",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_36",
+          "lit": "cote-d.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Prends le banc. Personne ne s'y est assis depuis longtemps.",
+      "gronde": "À notre âge on n'a rien à cacher. On préfère quand même être prévenus."
+    },
+    {
+      "id": "alfa",
+      "maison": "panier-maison_8",
+      "membres": [
+        {
+          "habitant": "villageois_17",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_37",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise",
+          "role": "lire"
+        },
+        {
+          "habitant": "alfa",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        },
+        {
+          "habitant": "villageois_7",
+          "lit": "cote-d.lit",
+          "siege": "cote-d.assise2",
+          "role": "lanterne"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Assieds-toi, et ne crains rien : les abeilles dorment dehors.",
+      "gronde": "Laisse ce miel. Il est compté jusqu'au printemps."
+    },
+    {
+      "id": "tour",
+      "maison": "panier-maison_9",
+      "membres": [
+        {
+          "habitant": "villageois_28",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_8",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise",
+          "role": "lire"
+        },
+        {
+          "habitant": "villageois_18",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Mets-toi là. Si ça tourne encore, c'est le tour, pas toi.",
+      "gronde": "On regarde avec les yeux, voyageur."
+    },
+    {
+      "id": "jardiniers",
+      "maison": "panier-maison_10",
+      "membres": [
+        {
+          "habitant": "villageois_39",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_29",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise",
+          "role": "lire"
+        },
+        {
+          "habitant": "villageois_9",
+          "lit": "cote-d.lit",
+          "siege": "cote-d.assise2",
+          "role": "ranger"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Assieds-toi, le pain est d'hier mais les fleurs sont de ce matin.",
+      "gronde": "Eh ! Même les merles frappent avant d'entrer."
+    },
+    {
+      "id": "moulin",
+      "maison": "panier-maison_14",
+      "membres": [
+        {
+          "habitant": "villageois_11",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_20",
+          "lit": "lit-fond.lit2",
+          "siege": "cote-g.assise",
+          "role": "veiller"
+        },
+        {
+          "habitant": "villageois_30",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Viens t'asseoir. On entend la rivière d'ici, écoute.",
+      "gronde": "Le sablier, tu le laisses couler. Il nous dit quand rentrer."
+    },
+    {
+      "id": "jonc",
+      "maison": "panier-atelier_jonc",
+      "membres": [
+        {
+          "habitant": "jute",
+          "lit": "lit-fond.lit",
+          "siege": "cote-d.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "jonc",
+          "lit": "cote-g.lit",
+          "siege": "cote-g.assise2",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "jute",
+          "lieu": "panier-atelier_jonc/brasero.poste",
+          "de": 300,
+          "a": 345,
+          "geste": "cuisiner",
+          "objet": {
+            "id": "louche-jonc",
+            "outil": "louche"
+          }
+        },
+        {
+          "type": "poste",
+          "habitant": "jonc",
+          "lieu": "panier-atelier_jonc/cote-g.assise2",
+          "de": 340,
+          "a": 400,
+          "geste": "manger",
+          "objet": {
+            "id": "bol_repas-jonc",
+            "outil": "bol_repas"
+          }
+        },
+        {
+          "type": "poste",
+          "habitant": "jute",
+          "lieu": "panier-atelier_jonc/cote-d.assise",
+          "de": 355,
+          "a": 410,
+          "geste": "manger",
+          "objet": {
+            "id": "bol_repas-jute",
+            "outil": "bol_repas"
+          }
+        }
+      ],
+      "accueil": "Pousse le tuyau et assieds-toi. Il vient d'une Nasse, il ne mord pas.",
+      "gronde": "Pas les vis ! Elles sont rangées par chanson, et on a mis un hiver à les apprendre."
+    },
+    {
+      "id": "hune",
+      "maison": "logis-hune",
+      "membres": [
+        {
+          "habitant": "chanvre",
+          "lit": "lit-chanvre.lit",
+          "siege": "table-tabouret2.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "clisse",
+          "lit": "lit-clisse.lit",
+          "siege": "table-tabouret1.assise",
+          "role": "lire"
+        }
+      ],
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "clisse",
+          "lieu": "logis-hune/table-tabouret1.assise",
+          "de": 245,
+          "a": 310,
+          "geste": "lire",
+          "objet": {
+            "id": "carnet-clisse",
+            "outil": "carnet"
+          }
+        }
+      ],
+      "accueil": "Prends le tabouret. D'ici on voit rentrer tout le village.",
+      "gronde": "Les cartes du coffre sont plus vieilles que nous. On les ouvre à deux, pas tout seul."
+    },
+    {
+      "id": "cinq-bols",
+      "maison": "maison-cinq-bols",
+      "membres": [
+        {
+          "habitant": "villageois_26",
+          "lit": "lit-a.lit",
+          "siege": "table-tabouret1.assise",
+          "role": "cuisine",
+          "borde": "villageois_34"
+        },
+        {
+          "habitant": "villageois_6",
+          "lit": "lit-b.lit",
+          "siege": "table-tabouret2.assise",
+          "role": "ranger",
+          "borde": "villageois_19"
+        },
+        {
+          "habitant": "villageois_19",
+          "lit": "petit-lit-a.lit",
+          "siege": "table-tabouret3.assise",
+          "role": "lire"
+        },
+        {
+          "habitant": "villageois_34",
+          "lit": "petit-lit-b.lit",
+          "siege": "table-tabouret4.assise",
+          "role": "veiller"
+        },
+        {
+          "habitant": "villageois_40",
+          "lit": "petit-lit-c.lit",
+          "siege": "table-tabouret5.assise",
+          "role": "fenetre"
+        }
+      ],
+      "etapes": [
+        {
+          "type": "poste",
+          "habitant": "villageois_19",
+          "lieu": "maison-cinq-bols/petit-lit-a.chevet",
+          "de": 1140,
+          "a": 1158,
+          "geste": "border"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_19",
+          "lieu": "maison-cinq-bols/table-tabouret3.assise",
+          "de": 1166,
+          "a": 1200,
+          "geste": "lire",
+          "objet": {
+            "id": "carnet-villageois_19",
+            "outil": "carnet"
+          }
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_6",
+          "lieu": "maison-cinq-bols/lit-b.chevet",
+          "de": 1168,
+          "a": 1180,
+          "geste": "border"
+        },
+        {
+          "type": "poste",
+          "habitant": "villageois_6",
+          "lieu": "maison-cinq-bols/etagere-salle.devant",
+          "de": 1190,
+          "a": 1200,
+          "geste": "ranger",
+          "objet": {
+            "id": "bol_repas-villageois_6",
+            "outil": "bol_repas"
+          }
+        }
+      ],
+      "accueil": "Assieds-toi, on mettra un bol de plus. Il y en a cinq, on se serrera.",
+      "gronde": "La réserve, c'est pour l'hiver ! Allez, sors de là."
+    },
+    {
+      "id": "attente",
+      "maison": "maison-temoin",
+      "membres": [
+        {
+          "habitant": "villageois_5",
+          "lit": "lit-a.lit",
+          "siege": "tabouret-a.assise",
+          "role": "cuisine"
+        },
+        {
+          "habitant": "villageois_15",
+          "lit": "lit-b.lit",
+          "siege": "tabouret-b.assise",
+          "role": "ranger"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Assieds-toi. Pas près du petit lit, on attend quelqu'un.",
+      "gronde": "Non, pas la réserve. On garde de côté pour trois."
+    },
+    {
+      "id": "trouvailles",
+      "maison": "maison-trouvailles",
+      "membres": [
+        {
+          "habitant": "villageois_10",
+          "lit": "lit.lit",
+          "siege": "table-tabouret1.assise",
+          "role": "cuisine"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Fais-toi une place. Tout ce qui est ici, la rivière l'a apporté.",
+      "gronde": "Ça, je ne sais pas encore ce que c'est. Raison de plus pour ne pas le casser."
+    },
+    {
+      "id": "corderie",
+      "maison": "maison-corderie",
+      "membres": [
+        {
+          "habitant": "villageois_38",
+          "lit": "lit.lit",
+          "siege": "table-tabouret1.assise",
+          "role": "cuisine"
+        }
+      ],
+      "etapes": [],
+      "accueil": "Assieds-toi, et ne tire sur rien, tout tient à la même corde.",
+      "gronde": "Lâche ça, tu vas me défaire trois jours de nœuds."
+    }
+  ]
+}

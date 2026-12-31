@@ -1,35 +1,31 @@
-import foyersJson from '../../content/pnj/foyers.json';
 import metiersJson from '../../content/pnj/metiers.json';
 import scenesJson from '../../content/pnj/scenes.json';
 import { GESTES } from '../config/valeurs';
 import type { Village } from '../monde/village/village';
 import { qRegard } from '../physics/quat';
 import { type Vec3, add, dot, normalize, scale, sub } from '../physics/vec3';
+import { adapter } from './foyers/adapter';
+import { maisonDe } from './foyers/interieur';
+import { type Passage, passage } from './foyers/portes';
+import { FIN_S, etapesFoyers } from './foyers/soiree';
 import { GESTES_ECRITS } from './gestes/catalogue';
 import { OUTILS } from './gestes/outils';
 import { type Couche, angles, delaiLeve, delaiPrise } from './gestes/pose';
 import { type Repere, compose, inverse } from './gestes/squelette';
-import type {
-  EtapeGeste,
-  FichierFoyers,
-  FichierMetiers,
-  FichierScenes,
-  Geste,
-  Source,
-} from './gestes/types';
+import type { EtapeGeste, FichierMetiers, FichierScenes, Geste, Source } from './gestes/types';
 import { type Etape, type Habitant, donneesPnj, vitesseMarche } from './habitants';
 import { type PointSentier, type Reseau, versPoint } from './reseau';
 import { type EtatHabitant, Routines } from './routine';
 import { type OuvrageSuivi, construireOuvrages } from './metiers/suivi';
 
-export type EtapeSource = EtapeGeste & { source: Extract<Source, 'scene' | 'metier'> };
+export type EtapeSource = EtapeGeste & { source: Extract<Source, 'scene' | 'metier' | 'foyer'> };
 
 /** Toutes les étapes écrites dans `content/pnj/`, avec leur rang. */
 export function etapesEcrites(): EtapeSource[] {
   const metier = (e: EtapeGeste): EtapeSource => ({ ...e, source: 'metier' });
   return [
     ...(metiersJson as unknown as FichierMetiers).etapes.map(metier),
-    ...(foyersJson as unknown as FichierFoyers).foyers.flatMap((f) => f.etapes.map(metier)),
+    ...etapesFoyers().map((e): EtapeSource => ({ ...e, source: 'foyer' })),
     ...(scenesJson as unknown as FichierScenes).scenes.flatMap((s) =>
       s.etapes.map((e): EtapeSource => ({ ...e, source: 'scene' })),
     ),
@@ -39,7 +35,7 @@ export function etapesEcrites(): EtapeSource[] {
 /** Un geste daté dans la journée de quelqu'un, avec l'objet qu'il prend et repose. */
 export interface Segment {
   habitant: string;
-  source: 'scene' | 'metier';
+  source: EtapeSource['source'];
   geste: Geste;
   de: number;
   a: number;
@@ -154,6 +150,8 @@ export class Journees {
   readonly sieges: { outil: string; echelle: number; place: Repere }[] = [];
   /** Ouvrages évolutifs des métiers (EVO-18b) : établis posés ou objets tenus qui avancent. */
   readonly ouvrages: OuvrageSuivi[] = [];
+  /** Portes que les habitants passent, et quand (EVO-18e). */
+  readonly passages: Passage[] = [];
 
   constructor(
     private readonly reseau: Reseau,
@@ -208,6 +206,8 @@ export class Journees {
         throw new Error(`${h.id}, ${e.geste} à ${e.de} s : ${(x as Error).message}`, { cause: x });
       }
     }
+    // Rien ne commence après la fin de la boucle.
+    for (const h of parId.values()) h.routine = h.routine.filter(([t], k) => !k || t < FIN_S);
     this.habitants = habitants.map((h) => parId.get(h.id)!);
     this.routines = new Routines(reseau, village, this.habitants);
 
@@ -232,7 +232,7 @@ export class Journees {
         const s: Segment = {
           habitant: h.id,
           source: e.source,
-          geste: g,
+          geste: e.type === 'poste' ? adapter(g, e.lieu, reseau.placeInterieure(e.lieu), h.echelle) : g, // prettier-ignore
           de,
           a,
           vers: e.type === 'poste' ? e.vers : undefined,
@@ -248,6 +248,7 @@ export class Journees {
         if (e.objet) this.confier(h, s, e.objet);
       }
     }
+    for (const h of this.habitants) if (!h.fixe) this.franchir(h);
     for (const o of this.objets) o.tenues.sort((x, y) => x.pris - y.pris);
     this.ouvrages = construireOuvrages({
       segments: this.segments,
@@ -262,6 +263,26 @@ export class Journees {
           : null;
       },
     });
+  }
+
+  /** Les portes de sa journée ; il tend la main vers chacune, s'il ne porte rien. */
+  private franchir(h: Habitant): void {
+    const v = vitesseMarche(h);
+    const l = this.segments.get(h.id) ?? [];
+    h.routine.forEach(([t, lieu], k) => {
+      const depuis = h.routine[k - 1]?.[1];
+      if (!depuis) return;
+      for (const { porte, s } of this.reseau.trajet(depuis, lieu).portes) {
+        const p = passage(h.id, porte, t, s, v);
+        // Parti ailleurs avant le seuil : il n'y va pas.
+        if (p.seuil >= (h.routine[k + 1]?.[0] ?? Infinity)) continue;
+        this.passages.push(p);
+        const [de, a] = [Math.max(t, p.seuil - 1.1), p.seuil - 0.15];
+        if (a - de < 0.5 || l.some((x) => x.de < a && x.a > de)) continue;
+        l.push({ habitant: h.id, source: 'foyer', geste: GESTES_ECRITS.pousser!, de, a });
+      }
+    });
+    this.segments.set(h.id, l.sort((x, y) => x.de - y.de)); // prettier-ignore
   }
 
   private asseoir(h: Habitant, outil: string, place: Repere): void {
@@ -280,13 +301,17 @@ export class Journees {
     const poser = (t: number): { monde: Repere; local: Repere } => {
       const ici = this.repere(h, t);
       const [x, y, z] = s.geste.saisie!.repos;
-      const e = this.routines.a(h, t).p;
+      const { p: e, lieu } = this.routines.a(h, t);
       let monde = compose(ici, { p: scale({ x, y, z }, h.echelle), q: angles([0, 0, 0]) });
       // Sur le terrain, l'objet suit la pente ; sur un plancher, il reste à la hauteur des pieds.
       const l0 = this.village.repere.local(normalize(monde.p));
       const plat = [l0.x, l0.z] as const;
       const sol = this.village.sol(plat[0], plat[1]);
-      if (Math.abs(this.village.sol(e[0], e[1]) - e[2]) < 0.15 && Math.abs(sol - e[2]) < 0.2)
+      if (
+        !maisonDe(lieu) &&
+        Math.abs(this.village.sol(e[0], e[1]) - e[2]) < 0.15 &&
+        Math.abs(sol - e[2]) < 0.2
+      )
         monde = { p: versPoint(this.village, [plat[0], plat[1], sol]), q: monde.q };
       const l = compose(inverse(ici), monde);
       return { monde, local: { p: scale(l.p, 1 / h.echelle), q: l.q } };

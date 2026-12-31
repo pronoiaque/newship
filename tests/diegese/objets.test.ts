@@ -6,7 +6,11 @@ import { Entrees } from '../../src/entrees/entrees';
 import { piedsPancartes } from '../../src/jeu/hamac';
 import { poserLieux } from '../../src/jeu/lieux';
 import { Savoir } from '../../src/jeu/savoir';
+import { MAIN_REPOS, type PlaceMain, SUR_PLACE, sculpterMain } from '../../src/modeles/main';
+import { Modele } from '../../src/modeles/maillage';
 import {
+  FEUILLE,
+  type MatiereObjet,
   construireBracelet,
   construireCarnet,
   construireCarte,
@@ -16,7 +20,7 @@ import {
 import { NASSE } from '../../src/modeles/nasse';
 import { Monde } from '../../src/monde/monde';
 import { distanceCoque } from '../../src/physique/coqueNasse';
-import { dot, length, normalize, sub, v3 } from '../../src/physics/vec3';
+import { cross, dot, length, normalize, sub, v3 } from '../../src/physics/vec3';
 import { placerRuban } from '../../src/rendu/diegese/ruban';
 import { lireCible, surVerriere } from '../../src/rendu/diegese/verriere';
 import { distance } from '../../src/ui/dessin';
@@ -150,6 +154,59 @@ describe('carnet', () => {
     j.basculer();
     expect(reponses[1]).toBe('');
     expect(j.enChoix).toBe(false);
+  });
+});
+
+describe('mains du joueur', () => {
+  const main = (place: PlaceMain): Modele<MatiereObjet> => {
+    const m = new Modele<MatiereObjet>();
+    sculpterMain(m, place, MAIN_REPOS.pouce, MAIN_REPOS);
+    return m;
+  };
+
+  it('la gauche est le miroir exact de la droite, faces tournées vers dehors', () => {
+    const [d, g] = [main(SUR_PLACE), main({ ...SUR_PLACE, miroir: true })];
+    for (const k of ['peau', 'tissu_creme'] as const) {
+      const [a, b] = [d.part(k), g.part(k)];
+      expect(b.positions).toHaveLength(a.positions.length);
+      expect(a.positions.some((x, i) => Math.abs(b.positions[i]! - (i % 3 ? x : -x)) > 1e-9)).toBe(
+        false,
+      );
+      // Babylon : la face avant tourne le dos au produit vectoriel de ses côtés.
+      for (const { positions: p, normales: n, indices: t } of [a, b]) {
+        let faux = 0;
+        for (let i = 0; i < t.length; i += 3) {
+          const P = (j: number): ReturnType<typeof v3> =>
+            v3(p[t[i + j]! * 3], p[t[i + j]! * 3 + 1], p[t[i + j]! * 3 + 2]);
+          const f = cross(sub(P(1), P(0)), sub(P(2), P(0)));
+          const N = v3(n[t[i]! * 3], n[t[i]! * 3 + 1], n[t[i]! * 3 + 2]);
+          if (dot(f, N) > 0) faux++;
+        }
+        expect(faux / (t.length / 3)).toBeLessThan(0.02);
+      }
+    }
+  });
+
+  it('au poignet gauche, le pouce est en bas quand on lit le cadran', () => {
+    const p = construireBracelet().part('peau').positions;
+    let [haut, bas] = [0, 0];
+    for (let i = 0; i < p.length; i += 3)
+      if (p[i]! > 0.12) {
+        haut = Math.max(haut, p[i + 1]!);
+        bas = Math.min(bas, p[i + 1]!);
+      }
+    expect(-bas).toBeGreaterThan(haut + 0.01);
+  });
+
+  it('aucun doigt ne traverse la page ni la carte', () => {
+    for (const o of [construireCarnet().objet, construireCarte().objet]) {
+      const p = o.part('peau').positions;
+      const L = FEUILLE.l / 2;
+      let traverse = 0;
+      for (let i = 0; i < p.length; i += 3)
+        if (Math.abs(p[i]!) < L - 0.045 && p[i + 2]! < 0.004) traverse++;
+      expect(traverse).toBe(0);
+    }
   });
 });
 

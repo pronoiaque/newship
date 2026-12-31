@@ -1,3 +1,4 @@
+import { GESTES_FOYERS } from '../foyers/gestes';
 import { GESTES_METIERS } from '../metiers/gestes';
 import type { Cle, Geste, PriseMain, XYZ } from './types';
 
@@ -43,6 +44,7 @@ export const GESTES_ECRITS: Readonly<Record<string, Geste>> = {
     ],
   },
   ...GESTES_METIERS,
+  ...GESTES_FOYERS,
   /** Un panier plein devant le ventre, à deux mains ; les jambes suivent l'animation de fond. */
   porter: {
     id: 'porter',

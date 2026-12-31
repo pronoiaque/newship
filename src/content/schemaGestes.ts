@@ -1,10 +1,11 @@
 import { z } from 'zod';
 import { ACTES } from '../pnj/habitants';
-import type {
-  FichierFoyers,
-  FichierMetiers,
-  FichierReactions,
-  FichierScenes,
+import {
+  type FichierFoyers,
+  type FichierMetiers,
+  type FichierReactions,
+  type FichierScenes,
+  ROLES,
 } from '../pnj/gestes/types';
 
 /** Schémas de `content/pnj/*.json` (outils et tests seulement : zod n'est pas embarqué dans le jeu). */
@@ -65,8 +66,18 @@ const foyers = z.strictObject({
       id: nom,
       maison: nom,
       membres: z
-        .array(z.strictObject({ habitant: nom, lit: nom.optional(), siege: nom.optional() }))
+        .array(
+          z.strictObject({
+            habitant: nom,
+            lit: nom.optional(),
+            siege: nom.optional(),
+            role: z.enum(ROLES).optional(),
+            borde: nom.optional(),
+          }),
+        )
         .min(1),
+      accueil: z.string().min(1),
+      gronde: z.string().min(1),
       etapes,
     }),
   ),
