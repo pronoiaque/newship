@@ -21,6 +21,7 @@ import {
   preparer,
   scenesEcrites,
 } from './scenes';
+import { type Soir, etapesDuSoir } from './reactions';
 
 export type EtapeSource = EtapeGeste & { source: Extract<Source, 'scene' | 'metier'> };
 
@@ -29,6 +30,7 @@ export function etapesEcrites(): EtapeSource[] {
   const metier = (e: EtapeGeste): EtapeSource => ({ ...e, source: 'metier' });
   return [
     ...(metiersJson as unknown as FichierMetiers).etapes.map(metier),
+    ...etapesDuSoir().map(metier),
     ...(foyersJson as unknown as FichierFoyers).foyers.flatMap((f) => f.etapes.map(metier)),
     ...scenesEcrites().flatMap((s) =>
       s.etapes.map((e): EtapeSource => ({ ...e, source: 'scene' })),
@@ -158,6 +160,8 @@ export class Journees {
   readonly ouvrages: OuvrageSuivi[] = [];
   /** Scènes à plusieurs (EVO-18c). */
   readonly scenes: Scenes;
+  /** Le dernier soir (EVO-18d) prend la suite de la journée. */
+  soir: Soir | null = null;
 
   constructor(
     private readonly reseau: Reseau,
@@ -321,6 +325,11 @@ export class Journees {
   }
 
   a(h: Habitant, t: number): Moment {
+    return this.soir?.a(h, t) ?? this.deJour(h, t);
+  }
+
+  /** La journée, scènes comprises, sans le dernier soir. */
+  deJour(h: Habitant, t: number): Moment {
     return this.scenes.jouer(h, t, this.seul(h, t));
   }
 

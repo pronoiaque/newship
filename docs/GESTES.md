@@ -145,7 +145,7 @@ son panier sur la place vers 1:30.
 
 ## Reste
 
-- `reactions.json` n'est lu par rien : ses déclencheurs viendront avec 18d. De même `membres` (foyers).
+- `membres` (foyers) n'est lu par rien.
 - Passer d'un geste au suivant sans pause revient un instant à l'animation de fond.
 
 ## Métiers de Claie (EVO-18b)
@@ -264,3 +264,47 @@ Une scène de cinq coûte donc environ 0,15 ms par image, pour un budget de 1 ms
 - Rien n'a été vu en WebGPU ni sur une vraie carte graphique : les captures viennent d'un rendu logiciel, à une image par seconde.
   Le rythme des échanges et la marche à deux sont vérifiés par les tests, pas à l'œil.
 - Les personnages peuvent encore frôler un meuble sans contact en chemin : seules les places sont vérifiées.
+
+## Réactions et dernier soir (EVO-18d)
+
+| Fichier | Rôle |
+|---|---|
+| `content/pnj/reactions.json` | qui réagit à quoi, par quel geste ; les étapes, tableaux et répliques du dernier soir |
+| `src/pnj/reactions/moteur.ts` | `Reactions` : déclencheurs, écart daté, retour |
+| `src/pnj/reactions/terrain.ts` | où l'on peut mettre le pied ; chemins vers la Nasse posée |
+| `src/pnj/reactions/ciel.ts` | les dates du ciel : chant du puits, éclats, lever et coucher |
+| `src/pnj/reactions/soir.ts` | `Soir` : la journée après 20:00, fonction pure du temps |
+| `src/pnj/reactions/gestes.ts` | 14 gestes, et la main tendue à la taille de chacun |
+| `src/jeu/reactions.ts` | ce que le village sait du joueur ; les répliques du soir |
+
+### Ajouter une réaction
+Une entrée dans `reactions.json` : `quand` (`nasse_pres`, `bouscule`, `lampe`, `nasse_posee`, `decollage`, `cornet`,
+`travail`, `eclat`, `lumiere`, `puits`, du plus au moins urgent), `qui` (`enfant`, `ancien`, `bourru`, `vif`, `doux` ;
+absent : tout le monde), un `geste` et une `duree`. Un nouveau déclencheur s'ajoute dans `Reactions.stimuli`.
+
+### Fait
+- **La Nasse** : on lève la tête et l'on salue quand elle décolle ; trop près (7 m), on pose son outil, on recule et l'on
+  proteste ; posée, les enfants à moins de 48 m accourent et en restent à 4,6 m.
+- **Le joueur** : le heurter en courant, la lampe dans les yeux (la troisième fois, on tourne le dos), rester à regarder
+  travailler, jouer du cornet.
+- **Le monde** : le chant du puits, les éclats du ciel, le lever et le coucher.
+- **Le dernier soir**, de 20:00 à 22:00 : un panier fini sur la place, Raphia et Liane main dans la main, deux anciens qui
+  rentrent, une enfant qui demande pourquoi il fait si chaud. Personne ne sait.
+- **Tests avec le vrai `Joueur`** (`tests/pnj/reactions.test.ts`) : personne dans le vide ni dans l'eau, chacun revient à sa
+  journée, le soir est le même si l'on arrive au milieu.
+
+### Choix faits en codant
+- **Un écart met la journée en retard**, elle se rattrape ensuite. On ne réagit plus si ce retard ne pouvait pas être
+  rattrapé avant 20:00.
+- **Aucune réaction pendant le dernier soir** : c'est ce qui le fait se jouer en entier.
+- **Une étape qui finit après 20:00 l'emporte sur le soir** pour cet habitant : une scène peut donc y prendre place.
+- **La recherche de chemins compte en secondes**, pas en images : à 30 i/s, les enfants viennent d'aussi loin qu'à 60.
+- **Une main qui tient un outil ne le lâche pas** pour un geste ; l'outil ne se pose que si l'on doit partir.
+
+### Reste
+- Les dix répliques du soir n'ont **pas de voix enregistrée** : ruban et babil seulement.
+- « Rentrer » s'arrête devant la maison : personne n'entre.
+- Une journée peut traverser la Nasse si elle est posée sur un sentier.
+- Coût des poses quand 43 habitants réagissent (conteneur, rendu logiciel) : médiane 0,60 ms, mais 2,7 ms au 95ᵉ centile,
+  au-dessus du budget de 1 ms ; à mesurer sur la HD 520.
+- Vu en WebGL2 seulement, en rendu logiciel ; ni WebGPU ni téléphone.

@@ -1529,6 +1529,46 @@ Scènes à plusieurs : `docs/GESTES.md`.
 | `SCENES.depassePerche_m` | 0.35 | dépassement de la perche à chaque bout (m) |
 | `SCENES.margePorteurs_m` | 5 | du point du sentier au départ et à l'arrivée (m) |
 
+### [reactions] — EVO-18d
+
+Réactions des habitants : `docs/GESTES.md`.
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `REACTIONS.rayonCorps_m` | 0.26 | demi-largeur d'un habitant contre un mur (m) |
+| `REACTIONS.nassePres_m` | 7 | Nasse en l'air trop près, à plat (m) |
+| `REACTIONS.nasseHaute_m` | 14 | et au-dessus des têtes (m) |
+| `REACTIONS.recul_m` | 9 | on s'écarte jusque-là (m) |
+| `REACTIONS.ecarte_s` | 45 | attente la plus longue avant de revenir (s) |
+| `REACTIONS.hate` | 2.5 | on pose alors son outil tant de fois plus vite |
+| `REACTIONS.decollage_m` | 120 | décollage vu jusque-là (m) |
+| `REACTIONS.enfants_m` | 48 | enfants appelés par la Nasse posée (m) |
+| `REACTIONS.appel_s` | 40 | pendant ce temps après la pose (s) |
+| `REACTIONS.rond_m` | 4.6 | rond laissé autour de la Nasse (m) |
+| `REACTIONS.maille_m` | 0.75 | maille de la recherche de chemins (m) |
+| `REACTIONS.casesParSeconde` | 360 | cases explorées par seconde |
+| `REACTIONS.casesParImage` | 12 | et au plus par image |
+| `REACTIONS.heurt_m` | 0.75 | le joueur heurte quelqu'un (m) |
+| `REACTIONS.course_ms` | 5.5 | en allant plus vite que cela (m/s) |
+| `REACTIONS.lampe_m` | 5 | lampe dans les yeux : portée (m) |
+| `REACTIONS.lampe_s` | 0.4 | délai avant d'être ébloui (s) |
+| `REACTIONS.ebloui_s` | 9 | plus longue gêne (s) |
+| `REACTIONS.travail_m` | 4.5 | regarder travailler : portée (m) |
+| `REACTIONS.travail_s` | 8 | délai avant qu'on lève les yeux (s) |
+| `REACTIONS.cornet_m` | 18 | cornet : portée (m) |
+| `REACTIONS.cornet_s` | 14 | plus longue écoute (s) |
+| `REACTIONS.etalement_s` | 2.5 | tous ne réagissent pas à la même seconde (s) |
+
+### [soir] — EVO-18d
+
+| Clé | Valeur | Sens |
+|---|---|---|
+| `SOIR.debut_s` | 1200 | avertissement de la Veilleuse : le soir commence (s) |
+| `SOIR.etalement_s` | 2.5 | étalement du premier regard vers le ciel (s) |
+| `SOIR.arret_s` | 4.5 | durée de cet arrêt (s) |
+| `SOIR.arretPropre_s` | 3 | part propre à chacun (s) |
+| `SOIR.entendre_m` | 12 | une réplique s'entend jusque-là (m) |
+
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 
 Fiches : `docs/mondes/bourre.md` et `docs/mondes/pelote-fanal.md`.
