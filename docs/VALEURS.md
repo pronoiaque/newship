@@ -1746,6 +1746,30 @@ La Salle d'émission (ba2) et la Chambre de veille (ba5) (EVO-17e, `docs/mondes/
 | `BALISE_SALLES.veille.rayon_m` | 3.9 | rayon de la chambre (m) |
 | `BALISE_SALLES.veille.haut_m` | 4.6 | hauteur sous la voûte (m) |
 
+## [souvenances]
+
+Les silhouettes de fil (EVO-17f, `docs/mondes/souvenances.md`).
+
+| Clé | Valeur | Unité / rôle |
+|---|---|---|
+| `SOUVENANCES.tissage_s` | 1.5 | le fil se tisse (s) |
+| `SOUVENANCES.detissage_s` | 2 | le fil se défait (s) |
+| `SOUVENANCES.melange_s` | 1.2 | passage d'un geste au suivant (s) |
+| `SOUVENANCES.effiloche_m` | 1.5 | le joueur si près défait la silhouette, jusqu'à la boucle suivante (m) |
+| `SOUVENANCES.effiloche_s` | 0.9 | temps qu'elle met alors à se défaire (s) |
+| `SOUVENANCES.naissance_m` | 3 | aucune ne naît plus près du joueur (m) |
+| `SOUVENANCES.dos_m` | 7 | ni dans son dos à moins de cette distance (m) |
+| `SOUVENANCES.vue_m` | 90 | au-delà, elle n'est pas dessinée (m) |
+| `SOUVENANCES.auteur_m` | 2.8 | taille de l'auteur d'un écrit (m) |
+| `SOUVENANCES.reste_s` | 4 | il reste, une fois le carnet baissé (s) |
+| `SOUVENANCES.pres_m` | 6 | du nœud à l'auteur, au plus (m) |
+| `SOUVENANCES.fil_m` | 0.011 | largeur du fil (m) |
+| `SOUVENANCES.fil_part` | 0.0022 | largeur la plus petite, en part de la distance |
+| `SOUVENANCES.graine.place_deg` | 14 | place sur le balcon du Métier, depuis le nœud (°) |
+| `SOUVENANCES.graine.regard_m` | 11 | en deçà, elle tourne la tête vers le joueur (m) |
+| `SOUVENANCES.graine.tourne_s` | 2.4 | elle met ce temps à la tourner (s) |
+| `SOUVENANCES.graine.garde_s` | 6 | elle la garde ainsi (s) |
+
 ## Registre des patchs
 
 | Patch | Date | Changement | Raison |
