@@ -1,5 +1,4 @@
 import metiersJson from '../../content/pnj/metiers.json';
-import scenesJson from '../../content/pnj/scenes.json';
 import { GESTES } from '../config/valeurs';
 import type { Village } from '../monde/village/village';
 import { qRegard } from '../physics/quat';
@@ -12,11 +11,20 @@ import { GESTES_ECRITS } from './gestes/catalogue';
 import { OUTILS } from './gestes/outils';
 import { type Couche, angles, delaiLeve, delaiPrise } from './gestes/pose';
 import { type Repere, compose, inverse } from './gestes/squelette';
-import type { EtapeGeste, FichierMetiers, FichierScenes, Geste, Source } from './gestes/types';
+import type { EtapeGeste, FichierMetiers, Geste, Source } from './gestes/types';
 import { type Etape, type Habitant, donneesPnj, vitesseMarche } from './habitants';
 import { type PointSentier, type Reseau, versPoint } from './reseau';
 import { type EtatHabitant, Routines } from './routine';
 import { type OuvrageSuivi, construireOuvrages } from './metiers/suivi';
+import {
+  type Part,
+  type SceneEcrite,
+  Scenes,
+  poserPlaces,
+  preparer,
+  scenesEcrites,
+} from './scenes';
+import { type Soir, etapesDuSoir } from './reactions';
 
 export type EtapeSource = EtapeGeste & { source: Extract<Source, 'scene' | 'metier' | 'foyer'> };
 
@@ -25,8 +33,9 @@ export function etapesEcrites(): EtapeSource[] {
   const metier = (e: EtapeGeste): EtapeSource => ({ ...e, source: 'metier' });
   return [
     ...(metiersJson as unknown as FichierMetiers).etapes.map(metier),
+    ...etapesDuSoir().map(metier),
     ...etapesFoyers().map((e): EtapeSource => ({ ...e, source: 'foyer' })),
-    ...(scenesJson as unknown as FichierScenes).scenes.flatMap((s) =>
+    ...scenesEcrites().flatMap((s) =>
       s.etapes.map((e): EtapeSource => ({ ...e, source: 'scene' })),
     ),
   ];
@@ -61,6 +70,8 @@ export interface Moment {
   etat: EtatHabitant;
   source: Source;
   couche: Couche | null;
+  /** Sa part dans une scène à plusieurs. */
+  part?: Part;
 }
 
 /** Une visite imposée : être à chaque lieu à l'heure dite, libre après `fin`. */
@@ -107,11 +118,17 @@ export function glisser(
   const suite = routine.slice(j);
   let ici = v.pas[v.pas.length - 1]!.lieu;
   let libre = v.fin;
+  let manque = Infinity;
   suite.forEach(([t, lieu, acte], n) => {
-    const part = Math.max(t, libre);
+    // Retenu loin de chez lui, il a manqué le début de sa soirée : il rentre sans attendre la suite.
+    const part = Math.max(maisonDe(lieu) ? Math.min(t, manque) : t, libre);
     const arrive = part + duree(ici, lieu);
     const apres = suite[n + 1];
-    if (apres && arrive > apres[0]) return;
+    if (apres && arrive > apres[0]) {
+      manque = Math.min(manque, t);
+      return;
+    }
+    manque = Infinity;
     out.push([part, lieu, acte]);
     ici = lieu;
     libre = arrive;
@@ -150,6 +167,10 @@ export class Journees {
   readonly sieges: { outil: string; echelle: number; place: Repere }[] = [];
   /** Ouvrages évolutifs des métiers (EVO-18b) : établis posés ou objets tenus qui avancent. */
   readonly ouvrages: OuvrageSuivi[] = [];
+  /** Scènes à plusieurs (EVO-18c). */
+  readonly scenes: Scenes;
+  /** Le dernier soir (EVO-18d) prend la suite de la journée. */
+  soir: Soir | null = null;
   /** Portes que les habitants passent, et quand (EVO-18e). */
   readonly passages: Passage[] = [];
 
@@ -158,7 +179,9 @@ export class Journees {
     private readonly village: Village,
     habitants: readonly Habitant[],
     etapes: readonly EtapeSource[] = etapesEcrites(),
+    scenes: readonly SceneEcrite[] = scenesEcrites(),
   ) {
+    poserPlaces(reseau, village, scenes);
     const parId = new Map(habitants.map((h) => [h.id, { ...h }]));
     const siens = (e: EtapeSource): Habitant => {
       const h = parId.get(e.habitant);
@@ -210,6 +233,9 @@ export class Journees {
     for (const h of parId.values()) h.routine = h.routine.filter(([t], k) => !k || t < FIN_S);
     this.habitants = habitants.map((h) => parId.get(h.id)!);
     this.routines = new Routines(reseau, village, this.habitants);
+    // Une scène ne se joue que si ses étapes sont dans la journée.
+    const jouees = scenes.filter((s) => s.etapes.every((e) => etapes.some((x) => x.source === 'scene' && x.habitant === e.habitant && x.de === e.de))); // prettier-ignore
+    this.scenes = new Scenes(jouees.map(preparer), reseau, this.routines, (id) => parId.get(id)!);
 
     for (const e of triees) {
       const h = siens(e);
@@ -337,6 +363,16 @@ export class Journees {
   }
 
   a(h: Habitant, t: number): Moment {
+    return this.soir?.a(h, t) ?? this.deJour(h, t);
+  }
+
+  /** La journée, scènes comprises, sans le dernier soir. */
+  deJour(h: Habitant, t: number): Moment {
+    return this.scenes.jouer(h, t, this.seul(h, t));
+  }
+
+  /** Le moment d'un habitant, sans ce que les autres lui font faire. */
+  private seul(h: Habitant, t: number): Moment {
     const etat = this.routines.a(h, t);
     const s = this.segment(h.id, t);
     if (!s) return { etat, source: 'attente', couche: null };

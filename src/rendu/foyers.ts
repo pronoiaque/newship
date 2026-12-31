@@ -77,11 +77,11 @@ export class VueFoyers {
     FOYERS_ECRITS.forEach((f, i) => {
       const a = allumeurDe(f);
       const b = batis.bati(f.maison);
-      if (!a || !b) return;
+      if (!b || !f.maison.startsWith('panier-')) return;
       const m = CreateSphere(`lanterne-${f.id}`, { diameter: 0.13, segments: 6 }, scene);
       m.isPickable = false;
       m.setEnabled(false);
-      this.lanternes.push({ m, p: b.versCorps(v3(...GLOBE)), habitant: a.habitant, allumeA: heureLanterne(i) }); // prettier-ignore
+      this.lanternes.push({ m, p: b.versCorps(v3(...GLOBE)), habitant: a?.habitant ?? '', allumeA: a ? heureLanterne(i) : Infinity }); // prettier-ignore
     });
   }
 

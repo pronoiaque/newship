@@ -4,6 +4,7 @@
  */
 import foyersJson from '../../../content/pnj/foyers.json';
 import { FOYERS } from '../../config/valeurs';
+import { DEHORS_LE_SOIR } from './dehors';
 import type { EtapeGeste, FichierFoyers, MembreFoyer, ObjetEtape, Role } from '../gestes/types';
 
 export type Foyer = FichierFoyers['foyers'][number];
@@ -26,6 +27,20 @@ const PLACES: Readonly<Record<string, Partial<Record<Role, string>>>> = {
 const enPanier = (f: Foyer): boolean => f.maison.startsWith('panier-');
 const placeDe = (f: Foyer, r: Role): string =>
   PLACES[enPanier(f) ? 'panier' : f.maison]?.[r] ?? 'fourneau.poste';
+
+/**
+ * Ceux qui dînent chez eux, une fois partis ceux que le dernier soir retient dehors. Si le cuisinier
+ * n'est pas là, un autre prend la louche ; on ne borde pas un enfant absent.
+ */
+export function presents(f: Foyer): MembreFoyer[] {
+  const l = f.membres.filter((m) => !DEHORS_LE_SOIR.has(m.habitant));
+  const cuisine = l.find((m) => m.role === 'cuisine') ?? l[0];
+  return l.map(({ borde, ...m }) => ({
+    ...m,
+    ...(m.habitant === cuisine?.habitant ? { role: 'cuisine' as const } : {}),
+    ...(borde && !DEHORS_LE_SOIR.has(borde) ? { borde } : {}),
+  }));
+}
 
 /**
  * Qui se couche, dans l'ordre. Dans une maison-panier le lit de côté sert de banc : on attend que l'autre
@@ -53,19 +68,20 @@ const repas = (f: Foyer): string =>
 /** Dans une maison-panier, la lanterne est sur la table : quelqu'un l'allume avant le repas. */
 export const allumeurDe = (f: Foyer): MembreFoyer | null =>
   enPanier(f)
-    ? (f.membres.find((m) => m.role === 'lanterne') ??
-      f.membres.find((m) => m.role === 'cuisine') ??
+    ? (presents(f).find((m) => m.role === 'lanterne') ??
+      presents(f).find((m) => m.role === 'cuisine') ??
       null)
     : null;
 
-export function soiree(f: Foyer, rang: number): EtapeGeste[] {
+export function soiree(foyer: Foyer, rang: number): EtapeGeste[] {
+  const f: Foyer = { ...foyer, membres: presents(foyer) };
   const out: EtapeGeste[] = [];
   const d = (rang * 5) % (FOYERS.decalage_s + 1);
   const poste = (m: MembreFoyer, place: string, de: number, a: number, geste: string, outil?: string): void => {
     const objet: ObjetEtape | undefined = outil ? { id: outil === 'louche' ? `louche-${f.id}` : `${geste}-${m.habitant}`, outil } : undefined;
     out.push({ type: 'poste', habitant: m.habitant, lieu: `${f.maison}/${place}`, de, a, geste, ...(objet ? { objet } : {}) });
   }; // prettier-ignore
-  const cuisinier = f.membres.find((m) => m.role === 'cuisine')!;
+  const cuisinier = f.membres.find((m) => m.role === 'cuisine');
   const allumeur = allumeurDe(f);
   const lanterne = FOYERS.lanterne_s + d;
   const table = [...f.membres].sort((a, b) => Number(a === cuisinier) - Number(b === cuisinier));
@@ -110,7 +126,8 @@ export function soiree(f: Foyer, rang: number): EtapeGeste[] {
   }
   // Ce que `foyers.json` ajoute à la soirée commune.
   // D'une chose à l'autre, on ne ressort pas : chacune dure jusqu'à ce qu'il faille aller à la suivante.
-  out.push(...f.etapes);
+  // Des copies : la durée change ci-dessous, pas ce qui est écrit.
+  out.push(...f.etapes.map((e) => ({ ...e })));
   for (const e of out) {
     const suite = out.filter((x) => x.habitant === e.habitant && x.de > e.de).map((x) => x.de);
     if (e.type === 'poste' && suite.length) e.a = Math.min(...suite);

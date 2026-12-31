@@ -19,15 +19,18 @@ import { delaiPrise } from '../pnj/gestes/pose';
 import type { Repere } from '../pnj/gestes/squelette';
 import { type Acte, type Habitant, peupler, vitesseMarche } from '../pnj/habitants';
 import { Journees, type Moment, orienter } from '../pnj/journee';
-import { Fil, type Proposition, arbitrer, suspend } from '../pnj/priorite';
+import { Fil, type Proposition, arbitrer, avecEcart, suspend } from '../pnj/priorite';
+import { type Reactions, vivreEnsemble } from '../pnj/reactions';
 import { Reseau, versPoint } from '../pnj/reseau';
 import type { Routines } from '../pnj/routine';
+import { SuiteScenes } from '../pnj/scenes';
 import { Accueil } from '../pnj/foyers/accueil';
 import { Portier } from '../pnj/foyers/portes';
 import { chargerAsset } from './assets/chargeur';
 import { type PisteClip, clePiste, memes, posesTenues } from './pistes';
 import { VueFoyers } from './foyers';
 import { PoseurDeGestes, VueObjets } from './gestes';
+import { VuePerches } from './scenes';
 
 interface Articulation {
   n: TransformNode;
@@ -92,7 +95,13 @@ export interface JoueurVu {
 export type SourceDePropositions = (
   h: Habitant,
   t: number,
-  place: { corps: string; p: Vec3 },
+  place: {
+    corps: string;
+    p: Vec3;
+    avant?: Vec3;
+    moment?: Moment | null;
+    fil?: { retard: number };
+  },
   joueur: JoueurVu | null,
 ) => Proposition | null;
 
@@ -119,7 +128,13 @@ export class VueHabitants {
   readonly routines: Routines;
   /** Réactions branchées sur le village (EVO-18d). */
   readonly reactions: SourceDePropositions[] = [];
+  /** Ce que le village voit et entend ; le jeu le lui dit à chaque image (`vivre`). */
+  readonly ecarts: Reactions;
   private readonly objets: VueObjets;
+  /** Scènes à plusieurs, face au joueur (EVO-18c). */
+  readonly scenes: SuiteScenes;
+  private readonly perches: VuePerches;
+  private readonly parId = new Map<string, Avatar>();
   /** La vie chez soi (EVO-18e) : portes, accueil, lanternes. */
   readonly accueil: Accueil;
   private readonly portier: Portier;
@@ -156,6 +171,8 @@ export class VueHabitants {
     );
     this.habitants = this.journees.habitants;
     this.routines = this.journees.routines;
+    this.ecarts = vivreEnsemble(monde, this.journees, this.reseau);
+    this.reactions.push(this.ecarts.source);
     const m = new StandardMaterial('habitants', scene);
     m.specularColor = new Color3(0.06, 0.055, 0.05);
     m.specularPower = 24;
@@ -166,6 +183,9 @@ export class VueHabitants {
     m.sideOrientation = null;
     this.materiau = m;
     this.objets = new VueObjets(scene, this.journees, () => this.racines('osier'));
+    this.perches = new VuePerches(scene, this.journees, () => this.racines('osier'));
+    this.scenes = new SuiteScenes(this.journees.scenes);
+    this.reactions.push((h, t) => this.scenes.reagir(h, this.heure(h.id, t)));
     const batis = monde.formes.get('osier')!.batis!;
     this.accueil = new Accueil(batis, this.journees);
     this.portier = new Portier(batis, this.journees.passages);
@@ -196,7 +216,10 @@ export class VueHabitants {
           for (const h of habitants.filter((x) => x.modele === modele)) {
             const lieu = h.fixe ? lieux.find((l) => l.id === h.fixe) : undefined;
             const racine = this.racines(lieu?.corps ?? 'osier');
-            if (racine) this.avatars.push(this.incarner(h, c, racine, lieu));
+            if (!racine) continue;
+            const a = this.incarner(h, c, racine, lieu);
+            this.avatars.push(a);
+            this.parId.set(h.id, a);
           }
         } catch (e) {
           console.warn(`habitant ${modele} introuvable`, e);
@@ -351,6 +374,11 @@ export class VueHabitants {
     this.materiau.emissiveColor.set(k, k * 0.98, k * 0.9);
   }
 
+  /** L'heure que vit un habitant : celle de la boucle, moins son retard. */
+  private heure(id: string, t: number): number {
+    return this.parId.get(id)?.fil.heure(t) ?? t;
+  }
+
   /** Place tout le monde pour l'image ; `t` = horloge de la boucle. */
   mettreAJour(
     dt: number,
@@ -364,20 +392,29 @@ export class VueHabitants {
       this.portier.reinitialiser();
       this.accueil.reinitialiser();
     }
+    // Le retard se compte en temps de la boucle, qui peut aller plus vite que l'image.
+    const dtBoucle = Math.min(1, Math.max(0, t - this.tPrec));
     this.tPrec = t;
     const village = this.monde.formes.village!;
     const P = this.preReglages.valeurs;
     if (this.enParole && joueur && length(sub(this.enParole.p, joueur.p)) > PNJ.finParler_m)
       this.enParole = null;
+    if (this.enParole && this.scenes.liberer(this.enParole.h, this.enParole.fil.heure(t)))
+      this.enParole = null;
+    this.scenes.mettreAJour(dt, t, joueur?.corps === 'osier' ? joueur.p : null, (id) => {
+      const a = this.parId.get(id);
+      return a ? { heure: a.fil.heure(t), p: a.p, parle: a === this.enParole } : null;
+    });
     const proches: Avatar[] = [];
     for (const a of this.avatars) {
       const cause = a === this.enParole;
       a.reaction = null;
+      if (cause) this.ecarts.retenir(a.h.id);
       for (const s of this.reactions) a.reaction ??= s(a.h, t, a, joueur);
-      const m = a.h.fixe ? null : this.journees.a(a.h, a.fil.heure(t));
+      const m = a.h.fixe ? null : avecEcart(this.journees.a(a.h, a.fil.heure(t)), a.reaction);
       const choix = arbitrer([cause ? { source: 'parler', acte: 'parole' } : null, a.reaction, m]);
       const arret = suspend(choix.source);
-      a.fil.avancer(dt, arret);
+      a.fil.avancer(dtBoucle, arret);
       a.moment = m;
       if (m) {
         const e = m.etat;
@@ -389,7 +426,14 @@ export class VueHabitants {
         const plan = sub(mi, scale(a.haut, dot(mi, a.haut)));
         a.avant = length(plan) > 0.05 ? normalize(plan) : cap;
         a.acte = e.acte;
-        a.vitesse = arret ? 0 : e.vitesse * (a.fil.retard > 0 ? 1 + PNJ.rattrapage : 1);
+        const rythme = a.reaction?.place
+          ? 1
+          : arret
+            ? 0
+            : a.fil.retard > 0
+              ? 1 + PNJ.rattrapage
+              : 1;
+        a.vitesse = cause ? 0 : e.vitesse * rythme;
       } else {
         a.acte = a.h.routine[0]![2];
         a.vitesse = 0;
@@ -458,19 +502,22 @@ export class VueHabitants {
       a.actif = actif;
       if (actif) this.viser(a, dt, joueur, t);
     });
-    const parId = new Map(this.avatars.map((a) => [a.h.id, a]));
-    const heure = (id: string): number => parId.get(id)?.fil.heure(t) ?? t;
+    const heure = (id: string): number => this.heure(id, t);
+    this.objets.mettreAJour(t, camera, heure, (id) => {
+      const a = this.parId.get(id);
+      return a?.pivot.isEnabled() || a?.reaction?.depose
+        ? { pivot: a.pivot, place: a.objet, depose: a.reaction?.depose }
+        : null;
+    });
+    this.perches.mettreAJour(camera, heure, (id) => this.parId.get(id) ?? null);
     this.portier.suivre(t, heure);
     this.foyers.mettreAJour(camera, heure);
     for (const a of this.avatars) this.foyers.couvrir(a.h.id, a.pivot, a.moment?.couche ?? null);
-    this.objets.mettreAJour(t, camera, heure, (id) => {
-      const a = parId.get(id);
-      return a?.pivot.isEnabled() ? { pivot: a.pivot, place: a.objet } : null;
-    });
   }
 
   /** Assis, ou penché sur ce qu'il prend : il ne tourne que la tête. */
   private occupe(a: Avatar): boolean {
+    if (a.moment?.part?.fixe) return true;
     const c = a.moment?.couche;
     if (!c) return false;
     if (c.geste.siege || c.geste.assis) return true;
@@ -482,9 +529,12 @@ export class VueHabitants {
     if (!a.gestes) return;
     const jour = a.moment?.couche ?? null;
     const t0 = performance.now();
-    a.objet = a.gestes.poser(jour, a.reaction?.couche ?? null, {
+    const m = a.moment;
+    const tete = m?.part ? this.scenes.tete(m) : [0, 0];
+    const [lacet, site] = a.actif ? a.regard : [0, 0];
+    a.objet = a.gestes.poser(jour, a.reaction?.couche ?? (m && this.scenes.dessus(a.h, m)), {
       profil: a.h.profil,
-      regard: a.actif ? a.regard : [0, 0],
+      regard: [lacet + tete[0]!, site + tete[1]!],
     });
     this.gestes_ms += performance.now() - t0;
   }
@@ -495,17 +545,29 @@ export class VueHabitants {
     const dort = !!a.moment?.couche?.geste.dort;
     let lacet = dort ? 0 : 0.25 * pr.amplitude * Math.sin(t * 0.37 + a.h.phase * 20);
     let site = dort ? 0 : pr.tete + (a.acte === 'regarder' ? 0.55 : 0);
-    if (joueur && joueur.corps === a.corps && a.d < PNJ.regard_m) {
-      const v = sub(joueur.oeil, add(a.p, scale(a.haut, 1.02 * a.h.echelle)));
+    // D'abord ce qui le fait réagir, puis celui qui parle dans sa scène, enfin le joueur.
+    const parle = a === this.enParole;
+    const vu = parle ? undefined : a.reaction?.oeil;
+    const qui = !parle && !vu && a.moment ? this.scenes.regarde(a.moment) : null;
+    const autre = qui ? this.parId.get(qui) : undefined;
+    const oeil =
+      vu ??
+      (autre
+        ? add(autre.p, scale(autre.haut, 0.95 * autre.h.echelle))
+        : joueur?.corps === a.corps && a.d < PNJ.regard_m
+          ? joueur.oeil
+          : null);
+    if (oeil) {
+      const v = sub(oeil, add(a.p, scale(a.haut, 1.02 * a.h.echelle)));
       const droite = cross(a.haut, a.avant);
       const l = Math.atan2(dot(v, droite), dot(v, a.avant));
-      const envie = dort ? 0 : a === this.enParole ? 1 : pr.curiosite;
+      const envie = dort ? 0 : parle || vu || qui ? 1 : pr.curiosite;
       if (Math.abs(l) < 1.9) {
         const k = envie > 0.35 ? 1 : 0;
         const max = PNJ.regardMax_rad;
         lacet += (Math.max(-max, Math.min(max, l)) - lacet) * k;
         const s = Math.atan2(dot(v, a.haut), Math.hypot(dot(v, droite), dot(v, a.avant)));
-        site += (Math.max(-0.5, Math.min(0.6, s)) - site) * k;
+        site += (Math.max(-0.5, Math.min(vu ? 0.95 : 0.6, s)) - site) * k;
       }
     }
     const k = Math.min(1, dt * 4);
@@ -575,6 +637,10 @@ export class VueHabitants {
     this.enParole = this.avatars.find((a) => a.h === h) ?? null;
   }
 
+  habitant(id: string): Habitant | undefined {
+    return this.parId.get(id)?.h;
+  }
+
   /** Pivot (pieds) d'un habitant : le ruban de parole s'y rattache. */
   noeud(h: Habitant): TransformNode | null {
     return this.avatars.find((a) => a.h === h)?.pivot ?? null;
@@ -591,6 +657,7 @@ export class VueHabitants {
     this.scene.onBeforeAnimationsObservable.remove(this.avantClips);
     this.scene.onAfterAnimationsObservable.remove(this.observateur);
     this.objets.dispose();
+    this.perches.dispose();
     this.foyers.dispose();
     for (const a of this.avatars) a.pivot.dispose();
   }

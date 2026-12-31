@@ -1,12 +1,7 @@
 import { z } from 'zod';
 import { ACTES } from '../pnj/habitants';
-import {
-  type FichierFoyers,
-  type FichierMetiers,
-  type FichierReactions,
-  type FichierScenes,
-  ROLES,
-} from '../pnj/gestes/types';
+import { CARACTERES, type FichierVivant, QUAND } from '../pnj/reactions/types';
+import { type FichierFoyers, type FichierMetiers, type FichierScenes, ROLES } from '../pnj/gestes/types';
 
 /** Schémas de `content/pnj/*.json` (outils et tests seulement : zod n'est pas embarqué dans le jeu). */
 const heure = z.number().min(0).max(1320);
@@ -36,6 +31,17 @@ const portage = z.strictObject({
 });
 const etapes = z.array(z.union([poste, portage]));
 
+const ici = z.tuple([z.number(), z.number()]);
+const replique = z.strictObject({
+  habitant: nom,
+  t: heure,
+  texte: nom,
+  a: nom.optional(),
+  ton: nom.optional(),
+  reagit: z.record(nom, nom).optional(),
+  apprend: nom.optional(),
+});
+
 const metiers = z.strictObject({ etapes });
 const scenes = z.strictObject({
   scenes: z.array(
@@ -43,7 +49,31 @@ const scenes = z.strictObject({
       id: nom,
       titre: nom,
       etapes: etapes.min(1),
-      repliques: z.array(z.strictObject({ habitant: nom, t: heure, texte: nom })).optional(),
+      repliques: z.array(replique).optional(),
+      cercle: z
+        .strictObject({
+          pres: nom,
+          centre: ici,
+          places: z.record(nom, ici),
+          ouvert: z.boolean().optional(),
+        })
+        .optional(),
+      duo: z
+        .strictObject({
+          porteurs: z.tuple([nom, nom]),
+          depuis: nom,
+          vers: nom,
+          de: heure,
+          a: heure,
+        })
+        .optional(),
+      accueil: z
+        .strictObject({
+          maniere: z.enum(['saluer', 'taire']),
+          par: nom.optional(),
+          texte: nom.optional(),
+        })
+        .optional(),
     }),
   ),
 });
@@ -52,13 +82,30 @@ const reactions = z.strictObject({
     z
       .strictObject({
         id: nom,
-        quand: nom,
+        quand: z.enum(QUAND),
+        qui: z.array(z.enum(CARACTERES)).min(1).optional(),
         geste: nom.optional(),
         acte: z.enum(ACTES).optional(),
         duree: z.number().positive(),
       })
       .refine((r) => r.geste || r.acte, { message: 'une réaction demande un geste ou un acte' }),
   ),
+  // Le dernier soir (EVO-18d).
+  soir: z.strictObject({
+    dehors: z.array(nom),
+    etapes: z.array(poste),
+    tableaux: z.array(
+      z.strictObject({
+        habitant: nom,
+        lieu: nom,
+        ecart: z.tuple([z.number(), z.number()]).optional(),
+        vers: nom.optional(),
+        acte: z.enum(ACTES).optional(),
+      }),
+    ),
+    mains: z.array(z.tuple([nom, nom])),
+    repliques: z.array(z.strictObject({ habitant: nom, t: heure, texte: nom })),
+  }),
 });
 const foyers = z.strictObject({
   foyers: z.array(
@@ -85,6 +132,5 @@ const foyers = z.strictObject({
 
 export const lireMetiers = (j: unknown): FichierMetiers => metiers.parse(j) as FichierMetiers;
 export const lireScenes = (j: unknown): FichierScenes => scenes.parse(j) as FichierScenes;
-export const lireReactions = (j: unknown): FichierReactions =>
-  reactions.parse(j) as FichierReactions;
+export const lireReactions = (j: unknown): FichierVivant => reactions.parse(j) as FichierVivant;
 export const lireFoyers = (j: unknown): FichierFoyers => foyers.parse(j) as FichierFoyers;

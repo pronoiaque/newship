@@ -64,6 +64,8 @@ export interface Geste {
   corps: 'entier' | 'bras';
   /** L'objet tenu suit le buste (en marchant) au lieu de rester fixe devant le corps. */
   suitLeBuste?: boolean;
+  /** Cadence commune : le tempo de chacun ne joue pas (chanter ou porter ensemble). */
+  ensemble?: boolean;
   /** Siège posé sous l'habitant : nom d'un outil. On ne se tourne plus vers le joueur, sauf la tête. */
   siege?: string;
   /** Assis sur un meuble de la maison (EVO-18e) : comme avec `siege`, il ne tourne que la tête. */
@@ -115,12 +117,51 @@ export type EtapeGeste = Poste | Portage;
 export interface FichierMetiers {
   etapes: EtapeGeste[];
 }
+/** Une phrase dite dans une scène, à l'heure `t` ; sa durée se déduit de sa longueur. */
+export interface RepliqueScene {
+  habitant: string;
+  t: number;
+  texte: string;
+  /** À qui l'on parle ; absent : à celui qui a parlé avant, ou à la cantonade. */
+  a?: string;
+  /** Geste de celui qui parle, et ce que font les autres quand il finit (`src/pnj/scenes/echange.ts`). */
+  ton?: string;
+  reagit?: Record<string, string>;
+  /** Rumeur de `universe.json` apprise par qui a pris le temps d'écouter. */
+  apprend?: string;
+}
+/** Où l'on se tient : `centre` depuis le point `pres`, `places` depuis le centre (x, z en m). */
+export interface CercleScene {
+  pres: string;
+  centre: readonly [number, number];
+  /** Donne les points `<scène>.<nom>` ; le centre est le point `<scène>`. */
+  places: Record<string, readonly [number, number]>;
+  /** On passe d'une place à l'autre tout droit (jeux). */
+  ouvert?: boolean;
+}
+/** Deux porteurs, une longue charge : en route de `de` à `a`, le premier de la liste devant. */
+export interface DuoScene {
+  porteurs: readonly [string, string];
+  depuis: string;
+  vers: string;
+  de: number;
+  a: number;
+}
+/** Quand le joueur s'approche : on le salue, ou on se tait. */
+export interface AccueilScene {
+  maniere: 'saluer' | 'taire';
+  par?: string;
+  texte?: string;
+}
 export interface FichierScenes {
   scenes: {
     id: string;
     titre: string;
     etapes: EtapeGeste[];
     repliques?: { habitant: string; t: number; texte: string }[];
+    cercle?: CercleScene;
+    duo?: DuoScene;
+    accueil?: AccueilScene;
   }[];
 }
 export interface FichierReactions {

@@ -9,6 +9,8 @@ import { type Vec3, add, length, scale, sub, v3 } from '../../src/physics/vec3';
 import { FOYERS } from '../../src/config/valeurs';
 import type { Bati } from '../../src/monde/batir/batis';
 import { Accueil } from '../../src/pnj/foyers/accueil';
+import { DEHORS_LE_SOIR } from '../../src/pnj/foyers/dehors';
+import { allumeurDe } from '../../src/pnj/foyers/soiree';
 import { maisonDe } from '../../src/pnj/foyers/interieur';
 import { Portier, horaires } from '../../src/pnj/foyers/portes';
 import { GESTES_FOYERS } from '../../src/pnj/foyers/gestes';
@@ -37,6 +39,12 @@ const journees = new Journees(
   peupler((a, b) => reseau.trajet(a, b).longueur),
 );
 const gens = journees.habitants.filter((h) => !h.fixe);
+/** Ceux qui passent la soirée chez eux ; les autres ont un rôle dans le dernier soir (EVO-18d). */
+const rentrent = gens.filter((h) => !DEHORS_LE_SOIR.has(h.id));
+/** Il chante sur la place jusqu'à 19:02 et habite loin : il rentre le dernier, sans dîner. */
+const DERNIER = 'villageois_36';
+/** Heure où chacun est dedans : l'un écoutait Raphia jusqu'au bout, l'autre chantait. */
+const DEDANS: Readonly<Record<string, number>> = { villageois_39: 1246, [DERNIER]: 1285 };
 const qui = (id: string): Habitant => journees.habitants.find((h) => h.id === id)!;
 const pieds = (h: Habitant, t: number): Vec3 => versPoint(village, journees.routines.a(h, t).p);
 const portier = new Portier(batis, journees.passages);
@@ -121,7 +129,8 @@ describe('les trajets entrent dans les maisons', () => {
   });
 
   it('chaque porte est grande ouverte quand on la passe, et refermée derrière', () => {
-    expect(journees.passages.length).toBeGreaterThan(47);
+    // Le logis de la hune n'a pas de porte.
+    for (const h of rentrent.filter((x) => !/^(clisse|chanvre)$/.test(x.id))) expect(journees.passages.some((x) => x.habitant === h.id), h.id).toBe(true);
     for (const x of journees.passages) {
       const [m, n] = x.porte.split('/') as [string, string];
       const porte = batis.bati(m)!.porte(n);
@@ -163,7 +172,11 @@ describe('les trajets entrent dans les maisons', () => {
     for (const f of foyers)
       for (const m of f.membres) {
         const h = qui(m.habitant);
-        for (let t: number = FOYERS.dedans_s; t < 1320; t += 1) {
+        if (DEHORS_LE_SOIR.has(h.id)) {
+          expect(maisonDe(journees.routines.a(h, 1240).lieu), h.id).toBeNull();
+          continue;
+        }
+        for (let t: number = DEDANS[h.id] ?? FOYERS.dedans_s; t < 1320; t += 1) {
           expect(maisonDe(journees.routines.a(h, t).lieu), `${h.id} à ${t} s`).toBe(f.maison);
           expect(batis.bati(f.maison)!.piece(haut(pieds(h, t), 0.3)), `${h.id} à ${t} s`).not.toBeNull();
         }
@@ -232,9 +245,9 @@ describe('les gestes de la maison', () => {
   it('tous les gestes écrits servent, et chacun a sa soirée', () => {
     const vus = new Set(gens.flatMap((h) => siens(h).map((s) => s.geste.id)));
     for (const g of Object.keys(GESTES_FOYERS)) if (!/offrir|gronder/.test(g)) expect(vus).toContain(g);
-    for (const h of gens) {
+    for (const h of rentrent) {
       const g = siens(h).map((s) => s.geste.id);
-      expect(g.some((x) => x.startsWith('manger')), h.id).toBe(true);
+      if (h.id !== DERNIER) expect(g.some((x) => x.startsWith('manger')), h.id).toBe(true);
       expect(g.at(-1), h.id).toBe('dormir');
     }
   });
@@ -296,7 +309,7 @@ describe('les gestes de la maison', () => {
         expect(length(sub(p, paume(pose, c))), `${h.id}, ${s.geste.id}`).toBeLessThan(0.03);
         vus++;
       }
-    expect(vus).toBeGreaterThan(50);
+    expect(vus).toBeGreaterThan(45);
   });
 }); // prettier-ignore
 
@@ -329,6 +342,14 @@ describe('entrer chez les gens', () => {
     const { a, dits, b } = visite(id, id === 'logis-hune' ? 1225 : 1236);
     const n = b.c.noeuds.filter((x) => b.c.plan.noeuds.includes(x)).map((x) => x.id);
     const dedans = n.find((x) => b.piece(b.versCorps(add(v3(...b.c.noeuds.find((y) => y.id === x)!.p), v3(0, 0.5)))) !== null && !/reserve|escalier/.test(x))!;
+    // Jonc et Jute passent la soirée dehors : leur maison est vide, et sa lanterne reste éteinte.
+    if (f.membres.every((m) => DEHORS_LE_SOIR.has(m.habitant))) {
+      expect(f.id).toBe('jonc');
+      expect(allumeurDe(f)).toBeNull();
+      expect(a(dedans, 8).size).toBe(0);
+      expect(dits).toEqual([]);
+      return;
+    }
     expect([...a(dedans, 8)]).toEqual(['offrir']);
     expect(dits.map((d) => d.texte)).toEqual([f.accueil]);
     expect(f.membres.map((m) => m.habitant)).toContain(dits[0]!.qui);

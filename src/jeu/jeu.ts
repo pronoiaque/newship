@@ -20,10 +20,12 @@ import {
 import { Monde } from '../monde/monde';
 import { Horloge } from '../temps/horloge';
 import { Savoir, type Stockage } from './savoir';
+import { ecouterScenes } from './scenes';
 import { VueVillage } from '../rendu/village';
 import { VueHabitants } from '../rendu/habitants';
 import { repondre } from '../pnj/dialogue';
 import type { Habitant } from '../pnj/habitants';
+import { suivreReactions } from './reactions';
 import { GESTES, type Support, placerSupports, supportAPortee } from '../monde/supports';
 import { ascenseursDe } from '../monde/chemins/passages';
 import { Epingles } from './epingles';
@@ -212,6 +214,8 @@ export class Jeu {
   /** Froid et chaleur ressentis dans la combinaison, de 0 à 1 (Lisière, Frimas). */
   private climat: Climat = { froid: 0, chaud: 0, pression: 0, soleil: 0 };
   private lampe = false;
+  /** Fin de la réplique en cours : le dernier soir ne coupe la parole à personne. */
+  private finReplique_ms = 0;
   private cible: string | null = null;
   private trajectoire: Vec3[] = [];
   private derniereTraj = 0;
@@ -292,7 +296,7 @@ export class Jeu {
         this.lieux,
         preReglages,
       );
-    if (this.habitants) this.habitants.accueil.dire = (h, x) => this.dire(h, x);
+    if (this.habitants) this.habitants.accueil.dire = (h, x) => void this.prononcer(h, x);
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);
@@ -963,14 +967,6 @@ export class Jeu {
     return this.habitants?.aPortee(j.etat.corps, j.etat.p, j.cap) ?? null;
   }
 
-  /** Une phrase d'habitant : sa voix, et le ruban à côté de lui. */
-  private dire(h: Habitant, texte: string): void {
-    this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
-    const dit = this.audio.parler(h.id, h.voix, [texte]);
-    const duree = Math.max(PNJ.replique_s, dit + VOIX.marge_s);
-    this.ui.sousTitrer(`${h.nom} : ${texte}`, duree * 1000);
-  }
-
   /** Un échange avec un habitant : une rumeur nouvelle s'il en a, sinon il bavarde. */
   private parler(h: Habitant): void {
     const t = this.horloge.t;
@@ -998,12 +994,22 @@ export class Jeu {
       dits.push(r.texte);
     }
     this.habitants?.parlerA(h);
-    this.dire(h, r.texte);
+    this.habitants?.scenes.tenir(this.prononcer(h, r.texte));
     if (r.apprend) {
       this.savoir.apprendre([r.apprend], t, lieu?.id ?? null);
       this.ui.annoncer(this.savoir.texte(r.apprend), 'savoir');
       this.audio.carillon();
     }
+  }
+
+  /** Un habitant dit quelque chose : sa voix, et le ruban tendu près de lui. Rend la durée (s). */
+  private prononcer(h: Habitant, texte: string): number {
+    this.diegese.locuteur = this.habitants?.noeud(h) ?? null;
+    const dit = this.audio.parler(h.id, h.voix, [texte]);
+    const duree = Math.max(PNJ.replique_s, dit + VOIX.marge_s);
+    this.finReplique_ms = performance.now() + duree * 1000;
+    this.ui.sousTitrer(`${h.nom} : ${texte}`, duree * 1000);
+    return duree;
   }
 
   private commandesVaisseau(): CommandesVaisseau {
@@ -1371,6 +1377,7 @@ export class Jeu {
       t,
     );
     const jv = this.joueur;
+    if (this.habitants) suivreReactions(this.habitants, t, this.mode === 'combinaison' && !this.passager.aBord ? jv : null, v, { lampe: this.lampe, cornet: this.seuil.cornet.hz !== null, silence: performance.now() > this.finReplique_ms }, (h, x) => void this.prononcer(h, x)); // prettier-ignore
     this.habitants?.mettreAJour(
       this.enPause ? 0 : Math.min(0.1, this.engine.getDeltaTime() / 1000),
       t,
@@ -1379,6 +1386,7 @@ export class Jeu {
         ? { corps: v.etat.corps, p: v.etat.p }
         : { corps: jv.etat.corps, p: jv.oeil() },
     );
+    if (!this.enPause && !this.journal.visible) ecouterScenes(this, t);
     // Les manches montrent ce que reçoit le vaisseau, souris comprise.
     const cmd = this.pilote.actif
       ? this.commandes

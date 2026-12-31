@@ -145,8 +145,6 @@ son panier sur la place vers 1:30.
 
 ## Reste
 
-- `reactions.json` n'est lu par rien : ses déclencheurs viendront avec 18d. De même `repliques` (scènes) et
-  `membres` (foyers).
 - Passer d'un geste au suivant sans pause revient un instant à l'animation de fond.
 
 ## Métiers de Claie (EVO-18b)
@@ -175,6 +173,139 @@ son panier sur la place vers 1:30.
 ### Reste
 - Abaisser `GESTES.objetVisible_m` (actuellement `90 m`, soit `+52` outils tenus et `+8 336` triangles depuis `place_1` contre `16` outils et `3 332` triangles à `32 m`) si le banc Claie sur Intel HD 520 demande plus de marge.
 - Les `villageois_8` et `villageois_14` étant posés près d'autres points de passage, les scènes `scenes.json` (EVO-18c) pourront reprendre leurs créneaux librement.
+
+## Scènes à plusieurs (EVO-18c)
+
+| Fichier | Rôle |
+|---|---|
+| `content/pnj/scenes.json` | les quinze scènes : places, étapes, phrases, réactions |
+| `src/pnj/scenes/donnees.ts` | lit une scène, et refuse en français celle qui ne se jouerait pas |
+| `src/pnj/scenes/places.ts` | ajoute les places au réseau des sentiers |
+| `src/pnj/scenes/echange.ts` | qui parle, qui regarde qui, qui réagit : fonction pure de l'heure |
+| `src/pnj/scenes/duo.ts` | deux porteurs au même pas |
+| `src/pnj/scenes/suite.ts` | le joueur : saluer, se taire, attendre, reprendre, entendre |
+| `src/pnj/scenes/{gestes,outils}.ts` | 15 gestes et 3 objets, tous nommés `scene_…` |
+| `src/rendu/scenes.ts`, `src/jeu/scenes.ts` | la perche dessinée ; le ruban, le babil et le carnet |
+
+| Heure | Scène | Où | Qui |
+|---|---|---|---|
+| 0:45 | Avant le grand vol | place | trois voisins |
+| 1:58 | Une longue perche, portée à deux | des ateliers à la place | deux porteurs |
+| 3:35 | Le jeu des trois coins | près du gué | Liane et trois enfants |
+| 4:10 | Ce que dit la rivière | berge | deux voisins |
+| 5:30 | La leçon de tressage | place | la tresseuse et trois élèves |
+| 6:00 | La fuite du toit | sous la maison 3 | trois voisins |
+| 6:44 | La poussière du musée | musée | Clisse et un balayeur |
+| 7:12 | La dispute du nœud | ateliers | les deux porteurs et un enfant |
+| 8:20 | Trois avis sur une ruche | ruches | Alfa et deux voisins |
+| 9:00 | Le rocher de Jute **(R-REMOUS)** | place | Jute et Chanvre |
+| 10:40 | La bouillie partagée | place | quatre voisins, assis |
+| 12:00 | La limace et le chou | jardins | Alfa et un ancien |
+| 13:58 | Le joint de Jonc | pied de la rampe | Jonc et un ancien |
+| 16:40 | Le récit de Raphia **(R-CARENE)** | place | Raphia et quatre auditeurs |
+| 18:05 | La chanson à plusieurs **(R-BERCEUSE)** | place | Liane et trois voisins |
+
+![La longue perche, portée à deux](img/scene-perche.jpg)
+![La chanson à plusieurs](img/scene-chanson.jpg)
+![Le récit de Raphia](img/scene-recit.jpg)
+
+### Écrire une scène
+
+- `cercle` : `centre` depuis un point au sol, `places` depuis le centre (x, z en m). Il en sort les points
+  `<scène>.<nom>` et `<scène>`, que les étapes citent. `ouvert` relie les places entre elles, pour les jeux.
+- Aucune place à moins de 30 cm d'un meuble, même d'un meuble sans contact : un test le vérifie.
+- `etapes` : comme partout. **Tous les membres commencent et finissent à la même heure.**
+- `repliques` : `a` (à qui), `ton` (geste de celui qui parle, `TONS`), `reagit` (qui fait quoi quand la phrase finit,
+  `REACTIONS`), `apprend` (une rumeur). Durée d'une phrase : 1,4 s, plus un quatorzième de seconde par caractère ;
+  0,8 s de silence au moins avant la suivante.
+- `duo` : deux `porteurs`, le premier devant, en route de `de` à `a`.
+- `accueil` : `saluer` (par qui, avec quels mots) ou `taire`.
+
+### Ce que fait le joueur
+
+- À moins de 3,2 m, une fois par scène : on le salue 4 s, ou l'on se tait 5 s en le regardant. Puis la scène reprend, même s'il reste.
+- S'il parle à l'un, tous attendent. La réponse finie, ils reprennent. Une phrase coupée avant 60 % est redite.
+- Un retardataire est attendu 40 s en tout, pas plus.
+- À moins de 6,5 m, il entend les phrases, sur le ruban de parole.
+- Une rumeur se retient à la troisième phrase entendue d'affilée, à la fin de celle qui la porte, et aux mêmes conditions que si
+  le personnage la lui avait dite. Le texte est mot pour mot celui de `content/pnj.json`.
+
+### Choix faits en codant
+
+- **Les places sont des points du réseau**, pas des décalages : trajets, durées et contrôles existants servent tels quels, et
+  aucun autre habitant ne change de place.
+- **La parole n'est pas une étape** : un geste court se pose par-dessus celui de l'étape. Un habitant assis reste donc assis.
+- **Des mains prises ne gesticulent pas** : à la leçon et au repas, seuls la tête et le regard répondent.
+- **La perche fait 2,9 m**, au-delà des 0,6 m d'un objet : elle est dessinée à part, tendue d'une main à l'autre. Elle ne s'allonge
+  pas dans les virages, elle dépasse.
+- **La fuite du toit se discute en bas** : le seuil de la maison 3 est trois mètres au-dessus du sol.
+- Une conversation avec quelqu'un d'une scène se termine toute seule ; ailleurs, elle dure encore tant que le joueur reste près.
+
+### Mesures
+
+Sous Node, sur la boucle entière (13 190 instants), le joueur au milieu de chaque scène :
+
+| Par image | Médiane | 99 % |
+|---|---|---|
+| Où est chacun, sans les scènes | 17 µs | 62 µs |
+| Où est chacun, avec les scènes | 21 µs | 70 µs |
+| Suivi des scènes | 31 µs | 83 µs |
+| Une pose, geste seul | 13 µs | 79 µs |
+| Une pose, geste et réaction | 19 µs | 80 µs |
+
+Une scène de cinq coûte donc environ 0,15 ms par image, pour un budget de 1 ms. Quelques pointes isolées le dépassent :
+6,5 ms sur les journées, 16 ms sur une pose. Leur cause n'a pas été cherchée.
+
+### Reste
+
+- Les phrases des scènes n'ont pas de voix enregistrée, sauf les trois rumeurs et l'accueil de Raphia, déjà enregistrés.
+- De 5:30 à 12:00 environ, il fait nuit à Claie : les scènes s'y lisent mal hors des lanternes.
+- Rien n'a été vu en WebGPU ni sur une vraie carte graphique : les captures viennent d'un rendu logiciel, à une image par seconde.
+  Le rythme des échanges et la marche à deux sont vérifiés par les tests, pas à l'œil.
+- Les personnages peuvent encore frôler un meuble sans contact en chemin : seules les places sont vérifiées.
+
+## Réactions et dernier soir (EVO-18d)
+
+| Fichier | Rôle |
+|---|---|
+| `content/pnj/reactions.json` | qui réagit à quoi, par quel geste ; les étapes, tableaux et répliques du dernier soir |
+| `src/pnj/reactions/moteur.ts` | `Reactions` : déclencheurs, écart daté, retour |
+| `src/pnj/reactions/terrain.ts` | où l'on peut mettre le pied ; chemins vers la Nasse posée |
+| `src/pnj/reactions/ciel.ts` | les dates du ciel : chant du puits, éclats, lever et coucher |
+| `src/pnj/reactions/soir.ts` | `Soir` : la journée après 20:00, fonction pure du temps |
+| `src/pnj/reactions/gestes.ts` | 14 gestes, et la main tendue à la taille de chacun |
+| `src/jeu/reactions.ts` | ce que le village sait du joueur ; les répliques du soir |
+
+### Ajouter une réaction
+Une entrée dans `reactions.json` : `quand` (`nasse_pres`, `bouscule`, `lampe`, `nasse_posee`, `decollage`, `cornet`,
+`travail`, `eclat`, `lumiere`, `puits`, du plus au moins urgent), `qui` (`enfant`, `ancien`, `bourru`, `vif`, `doux` ;
+absent : tout le monde), un `geste` et une `duree`. Un nouveau déclencheur s'ajoute dans `Reactions.stimuli`.
+
+### Fait
+- **La Nasse** : on lève la tête et l'on salue quand elle décolle ; trop près (7 m), on pose son outil, on recule et l'on
+  proteste ; posée, les enfants à moins de 48 m accourent et en restent à 4,6 m.
+- **Le joueur** : le heurter en courant, la lampe dans les yeux (la troisième fois, on tourne le dos), rester à regarder
+  travailler, jouer du cornet.
+- **Le monde** : le chant du puits, les éclats du ciel, le lever et le coucher.
+- **Le dernier soir**, de 20:00 à 22:00 : un panier fini sur la place, Raphia et Liane main dans la main, deux anciens qui
+  rentrent, une enfant qui demande pourquoi il fait si chaud. Personne ne sait.
+- **Tests avec le vrai `Joueur`** (`tests/pnj/reactions.test.ts`) : personne dans le vide ni dans l'eau, chacun revient à sa
+  journée, le soir est le même si l'on arrive au milieu.
+
+### Choix faits en codant
+- **Un écart met la journée en retard**, elle se rattrape ensuite. On ne réagit plus si ce retard ne pouvait pas être
+  rattrapé avant 20:00.
+- **Aucune réaction pendant le dernier soir** : c'est ce qui le fait se jouer en entier.
+- **Une étape qui finit après 20:00 l'emporte sur le soir** pour cet habitant : une scène peut donc y prendre place.
+- **La recherche de chemins compte en secondes**, pas en images : à 30 i/s, les enfants viennent d'aussi loin qu'à 60.
+- **Une main qui tient un outil ne le lâche pas** pour un geste ; l'outil ne se pose que si l'on doit partir.
+
+### Reste
+- Les dix répliques du soir n'ont **pas de voix enregistrée** : ruban et babil seulement.
+- Une journée peut traverser la Nasse si elle est posée sur un sentier.
+- Coût des poses quand 43 habitants réagissent (conteneur, rendu logiciel) : médiane 0,60 ms, mais 2,7 ms au 95ᵉ centile,
+  au-dessus du budget de 1 ms ; à mesurer sur la HD 520.
+- Vu en WebGL2 seulement, en rendu logiciel ; ni WebGPU ni téléphone.
 
 ## La vie chez soi (EVO-18e)
 
@@ -205,7 +336,7 @@ fenêtre, coffre et étagère. Un geste assis demande une place `assise`.
 - **Chacun a un chez-soi** : 47 habitants, 16 maisons, un lit et un siège à soi.
 - **Ils entrent** : sentier, seuil, porte ouverte puis refermée, escalier, étage. On monte à sa droite.
 - **La soirée** : retours dès 18:16, un à un ; cuisine, lecture, fenêtre, lit refait ; lanterne à 19:44, repas à
-  20:04, petits bordés chez les cinq bols, tout le monde couché à la fin. Quelques passages à midi (Raphia, Jonc et
+  20:04, petits bordés chez les cinq bols, chacun couché à la fin, sauf ceux que le dernier soir garde dehors. Quelques passages à midi (Raphia, Jonc et
   Jute, Clisse, `villageois_1`).
 - **On te reçoit** : un siège offert par visite, une phrase par maison ; grondé dans une réserve ou près d'un
   coffre. Un dormeur ne répond pas.
@@ -221,6 +352,22 @@ fenêtre, coffre et étagère. Un geste assis demande une place `assise`.
 - **Une couverture dessinée à part** couvre chaque dormeur : sans elle, les jupes se dressaient, couchées.
 - **Bols et carnets attendent au bord du lit**, le dormeur est côté mur ; à table, ils sont sur la table.
 - **La soirée est la même recette pour tous**, décalée de 0 à 14 s d'une maison à l'autre.
+
+### Réunir les scènes, les réactions et les foyers
+
+- **Qui a un rôle dans le dernier soir reste dehors** : huit habitants, lus dans `reactions.json`
+  (`src/pnj/foyers/dehors.ts`), et Jonc par `soir.dehors`. Les 38 autres rentrent. Une maison sans son cuisinier en trouve
+  un autre ; celle de Jonc et Jute reste vide, lanterne éteinte.
+- **Moins de mains tenues** : 18d en formait aussi sur les seuils, entre voisins. Ces voisins sont maintenant à table ;
+  restent les deux paires écrites, Raphia et Liane, et les deux anciens de l'allée.
+- **Une réaction n'interrompt une scène à plusieurs** que pour la Nasse trop près, une bousculade, la lampe ou le
+  cornet. Deux porteurs ne lâchent jamais leur perche, un dormeur ne réagit pas.
+- **Chez soi, on réagit sur place** : on ne sort pas à travers le mur pour fuir ou voir la Nasse.
+- **La chanson de 18:05 finit à 19:02** : `villageois_2` y remplace `villageois_38`, qui habite trop loin.
+  `villageois_36` rentre le dernier, vers 21:20, et se couche sans dîner ; `villageois_39`, qui écoutait Raphia, passe sa
+  porte vers 20:45.
+- **La bouillie partagée** s'est décalée de 0,4 m, à l'écart d'un établi.
+- **« Pourquoi la porte est chaude ? »** se dit maintenant à table, chez les cinq bols.
 
 ### Reste
 

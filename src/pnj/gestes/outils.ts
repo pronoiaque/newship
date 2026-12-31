@@ -1,6 +1,7 @@
 import type { Couleur, Etabli } from '../../modeles/objets/kit';
 import { OUTILS_FOYERS } from '../foyers/outils';
 import { OUTILS_METIERS } from '../metiers/outils';
+import { OUTILS_SCENES } from '../scenes/outils';
 import type { Cote, PriseMain, XYZ } from './types';
 
 /** Prise d'une main sur un objet, dans le repère de l'objet ; `ferme` : doigts, 0 à 1. */
@@ -69,5 +70,6 @@ export const OUTILS: Readonly<Record<string, Outil>> = {
     },
   },
   ...OUTILS_METIERS,
+  ...OUTILS_SCENES,
   ...OUTILS_FOYERS,
 };

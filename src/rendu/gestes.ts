@@ -138,7 +138,12 @@ export class VueObjets {
     t: number,
     camera: { corps: string; p: Vec3 },
     heure: (habitant: string) => number,
-    main: (habitant: string) => { pivot: TransformNode; place: Repere | null } | null,
+    main: (habitant: string) => {
+      pivot: TransformNode;
+      place: Repere | null;
+      /** Laissé au sol le temps d'une réaction. */
+      depose?: { place: Repere; echelle: number } | undefined;
+    } | null,
   ): void {
     const racine = this.racine();
     const loin = (p: Vec3): boolean =>
@@ -162,6 +167,10 @@ export class VueObjets {
         return;
       }
       const a = main(e.tenu);
+      if (a?.depose) {
+        poser(m, a.depose.place, a.depose.echelle);
+        return;
+      }
       if (!a) m.setEnabled(false);
       if (!a?.place) return;
       m.setEnabled(true);

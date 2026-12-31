@@ -1,5 +1,7 @@
 import { GESTES_FOYERS } from '../foyers/gestes';
 import { GESTES_METIERS } from '../metiers/gestes';
+import { GESTES_SCENES } from '../scenes/gestes';
+import { GESTES_REACTIONS } from '../reactions/gestes';
 import type { Cle, Geste, PriseMain, XYZ } from './types';
 
 /** Main droite de la tresseuse, au bord du panier : `a` en degrés, 0 à droite, 90 devant. */
@@ -44,6 +46,8 @@ export const GESTES_ECRITS: Readonly<Record<string, Geste>> = {
     ],
   },
   ...GESTES_METIERS,
+  ...GESTES_SCENES,
+  ...GESTES_REACTIONS,
   ...GESTES_FOYERS,
   /** Un panier plein devant le ventre, à deux mains ; les jambes suivent l'animation de fond. */
   porter: {

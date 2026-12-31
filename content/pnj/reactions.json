@@ -1,1 +1,492 @@
-{ "reactions": [] }
+{
+  "reactions": [
+    {
+      "id": "decollage-enfant",
+      "quand": "decollage",
+      "qui": [
+        "enfant"
+      ],
+      "geste": "bras_au_ciel",
+      "duree": 6
+    },
+    {
+      "id": "decollage-ancien",
+      "quand": "decollage",
+      "qui": [
+        "ancien"
+      ],
+      "geste": "visiere",
+      "duree": 6
+    },
+    {
+      "id": "decollage-bourru",
+      "quand": "decollage",
+      "qui": [
+        "bourru"
+      ],
+      "acte": "regarder",
+      "duree": 3.5
+    },
+    {
+      "id": "decollage-vif",
+      "quand": "decollage",
+      "qui": [
+        "vif"
+      ],
+      "geste": "saluer_haut",
+      "duree": 5
+    },
+    {
+      "id": "decollage-doux",
+      "quand": "decollage",
+      "qui": [
+        "doux"
+      ],
+      "geste": "saluer_haut",
+      "duree": 5
+    },
+    {
+      "id": "decollage-doux-loin",
+      "quand": "decollage",
+      "qui": [
+        "doux"
+      ],
+      "geste": "visiere",
+      "duree": 5.5
+    },
+    {
+      "id": "nasse_pres-enfant",
+      "quand": "nasse_pres",
+      "qui": [
+        "enfant"
+      ],
+      "geste": "bras_au_ciel",
+      "duree": 4
+    },
+    {
+      "id": "nasse_pres-ancien",
+      "quand": "nasse_pres",
+      "qui": [
+        "ancien"
+      ],
+      "geste": "gronder",
+      "duree": 6
+    },
+    {
+      "id": "nasse_pres-bourru",
+      "quand": "nasse_pres",
+      "qui": [
+        "bourru"
+      ],
+      "geste": "gronder",
+      "duree": 6
+    },
+    {
+      "id": "nasse_pres-vif",
+      "quand": "nasse_pres",
+      "qui": [
+        "vif"
+      ],
+      "geste": "protester",
+      "duree": 5
+    },
+    {
+      "id": "nasse_pres-doux",
+      "quand": "nasse_pres",
+      "qui": [
+        "doux"
+      ],
+      "geste": "protester",
+      "duree": 5
+    },
+    {
+      "id": "nasse_pres-doux-coeur",
+      "quand": "nasse_pres",
+      "qui": [
+        "doux"
+      ],
+      "geste": "coeur",
+      "duree": 5
+    },
+    {
+      "id": "nasse_posee-saute",
+      "quand": "nasse_posee",
+      "qui": [
+        "enfant"
+      ],
+      "geste": "bras_au_ciel",
+      "duree": 14
+    },
+    {
+      "id": "nasse_posee-montre",
+      "quand": "nasse_posee",
+      "qui": [
+        "enfant"
+      ],
+      "acte": "designer",
+      "duree": 16
+    },
+    {
+      "id": "nasse_posee-bat",
+      "quand": "nasse_posee",
+      "qui": [
+        "enfant"
+      ],
+      "geste": "battre_des_mains",
+      "duree": 13
+    },
+    {
+      "id": "bouscule-enfant",
+      "quand": "bouscule",
+      "qui": [
+        "enfant"
+      ],
+      "geste": "rire",
+      "duree": 2.6
+    },
+    {
+      "id": "bouscule-ancien",
+      "quand": "bouscule",
+      "qui": [
+        "ancien"
+      ],
+      "geste": "gronder",
+      "duree": 3.4
+    },
+    {
+      "id": "bouscule-bourru",
+      "quand": "bouscule",
+      "qui": [
+        "bourru"
+      ],
+      "geste": "gronder",
+      "duree": 3
+    },
+    {
+      "id": "bouscule-vif",
+      "quand": "bouscule",
+      "qui": [
+        "vif"
+      ],
+      "geste": "protester",
+      "duree": 2.4
+    },
+    {
+      "id": "bouscule-doux",
+      "quand": "bouscule",
+      "qui": [
+        "doux"
+      ],
+      "geste": "coeur",
+      "duree": 2.8
+    },
+    {
+      "id": "lampe-tous",
+      "quand": "lampe",
+      "geste": "ebloui",
+      "duree": 2.4
+    },
+    {
+      "id": "travail-enfant",
+      "quand": "travail",
+      "qui": [
+        "enfant"
+      ],
+      "geste": "rire",
+      "duree": 4
+    },
+    {
+      "id": "travail-ancien",
+      "quand": "travail",
+      "qui": [
+        "ancien"
+      ],
+      "geste": "hocher",
+      "duree": 4.5
+    },
+    {
+      "id": "travail-bourru",
+      "quand": "travail",
+      "qui": [
+        "bourru"
+      ],
+      "geste": "secouer_la_tete",
+      "duree": 3.5
+    },
+    {
+      "id": "travail-vif",
+      "quand": "travail",
+      "qui": [
+        "vif"
+      ],
+      "geste": "hocher",
+      "duree": 3.5
+    },
+    {
+      "id": "travail-doux",
+      "quand": "travail",
+      "qui": [
+        "doux"
+      ],
+      "geste": "hocher",
+      "duree": 4
+    },
+    {
+      "id": "cornet-enfant",
+      "quand": "cornet",
+      "qui": [
+        "enfant"
+      ],
+      "geste": "battre_des_mains",
+      "duree": 5
+    },
+    {
+      "id": "cornet-ancien",
+      "quand": "cornet",
+      "qui": [
+        "ancien"
+      ],
+      "geste": "bercer",
+      "duree": 6
+    },
+    {
+      "id": "cornet-bourru",
+      "quand": "cornet",
+      "qui": [
+        "bourru"
+      ],
+      "geste": "secouer_la_tete",
+      "duree": 3
+    },
+    {
+      "id": "cornet-vif",
+      "quand": "cornet",
+      "qui": [
+        "vif"
+      ],
+      "geste": "battre_des_mains",
+      "duree": 5
+    },
+    {
+      "id": "cornet-doux",
+      "quand": "cornet",
+      "qui": [
+        "doux"
+      ],
+      "geste": "bercer",
+      "duree": 6
+    },
+    {
+      "id": "cornet-doux-ecoute",
+      "quand": "cornet",
+      "qui": [
+        "doux"
+      ],
+      "geste": "ecouter",
+      "duree": 5
+    },
+    {
+      "id": "eclat-enfant",
+      "quand": "eclat",
+      "qui": [
+        "enfant"
+      ],
+      "acte": "designer",
+      "duree": 4
+    },
+    {
+      "id": "eclat-ancien",
+      "quand": "eclat",
+      "qui": [
+        "ancien"
+      ],
+      "geste": "visiere",
+      "duree": 5
+    },
+    {
+      "id": "eclat-vif",
+      "quand": "eclat",
+      "qui": [
+        "vif"
+      ],
+      "acte": "designer",
+      "duree": 4
+    },
+    {
+      "id": "eclat-autres",
+      "quand": "eclat",
+      "qui": [
+        "doux",
+        "bourru"
+      ],
+      "acte": "regarder",
+      "duree": 4
+    },
+    {
+      "id": "lumiere-enfant",
+      "quand": "lumiere",
+      "qui": [
+        "enfant"
+      ],
+      "acte": "designer",
+      "duree": 3.5
+    },
+    {
+      "id": "lumiere-autres",
+      "quand": "lumiere",
+      "qui": [
+        "ancien",
+        "bourru",
+        "vif",
+        "doux"
+      ],
+      "geste": "visiere",
+      "duree": 4.5
+    },
+    {
+      "id": "puits-tous",
+      "quand": "puits",
+      "geste": "ecouter",
+      "duree": 5
+    }
+  ],
+  "soir": {
+    "dehors": ["jonc"],
+    "etapes": [
+      {
+        "type": "poste",
+        "habitant": "villageois_8",
+        "lieu": "place_3",
+        "de": 1010,
+        "a": 1308,
+        "geste": "tresser",
+        "objet": {
+          "id": "panier-du-soir",
+          "outil": "ebauche"
+        }
+      }
+    ],
+    "tableaux": [
+      {
+        "habitant": "raphia",
+        "lieu": "place_3",
+        "ecart": [
+          1.6,
+          3.4
+        ],
+        "vers": "villageois_28",
+        "acte": "parole"
+      },
+      {
+        "habitant": "liane",
+        "lieu": "place_3",
+        "ecart": [
+          2.2,
+          3.4
+        ],
+        "vers": "raphia"
+      },
+      {
+        "habitant": "villageois_28",
+        "lieu": "place_3",
+        "ecart": [
+          1.2,
+          1.4
+        ],
+        "vers": "raphia",
+        "acte": "accroupi"
+      },
+      {
+        "habitant": "villageois_31",
+        "lieu": "place_3",
+        "ecart": [
+          2.6,
+          1.5
+        ],
+        "vers": "raphia",
+        "acte": "accroupi"
+      },
+      {
+        "habitant": "villageois_4",
+        "lieu": "allee",
+        "ecart": [
+          0,
+          0
+        ]
+      },
+      {
+        "habitant": "villageois_14",
+        "lieu": "allee",
+        "ecart": [
+          0.62,
+          0
+        ]
+      },
+      {
+        "habitant": "jute", "lieu": "rampe", "ecart": [0.1, 0.95]
+      }
+    ],
+    "mains": [
+      [
+        "raphia",
+        "liane"
+      ],
+      [
+        "villageois_4",
+        "villageois_14"
+      ]
+    ],
+    "repliques": [
+      {
+        "habitant": "liane",
+        "t": 1222,
+        "texte": "Raphia, pourquoi il fait si chaud ? C’est même pas l’été."
+      },
+      {
+        "habitant": "raphia",
+        "t": 1229,
+        "texte": "C’est le ciel qui se penche pour écouter. Donne ta main, j’en ai une avec de la neige."
+      },
+      {
+        "habitant": "villageois_8",
+        "t": 1241,
+        "texte": "Encore trois rangs. On ne laisse pas un panier sans bord."
+      },
+      {
+        "habitant": "villageois_34",
+        "t": 1250,
+        "texte": "Pourquoi la porte est chaude ? Il y a du feu dedans ?"
+      },
+      {
+        "habitant": "villageois_14",
+        "t": 1294,
+        "texte": "On rentre ?"
+      },
+      {
+        "habitant": "villageois_4",
+        "t": 1299,
+        "texte": "Dans un moment. On est bien, là."
+      },
+      {
+        "habitant": "jonc",
+        "t": 1279,
+        "texte": "La soupe attendra. Regarde-moi ça."
+      },
+      {
+        "habitant": "liane",
+        "t": 1284,
+        "texte": "Et après la neige ?"
+      },
+      {
+        "habitant": "raphia",
+        "t": 1290,
+        "texte": "Après, ils se sont endormis. Et au matin, tout y était encore."
+      },
+      {
+        "habitant": "villageois_8",
+        "t": 1307,
+        "texte": "Voilà. Il est fini."
+      }
+    ]
+  }
+}
