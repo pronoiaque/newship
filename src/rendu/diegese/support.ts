@@ -74,6 +74,11 @@ export function batir<M extends string>(
     v.normals = d.normales;
     v.uvs = d.uvs;
     v.indices = d.indices;
+    if (d.couleurs) {
+      const c = new Float32Array((d.positions.length / 3) * 4).fill(1);
+      c.set(d.couleurs);
+      v.colors = c;
+    }
     v.applyToMesh(mesh);
     mesh.material = materiau(k);
     mesh.parent = parent;
