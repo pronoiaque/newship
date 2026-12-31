@@ -293,6 +293,7 @@ export class Jeu {
         this.lieux,
         preReglages,
       );
+    if (this.habitants) this.habitants.accueil.dire = (h, x) => void this.prononcer(h, x);
     this.lumiereProche = new LumiereProche(scene, this.camera, this.vue.lumiere, preReglages);
     this.post = new PostTraitement(scene, this.camera, preReglages);
     this.vegetation = new VegetationProche(scene, preReglages);

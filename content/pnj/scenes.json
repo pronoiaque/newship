@@ -1193,10 +1193,7 @@
       "titre": "La bouillie partagée",
       "cercle": {
         "pres": "place_2",
-        "centre": [
-          -1.7,
-          1
-        ],
+        "centre": [-2, 1.3],
         "places": {
           "villageois_39": [
             0.78,
@@ -1698,7 +1695,7 @@
             -0.39,
             0.92
           ],
-          "villageois_38": [
+          "villageois_2": [
             -0.92,
             -0.39
           ],
@@ -1732,8 +1729,8 @@
         },
         {
           "type": "poste",
-          "habitant": "villageois_38",
-          "lieu": "chanson.villageois_38",
+          "habitant": "villageois_2",
+          "lieu": "chanson.villageois_2",
           "de": 1085,
           "a": 1142,
           "geste": "scene_chanter",
@@ -1757,7 +1754,7 @@
           "a": "villageois_36",
           "reagit": {
             "villageois_36": "oui",
-            "villageois_38": "oui"
+            "villageois_2": "oui"
           }
         },
         {
@@ -1770,7 +1767,7 @@
           }
         },
         {
-          "habitant": "villageois_38",
+          "habitant": "villageois_2",
           "t": 1098.7,
           "texte": "Hm hm hmm… C’est joli. Qui te l’a apprise ?",
           "a": "liane"
@@ -1779,11 +1776,11 @@
           "habitant": "liane",
           "t": 1104.2,
           "texte": "Hmm hmm hmm… Cet air ? Personne ne me l’a appris. Il était déjà là.",
-          "a": "villageois_38",
+          "a": "villageois_2",
           "ton": "hausser",
           "apprend": "R-BERCEUSE",
           "reagit": {
-            "villageois_38": "hausser",
+            "villageois_2": "hausser",
             "villageois_36": "oui"
           }
         },
@@ -1794,7 +1791,7 @@
           "a": "liane",
           "reagit": {
             "liane": "applaudir",
-            "villageois_38": "rire"
+            "villageois_2": "rire"
           }
         },
         {
@@ -1804,7 +1801,7 @@
           "a": "villageois_32",
           "reagit": {
             "liane": "oui",
-            "villageois_38": "oui",
+            "villageois_2": "oui",
             "villageois_32": "oui"
           }
         }

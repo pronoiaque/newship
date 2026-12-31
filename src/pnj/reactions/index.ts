@@ -1,7 +1,7 @@
 import reactionsJson from '../../../content/pnj/reactions.json';
 import type { Monde } from '../../monde/monde';
 import { qConj, qRot } from '../../physics/quat';
-import { normalize, sub } from '../../physics/vec3';
+import { type Vec3, normalize, sub } from '../../physics/vec3';
 import type { EtapeGeste } from '../gestes/types';
 import type { Journees } from '../journee';
 import type { Reseau } from '../reseau';
@@ -35,5 +35,8 @@ export function vivreEnsemble(monde: Monde, journees: Journees, reseau: Reseau):
     const o = journees.ouvrages.find((x) => x.objetId && x.objetId === e.objet?.id);
     if (o) o.duree_s = o.travaux.reduce((s, x) => s + x.a - x.de, 0);
   }
-  return new Reactions(village, reactions, faitsDuCiel(monde));
+  const { batis } = monde.formes.get('osier')!;
+  const dedans = (p: Vec3): boolean =>
+    batis?.tous.some((b) => b.loin(p) < 0 && b.piece(p) !== null) ?? false;
+  return new Reactions(village, reactions, faitsDuCiel(monde), dedans);
 }

@@ -51,6 +51,8 @@ export interface TableauSoir {
 }
 
 export interface DonneesSoir {
+  /** Ceux qui restent dehors sans place à eux : ils finissent leur journée là où ils sont. */
+  dehors: string[];
   /** Métiers qui se finissent ce soir-là. */
   etapes: Poste[];
   tableaux: TableauSoir[];

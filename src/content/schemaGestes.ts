@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ACTES } from '../pnj/habitants';
 import { CARACTERES, type FichierVivant, QUAND } from '../pnj/reactions/types';
-import type { FichierFoyers, FichierMetiers, FichierScenes } from '../pnj/gestes/types';
+import { type FichierFoyers, type FichierMetiers, type FichierScenes, ROLES } from '../pnj/gestes/types';
 
 /** Schémas de `content/pnj/*.json` (outils et tests seulement : zod n'est pas embarqué dans le jeu). */
 const heure = z.number().min(0).max(1320);
@@ -92,6 +92,7 @@ const reactions = z.strictObject({
   ),
   // Le dernier soir (EVO-18d).
   soir: z.strictObject({
+    dehors: z.array(nom),
     etapes: z.array(poste),
     tableaux: z.array(
       z.strictObject({
@@ -112,8 +113,18 @@ const foyers = z.strictObject({
       id: nom,
       maison: nom,
       membres: z
-        .array(z.strictObject({ habitant: nom, lit: nom.optional(), siege: nom.optional() }))
+        .array(
+          z.strictObject({
+            habitant: nom,
+            lit: nom.optional(),
+            siege: nom.optional(),
+            role: z.enum(ROLES).optional(),
+            borde: nom.optional(),
+          }),
+        )
         .min(1),
+      accueil: z.string().min(1),
+      gronde: z.string().min(1),
       etapes,
     }),
   ),

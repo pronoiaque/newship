@@ -49,11 +49,20 @@ const trajetDe = (pts: PointSentier[]): Trajet => {
     const [a, b] = [pts[i - 1]!, pts[i]!];
     cumul.push(cumul[i - 1]! + Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
   }
-  return { pts, cumul, longueur: cumul[cumul.length - 1]!, ascenseur: pts.map(() => false) };
+  return {
+    pts,
+    cumul,
+    longueur: cumul[cumul.length - 1]!,
+    ascenseur: pts.map(() => false),
+    portes: [],
+  };
 };
 
 /** Dans une scène à plusieurs, on ne s'interrompt que pour cela : le reste la couperait sans raison. */
 const EN_SCENE: readonly Quand[] = ['nasse_pres', 'bouscule', 'lampe', 'cornet'];
+
+/** À mi-corps : une pièce se lit au-dessus de son plancher. */
+const auVentre = (p: Vec3): Vec3 => add(p, scale(p, 0.5 / length(p)));
 
 const frac = (x: number): number => x - Math.floor(x);
 
@@ -84,8 +93,10 @@ export class Reactions {
     private readonly village: Village,
     private readonly defs: readonly DefReaction[],
     private readonly ciel: readonly FaitDuCiel[],
+    /** Ce point est-il dans une pièce ? On ne s'écarte pas au travers des murs (EVO-18e). */
+    private readonly dedans: (p: Vec3) => boolean = () => false,
   ) {
-    this.appuis = new Appuis(village);
+    this.appuis = new Appuis(village, (p) => this.dedans(p));
   }
 
   /** Une fois par image, avant de demander à chacun ce qu'il fait. */
@@ -164,6 +175,7 @@ export class Reactions {
     if (h.id === this.retenu || t >= SOIR.debut_s || (!h.fixe && !place.moment)) return undefined;
     const base = place.moment ?? null;
     const c = base?.couche;
+    if (c?.geste.dort) return undefined;
     // Deux porteurs tiennent la même perche : aucun ne la lâche.
     if (base?.part?.fixe && !c?.geste.siege) return undefined;
     // On ne coupe pas quelqu'un qui se baisse pour prendre ou reposer son outil.
@@ -318,6 +330,8 @@ export class Reactions {
       e.dos = (this.fois.get(`${h.id}:lampe`) ?? 0) >= 2 && !base?.couche;
     }
     const ici = base?.etat.p;
+    // Chez soi, on réagit sur place, et l'on ne sort pas voir la Nasse.
+    if (ici && this.dedans(auVentre(place.p))) return q.startsWith('nasse') ? null : e;
     // Dans l'ascenseur, on ne descend pas en route.
     if (ici && this.appuis.pied(ici[0], ici[1], ici[2]) === null) return null;
     if (!ici) return e;

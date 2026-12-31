@@ -1,5 +1,6 @@
 import { REACTIONS } from '../../config/valeurs';
 import type { Village } from '../../monde/village/village';
+import type { Vec3 } from '../../physics/vec3';
 import { type PointSentier, versPoint } from '../reseau';
 
 /** Lit de la rivière et berges : jamais de pas plus près de l'axe, sauf sur un plancher (m). */
@@ -18,7 +19,11 @@ export class Appuis {
   /** Sol relevé une fois tous les demi-mètres : le relief exact est trop cher pour chaque pas. */
   private readonly releves = new Map<number, { h: number; interdit: boolean }>();
 
-  constructor(private readonly v: Village) {}
+  constructor(
+    private readonly v: Village,
+    /** Pièces des maisons : on n'y entre pas par écart. */
+    private readonly dedans: (p: Vec3) => boolean = () => false,
+  ) {}
 
   private releve(i: number, j: number): { h: number; interdit: boolean } {
     const cle = (i + 4096) * 8192 + j + 4096;
@@ -78,6 +83,7 @@ export class Appuis {
     const s = Math.max(sol, plancher);
     if (s > h + dessus || s < h - dessous) return null;
     if (s === sol && !libre) return null;
+    if (corps && this.dedans(versPoint(this.v, [x, z, s + 0.5]))) return null;
     // Le corps passe, des genoux à la tête.
     if (corps) for (const c of [0.45, 0.95]) if (bati(s + c) < REACTIONS.rayonCorps_m) return null;
     return s;

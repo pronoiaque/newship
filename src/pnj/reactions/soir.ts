@@ -153,7 +153,7 @@ export class Soir {
       const [a, b] = [tout[i - 1]!, tout[i]!];
       cumul.push(cumul[i - 1]! + Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
     }
-    return { pts: tout, cumul, longueur: cumul[cumul.length - 1]!, ascenseur: [] };
+    return { pts: tout, cumul, longueur: cumul[cumul.length - 1]!, ascenseur: [], portes: [] };
   }
 
   /** Deux voisins immobiles, côte à côte, se prennent la main et regardent du même côté. */

@@ -22,6 +22,7 @@ import type { Cote, Geste } from '../../src/pnj/gestes/types';
 import { type Habitant, peupler, vitesseMarche } from '../../src/pnj/habitants';
 import { type EtapeSource, Journees, etapesEcrites } from '../../src/pnj/journee';
 import { Fil, arbitrer, suspend } from '../../src/pnj/priorite';
+import { DEHORS_LE_SOIR } from '../../src/pnj/foyers/dehors';
 import { Reseau, versPoint } from '../../src/pnj/reseau';
 import { clips, ossature } from './ossature';
 
@@ -231,10 +232,16 @@ describe('journées', () => {
         expect(distance(p, avant), `${id} à ${t} s`).toBeLessThan(vitesseMarche(h) * 2.6 + 0.6);
         avant = p;
       }
-      const d = peuple()
-        .find((x) => x.id === id)!
-        .routine.at(-1)!;
-      expect(journees.a(h, 1319).etat.lieu).toBe(d[1]);
+      // Le soir, la journée de `pnj.json` cède la place au lit que `foyers.json` lui donne (EVO-18e).
+      const f = lireFoyers(lire('pnj/foyers.json')).foyers;
+      const lit = f.flatMap((x) => x.membres.map((m) => ({ ...m, maison: x.maison })));
+      const mien = lit.find((x) => x.habitant === id)!;
+      // La tresseuse finit son panier dehors (EVO-18d).
+      if (DEHORS_LE_SOIR.has(id)) {
+        expect(journees.a(h, 1319).etat.lieu).not.toContain('/');
+        continue;
+      }
+      expect(journees.a(h, 1319).etat.lieu).toBe(`${mien.maison}/${mien.lit}`);
     }
   });
 

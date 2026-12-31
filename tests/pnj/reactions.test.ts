@@ -20,6 +20,7 @@ import { type Reactions, vivreEnsemble } from '../../src/pnj/reactions';
 import { faitsDuCiel } from '../../src/pnj/reactions/ciel';
 import { Appuis, Champ } from '../../src/pnj/reactions/terrain';
 import { type Faits, caractereDe } from '../../src/pnj/reactions/types';
+import { DEHORS_LE_SOIR } from '../../src/pnj/foyers/dehors';
 import { type PointSentier, Reseau, versPoint } from '../../src/pnj/reseau';
 import { DT, viser } from '../monde/scaphandre';
 import { clips, ossature } from './ossature';
@@ -569,7 +570,8 @@ describe('le dernier soir', () => {
         expect(pas, `${h.id} à ${t} s`).toBeLessThan(vitesseMarche(h) * 0.25 * 2.6 + 0.05);
         avant = etat.p;
       }
-      if (h.id === 'villageois_8') continue;
+      // Elle finit son panier ; les autres absents vivent leur soirée chez eux (EVO-18e).
+      if (h.id === 'villageois_8' || !DEHORS_LE_SOIR.has(h.id)) continue;
       const m = journees.a(h, SOIR.debut_s + SOIR.etalement_s + 0.5);
       expect(m.etat, h.id).toMatchObject({ vitesse: 0, acte: 'regarder' });
       const a = soir.arrivee(h.id)!;
@@ -596,7 +598,7 @@ describe('le dernier soir', () => {
 
   it('des mains se prennent, et se touchent vraiment', () => {
     const paires = c.mobiles.filter((h) => soir.mains(h.id));
-    expect(paires.length).toBeGreaterThanOrEqual(8);
+    expect(paires.length).toBeGreaterThanOrEqual(2 * fichier.soir.mains.length);
     for (const [a, b] of fichier.soir.mains) expect(soir.mains(a)?.avec).toBe(b);
     const pose = new Pose(squelette);
     const main = (h: Habitant, t: number): Vec3 => {
@@ -646,10 +648,52 @@ describe('le dernier soir', () => {
     expect(journees.a(liane, 1284).etat.vitesse).toBe(0);
     // Chacun a rejoint sa place avant de parler.
     for (const r of fichier.soir.repliques)
-      if (r.habitant !== 'villageois_8') expect(soir.arrivee(r.habitant)!.t, r.texte).toBeLessThan(r.t); // prettier-ignore
+      if (r.habitant === 'villageois_34') expect(journees.a(c.qui('villageois_34'), r.t).etat.lieu).toMatch(/^maison-cinq-bols\//); // prettier-ignore
+      else if (r.habitant !== 'villageois_8') expect(soir.arrivee(r.habitant)!.t, r.texte).toBeLessThan(r.t); // prettier-ignore
     // La boucle suivante, il le redemande : il ne sait pas qu'il l'a déjà fait.
     soir.replique(0, p, ou(0));
     expect(soir.replique(1223, p, ou(1223))?.habitant).toBe('liane');
+  });
+
+  it('réuni aux foyers : les uns tiennent leur rôle dehors, les autres sont chez eux', () => {
+    const roles = new Set(
+      [...fichier.soir.tableaux, ...fichier.soir.etapes].map((x) => x.habitant),
+    );
+    for (const id of [...roles, 'jonc']) expect(DEHORS_LE_SOIR.has(id), id).toBe(true);
+    expect(DEHORS_LE_SOIR.size).toBe(roles.size + 1);
+    for (const h of c.mobiles)
+      for (let t = 1240; t < 1320; t += 5) {
+        const { lieu } = journees.a(h, t).etat;
+        // L'ancien qui chantait rentre le dernier.
+        if (h.id === 'villageois_36' && t < 1285) continue;
+        expect(lieu.includes('/'), `${h.id} à ${t} s : ${lieu}`).toBe(!DEHORS_LE_SOIR.has(h.id));
+      }
+    // Chaque tableau se joue, à sa place, avant la fin.
+    for (const x of fichier.soir.tableaux) {
+      const { etat } = journees.a(c.qui(x.habitant), 1312);
+      expect(etat, x.habitant).toMatchObject({ vitesse: 0, lieu: x.lieu });
+      const but = reseau.point(x.lieu);
+      const place = [but[0] + (x.ecart?.[0] ?? 0), but[1] + (x.ecart?.[1] ?? 0)];
+      expect(plat(etat.p, place), x.habitant).toBeLessThan(0.05);
+    }
+    // Et chaque phrase se dit, à qui se tient tout près.
+    for (const r of fichier.soir.repliques) {
+      const ou = (id: string) => versPoint(village, journees.a(c.qui(id), r.t).etat.p);
+      soir.replique(0, v3(), () => null);
+      const dite = soir.replique(r.t, ou(r.habitant), (id) => (id === r.habitant ? ou(id) : null));
+      expect(dite?.texte).toBe(r.texte);
+    }
+  });
+
+  it('chez soi, on ne traverse pas le mur pour fuir la Nasse ; on ne réveille pas un dormeur', () => {
+    const v = new Claie();
+    const id = 'villageois_1';
+    const h = v.qui(id);
+    const lieu = v.journees.a(h, 1150).etat.p;
+    for (let t = 1150; t < 1165; t += PAS) {
+      v.image(t, { nasse: enL_air(lieu, 5), cornet: true });
+      expect(plat(v.p(id), lieu), `${t}`).toBeLessThan(0.01);
+    }
   });
 
   it('même dérangé jusqu’au bout, le village est à l’heure pour son dernier soir', () => {

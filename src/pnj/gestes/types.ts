@@ -68,6 +68,10 @@ export interface Geste {
   ensemble?: boolean;
   /** Siège posé sous l'habitant : nom d'un outil. On ne se tourne plus vers le joueur, sauf la tête. */
   siege?: string;
+  /** Assis sur un meuble de la maison (EVO-18e) : comme avec `siege`, il ne tourne que la tête. */
+  assis?: boolean;
+  /** Couché, les yeux clos : il ne regarde ni ne parle à personne. */
+  dort?: boolean;
   /** Main à laquelle l'objet est accroché ; l'autre suit. */
   porteuse?: Cote;
   /** Se baisser pour prendre ou reposer l'objet, et l'endroit où il attend, devant l'habitant. */
@@ -76,7 +80,7 @@ export interface Geste {
 }
 
 /** Ce qui décide de la conduite d'un habitant, du plus fort au plus faible. */
-export const PRIORITES = ['parler', 'reaction', 'scene', 'metier', 'attente'] as const;
+export const PRIORITES = ['parler', 'reaction', 'scene', 'metier', 'foyer', 'attente'] as const;
 export type Source = (typeof PRIORITES)[number];
 
 /** Objet d'une étape : même `id` = même objet, repris là où il a été reposé. */
@@ -163,11 +167,28 @@ export interface FichierScenes {
 export interface FichierReactions {
   reactions: { id: string; quand: string; geste?: string; acte?: string; duree: number }[];
 }
+/** Ce que fait quelqu'un entre son retour et le repas du soir (EVO-18e). */
+export const ROLES = ['cuisine', 'ranger', 'lanterne', 'lire', 'fenetre', 'veiller'] as const;
+export type Role = (typeof ROLES)[number];
+export interface MembreFoyer {
+  habitant: string;
+  /** Places du plan de la maison : « lit-a.lit », « table-tabouret1.assise ». */
+  lit?: string;
+  siege?: string;
+  role?: Role;
+  /** Enfant qu'il borde avant de se coucher. */
+  borde?: string;
+}
 export interface FichierFoyers {
   foyers: {
     id: string;
+    /** Bâtiment de `src/monde/batir/` où ils vivent. */
     maison: string;
-    membres: { habitant: string; lit?: string; siege?: string }[];
+    membres: MembreFoyer[];
+    /** Ce que l'on y dit au visiteur en lui offrant un siège, et s'il fouille. */
+    accueil: string;
+    gronde: string;
+    /** Étapes écrites à la main, en plus de la soirée commune à tous. */
     etapes: EtapeGeste[];
   }[];
 }

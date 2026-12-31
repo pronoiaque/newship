@@ -93,7 +93,9 @@ describe('les demeures des Vanniers', () => {
   });
 
   it('aucun sentier ne traverse une maison ni son talus', () => {
-    for (const r of batis.tous.filter((b) => b.id !== 'cabane-de-rotin')) {
+    // Les intérieurs de l'EVO-18e sont dans des maisons que le village a déjà : les sentiers y mènent.
+    const poses = batis.tous.filter((b) => !/^(cabane|panier|logis)-/.test(b.id));
+    for (const r of poses) {
       const l = village.repere.local(normalize(r.pose.p));
       expect(village.bati(l.x, l.z), r.id).toBe(true);
     }
