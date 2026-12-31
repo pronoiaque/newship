@@ -2,7 +2,35 @@
 
 > Document de passation. Il est mis à jour à chaque jalon.
 
-## Dernier jalon : EVO-17e, la Cité enfouie et la Balise (2026-12-26)
+## Dernier jalon : la vie de Claie et les Souvenances (2026-12-31)
+
+- **EVO-18, scènes, réactions et foyers** (PR #90 et #91, `docs/GESTES.md`). Le jour, quinze scènes à
+  plusieurs, et des réactions à la Nasse, au joueur et au ciel. À partir de 18:16, 38 habitants rentrent,
+  dînent, offrent un siège au visiteur et se couchent ; neuf restent dehors et jouent le dernier soir.
+- **EVO-17f, les Souvenances** (PR #86, `docs/mondes/souvenances.md`) : douze silhouettes d'un seul fil
+  refont un geste des Tisserands. Dix se jouent : cinq près d'un écrit, quatre scènes muettes à heure fixe
+  (`li11`, `ca11`, `ou7`, `ba5`), Lisse dans la Graine. `bu4` et `bu8` attendent les salles de la Bulle.
+- **Mains** (PR #87) : trois doigts modelés et une mitaine, pour le joueur et le pilote ; tunique du pilote en bleu.
+- **Résolution verrouillée** : case du menu, cochée par défaut et mémorisée. L'échelle reste à 1 quel que
+  soit le préréglage ; décochée, elle suit le préréglage et s'adapte à la fluidité. À l'échelle 1, Moyen calcule
+  2,25 fois plus de pixels qu'à la sienne (1,5), et Bas 4 fois plus (2).
+- **Vérifié** : types, lint, format, contenu, 2 276 tests, build et test de fumée. Ce dernier force `?scale=2`, l'échelle
+  de Bas : à l'échelle 1, le rendu logiciel ne démarre pas dans la minute permise.
+- **Mesuré dans Node** : les réactions de 47 habitants dérangés ensemble coûtent 0,05 ms par image en
+  médiane, 0,43 ms au 95ᵉ centile, 4,3 ms au pire.
+- **Non vérifié / restant** : rien de tout cela n'a été vu en WebGPU ni sur une vraie carte graphique ; le coût des
+  scènes, réactions et foyers réunis, et celui de la résolution verrouillée, sont à mesurer sur la HD 520 et
+  le S25. Presque toutes les phrases des scènes, du soir et de l'accueil sont sans voix. `ca11` est très sombre.
+
+## Jalon précédent : commandes tactiles, vue verrière et voix (2026-12-26)
+
+- **Vue verrière** en vol (PR #82) : cabine → verrière → externe, touche `vue` ou bouton tactile.
+- **Onglet Tactile** du menu (PR #83) : sensibilité, inversion, zone morte, côté du manche, taille et opacité.
+- **Son sur mobile** (PR #84) : le premier appui réveille l'audio ; l'index des voix est préchargé.
+- **Voix** (PR #85) : 973 répliques de plus (récits, dialogues, Vime), soit 1 631 en tout (218,6 min, 26,56 Mo).
+- **Non vérifié** : l'écoute, et les commandes sur un vrai S25.
+
+## Jalon précédent : EVO-17e, la Cité enfouie et la Balise (2026-12-26)
 
 - **PR #81 — `EVO-17e : la Cité enfouie et la Balise`** (`src/monde/mondes/{ourletPlans,ourletCite,ourletDemeures,baliseSalles}.ts`,
   `src/monde/mondes/ouvragesOurlet.ts`, `src/monde/batir/compiler.ts`, `src/monde/forme/formes.ts`,
@@ -183,7 +211,7 @@
 - **Les trois accords se jouent au cornet** (J-1). Le cornet est donc disponible dès le niveau Basique.
 - **Bobine, Pelote et Fanal** (EVO-12, `docs/mondes/pelote-fanal.md`).
 - **Astres creux** : leurs faces étaient tournées vers le dedans, c'est corrigé et testé.
-- **Lore** : les Souvenances (`docs/LORE.md` §3.3), pas encore dans le jeu.
+- **Lore** : les Souvenances (`docs/LORE.md` §3.3), dans le jeu depuis le 2026-12-31 (EVO-17f).
 - Non vérifié : le son du cornet, la vibration, la GTX 960 et le S25.
 
 ## Jalon précédent : voyage par fil et page GitHub (2026-12-24)
@@ -506,8 +534,8 @@ Les deux évolutions EVO-04 (moteur et UX) et EVO-05 (relief SDF) sont **intégr
 | Contrôle | Résultat |
 |---|---|
 | `npm run ci` : types, ESLint, Prettier, univers, tests, build | OK |
-| Tests unitaires (Vitest) | **178 / 178** (rails et lore, formes, physique, entrées, savoir, valeurs) |
-| VALEURS.md ⇄ valeurs.ts | 104 valeurs synchronisées (test bloquant) |
+| Tests unitaires (Vitest) | **2 276 / 2 276** (2026-12-31) |
+| VALEURS.md ⇄ valeurs.ts | synchronisées (test bloquant) |
 | Test de fumée Playwright (Chrome) | OK : réveil, 60 s sans erreur, carte et journal |
 | Sonde visuelle (11 scènes) | réveil, cockpit, survol, orbite, Diapason, Frimas, Maille, Rouet, à pied, Carène, Lisière |
 
@@ -520,7 +548,8 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 - `?debug` : affiche le panneau de debug au lancement (F3 le bascule).
 - `?t=300` : démarre la boucle à 300 s.
 - `?aller=corps,lat,lon,alt[,pied]` : téléporte (à bord, ou à pied avec `pied`).
-- `?rendu=webgl2`, `?scale=1.25`, `?nosw` (sans service worker), `?worker=0` (tuiles maillées
+- `?scale=1.25` : force l'échelle de rendu, avant le choix du menu (1, verrouillée, par défaut).
+- `?rendu=webgl2`, `?nosw` (sans service worker), `?worker=0` (tuiles maillées
   sur le fil principal).
 - `?preset=bas|moyen|haut|ultra` : force le préréglage graphique (sinon choix du menu, puis détection).
 - `?banc=claie|temoin|orbite` : banc de performance (échauffement, deux segments de 20 s, résultat
@@ -541,15 +570,15 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 
 ## Écarts et dettes connus
 
-- **Voix Piper** : 658 répliques enregistrées (30 min, 3,75 Mo, `docs/VOIX.md`). Restent sans voix :
-  annonces à l'écran, indices de lieux, notes de Vime.
+- **Voix Piper** : 1 631 répliques enregistrées (218,6 min, 26,56 Mo, `docs/VOIX.md`). Restent sans voix :
+  annonces à l'écran, indices de lieux, et presque toutes les phrases ajoutées par EVO-18.
 - **Musique adaptative** (`src/audio/musique/`, réglages `MUSIQUE`) : thèmes d'Osier, de l'espace,
   de Lisière, de Diapason, de Soufflet et de Reflux, selon `docs/MUSIQUE-TABLES.md` et
   `docs/AMBIANCES-SONORES.md` §9 (S-8). La mélodie de Claie vient de `src/jeu/accords.ts` : Osier la
   joue au réveil, Reflux à l'envers, Soufflet sur son rythme. Le Chant et les carillons sont en ré.
   Restent : les autres mondes, un motif de supernova, le Métier. Coût à mesurer sur mobile.
-- **Récits (M5)** : 262 lieux, dix fichiers d'habitants et trois fins sont écrits (`docs/RECITS.md`). Restent à
-  enregistrer (`docs/VOIX.md`) ; les fins se lisent dans le carnet, leurs scènes ne sont pas encore jouées dans le monde.
+- **Récits (M5)** : 262 lieux, dix fichiers d'habitants et trois fins sont écrits (`docs/RECITS.md`). Leurs voix
+  sont enregistrées ; les fins se lisent dans le carnet, leurs scènes ne sont pas encore jouées dans le monde.
 - Le bundle reste lourd (Babylon par chemins profonds) : passe d'allègement à faire.
 - WebGPU : erreur bénigne « Destroyed texture … used in a submit » quand le scaling automatique
   change la résolution avec le pipeline de post-traitement (absente au banc, scaling figé).
@@ -563,7 +592,7 @@ obtient 4 à 24 i/s ; ce chiffre ne dit rien du GPU réel. **À mesurer par l'au
 
 ## Prochaine action
 
-1. Olivier relit et fusionne la PR S3 ; le S25 Ultra ouvre `?banc=claie&preset=moyen` (≥ 45 i/s).
-2. actob : trou dans le terrain affiché sur les pentes de la cuvette (tuiles proches absentes,
-   aussi sur `main`) ; voir `docs/blender/LIVRAISON-S3.md` §5.
-3. S4 (PNJ incarnés) : Vanniers à trois doigts (pouce, index, majeur), UAL, routines.
+1. Olivier mesure Claie sur le S25 et la GTX 960, résolution verrouillée puis décochée : au village, puis en
+   posant la Nasse près de la place et en redécollant (T-2, T-3).
+2. Selon ces mesures, alléger Claie (T-1, T-1b) et décider si la case doit rester cochée par défaut sur mobile.
+3. Ouvrir la porte de so3 au bon rythme (J-2), puis bâtir les salles de la Bulle (A-14b), dont dépendent deux Souvenances.

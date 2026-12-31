@@ -1,6 +1,6 @@
 # Tâches restantes
 
-État au 24/12/2026. Relevé dans les fiches (`docs/mondes/`), le plan (`docs/PLAN-EVO-07-MONDES.md`),
+État au 31/12/2026. Relevé dans les fiches (`docs/mondes/`), le plan (`docs/PLAN-EVO-07-MONDES.md`),
 les rapports des trois derniers chantiers et le code. À tenir à jour : on coche ici, on raconte dans
 `docs/ETAT-DU-PROJET.md`.
 
@@ -76,6 +76,8 @@ leur mécanisme complet. **Les 43 lieux critiques sont habillés ou jouables.**
       village 9, habitants 4, herbe 1,5. **Essai à ne pas refaire** : des tuiles de 48 segments au lieu de 24 (9,7 i/s
       au lieu de 15,8, le sol passe de 195 000 à 444 000 triangles). Restent les ombres (coque de la Nasse,
       18 à 30 000 triangles dans chaque cascade ; habitants, 91 000 dans la première).
+- [ ] **T-1d** · P1 · S — **Mesurer la vie de Claie** (EVO-18) sur la HD 520 : scènes, réactions et foyers ensemble
+      n'ont été mesurés que séparément, sans carte graphique. Pire cas : la Nasse posée près de la place.
 - [ ] **T-1b** · P1 · M · _moi_ — **Claie met encore 30 à 40 s à se remplir** sur actob, à 4 ou 5 i/s, et le jeu
       lui-même 15 à 20 s à démarrer (serveur de développement). Les gels de l'arrivée (jusqu'à 2,8 s) sont levés :
       il en reste de 0,5 à 0,8 s. Fait : maisons dans les Workers, textures peintes en mémoire ordinaire, un
@@ -84,6 +86,7 @@ leur mécanisme complet. **Les 43 lieux critiques sont habillés ou jouables.**
 - [ ] **T-2** · P1 · S · _Olivier_ — **Mesurer sur la GTX 960 (pcob)** : `?banc=lisiere`, puis Claie, la
       rivière, Soufflet. Rien n'y a été mesuré depuis la mi-décembre.
 - [ ] **T-3** · P1 · S · _Olivier_ — **Mesurer sur le S25** : chauffe, fluidité, commandes tactiles.
+      Avec et sans « Résolution verrouillée » : cochée, Moyen calcule 2,25 fois plus de pixels.
 - [ ] **T-4** · P2 · M · _moi_ — **Erreur « uniform buffer too small » en WebGL2.** Un objet est refusé
       pendant une image à l'arrivée sur un astre. Vue sur Cendre, Soufflet et Reflux, et déjà auparavant.
       Le tampon en cause est celui des lumières. Hypothèse à vérifier : l'ordre des lumières change avant
@@ -201,6 +204,7 @@ vrai joueur atteint chaque lieu critique dans sa fenêtre.
 - [ ] **A-13** · M — Plaines-membranes qui se soulèvent ; Lac de pression (so7) ; Grande Valve (so16).
 - [ ] **A-14** · M — **Bulle** : peau qu'on enfonce en marchant. Remplacer dans `rails.ts` la copie de
       l'ancienne courbe par `souffle()`.
+- [ ] **A-14b** · P2 · M — **Salles de la Bulle** `bu4` et `bu8` : à bâtir, puis y placer leurs deux Souvenances.
 
 **Reflux** (EVO-10) — P2
 
@@ -280,11 +284,15 @@ Fiche : `docs/mondes/carene.md`.
 - [x] **H-2b** — Habitations restantes (17e fait : Salle des plans `ou5`, Cité enfouie `ou7`, Salle
       d'émission `ba2`, Chambre de veille `ba5` ; la tour de Lisière à 211 000 triangles, celle de Reflux à
       84 000, ainsi que les deux ensembles d'Ourlet — `ou5` 83 302, `ou7` 111 090 — dépassent le repère de
-      40 000 triangles ; `H-3` Souvenances 17f reste à faire).
-- [ ] **H-3** · P2 · M — Souvenances des Tisserands près de leurs demeures (17f, `docs/LORE.md` §3.3).
+      40 000 triangles).
+- [x] **H-3** — Souvenances des Tisserands (17f, `docs/mondes/souvenances.md`) : dix sur douze se jouent.
+- [ ] **H-3b** · P3 · S — Finir les Souvenances : `bu4` et `bu8` (après A-14b), la berceuse de `bu8` (_audio_),
+      `ca11` trop sombre, les voir en WebGPU.
 - [x] **H-4a** — Socle des gestes (18a, `docs/GESTES.md`) : la tresseuse et le porteur.
-- [ ] **H-4b** · P2 · L — Trajets, métiers, scènes, réactions, repas (**18b fait** : 17 métiers,
-      47 habitants, 52 ouvrages évolutifs ; restent 18c à 18e).
+- [x] **H-4b** — Trajets, métiers, scènes, réactions, foyers (18b à 18e) : 47 habitants, 15 scènes, le dernier soir.
+- [ ] **H-4c** · P3 · M — Finir la vie de Claie : s'asseoir sur le siège offert, lanterne qui éclaire la pièce,
+      paupières des dormeurs, habitants qui se frôlent dans les maisons-paniers.
+- [ ] **H-4d** · P2 · S · _audio_ — Voix des phrases d'EVO-18 (scènes, dernier soir, accueil).
 - [ ] **H-5** · P3 · S — Son des portes ; fenêtres éclairées de loin la nuit.
 
 ## 7. Joueur, Nasse, commandes
@@ -310,7 +318,7 @@ Cahier complet : [`AMBIANCES-SONORES.md`](AMBIANCES-SONORES.md). Notes et rythme
 - [ ] **S-6** · P3 — Les autres astres, au fil de leur chantier.
 - [ ] **S-7** · P3 — Onze monuments.
 - [ ] **S-8** · P2 — Musique, par moments ; mélodie de Claie retournée sur Reflux.
-- [ ] **S-9** · P2 — **Voix Piper** : PR 38, ouverte par l'autre instance. À fusionner par elle.
+- [x] **S-9** — **Voix Piper** : 1 631 répliques en place (PR 38 et 85).
 
 Point de contact entre les deux instances : `src/jeu/jeu.ts`, `src/config/valeurs.ts`, `docs/VALEURS.md`
 et `docs/ETAT-DU-PROJET.md`. Fusionner souvent, par petites PR.
