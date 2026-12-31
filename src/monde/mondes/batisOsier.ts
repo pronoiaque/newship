@@ -8,6 +8,7 @@ import { ATELIER_JONC } from '../batir/vanniers/atelier';
 import { CABANE_ROTIN } from '../batir/vanniers/cabane';
 import { MAISON_CORDERIE, MAISON_FAMILLE, MAISON_TROUVAILLES } from '../batir/vanniers/maisons';
 import { MUSEE_BAS } from '../batir/vanniers/musee';
+import { amenager } from '../batir/vanniers/panier';
 import type { Village } from '../village/village';
 
 interface Demeure {
@@ -57,6 +58,7 @@ export function batirOsier(e: Terrain, v: Village, lieux: ReadonlyMap<string, Ve
     const dir = normalize(add(n, scale(est, SEUIL_ROTIN / e.rayon)));
     chantiers.push({ plan: CABANE_ROTIN, dir, vers: scale(n, e.rayon), rayon_m: 4.9 });
   }
+  chantiers.push(...amenager(v));
   const b = poserBatis(e, chantiers);
   // Ni table ni panier semé par le village dans les murs ou devant la porte.
   v.reserver(

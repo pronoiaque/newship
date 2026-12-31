@@ -83,6 +83,7 @@ export const MAISON_FAMILLE: Plan = {
     contre('lit-b', 'lit', F.R, 180, F.y),
     contre('petit-lit-a', 'petit_lit', F.R, -147, F.y),
     contre('petit-lit-b', 'petit_lit', F.R, -126, F.y),
+    contre('petit-lit-c', 'petit_lit', F.R, -12, F.y),
     objet('berceau', [-1.7, F.y, 2.6], 60),
     contre('coffre', 'coffre', F.R, -45, F.y),
     meuble('tapis', 'tapis', [-0.6, F.y, -1.1]),

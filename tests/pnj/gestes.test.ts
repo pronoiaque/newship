@@ -231,10 +231,11 @@ describe('journées', () => {
         expect(distance(p, avant), `${id} à ${t} s`).toBeLessThan(vitesseMarche(h) * 2.6 + 0.6);
         avant = p;
       }
-      const d = peuple()
-        .find((x) => x.id === id)!
-        .routine.at(-1)!;
-      expect(journees.a(h, 1319).etat.lieu).toBe(d[1]);
+      // Le soir, la journée de `pnj.json` cède la place au lit que `foyers.json` lui donne (EVO-18e).
+      const f = lireFoyers(lire('pnj/foyers.json')).foyers;
+      const lit = f.flatMap((x) => x.membres.map((m) => ({ ...m, maison: x.maison })));
+      const mien = lit.find((x) => x.habitant === id)!;
+      expect(journees.a(h, 1319).etat.lieu).toBe(`${mien.maison}/${mien.lit}`);
     }
   });
 
