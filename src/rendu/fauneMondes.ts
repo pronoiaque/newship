@@ -11,11 +11,13 @@ import type { PreReglages } from '../config/preReglages';
 import { FAUNE } from '../config/valeurs';
 import { type NomBete, maillageBete, teinte } from '../modeles/faune';
 import { Curieux, TERRIERS } from '../monde/faune/curieux';
+import { type Cri, VoixCurieux, crisBanc, crisNuee, crisTroupeau } from '../monde/faune/cris';
 import { Nuee, nueeReflux, nueeSoufflet } from '../monde/faune/nuee';
 import { Banc } from '../monde/faune/poissons';
 import { cacher, ecrire, lisse, tourner } from '../monde/faune/pose';
 import { Troupeau } from '../monde/faune/trouvhs';
 import { dirLatLon } from '../monde/forme/repereCorps';
+import type { PanLache } from '../monde/mondes/anneauOurlet';
 import type { Monde } from '../monde/monde';
 import { type Vec3, add, cross, length, scale, sub, v3 } from '../physics/vec3';
 import type { VueCorps } from './vueCorps';
@@ -56,6 +58,8 @@ interface Groupe {
   vue_m: number;
   centre(t: number): Vec3;
   dessiner(t: number, dt: number, joueur: Vec3 | null, origine: Vec3): void;
+  /** Ce qu'elles ont dit entre deux instants. */
+  cris?(t0: number, t1: number): Cri[];
 }
 
 /** Tous les combien (s) on revoit ce qui pousse. */
@@ -68,6 +72,9 @@ const PRE_S = 0.25;
 export class VueFauneMondes {
   private vue: VueCorps | null = null;
   private groupes: Groupe[] = [];
+  /** Ce qui vient de s'entendre, à cette image (repère du corps proche). */
+  cris: Cri[] = [];
+  private dernier = 0;
   private readonly mat: StandardMaterial;
   /** Ce qui épouse le sol, lichen et bosses : éclairé comme lui. */
   private readonly matSol: StandardMaterial;
@@ -101,11 +108,18 @@ export class VueFauneMondes {
       this.vue = vue;
       if (vue) this.groupes = this.peupler(vue);
     }
+    this.cris = [];
+    // En pause, rien ; après un saut de l'horloge, on ne rattrape pas ce qu'on a manqué.
+    const [t0, ecoule] = [this.dernier, t - this.dernier];
+    this.dernier = t;
     for (const g of this.groupes) {
       const c = g.centre(t);
-      const pres = length(sub(vue!.camLocal, c)) < g.vue_m;
+      const d = length(sub(vue!.camLocal, c));
+      const pres = d < g.vue_m;
       for (const l of g.lots) if (l.mesh.isEnabled(false) !== pres) l.mesh.setEnabled(pres);
       if (pres) g.dessiner(t, dt, joueur, c);
+      if (g.cris && d < FAUNE.sons.ecoute_m && ecoule > 0 && ecoule < 0.5)
+        this.cris.push(...g.cris(t0, t));
     }
   }
 
@@ -131,7 +145,7 @@ export class VueFauneMondes {
       return [this.nuee(nueeSoufflet(f, lieu('so1')), vue.racine, 'sansonnet_lueur')];
     if (f.id === 'reflux')
       return [this.nuee(nueeReflux(f, this.monde.univers.boucle.duree_s), vue.racine)];
-    if (f.id === 'ourlet') return [this.banc(new Banc(f), vue.racine)];
+    if (f.id === 'ourlet') return [this.banc(new Banc(f), f.etoffe!.anneau.lachers, vue.racine)];
     if (f.id === 'diapason') return TERRIERS.map((d) => this.famille(new Curieux(f, d, (p) => this.sdf(f.id, add(p, scale(p, 0.3 / length(p)))) < 0.25), vue.racine)); // prettier-ignore
     return [];
   }
@@ -161,6 +175,7 @@ export class VueFauneMondes {
     let prochain = -1;
     const betes: Groupe = {
       lots: [corps, tete, patte],
+      cris: (t0, t1) => crisTroupeau(tr, t0, t1),
       vue_m: FAUNE.trouvhs.vue_m,
       centre: (t) => tr.centre(t),
       dessiner: (t, _dt, _j, o) => {
@@ -214,6 +229,7 @@ export class VueFauneMondes {
     const lot = this.lot(r, nom, n, 60);
     return {
       lots: [lot],
+      cris: (t0, t1) => crisNuee(nuee, t0, t1),
       vue_m: FAUNE.nuee.vue_m,
       centre: (t) => nuee.centre(t),
       dessiner: (t, _dt, _j, o) => {
@@ -234,12 +250,13 @@ export class VueFauneMondes {
     };
   }
 
-  private banc(banc: Banc, r: TransformNode): Groupe {
+  private banc(banc: Banc, chutes: readonly PanLache[], r: TransformNode): Groupe {
     const n = FAUNE.poissons.nombre;
     const poissons = this.lot(r, 'poisson', n, 48);
     const bosses = this.lot(r, 'bosse', n, 48);
     return {
       lots: [poissons, bosses],
+      cris: (t0, t1) => crisBanc(banc, chutes, t0, t1),
       vue_m: FAUNE.poissons.vue_m,
       centre: (t) => banc.centre(t),
       dessiner: (t, _dt, _j, o) => {
@@ -263,8 +280,10 @@ export class VueFauneMondes {
     const tete = this.lot(r, 'curieux_tete', n, R);
     const oreilles = this.lot(r, 'curieux_oreilles', n, R);
     const centre = fam.centre;
+    const voix = new VoixCurieux(fam);
     return {
       lots: [corps, tete, oreilles],
+      cris: (t0, t1) => voix.cris(t0, t1),
       vue_m: FAUNE.curieux.vue_m,
       centre: () => centre,
       dessiner: (t, dt, joueur, o) => {

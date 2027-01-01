@@ -34,13 +34,31 @@ n'existe que dans la bague de l'aube. Il n'est dessiné qu'autour du troupeau.
 | Poissons | à cent mètres de ou1 |
 | Curieux | à soixante mètres de di1, à cinquante de di7 |
 
+## Leurs voix
+
+Synthétisées, sans aucun fichier. Chaque cri vient de l'endroit où est la bête, et s'étouffe sous terre ou
+sous la brume.
+
+| Bêtes | On entend |
+|---|---|
+| Trouvhs | un « trrr-ouuu-vh » grave, plus aigu chez les petits ; le lichen qui craque sous la dent. Couchés, ils se taisent |
+| Sansonnets | le froissement des ailes et des pépiements ; presque rien une fois posés |
+| Sansonnets de Reflux | les mêmes, à l'envers : la note enfle, monte et se coupe net |
+| Poissons de terre | l'étoffe qui se froisse à la sortie, un coup sourd au plongeon |
+| Curieux | deux notes de diapason, « hein ? » ; quatre notes qui dégringolent s'ils ont peur |
+
+**Deux silences** préviennent : les curieux se taisent avant le Chant, les poissons se taisent pendant la
+chute d'un pan d'Ourlet.
+
 ## Dans le code
 
 - `src/monde/faune/` : les conduites, sans moteur 3D. Trouvhs, nuée et poissons sont des **fonctions pures
   de l'horloge**, donc identiques à chaque boucle. Seuls les curieux ont une mémoire, effacée au réveil.
 - `src/modeles/faune.ts` : les modèles, faits par le code. `src/rendu/fauneMondes.ts` : un dessin par
   modèle, en thin instances. Aucun fichier à télécharger, aucun shader maison.
-- Valeurs : `FAUNE` dans `src/config/valeurs.ts`. Tests : `tests/monde/faune.test.ts`.
+- `src/monde/faune/cris.ts` : qui dit quoi, et quand, d'après l'horloge. `src/audio/faune.ts` : comment ça
+  sonne, et d'où. Au plus 14 cris à la fois.
+- Valeurs : `FAUNE` dans `src/config/valeurs.ts`. Tests : `tests/monde/faune.test.ts` et `cris.test.ts`.
 
 ## Choix faits en codant
 
@@ -53,5 +71,5 @@ n'existe que dans la bague de l'aube. Il n'est dessiné qu'autour du troupeau.
 ## Reste
 
 - Les mesurer sur de vraies machines (Intel HD 520, GTX 960, S25) et les voir en WebGPU.
-- Leurs sons (autre chantier).
+- Écouter et équilibrer les voix : les volumes ont été calculés et mesurés, jamais entendus.
 - On passe au travers des trouvhs : ils n'ont pas de contact avec le joueur.

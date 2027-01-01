@@ -2210,4 +2210,19 @@ export const FAUNE = {
     bond_s: 0.34,
     vue_m: 260,
   },
+  /** Leurs voix (volumes et portées : src/audio/faune.ts). */
+  sons: {
+    /** Au-delà (m), on ne cherche même pas ce qu'elles disent. */
+    ecoute_m: 200,
+    /** Cris à la fois, au plus. */
+    max: 14,
+    /** Entre deux appels, et deux bouchées, d'un même trouvh (s). */
+    meugle_s: 90,
+    mache_s: 0.9,
+    /** Nuée : d'un froissement d'ailes au suivant, d'un pépiement possible au suivant (s). */
+    ailes_s: 0.5,
+    trille_s: 0.3,
+    /** Un curieux qui vous regarde redemande (s). */
+    question_s: 6,
+  },
 } as const;

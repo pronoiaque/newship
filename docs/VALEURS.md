@@ -1621,6 +1621,13 @@ Les bêtes des autres mondes : `docs/FAUNE.md`.
 | `FAUNE.curieux.suit_m` | 48 | ne suivent pas plus loin du terrier (m) |
 | `FAUNE.curieux.peur_ms` | 6.5 | au-delà, ils détalent (m/s) : la marche est à 5, la course à 8,5 |
 | `FAUNE.curieux.fuite_s` | 3.5 | durée de la fuite (s) |
+| `FAUNE.sons.ecoute_m` | 200 | au-delà, on ne cherche pas ce qu'elles disent (m) |
+| `FAUNE.sons.max` | 14 | cris à la fois |
+| `FAUNE.sons.meugle_s` | 90 | d'un appel au suivant, pour un trouvh (s) |
+| `FAUNE.sons.mache_s` | 0.9 | d'une bouchée à la suivante (s) |
+| `FAUNE.sons.ailes_s` | 0.5 | d'un froissement d'ailes au suivant (s) |
+| `FAUNE.sons.trille_s` | 0.3 | d'un pépiement possible au suivant (s) |
+| `FAUNE.sons.question_s` | 6 | un curieux redemande (s) |
 
 ### [petits] — EVO-12, Bobine, Pelote et Fanal
 

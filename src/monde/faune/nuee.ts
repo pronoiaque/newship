@@ -34,6 +34,10 @@ export class Nuee {
     private readonly rebours: number | null = null,
   ) {}
 
+  get aRebours(): boolean {
+    return this.rebours !== null;
+  }
+
   /** Milieu de la nuée. */
   centre(t: number): Vec3 {
     return this.trajet(0, 0, 0, this.heure(t));

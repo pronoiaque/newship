@@ -291,7 +291,8 @@ Fiche : `docs/mondes/carene.md`.
 
 - [x] **B-1** — Trouvhs, sansonnets, poissons de terre, curieux (`docs/FAUNE.md`).
 - [ ] **B-2** · P2 · S · _Olivier_ — Les mesurer sur actob, pcob et le S25 ; les voir en WebGPU.
-- [ ] **B-3** · P3 · S · _audio_ — Leurs sons.
+- [x] **B-3** — Leurs voix, synthétisées.
+- [ ] **B-4** · P3 · S · _Olivier_ — Les écouter : volumes calculés, pas encore entendus.
 
 ## 7. Joueur, Nasse, commandes
 
