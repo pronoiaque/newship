@@ -62,7 +62,8 @@ test('se réveille au Hamac, tourne 60 s sans erreur, carte et journal s’ouvre
   );
   // Préréglage Bas : la CI rend sans GPU (SwiftShader) ; ombres et post-traitement de S1 y
   // coûtent plusieurs secondes par image et font expirer les captures.
-  await page.goto('/?nosw&preset=bas');
+  // Rendu logiciel : l'échelle de « Bas », que le verrou de résolution (1 par défaut) quadruplerait en pixels.
+  await page.goto('/?nosw&preset=bas&scale=2');
   await page.waitForFunction(() => window.__newship?.pret === true, null, { timeout: 60_000 });
   const rendu = await page.evaluate(() => window.__newship!.rendu);
   info.annotations.push({ type: 'rendu', description: rendu });

@@ -5,7 +5,7 @@ import type { Universe } from './content/schema';
 import { etalerShaders } from './engine/etalerShaders';
 import { garderLimiteLumieres } from './engine/limiteLumieres';
 import { createEngine } from './engine/createEngine';
-import { AdaptiveScaling, scalingConfigPour } from './engine/adaptiveScaling';
+import { type AdaptiveScaling, scalingVoulu } from './engine/adaptiveScaling';
 import { distance } from './physics/vec3';
 import { DebugOverlay } from './ui/debugOverlay';
 import { Jeu } from './jeu/jeu';
@@ -49,15 +49,20 @@ async function demarrer(): Promise<void> {
   // ?banc=<scène> : mesure de performance (EVO-06 S0). La résolution reste celle du préréglage
   // pendant le banc (pas de mise à l'échelle adaptative), pour des mesures comparables.
   const nomBanc = params.get('banc');
-  const scalingAuto = scaleForce === undefined && !nomBanc;
-  let scaling = new AdaptiveScaling(scalingConfigPour(preReglages.niveau, scaleForce));
-  scaling.actif = scalingAuto;
+  const nouveauScaling = (): AdaptiveScaling =>
+    scalingVoulu(preReglages.niveau, {
+      force: scaleForce,
+      fixe: preReglages.resolutionFixe,
+      banc: !!nomBanc,
+    });
+  let scaling = nouveauScaling();
   engine.setHardwareScalingLevel(scaling.level);
-  preReglages.surChangement((n) => {
-    scaling = new AdaptiveScaling(scalingConfigPour(n, scaleForce));
-    scaling.actif = scalingAuto;
+  const changerScaling = (): void => {
+    scaling = nouveauScaling();
     engine.setHardwareScalingLevel(scaling.level);
-  });
+  };
+  preReglages.surChangement(changerScaling);
+  preReglages.surResolution(changerScaling);
   configurerChargeur(undefined, (msg) => {
     const el = document.getElementById('erreur');
     if (el && (el.hidden || !el.textContent?.trim())) {

@@ -218,6 +218,7 @@ export class Menu {
           <label>Qualité graphique
             <select data-opt="qualite">${NIVEAUX.map((n) => `<option value="${n}" ${n === this.preReglages.niveau ? 'selected' : ''}>${NOMS_NIVEAUX[n]}</option>`).join('')}</select>
           </label>
+          <label><input type="checkbox" data-opt="resolution" ${this.preReglages.resolutionFixe ? 'checked' : ''}/> Résolution verrouillée (à décocher si l’image saccade)</label>
           <h3>Accessibilité</h3>
           <label>Taille du texte <input type="range" min="0.8" max="1.6" step="0.1" value="${this.ui.echelleTexte}" data-opt="texte"/></label>
           <label><input type="checkbox" data-opt="flash" ${this.ui.reduireFlash ? 'checked' : ''}/> Réduire les flashs</label>
@@ -250,6 +251,7 @@ export class Menu {
     on('qualite', (e) => {
       if (estNiveau(e.value)) this.preReglages.definir(e.value);
     });
+    on('resolution', (e) => this.preReglages.fixerResolution(e.checked));
     on('texte', (e) => (this.ui.echelleTexte = Number(e.value)));
     on('flash', (e) => (this.ui.reduireFlash = e.checked));
     on('compteur', (e) => (this.ui.montrerCompteur = e.checked));

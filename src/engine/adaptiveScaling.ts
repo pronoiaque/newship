@@ -60,6 +60,20 @@ export class AdaptiveScaling {
   }
 }
 
+/**
+ * Scaling voulu : `force` (?scale=) d'abord ; sinon l'échelle 1, verrouillée, si le joueur l'a
+ * choisie ; sinon celle du préréglage, adaptée à la fluidité. Un banc garde celle du préréglage.
+ */
+export function scalingVoulu(
+  niveau: NiveauPreReglage,
+  o: { force?: number | undefined; fixe: boolean; banc: boolean },
+): AdaptiveScaling {
+  const base = o.force ?? (o.fixe && !o.banc ? 1 : undefined);
+  const s = new AdaptiveScaling(scalingConfigPour(niveau, base));
+  s.actif = base === undefined && !o.banc;
+  return s;
+}
+
 /** Configuration du scaling pour un préréglage (EVO-06) ; `base` force un niveau (?scale=). */
 export function scalingConfigPour(niveau: NiveauPreReglage, base?: number): ScalingConfig {
   const p = PREREGLAGES[niveau];
