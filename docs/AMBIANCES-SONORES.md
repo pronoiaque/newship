@@ -30,6 +30,7 @@ Les états du jeu cités ont été relevés dans le code le 24/12/2026. Ceux mar
 | `src/audio/audio.ts` | contexte, volume, bus « dehors », drone, souffle, Chant, supernova, carillon | garder ; en sortir les couches |
 | `src/audio/ambiances.ts` | Claie : rivière, atelier, carillons, ruches | étendre à l'eau vive et à la nuit |
 | `src/audio/cabine.ts` | poêle et osier de la Nasse | ajouter moteurs et coque |
+| `src/audio/faune.ts` | bêtes de Lisière, Soufflet, Reflux, Ourlet et Diapason (`FAUNE.md`) | les écouter, puis les brancher sur les milieux (§4) |
 | `src/audio/mondes.ts` | Lisière et Escarbille, réglés par un `Melange` | **le modèle à suivre** |
 
 `melangeLisiere()` montre la bonne méthode : une **fonction pure** traduit l'état du monde en volumes, et

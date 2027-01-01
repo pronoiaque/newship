@@ -85,6 +85,7 @@ import type { TexteLecon } from '../ui/ardoiseEcole';
 import { type Allure, CorpsJoueur } from './corps';
 import { Menu, NOMS_ACTIONS, type OptionsJeu } from '../ui/menu';
 import { Audio } from '../audio/audio';
+import { SonFaune } from '../audio/faune';
 import { ATMOSPHERES, ESCARBILLE, PILOTAGE } from '../config/valeurs';
 import { ShipAutopilotService } from '../pilotage/service';
 import { TargetLockController } from '../pilotage/verrou';
@@ -100,6 +101,7 @@ import { VueMonuments } from '../rendu/monuments';
 import { Portes } from './portes';
 import { VueMecanismes } from '../rendu/mecanismes';
 import { DecorAstres } from '../rendu/decor';
+import { VueFauneMondes } from '../rendu/fauneMondes';
 import { AtelierTuiles } from '../rendu/atelierTuiles';
 import { VueCorps } from '../rendu/vueCorps';
 import { Brume } from '../rendu/brume';
@@ -163,6 +165,8 @@ export class Jeu {
   private readonly lumiereProche: LumiereProche;
   private readonly vegetation: VegetationProche;
   readonly decor: DecorAstres;
+  /** Bêtes des autres mondes (EVO-19). */
+  private readonly faune: VueFauneMondes;
   private readonly mecanismes: VueMecanismes;
   private readonly monuments: VueMonuments;
   private readonly portes: Portes;
@@ -211,6 +215,7 @@ export class Jeu {
   private readonly souvenances: SouvenancesAuJeu;
   private souffle = false;
   private readonly sonMondes = new SonMondes();
+  private readonly sonFaune = new SonFaune();
   /** Froid et chaleur ressentis dans la combinaison, de 0 à 1 (Lisière, Frimas). */
   private climat: Climat = { froid: 0, chaud: 0, pression: 0, soleil: 0 };
   private lampe = false;
@@ -304,6 +309,7 @@ export class Jeu {
     this.portes = new Portes(this.monde);
     this.mecanismes = new VueMecanismes(scene, this.monde, this.lieux);
     this.decor = new DecorAstres(scene, this.monde, preReglages, this.lieux);
+    this.faune = new VueFauneMondes(scene, this.monde, preReglages, (c, p) => this.decor.sdf(c, p));
     this.ancre = new TransformNode('ancre-invite', scene);
     this.ciel = new Ciel(scene, this.vue.ambiant);
     this.cabine = new Cabine(scene, this.vue.nasse, this.monde.rails);
@@ -1457,6 +1463,8 @@ export class Jeu {
     this.post.etalonner(proche);
     const vueProche = proche ? (this.vue.corps.get(proche) ?? null) : null;
     this.decor.mettreAJour(vueProche, t);
+    const pieds = this.mode === 'combinaison' && this.joueur.etat.corps === proche;
+    this.faune.mettreAJour(vueProche, dt, t, pieds ? this.joueur.etat.p : null);
     this.mecanismes.mettreAJour(vueProche, t);
     this.monuments.mettreAJour(vueProche, t);
     this.souvenances.mettreAJour(dt, t, oeil, this.mode === 'combinaison' ? this.joueur : null, this.journal.enLecture); // prettier-ignore
@@ -1802,6 +1810,19 @@ export class Jeu {
       chant,
     );
     this.sonMondes.mettreAJour(this.audio.graphe, alt < 400 ? this.melangeMonde(mobile, t) : null);
+    if (this.faune.cris.length) {
+      // L'oreille est à l'œil : sa droite, dans le repère de l'astre, donne le côté.
+      const inverse = qConj(m.rails.rotation(mobile.corps, t));
+      const p = qRot(inverse, sub(oeil, m.rails.position(mobile.corps, t)));
+      const droite = qRot(inverse, qRot(q, v3(1, 0, 0)));
+      // Sous la brume de Soufflet comme sous terre, les voix s'étouffent.
+      this.sonFaune.jouer(
+        this.audio.graphe,
+        this.faune.cris,
+        { p, droite },
+        sousBrume ? 0.6 : this.sousTerre(),
+      );
+    }
   }
 
   /** Ce que l'on entend du monde où l'on est. */

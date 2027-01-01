@@ -36,3 +36,8 @@ le jour où l'on modifie l'univers (M5 au plus tard).
 ## EVO-07 à EVO-16 — Les autres mondes (conçues)
 
 Voir [PLAN-EVO-07-MONDES.md](PLAN-EVO-07-MONDES.md) et `docs/mondes/`. Feu vert requis.
+
+## EVO-19 — Les bêtes des autres mondes (en cours)
+
+Feu vert le 2026-12-31. Cinq astres, une conduite par espèce, réglée sur l'horloge du lieu : voir
+[FAUNE.md](FAUNE.md). Codée et testée ; reste à la mesurer sur de vraies machines.
