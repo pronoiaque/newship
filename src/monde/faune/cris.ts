@@ -40,16 +40,21 @@ const note = (...n: number[]): number => GAMME[Math.floor(hacher(...n) * GAMME.l
 export function crisTroupeau(tr: Troupeau, t0: number, t1: number): Cri[] {
   const out: Cri[] = [];
   for (let i = 0; i < FAUNE.trouvhs.nombre; i++) {
-    const appel = battement(t0, t1, S.meugle_s, hacher(i, 31));
-    const bouchee = battement(t0, t1, S.mache_s, hacher(i, 32));
+    const appel = battement(t0, t1, S.meugle_s, hacher(tr.cle(i), 31));
+    const bouchee = battement(t0, t1, S.mache_s, hacher(tr.cle(i), 32));
     if (appel === null && bouchee === null) continue;
     const b = tr.bete(i, t1);
     const bouche = add(b.p, scale(b.haut, b.taille * (1.5 - 1.2 * b.broute)));
     // Les petits ont la voix plus haute ; couchés, tous se taisent.
     if (appel !== null && b.couche < 0.5)
-      out.push({ nom: 'meugle', p: bouche, hauteur: b.taille ** -0.9 * (0.94 + 0.12 * hacher(i, appel)), force: 1 }); // prettier-ignore
-    if (bouchee !== null && b.broute > 0.8 && hacher(i, bouchee, 33) < 0.75)
-      out.push({ nom: 'mache', p: bouche, hauteur: 0.8 + 0.5 * hacher(i, bouchee), force: 1 });
+      out.push({ nom: 'meugle', p: bouche, hauteur: b.taille ** -0.9 * (0.94 + 0.12 * hacher(tr.cle(i), appel)), force: 1 }); // prettier-ignore
+    if (bouchee !== null && b.broute > 0.8 && hacher(tr.cle(i), bouchee, 33) < 0.75)
+      out.push({
+        nom: 'mache',
+        p: bouche,
+        hauteur: 0.8 + 0.5 * hacher(tr.cle(i), bouchee),
+        force: 1,
+      });
   }
   return out;
 }

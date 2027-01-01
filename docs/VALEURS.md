@@ -1599,7 +1599,6 @@ Les bêtes des autres mondes : `docs/FAUNE.md`.
 |---|---|---|
 | `FAUNE.soir_s` | 1200 | les bêtes se couchent (s) ; un test vérifie que c'est l'avertissement |
 | `FAUNE.trouvhs.nombre` | 14 | têtes du troupeau |
-| `FAUNE.trouvhs.lat` | -2 | latitude suivie (°) |
 | `FAUNE.trouvhs.couloir_m` | 3.4 | écart de front (m) |
 | `FAUNE.trouvhs.cycle_s` | 14 | marche puis pâture (s) |
 | `FAUNE.trouvhs.marche_s` | 8 | dont marche (s) |
@@ -1610,15 +1609,25 @@ Les bêtes des autres mondes : `docs/FAUNE.md`.
 | `FAUNE.nuee.brume_m` | 18 | hauteur au-dessus de la brume (m) |
 | `FAUNE.nuee.plancher_m` | -62 | altitude la plus basse dans la gorge (m) |
 | `FAUNE.nuee.trajet_s` | 170 | va-et-vient (s) |
+| `FAUNE.nuee.passage.attente_s` | 60 | à pied dehors sans bête en vue, avant un passage (s) |
+| `FAUNE.nuee.passage.repos_s` | 270 | d'un passage vu au suivant, au moins (s) |
+| `FAUNE.nuee.passage.vue_m` | 150 | plus loin, le passage ne compte pas (m) |
+| `FAUNE.nuee.passage.vitesse_ms` | 12 | vol (m/s) |
+| `FAUNE.nuee.passage.haut_m` | 24 | hauteur au-dessus du relief (m) |
+| `FAUNE.nuee.passage.pres_m` | 120 | départ caché, au plus près (m) |
+| `FAUNE.nuee.passage.loin_m` | 560 | et au plus loin (m) |
+| `FAUNE.nuee.passage.vire_rads` | 0.12 | virage le plus vif (rad/s) |
+| `FAUNE.nuee.passage.monte_ms` | 7 | montée la plus vive (m/s) |
+| `FAUNE.nuee.passage.marge_s` | 75 | aucun départ si près du soir (s) |
 | `FAUNE.poissons.nombre` | 12 | poissons du banc |
 | `FAUNE.poissons.vitesse_ms` | 4 | nage (m/s) |
 | `FAUNE.poissons.sauts` | 7 | points de couture par tour |
 | `FAUNE.poissons.saut_m` | 6 | longueur d'un saut (m) |
 | `FAUNE.poissons.hauteur_m` | 2.6 | hauteur (m) |
 | `FAUNE.curieux.nombre` | 6 | bêtes par famille |
-| `FAUNE.curieux.voit_m` | 24 | ils remarquent le joueur (m) |
+| `FAUNE.curieux.voit_m` | 55 | ils remarquent le joueur (m) |
 | `FAUNE.curieux.cercle_m` | 3.4 | rayon du cercle (m) |
-| `FAUNE.curieux.suit_m` | 48 | ne suivent pas plus loin du terrier (m) |
+| `FAUNE.curieux.suit_m` | 64 | ne suivent pas plus loin du terrier (m) |
 | `FAUNE.curieux.peur_ms` | 6.5 | au-delà, ils détalent (m/s) : la marche est à 5, la course à 8,5 |
 | `FAUNE.curieux.fuite_s` | 3.5 | durée de la fuite (s) |
 | `FAUNE.sons.ecoute_m` | 200 | au-delà, on ne cherche pas ce qu'elles disent (m) |

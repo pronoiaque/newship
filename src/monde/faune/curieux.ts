@@ -35,8 +35,14 @@ interface Interne extends Bete {
   cible: Vec3;
 }
 
-/** Deux familles, chacune près d'un lieu : l'Orgue (di1) et le Cénotaphe (di7). */
-export const TERRIERS = [dirLatLon(-9.31, -132), dirLatLon(3.1, -5.37)] as const;
+/** Une famille par terrier, en vue de ces lieux : di1 (il faut les chercher), di7, di2, di12 et di13, di4. */
+export const TERRIERS = [
+  dirLatLon(-9.31, -132),
+  dirLatLon(3.71, -7.3),
+  dirLatLon(-0.68, -99.67),
+  dirLatLon(-68.17, -66.26),
+  dirLatLon(11.38, -151.82),
+] as const;
 
 const aPlat = (v: Vec3, haut: Vec3): Vec3 => sub(v, scale(haut, dot(v, haut)));
 
@@ -153,6 +159,7 @@ export class Curieux {
     const h = this.hasard;
     const a = (i / C.nombre) * 2 * Math.PI;
     let pause = 0.05 + 0.15 * h();
+    let presse = b.humeur === 'fuite';
     if (b.humeur === 'dort') {
       // Serrés les uns contre les autres.
       const serre = i === 0 ? 0 : 0.62;
@@ -166,7 +173,9 @@ export class Curieux {
       const cap = normalize(cross(Math.abs(b.haut.y) < 0.9 ? { x: 0, y: 1, z: 0 } : { x: 1, y: 0, z: 0 }, b.haut)); // prettier-ignore
       const r = C.cercle_m * (0.85 + (0.35 * ((i * 3) % 4)) / 3);
       b.cible = add(joueur, scale(tourner(cap, b.haut, a), r));
-      pause = 0.1 + 0.7 * h();
+      // De loin, il accourt ; de près, il hésite.
+      presse = length(sub(b.cible, b.p)) > 7;
+      pause = presse ? 0.05 : 0.1 + 0.7 * h();
     } else {
       const loin = length(sub(b.p, terrier)) > 9;
       if (loin || length(sub(b.cible, b.p)) < 1 || h() < 0.2) {
@@ -179,12 +188,14 @@ export class Curieux {
     const vers = aPlat(sub(b.cible, b.p), b.haut);
     const reste = length(vers);
     if (reste < (b.humeur === 'dort' ? 0.06 : 0.45)) return;
-    const l = Math.min(reste, C.bond_m * (b.humeur === 'fuite' ? 1.7 : 1) * (0.8 + 0.3 * h()));
+    const l = Math.min(reste, C.bond_m * (presse ? 1.7 : 1) * (0.8 + 0.3 * h()));
     // Trou, marche ou obstacle : il essaie de biais, sinon il attend.
     for (const e of [0, 0.7, -0.7, 1.5, -1.5]) {
       const cap = tourner(normalize(vers), b.haut, e);
       const but = this.poser(add(b.p, scale(cap, l)));
       if (Math.abs(length(but) - length(b.vers)) > 0.25 + 0.75 * l || this.gene(but)) continue;
+      // Curieux, mais pas au point de finir dans vos jambes.
+      if (b.humeur === 'curieux' && joueur && length(sub(but, joueur)) < C.colle_m + 0.5) continue;
       b.de = b.vers;
       b.vers = but;
       b.bond = 0;

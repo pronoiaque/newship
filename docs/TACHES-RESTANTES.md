@@ -298,6 +298,7 @@ Fiche : `docs/mondes/carene.md`.
 ### 6.7 Bêtes des autres mondes (EVO-19)
 
 - [x] **B-1** — Trouvhs, sansonnets, poissons de terre, curieux (`docs/FAUNE.md`).
+- [x] **B-5** — Les croiser plus souvent : plus de groupes, et le passage d'une nuée.
 - [ ] **B-2** · P2 · S · _Olivier_ — Les mesurer sur actob, pcob et le S25 ; les voir en WebGPU.
 - [x] **B-3** — Leurs voix, synthétisées.
 - [ ] **B-4** · P3 · S · _Olivier_ — Les écouter : volumes calculés, pas encore entendus.
