@@ -63,9 +63,10 @@ export class Nuee {
   oiseau(i: number, tBoucle: number): Sansonnet {
     const t = this.heure(tBoucle);
     const depart = FAUNE.soir_s + N.ecartPose_s * hacher(i, 6);
-    const k = lisse((t - depart) / N.pose_s);
-    const but = this.posoirs[i % this.posoirs.length]!;
-    if (k >= 1) {
+    // Sans posoir, elle ne fait que passer.
+    const but = this.posoirs[i % this.posoirs.length] ?? null;
+    const k = but ? lisse((t - depart) / N.pose_s) : 0;
+    if (but && k >= 1) {
       const haut = normalize(but);
       const a = TOUR * hacher(i, 8);
       const e = normalize(cross({ x: 0, y: 1, z: 0 }, haut));
@@ -75,7 +76,7 @@ export class Nuee {
     const place = (x: number): Vec3 => {
       const p = this.vol(i, x);
       const q = lisse((x - depart) / N.pose_s);
-      return q <= 0 ? p : add(add(p, scale(sub(but, p), q)), scale(normalize(p), 9 * Math.sin(Math.PI * q))); // prettier-ignore
+      return !but || q <= 0 ? p : add(add(p, scale(sub(but, p), q)), scale(normalize(p), 9 * Math.sin(Math.PI * q))); // prettier-ignore
     };
     const p = place(t);
     // À rebours, l'oiseau garde le cap de son vol d'origine : il recule.

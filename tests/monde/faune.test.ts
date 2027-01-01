@@ -5,7 +5,7 @@ import type { Universe } from '../../src/content/schema';
 import { BETES, type NomBete, maillageBete } from '../../src/modeles/faune';
 import { Curieux, TERRIERS } from '../../src/monde/faune/curieux';
 import { NID_REFLUX, nueeReflux, nueeSoufflet } from '../../src/monde/faune/nuee';
-import { BASSIN_OURLET, Banc } from '../../src/monde/faune/poissons';
+import { BASSINS, Banc } from '../../src/monde/faune/poissons';
 import { Troupeau } from '../../src/monde/faune/trouvhs';
 import { dirLatLon } from '../../src/monde/forme/repereCorps';
 import { Monde } from '../../src/monde/monde';
@@ -45,9 +45,9 @@ describe('le soir des bêtes', () => {
   });
 });
 
-describe('trouvhs de Lisière', () => {
+describe.each([0, 1, 2])('trouvhs de Lisière, troupeau %i', (rang) => {
   const f = forme('lisiere');
-  const tr = new Troupeau(f);
+  const tr = new Troupeau(f, rang);
   const n = FAUNE.trouvhs.nombre;
 
   it('restent dans la bande vivable, sur un sol dégelé, toute la boucle', () => {
@@ -158,8 +158,8 @@ describe('sansonnets', () => {
   });
 });
 
-describe('poissons de terre d’Ourlet', () => {
-  const banc = new Banc(forme('ourlet'));
+describe.each([...BASSINS.keys()])('poissons de terre d’Ourlet, banc %i', (k) => {
+  const banc = new Banc(forme('ourlet'), BASSINS[k]);
 
   it('sautent, replongent, et ne restent jamais en l’air', () => {
     for (const i of indices(FAUNE.poissons.nombre)) {
@@ -185,15 +185,18 @@ describe('poissons de terre d’Ourlet', () => {
 
   it('nagent sans à-coup et dorment sous l’étoffe le dernier soir', () => {
     for (const i of indices(FAUNE.poissons.nombre)) {
-      let avant = banc.poisson(i, 0).p;
+      let avant = banc.poisson(i, 0);
       for (let t = 0.1; t <= DUREE; t += 0.1) {
-        const { p, altitude } = banc.poisson(i, t);
-        expect(distance(avant, p)).toBeLessThan(1.25);
-        avant = p;
-        if (t > FAUNE.soir_s + 12) expect(altitude).toBeLessThan(-0.6);
+        const b = banc.poisson(i, t);
+        // Les dunes montent et descendent sous eux : ce relief ne compte pas comme un à-coup.
+        const relief = Math.abs(length(b.sol) - length(avant.sol));
+        expect(distance(avant.p, b.p) - relief).toBeLessThan(1.15);
+        avant = b;
+        if (t > FAUNE.soir_s + 12) expect(b.altitude).toBeLessThan(-0.6);
       }
     }
-    expect(ecart('ourlet', BASSIN_OURLET)).toBeGreaterThan(FAUNE.poissons.rayon_m + 10);
+    for (const b of BASSINS)
+      expect(ecart('ourlet', b)).toBeGreaterThan(FAUNE.poissons.rayon_m + 10);
   });
 });
 
@@ -212,18 +215,21 @@ describe('curieux de Diapason', () => {
     return sol(add(scale(c.terrier, f.rayon), scale(est, m)));
   };
 
-  it.each([0, 1])('famille %i : ils viennent en cercle, sans coller, et regardent', (k) => {
-    const c = new Curieux(f, TERRIERS[k]!);
-    const j = pres(c, 14);
-    vivre(c, 14, 60, () => j);
-    for (const b of c.betes) {
-      const d = distance(b.p, j);
-      expect(d).toBeGreaterThan(FAUNE.curieux.colle_m);
-      expect(d).toBeLessThan(6.5);
-      expect(dot(normalize(sub(j, b.p)), normalize(b.avant))).toBeGreaterThan(0.6);
-    }
-    expect(ecart('diapason', c.terrier)).toBeGreaterThan(30);
-  });
+  it.each([...TERRIERS.keys()])(
+    'famille %i : ils viennent en cercle, sans coller, et regardent',
+    (k) => {
+      const c = new Curieux(f, TERRIERS[k]!);
+      const j = pres(c, 14);
+      vivre(c, 14, 60, () => j);
+      for (const b of c.betes) {
+        const d = distance(b.p, j);
+        expect(d).toBeGreaterThan(FAUNE.curieux.colle_m);
+        expect(d).toBeLessThan(6.5);
+        expect(dot(normalize(sub(j, b.p)), normalize(b.avant))).toBeGreaterThan(0.6);
+      }
+      expect(ecart('diapason', c.terrier)).toBeGreaterThan(30);
+    },
+  );
 
   it('détalent si l’on court vers eux', () => {
     const c = new Curieux(f, TERRIERS[0]);

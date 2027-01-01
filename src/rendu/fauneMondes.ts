@@ -13,7 +13,8 @@ import { type NomBete, maillageBete, teinte } from '../modeles/faune';
 import { Curieux, TERRIERS } from '../monde/faune/curieux';
 import { type Cri, VoixCurieux, crisBanc, crisNuee, crisTroupeau } from '../monde/faune/cris';
 import { Nuee, nueeReflux, nueeSoufflet } from '../monde/faune/nuee';
-import { Banc } from '../monde/faune/poissons';
+import { BASSINS, Banc } from '../monde/faune/poissons';
+import { Passage, type Promeneur, voit } from '../monde/faune/passage';
 import { cacher, ecrire, lisse, tourner } from '../monde/faune/pose';
 import { Troupeau } from '../monde/faune/trouvhs';
 import { dirLatLon } from '../monde/forme/repereCorps';
@@ -58,9 +59,14 @@ interface Groupe {
   vue_m: number;
   centre(t: number): Vec3;
   dessiner(t: number, dt: number, joueur: Vec3 | null, origine: Vec3): void;
+  /** Absent : toujours là. */
+  actif?(): boolean;
   /** Ce qu'elles ont dit entre deux instants. */
   cris?(t0: number, t1: number): Cri[];
 }
+
+/** Plus loin (m), une nuée ne compte pas comme vue. */
+const EN_VUE_M = 150;
 
 /** Tous les combien (s) on revoit ce qui pousse. */
 const PRE_S = 0.25;
@@ -75,6 +81,7 @@ export class VueFauneMondes {
   /** Ce qui vient de s'entendre, à cette image (repère du corps proche). */
   cris: Cri[] = [];
   private dernier = 0;
+  private passage: Passage | null = null;
   private readonly mat: StandardMaterial;
   /** Ce qui épouse le sol, lichen et bosses : éclairé comme lui. */
   private readonly matSol: StandardMaterial;
@@ -101,8 +108,17 @@ export class VueFauneMondes {
     preReglages.surChangement(() => this.vider());
   }
 
-  /** `joueur` : ses pieds dans le repère du corps proche, ou null s'il n'y est pas à pied. */
-  mettreAJour(vue: VueCorps | null, dt: number, t: number, joueur: Vec3 | null): void {
+  /**
+   * `joueur` : ses pieds dans le repère du corps proche, ou null s'il n'y est pas à pied ; `marche` :
+   * de même, son regard et s'il est à l'air libre.
+   */
+  mettreAJour(
+    vue: VueCorps | null,
+    dt: number,
+    t: number,
+    joueur: Vec3 | null,
+    marche: Omit<Promeneur, 'oeil'> | null,
+  ): void {
     if (vue !== this.vue) {
       this.vider();
       this.vue = vue;
@@ -112,7 +128,20 @@ export class VueFauneMondes {
     // En pause, rien ; après un saut de l'horloge, on ne rattrape pas ce qu'on a manqué.
     const [t0, ecoule] = [this.dernier, t - this.dernier];
     this.dernier = t;
+    const oeil = vue?.camLocal;
+    if (this.passage && oeil)
+      this.passage.pas(t, joueur && marche ? { oeil, ...marche } : null, oeil, () =>
+        this.groupes.some((g) => {
+          if (g.actif?.() === false) return false;
+          const c = g.centre(t);
+          return length(sub(c, oeil)) < EN_VUE_M && voit(vue.forme, oeil, c, t);
+        }),
+      );
     for (const g of this.groupes) {
+      if (g.actif?.() === false) {
+        for (const l of g.lots) if (l.mesh.isEnabled(false)) l.mesh.setEnabled(false);
+        continue;
+      }
       const c = g.centre(t);
       const d = length(sub(vue!.camLocal, c));
       const pres = d < g.vue_m;
@@ -126,6 +155,7 @@ export class VueFauneMondes {
   private vider(): void {
     for (const g of this.groupes) for (const l of g.lots) l.mesh.dispose();
     this.groupes = [];
+    this.passage = null;
     this.vue = null;
   }
 
@@ -140,23 +170,31 @@ export class VueFauneMondes {
       const p = this.monde.univers.lieux.find((l) => l.id === id)!.position!;
       return dirLatLon(p.lat, p.lon);
     };
-    if (f.id === 'lisiere') return this.troupeau(new Troupeau(f), vue.racine);
+    if (f.id === 'lisiere')
+      return FAUNE.trouvhs.lats.flatMap((_, i) => this.troupeau(new Troupeau(f, i), vue.racine));
+    const passage = (rebours: number | null, nom: NomBete): Groupe => {
+      const p = new Passage(f, rebours, (q) => this.sdf(f.id, q));
+      this.passage = p;
+      return { ...this.nuee(p.nuee, vue.racine, nom), actif: () => p.enCours };
+    };
     if (f.id === 'soufflet')
-      return [this.nuee(nueeSoufflet(f, lieu('so1')), vue.racine, 'sansonnet_lueur')];
-    if (f.id === 'reflux')
-      return [this.nuee(nueeReflux(f, this.monde.univers.boucle.duree_s), vue.racine)];
-    if (f.id === 'ourlet') return [this.banc(new Banc(f), f.etoffe!.anneau.lachers, vue.racine)];
+      return [this.nuee(nueeSoufflet(f, lieu('so1')), vue.racine, 'sansonnet_lueur'), passage(null, 'sansonnet_lueur')]; // prettier-ignore
+    if (f.id === 'reflux') {
+      const duree = this.monde.univers.boucle.duree_s;
+      return [this.nuee(nueeReflux(f, duree), vue.racine), passage(duree, 'sansonnet')];
+    }
+    if (f.id === 'ourlet')
+      return BASSINS.map((d) => this.banc(new Banc(f, d), f.etoffe!.anneau.lachers, vue.racine));
     if (f.id === 'diapason') return TERRIERS.map((d) => this.famille(new Curieux(f, d, (p) => this.sdf(f.id, add(p, scale(p, 0.3 / length(p)))) < 0.25), vue.racine)); // prettier-ignore
     return [];
   }
 
   private lot(r: TransformNode, nom: NomBete, n: number, rayon: number, ombre = false): Lot {
-    const mat =
-      nom === 'sansonnet_lueur'
-        ? this.matLueur
-        : nom === 'mpoutochj' || nom === 'bosse'
-          ? this.matSol
-          : this.mat;
+    const mat = nom.startsWith('sansonnet')
+      ? this.matLueur
+      : nom === 'mpoutochj' || nom === 'bosse'
+        ? this.matSol
+        : this.mat;
     return new Lot(this.scene, mat, r, nom, n, rayon, ombre);
   }
 

@@ -2140,7 +2140,8 @@ export const FAUNE = {
   /** Trouvhs de Lisière : ils marchent avec l'aube, dans la bande vivable. */
   trouvhs: {
     nombre: 14,
-    lat: -2,
+    /** Une latitude par troupeau (°), au large des lieux (un test le vérifie). */
+    lats: [-37, 3, 36],
     /** Écart entre deux bêtes de front (m) : chacune garde son couloir, aucune ne se croise. */
     couloir_m: 3.4,
     /** Place dans la bande, comptée depuis le premier rayon (s) : givre fondu, soleil encore coupé. */
@@ -2180,6 +2181,24 @@ export const FAUNE = {
     ecartPose_s: 26,
     pose_s: 16,
     vue_m: 750,
+    /** Un passage : la nuée vient au joueur qui n'a rien vu depuis un moment. */
+    passage: {
+      /** À pied dehors sans bête en vue ; puis au moins ce temps jusqu'au suivant (s). */
+      attente_s: 60,
+      repos_s: 270,
+      /** Passée plus loin que ça (m), ou derrière une crête, elle ne compte pas. */
+      vue_m: 150,
+      vitesse_ms: 12,
+      haut_m: 24,
+      /** Départ caché, entre ces distances (m). */
+      pres_m: 120,
+      loin_m: 560,
+      /** Virage (rad/s) et montée (m/s) les plus vifs. */
+      vire_rads: 0.12,
+      monte_ms: 7,
+      /** Rien de neuf si près du soir (s). */
+      marge_s: 75,
+    },
   },
   /** Poissons de terre d'Ourlet. */
   poissons: {
@@ -2197,10 +2216,10 @@ export const FAUNE = {
   /** Curieux de Diapason : les seuls à voir le joueur. */
   curieux: {
     nombre: 6,
-    voit_m: 24,
+    voit_m: 55,
     /** Ils s'arrêtent en cercle à cette distance (m), et suivent jusque-là depuis leur terrier. */
     cercle_m: 3.4,
-    suit_m: 48,
+    suit_m: 64,
     /** Trop vite (m/s) ou trop près (m), ils détalent, pendant ce temps (s). */
     peur_ms: 6.5,
     peurPortee_m: 13,

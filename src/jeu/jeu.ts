@@ -1464,7 +1464,10 @@ export class Jeu {
     const vueProche = proche ? (this.vue.corps.get(proche) ?? null) : null;
     this.decor.mettreAJour(vueProche, t);
     const pieds = this.mode === 'combinaison' && this.joueur.etat.corps === proche;
-    this.faune.mettreAJour(vueProche, dt, t, pieds ? this.joueur.etat.p : null);
+    const j = this.joueur;
+    const brume = m.formes.get(j.etat.corps)?.respirant?.respiration.profondeur(j.etat.p, t) ?? 0;
+    const dehors = pieds && !j.abri && brume <= 0 && this.sousTerre() < 0.5;
+    this.faune.mettreAJour(vueProche, dt, t, pieds ? j.etat.p : null, pieds ? { cap: j.cap, dehors } : null); // prettier-ignore
     this.mecanismes.mettreAJour(vueProche, t);
     this.monuments.mettreAJour(vueProche, t);
     this.souvenances.mettreAJour(dt, t, oeil, this.mode === 'combinaison' ? this.joueur : null, this.journal.enLecture); // prettier-ignore

@@ -1,5 +1,5 @@
 /**
- * Les trouvhs de Lisière (EVO-19) : un troupeau qui broute la mpoutochj, un lichen argenté que l'aube
+ * Les trouvhs de Lisière (EVO-19) : des troupeaux qui broutent la mpoutochj, un lichen argenté que l'aube
  * tire du givre et que le jour grille. L'aube avance, eux aussi : les suivre, c'est rester dans la bande
  * vivable. Fonctions pures de l'horloge : le même troupeau, au même endroit, à chaque boucle.
  */
@@ -40,11 +40,22 @@ export interface Touffe {
 }
 
 export class Troupeau {
+  private readonly lat: number;
   private readonly etapes: (Etape | undefined)[] = [];
   private readonly touffes = new Map<string, Vec3>();
 
-  constructor(private readonly forme: Forme) {
+  /** `rang` : lequel des troupeaux. */
+  constructor(
+    private readonly forme: Forme,
+    readonly rang = 1,
+  ) {
+    this.lat = T.lats[rang]! * RAD;
     if (!forme.givre || !forme.hauteur) throw new Error('les trouvhs suivent l’aube de Lisière');
+  }
+
+  /** Chaque troupeau a son propre tirage. */
+  cle(i: number): number {
+    return i + 100 * (this.rang - 1);
   }
 
   get rayon(): number {
@@ -72,17 +83,18 @@ export class Troupeau {
   /** Milieu du troupeau, au sol. */
   centre(t: number): Vec3 {
     const milieu = (T.depuis_s[0] + T.depuis_s[1]) / 2;
-    const d = this.direction(T.lat * RAD, this.longitude(T.lat * RAD, milieu, Math.min(t, FAUNE.soir_s))); // prettier-ignore
+    const d = this.direction(this.lat, this.longitude(this.lat, milieu, Math.min(t, FAUNE.soir_s))); // prettier-ignore
     return scale(d, this.rayon + this.forme.hauteur!(d, t));
   }
 
   /** Place de la bête `i` à la fin de sa `k`-ième marche. */
   private place(i: number, k: number, tk: number): Vec3 {
-    const couloir = (i - (T.nombre - 1) / 2) * T.couloir_m + 0.5 * (hacher(i, k, 3) - 0.5);
-    const lat = T.lat * RAD + couloir / this.rayon;
+    const couloir =
+      (i - (T.nombre - 1) / 2) * T.couloir_m + 0.5 * (hacher(this.cle(i), k, 3) - 0.5);
+    const lat = this.lat + couloir / this.rayon;
     const [a, b] = T.depuis_s;
     // Chacune a son rang, et n'en change qu'un peu d'une étape à l'autre.
-    const u = 0.92 * hacher(i, 7) + 0.08 * hacher(i, k, 5);
+    const u = 0.92 * hacher(this.cle(i), 7) + 0.08 * hacher(this.cle(i), k, 5);
     return this.direction(lat, this.longitude(lat, a + (b - a) * u, tk));
   }
 
@@ -99,7 +111,7 @@ export class Troupeau {
   }
 
   bete(i: number, t: number): Trouvh {
-    const phase = hacher(i, 1) * T.cycle_s;
+    const phase = hacher(this.cle(i), 1) * T.cycle_s;
     const k = Math.floor((t + phase) / T.cycle_s);
     const dans = t + phase - k * T.cycle_s;
     const e = this.etape(i, k, phase);
@@ -114,15 +126,19 @@ export class Troupeau {
     const arret = e.longueur < 0.5 ? 1 : lisse((dans - m + 0.6) / 1.2);
     // À l'arrêt, le museau part d'un côté puis revient : au pas suivant, tous regardent l'aube.
     const ecart =
-      1.1 * (hacher(i, k, 9) - 0.5) * Math.sin((Math.PI * Math.max(0, dans - m)) / pause) ** 2;
-    const couche = lisse((t - FAUNE.soir_s - T.cycle_s - T.marche_s - 14 * hacher(i, 13)) / 4);
+      1.1 *
+      (hacher(this.cle(i), k, 9) - 0.5) *
+      Math.sin((Math.PI * Math.max(0, dans - m)) / pause) ** 2;
+    const couche = lisse(
+      (t - FAUNE.soir_s - T.cycle_s - T.marche_s - 14 * hacher(this.cle(i), 13)) / 4,
+    );
     const tranquille = arret * (0.88 + 0.12 * Math.sin(t * 2.6 + i * 1.7));
     const allure = e.longueur < 0.5 ? 0 : Math.sin(Math.PI * Math.min(1, dans / m));
     return {
       p: scale(haut, this.rayon + h),
       haut,
       avant: tourner(cap, haut, ecart),
-      taille: i % 5 === 3 ? 0.5 : 0.88 + 0.24 * hacher(i, 11),
+      taille: i % 5 === 3 ? 0.5 : 0.88 + 0.24 * hacher(this.cle(i), 11),
       // Au pas suivant la tête se relève, sans à-coup.
       broute: e.longueur < 0.5 ? tranquille * (1 - couche) : tranquille * (1 - lisse((dans - T.cycle_s + 1.2) / 1.2)) * (1 - 0.75 * couche), // prettier-ignore
       pas: 0.42 * allure * Math.sin((2 * Math.PI * u * e.longueur) / 1.5),
@@ -140,17 +156,19 @@ export class Troupeau {
 
   /** Le pré : les touffes autour du troupeau, sur une trame fixe au sol. */
   pre(t: number, part = 1): Touffe[] {
-    const lat0 = T.lat * RAD;
+    const lat0 = this.lat;
     const pas = M.maille_m / this.rayon;
     const n = Math.ceil(M.demi_m / M.maille_m);
     const { omega } = this.forme.givre!.ciel(t);
-    const lonAube = this.longitude(lat0, 0, t);
-    const bande = this.bande(lat0, t);
-    const de = Math.floor((lonAube + omega * M.pousse_s) / pas);
-    const a = Math.ceil((lonAube + omega * Math.min(bande, M.fin_s)) / pas);
     const out: Touffe[] = [];
-    for (let c = de; c <= a; c++)
-      for (let l = -n; l <= n; l++) {
+    for (let l = -n; l <= n; l++) {
+      // L'aube n'arrive pas au même instant d'une rangée à l'autre : loin de l'équateur, elle penche.
+      const lat = lat0 + (l + 0.9 * (hacher(0, l, 6) - 0.5)) * pas;
+      const lonAube = this.longitude(lat, 0, t);
+      const bande = this.bande(lat, t);
+      const de = Math.floor((lonAube + omega * M.pousse_s) / pas);
+      const a = Math.ceil((lonAube + omega * Math.min(bande, M.fin_s)) / pas);
+      for (let c = de; c <= a; c++) {
         if (hacher(c, l, 1) > M.part * part || out.length >= M.max) continue;
         const lon = (c + 0.9 * (hacher(c, l, 2) - 0.5)) * pas;
         const taille = this.pousse((lon - lonAube) / omega, bande) * (0.7 + 0.6 * hacher(c, l, 4));
@@ -158,13 +176,14 @@ export class Troupeau {
         const cle = `${c}/${l}`;
         let p = this.touffes.get(cle);
         if (!p) {
-          const d = this.direction(lat0 + (l + 0.9 * (hacher(c, l, 3) - 0.5)) * pas, lon);
+          const d = this.direction(lat, lon);
           // Sur le sol sec : elle sort du givre qui baisse.
           p = scale(d, this.rayon + this.forme.sec!.hauteur!(d, t));
           this.touffes.set(cle, p);
         }
         out.push({ p, taille, angle: 6.28 * hacher(c, l, 5) });
       }
+    }
     return out;
   }
 }

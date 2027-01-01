@@ -27,7 +27,7 @@ export class Banc {
 
   constructor(
     private readonly forme: Forme,
-    centre: Vec3 = BASSIN_OURLET,
+    centre: Vec3 = BASSINS[0],
   ) {
     this.repere = new RepereCombe(centre, forme.rayon);
   }
@@ -82,5 +82,10 @@ export class Banc {
   }
 }
 
-/** Un creux de l'étoffe, à cent mètres de la Tapisserie (ou1). */
-export const BASSIN_OURLET = dirLatLon(16.5, 158.69);
+/** Un banc par bassin, en vue de ces lieux : ou1 et ou12, ou6 et ou7, ou3, ou8. */
+export const BASSINS = [
+  dirLatLon(31.06, 156.08),
+  dirLatLon(-1.55, -30.26),
+  dirLatLon(-5.08, 0.42),
+  dirLatLon(49.93, -130.53),
+] as const;
